@@ -1,0 +1,63 @@
+{
+  "contract_version": 1,
+  "profile": "aifs-single-mse-1.1-6h",
+  "frozen_on": "2026-11-19",
+  "purpose": "82-channel full-state DA backgrounds for the offgrid-da surface analysis line (P0-P4 background-replacement plan, closed 2026-11-19)",
+  "checkpoint": {
+    "path": "experiments/aifs-background/v1.1/aifs-single-mse-1.1.ckpt",
+    "sha256": "6acedcd2baee0e4a9ac6e8a9193b594247305801a26932aca5a3dee49ac3da8c",
+    "size_gib": 0.93,
+    "selection": "AIFS-single 1.1 (no wave channels; 13 pressure levels identical to the 82ch contract). AIFS-2.0 rejected: 6 wave-spectrum channels have no ARCO source, zero-filling injects 0.072 K on 2t"
+  },
+  "runtime": {
+    "venv": "experiments/aifs-background/v1.1/.venv (anemoi-inference 0.6.3 / models 0.5.0 / torch 2.4.1 / PyG 2.4.0 / flash-attn 2.6.3)",
+    "generator": "experiments/aifs-background/run_aifs_background.py",
+    "input_shards": "zstd-7 lossless .npy.zst (one shard per valid time, 82 x 121 x 240 float32)",
+    "env": {"ANEMOI_INFERENCE_NUM_CHUNKS": "32 (required: 0.5.0 inference defaults to unchunked and OOMs; 2-256 all equivalent, timing-neutral)"},
+    "peak_gpu_memory_gib": 20.4,
+    "requires": "one essentially empty 24 GiB card"
+  },
+  "time": {
+    "timezone": "UTC",
+    "history_offset_hours": -6,
+    "history_pair": "for valid time V the model consumes state at V-6h (init) and V-12h (prev); manifest init_utc = V - 6h",
+    "step_hours": 6,
+    "valid_time_rule": "init_time + 6h",
+    "timestamp_encoding": "Unix seconds at init time"
+  },
+  "native_state": {
+    "grid": "N320 reduced gaussian (native); inference at native resolution only",
+    "surface_variables": ["10m_u_component_of_wind", "10m_v_component_of_wind", "2m_temperature", "mean_sea_level_pressure"],
+    "level_variables": ["geopotential", "u_component_of_wind", "v_component_of_wind", "temperature", "specific_humidity", "vertical_velocity"],
+    "pressure_levels_hpa": [50, 100, 150, 200, 250, 300, 400, 500, 600, 700, 850, 925, 1000],
+    "channel_mapping_note": "channel order/semantics locked by numerical back-derivation (P1): [z,u,v,t,q,w] x 13 above the 4 surface fields, 82 channels total matching offgrid_da full_state_data.CHANNELS"
+  },
+  "da_background": {
+    "shape": [82, 121, 240],
+    "dtype": "float32",
+    "latitude": "descending 90 to -90 by 1.5 degrees",
+    "longitude": "ascending 0 to 358.5 by 1.5 degrees",
+    "downscale": "N320 -> 0.25 deg bilinear (anemoi) -> 7x7 box mean on 0.25 deg -> stride-6 sample -> 121x240 (boxavg convention)",
+    "downscale_rationale": "era5_240 is an area-averaged product: boxavg(ARCO) residual 0.08 K vs 0.44 K for linear point sampling; linear point sampling of a box-averaged truth pays a fixed interface cost (P2 mid-course correction)",
+    "interpolation_required": false,
+    "artifact_format": "npz, zlib (measured better than zstd container for these arrays)"
+  },
+  "pinned_artifacts": {
+    "assembled_backgrounds_manifest": "outputs/single_da_12_aifs_background/backgrounds/manifest.json",
+    "assembled_manifest_sha256": "ac9738c3d0b40ec64139670f4d88d0850e51231f757b722c35c2bd15d9b7b482",
+    "assembled_interval": "[2018-01-01T00Z, 2022-01-01T00Z) exclusive of the 2022 head; 5844 unique 6h stamps",
+    "input_normalization": "outputs/single_da_12_aifs_background/normalization.json",
+    "normalization_sha256": "2c434e6505384f4aa51705e76d5e1b592a0728fe74ac140747058f74b3057f7d",
+    "test_year_2022_backgrounds": "experiments/aifs-background/data/bg_aifs_2022 (manifest built by scripts/make_bg2022_manifest.py)"
+  },
+  "acceptance": {
+    "p2_paired_82": "2021 full year, 1458 pairs: T2M 0.4298 vs ArchesWeather 0.4414 (ratio 0.974, PARTIAL band); 81/82 channels favor AIFS (scripts: experiments/aifs-background/eval_p2_paired82.py)",
+    "p3_formal": "single_da_12 vs single_da_09 matched: overall gain +12.5% vs +1.5% T2M; observation marginal (DA-NC) 0.0018 K vs 0.0034 K (preregistered SNR-compression direction)",
+    "independent_2022": "da_12 T2M 0.3490/0.3492 vs AIFS background 0.4082 (+14.5%); vs da_09 2022 archive 0.4152 (-15.9% relative); 2021->2022 degradation +0.001 K (outputs/step6_independent_2022_da12)"
+  },
+  "disclosures": [
+    "Year-boundary head backgrounds (Jan-1 stamps) generated once per adjacent year dir differ bitwise (GPU reduction order across runs); numerically equivalent; the assembler keeps exactly one record per stamp (first occurrence = the hardlinked on-disk version).",
+    "AIFS inference is not bitwise reproducible across runs (~1e-4-level drift, same class as the known ~0.05 K pre-trained-model re-evaluation drift); all pinned artifacts pin the actual produced sha256.",
+    "2022 test-year backgrounds were generated after formal training completed; the test year was never touched by training or model selection."
+  ]
+}
