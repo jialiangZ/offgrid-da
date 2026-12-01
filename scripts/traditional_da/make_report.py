@@ -29,6 +29,7 @@ ROOT = Path(__file__).resolve().parents[2]
 BASE = ROOT / "outputs/traditional_da_v1"
 DOC = ROOT / "docs/TRADITIONAL_DA_V1.md"
 FIG = BASE / "final/figures"
+FIG_LINK = Path("..") / FIG.relative_to(ROOT)  # relative to docs/ so the links resolve
 
 ORDER = ["background", "nc_s42", "nc_s43", "da09_s42", "da09_s43",
          "da11_s42", "da11_s43", "var3d", "letkf", "clim"]
@@ -551,13 +552,13 @@ def main():
         lines.append("|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---|")
         lines += arm_table(d)
         lines.append("")
-        lines.append(f"![surface RMSE {year}](figures/fig1_surface_rmse_{year}.png)\n")
-        lines.append(f"![bootstrap {year}](figures/fig3_bootstrap_{year}.png)\n")
-        lines.append(f"![distance {year}](figures/fig2_distance_profile_{year}.png)\n")
-        lines.append(f"![season/region {year}](figures/fig4_season_region_{year}.png)\n")
+        lines.append(f"![surface RMSE {year}]({FIG_LINK}/fig1_surface_rmse_{year}.png)\n")
+        lines.append(f"![bootstrap {year}]({FIG_LINK}/fig3_bootstrap_{year}.png)\n")
+        lines.append(f"![distance {year}]({FIG_LINK}/fig2_distance_profile_{year}.png)\n")
+        lines.append(f"![season/region {year}]({FIG_LINK}/fig4_season_region_{year}.png)\n")
         diag = BASE / f"runs/letkf_{year}/letkf_frozen_v1/ensemble_diagnostics.jsonl"
         if diag.exists():
-            lines.append(f"![spread {year}](figures/fig5_spread_error_{year}.png)\n")
+            lines.append(f"![spread {year}]({FIG_LINK}/fig5_spread_error_{year}.png)\n")
 
         pairs = [("da11_s42-var3d", "神经 DA da_11 − 3D-Var"),
                  ("da11_s42-letkf", "神经 DA da_11 − LETKF"),

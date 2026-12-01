@@ -1,0 +1,132 @@
+# 实验日志索引（按日期倒序）
+
+**用途**：本仓库全部实验记录的**唯一按日期浏览入口**。每条给出：日期、实验 ID/主题、记录类型、状态、核心结果、日志或证据链接。
+**职责划分**：本索引只做导航与一句话结论；动机/做法/结论的完整叙事在 [`../EXPERIMENT_REGISTRY.md`](../EXPERIMENT_REGISTRY.md)（按阶段），目录/命名/权重依赖在 [`../EXPERIMENTS.md`](../EXPERIMENTS.md)。三者不互相复制全文。
+**规则**：目录、命名、最低字段的长期规定见根目录 [`AGENTS.md`](../../AGENTS.md)「实验日志与归档」。
+**整理日期**：2026-12-02（本次只迁移/建立索引，未启动任何训练或推理）。
+
+## 怎么读这张表
+
+- **位置**：`迁入` = 日志/人工报告已移到本目录（文件名 `YYYY-MM-DD_<实验ID或主题>_<记录类型>.md`）；`原位` = 脚本固定生成的报告、冻结协议、接口文档、运行目录 README 等，留在原路径，由本索引直接链接（避免两份会漂移的副本）。
+- **日期依据**：`E` = 文档正文明确写出的报告/记录日期；`D` = 由运行 manifest/逐次记录/outputs 目录时间/git 提交推定的实际运行日期（证据写在"核心结果/证据"列）。数据年份（2018/2021/2022/2023）另在"数据"列。
+- **状态**：✅ 已完成评估 ｜ ✅* 已完成、结论被后续取代/修正 ｜ ⛔ 中止或被取代 ｜ 🔒 冻结协议/契约 ｜ 📝 整理/复核记录。
+- **记录类型**：运行记录（训练/评估日志与指标）｜ 最终报告 ｜ 汇总报告 ｜ 原始日志 ｜ 复核/事故记录 ｜ 脚本报告（固定路径生成）。
+
+## 主表（日期倒序）
+
+| 日期 | 实验 ID / 主题 | 记录类型 | 状态 | 数据 | 核心结果（一句话） | 日志 / 证据 | 位置 |
+|---|---|---|---|---|---|---|---|
+| 2026-12-02 `E` | single_da_12 AIFS 单周期同化结果复盘 | 复盘（服务器核验） | 📝 | 2021/2022 | 背景 0.42981 / NC 0.37772 / DA 0.37596 K（2021，1460 周期，2 种子）；NC 占总降幅 96.7%；观测边际 NC−DA 0.00176 K（0.47%）；2022 仅 00Z/365 且无 NC；无 AIFS 循环 | [复盘](2026-12-02_single_da_12_AIFS单周期同化结果复盘.md) | 迁入 |
+| 2026-11-19 `E` | single_da_12 / AIFS 背景替换线 P0–P4 | 最终报告 | ✅ | 2018–2022 | DA 0.3759/0.3761 vs da_09 0.4349/0.4352（+12.5%）；NC 0.3777/0.3777；2022 DA 0.3490/0.3492 vs 背景 0.4082 | [最终报告](2026-11-19_single_da_12_AIFS背景替换线P0-P4_最终报告.md)；契约 `configs/forecast/aifs_single_1_1_6h_contract.json`；git `cbfb75e` | 迁入 |
+| 2026-11-19 `D` | da_12 2022 独立时段确认 | 运行记录（指标 JSON + 日志） | ✅ | 2022 | stride-4 offset 0（每日 00Z，365 周期）：背景 0.408175，da_12 s42/s43 0.348967/0.349200；**未评估 NC** | `outputs/step6_independent_2022_da12/results_{2021,2022}_o0.json`、`run202{1,2}.log`（11-19 15:28–15:34）；git `b089945` | 原位 |
+| 2026-11-18 `E` | 合成观测诊断 Round 1（S1–S4 + 2023 确认） | 最终报告 | ✅ | 2021/2023 | H1 为主（增益幅度不足而非结构错）+ H2 噪声量级主导（剂量闭合 67–75%，11-15 更正）；独立 2023 确认通过 | [最终报告](2026-11-18_合成观测诊断Round1_最终报告.md) | 迁入 |
+| 2026-11-18 `D` | da_12 线 2021 锚点复验 | 运行记录 | ✅ | 2021 | Arches 背景 0.4207 / da_09 s42 0.4122 四位小数复现（采信 AIFS 臂数字的前提） | `outputs/step6_anchor_recheck_da12_line/`（11-18 12:39） | 原位 |
+| 2026-11-17 `D` | single_da_12 P3 formal 4 臂 | 运行记录（指标） | ✅ | 2018–2020 训 / 2021 验 | DA s42/s43 0.375869/0.376055，NC 0.377711/0.377732；1460 周期；43,840 步；20:26:45 ALL FORMAL ARMS DONE fail=0 | `outputs/single_da_12_aifs_background/seed{42,43}/{da,neural_correction}/formal/{config.json,result.json,validation.jsonl,best.pt}`；`formal_driver.status` | 原位 |
+| 2026-11-17 `D` | single_da_12 P3 trial 4 臂 | 运行记录 | ✅ | 同上 | 256 步 × 4 臂全过（rc=0），配对初始化 sha 与 da_09 一致 | `outputs/single_da_12_aifs_background/seed*/…/trial/`；`trial_driver.status` | 原位 |
+| 2026-11-16~17 `D` | AIFS P3 数据准备（2018–2020 抽取 → 背景 → 组装） | 运行记录 | ✅ | 2018–2021 | 组装 5844 唯一时次 / complete / train 4384；normalization.json 落盘 | `experiments/aifs-background/{prepare_inputs_2018,2019,2020.log, bg_gen_2018,2019,2020.log, train_year_prep.log, train_year_prep.sh, gen_train_backgrounds_B.sh}`；`outputs/single_da_12_aifs_background/{preparation*.json, backgrounds/manifest.json}` | 原位 |
+| 2026-11-16 `E` | traditional_da_v1（神经 DA vs 静态 3D-Var vs LETKF） | 汇总报告（人工）+ 技术报告（脚本生成） | ✅ | 2021 调参+验证 / 2022 非盲确认 | 2021 T2M：da_11 0.42842 < letkf 0.43905 ≈ var3d 0.43979 < 背景 0.44141；**屏蔽露点后神经优势消失**（0.44194） | [汇总报告](2026-11-16_traditional_da_v1_传统DA对比_汇总报告.md)；`docs/TRADITIONAL_DA_V1.md`（`scripts/traditional_da/make_report.py` 固定生成）；`outputs/traditional_da_v1/`（含 `README.md`、`protocol/`） | 迁入 + 原位 |
+| 2026-11-15 `E` | P3 协议冻结（single_da_12） | 冻结协议 | 🔒 | — | 唯一差异 = 背景来源；预算/损失/种子与 da_09 逐字段同；预注册判读含 0.004 K 阈值（口径核对见 12-02 复盘 §3.3） | `docs/P3_PROTOCOL_FREEZE.md` | 原位 |
+| 2026-11-15 `D` | AIFS P2 全年终章（配对 82 通道） | 脚本报告 + 日志 | ✅ | 2021 | **1458 配对时次**：T2M 0.42977 vs Arches 0.44139（ratio 0.974，PARTIAL）；81/82 通道 AIFS 胜 | `experiments/aifs-background/p2_paired82/{report.md,results.json}`；`p2_final.log`（21:44–21:54）；git `98c4633` | 原位 |
+| 2026-11-15 `D` | AIFS P2 判决修正（eval_p2 权重规约 bug） | 复核记录 | ✅* | 2021 | 0.3513"强通过"撤回（分母 N·M vs Σcosφ·M）；902 共同时次 0.4333 vs 0.4462（后被 1458 终章取代） | `experiments/aifs-background/P0_NOTES.md` §2026-11-15；git `9fa682b` | 原位 |
+| 2026-11-15 `D` | S6：single_da_11 vs single_da_09 2022 独立时段确认 | 报告（人工） | ✅ | 2022 | 全年四相位：da_11 −2.8/−3.0%，da_09 −1.6%；四相位配对差全同向；中距离无桥接 | [报告](2026-11-15_single_da_11_S6_2022独立时段确认_报告.md)；`outputs/step6_independent_2022/results_2022_{o0..o3,fullyear}.json`；git `2d040bf` | 迁入 |
+| 2026-11-15 `D` | 合成观测 Round 1 归因复核更正 | 复核 | ✅* | — | 噪声交点 k≈0.95 → 0.78–0.83；"充分解释"降级为"量级主导 + 结构残差 ≤0.5%" | 见 11-18 最终报告内 11-15 更正段；git `b65c0ef` | 迁入 |
+| 2026-11-15 `E` | 归一化 v2-regen 重钉记录 | 记录 | ✅ | 2018–2020 | 原 json 字节本机不可恢复；幸存副本数值差在浮点尾数；守卫 sha 重钉并披露 | `docs/NORMS_V2_REPIN_NOTE.md` | 原位 |
+| 2026-11-14 `D` | AIFS-1.1 ckpt 迁移重下与 sha 重钉 | 记录 | ✅ | — | sha `6acedcd2…`；加载通过 | `experiments/aifs-background/P0_NOTES.md` §2026-11-14；git `d5a79c4` | 原位 |
+| 2026-11-13 `E` | 迁移前整理 + 迁移指南 | 指南 | ✅ | — | 只带代码+文档+不可再生产物；数据按指南重建 | `docs/MIGRATION_GUIDE.md`；git `3de54b6` | 原位 |
+| 2026-11-12 `D` | single_da_11 s43 双种子闭环 + step5 空间分层 | 运行记录 + 脚本报告 | ✅ | 2021 | s43 0.428385；<300km −5.6%；300–1000km 无桥接确认 | `outputs/single_da_11_multiscale/seed43/da/formal/result.json`；`outputs/step5_multiscale_spatial/report.md`、`outputs/step5_multiscale_spatial_s43/report.md`；git `7c58406` | 原位 |
+| 2026-11-12 `E` | step5 评估错载事故与修复 | 事故记录 | ✅ | — | `load_state_dict` 不含非参数超参 → 评估错载；修复 + 长期方案 | [记录](2026-11-12_single_da_11_step5评估错载事故与修复.md) | 迁入 |
+| 2026-11-12 `D` | AIFS P1 管线 / P2 中期 STOP → 反转 / 存储压缩基准 | 运行记录（工程） | ✅* | 2021 | 522 时次 0.5318 触发 STOP → 证实为降尺度约定伪影 → 改盒平均 0.3513（后又撤回，见 11-15）；zstd-7 选定 | `experiments/aifs-background/P0_NOTES.md` §P1/§P2 中期/§判决反转/§压缩基准；git `3eb59ad 6b01a4e af15981 cd27736 aca0671` | 原位 |
+| 2026-11-11 `D` | single_da_11 s42 多尺度邻居调度 formal | 运行记录（指标） | ✅ | 2021 | T2M 0.428423；<300km −3.2%→−5.4%（近场兑现 57%→96%） | `outputs/single_da_11_multiscale/seed42/da/formal/result.json`；`outputs/single_da_11_formal_s42.log`；git `7ebb5f8` | 原位 |
+| 2026-11-11 `E` | AIFS P0 环境 / 冒烟 + wave 填充预实验 | 运行记录 | ✅ | — | AIFS-2.0 弃用（wave 零填充使 2t +0.072 K）→ 改 single-1.1；单步 6h 推理 0.9 s | `experiments/aifs-background/P0_NOTES.md` §环境/§冒烟/§Wave；`wave_fill_probe.json` | 原位 |
+| 2026-11-11 `D` | S4 噪声剂量-响应 | 脚本报告 + 指标 | ✅* | 2021 | k 0→1：0.4074→0.4146 K（交点 11-15 更正为 k≈0.78–0.83） | `outputs/step4_noise_response/{report.md,results.json}`；git `dc0c7c7` | 原位 |
+| 2026-11-11 `D` | F7 ArchesWeather 320k 10-day 复评 | 记录（注册表 F7 节） | ✅ | 2020 | ≥12h 一致改善 −1~−3.3%，6h 无收益 → DA 契约保持 250k | `docs/EXPERIMENT_REGISTRY.md` F7；git `7211e26` | 原位 |
+| 2026-11-10~11 `D` | single_da_10 预算延长检查 | 指标 | ✅ | 2021 | real 收回缺口 5% / syn 9.5%；best 仍停末步 → 步数非主因 | `outputs/single_da_10_budget_extension/`；git `dc0c7c7` | 原位 |
+| 2026-11-10~11 `D` | cycling_t2m_06 2023 独立时段确认 | 脚本报告 + 指标 | ✅ | 2023 | 15 天循环：DA 2.280/2.282 vs free 2.311（−1.3%），留出站/区域一致 | `outputs/cycling_t2m_06_confirm_2023/evaluation_report.md`；git `35be4df` | 原位 |
+| 2026-11-10 `D` | S3 观测内容替换诊断 / 脉冲响应 / 空间分层 | 脚本报告 + 指标 | ✅ | 2021 | 收益 100% 走注意力通路；位置净贡献 ≈0；集中 <300km 桶（−3.1%/−5.6%） | `outputs/step3_obs_content/report.md`、`outputs/step3_impulse/{impulse.json,fields.npz}`、`outputs/step3_spatial/report.md` | 原位 |
+| 2026-11-10 `D` | 文档改名 / 注册表 / 索引建立 | 整理 | ✅ | — | outputs 目录按 `<系列>_<范围>_<序号>_<目的>` 改名；三份总册分工确立 | `docs/renames.json`；git `35521e6` | 原位 |
+| 2026-11-09 `D` | S2 合成观测四臂对照结论 | 报告（人工） | ✅ | 2021 | 合成 DA −2.7%；合成+局地 −5.5%；真实 DA −1.45%；H1、H2 同时成立 | [报告](2026-11-09_合成观测S2_四臂对照结论.md)；`outputs/step2_synthetic_da/` | 迁入 |
+| 2026-11-08~09 `D` | step2 局地高斯基线（半径×增益调优） | 脚本报告 + 指标 | ✅ | 2021 | 真实观测最优增益 → 0（≈0%）；合成观测 0.4172（−5.5%） | `outputs/step2_local_baseline/{report.md,results.json,tuning.json}` | 原位 |
+| 2026-11-08 `D` | S1 观测修正信号直接检查 | 脚本报告 + 指标 | ✅* | 2021 | 创新量方差 d 占 95.6%（原记 94.8%，11-15 更正）；corr(d,r)≈0 | `outputs/obs_diagnostics_2021/{report.md,summary.json}` | 原位 |
+| 2026-11-02~03 `D` | single_da_09 full82 + 误差配权损失 | 运行记录 + 指标 | ✅ | 2018–2020 / 2021 | DA 0.434938/0.435161，NC 0.438341/0.439058，背景 0.441409；NC−DA 0.00365 K | [运行记录](2026-11-02_single_da_09_full82误差配权损失_运行记录.md)；`outputs/single_da_09_full82_loss_balanced/` | 迁入 |
+| 2026-11-02 `E` | single_da 系列综合分析报告 | 报告（人工） | ✅ | 2021 | T2M 单周期世代小结：观测收益小而可重复；full82 收益大部分可由 NC 实现 | [报告](2026-11-02_single_da系列_综合分析报告.md)；图表 `outputs/report_single_da_20261102/*.png` | 迁入 |
+| 2026-11-02 `D` | cycling_full82_02 全状态循环（大模型） | 运行记录 + 脚本报告 | ✅ | 2021 | 24×5 天：NC≈DA，订正量级 ~0.3%；十分组平衡 RMSE 主指标 | [运行记录](2026-11-02_cycling_full82_02_全状态循环大模型_运行记录.md)；`outputs/cycling_full82_02_large/formal_report.md` | 迁入 + 原位 |
+| 2026-11-02 `D` | cycling_full82_01 全状态循环（小模型） | 运行记录 | ⛔ | 2021 | 因模型放大中止，被 02 取代 | [运行记录](2026-11-02_cycling_full82_01_全状态循环小模型_运行记录.md) | 迁入 |
+| 2026-11-02 `E` | cycling_t2m_01 首轮循环结果分析 | 报告（人工） | ✅* | 2021 | 开发期 4×5 天试点；结论被 03/04 扩展 | [报告](2026-11-02_cycling_t2m_01_首轮循环结果分析.md)；图表 `outputs/cycling_t2m_01_pilot_4win_5d/*.png` | 迁入 |
+| 2026-11-02 `D` | cycling_t2m_01–05（t2m 线试点/α 缩放/24 窗/15 天） | 脚本报告 + 指标 | ✅ | 2021→2022-01 | free 循环 T2M 涨至 0.989 K（预报误差主导）；DA 循环仅回收 ~0.005 K | `outputs/cycling_t2m_02_alpha_scaling/scaling_report.md`、`cycling_t2m_04_24win_eval/evaluation_report.md`、`cycling_t2m_05_15day/evaluation_report.md`、`cycling_t2m_03_24win_raw/summary.json` | 原位 |
+| 2026-11-02 `D` | single_da_04 NC 对照 / 消融 / 首个 OI | 运行记录 + 指标 | ✅ | 2021 | 真实观测优于打乱；屏蔽严格回到背景；固定参数 OI 差于背景 | [运行记录](2026-11-02_single_da_04_NC对照与消融与OI_运行记录.md)；`outputs/single_da_04_t2m_controls_ablation_oi/` | 迁入 |
+| 2026-11-02 `D` | single_da_05 82 通道输入消融 | 运行记录 | ✅ | 2018–2020 / 2021 | full82 输入 vs T2M 掩码输入（只更新 T2M，参数匹配） | [运行记录](2026-11-02_single_da_05_82通道输入消融_运行记录.md)；`outputs/single_da_05_input82_ablation/` | 迁入 |
+| 2026-11-02 `D` | single_da_06 五变量 METAR 接入 | 运行记录 | ✅ | — | T/U/V/Td/MSLP 观测数据层（未训练） | [运行记录](2026-11-02_single_da_06_五变量METAR接入_运行记录.md)；`outputs/single_da_06_obs_metar5_prep/`（迁移后 11-15 重生成） | 迁入 |
+| 2026-11-02 `D` | single_da_07 / 08 full82 全状态更新（小→大） | 无独立文档（注册表条目） | 07 ⛔ / 08 ✅ | 2018–2020 / 2021 | 07 提前停止；08 完成正式训练（dim128/depth4/heads8，s42/s43），权重被 cycling_full82_02 冻结引用 | `docs/EXPERIMENT_REGISTRY.md` 阶段 2；`outputs/single_da_07_full82_small_stopped/status.json`、`outputs/single_da_08_full82_large/status.json` | 原位 |
+| 2026-11-01 `D` | single_da_02 T2M 主实验（dim32） | 运行记录 + 指标 | ✅ | 2018–2020 / 2021 | 最小神经 DA：DA vs NC，3 种子 | [运行记录](2026-11-01_single_da_02_T2M主实验dim32_运行记录.md)；`outputs/single_da_02_t2m_dim32_main/` | 迁入 |
+| 2026-11-01 `D` | single_da_03 2022 测试 | 指标（无独立文档） | ✅ | 2022 | 02 的选定模型 2022 全年：收益保持（+0.29%） | `outputs/single_da_03_t2m_test_2022/{protocol.json,summary.json}` | 原位 |
+| 2026-10-31 `D` | single_da_00 交叉注意力模型检查 | 运行记录 | ✅ | — | 组件工程验证（entry/layered 注入、padding、无观测恒等）；管线连通 | [运行记录](2026-10-31_single_da_00_交叉注意力模型检查_运行记录.md) | 迁入 |
+| 2026-10-31 `D` | single_da_01 预检 + Baseline 0 全年化 | 运行记录 | ✅* | 2021 | **2021 背景锚点 T2M RMSE 0.441409 K**；归一化一致性通过 | [运行记录](2026-10-31_single_da_01_预检与Baseline0全年化_运行记录.md)；`outputs/single_da_01_preflight_smoke/` | 迁入 |
+| 2026-10-30 `D` | ArchesWeather 预报契约（接口） | 接口文档 | 🔒 | — | DA 管线消费 6h 预报的方式；机器记录 `configs/forecast/archesweather_6h_contract.json` | `docs/FORECAST_INTERFACE.md`；git `782df22` | 原位 |
+| 2026-10-27~11-04 `D` | ArchesWeather 复现 F1–F7（数据/归一化/训练 0→320k/冻结/10-day 评估） | 注册表叙事 + 工作区文档 + 训练遥测归档 | ✅ | 1998–2020 | F2 10-27；F3 启动 10-28 03:23；F4 启动 10-30 07:42；F5 冻结 10-31；F7 启动 11-03 17:07/23:44。T2m@6h 反超 Pangu（0.448 vs 0.460）；DA 契约冻结 250k | `docs/EXPERIMENT_REGISTRY.md` 阶段 1；`experiments/archesweather-reproduction/swanlogs_archive.tar.gz`（run 目录名含启动时间）；`outputs/forecast_freeze/archesweather_250k_20261031/manifest.json`（created 10-30T16:03Z）；`{README.md,LOCAL_REPRO_NOTES.md,stats/}` | 原位 |
+| 2026-10-26/27 `E` | Round 1 E1–E4 数据审计 + 最小管线 + Baseline 0 | 原始日志 | ✅* | 2020-01 窗口 | 站点创新量 std 2.49 K ≫ 网格误差 0.46 K（表征误差主导）；面积加权 bug 修复 7.16→0.46 K | [原始日志](2026-10-26_round1_E1-E4_数据审计与最小管线_原始日志.md)；`docs/DATA_AUDIT.md`、`docs/DATA_SPEC.md` | 迁入 |
+
+## 已立项/已备数据但未启动（无脚本或无运行记录，不计入上表）
+
+| 主题 | 来源 | 状态 |
+|---|---|---|
+| da_12 的 2022 **NC** 评估（观测边际跨年复核） | 12-02 复盘 §6 | 未做；需给 `scripts/eval_independent_2022_da12.py` 加 NC 组 |
+| AIFS 版分析场写回 AIFS 再预报（单次起报 / 循环） | 12-02 复盘 §6；注册表待办 | 零证据；所有 cycling 脚本绑定 ArchesWeather-250k |
+| AIFS 背景 × da_11 结构交叉 | 注册表待办 | 待立项 |
+| 背景×噪声二维收缩曲面 | 注册表待办 | AIFS 端数据已备，无脚本 |
+| 环形邻域（两级 token）v2 | 注册表待办 | 设计假设，未启动 |
+| 合成观测方案扩展②（大气柱观测） | Round1 报告 §4 | 未启动（需变量编码/邻居筛选适配） |
+
+## 日期待核实
+
+| 记录 | 已采用日期 | 已查证据 | 说明 |
+|---|---|---|---|
+| single_da_00 交叉注意力模型检查 | 2026-10-31（推定） | 文档无日期；git 首次入库 2026-11-10（批量）；注册表"阶段 2 … 2026-10-31 ~ 11-02"；da_01 原件 `outputs/single_da_01_preflight_smoke/{smoke,baseline0,summary}.json` 10-31 13:31–13:37（da_00 在其之前完成） | 实际日期 ≤ 10-31，可能为 10-30；原 outputs 目录已不存在，无法进一步定日 |
+| ArchesWeather F1–F7 各子步骤 | 已补证（2026-12-02） | 遥测归档 `swanlogs_archive.tar.gz` 的 run 目录名：F3 `run-20261028_032338`、F4 `run-20261030_074252…continue150k`、F7 `run-20261103_170736…continue300k` / `run-20261103_234447…arft20k`；F2 `stats/*.pt` 10-27；F5 冻结清单 created_utc 2026-10-30T16:03Z（= 10-31 00:03 HKT，目录名 20261031） | 启动日期已核实；F6 10-day 评估与 F7 320k 复评（11-11，git `7211e26`）之间的逐日未核实（`logs/`、`evalstore/` 未入库） |
+| single_da_05 | 2026-11-02 ✅（2026-12-02 补证） | 原件 `outputs/single_da_05_input82_ablation/{config,implementation}.json` 11-01 16:08–16:10；`{comparison,partial_comparison,status}.json` 11-02 02:02；`completion_audit.json` 11-02 02:19（目录内仅 `normalization.json` 为 11-15 重生成） | 运行区间 11-01 ~ 11-02，记录日期 11-02 成立 |
+| single_da_06 | 2026-11-02（推定） | 文档无日期；注册表阶段 2；outputs 目录迁移后 11-15 整体重生成（`prepare_multivar_metar.log`），无原件时间 | 仅注册表 + 11-02 综合报告覆盖范围为据 |
+| single_da_07 / 08 | 2026-11-02 ✅（2026-12-02 补证） | 无独立文档；原件 `outputs/single_da_07_full82_small_stopped/status.json` 11-02 05:41（stopped_for_model_resize）；`outputs/single_da_08_full82_large/status.json` 11-02 16:11、`preparation.json` 11-02 05:41 | 成立 |
+
+## 迁移清单（旧路径 → 本目录；旧路径留 3 行指引）
+
+| 旧路径 | 新路径（本目录） | 日期依据 |
+|---|---|---|
+| `docs/EXPERIMENT_LOG.md` | `2026-10-26_round1_E1-E4_数据审计与最小管线_原始日志.md` | E |
+| `docs/single_da_00_model_check_crossattn.md` | `2026-10-31_single_da_00_交叉注意力模型检查_运行记录.md` | D |
+| `docs/single_da_01_preflight_smoke.md` | `2026-10-31_single_da_01_预检与Baseline0全年化_运行记录.md` | D |
+| `docs/single_da_02_t2m_dim32_main.md` | `2026-11-01_single_da_02_T2M主实验dim32_运行记录.md` | D |
+| `docs/single_da_04_t2m_controls_ablation_oi.md` | `2026-11-02_single_da_04_NC对照与消融与OI_运行记录.md` | D |
+| `docs/single_da_05_input82_ablation.md` | `2026-11-02_single_da_05_82通道输入消融_运行记录.md` | D |
+| `docs/single_da_06_obs_metar5_prep.md` | `2026-11-02_single_da_06_五变量METAR接入_运行记录.md` | D |
+| `docs/single_da_09_full82_loss_balanced.md` | `2026-11-02_single_da_09_full82误差配权损失_运行记录.md` | D（目录 11-03 02:45；综合报告 11-02） |
+| `docs/cycling_full82_01_small_superseded.md` | `2026-11-02_cycling_full82_01_全状态循环小模型_运行记录.md` | D |
+| `docs/cycling_full82_02_large.md` | `2026-11-02_cycling_full82_02_全状态循环大模型_运行记录.md` | D |
+| `docs/SYNTH_OBS_ROUND1_FINAL.md` | `2026-11-18_合成观测诊断Round1_最终报告.md` | E |
+| `docs/TRADITIONAL_DA_V1_SUMMARY.md` | `2026-11-16_traditional_da_v1_传统DA对比_汇总报告.md` | E |
+| `docs/AIFS_BACKGROUND_REPLACEMENT_FINAL.md` | `2026-11-19_single_da_12_AIFS背景替换线P0-P4_最终报告.md` | E |
+| `outputs/report_single_da_20261102/Single_DA实验分析报告.md`（未跟踪） | `2026-11-02_single_da系列_综合分析报告.md` | E；图片链接已改指原目录 |
+| `outputs/cycling_t2m_01_pilot_4win_5d/Cycling_DA结果分析.md`（未跟踪） | `2026-11-02_cycling_t2m_01_首轮循环结果分析.md` | E；图片链接已改指原目录 |
+| `outputs/step2_synthetic_da/four_arm_summary.md`（未跟踪） | `2026-11-09_合成观测S2_四臂对照结论.md` | D（目录 11-09 00:13） |
+| `outputs/step5_multiscale_spatial/EVAL_BUG_NOTE.md`（未跟踪） | `2026-11-12_single_da_11_step5评估错载事故与修复.md` | E |
+| `outputs/step6_independent_2022/report.md`（未跟踪，人工撰写） | `2026-11-15_single_da_11_S6_2022独立时段确认_报告.md` | D（文件 11-15 14:24；git `2d040bf`） |
+
+新增（非迁移）：`2026-12-02_single_da_12_AIFS单周期同化结果复盘.md`。
+
+## 留在原位、由本索引管理的记录（按类别）
+
+- **脚本固定生成的报告**（改路径会破坏调用方，链接到原位）：`docs/TRADITIONAL_DA_V1.md`（`scripts/traditional_da/make_report.py`）；`outputs/{obs_diagnostics_2021,step2_local_baseline,step3_obs_content,step3_spatial,step4_noise_response,step5_multiscale_spatial,step5_multiscale_spatial_s43}/report.md`；`outputs/cycling_t2m_02_alpha_scaling/scaling_report.md`、`cycling_t2m_0{4,5,6}*/evaluation_report.md`、`cycling_full82_02_large/{pilot,formal}_report.md`；`experiments/aifs-background/p2_paired82/report.md`。
+- **冻结协议 / 契约 / 接口 / 规范**：`docs/P3_PROTOCOL_FREEZE.md`、`docs/BASELINE_PROTOCOL.md`、`docs/FORECAST_INTERFACE.md`、`docs/DATA_AUDIT.md`、`docs/DATA_SPEC.md`、`docs/VARIABLE_MAPPING.md`、`docs/MIGRATION_GUIDE.md`、`docs/NORMS_V2_REPIN_NOTE.md`、`outputs/traditional_da_v1/protocol/`、`configs/forecast/*.json`。
+- **运行目录 README / 工程记录**：`outputs/traditional_da_v1/README.md`、`experiments/aifs-background/P0_NOTES.md`（被 `eval_p2_paired82.py` 与最终报告引用）、`experiments/archesweather-reproduction/{README.md,LOCAL_REPRO_NOTES.md}`（工作区说明，含相对路径；第三方 geoarches 目录内日志不纳入）。
+- **叙事总册**：`docs/EXPERIMENT_REGISTRY.md`（按阶段：动机/做法/结论/产物 + 待办）；**目录索引**：`docs/EXPERIMENTS.md`。
+- **运行产物**：metrics JSON、训练日志、checkpoint、npz、图表、逐时次记录全部留在 `outputs/` 与 `experiments/*/data/`（`.gitignore` 排除整个 `outputs/`）。
+
+## 三份旧总册的处理（2026-12-02）
+
+| 文件 | 原职责 | 处理 |
+|---|---|---|
+| `docs/EXPERIMENT_REGISTRY.md` | 混合：编号注册 + 动机/做法/结论叙事 + 待办状态（按阶段，非按日期） | **保留原位**。它是"为什么做/怎么做/结论"的唯一叙事，不复制到本索引；文首加指向本索引的说明；内部对已迁移文件的引用改为新路径 |
+| `docs/EXPERIMENT_LOG.md` | 单日时间线日志（Round 1，2026-10-26/27），仅一条 | **迁入**本目录（E 日期明确）；旧路径留指引；`IMPLEMENTATION_STATUS.md` / `docs/README.md` / 注册表的引用已更新 |
+| `docs/EXPERIMENTS.md` | 导航：目录新旧名、权重依赖、命名规范 | **保留原位**。与日期索引职责不同（按目录非按日期）；文首加指向本索引的说明；文档列改为新路径 |
+
+## 维护
+
+新增实验时：在本目录新建 `YYYY-MM-DD_<实验ID或主题>_<记录类型>.md`（最低字段见 `AGENTS.md`），然后在**主表顶部**加一行；脚本生成的报告不要搬动，直接链接原位。不要把注册表的叙事复制到这里，也不要在注册表里重复本表的日期行。

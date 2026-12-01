@@ -20,7 +20,7 @@ git clone（代码/文档/配置，~几十 MB）
 |---|---:|---|---|
 | `outputs/forecast_freeze/archesweather_250k_20261031/` | 1.0 GB | **自含**：ckpt+config+norm stats+manifest（sha256 已验证 267641ee…）| 自训模型，DA 契约锚点 |
 | `outputs/single_da_*/`（去掉 backgrounds）| ~2.5 GB | 各实验 best.pt + result.json + 评估报告 | 匹配训练产物（证据链 + 复评能力）|
-| `outputs/step*/ outputs/cycling*/ outputs/synth*/` | ~1 GB | 评估报告、分层裁决、EVAL_BUG_NOTE | 实验证据 |
+| `outputs/step*/ outputs/cycling*/ outputs/synth*/` | ~1 GB | 评估报告、分层裁决（脚本生成，留原位；原 EVAL_BUG_NOTE 与 S6 人工报告已于 2026-12-02 归档到 `docs/experiment_logs/`，随 git 走） | 实验证据 |
 | `outputs/normalization/` | 20 KB | norm_stats_train_2018_2020.json | 训练统计（可重算但必须逐位一致，直接带）|
 | `experiments/archesweather-reproduction/stats/` | ~1 MB | era5_norm_stats_1998_2017*.pt | 同上（freeze 已含快照，双保险）|
 | `experiments/archesweather-reproduction/swanlogs_archive.tar.gz` | 16 MB | ArchesWeather 训练遥测曲线 | 唯一训练过程记录（16M，tar.gz）|

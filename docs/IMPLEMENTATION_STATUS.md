@@ -1,6 +1,6 @@
 # Implementation Status
 
-**更新：2026-11-10**（原 Round-1 快照已被取代；本文件现维护当前能力地图）。
+**更新：2026-12-02**（原 Round-1 快照已被取代；本文件现维护当前能力地图；2026-12-02 按 11-15 复核结果更正 step4/obs_diagnostics 两行并补 AIFS/传统 DA 行）。
 
 ## 当前能力（按数据流）
 
@@ -19,14 +19,16 @@
 | 观测替换诊断（零创新/打乱/注意力关）+ 空间分层 | ✅ 收益全走注意力、位置净贡献 0、集中 <300km 桶 | `outputs/step3_*`（方案 §五/§六） |
 | 脉冲响应探针 | ✅ 稠密区 400km / 稀疏区 1200km 足迹 | `outputs/step3_impulse` |
 | 延长训练预算检查（§四）| ✅ 双臂收回缺口 5%/9.5%，步数非主因 | `outputs/single_da_10_budget_extension` |
-| 噪声剂量-响应（§八扩展①）| ✅ k≈0.95 闭合两臂差距，H2 机制闭合 | `outputs/step4_noise_response` |
-| 预报模型升级（AIFS 质量上限线） | ⬜ 调研完成待实施 | EXPERIMENT_REGISTRY.md 附录 3 |
+| 噪声剂量-响应（§八扩展①）| ✅ 噪声剂量闭合合成→真实差距 67–75%（分片线性交点 k≈0.78–0.83，PCHIP 0.85–0.90；2026-11-15 复核更正，原记 k≈0.95 在任何标准内插下不可复现） | `outputs/step4_noise_response`；注册表 S4 |
+| 预报模型升级（AIFS 质量上限线） | ✅ P0–P4 全链完成（2026-11-19）：P2 1458 配对 T2M 0.4298 vs 0.4414；P3 4 臂 DA 0.3759/0.3761、NC 0.3777/0.3777；2022 DA 0.3490/0.3492（无 NC）；未做 AIFS 循环/预报反馈 | `experiment_logs/2026-11-19_single_da_12_AIFS背景替换线P0-P4_最终报告.md`、`experiment_logs/2026-12-02_single_da_12_AIFS单周期同化结果复盘.md`、`configs/forecast/aifs_single_1_1_6h_contract.json` |
+| 传统 DA 基线（静态 3D-Var / LETKF-pbc） | ✅ 2021/2022 全年：da_11 0.4284 < letkf 0.4391 ≈ var3d 0.4398 < 背景 0.4414；屏蔽露点后神经优势消失 | `experiment_logs/2026-11-16_traditional_da_v1_传统DA对比_汇总报告.md`、`TRADITIONAL_DA_V1.md`、`src/offgrid_da/traditional/` |
 
 ## 实验线索引
 
+- **按日期浏览全部实验记录（2026-12-02 起）**：`experiment_logs/README.md`
 - 实验目录索引（含命名规范、权重依赖）：`EXPERIMENTS.md`
 - 动机/结论叙事（全部实验）：`EXPERIMENT_REGISTRY.md`
-- Round-1 原始日志（2026-10-26/27，历史）：`EXPERIMENT_LOG.md`
+- Round-1 原始日志（2026-10-26/27，历史）：`experiment_logs/2026-10-26_round1_E1-E4_数据审计与最小管线_原始日志.md`
 
 ## 测试
 
@@ -42,9 +44,9 @@
 | 真实观测 DA（seed42/43）| 0.43494/0.43516 K | single_da_09 |
 | 合成观测 DA | 0.42928/0.42969 K | step2_synthetic_da |
 | 合成+局地基线（理想天花板）| 0.41720 K | step2_local_baseline |
-| 创新量噪声占比 | 94.8% | obs_diagnostics_2021 |
+| 创新量噪声占比 | 95.6%（d 占创新量方差；r 5.2%；2026-11-15 更正，原记 94.8% 实为 1−SNR） | obs_diagnostics_2021 |
 | 零创新观测（仅位置）| ≈背景（位置净贡献 0）| step3_obs_content |
 | 收益空间分布 | <300km 桶 −3.1%/−5.6%（占 25.5% 格点）| step3_spatial |
 | 延长训练收回缺口 | real 5% / syn 9.5%（步数非主因）| single_da_10 |
-| 噪声剂量闭合点 | k≈0.95 时合成臂=真实臂水平 | step4_noise_response |
+| 噪声剂量闭合点 | k≈0.78–0.83（线性）/ 0.85–0.90（PCHIP）；原记 k≈0.95 不可复现 | step4_noise_response |
 | 2023 确认 cycling | DA 2.280/2.282 vs free 2.311（−1.3%）| cycling_t2m_06 |

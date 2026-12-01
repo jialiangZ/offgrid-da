@@ -134,15 +134,15 @@ outputs/traditional_da_v1/
 | LETKF-pbc | 0.4391 | -0.53% | 0.4548 | 0.4712 | 31.58 | 1.004467 | 0.5431 | 0.5300 | +0.0024 | [+0.0019, +0.0027] |
 | training-climatology bias | 0.4493 | +1.78% | 0.4577 | 0.4741 | 31.73 | 1.011644 | 0.5597 | 0.5460 | -0.0079 | [-0.0080, -0.0077] |
 
-![surface RMSE 2021](figures/fig1_surface_rmse_2021.png)
+![surface RMSE 2021](../outputs/traditional_da_v1/final/figures/fig1_surface_rmse_2021.png)
 
-![bootstrap 2021](figures/fig3_bootstrap_2021.png)
+![bootstrap 2021](../outputs/traditional_da_v1/final/figures/fig3_bootstrap_2021.png)
 
-![distance 2021](figures/fig2_distance_profile_2021.png)
+![distance 2021](../outputs/traditional_da_v1/final/figures/fig2_distance_profile_2021.png)
 
-![season/region 2021](figures/fig4_season_region_2021.png)
+![season/region 2021](../outputs/traditional_da_v1/final/figures/fig4_season_region_2021.png)
 
-![spread 2021](figures/fig5_spread_error_2021.png)
+![spread 2021](../outputs/traditional_da_v1/final/figures/fig5_spread_error_2021.png)
 
 关键配对差（14 天日块 bootstrap；负值表示前者 T2M 更低/更好）：
 
@@ -182,15 +182,15 @@ outputs/traditional_da_v1/
 | LETKF-pbc | 0.4429 | -0.34% | 0.4536 | 0.4700 | 32.27 | 1.012169 | 0.5557 | 0.5374 | +0.0015 | [+0.0007, +0.0020] |
 | training-climatology bias | 0.4521 | +1.72% | 0.4565 | 0.4728 | 32.15 | 1.017935 | 0.5682 | 0.5511 | -0.0077 | [-0.0078, -0.0075] |
 
-![surface RMSE 2022](figures/fig1_surface_rmse_2022.png)
+![surface RMSE 2022](../outputs/traditional_da_v1/final/figures/fig1_surface_rmse_2022.png)
 
-![bootstrap 2022](figures/fig3_bootstrap_2022.png)
+![bootstrap 2022](../outputs/traditional_da_v1/final/figures/fig3_bootstrap_2022.png)
 
-![distance 2022](figures/fig2_distance_profile_2022.png)
+![distance 2022](../outputs/traditional_da_v1/final/figures/fig2_distance_profile_2022.png)
 
-![season/region 2022](figures/fig4_season_region_2022.png)
+![season/region 2022](../outputs/traditional_da_v1/final/figures/fig4_season_region_2022.png)
 
-![spread 2022](figures/fig5_spread_error_2022.png)
+![spread 2022](../outputs/traditional_da_v1/final/figures/fig5_spread_error_2022.png)
 
 关键配对差（14 天日块 bootstrap；负值表示前者 T2M 更低/更好）：
 

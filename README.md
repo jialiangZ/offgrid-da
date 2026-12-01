@@ -5,13 +5,14 @@ Background-Aware Off-Grid Observation Assimilation with WeatherBench 2
 
 Residual single-cycle DA: `analysis = background + Δθ(background, off-grid observations)`.
 
-## Status (2026-11-13, pre-migration snapshot)
+## Status (2026-12-02 更新；原为 2026-11-13 快照)
 
-- ✅ Round 1 合成观测诊断收官（H1 结构 + H2 噪声剂量 k≈0.95 闭合）：`docs/SYNTH_OBS_ROUND1_FINAL.md`
+- ✅ Round 1 合成观测诊断收官：`docs/experiment_logs/2026-11-18_合成观测诊断Round1_最终报告.md`（注：README 原记"k≈0.95 闭合"已由该报告 2026-11-15 更正为 k≈0.78–0.83）
 - ✅ 结构实验 single_da_11 双种子闭环：近场增益兑现率 57%→96–100%
-- ⚠️ AIFS-1.1 背景替换线 P2 修正（2026-11-15）：原 0.3513 为权重规约伪影（×0.798）；配对口径 T2M 0.433 vs Arches 0.446（−2.9%），81/82 通道 AIFS 胜（风/气压 −15~17%），全年终章待出
-- ⏳ P3（AIFS 背景 DA 匹配训练）已解锁待启动；2021 全年数据抽取暂停于 58%
-- 叙事总册：`docs/EXPERIMENT_REGISTRY.md`（阶段 0–5）｜迁移：`docs/MIGRATION_GUIDE.md`
+- ✅ AIFS 背景替换线 **P0–P4 全链完成（2026-11-19）**：P2 全年终章 1458 配对时次 T2M 0.4298 vs Arches 0.4414（ratio 0.974，81/82 通道 AIFS 胜）；P3 formal 4 臂（DA/NC × s42/s43）完成，DA 0.3759/0.3761、NC 0.3777/0.3777（2021，1460 周期），观测边际 DA−NC 0.0018 K；2022 独立确认（仅 00Z/365，无 NC）DA 0.3490/0.3492。原记"2021 抽取暂停于 58%"已过时（抽取 2026-11-15 完成）。最终报告 `docs/experiment_logs/2026-11-19_single_da_12_AIFS背景替换线P0-P4_最终报告.md`；逐项核验 `docs/experiment_logs/2026-12-02_single_da_12_AIFS单周期同化结果复盘.md`
+- ✅ 传统 DA 对比 traditional_da_v1 完成（2026-11-16）：`docs/experiment_logs/2026-11-16_traditional_da_v1_传统DA对比_汇总报告.md`
+- ⏳ 未做：AIFS 版分析场写回预报/循环、da_12 的 2022 NC 评估、AIFS × da_11 交叉（见注册表待办）
+- 按日期浏览全部实验：`docs/experiment_logs/README.md`｜叙事总册：`docs/EXPERIMENT_REGISTRY.md`｜迁移：`docs/MIGRATION_GUIDE.md`｜仓库规则：`AGENTS.md`
 
 ## Setup
 

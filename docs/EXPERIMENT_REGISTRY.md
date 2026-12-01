@@ -4,9 +4,11 @@
 评估基准统一说明：除特别标注外，单周期实验的评价为 2021 验证年（1460 个 6h 周期）、
 面积加权（cos 纬度）、对 ERA5 参考场（非无误差真值）。
 
+> **按日期浏览**（2026-12-02 起）：`experiment_logs/README.md` 是全部实验记录的日期倒序索引（含状态、一句话结论与证据链接）。本表保持"动机/做法/结论/产物"的叙事职责，不重复日期行；实验日志与人工报告统一归档在 `experiment_logs/`。
+
 ---
 
-## 阶段 0：数据审计与基线（2026-10-26/27，Round 1，EXPERIMENT_LOG.md E1–E4）
+## 阶段 0：数据审计与基线（2026-10-26/27，Round 1，原始日志 `experiment_logs/2026-10-26_round1_E1-E4_数据审计与最小管线_原始日志.md`）
 
 ### E1 数据审计（Phase 0）
 - **动机**：三个在线数据源（WB2 Pangu 存档、ERA5 1.5° zarr、METAR parquet）入库前必须核实
@@ -40,20 +42,20 @@
   （bf16 + 梯度检查点 + AdamW foreach=False）；PyTorch 2.5.1+cu124 隔离环境。
 - **产物**：experiments/archesweather-reproduction/（scripts/、data/、stats/）。
 
-### F2 归一化统计（24h 与 6h 两版）
+### F2 归一化统计（24h 与 6h 两版，2026-10-27）
 - **动机**：Δ 归一化损失需要训练期逐通道 6h 增量统计（本地重算，而非 Pangu 默认）。
 - **产物**：stats/era5_norm_stats_1998_2017{,_lead6h}.pt。
 
-### F3 主训练 0→150k（2 卡，monitor 自动等 GPU）
+### F3 主训练 0→150k（2 卡，monitor 自动等 GPU；启动 2026-10-28 03:23，遥测 run-20261028_032338）
 - **结论**：四卡短诊断通过（损失有限）后启动；存 50k/100k/150k。
 - **产物**：logs/run_20y/。
 
-### F4 续训 150k→250k（checkpoint 手术：重置调度器）
+### F4 续训 150k→250k（checkpoint 手术：重置调度器；启动 2026-10-30 07:42，遥测 run-20261030_074252）
 - **动机**：主训练中断后续跑；沿用 prepare_continuation 的优化器/调度器手术模式。
 - **结论**：完成论文配方主体（含 recent-data 微调，125k 步起切换 2007–2017）。
 - **产物**：modelstore/archesweather-m-20y-6h-seed0-continue150k/。
 
-### F5 预报冻结（Forecast Contract）
+### F5 预报冻结（Forecast Contract，2026-10-31；清单 created_utc 2026-10-30T16:03Z）
 - **动机**：DA 管线需要一个不可变、可溯源的预报模型锚点。
 - **做法**：checkpoint/config/norm stats 全部 sha256 钉死，代码快照存档。
 - **产物**：outputs/forecast_freeze/archesweather_250k_20261031/、
@@ -66,7 +68,7 @@
   ③与 DA 管线的真正价值是同网格全 82 通道 + 任意起报（Pangu 存档只有 11 变量、00/12Z）。
 - **产物**：geoarches/evalstore/wb2_10day_2020_{100k,v2,250k}/。
 
-### F7 250k→300k + AR 微调 300k→320k（11-03~04）
+### F7 250k→300k + AR 微调 300k→320k（启动 2026-11-03 17:07 / 23:44，遥测 run-20261103_170736 / run-20261103_234447）
 <!-- F7 原文见 git 历史；以下为 2026-11-11 补充的 10-day 复评结果 -->
 
 **320k 10-day 复评**（`geoarches/evalstore/wb2_10day_2020_320k/`，2020 年 731 init
@@ -154,7 +156,7 @@
 ## 阶段 4：观测诊断实验（合成观测方案，2026-11-08~11，首轮收官）
 
 > 收官总结（§一–§八 逐节对照 + 最终归因 + 交付核对）：
-> **`SYNTH_OBS_ROUND1_FINAL.md`**。以下为各实验详情。
+> **`experiment_logs/2026-11-18_合成观测诊断Round1_最终报告.md`**（原 SYNTH_OBS_ROUND1_FINAL.md）。以下为各实验详情。
 
 ### S1 第一步：观测修正信号直接检查
 - **动机**：区分 H1（网络不会用观测）vs H2（观测与参考场不一致限制收益），
@@ -184,7 +186,7 @@
   **H2 成立**（完美观测收益×1.9）；**H1 成立且为主**（同完美观测下神经 DA 只有局地法一半）；
   网络长处在跨变量/非线性（风场反超局地）；神经 DA 兑现局地基线收益 26%（真实）/50%（合成）；观测边际（DA−NC）≈−0.8pp，占真实总收益约 55%（2026-11-15 补录 NC 臂）。
   附带发现：MSLP 高海拔站归算误差是巨大噪声源。
-- **产物**：outputs/step2_synthetic_da/（four_arm_summary.md）、outputs/step2_local_baseline/、
+- **产物**：outputs/step2_synthetic_da/（人工结论已归档 `experiment_logs/2026-11-09_合成观测S2_四臂对照结论.md`，原 four_arm_summary.md）、outputs/step2_local_baseline/、
   scripts/{step2_local_baseline.py,train_step2_synthetic.py,run_step2_formal.sh}。
 
 ### S3 第三步：观测内容利用诊断 + 脉冲响应（2026-11-10，完成）
@@ -285,7 +287,7 @@
 - **实现语义教训**：topk 永远选最近 k 站，radius 只是准入掩码——radius_schedule
   在稠密区无效，本实验实测的是"邻居数调度"；真正的桥接需环形采样（两级邻域，
   下一个假设）。另发现并修复评估错载 bug（load_state_dict 不含非参数超参，
-  见 step5/EVAL_BUG_NOTE.md；长期修复：checkpoint 内嵌运行时超参+评估锚点自检）。
+  见 `experiment_logs/2026-11-12_single_da_11_step5评估错载事故与修复.md`（原 step5/EVAL_BUG_NOTE.md）；长期修复：checkpoint 内嵌运行时超参+评估锚点自检）。
 - **结论**：**近场增益幅度不足是结构可修复的**（一次调度改动兑现 96%）；
   中距离桥接是剩余的结构缺口；H1 的结构维度进一步收窄。
 - **产物**：outputs/single_da_11_multiscale/、outputs/step5_multiscale_spatial/、
@@ -371,7 +373,7 @@
 - **产物**：`outputs/step6_independent_2022_da12/`、`outputs/step6_anchor_recheck_da12_line/`。
 
 ### P4 收官（2026-11-19）
-- 收官报告：`docs/AIFS_BACKGROUND_REPLACEMENT_FINAL.md`（含预注册判读对照 +
+- 收官报告：`experiment_logs/2026-11-19_single_da_12_AIFS背景替换线P0-P4_最终报告.md`（含预注册判读对照 +
   诚实披露清单）；契约冻结：`configs/forecast/aifs_single_1_1_6h_contract.json`
   （ckpt `6acedcd2…` / manifest `ac9738c3…` / normalization `2c434e65…`）。
 
@@ -401,7 +403,8 @@
   PARTIAL 带，81/82 通道胜；P3 由用户放行）。
 - ~~P3 资产就绪（`9a2f5a6`）~~：**P0–P4 全链完成（2026-11-19）**——formal 4 臂 +
   2022 独立确认 + 收官报告 + 契约冻结，见阶段 5 与
-  `docs/AIFS_BACKGROUND_REPLACEMENT_FINAL.md`。
+  `experiment_logs/2026-11-19_single_da_12_AIFS背景替换线P0-P4_最终报告.md`；2026-12-02 逐项核验见
+  `experiment_logs/2026-12-02_single_da_12_AIFS单周期同化结果复盘.md`。
 - 结构线备选：环形邻域（两级 token）v2 设计——中距离桥接的下一个假设（暂不启动）；
   AIFS 背景下的 da_11 交叉（更强背景 + 结构桥接）是 P3 结果指向的新假设，待立项。
 - 二维噪声×背景收缩曲面：~~待 P3 后~~ 可立项（AIFS 背景一端数据已备）。
