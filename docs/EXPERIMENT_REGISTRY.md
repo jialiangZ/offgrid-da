@@ -395,6 +395,11 @@
   两口径并列。2021 仅 00Z 的 Δ（0.00242）大于四相位 0.00176，分母不同不可相减，相位依赖为假设。
 - **产物**：`outputs/step7_nc_gain_da12/`；代码 `scripts/{eval_independent_2022_da12, summarize_nc_gain_da12,
   smoke_nc_gain_da12}.py`、`tests/test_nc_gain_da12_eval.py`。
+- **82 通道补充（同日，纯后处理）**：`experiment_logs/2026-12-02_step7补充_82通道观测收益_结果报告.md`——
+  76/82 通道 G>0（72 两种子同正）；位势/温度/u 风 13 层全改善；退化仅限 50–100 hPa 的 v@50、w@50、w@100
+  （≤0.04%），无延伸到对流层的连续退化；2021 同号 77/82。口径提示：历史 `physical_rmse_by_channel` 非 T2M
+  通道用 da_09 `physical_std` 换算（与 da_12 归一化尺度偏差 ≤ 9.6%），T2M 与主结论不受影响。
+  产物 `outputs/step7_nc_gain_da12/channels82/`。
 - **下一步**（按计划 §4）：近站独立验证或露点输入消融；预报价值需另立项 +6 h 起报匹配实验。
 
 ### 留出站实测验证 + 露点屏蔽消融 step8_heldout_station_td_mask_da12（2026-12-02，完成）
