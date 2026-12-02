@@ -1,0 +1,663 @@
+{
+  "purpose": "training-archive ERA5 shards 1998-2020 (migration rebuild)",
+  "variables": [
+    "10m_u_component_of_wind",
+    "10m_v_component_of_wind",
+    "2m_temperature",
+    "mean_sea_level_pressure",
+    "geopotential",
+    "u_component_of_wind",
+    "v_component_of_wind",
+    "temperature",
+    "specific_humidity",
+    "vertical_velocity"
+  ],
+  "grid": "WB2 conservative 1.5 degrees",
+  "shards": [
+    {
+      "year": 1998,
+      "hour": 0,
+      "status": "downloaded_verified",
+      "bytes": 3476696559,
+      "source": "gs://weatherbench2/datasets/era5/1959-2022-6h-240x121_equiangular_with_poles_conservative.zarr"
+    },
+    {
+      "year": 1998,
+      "hour": 6,
+      "status": "downloaded_verified",
+      "bytes": 3476696559,
+      "source": "gs://weatherbench2/datasets/era5/1959-2022-6h-240x121_equiangular_with_poles_conservative.zarr"
+    },
+    {
+      "year": 1998,
+      "hour": 12,
+      "status": "downloaded_verified",
+      "bytes": 3476696559,
+      "source": "gs://weatherbench2/datasets/era5/1959-2022-6h-240x121_equiangular_with_poles_conservative.zarr"
+    },
+    {
+      "year": 1998,
+      "hour": 18,
+      "status": "downloaded_verified",
+      "bytes": 3476696559,
+      "source": "gs://weatherbench2/datasets/era5/1959-2022-6h-240x121_equiangular_with_poles_conservative.zarr"
+    },
+    {
+      "year": 1999,
+      "hour": 0,
+      "status": "downloaded_verified",
+      "bytes": 3476696559,
+      "source": "gs://weatherbench2/datasets/era5/1959-2022-6h-240x121_equiangular_with_poles_conservative.zarr"
+    },
+    {
+      "year": 1999,
+      "hour": 6,
+      "status": "downloaded_verified",
+      "bytes": 3476696559,
+      "source": "gs://weatherbench2/datasets/era5/1959-2022-6h-240x121_equiangular_with_poles_conservative.zarr"
+    },
+    {
+      "year": 1999,
+      "hour": 12,
+      "status": "downloaded_verified",
+      "bytes": 3476696559,
+      "source": "gs://weatherbench2/datasets/era5/1959-2022-6h-240x121_equiangular_with_poles_conservative.zarr"
+    },
+    {
+      "year": 1999,
+      "hour": 18,
+      "status": "downloaded_verified",
+      "bytes": 3476696559,
+      "source": "gs://weatherbench2/datasets/era5/1959-2022-6h-240x121_equiangular_with_poles_conservative.zarr"
+    },
+    {
+      "year": 2000,
+      "hour": 0,
+      "status": "downloaded_verified",
+      "bytes": 3486221687,
+      "source": "gs://weatherbench2/datasets/era5/1959-2022-6h-240x121_equiangular_with_poles_conservative.zarr"
+    },
+    {
+      "year": 2000,
+      "hour": 6,
+      "status": "downloaded_verified",
+      "bytes": 3486221687,
+      "source": "gs://weatherbench2/datasets/era5/1959-2022-6h-240x121_equiangular_with_poles_conservative.zarr"
+    },
+    {
+      "year": 2000,
+      "hour": 12,
+      "status": "downloaded_verified",
+      "bytes": 3486221687,
+      "source": "gs://weatherbench2/datasets/era5/1959-2022-6h-240x121_equiangular_with_poles_conservative.zarr"
+    },
+    {
+      "year": 2000,
+      "hour": 18,
+      "status": "downloaded_verified",
+      "bytes": 3486221687,
+      "source": "gs://weatherbench2/datasets/era5/1959-2022-6h-240x121_equiangular_with_poles_conservative.zarr"
+    },
+    {
+      "year": 2001,
+      "hour": 0,
+      "status": "downloaded_verified",
+      "bytes": 3476696559,
+      "source": "gs://weatherbench2/datasets/era5/1959-2022-6h-240x121_equiangular_with_poles_conservative.zarr"
+    },
+    {
+      "year": 2001,
+      "hour": 6,
+      "status": "downloaded_verified",
+      "bytes": 3476696559,
+      "source": "gs://weatherbench2/datasets/era5/1959-2022-6h-240x121_equiangular_with_poles_conservative.zarr"
+    },
+    {
+      "year": 2001,
+      "hour": 12,
+      "status": "downloaded_verified",
+      "bytes": 3476696559,
+      "source": "gs://weatherbench2/datasets/era5/1959-2022-6h-240x121_equiangular_with_poles_conservative.zarr"
+    },
+    {
+      "year": 2001,
+      "hour": 18,
+      "status": "downloaded_verified",
+      "bytes": 3476696559,
+      "source": "gs://weatherbench2/datasets/era5/1959-2022-6h-240x121_equiangular_with_poles_conservative.zarr"
+    },
+    {
+      "year": 2002,
+      "hour": 0,
+      "status": "downloaded_verified",
+      "bytes": 3476696559,
+      "source": "gs://weatherbench2/datasets/era5/1959-2022-6h-240x121_equiangular_with_poles_conservative.zarr"
+    },
+    {
+      "year": 2002,
+      "hour": 6,
+      "status": "downloaded_verified",
+      "bytes": 3476696559,
+      "source": "gs://weatherbench2/datasets/era5/1959-2022-6h-240x121_equiangular_with_poles_conservative.zarr"
+    },
+    {
+      "year": 2002,
+      "hour": 12,
+      "status": "downloaded_verified",
+      "bytes": 3476696559,
+      "source": "gs://weatherbench2/datasets/era5/1959-2022-6h-240x121_equiangular_with_poles_conservative.zarr"
+    },
+    {
+      "year": 2002,
+      "hour": 18,
+      "status": "downloaded_verified",
+      "bytes": 3476696559,
+      "source": "gs://weatherbench2/datasets/era5/1959-2022-6h-240x121_equiangular_with_poles_conservative.zarr"
+    },
+    {
+      "year": 2003,
+      "hour": 0,
+      "status": "downloaded_verified",
+      "bytes": 3476696559,
+      "source": "gs://weatherbench2/datasets/era5/1959-2022-6h-240x121_equiangular_with_poles_conservative.zarr"
+    },
+    {
+      "year": 2003,
+      "hour": 6,
+      "status": "downloaded_verified",
+      "bytes": 3476696559,
+      "source": "gs://weatherbench2/datasets/era5/1959-2022-6h-240x121_equiangular_with_poles_conservative.zarr"
+    },
+    {
+      "year": 2003,
+      "hour": 12,
+      "status": "downloaded_verified",
+      "bytes": 3476696559,
+      "source": "gs://weatherbench2/datasets/era5/1959-2022-6h-240x121_equiangular_with_poles_conservative.zarr"
+    },
+    {
+      "year": 2003,
+      "hour": 18,
+      "status": "downloaded_verified",
+      "bytes": 3476696559,
+      "source": "gs://weatherbench2/datasets/era5/1959-2022-6h-240x121_equiangular_with_poles_conservative.zarr"
+    },
+    {
+      "year": 2004,
+      "hour": 0,
+      "status": "downloaded_verified",
+      "bytes": 3486221687,
+      "source": "gs://weatherbench2/datasets/era5/1959-2022-6h-240x121_equiangular_with_poles_conservative.zarr"
+    },
+    {
+      "year": 2004,
+      "hour": 6,
+      "status": "downloaded_verified",
+      "bytes": 3486221687,
+      "source": "gs://weatherbench2/datasets/era5/1959-2022-6h-240x121_equiangular_with_poles_conservative.zarr"
+    },
+    {
+      "year": 2004,
+      "hour": 12,
+      "status": "downloaded_verified",
+      "bytes": 3486221687,
+      "source": "gs://weatherbench2/datasets/era5/1959-2022-6h-240x121_equiangular_with_poles_conservative.zarr"
+    },
+    {
+      "year": 2004,
+      "hour": 18,
+      "status": "downloaded_verified",
+      "bytes": 3486221687,
+      "source": "gs://weatherbench2/datasets/era5/1959-2022-6h-240x121_equiangular_with_poles_conservative.zarr"
+    },
+    {
+      "year": 2005,
+      "hour": 0,
+      "status": "downloaded_verified",
+      "bytes": 3476696559,
+      "source": "gs://weatherbench2/datasets/era5/1959-2022-6h-240x121_equiangular_with_poles_conservative.zarr"
+    },
+    {
+      "year": 2005,
+      "hour": 6,
+      "status": "downloaded_verified",
+      "bytes": 3476696559,
+      "source": "gs://weatherbench2/datasets/era5/1959-2022-6h-240x121_equiangular_with_poles_conservative.zarr"
+    },
+    {
+      "year": 2005,
+      "hour": 12,
+      "status": "downloaded_verified",
+      "bytes": 3476696559,
+      "source": "gs://weatherbench2/datasets/era5/1959-2022-6h-240x121_equiangular_with_poles_conservative.zarr"
+    },
+    {
+      "year": 2005,
+      "hour": 18,
+      "status": "downloaded_verified",
+      "bytes": 3476696559,
+      "source": "gs://weatherbench2/datasets/era5/1959-2022-6h-240x121_equiangular_with_poles_conservative.zarr"
+    },
+    {
+      "year": 2006,
+      "hour": 0,
+      "status": "downloaded_verified",
+      "bytes": 3476696559,
+      "source": "gs://weatherbench2/datasets/era5/1959-2022-6h-240x121_equiangular_with_poles_conservative.zarr"
+    },
+    {
+      "year": 2006,
+      "hour": 6,
+      "status": "downloaded_verified",
+      "bytes": 3476696559,
+      "source": "gs://weatherbench2/datasets/era5/1959-2022-6h-240x121_equiangular_with_poles_conservative.zarr"
+    },
+    {
+      "year": 2006,
+      "hour": 12,
+      "status": "downloaded_verified",
+      "bytes": 3476696559,
+      "source": "gs://weatherbench2/datasets/era5/1959-2022-6h-240x121_equiangular_with_poles_conservative.zarr"
+    },
+    {
+      "year": 2006,
+      "hour": 18,
+      "status": "downloaded_verified",
+      "bytes": 3476696559,
+      "source": "gs://weatherbench2/datasets/era5/1959-2022-6h-240x121_equiangular_with_poles_conservative.zarr"
+    },
+    {
+      "year": 2007,
+      "hour": 0,
+      "status": "downloaded_verified",
+      "bytes": 3476696559,
+      "source": "gs://weatherbench2/datasets/era5/1959-2022-6h-240x121_equiangular_with_poles_conservative.zarr"
+    },
+    {
+      "year": 2007,
+      "hour": 6,
+      "status": "downloaded_verified",
+      "bytes": 3476696559,
+      "source": "gs://weatherbench2/datasets/era5/1959-2022-6h-240x121_equiangular_with_poles_conservative.zarr"
+    },
+    {
+      "year": 2007,
+      "hour": 12,
+      "status": "downloaded_verified",
+      "bytes": 3476696559,
+      "source": "gs://weatherbench2/datasets/era5/1959-2022-6h-240x121_equiangular_with_poles_conservative.zarr"
+    },
+    {
+      "year": 2007,
+      "hour": 18,
+      "status": "downloaded_verified",
+      "bytes": 3476696559,
+      "source": "gs://weatherbench2/datasets/era5/1959-2022-6h-240x121_equiangular_with_poles_conservative.zarr"
+    },
+    {
+      "year": 2008,
+      "hour": 0,
+      "status": "downloaded_verified",
+      "bytes": 3486221687,
+      "source": "gs://weatherbench2/datasets/era5/1959-2022-6h-240x121_equiangular_with_poles_conservative.zarr"
+    },
+    {
+      "year": 2008,
+      "hour": 6,
+      "status": "downloaded_verified",
+      "bytes": 3486221687,
+      "source": "gs://weatherbench2/datasets/era5/1959-2022-6h-240x121_equiangular_with_poles_conservative.zarr"
+    },
+    {
+      "year": 2008,
+      "hour": 12,
+      "status": "downloaded_verified",
+      "bytes": 3486221687,
+      "source": "gs://weatherbench2/datasets/era5/1959-2022-6h-240x121_equiangular_with_poles_conservative.zarr"
+    },
+    {
+      "year": 2008,
+      "hour": 18,
+      "status": "downloaded_verified",
+      "bytes": 3486221687,
+      "source": "gs://weatherbench2/datasets/era5/1959-2022-6h-240x121_equiangular_with_poles_conservative.zarr"
+    },
+    {
+      "year": 2009,
+      "hour": 0,
+      "status": "downloaded_verified",
+      "bytes": 3476696559,
+      "source": "gs://weatherbench2/datasets/era5/1959-2022-6h-240x121_equiangular_with_poles_conservative.zarr"
+    },
+    {
+      "year": 2009,
+      "hour": 6,
+      "status": "downloaded_verified",
+      "bytes": 3476696559,
+      "source": "gs://weatherbench2/datasets/era5/1959-2022-6h-240x121_equiangular_with_poles_conservative.zarr"
+    },
+    {
+      "year": 2009,
+      "hour": 12,
+      "status": "downloaded_verified",
+      "bytes": 3476696559,
+      "source": "gs://weatherbench2/datasets/era5/1959-2022-6h-240x121_equiangular_with_poles_conservative.zarr"
+    },
+    {
+      "year": 2009,
+      "hour": 18,
+      "status": "downloaded_verified",
+      "bytes": 3476696559,
+      "source": "gs://weatherbench2/datasets/era5/1959-2022-6h-240x121_equiangular_with_poles_conservative.zarr"
+    },
+    {
+      "year": 2010,
+      "hour": 0,
+      "status": "downloaded_verified",
+      "bytes": 3476696559,
+      "source": "gs://weatherbench2/datasets/era5/1959-2022-6h-240x121_equiangular_with_poles_conservative.zarr"
+    },
+    {
+      "year": 2010,
+      "hour": 6,
+      "status": "downloaded_verified",
+      "bytes": 3476696559,
+      "source": "gs://weatherbench2/datasets/era5/1959-2022-6h-240x121_equiangular_with_poles_conservative.zarr"
+    },
+    {
+      "year": 2010,
+      "hour": 12,
+      "status": "downloaded_verified",
+      "bytes": 3476696559,
+      "source": "gs://weatherbench2/datasets/era5/1959-2022-6h-240x121_equiangular_with_poles_conservative.zarr"
+    },
+    {
+      "year": 2010,
+      "hour": 18,
+      "status": "downloaded_verified",
+      "bytes": 3476696559,
+      "source": "gs://weatherbench2/datasets/era5/1959-2022-6h-240x121_equiangular_with_poles_conservative.zarr"
+    },
+    {
+      "year": 2011,
+      "hour": 0,
+      "status": "downloaded_verified",
+      "bytes": 3476696559,
+      "source": "gs://weatherbench2/datasets/era5/1959-2022-6h-240x121_equiangular_with_poles_conservative.zarr"
+    },
+    {
+      "year": 2011,
+      "hour": 6,
+      "status": "downloaded_verified",
+      "bytes": 3476696559,
+      "source": "gs://weatherbench2/datasets/era5/1959-2022-6h-240x121_equiangular_with_poles_conservative.zarr"
+    },
+    {
+      "year": 2011,
+      "hour": 12,
+      "status": "downloaded_verified",
+      "bytes": 3476696559,
+      "source": "gs://weatherbench2/datasets/era5/1959-2022-6h-240x121_equiangular_with_poles_conservative.zarr"
+    },
+    {
+      "year": 2011,
+      "hour": 18,
+      "status": "downloaded_verified",
+      "bytes": 3476696559,
+      "source": "gs://weatherbench2/datasets/era5/1959-2022-6h-240x121_equiangular_with_poles_conservative.zarr"
+    },
+    {
+      "year": 2012,
+      "hour": 0,
+      "status": "downloaded_verified",
+      "bytes": 3486221687,
+      "source": "gs://weatherbench2/datasets/era5/1959-2022-6h-240x121_equiangular_with_poles_conservative.zarr"
+    },
+    {
+      "year": 2012,
+      "hour": 6,
+      "status": "downloaded_verified",
+      "bytes": 3486221687,
+      "source": "gs://weatherbench2/datasets/era5/1959-2022-6h-240x121_equiangular_with_poles_conservative.zarr"
+    },
+    {
+      "year": 2012,
+      "hour": 12,
+      "status": "downloaded_verified",
+      "bytes": 3486221687,
+      "source": "gs://weatherbench2/datasets/era5/1959-2022-6h-240x121_equiangular_with_poles_conservative.zarr"
+    },
+    {
+      "year": 2012,
+      "hour": 18,
+      "status": "downloaded_verified",
+      "bytes": 3486221687,
+      "source": "gs://weatherbench2/datasets/era5/1959-2022-6h-240x121_equiangular_with_poles_conservative.zarr"
+    },
+    {
+      "year": 2013,
+      "hour": 0,
+      "status": "downloaded_verified",
+      "bytes": 3476696559,
+      "source": "gs://weatherbench2/datasets/era5/1959-2022-6h-240x121_equiangular_with_poles_conservative.zarr"
+    },
+    {
+      "year": 2013,
+      "hour": 6,
+      "status": "downloaded_verified",
+      "bytes": 3476696559,
+      "source": "gs://weatherbench2/datasets/era5/1959-2022-6h-240x121_equiangular_with_poles_conservative.zarr"
+    },
+    {
+      "year": 2013,
+      "hour": 12,
+      "status": "downloaded_verified",
+      "bytes": 3476696559,
+      "source": "gs://weatherbench2/datasets/era5/1959-2022-6h-240x121_equiangular_with_poles_conservative.zarr"
+    },
+    {
+      "year": 2013,
+      "hour": 18,
+      "status": "downloaded_verified",
+      "bytes": 3476696559,
+      "source": "gs://weatherbench2/datasets/era5/1959-2022-6h-240x121_equiangular_with_poles_conservative.zarr"
+    },
+    {
+      "year": 2014,
+      "hour": 0,
+      "status": "downloaded_verified",
+      "bytes": 3476696559,
+      "source": "gs://weatherbench2/datasets/era5/1959-2022-6h-240x121_equiangular_with_poles_conservative.zarr"
+    },
+    {
+      "year": 2014,
+      "hour": 6,
+      "status": "downloaded_verified",
+      "bytes": 3476696559,
+      "source": "gs://weatherbench2/datasets/era5/1959-2022-6h-240x121_equiangular_with_poles_conservative.zarr"
+    },
+    {
+      "year": 2014,
+      "hour": 12,
+      "status": "downloaded_verified",
+      "bytes": 3476696559,
+      "source": "gs://weatherbench2/datasets/era5/1959-2022-6h-240x121_equiangular_with_poles_conservative.zarr"
+    },
+    {
+      "year": 2014,
+      "hour": 18,
+      "status": "downloaded_verified",
+      "bytes": 3476696559,
+      "source": "gs://weatherbench2/datasets/era5/1959-2022-6h-240x121_equiangular_with_poles_conservative.zarr"
+    },
+    {
+      "year": 2015,
+      "hour": 0,
+      "status": "downloaded_verified",
+      "bytes": 3476696559,
+      "source": "gs://weatherbench2/datasets/era5/1959-2022-6h-240x121_equiangular_with_poles_conservative.zarr"
+    },
+    {
+      "year": 2015,
+      "hour": 6,
+      "status": "downloaded_verified",
+      "bytes": 3476696559,
+      "source": "gs://weatherbench2/datasets/era5/1959-2022-6h-240x121_equiangular_with_poles_conservative.zarr"
+    },
+    {
+      "year": 2015,
+      "hour": 12,
+      "status": "downloaded_verified",
+      "bytes": 3476696559,
+      "source": "gs://weatherbench2/datasets/era5/1959-2022-6h-240x121_equiangular_with_poles_conservative.zarr"
+    },
+    {
+      "year": 2015,
+      "hour": 18,
+      "status": "downloaded_verified",
+      "bytes": 3476696559,
+      "source": "gs://weatherbench2/datasets/era5/1959-2022-6h-240x121_equiangular_with_poles_conservative.zarr"
+    },
+    {
+      "year": 2016,
+      "hour": 0,
+      "status": "downloaded_verified",
+      "bytes": 3486221687,
+      "source": "gs://weatherbench2/datasets/era5/1959-2022-6h-240x121_equiangular_with_poles_conservative.zarr"
+    },
+    {
+      "year": 2016,
+      "hour": 6,
+      "status": "downloaded_verified",
+      "bytes": 3486221687,
+      "source": "gs://weatherbench2/datasets/era5/1959-2022-6h-240x121_equiangular_with_poles_conservative.zarr"
+    },
+    {
+      "year": 2016,
+      "hour": 12,
+      "status": "downloaded_verified",
+      "bytes": 3486221687,
+      "source": "gs://weatherbench2/datasets/era5/1959-2022-6h-240x121_equiangular_with_poles_conservative.zarr"
+    },
+    {
+      "year": 2016,
+      "hour": 18,
+      "status": "downloaded_verified",
+      "bytes": 3486221687,
+      "source": "gs://weatherbench2/datasets/era5/1959-2022-6h-240x121_equiangular_with_poles_conservative.zarr"
+    },
+    {
+      "year": 2017,
+      "hour": 0,
+      "status": "downloaded_verified",
+      "bytes": 3476696559,
+      "source": "gs://weatherbench2/datasets/era5/1959-2022-6h-240x121_equiangular_with_poles_conservative.zarr"
+    },
+    {
+      "year": 2017,
+      "hour": 6,
+      "status": "downloaded_verified",
+      "bytes": 3476696559,
+      "source": "gs://weatherbench2/datasets/era5/1959-2022-6h-240x121_equiangular_with_poles_conservative.zarr"
+    },
+    {
+      "year": 2017,
+      "hour": 12,
+      "status": "downloaded_verified",
+      "bytes": 3476696559,
+      "source": "gs://weatherbench2/datasets/era5/1959-2022-6h-240x121_equiangular_with_poles_conservative.zarr"
+    },
+    {
+      "year": 2017,
+      "hour": 18,
+      "status": "downloaded_verified",
+      "bytes": 3476696559,
+      "source": "gs://weatherbench2/datasets/era5/1959-2022-6h-240x121_equiangular_with_poles_conservative.zarr"
+    },
+    {
+      "year": 2018,
+      "hour": 0,
+      "status": "downloaded_verified",
+      "bytes": 3476696559,
+      "source": "gs://weatherbench2/datasets/era5/1959-2022-6h-240x121_equiangular_with_poles_conservative.zarr"
+    },
+    {
+      "year": 2018,
+      "hour": 6,
+      "status": "downloaded_verified",
+      "bytes": 3476696559,
+      "source": "gs://weatherbench2/datasets/era5/1959-2022-6h-240x121_equiangular_with_poles_conservative.zarr"
+    },
+    {
+      "year": 2018,
+      "hour": 12,
+      "status": "downloaded_verified",
+      "bytes": 3476696559,
+      "source": "gs://weatherbench2/datasets/era5/1959-2022-6h-240x121_equiangular_with_poles_conservative.zarr"
+    },
+    {
+      "year": 2018,
+      "hour": 18,
+      "status": "downloaded_verified",
+      "bytes": 3476696559,
+      "source": "gs://weatherbench2/datasets/era5/1959-2022-6h-240x121_equiangular_with_poles_conservative.zarr"
+    },
+    {
+      "year": 2019,
+      "hour": 0,
+      "status": "downloaded_verified",
+      "bytes": 3476696559,
+      "source": "gs://weatherbench2/datasets/era5/1959-2022-6h-240x121_equiangular_with_poles_conservative.zarr"
+    },
+    {
+      "year": 2019,
+      "hour": 6,
+      "status": "downloaded_verified",
+      "bytes": 3476696559,
+      "source": "gs://weatherbench2/datasets/era5/1959-2022-6h-240x121_equiangular_with_poles_conservative.zarr"
+    },
+    {
+      "year": 2019,
+      "hour": 12,
+      "status": "downloaded_verified",
+      "bytes": 3476696559,
+      "source": "gs://weatherbench2/datasets/era5/1959-2022-6h-240x121_equiangular_with_poles_conservative.zarr"
+    },
+    {
+      "year": 2019,
+      "hour": 18,
+      "status": "downloaded_verified",
+      "bytes": 3476696559,
+      "source": "gs://weatherbench2/datasets/era5/1959-2022-6h-240x121_equiangular_with_poles_conservative.zarr"
+    },
+    {
+      "year": 2020,
+      "hour": 0,
+      "status": "downloaded_verified",
+      "bytes": 3486221687,
+      "source": "gs://weatherbench2/datasets/era5/1959-2022-6h-240x121_equiangular_with_poles_conservative.zarr"
+    },
+    {
+      "year": 2020,
+      "hour": 6,
+      "status": "downloaded_verified",
+      "bytes": 3486221687,
+      "source": "gs://weatherbench2/datasets/era5/1959-2022-6h-240x121_equiangular_with_poles_conservative.zarr"
+    },
+    {
+      "year": 2020,
+      "hour": 12,
+      "status": "downloaded_verified",
+      "bytes": 3486221687,
+      "source": "gs://weatherbench2/datasets/era5/1959-2022-6h-240x121_equiangular_with_poles_conservative.zarr"
+    },
+    {
+      "year": 2020,
+      "hour": 18,
+      "status": "downloaded_verified",
+      "bytes": 3486221687,
+      "source": "gs://weatherbench2/datasets/era5/1959-2022-6h-240x121_equiangular_with_poles_conservative.zarr"
+    }
+  ],
+  "notes": "Replaces geoarches dl_era path (dropped in migration); leap years validated at 366."
+}

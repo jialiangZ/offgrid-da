@@ -1,0 +1,76 @@
+{
+  "purpose": "forecast inputs for 2021 and 2022",
+  "variables": [
+    "10m_u_component_of_wind",
+    "10m_v_component_of_wind",
+    "2m_temperature",
+    "mean_sea_level_pressure",
+    "geopotential",
+    "u_component_of_wind",
+    "v_component_of_wind",
+    "temperature",
+    "specific_humidity",
+    "vertical_velocity"
+  ],
+  "grid": "WB2 conservative 1.5 degrees",
+  "boundary_2020_12_18_verified": true,
+  "shards": [
+    {
+      "year": 2021,
+      "hour": 0,
+      "status": "downloaded_verified",
+      "bytes": 3476696559,
+      "source": "gs://weatherbench2/datasets/era5/1959-2022-6h-240x121_equiangular_with_poles_conservative.zarr"
+    },
+    {
+      "year": 2021,
+      "hour": 6,
+      "status": "downloaded_verified",
+      "bytes": 3476696559,
+      "source": "gs://weatherbench2/datasets/era5/1959-2022-6h-240x121_equiangular_with_poles_conservative.zarr"
+    },
+    {
+      "year": 2021,
+      "hour": 12,
+      "status": "downloaded_verified",
+      "bytes": 3476696559,
+      "source": "gs://weatherbench2/datasets/era5/1959-2022-6h-240x121_equiangular_with_poles_conservative.zarr"
+    },
+    {
+      "year": 2021,
+      "hour": 18,
+      "status": "downloaded_verified",
+      "bytes": 3476696559,
+      "source": "gs://weatherbench2/datasets/era5/1959-2022-6h-240x121_equiangular_with_poles_conservative.zarr"
+    },
+    {
+      "year": 2022,
+      "hour": 0,
+      "status": "downloaded_verified",
+      "bytes": 3476696559,
+      "source": "gs://weatherbench2/datasets/era5/1959-2023_01_10-6h-240x121_equiangular_with_poles_conservative.zarr"
+    },
+    {
+      "year": 2022,
+      "hour": 6,
+      "status": "downloaded_verified",
+      "bytes": 3476696559,
+      "source": "gs://weatherbench2/datasets/era5/1959-2023_01_10-6h-240x121_equiangular_with_poles_conservative.zarr"
+    },
+    {
+      "year": 2022,
+      "hour": 12,
+      "status": "downloaded_verified",
+      "bytes": 3476696559,
+      "source": "gs://weatherbench2/datasets/era5/1959-2023_01_10-6h-240x121_equiangular_with_poles_conservative.zarr"
+    },
+    {
+      "year": 2022,
+      "hour": 18,
+      "status": "downloaded_verified",
+      "bytes": 3476696559,
+      "source": "gs://weatherbench2/datasets/era5/1959-2023_01_10-6h-240x121_equiangular_with_poles_conservative.zarr"
+    }
+  ],
+  "notes": "2021 uses training archive; 2022 uses extended archive. Only ten forecast variables saved. Checks include all timestamps, grids, levels and finite first/last fields."
+}

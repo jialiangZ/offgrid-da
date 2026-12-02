@@ -24,6 +24,10 @@ experiments/archesweather-reproduction/logs/
 *.log
 *.pid
 *.lock
+# ...except dependency lockfiles (uv.lock pins resolved environments; the rule
+# above targets runtime flock/pid files). experiments/aifs-background/uv.lock
+# was silently ignored by it until the 2026-12-03 migration audit.
+!uv.lock
 
 # Tool caches
 .ruff_cache/

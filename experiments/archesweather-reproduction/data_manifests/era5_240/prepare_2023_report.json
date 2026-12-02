@@ -1,0 +1,31 @@
+{
+  "purpose": "ERA5 2023 shards from ARCO v3 (first-order conservative regrid)",
+  "source": "gs://gcp-public-data-arco-era5/ar/full_37-1h-0p25deg-chunk-1.zarr-v3",
+  "shards": [
+    {
+      "hour": 0,
+      "status": "downloaded_verified",
+      "bytes": 3476690994,
+      "source": "gs://gcp-public-data-arco-era5/ar/full_37-1h-0p25deg-chunk-1.zarr-v3"
+    },
+    {
+      "hour": 6,
+      "status": "downloaded_verified",
+      "bytes": 3476690994,
+      "source": "gs://gcp-public-data-arco-era5/ar/full_37-1h-0p25deg-chunk-1.zarr-v3"
+    },
+    {
+      "hour": 12,
+      "status": "downloaded_verified",
+      "bytes": 3476690994,
+      "source": "gs://gcp-public-data-arco-era5/ar/full_37-1h-0p25deg-chunk-1.zarr-v3"
+    },
+    {
+      "hour": 18,
+      "status": "downloaded_verified",
+      "bytes": 3476690994,
+      "source": "gs://gcp-public-data-arco-era5/ar/full_37-1h-0p25deg-chunk-1.zarr-v3"
+    }
+  ],
+  "notes": "WB2 bucket lacks full-year 2023; validated against 2022 WB2 shards first."
+}
