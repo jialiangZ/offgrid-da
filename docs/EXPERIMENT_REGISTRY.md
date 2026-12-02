@@ -397,6 +397,26 @@
   smoke_nc_gain_da12}.py`、`tests/test_nc_gain_da12_eval.py`。
 - **下一步**（按计划 §4）：近站独立验证或露点输入消融；预报价值需另立项 +6 h 起报匹配实验。
 
+### 留出站实测验证 + 露点屏蔽消融 step8_heldout_station_td_mask_da12（2026-12-02，完成）
+- **动机**：Step 7 的"站点处 Δ≈0.016 K"是（分析 − ERA5）误差场插到站点，未回答"是否更接近
+  站测"；传统 DA 对照中 da_11 屏蔽露点后优势消失，da_12（AIFS 背景）需复核。
+- **做法**：预注册协议（`outputs/step8_heldout_station_td_mask_da12/PROTOCOL.md`）后，在 2022
+  365 × 00Z 的 322,194 条留出站 T2M 报告（1,022 站，从未进模型）上，用管线同一双线性算子 H
+  计算 `H(x) − T_obs`；臂 背景 / NC / DA / DA 屏蔽露点（同权重，mask 与物理删除逐位等价）；
+  G = RMSE(NC) − RMSE(DA)，C = RMSE(DA_td) − RMSE(DA)；按报告与每站等权两种汇总；距离
+  （到最近输入 token）/ 海拔 / 时间偏移分层；配对 7 日块 bootstrap。
+- **结果**（`experiment_logs/2026-12-02_step8_留出站实测验证与露点屏蔽消融_结果报告.md`）：
+  **G = 0.00953 K**（NC 的 0.41%，95% [0.00775, 0.01142]，两种子均正，每站等权 0.0082）；
+  **C = 0.01554 K**，屏蔽后 DA 在留出站劣于 NC（−0.0060）、格点亦劣于 NC（−0.0131）；
+  92% 收益来自距输入站 <100 km；ERA5-at-station 口径 G 0.0148、站测口径为其 64%，方向一致；
+  海拔分层 G 均正（RMSE 随海拔 2.18→3.74 K 为代表性失配）。留出站 RMSE ≈2.33 K，所有臂
+  均在 ERA5 地板 2.30 K 之上——结论只能表述为"DA 优于 NC"，不是"接近站测"。
+- **结论**：观测收益能到达未输入的邻近站点 → 支持立项匹配 NC/DA 的 AIFS +6 h 起报实验；
+  现有模型的 T2M 精度在**推理期依赖露点输入**（幅度 > 观测总收益；两种子相差约 3 倍），
+  训练期消融（四变量 vs 五变量匹配重训）另立项。
+- **产物**：`outputs/step8_heldout_station_td_mask_da12/`；代码 `scripts/{eval_heldout_station_da12,
+  summarize_step8_heldout, smoke_step8_heldout}.py`、`tests/test_step8_heldout_station.py`。
+
 ## 附：支撑性研究结论（非实验，但指导了决策）
 
 1. **Loss 考古**：ArchesWeather 损失（cos-lat 面积权重 + GraphCast 变量权重 + Δ 归一化）
@@ -427,6 +447,10 @@
   `experiment_logs/2026-12-02_single_da_12_AIFS单周期同化结果复盘.md`。
 - 结构线备选：环形邻域（两级 token）v2 设计——中距离桥接的下一个假设（暂不启动）；
   AIFS 背景下的 da_11 交叉（更强背景 + 结构桥接）是 P3 结果指向的新假设，待立项。
+- **匹配 NC/DA 的 AIFS +6 h 起报实验**（单次起报；Step 7/8 判读指向）：先验证 1.5° 分析增量写回
+  AIFS 原生状态的零增量往返误差；待立项。
+- **训练期露点消融**（四变量 vs 五变量匹配重训；Step 8 只做推理期屏蔽，显示推理期依赖 C = 0.0155 K
+  大于观测总收益）：待立项。
 - 二维噪声×背景收缩曲面：~~待 P3 后~~ 可立项（AIFS 背景一端数据已备）。
 - ~~契约冻结：`configs/forecast/aifs_single_1_1_6h_contract.json`~~：**已冻结**
   （2026-11-19）。
