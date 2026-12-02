@@ -1,136 +1,106 @@
-# 迁移指南（2026-11-13）
+# 迁移指南（2026-12-03 第二版）
 
-目标：把仓库迁到新机器，**只带代码 + 文档 + 不可再生的训练产物**；所有可再下载/
-再处理的数据（ERA5 参考场、观测缓存、AIFS 输入/背景、venv）全部丢弃，新机上按
-本指南重建。本文即"新机数据重备的权威流程"，所有再生命令都验证过。
+把仓库迁到另一台机器：**只带代码、文档和不可再生的训练产物**；凡能由公开数据源 + 入库脚本
+重建的数据一律丢弃，在新机器上按本文重建。
 
----
+- 首版 2026-11-13（git `3de54b6`）。本版按 12-03 的复核重写：首版之后新增了
+  `single_da_12`（AIFS 背景 DA）、`traditional_da_v1`、step6–8 三条线，可再生数据从
+  0.65 TB 长到 2.05 TB；首版的搬运清单不认识这些新线，§4.5/§6 还留着已撤回的
+  0.3513 锚点（见索引 2026-11-15 行）。
+- 本文的规模数字来自 12-03 本机的 `scripts/migration_keep_set.sh --plan` 与迁移演练，
+  耗时数字来自保留的运行日志；逐项出处见
+  [`experiment_logs/2026-12-03_迁移前复核与清理_记录.md`](experiment_logs/2026-12-03_迁移前复核与清理_记录.md)。
 
-## 1. 迁移策略总览
+## 0. 一页流程
 
-```
-git clone（代码/文档/配置，~几十 MB）
-   + rsync 白名单（不可再生资产，~7 GB，见 §2）
-   + 新机数据重备（§4，按需逐项，总计 ~650 GB 可再生数据）
-```
-
-## 2. 必须手动搬运的资产（rsync 白名单，全部 gitignored）
-
-| 路径 | 大小 | 内容 | 为什么不可再生 |
-|---|---:|---|---|
-| `outputs/forecast_freeze/archesweather_250k_20261031/` | 1.0 GB | **自含**：ckpt+config+norm stats+manifest（sha256 已验证 267641ee…）| 自训模型，DA 契约锚点 |
-| `outputs/single_da_*/`（去掉 backgrounds）| ~2.5 GB | 各实验 best.pt + result.json + 评估报告 | 匹配训练产物（证据链 + 复评能力）|
-| `outputs/step*/ outputs/cycling*/ outputs/synth*/` | ~1 GB | 评估报告、分层裁决（脚本生成，留原位；原 EVAL_BUG_NOTE 与 S6 人工报告已于 2026-12-02 归档到 `docs/experiment_logs/`，随 git 走） | 实验证据 |
-| `outputs/normalization/` | 20 KB | norm_stats_train_2018_2020.json | 训练统计（可重算但必须逐位一致，直接带）|
-| `experiments/archesweather-reproduction/stats/` | ~1 MB | era5_norm_stats_1998_2017*.pt | 同上（freeze 已含快照，双保险）|
-| `experiments/archesweather-reproduction/swanlogs_archive.tar.gz` | 16 MB | ArchesWeather 训练遥测曲线 | 唯一训练过程记录（16M，tar.gz）|
-| `outputs/data_audit/` | 2 MB | Phase 0 审计产物 | 记录 |
-
-**rsync 命令**（旧机执行；排除可再生的重型子目录）：
+旧机（全部提交已推送之后）：
 
 ```bash
-rsync -av --info=stats1 \
-  --exclude 'single_da_05_input82_ablation/backgrounds/' \
-  --exclude 'metar_multivar_cache/' \
-  --exclude 'cache/' --exclude 'da_sample_cache/' --exclude 'da_test_sample_cache/' \
-  --exclude 'bg_t2m_train_2018_2020/' --exclude 'bg_t2m_val_2021/' --exclude 'bg_t2m_test_2022/' \
-  --exclude '*.log' \
-  outputs/ NEW:~/Documents/offgrid-da/outputs/
-rsync -av experiments/archesweather-reproduction/stats/ \
-  NEW:~/Documents/offgrid-da/experiments/archesweather-reproduction/stats/
+scripts/migration_keep_set.sh --plan                 # 搬运集 / 待删集规模 + 全部一致性断言
+.venv/bin/python scripts/migration_check_evidence.py # 文档引用的证据无一遗漏（LOST 必须为 0）
+scripts/migration_keep_set.sh --apply /path/to/新克隆  # 方式 A：灌入一份新克隆并逐文件 sha256 校验
+scripts/migration_keep_set.sh --purge --yes          # 最后一步：删除本机的可再生数据（2.05 TB）
 ```
 
-（`git clone` 后其余目录由 git 提供；上述两目录 rsync 补齐。）
+新机：
 
-## 3. 本机已清理（丢弃）清单
+```bash
+git clone https://github.com/jialiangZ/offgrid-da.git && cd offgrid-da
+#   方式 A：把旧机上已 --apply 并 VERIFIED 的那份克隆拷过来
+#   方式 B：旧机 --purge 之后，把整个仓库目录拷过来（不要带根目录 .venv）
+# 然后：§3 路径 → §4 环境 → §5 数据（按需）→ §8 验证
+```
 
-| 路径 | 原大小 | 再生方式 |
+## 1. 三类东西
+
+| 类别 | 规模 | 去向 |
+|---|---|---|
+| git 跟踪 | 339+ 个文件，约 40 MB | `git clone` |
+| 搬运集（不入库、不可再生）| 16,798 项，7.64 GB | §2 |
+| 可再生数据 | 51 个条目，2.05 TB | 丢弃，新机按 §5 重建 |
+
+"可再生"的判据：能由公开数据源（WeatherBench2、ARCO-ERA5、HuggingFace）+ 入库脚本重建。
+不可再生的只有**训练产物及其证据链**：训练权重、指标、报告、运行日志、归一化统计。
+
+## 2. 搬运集
+
+规则的唯一事实来源是 `scripts/migration_keep.rules`；`outputs/` 下未被该文件排除的一切都随迁。
+
+| 内容 | 规模 | 说明 |
 |---|---:|---|
-| `experiments/archesweather-reproduction/data/era5_240/` | 432 GB | §4.1 |
-| `experiments/aifs-background/data/`（aifs_inputs + bg_aifs_2021*）| 181 GB | §4.4 / §4.5 |
-| `experiments/archesweather-reproduction/geoarches/`（venv/modelstore/evalstore）| 25 GB | §4.6（仅复训需要）|
-| `experiments/aifs-background/{.venv,v1.1/.venv}/` | ~14 GB | §4.7 |
-| `experiments/archesweather-reproduction/{data-venv,logs}/` | ~270 MB | §4.6 |
-| `experiments/aifs-background/v1.1/aifs-single-mse-1.1.ckpt` | 948 MB | §4.7（HF 重下）|
-| `outputs/` 各缓存与背景（见 rsync 排除项）| ~79 GB | §4.2 / §4.3 |
+| `outputs/forecast_freeze/archesweather_250k_20261031/` | 1.0 GB | 自含冻结包；`checkpoint.ckpt` sha256 = `267641ee1f05…` |
+| `outputs/single_da_12_aifs_background/`（不含 `backgrounds/`）| 3.3 GB | DA / NC × s42 / s43 的 trial 与 formal 权重、`result.json`、`validation.jsonl`、`normalization.json` |
+| `outputs/single_da_11_multiscale/`、`single_da_09_*`、`single_da_08_*` 及其余 single_da 系列 | 约 2.2 GB | 各线训练权重与指标（`08` 的权重被 cycling_full82_02 冻结引用）|
+| `outputs/cycling_*`、`step2`–`step8`、`obs_diagnostics_2021`、`report_single_da_20261102` | 约 1.5 GB | 评估指标、逐时次记录、脚本生成的报告、图表 |
+| `outputs/traditional_da_v1/` | 0.2 GB / 15,290 文件 | 3D-Var / LETKF 调参与评估产物 |
+| `outputs/normalization/`、`data_audit/`、`forecast_contract/` | < 30 MB | 归一化统计、审计与契约校验记录 |
+| `outputs/` 各处的 `*.log` | 23 个根目录日志 + 各实验目录内日志 | 训练 / 评估日志（被 `*.log` 忽略，但索引将其列为证据）|
+| `experiments/**/*.log` | 17 个 | AIFS 链与 era5 准备的运行日志 |
+| `outputs/arches_backgrounds_{train_2018_2020,val_2021}` | 2 个符号链接 | 指向 `bg_t2m_*` 的别名，消费方依赖；随迁但数据再生前是悬空链接 |
 
-## 4. 新机数据重备（按需逐项，顺序即依赖序）
+工具在复制或删除前断言：搬运集中没有任何文件位于待删条目内；15 个指名资产与 `outputs/` 下
+全部 57 个训练权重都在搬运集内；`--apply` 结束时逐文件比对 sha256 并报告 `VERIFIED`。
 
-### 4.0 环境基座
+**不留在原位的东西——背景家族的 `manifest.json`**：三个背景生成器都按"清单里有的时次 = 文件
+已存在"续跑，全状态版还比对清单头的 `generator_sha256` 与脚本自身摘要。清单在、数据文件不在时，
+再生会在第一步失败（`resume file failed checksum` / `Cannot mix generation implementations or
+schemas`）。所以这些目录**整目录清空**，清单进 git 存档：
+
+- `experiments/archesweather-reproduction/data_manifests/backgrounds/`：5 个 ArchesWeather 家族
+  清单的指纹（清单头、文件数、全部文件摘要的根哈希），再生后用于逐位对账（§5.2）；
+- `experiments/aifs-background/data_manifests/`：AIFS 输入元数据与各年背景清单（小文件为原样
+  副本，带逐文件摘要的为摘要），以及组装清单的摘要（AIFS 背景跨次运行不逐位可复现，
+  逐文件摘要不是再生目标）。
+
+## 3. 绝对路径
+
+21 个代码文件写死了 `/home/jlzhang/Documents/offgrid-da`（AIFS 链脚本与 3 个 Python、
+era5 准备脚本 2 个、`scripts/` 下 9 个历史脚本、2 个测试）。新机路径不同时执行一次：
+
 ```bash
-# Python 3.12 + uv；GPU ≥24 GB（AIFS-1.1 推理需 NUM_CHUNKS=32）；磁盘预算见 §5
-cd offgrid-da
-uv venv .venv && uv pip install --python .venv -e ".[dev]"
+git grep -l '/home/jlzhang/Documents/offgrid-da' -- '*.py' '*.sh' ':!docs' \
+  | xargs sed -i "s#/home/jlzhang/Documents/offgrid-da#$(pwd)#g"
+git diff --stat            # 应为 21 个文件
+```
+
+不要扩大范围：`docs/` 与 `experiments/*/data_manifests/` 里出现的绝对路径是历史记录的内容，
+改了就不是原始记录了。两个测试因此依赖本机数据，见 §8。
+
+## 4. 环境
+
+三个环境的**实际包版本**冻结在 `docs/env_freeze/{root,aifs_v1.1,geoarches}.txt`，重建后用
+`uv pip freeze` 与之 diff。旧机的 venv 一律不迁。
+
+### 4.0 根环境
+```bash
+uv venv .venv --python 3.12
 uv pip install --python .venv/bin/python torch --index-url https://download.pytorch.org/whl/cu124
-.venv/bin/python -m pytest -q          # 80 项测试应全绿
+uv pip install --python .venv/bin/python -e ".[dev]"
 ```
 
-### 4.1 ERA5 参考场 era5_240（432 GB，网络 ~数小时-1天，来源=WeatherBench2 公共 zarr）
-```bash
-cd experiments/archesweather-reproduction/scripts
-# 1998-2020：官方 WB2 240x121 conservative zarr → 分片（校验：尺寸/变量/有限值）
-# （prepare_data.sh 依赖已丢弃的 geoarches/data-venv，改用等价重写脚本，root venv 可跑）
-../../.venv/bin/python prepare_era5_1998_2020.py
-../../.venv/bin/python prepare_era5_2021_2022.py   # 2021-2022
-# 2023（ARCO v3 保守重网格版；裸跑会静默空转，必须显式 flag + geoarches venv）
-../geoarches/.venv/bin/python prepare_era5_2023_arco.py --validate-2022
-../geoarches/.venv/bin/python prepare_era5_2023_arco.py --make-2023
-```
-注意：`tests/conftest.py` 已把 `scripts/` 加入 sys.path（修复 `from error_balanced import` 的可移植性）。
-- **约定要点**：此数据是**面积平均（conservative/boxavg）约定**——一切与它对比或
-  喂给 DA 的场必须用同约定（AIFS 侧已内置 N320→0.25°→7×7 盒平均，勿改回线性）。
-- 验证锚点：104 个 `era5_240_{year}_{h}h.nc`；单点抽查 `2m_temperature` 与
-  ARCO 盒平均差 ~0.08 K。
-
-### 4.2 METAR 观测缓存（19 GB，来源=WB2 metar parquet，公共）
-```bash
-.venv/bin/python scripts/prepare_multivar_metar.py     # 重建 outputs/metar_multivar_cache/
-```
-⚠️ 依赖顺序（实证版）：
-1. §4.4 全状态背景完成（否则 `cache must already be complete` 报错）
-2. `arches_backgrounds_{train_2018_2020,val_2021}/` 必须存在——与 bg_t2m_* 是
-   **同名不同目录的两个家族**（LazyArchesDataset/single_cycle_* 读前者，
-   evaluate/cycling 读后者），同一生成器产物，直接硬链接即可：
-   `cp -al outputs/bg_t2m_train_2018_2020/. outputs/arches_backgrounds_train_2018_2020/`
-   `cp -al outputs/bg_t2m_val_2021/. outputs/arches_backgrounds_val_2021/`
-3. `da_sample_cache` 预热（否则同上报错）：
-   `.venv/bin/python scripts/warmup_da_cache.py --workers 8`（从 WB2 云端拉
-   era5/metar 参考与观测，本地缓存 outputs/cache）
-- 验证锚点：每时次 `YYYYMMDDThh.pt`；站点角色划分 seed=42 与旧机一致
-  （`norm_stats_train_2018_2020.json` 引用同一划分）。
-
-### 4.3 DA 采样缓存（outputs/{cache,da_sample_cache,da_test_sample_cache}，~13 GB）
-首次运行对应 runner 时**自动重建**（cache 目录机制），无需手动。快速预热的入口：
-```bash
-.venv/bin/python scripts/cycling_prefetch.py --help    # 按需选择范围
-```
-
-### 4.4 ArchesWeather 背景（single_da_05/backgrounds 45 GB + bg_t2m_* 2.7 GB）
-```bash
-.venv/bin/python scripts/generate_full_state_backgrounds.py   # 读 freeze ckpt 生成
-```
-- 前置：`outputs/forecast_freeze/…/checkpoint.ckpt`（§2 已带）。
-- 验证锚点：npz 格式 surface(4,1,121,240)/level(6,13,121,240)、物理值、纬度北起。
-
-### 4.5 AIFS 输入与背景（aifs-background 线）
-```bash
-cd experiments/aifs-background
-# ① 输入分片（ARCO v3 → 90ch 0.25° zstd-7 .npy.zst；~40h/年，网络主导）
-../../.venv/bin/python prepare_aifs_inputs.py --year 2021
-# ② 背景（AIFS-1.1 6h → 盒平均 1.5° npz；~6s/时次 GPU）
-CUDA_VISIBLE_DEVICES=0 ANEMOI_INFERENCE_NUM_CHUNKS=32 \
-  v1.1/.venv/bin/python run_aifs_background.py \
-  --inputs data/aifs_inputs/2021 --out data/bg_aifs_2021
-# ③ P2 验收
-../../.venv/bin/python eval_p2.py data/bg_aifs_2021
-```
-- **验收锚点（预注册）**：T2M **0.3513 K**（552 时次 Jan–May 实测；锚点 0.441409，
-  强通过门 <0.38）。全年数字待抽取完成后补终章。
-
-### 4.6 geoarches 环境（⚠️ 背景再生也需要，非仅复训）
+### 4.1 geoarches（背景再生与 era5-2023 准备都需要，非仅复训）
 `generate_arches_backgrounds.py` / `generate_full_state_backgrounds.py` 均 import
-`geoarches.dataloaders`——§4.4 的背景重建**前置依赖本节**。重建（freeze 自含 patch）：
-GeoArches 钉在 `fb2285fc…`（manifest 内含 worktree patch 快照）；
+`geoarches.dataloaders`，并校验 geoarches 的提交与补丁摘要——**§5.2 的前置**。
 ```bash
 cd experiments/archesweather-reproduction
 git clone https://github.com/INRIA/geoarches.git geoarches
@@ -138,42 +108,152 @@ cd geoarches && git checkout fb2285fc960fca4a42ae6d3cfaadabbe68318544
 git apply ../../../outputs/forecast_freeze/archesweather_250k_20261031/geoarches_worktree.patch
 ../../scripts/prepare_train_env.sh   # uv sync --frozen + torch 2.5.1+cu124 + 自检
 ```
-（复训才需要 modelstore 数据，~25 GB；仅推理生成背景不需要。）
 
-### 4.7 AIFS-1.1 运行环境（v1.1 venv，版本必须精确对齐）
+### 4.2 AIFS-1.1（仅 AIFS 线需要）
 ```bash
 cd experiments/aifs-background/v1.1
-# ckpt 从 HuggingFace 重下（sha256 = 6acedcd2baee0e4a9ac6e8a9193b594247305801a26932aca5a3dee49ac3da8c，见 P0_NOTES.md）
 curl -L -o aifs-single-mse-1.1.ckpt "https://huggingface.co/ecmwf/aifs-single-1.1/resolve/main/aifs-single-mse-1.1.ckpt"
+sha256sum aifs-single-mse-1.1.ckpt   # 6acedcd2baee0e4a9ac6e8a9193b594247305801a26932aca5a3dee49ac3da8c
 cd .. && uv venv v1.1/.venv --python 3.12
 uv pip install --python v1.1/.venv "torch==2.4.1" "torch-geometric==2.4.0" \
   "anemoi-inference[huggingface]==0.6.3" "anemoi-models==0.5.0" \
   "earthkit-regrid==0.4.0" zarr gcsfs numcodecs
 uv pip install --python v1.1/.venv "https://github.com/Dao-AILab/flash-attention/releases/download/v2.6.3/flash_attn-2.6.3+cu123torch2.4cxx11abiFALSE-cp312-cp312-linux_x86_64.whl"
 ```
-- **三个生死开关**：① 必须用 v1.1/.venv（0.9.x 无法加载 1.1 pickle）；
-  ② `ANEMOI_INFERENCE_NUM_CHUNKS=32`（默认不分块 → 24G OOM）；
-  ③ 输出日期语义 = t+6h（脚本已处理）。
+- 必须用 `v1.1/.venv`（anemoi-models 0.9.x 无法加载 1.1 的 pickle）；
+  `ANEMOI_INFERENCE_NUM_CHUNKS=32`（默认不分块）；单步推理进程峰值约 20.4 GiB，需 ≥21 GiB 空闲的整卡。
+- `experiments/aifs-background/uv.lock` 固定的是外层 AIFS-2.0 环境，只有历史的 wave 探针使用，可不建。
 
-## 5. 新机磁盘预算（峰值）
+## 5. 数据重备（按需，顺序即依赖序）
 
-| 项 | 峰值 |
+| 步 | 内容 | 规模 | 旧机实测 |
+|---|---|---:|---|
+| 5.1 | era5_240 参考场 | 337 GB / 104 片（约 13 GB/年）| 日志未记耗时 |
+| 5.2 | ArchesWeather T2M 背景 | 2.7 GB | 训练 4,384 + 验证 1,460 + 测试 1,460，合计不到 20 分钟 |
+| 5.2 | ArchesWeather 全状态背景 | 57 GB | 5,844 片 64 分钟；2022 的 1,460 片按比例约 16 分钟 |
+| 5.3 | METAR 观测缓存 | 22 GB | 日志未记耗时 |
+| 5.4 | DA 采样缓存 | 11 GB | 首次运行自动重建 |
+| 5.5 | AIFS 输入 | 282 GB/年 × 5 | 12 workers 约 312 时次/时 → 约 4.7 小时/年 |
+| 5.6 | AIFS 背景与组装 | 60 GB + 45 GB 硬链接 | 约 583 时次/时 → 约 2.5 小时/年 |
+
+### 5.1 era5_240（WeatherBench2 公共 zarr）
+```bash
+cd experiments/archesweather-reproduction/scripts
+../../.venv/bin/python prepare_era5_1998_2020.py
+../../.venv/bin/python prepare_era5_2021_2022.py
+# 2023：WB2 只有到 2023-01-10 的分片，全年需从 ARCO v3 保守重网格
+../geoarches/.venv/bin/python prepare_era5_2023_arco.py --validate-2022
+../geoarches/.venv/bin/python prepare_era5_2023_arco.py --make-2023     # 裸跑会静默空转，必须带 flag
+```
+- 对账：`data/era5_240/prepare_*_report.json` 与入库快照
+  `experiments/archesweather-reproduction/data_manifests/era5_240/` 逐片比较字节数与状态。
+- **约定**：该数据是面积平均（conservative）约定。一切与它对比或喂给 DA 的场必须同约定
+  （AIFS 侧已内置 N320→0.25°→7×7 盒平均，勿改回线性；2023 脚本即一阶保守重网格）。
+
+### 5.2 ArchesWeather 背景（需 §4.1、§5.1、冻结包）
+```bash
+cd experiments/archesweather-reproduction
+G=$PWD/geoarches/.venv/bin/python; export PYTHONPATH=$PWD/geoarches CUDA_VISIBLE_DEVICES=0
+$G ../../scripts/generate_arches_backgrounds.py --start 2018-01-01T00 --end 2021-01-01T00 --output ../../outputs/bg_t2m_train_2018_2020 --device cuda:0
+$G ../../scripts/generate_arches_backgrounds.py --start 2021-01-01T00 --end 2022-01-01T00 --output ../../outputs/bg_t2m_val_2021  --device cuda:0
+$G ../../scripts/generate_arches_backgrounds.py --start 2022-01-01T00 --end 2023-01-01T00 --output ../../outputs/bg_t2m_test_2022 --device cuda:0
+$G ../../scripts/generate_full_state_backgrounds.py --output ../../outputs/single_da_05_input82_ablation/backgrounds        # 默认 2018-01-01 → 2022-01-01
+$G ../../scripts/generate_full_state_backgrounds.py --start 2022-01-01T00 --end 2023-01-01T00 --output ../../outputs/fullstate_backgrounds_test_2022
+cd ../.. && .venv/bin/python scripts/migration_check_backgrounds.py     # 逐位对账，见下
+```
+（前三条为 T2M，后两条为全状态 82 通道；命令形式于 2026-12-03 冒烟验证。年初头两个时次的
+初值在上一年的 12-31，era5 分片要连带前一年。）
+- 目录从空开始，**不要**把存档的清单副本放回去当 `manifest.json`（§2）；同一目录续跑期间不要
+  改动生成器脚本——它的 sha256 记在清单头里，改动后续跑会被拒绝。
+- 包装脚本 `generate_arches_val_test.py` 把输出写到 `arches_backgrounds_*`（现为符号链接）
+  并钉死 GPU 3，新机上直接用上面的生成器命令。
+- 搬运集里的两个符号链接 `arches_backgrounds_{train_2018_2020,val_2021} -> bg_t2m_*` 此时自动生效。
+- **逐位对账**：两个生成器在旧机上逐位可复现（TF32 关闭；12-03 冒烟重生成 5 个文件、
+  现存 14,608 个文件，均与清单摘要一致）。同型号 GPU（RTX 4090）+ 冻结环境下，
+  `migration_check_backgrounds.py` 应报五个家族全部 `identical`（它比对的是全部文件摘要的
+  根哈希，约 2 分钟）；GPU 型号不同时可能末位有差异（退出码 1），此时以 §8 的数值锚点为准。
+
+### 5.3 METAR 观测缓存（WeatherBench2 公共 parquet）
+```bash
+.venv/bin/python scripts/prepare_multivar_metar.py
+```
+实证过的依赖顺序：① §5.2 的背景已存在（否则 `cache must already be complete`）；
+② `da_sample_cache` 已预热：`.venv/bin/python scripts/warmup_da_cache.py --workers 8`
+（从 WB2 拉参考与观测，写 `outputs/cache`）。
+
+### 5.5 AIFS 输入（ARCO-ERA5 v3 → zstd-7 分片）
+```bash
+cd experiments/aifs-background
+../../.venv/bin/python prepare_aifs_inputs.py --year 2021 --workers 12     # 2018–2022 逐年，断点安全
+```
+跨年头的背景需要上一年 12-31 12Z/18Z 两个输入，须链接进下一年目录
+（`train_year_prep.sh` 的 `link_prev_tails`）；2020 是闰年（1464 片）。
+
+### 5.6 AIFS 背景 → P2 配对验收 → 组装
+```bash
+CUDA_VISIBLE_DEVICES=0 ANEMOI_INFERENCE_NUM_CHUNKS=32 v1.1/.venv/bin/python run_aifs_background.py \
+  --inputs data/aifs_inputs/2021 --out data/bg_aifs_2021
+../../.venv/bin/python eval_p2_paired82.py          # 权威口径；写入 p2_paired82/（入库文件，数字应不变）
+../../.venv/bin/python ../../scripts/assemble_aifs_backgrounds.py   # 硬链接组装 + 新清单，complete 须为 true
+```
+- `run_aifs_background.py` 用一个 ArchesWeather 全状态背景 npz 当网格参照
+  （`REF_NPZ`）——**先完成 §5.2**。
+- 全链也可用 `train_year_prep.sh`（含验收门与 GPU 选取）重放；其门依赖 `p2_final.log` 里的
+  `P2 FINAL DONE` 标记，重放前读脚本头部注释。
+
+## 6. 数据回来之后的复评入口
+
+| 目的 | 入口 |
+|---|---|
+| da_12 的 2022 独立时段 / 匹配 NC / 82 通道收益 | `scripts/eval_independent_2022_da12.py`、`summarize_nc_gain_da12.py`、`summarize_channels82_da12.py` |
+| 留出站实测验证与露点屏蔽 | `scripts/eval_heldout_station_da12.py`、`summarize_step8_heldout.py` |
+| P3 匹配训练（重训才需要）| `experiments/aifs-background/run_p3_trial.sh`、`run_p3_formal.sh` |
+| 传统 DA 对比 | `scripts/traditional_da/run_all_evaluation.sh` |
+| 空间分层 / 脉冲响应等诊断 | `scripts/step3_*.py` |
+
+各实验的确切命令、时段与判读在 `docs/experiment_logs/` 对应记录里。
+
+## 7. 磁盘预算（按需累加）
+
+| 项 | 大小 |
 |---|---:|
-| git + 不可再生资产（§2）| ~7 GB |
-| era5_240 全量 | 432 GB |
-| AIFS 输入 2021（zstd-7）| ~284 GB |
-| AIFS 背景 2021 | ~11 GB |
-| 观测/DA 缓存 | ~33 GB |
-| venvs | ~22 GB |
-| **合计（全量重备）** | **~790 GB** |
+| git + 搬运集 | 7.7 GB |
+| era5_240 | 约 13 GB/年（26 年共 337 GB）|
+| ArchesWeather T2M 背景（三个家族）| 2.7 GB |
+| ArchesWeather 全状态背景（2018–2021 + 2022 测试）| 45 GB + 12 GB |
+| METAR 观测缓存 | 22 GB |
+| DA 采样缓存 | 11 GB |
+| AIFS 输入 | 282 GB/年 |
+| AIFS 背景 | 12 GB/年（组装进 da_12 时是硬链接，不另占空间）|
+| 三个 venv | 约 17 GB |
+| **全量** | **2.05 TB** |
 
-分期建议：先 4.1+4.2+4.3（DA 复评能力），AIFS 线过 P3 决策后再抽训练年。
+AIFS 背景本身只有 60 GB，但再生它要先下载 1.4 TB 输入。若新机到 GCS 的带宽有限，
+把 `experiments/aifs-background/data/bg_aifs_*` 随迁比重新抽取省约 36 小时（5 年 ×
+4.7 小时下载 + 2.5 小时推理）。
 
-## 6. 验证清单（迁移成功的判据）
+## 8. 验证清单
 
-1. `pytest -q` 全绿（数据无关的 80 项）
-2. `sha256sum outputs/forecast_freeze/…/checkpoint.ckpt` = `267641ee1f0512a6ef38e4b0ccd7167b6fe64d7f1fbb5a199dd675a6b0c3d230`
-3. era5_240 重备后：任取一年的 result.json 复评入口可跑通（`scripts/step3_spatial_stratification.py --stride 4`）
-4. AIFS 背景重备后：`eval_p2.py` 输出 T2M ≈ 0.35 ± 0.01（同种子确定性，
-   允许 GPU 代差带来的小抖动）
-5. 对照 `docs/EXPERIMENT_REGISTRY.md` 阶段 5 的锚点数字
+1. `git log -1` 与旧机最后一个提交一致；`git status` 干净。
+2. `sha256sum outputs/forecast_freeze/archesweather_250k_20261031/checkpoint.ckpt`
+   = `267641ee1f0512a6ef38e4b0ccd7167b6fe64d7f1fbb5a199dd675a6b0c3d230`。
+3. `.venv/bin/python scripts/migration_check_evidence.py`：`LOST = 0`
+   （可再生类别在数据重备前显示为未解析，属预期）。
+4. `pytest -q`：**§5.2 的 T2M 训练期背景回来之前，预期 181 通过、3 失败**
+   （`test_single_cycle_training.py` 两项、`test_single_cycle_resume.py` 一项，均因缺背景文件）；
+   回来之后 184 全过。个别测试会读 WeatherBench2 云端并在 `outputs/cache/` 写缓存。
+5. 背景再生后：`.venv/bin/python scripts/migration_check_backgrounds.py`——同型号 GPU 上
+   14,608 个文件全部 identical（约 2 分钟）。
+6. 数值锚点（T2M RMSE，单位 K；来自 `docs/experiment_logs/README.md`）：
+
+| 锚点 | 数值 |
+|---|---|
+| P2 全年配对（1458 时次）| AIFS 0.42977 vs ArchesWeather 0.44139 |
+| da_12，2021 全年，DA s42 / s43 | 0.375869 / 0.376055（NC 0.377711 / 0.377732；背景 0.42981）|
+| da_09，2021 全年，DA s42 / s43 | 0.434938 / 0.435161（背景 0.441409）|
+| da_12，2022 每日 00Z（365 周期），DA s42 / s43 | 0.348967 / 0.349200（背景 0.408175）|
+| step7 观测边际 Δ，2022 / 2021 | 0.002337 / 0.002419 |
+| step8 留出站 G，2022 | 0.00953 |
+
+读取已随迁权重做前向的评估应复现到上表小数位；背景若非逐位一致（不同 GPU 型号），
+数字预期数值等价（差异在浮点尾数量级），按 4 位小数对账。AIFS 背景则总是数值等价而非逐位一致。

@@ -1,0 +1,35 @@
+{
+ "family": "outputs/bg_t2m_val_2021",
+ "archived": "2026-12-03 pre-migration archive; the working copy is deleted together with its data directory",
+ "original_manifest_sha256": "b56f3566137cd0b22fe9301bc130cdcbabe0cdc55fca4c66130ed8536a7ee4fc",
+ "original_manifest_bytes": 478133,
+ "header": {
+  "checkpoint_sha256": "267641ee1f0512a6ef38e4b0ccd7167b6fe64d7f1fbb5a199dd675a6b0c3d230",
+  "config_sha256": "5252c5e3897aea7a5369304a1d7d70652246296bf929a3b6d405ec5778d2a589",
+  "statistics_sha256": "9e618417ba1ea57eb58f706dd180f9fbd3b2bf76b5381f1711ddd62347d3448c",
+  "start_valid_utc": "2021-01-01T00Z",
+  "end_valid_exclusive_utc": "2022-01-01T00Z",
+  "device": "cuda:2",
+  "surface_variables": [
+   "10m_u_component_of_wind",
+   "10m_v_component_of_wind",
+   "2m_temperature",
+   "mean_sea_level_pressure"
+  ],
+  "surface_units": [
+   "m/s",
+   "m/s",
+   "K",
+   "Pa"
+  ],
+  "scope": "single-cycle backgrounds from ERA5 initial states",
+  "device_history": [
+   "cuda:2"
+  ]
+ },
+ "n_samples": 1460,
+ "first_valid_utc": "2021-01-01T00:00:00Z",
+ "last_valid_utc": "2021-12-31T18:00:00Z",
+ "files_root_sha256": "e5f208c5387a125d5540c87862b720b4377ab13231a56019afd42d79de8d6cee",
+ "note": "files_root_sha256 = sha256 over '<valid_utc> <file sha256>' lines in manifest order. Recompute it with this script's check mode after regenerating the family."
+}

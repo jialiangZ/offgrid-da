@@ -9,10 +9,10 @@
 #   scripts/migration_keep_set.sh --list keep|purge    print a set (used by the evidence checker)
 #
 # Keep set  = outputs/ minus scripts/migration_keep.rules  +  evidence *.log under experiments/
-# Purge set = that excluded bulk  +  the fixed regenerable dirs listed below.
-# The two are asserted disjoint before any copy or delete, so what is purged is
-# exactly what is not copied. Re-preparation recipes for everything purged are
-# in docs/MIGRATION_GUIDE.md.
+# Purge set = that excluded bulk  +  the fixed regenerable entries listed below.
+# Before any copy or delete the tool asserts that no keep file lies inside a
+# purged entry, so what is purged is exactly what is not copied. Re-preparation
+# recipes for everything purged are in docs/MIGRATION_GUIDE.md.
 set -euo pipefail
 
 ROOT=$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)
@@ -30,31 +30,42 @@ PURGE_FIXED=(
   experiments/archesweather-reproduction/data-venv
   experiments/archesweather-reproduction/geoarches
 )
-# Regenerable bulk inside outputs/. Must mirror the directory "-" rules in
-# $RULES (asserted below). Their top-level manifest.json / m2_diagnostic.json
-# provenance records are kept and survive the purge.
+# Regenerable directories inside outputs/. Removed as a WHOLE directory, so each
+# needs a "- /dir/" rule in $RULES (asserted): the generators that own them
+# resume from a manifest that assumes its files exist, and nothing may be left
+# behind inside. Symlinked aliases of these families are wiring and are kept.
 PURGE_OUTPUTS=(
   single_da_12_aifs_background/backgrounds
   single_da_05_input82_ablation/backgrounds
-  metar_multivar_cache
   fullstate_backgrounds_test_2022
-  cache
-  da_sample_cache
-  da_test_sample_cache
   bg_t2m_train_2018_2020
   bg_t2m_val_2021
   bg_t2m_test_2022
-  arches_backgrounds_train_2018_2020
-  arches_backgrounds_val_2021
-)
-# Members of PURGE_OUTPUTS removed as a whole (content-addressed caches: nothing
-# but hash-named entries). Listed as one directory entry so that citations of the
-# directory itself classify as regenerable. Their rules must be the "- /dir/" form.
-WHOLE_DIR_PURGE=(
   metar_multivar_cache
   cache
   da_sample_cache
   da_test_sample_cache
+)
+
+# Non-regenerable assets that must travel with the keep set. Every entry is
+# asserted to be in the keep list before any copy or delete, as are all trained
+# weights under outputs/.
+REQUIRED_KEPT=(
+  outputs/forecast_freeze/archesweather_250k_20261031/checkpoint.ckpt
+  outputs/forecast_freeze/archesweather_250k_20261031/manifest.json
+  outputs/normalization/norm_stats_train_2018_2020.json
+  outputs/single_da_12_aifs_background/normalization.json
+  outputs/single_da_12_aifs_background/seed42/da/formal/best.pt
+  outputs/single_da_12_aifs_background/seed42/da/formal/result.json
+  outputs/single_da_12_aifs_background/seed43/da/formal/best.pt
+  outputs/single_da_12_aifs_background/seed42/neural_correction/formal/best.pt
+  outputs/single_da_12_aifs_background/seed43/neural_correction/formal/best.pt
+  outputs/single_da_09_full82_loss_balanced/seed42/da/formal/best.pt
+  outputs/single_da_09_full82_loss_balanced/seed43/da/formal/best.pt
+  outputs/single_da_11_multiscale/seed42/da/formal/best.pt
+  outputs/single_da_11_multiscale/seed43/da/formal/best.pt
+  outputs/single_da_08_full82_large/seed42/da/formal/best.pt
+  outputs/single_da_08_full82_large/seed43/da/formal/best.pt
 )
 
 TMP=$(mktemp -d)
@@ -76,82 +87,57 @@ evidence_logs() {  # LF-separated, relative to ROOT
       -not -path '*/data-venv/*' | sort) || true
 }
 
-build_lists() {  # -> $TMP/keep.txt (LF), $TMP/keep0, $TMP/purge0 (NUL)
-  local dummy="$TMP/empty" p d
+build_lists() {  # -> $TMP/keep.txt (LF, files+symlinks), $TMP/keep0, $TMP/purge.txt (entries)
+  local dummy="$TMP/empty" p
   mkdir -p "$dummy"
   {
     rsync -a -n --out-format='%n' --filter="merge $RULES" "$ROOT/outputs/" "$dummy/" \
       | grep -v '/$' | sed 's#^#outputs/#' || true
     evidence_logs
   } | sort > "$TMP/keep.txt"
-  tr '\n' '\0' < "$TMP/keep.txt" > "$TMP/keep0"
   {
-    for p in "${PURGE_FIXED[@]}"; do [ -e "$ROOT/$p" ] && printf '%s\0' "$p"; done
-    for d in "${PURGE_OUTPUTS[@]}"; do
-      [ -d "$ROOT/outputs/$d" ] && [ ! -L "$ROOT/outputs/$d" ] || continue
-      if whole_dir_purged "$d"; then printf 'outputs/%s\0' "$d"; continue; fi
-      (cd "$ROOT" && find "outputs/$d" -mindepth 1 \
-          ! -name manifest.json ! -name m2_diagnostic.json -print0)
+    for p in "${PURGE_FIXED[@]}"; do
+      if [ -e "$ROOT/$p" ] || [ -L "$ROOT/$p" ]; then printf '%s\n' "$p"; fi
     done
-    (cd "$ROOT" && find outputs -type f \( -name '*.lock' -o -name '*.pid' \) -print0)
-  } > "$TMP/purge0" || true
+    for p in "${PURGE_OUTPUTS[@]}"; do
+      if [ -d "$ROOT/outputs/$p" ] && [ ! -L "$ROOT/outputs/$p" ]; then printf 'outputs/%s\n' "$p"; fi
+    done
+    (cd "$ROOT" && find outputs -type f \( -name '*.lock' -o -name '*.pid' \) | sort) || true
+  } > "$TMP/purge.txt"
   return 0
 }
 
-size_of() {  # size_of <NUL list> -> bytes; hardlinked files are counted once
+# sizes need NUL-separated lists (no filename assumptions); entries are whole
+# directories, so hardlinked background files are counted once.
+size_of() {  # size_of <LF list of paths relative to ROOT>
   [ -s "$1" ] || { echo 0; return; }
-  du -cb --apparent-size --files0-from="$1" 2>/dev/null | tail -1 | cut -f1
+  tr '\n' '\0' < "$1" | (cd "$ROOT" && du -cb --apparent-size --files0-from=- 2>/dev/null | tail -1 | cut -f1)
 }
-
-in_array() { local x; for x in "${@:2}"; do [ "$x" = "$1" ] && return 0; done; return 1; }
-whole_dir_purged() { in_array "$1" "${WHOLE_DIR_PURGE[@]}"; }
 
 check_rules_mirror() {
-  local d
-  # Every purged outputs/ entry has a matching '-' rule, so "purged" == "not copied".
-  for d in "${PURGE_OUTPUTS[@]}"; do
-    grep -qE "^- /$d(/\*|/)$" "$RULES" || die "outputs/$d is purged but has no matching '-' rule in $RULES"
+  local p
+  for p in "${PURGE_OUTPUTS[@]}"; do
+    grep -qxF -- "- /$p/" "$RULES" || die "outputs/$p is purged but has no '- /$p/' rule in $RULES"
+    if grep -qE "^\+ /$p(/|$)" "$RULES"; then
+      die "$RULES keeps files inside the purged directory outputs/$p (a manifest without its files breaks the generator)"
+    fi
   done
-  for d in "${WHOLE_DIR_PURGE[@]}"; do
-    in_array "$d" "${PURGE_OUTPUTS[@]}" || die "WHOLE_DIR_PURGE '$d' is not in PURGE_OUTPUTS"
-    grep -qxF -- "- /$d/" "$RULES" || die "whole-dir purge '$d' needs a '- /$d/' rule in $RULES"
-  done
-  # Dirs purged with the "/*" form keep their provenance records: the purge
-  # selector (find ! -name manifest.json ! -name m2_diagnostic.json) and the
-  # rules ("+ /*/manifest.json", "+ /*/m2_diagnostic.json") must agree.
-  grep -qxE '\+ /\*/manifest\.json' "$RULES" || die "$RULES lost its '+ /*/manifest.json' rule"
-  grep -qxE '\+ /\*/m2_diagnostic\.json' "$RULES" || die "$RULES lost its '+ /*/m2_diagnostic.json' rule"
   return 0
 }
 
-# Non-regenerable assets that must travel with the keep set. Every entry is
-# asserted to be in the keep list before any copy or delete. (A rule edit on
-# 2026-12-03 silently dropped the second-level manifests - "+ /*/manifest.json"
-# is one level deep - and only a dry run caught it.)
-REQUIRED_KEPT=(
-  outputs/forecast_freeze/archesweather_250k_20261031/checkpoint.ckpt
-  outputs/forecast_freeze/archesweather_250k_20261031/manifest.json
-  outputs/normalization/norm_stats_train_2018_2020.json
-  outputs/single_da_12_aifs_background/normalization.json
-  outputs/single_da_12_aifs_background/backgrounds/manifest.json
-  outputs/single_da_05_input82_ablation/backgrounds/manifest.json
-  outputs/bg_t2m_train_2018_2020/manifest.json
-  outputs/bg_t2m_train_2018_2020/m2_diagnostic.json
-  outputs/bg_t2m_val_2021/manifest.json
-  outputs/bg_t2m_test_2022/manifest.json
-  outputs/fullstate_backgrounds_test_2022/manifest.json
-  outputs/single_da_12_aifs_background/seed42/da/formal/best.pt
-  outputs/single_da_12_aifs_background/seed42/da/formal/result.json
-  outputs/single_da_12_aifs_background/seed43/da/formal/best.pt
-  outputs/single_da_12_aifs_background/seed42/neural_correction/formal/best.pt
-  outputs/single_da_12_aifs_background/seed43/neural_correction/formal/best.pt
-  outputs/single_da_09_full82_loss_balanced/seed42/da/formal/best.pt
-  outputs/single_da_09_full82_loss_balanced/seed43/da/formal/best.pt
-  outputs/single_da_11_multiscale/seed42/da/formal/best.pt
-  outputs/single_da_11_multiscale/seed43/da/formal/best.pt
-  outputs/single_da_08_full82_large/seed42/da/formal/best.pt
-  outputs/single_da_08_full82_large/seed43/da/formal/best.pt
-)
+check_disjoint() {  # after build_lists: no keep file may lie inside a purged entry
+  local p n=0 c
+  while IFS= read -r p; do
+    if [ -d "$ROOT/$p" ]; then
+      c=$(awk -v pre="$p/" 'index($0, pre) == 1 {n++} END {print n + 0}' "$TMP/keep.txt")
+      if [ "$c" -ne 0 ]; then echo "  $c keep files inside purged $p (first: $(awk -v pre="$p/" 'index($0, pre) == 1 {print; exit}' "$TMP/keep.txt"))" >&2; n=$((n + c)); fi
+    elif grep -qxF -- "$p" "$TMP/keep.txt"; then
+      echo "  $p is in both sets" >&2; n=$((n + 1))
+    fi
+  done < "$TMP/purge.txt"
+  [ "$n" -eq 0 ] || die "keep and purge sets overlap ($n file(s))"
+  return 0
+}
 
 check_required_kept() {  # after build_lists
   local f n=0
@@ -164,34 +150,29 @@ check_required_kept() {  # after build_lists
     grep -qxF -- "$f" "$TMP/keep.txt" || die "trained weight not in the keep set: $f"
     n=$((n + 1))
   done < <(cd "$ROOT" && find outputs -type f \( -name best.pt -o -name '*.ckpt' \) -print0)
-  echo "required assets: ${#REQUIRED_KEPT[@]} named files + $n trained weights, all in the keep set"
+  echo "required assets: ${#REQUIRED_KEPT[@]} named files + $n trained weights, all in the keep set" >&2
   return 0
 }
 
-plan() {
+check_all() {  # sanity_root + rules + lists + every consistency assertion
   sanity_root
   check_rules_mirror
   build_lists
+  check_disjoint
   check_required_kept
-  tr '\0' '\n' < "$TMP/purge0" | sort > "$TMP/purge.txt"
-  comm -12 "$TMP/keep.txt" "$TMP/purge.txt" > "$TMP/overlap.txt"
-  local n_keep n_purge n_overlap
-  n_keep=$(wc -l < "$TMP/keep.txt"); n_purge=$(wc -l < "$TMP/purge.txt")
-  n_overlap=$(wc -l < "$TMP/overlap.txt")
-  printf 'keep set : %6d files  %8s GB  (copied onto a fresh clone on the new machine)\n' \
-    "$n_keep" "$(gb "$(size_of "$TMP/keep0")")"
-  printf 'purge set: %6d files  %8s GB  (deleted here; regenerable per MIGRATION_GUIDE.md)\n' \
-    "$n_purge" "$(gb "$(size_of "$TMP/purge0")")"
-  printf 'overlap  : %6d files  (must be 0)\n' "$n_overlap"
-  if [ "$n_overlap" -ne 0 ]; then head -20 "$TMP/overlap.txt"; die "keep and purge sets overlap"; fi
-  echo "purge set, by entry:"
-  local p
-  for p in "${PURGE_FIXED[@]}"; do [ -e "$ROOT/$p" ] && echo "  $p"; done
-  for p in "${PURGE_OUTPUTS[@]}"; do
-    if [ -d "$ROOT/outputs/$p" ] && [ ! -L "$ROOT/outputs/$p" ]; then echo "  outputs/$p"; fi
-  done
-  echo "  outputs/**/*.lock and outputs/**/*.pid (stale runtime locks)"
-  echo "kept symlinks under outputs/ (aliases of purged families; copied, not followed): $(cd "$ROOT" && find outputs -type l | wc -l)"
+}
+
+plan() {
+  check_all
+  printf 'keep set : %6d entries  %8s GB  (copied onto a fresh clone on the new machine)\n' \
+    "$(wc -l < "$TMP/keep.txt")" "$(gb "$(size_of "$TMP/keep.txt")")"
+  printf 'purge set: %6d entries  %8s GB  (deleted here; regenerable per MIGRATION_GUIDE.md)\n' \
+    "$(wc -l < "$TMP/purge.txt")" "$(gb "$(size_of "$TMP/purge.txt")")"
+  echo "keep/purge overlap: 0"
+  echo "purge set:"
+  { grep -vE '\.(lock|pid)$' "$TMP/purge.txt" || true; } | sed 's/^/  /'
+  echo "  + $(grep -cE '\.(lock|pid)$' "$TMP/purge.txt" || true) stale runtime *.lock / *.pid files under outputs/"
+  echo "kept symlinks under outputs/ (aliases of purged families; copied, not followed): $(cd "$ROOT" && find outputs -type l | sort | tr '\n' ' ')"
   return 0
 }
 
@@ -208,28 +189,32 @@ dest_root() {
 
 apply_keep_set() {
   local dest; dest=$(dest_root)
-  plan
+  check_all
   echo "copying outputs/ keep set -> $dest/outputs/"
   rsync -aH --filter="merge $RULES" "$ROOT/outputs/" "$dest/outputs/"
-  evidence_logs > "$TMP/logs.txt"; tr '\n' '\0' < "$TMP/logs.txt" > "$TMP/logs0"
+  local logs="$TMP/logs0"
+  evidence_logs > "$TMP/logs.txt"; tr '\n' '\0' < "$TMP/logs.txt" > "$logs"
   echo "copying $(wc -l < "$TMP/logs.txt") evidence logs -> $dest/experiments/**"
-  (cd "$ROOT" && rsync -a --from0 --files-from="$TMP/logs0" ./ "$dest/")
+  (cd "$ROOT" && rsync -a --from0 --files-from="$logs" ./ "$dest/")
   verify_keep_set "$dest"
 }
 
 verify_keep_set() {  # $1 = destination root
   local dest; dest=$(cd "$1" && pwd)
-  sanity_root; check_rules_mirror; build_lists; check_required_kept
-  (cd "$ROOT" && xargs -0 sha256sum < "$TMP/keep0" 2>/dev/null) | sort -k2 > "$TMP/src.sha"
-  (cd "$dest" && xargs -0 sha256sum < "$TMP/keep0" 2>/dev/null) | sort -k2 > "$TMP/dst.sha" || true
-  # sha256sum follows symlinks (and says nothing usable about symlinked dirs), so
-  # symlinks are compared by target instead.
+  check_all
+  tr '\n' '\0' < "$TMP/keep.txt" > "$TMP/keep0"
+  # sha256sum follows symlinks and fails on symlinked directories (which would
+  # abort this script under pipefail), so its status is ignored here and symlinks
+  # are compared by target instead. A regular file missing in the destination
+  # simply yields no line, which the diff below reports.
+  (cd "$ROOT" && { xargs -0 sha256sum < "$TMP/keep0" 2>/dev/null || true; }) | sort -k2 > "$TMP/src.sha"
+  (cd "$dest" && { xargs -0 sha256sum < "$TMP/keep0" 2>/dev/null || true; }) | sort -k2 > "$TMP/dst.sha"
   (cd "$ROOT" && find outputs -type l -printf '%p -> %l\n' | sort) > "$TMP/src.ln"
-  (cd "$dest" && find outputs -type l -printf '%p -> %l\n' | sort) > "$TMP/dst.ln" || true
+  (cd "$dest" && find outputs -type l -printf '%p -> %l\n' | sort) > "$TMP/dst.ln"
   if diff -q "$TMP/src.sha" "$TMP/dst.sha" >/dev/null && diff -q "$TMP/src.ln" "$TMP/dst.ln" >/dev/null; then
     echo "VERIFIED: $(wc -l < "$TMP/src.sha") files with identical sha256 and $(wc -l < "$TMP/src.ln") symlinks, in $dest"
   else
-    echo "MISMATCH between $ROOT and $dest (first lines; a file absent in the destination shows as '<' only):" >&2
+    echo "MISMATCH between $ROOT and $dest ('<' only = absent or different in the destination):" >&2
     diff "$TMP/src.sha" "$TMP/dst.sha" | head -20 >&2
     diff "$TMP/src.ln" "$TMP/dst.ln" | head -20 >&2
     exit 1
@@ -240,18 +225,13 @@ verify_keep_set() {  # $1 = destination root
 purge() {
   [ "${ARG:-}" = "--yes" ] || die "--purge deletes regenerable data on this machine; rerun as '--purge --yes'"
   plan
-  local p d
+  local p
   echo "deleting..."
   for p in "${PURGE_FIXED[@]}"; do
     if [ -e "$ROOT/$p" ] || [ -L "$ROOT/$p" ]; then rm -rf --one-file-system -- "$ROOT/$p"; fi
   done
-  for d in "${PURGE_OUTPUTS[@]}"; do
-    # Symlinked aliases (arches_backgrounds_* -> bg_t2m_*) are wiring, not bulk:
-    # they are copied, never followed into and never removed here.
-    [ -d "$ROOT/outputs/$d" ] && [ ! -L "$ROOT/outputs/$d" ] || continue
-    # Same selector as build_lists: provenance records survive, the bulk does not.
-    find "$ROOT/outputs/$d" -mindepth 1 ! -name manifest.json ! -name m2_diagnostic.json -delete
-    rmdir "$ROOT/outputs/$d" 2>/dev/null || true
+  for p in "${PURGE_OUTPUTS[@]}"; do
+    if [ -d "$ROOT/outputs/$p" ] && [ ! -L "$ROOT/outputs/$p" ]; then rm -rf --one-file-system -- "$ROOT/outputs/$p"; fi
   done
   find "$ROOT/outputs" -type f \( -name '*.lock' -o -name '*.pid' \) -delete
   echo "after purge:"
@@ -261,10 +241,10 @@ purge() {
 }
 
 list_mode() {  # --list keep|purge : print a set (one path per line, relative to ROOT)
-  sanity_root; check_rules_mirror; build_lists
+  check_all
   case "${ARG:-}" in
     keep) cat "$TMP/keep.txt" ;;
-    purge) tr '\0' '\n' < "$TMP/purge0" | sort ;;
+    purge) cat "$TMP/purge.txt" ;;
     *) die "usage: $0 --list keep|purge" ;;
   esac
   return 0
