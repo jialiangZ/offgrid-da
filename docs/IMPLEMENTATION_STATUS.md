@@ -20,7 +20,7 @@
 | 脉冲响应探针 | ✅ 稠密区 400km / 稀疏区 1200km 足迹 | `outputs/step3_impulse` |
 | 延长训练预算检查（§四）| ✅ 双臂收回缺口 5%/9.5%，步数非主因 | `outputs/single_da_10_budget_extension` |
 | 噪声剂量-响应（§八扩展①）| ✅ 噪声剂量闭合合成→真实差距 67–75%（分片线性交点 k≈0.78–0.83，PCHIP 0.85–0.90；2026-11-15 复核更正，原记 k≈0.95 在任何标准内插下不可复现） | `outputs/step4_noise_response`；注册表 S4 |
-| 预报模型升级（AIFS 质量上限线） | ✅ P0–P4 全链完成（2026-11-19）：P2 1458 配对 T2M 0.4298 vs 0.4414；P3 4 臂 DA 0.3759/0.3761、NC 0.3777/0.3777；2022 DA 0.3490/0.3492（无 NC）；未做 AIFS 循环/预报反馈 | `experiment_logs/2026-11-19_single_da_12_AIFS背景替换线P0-P4_最终报告.md`、`experiment_logs/2026-12-02_single_da_12_AIFS单周期同化结果复盘.md`、`configs/forecast/aifs_single_1_1_6h_contract.json` |
+| 预报模型升级（AIFS 质量上限线） | ✅ P0–P4 全链完成（2026-11-19）：P2 1458 配对 T2M 0.4298 vs 0.4414；P3 4 臂 DA 0.3759/0.3761、NC 0.3777/0.3777；2022 DA 0.3490/0.3492；✅ 观测边际跨年复核（2026-12-02）：2022/2021 每日 00Z Δ = RMSE(NC) − RMSE(DA) 0.00234/0.00242 K，区间在零上；未做 AIFS 循环/预报反馈 | `experiment_logs/2026-11-19_single_da_12_AIFS背景替换线P0-P4_最终报告.md`、`experiment_logs/2026-12-02_single_da_12_AIFS单周期同化结果复盘.md`、`experiment_logs/2026-12-02_single_da_12_NC匹配与跨年观测增益_结果报告.md`、`configs/forecast/aifs_single_1_1_6h_contract.json` |
 | 传统 DA 基线（静态 3D-Var / LETKF-pbc） | ✅ 2021/2022 全年：da_11 0.4284 < letkf 0.4391 ≈ var3d 0.4398 < 背景 0.4414；屏蔽露点后神经优势消失 | `experiment_logs/2026-11-16_traditional_da_v1_传统DA对比_汇总报告.md`、`TRADITIONAL_DA_V1.md`、`src/offgrid_da/traditional/` |
 
 ## 实验线索引
