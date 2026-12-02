@@ -14,7 +14,7 @@ Residual single-cycle DA: `analysis = background + Δθ(background, off-grid obs
 - ✅ 留出站实测验证 + 露点屏蔽消融 **step8_heldout_station_td_mask_da12（2026-12-02）**：以留出站自己的 METAR 为参考（2022 365 × 00Z，322,194 条），DA 优于 NC **G = 0.0095 K**（NC 的 0.41%，95% [0.0077, 0.0114]）；屏蔽露点后 DA 劣于 NC（C = 0.0155 K；格点 −0.0131）→ 推理期依赖露点；92% 收益来自 <100 km。报告 `docs/experiment_logs/2026-12-02_step8_留出站实测验证与露点屏蔽消融_结果报告.md`
 - ✅ 传统 DA 对比 traditional_da_v1 完成（2026-11-16）：`docs/experiment_logs/2026-11-16_traditional_da_v1_传统DA对比_汇总报告.md`
 - ⏳ 未做：匹配 NC/DA 的 AIFS +6 h 起报实验（Step 8 判读指向）、训练期露点消融（四变量 vs 五变量匹配重训）、AIFS 版分析场写回预报/循环、AIFS × da_11 交叉、2022 四相位全年（见注册表待办）
-- 按日期浏览全部实验：`docs/experiment_logs/README.md`｜叙事总册：`docs/EXPERIMENT_REGISTRY.md`｜迁移：`docs/MIGRATION_GUIDE.md`｜仓库规则：`AGENTS.md`
+- 按日期浏览全部实验：`docs/experiment_logs/README.md`｜叙事总册：`docs/EXPERIMENT_REGISTRY.md`｜迁移：`docs/MIGRATION_GUIDE.md`（2026-12-03 第二版；迁移就绪状态见日志索引首行）｜仓库规则：`AGENTS.md`
 
 ## Setup
 
