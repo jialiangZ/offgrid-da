@@ -26,10 +26,17 @@ scripts/migration_keep_set.sh --purge --yes          # 最后一步：删除本�
 
 ```bash
 git clone https://github.com/jialiangZ/offgrid-da.git && cd offgrid-da
-#   方式 A：把旧机上已 --apply 并 VERIFIED 的那份克隆拷过来
-#   方式 B：旧机 --purge 之后，把整个仓库目录拷过来（不要带根目录 .venv）
+#   方式 A：旧机可达 —— 把旧机上已 --apply 并 VERIFIED 的那份克隆拷过来
+#   方式 B：旧机已 --purge —— 把整个仓库目录拷过来（不要带根目录 .venv）
+#   方式 C：只能访问 GitHub —— 见下，从私有 Release 取搬运集
+gh auth login                                   # 方式 C 需要：私有仓库的 Release 只对本人可见
+mkdir -p /tmp/keep-set && gh release download -R jialiangZ/offgrid-da-keep-set -D /tmp/keep-set
+bash scripts/migration_release.sh unpack /tmp/keep-set
 # 然后：§3 路径 → §4 环境 → §5 数据（按需）→ §8 验证
 ```
+
+只 `git clone` 拿不到训练权重、冻结包和任何实验结果（它们都不入库），也复评不了任何已有
+数字；`clone` 加上搬运集才是完整的"拉代码 → 取搬运集 → 下载数据 → 复评"。
 
 ## 1. 三类东西
 
@@ -60,6 +67,18 @@ git clone https://github.com/jialiangZ/offgrid-da.git && cd offgrid-da
 
 工具在复制或删除前断言：搬运集中没有任何文件位于待删条目内；15 个指名资产与 `outputs/` 下
 全部 57 个训练权重都在搬运集内；`--apply` 结束时逐文件比对 sha256 并报告 `VERIFIED`。
+
+**搬运集不在 git 里，有三种带法：**
+
+| 方式 | 适用 | 做法 | 校验 |
+|---|---|---|---|
+| A | 新机能连到旧机 | 旧机对新克隆跑 `migration_keep_set.sh --apply`，再把这份克隆拷过去 | `VERIFIED`（逐文件 sha256）|
+| B | 旧机已执行 `--purge` | 直接拷整个仓库目录（不带根目录 `.venv`）| 无；先在旧机跑 `migration_check_evidence.py` |
+| C | 新机只能访问 GitHub | 私有仓库 `jialiangZ/offgrid-da-keep-set` 的 Release（标签 `keep-set-<提交短哈希>`，取最新）| `migration_release.sh unpack` 逐文件比对 `MANIFEST.sha256` 与 `SYMLINKS.txt` |
+
+方式 C 的附件由旧机的 `scripts/migration_release.sh pack OUT_DIR` 生成：若干个**各自独立**的
+`*.partNN.tar.gz`（每卷小于 2 GB，GitHub 单个附件上限）加 `MANIFEST.sha256`、`SYMLINKS.txt`、
+`SHA256SUMS`。某一卷下载坏了只需重下那一卷。打包前须提交并推送（分卷按 HEAD 命名）。
 
 **不留在原位的东西——背景家族的 `manifest.json`**：三个背景生成器都按"清单里有的时次 = 文件
 已存在"续跑，全状态版还比对清单头的 `generator_sha256` 与脚本自身摘要。清单在、数据文件不在时，
@@ -234,7 +253,8 @@ AIFS 背景本身只有 60 GB，但再生它要先下载 1.4 TB 输入。若新�
 
 ## 8. 验证清单
 
-1. `git log -1` 与旧机最后一个提交一致；`git status` 干净。
+1. `git log -1` 与旧机最后一个提交一致；`git status` 干净（方式 C 解包后输出 `UNPACKED`，
+   并给出搬运集打包时的提交）。
 2. `sha256sum outputs/forecast_freeze/archesweather_250k_20261031/checkpoint.ckpt`
    = `267641ee1f0512a6ef38e4b0ccd7167b6fe64d7f1fbb5a199dd675a6b0c3d230`。
 3. `.venv/bin/python scripts/migration_check_evidence.py`：`LOST = 0`
