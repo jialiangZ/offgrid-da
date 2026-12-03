@@ -30,7 +30,8 @@ git clone https://github.com/jialiangZ/offgrid-da.git && cd offgrid-da
 #   方式 B：旧机已 --purge —— 把整个仓库目录拷过来（不要带根目录 .venv）
 #   方式 C：只能访问 GitHub —— 见下，从私有 Release 取搬运集
 gh auth login                                   # 方式 C 需要：私有仓库的 Release 只对本人可见
-mkdir -p /tmp/keep-set && gh release download -R jialiangZ/offgrid-da-keep-set -D /tmp/keep-set
+mkdir -p /tmp/keep-set
+gh release download -R jialiangZ/offgrid-da-keep-set -D /tmp/keep-set -p '*'   # -p 必须带，否则 gh 直接报错
 bash scripts/migration_release.sh unpack /tmp/keep-set
 # 然后：§3 路径 → §4 环境 → §5 数据（按需）→ §8 验证
 ```
@@ -76,9 +77,17 @@ bash scripts/migration_release.sh unpack /tmp/keep-set
 | B | 旧机已执行 `--purge` | 直接拷整个仓库目录（不带根目录 `.venv`）| 无；先在旧机跑 `migration_check_evidence.py` |
 | C | 新机只能访问 GitHub | 私有仓库 `jialiangZ/offgrid-da-keep-set` 的 Release（标签 `keep-set-<提交短哈希>`，取最新）| `migration_release.sh unpack` 逐文件比对 `MANIFEST.sha256` 与 `SYMLINKS.txt` |
 
+方式 C 已于 2026-12-03 端到端验证（Release `keep-set-96798ed9d588`，5 卷共 6.11 GB）：从 GitHub
+下载、校验、在全新克隆里解包，再与源端逐文件比对，16,796 个文件与 2 个符号链接全部一致。
+
 方式 C 的附件由旧机的 `scripts/migration_release.sh pack OUT_DIR` 生成：若干个**各自独立**的
 `*.partNN.tar.gz`（每卷小于 2 GB，GitHub 单个附件上限）加 `MANIFEST.sha256`、`SYMLINKS.txt`、
 `SHA256SUMS`。某一卷下载坏了只需重下那一卷。打包前须提交并推送（分卷按 HEAD 命名）。
+
+方式 C 的两个常见卡点：新机没有 `gh` 就先装（Debian/Ubuntu `apt install gh`；conda
+`conda install -c conda-forge gh`）；无图形界面的服务器没法走浏览器登录，改用令牌：
+`gh auth login --with-token < token.txt`（细粒度令牌对该私有仓库给 Contents 只读权限；经典令牌选
+`repo` 范围）。解包之后 `/tmp/keep-set` 可以删，约 6 GB。
 
 **不留在原位的东西——背景家族的 `manifest.json`**：三个背景生成器都按"清单里有的时次 = 文件
 已存在"续跑，全状态版还比对清单头的 `generator_sha256` 与脚本自身摘要。清单在、数据文件不在时，
