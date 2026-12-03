@@ -30,35 +30,41 @@ pack() {
   mkdir -p "$DIR"; DIR=$(cd "$DIR" && pwd)
   if [ "$DIR" = "$ROOT" ] || [[ "$DIR" == "$ROOT"/* ]]; then die "OUT_DIR must be outside the repository"; fi
   [ -z "$(git -C "$ROOT" status -s)" ] || die "uncommitted changes: commit first, the parts are named after HEAD"
-  local tmp; tmp=$(mktemp -d); trap 'rm -rf "$tmp"' EXIT
-  "$TOOL" --list keep 2>/dev/null > "$tmp/keep.txt"
+  # A global, not a local: the EXIT trap runs after the function's scope is gone.
+  WORK=$(mktemp -d); trap 'rm -rf "$WORK"' EXIT
+  "$TOOL" --list keep 2>/dev/null > "$WORK/keep.txt"
 
-  : > "$tmp/files.txt"; : > "$DIR/SYMLINKS.txt"
+  : > "$WORK/files.txt"; : > "$DIR/SYMLINKS.txt"
   local f
   while IFS= read -r f; do
     if [ -L "$ROOT/$f" ]; then
       printf '%s -> %s\n' "$f" "$(readlink "$ROOT/$f")" >> "$DIR/SYMLINKS.txt"
     elif [ -f "$ROOT/$f" ]; then
-      printf '%s\n' "$f" >> "$tmp/files.txt"
+      printf '%s\n' "$f" >> "$WORK/files.txt"
     else
       die "neither a file nor a symlink: $f"
     fi
-  done < "$tmp/keep.txt"
-  tr '\n' '\0' < "$tmp/files.txt" > "$tmp/files0"
-  (cd "$ROOT" && xargs -0 sha256sum < "$tmp/files0") | sort -k2 > "$DIR/MANIFEST.sha256"
-  (cd "$ROOT" && du -b --apparent-size --files0-from="$tmp/files0") > "$tmp/sizes.txt"   # <size>\t<path>
+  done < "$WORK/keep.txt"
+  tr '\n' '\0' < "$WORK/files.txt" > "$WORK/files0"
+  (cd "$ROOT" && xargs -0 sha256sum < "$WORK/files0") | sort -k2 > "$DIR/MANIFEST.sha256"
+  (cd "$ROOT" && du -b --apparent-size --files0-from="$WORK/files0") > "$WORK/sizes.txt"   # <size>\t<path>
 
-  # greedy partition in keep-list order; a single file never exceeds one part
-  awk -F'\t' -v max="$MAX" -v out="$tmp" '
+  # Greedy partition in keep-list order; a single file never exceeds one part.
+  # The per-part lists are NUL-terminated because tar reads them with --null.
+  awk -F'\t' -v max="$MAX" '
     BEGIN { part = 1; sum = 0 }
     { if (sum > 0 && sum + $1 > max) { part++; sum = 0 }
-      sum += $1; print $2 > sprintf("%s/part%02d.0", out, part) }' "$tmp/sizes.txt"
+      sum += $1; printf "%02d\t%s\n", part, $2 }' "$WORK/sizes.txt" > "$WORK/assign.txt"
+  local n
+  for n in $(cut -f1 "$WORK/assign.txt" | uniq); do
+    awk -F'\t' -v p="$n" '$1 == p { print $2 }' "$WORK/assign.txt" | tr '\n' '\0' > "$WORK/part$n.0"
+  done
 
-  local sha base list n p
+  local sha base list p
   sha=$(git -C "$ROOT" rev-parse --short=12 HEAD)
   base="offgrid-da-keep-set-$sha"
-  rm -f "$DIR"/offgrid-da-keep-set-*.part*.tar.gz
-  for list in "$tmp"/part*.0; do
+  rm -f "$DIR"/offgrid-da-keep-set-*.part*.tar.gz "$DIR/SHA256SUMS"
+  for list in "$WORK"/part*.0; do
     n=${list##*/part}; n=${n%.0}
     tar -I 'gzip -1' -cf "$DIR/$base.part$n.tar.gz" -C "$ROOT" --null --no-recursion -T "$list"
   done
