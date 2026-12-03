@@ -34,11 +34,12 @@ pack() {
   WORK=$(mktemp -d); trap 'rm -rf "$WORK"' EXIT
   "$TOOL" --list keep 2>/dev/null > "$WORK/keep.txt"
 
-  : > "$WORK/files.txt"; : > "$DIR/SYMLINKS.txt"
+  : > "$WORK/files.txt"; : > "$WORK/links.txt"; : > "$DIR/SYMLINKS.txt"
   local f
   while IFS= read -r f; do
     if [ -L "$ROOT/$f" ]; then
       printf '%s -> %s\n' "$f" "$(readlink "$ROOT/$f")" >> "$DIR/SYMLINKS.txt"
+      printf '%s\n' "$f" >> "$WORK/links.txt"       # archived as symlinks (tar does not follow them)
     elif [ -f "$ROOT/$f" ]; then
       printf '%s\n' "$f" >> "$WORK/files.txt"
     else
@@ -59,6 +60,8 @@ pack() {
   for n in $(cut -f1 "$WORK/assign.txt" | uniq); do
     awk -F'\t' -v p="$n" '$1 == p { print $2 }' "$WORK/assign.txt" | tr '\n' '\0' > "$WORK/part$n.0"
   done
+  # The symlinks ride in the first part (an empty links.txt appends nothing).
+  [ -s "$WORK/links.txt" ] && tr '\n' '\0' < "$WORK/links.txt" >> "$WORK/part01.0"
 
   local sha base list p
   sha=$(git -C "$ROOT" rev-parse --short=12 HEAD)
