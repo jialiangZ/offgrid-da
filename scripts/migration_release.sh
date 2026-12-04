@@ -1,7 +1,9 @@
 #!/usr/bin/env bash
-# Pack the migration keep set for a GitHub Release, or unpack it on the new machine.
+# Pack the migration keep set for a GitHub Release, then fetch and unpack it on the
+# new machine. No root and no gh are needed there.
 #
 #   scripts/migration_release.sh pack OUT_DIR [MAX_PART_BYTES]   old machine: write the release files
+#   scripts/migration_release.sh fetch PARTS_DIR                new machine: download them from the Release
 #   scripts/migration_release.sh unpack PARTS_DIR                new machine: inside a fresh clone
 #
 # The keep set is what scripts/migration_keep_set.sh --list keep prints (that runs
@@ -11,13 +13,19 @@
 #   SYMLINKS.txt                                keep-set symlinks, "path -> target"
 #   SHA256SUMS                                  digests of all of the above
 # GitHub refuses a release asset of 2 GiB or more, hence the parts. Each part is a
-# complete archive of its own, so one failed download is re-fetched alone. unpack
-# checks the downloaded files against SHA256SUMS, extracts the parts at the
-# repository root and re-verifies every file: what lands is what was packed.
+# complete archive of its own, so one failed download is re-fetched alone. fetch
+# uses a logged-in gh when there is one and otherwise curl plus a token in GH_TOKEN
+# (or GITHUB_TOKEN) that may read the private repository. The token goes to
+# api.github.com only: each asset is asked for there and downloaded from the signed
+# storage URL it answers with. On the curl route a rerun resumes a partial file and
+# skips complete ones. unpack checks everything against SHA256SUMS, extracts the
+# parts at the repository root and re-verifies every file: what lands is what was
+# packed.
 set -euo pipefail
 
 ROOT=$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)
 TOOL=$ROOT/scripts/migration_keep_set.sh
+REPO_SLUG=jialiangZ/offgrid-da-keep-set
 MODE=${1:-}
 DIR=${2:-}
 MAX=${3:-1750000000}      # uncompressed bytes per part; gzip barely shrinks weights
@@ -123,8 +131,74 @@ unpack() {
   echo "next: .venv/bin/python scripts/migration_check_evidence.py   (LOST must be 0)"
 }
 
+fetch() {
+  [ -n "$DIR" ] || die "usage: $0 fetch PARTS_DIR"
+  mkdir -p "$DIR"; DIR=$(cd "$DIR" && pwd)
+  local n=0 via_gh=0
+  if command -v gh >/dev/null 2>&1 && gh auth status >/dev/null 2>&1; then
+    echo "using the logged-in gh (it downloads every asset again)"
+    via_gh=1
+    # gh refuses to overwrite an existing file instead of replacing it, so stale or
+    # partial copies go first (only the release's own file names are touched).
+    rm -f "$DIR"/offgrid-da-keep-set-*.part*.tar.gz "$DIR/MANIFEST.sha256" "$DIR/SYMLINKS.txt" "$DIR/SHA256SUMS"
+    gh release download -R "$REPO_SLUG" -D "$DIR" -p '*'
+  else
+    local token="${GH_TOKEN:-${GITHUB_TOKEN:-}}"
+    [ -n "$token" ] || die "no logged-in gh and no token in GH_TOKEN. Create a fine-grained token with
+  Contents: read-only on $REPO_SLUG (https://github.com/settings/personal-access-tokens/new), then
+  run:  read -rs GH_TOKEN && export GH_TOKEN   (paste the token; it stays out of the shell history)"
+    command -v curl >/dev/null 2>&1 || die "curl is needed (it was not found on PATH)"
+    # Only the API accepts a token for a private repository: the github.com/.../releases/download/
+    # addresses answer 404 whatever headers are sent. The API lists the assets and, asked for
+    # octet-stream, answers a 302 to a signed storage URL, which is then fetched without the token.
+    local api="https://api.github.com/repos/$REPO_SLUG/releases/latest"
+    local auth=(-H "Authorization: Bearer $token" -H "Accept: application/vnd.github+json")
+    WORK=$(mktemp -d); trap 'rm -rf "$WORK"' EXIT
+    curl -fsS "${auth[@]}" "$api" | tr -d '\n' \
+      | grep -o '"url": *"[^"]*",[^{}]*"name": *"[^"]*"' \
+      | sed -E 's/"url": *"([^"]*)",.*"name": *"([^"]*)"/\2 \1/' > "$WORK/assets.txt" \
+      || die "could not list the release assets: is the token valid and allowed to read $REPO_SLUG?"
+    local want name url code loc
+    # asset_api <name> -> API url of that asset
+    asset_api() { awk -v n="$1" '$1 == n { print $2; exit }' "$WORK/assets.txt"; }
+    # get <name>: into DIR, resuming a partial file, token to api.github.com only
+    get() {
+      url=$(asset_api "$1"); [ -n "$url" ] || die "$1 is not an asset of the latest release"
+      read -r code loc <<< "$(curl -sS -o "$WORK/body" -w '%{http_code} %{redirect_url}' \
+        -H "Authorization: Bearer $token" -H "Accept: application/octet-stream" "$url")" \
+        || die "could not request $1"
+      if [ -n "$loc" ]; then
+        curl -fL --retry 5 --retry-delay 3 -C - -o "$DIR/$1" "$loc" || die "download of $1 failed: rerun the same command, it resumes"
+      elif [ "$code" = 200 ]; then
+        mv "$WORK/body" "$DIR/$1"
+      else
+        die "unexpected answer for $1: HTTP $code"
+      fi
+    }
+    get SHA256SUMS
+    while read -r want name; do
+      [ -n "$name" ] || continue
+      if [ -f "$DIR/$name" ] && [ "$(sha256sum < "$DIR/$name" | cut -d' ' -f1)" = "$want" ]; then
+        echo "  present  $name"
+        continue
+      fi
+      get "$name"
+      echo "  fetched  $name"
+      n=$((n + 1))
+    done < <(awk '{print $1, $2}' "$DIR/SHA256SUMS")
+  fi
+  (cd "$DIR" && sha256sum -c --quiet SHA256SUMS) || die "a downloaded file fails its checksum: rerun the same command"
+  if [ "$via_gh" = 1 ]; then
+    echo "FETCHED: $(wc -l < "$DIR/SHA256SUMS") files verified against SHA256SUMS in $DIR"
+  else
+    echo "FETCHED: $(wc -l < "$DIR/SHA256SUMS") files verified against SHA256SUMS in $DIR ($n downloaded in this run)"
+  fi
+  echo "next: $0 unpack $DIR"
+}
+
 case "$MODE" in
   pack) pack ;;
+  fetch) fetch ;;
   unpack) unpack ;;
-  *) sed -n '5,6p' "${BASH_SOURCE[0]}" | sed 's/^# \{0,1\}//'; exit 2 ;;
+  *) sed -n '5,7p' "${BASH_SOURCE[0]}" | sed 's/^# \{0,1\}//'; exit 2 ;;
 esac

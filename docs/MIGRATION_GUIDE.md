@@ -28,11 +28,11 @@ scripts/migration_keep_set.sh --purge --yes          # 最后一步：删除本�
 git clone https://github.com/jialiangZ/offgrid-da.git && cd offgrid-da
 #   方式 A：旧机可达 —— 把旧机上已 --apply 并 VERIFIED 的那份克隆拷过来
 #   方式 B：旧机已 --purge —— 把整个仓库目录拷过来（不要带根目录 .venv）
-#   方式 C：只能访问 GitHub —— 见下，从私有 Release 取搬运集
-gh auth login                                   # 方式 C 需要：私有仓库的 Release 只对本人可见
-mkdir -p /tmp/keep-set
-gh release download -R jialiangZ/offgrid-da-keep-set -D /tmp/keep-set -p '*'   # -p 必须带，否则 gh 直接报错
+#   方式 C：只能访问 GitHub —— 见下，从私有 Release 取搬运集（不需要 root，也不需要 gh）
+read -rs GH_TOKEN && export GH_TOKEN    # 方式 C：粘贴一个能读该私有仓库的令牌，回车；不进 shell 历史
+bash scripts/migration_release.sh fetch /tmp/keep-set
 bash scripts/migration_release.sh unpack /tmp/keep-set
+unset GH_TOKEN
 # 然后：§3 路径 → §4 环境 → §5 数据（按需）→ §8 验证
 ```
 
@@ -75,19 +75,30 @@ bash scripts/migration_release.sh unpack /tmp/keep-set
 |---|---|---|---|
 | A | 新机能连到旧机 | 旧机对新克隆跑 `migration_keep_set.sh --apply`，再把这份克隆拷过去 | `VERIFIED`（逐文件 sha256）|
 | B | 旧机已执行 `--purge` | 直接拷整个仓库目录（不带根目录 `.venv`）| 无；先在旧机跑 `migration_check_evidence.py` |
-| C | 新机只能访问 GitHub | 私有仓库 `jialiangZ/offgrid-da-keep-set` 的 Release（标签 `keep-set-<提交短哈希>`，取最新）| `migration_release.sh unpack` 逐文件比对 `MANIFEST.sha256` 与 `SYMLINKS.txt` |
+| C | 新机只能访问 GitHub | `bash scripts/migration_release.sh fetch PARTS_DIR`：有已登录的 gh 就用 gh，否则用 `curl` + `GH_TOKEN` | `fetch` 核对 `SHA256SUMS`；`unpack` 逐文件比对 `MANIFEST.sha256` 与 `SYMLINKS.txt`。附件在私有仓库 `jialiangZ/offgrid-da-keep-set` 的最新 Release（标签 `keep-set-<提交短哈希>`）|
 
 方式 C 已于 2026-12-03 端到端验证（Release `keep-set-96798ed9d588`，5 卷共 6.11 GB）：从 GitHub
 下载、校验、在全新克隆里解包，再与源端逐文件比对，16,796 个文件与 2 个符号链接全部一致。
+2026-12-05 增加了不依赖 gh 的取法（令牌 + curl），同样端到端验证过。
 
 方式 C 的附件由旧机的 `scripts/migration_release.sh pack OUT_DIR` 生成：若干个**各自独立**的
 `*.partNN.tar.gz`（每卷小于 2 GB，GitHub 单个附件上限）加 `MANIFEST.sha256`、`SYMLINKS.txt`、
 `SHA256SUMS`。某一卷下载坏了只需重下那一卷。打包前须提交并推送（分卷按 HEAD 命名）。
 
-方式 C 的两个常见卡点：新机没有 `gh` 就先装（Debian/Ubuntu `apt install gh`；conda
-`conda install -c conda-forge gh`）；无图形界面的服务器没法走浏览器登录，改用令牌：
-`gh auth login --with-token < token.txt`（细粒度令牌对该私有仓库给 Contents 只读权限；经典令牌选
-`repo` 范围）。解包之后 `/tmp/keep-set` 可以删，约 6 GB。
+**方式 C 不需要 root，也不需要 gh。**`fetch` 有已登录的 gh 就用 gh，否则只用 `curl` 和一个令牌：
+
+1. 在浏览器里建令牌：GitHub → Settings → Developer settings → Personal access tokens →
+   Fine-grained tokens → Generate new token。Repository access 选 Only select repositories →
+   `jialiangZ/offgrid-da-keep-set`；Permissions → Repository permissions → Contents → Read-only；
+   有效期按迁移需要设（例如 7 天）。
+2. 新机上 `read -rs GH_TOKEN && export GH_TOKEN`（粘贴后回车，不进 shell 历史），运行 `fetch`，
+   完事 `unset GH_TOKEN` 并在 GitHub 上删掉令牌。
+3. 下载中断就重跑同一条命令：未完成的分卷续传，已完整的跳过。约 6 GB，旧机实测 4 分钟。
+
+令牌只发给 `api.github.com`，分卷从它返回的签名地址取。`github.com/…/releases/download/…` 那类
+网页地址对私有仓库一律 404，不要手工拼。令牌无效或无权时 `fetch` 会在几秒内报错退出。
+（本机验证用的是 gh 登录得到的令牌；细粒度令牌的最小权限按 GitHub 文档是 Contents 只读，
+没有实测。不确定时用经典令牌勾 `repo` 范围也可以。）解包之后 `/tmp/keep-set` 可以删。
 
 **不留在原位的东西——背景家族的 `manifest.json`**：三个背景生成器都按"清单里有的时次 = 文件
 已存在"续跑，全状态版还比对清单头的 `generator_sha256` 与脚本自身摘要。清单在、数据文件不在时，
@@ -116,6 +127,9 @@ git diff --stat            # 应为 21 个文件
 
 ## 4. 环境
 
+全程不需要 root。`uv` 装到用户目录：`curl -LsSf https://astral.sh/uv/install.sh | sh`，之后把
+`~/.local/bin` 加进 PATH；系统自带的 Python 版本不够时，`uv venv --python 3.12` 会自动下载一个。
+
 三个环境的**实际包版本**冻结在 `docs/env_freeze/{root,aifs_v1.1,geoarches}.txt`，重建后用
 `uv pip freeze` 与之 diff。旧机的 venv 一律不迁。
 
@@ -134,7 +148,7 @@ cd experiments/archesweather-reproduction
 git clone https://github.com/INRIA/geoarches.git geoarches
 cd geoarches && git checkout fb2285fc960fca4a42ae6d3cfaadabbe68318544
 git apply ../../../outputs/forecast_freeze/archesweather_250k_20261031/geoarches_worktree.patch
-../../scripts/prepare_train_env.sh   # uv sync --frozen + torch 2.5.1+cu124 + 自检
+../../scripts/prepare_train_env.sh   # 从 PATH 找 uv（可用 UV= 指定）：uv sync --frozen + torch 2.5.1+cu124 + 自检
 ```
 
 ### 4.2 AIFS-1.1（仅 AIFS 线需要）
