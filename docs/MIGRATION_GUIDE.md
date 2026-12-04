@@ -172,7 +172,7 @@ uv pip install --python v1.1/.venv "https://github.com/Dao-AILab/flash-attention
 
 | 步 | 内容 | 规模 | 旧机实测 |
 |---|---|---:|---|
-| 5.1 | era5_240 参考场 | 337 GB / 104 片（约 13 GB/年）| 日志未记耗时 |
+| 5.1 | era5_240 参考场 | 复现 DA 结果只需 2017–2023：28 片、约 91 GB；全量 104 片 337 GB 仅重训 ArchesWeather 时需要 | 日志未记耗时 |
 | 5.2 | ArchesWeather T2M 背景 | 2.7 GB | 训练 4,384 + 验证 1,460 + 测试 1,460，合计不到 20 分钟 |
 | 5.2 | ArchesWeather 全状态背景 | 57 GB | 5,844 片 64 分钟；2022 的 1,460 片按比例约 16 分钟 |
 | 5.3 | METAR 观测缓存 | 22 GB | 日志未记耗时 |
@@ -180,15 +180,42 @@ uv pip install --python v1.1/.venv "https://github.com/Dao-AILab/flash-attention
 | 5.5 | AIFS 输入 | 282 GB/年 × 5 | 12 workers 约 312 时次/时 → 约 4.7 小时/年 |
 | 5.6 | AIFS 背景与组装 | 60 GB + 45 GB 硬链接 | 约 583 时次/时 → 约 2.5 小时/年 |
 
+**下载前的预检**（§4.0 的根环境建好之后做）。三个数据源都在 Google Cloud Storage 上，
+而它的 era5 是按 0.6 MiB 的小块存储的，用单个文件测速说明不了问题；按项目自己的读取方式量：
+
+```bash
+df -h ~ | tail -1                                    # 复现全部 DA 结果（不含 AIFS 线）估算约 190 GB，另加 venv 约 17 GB
+nvidia-smi --query-gpu=name,driver_version,memory.total --format=csv
+.venv/bin/python - <<'EOF'
+import time, xarray as xr
+url = "gs://weatherbench2/datasets/era5/1959-2022-6h-240x121_equiangular_with_poles_conservative.zarr"
+ds = xr.open_zarr(url, storage_options={"token": "anon"}, chunks=None)
+t = time.time(); a = ds["2m_temperature"].isel(time=slice(0, 365 * 4)).load(); dt = time.time() - t
+print(f"{a.nbytes / 2**20:.0f} MiB in {dt:.1f} s = {a.nbytes / 2**20 / dt:.1f} MiB/s")
+EOF
+```
+
+旧机这段读出 162 MiB，用时 26 秒，即 6.2 MiB/s（单线程；准备脚本是 4 个进程并发，会更快）。
+新机的数字若低一个量级，era5 首批 91 GB 就要从几小时变成两天左右，这时应考虑从旧机直接传数据，
+而不是重新下载。GPU 若不是 RTX 4090 一类（例如 RTX 50 系），§4.0 的 torch cu124 版本可能不支持，
+先不要装，环境部分需要另行调整。
+
 ### 5.1 era5_240（WeatherBench2 公共 zarr）
 ```bash
 cd experiments/archesweather-reproduction/scripts
-../../.venv/bin/python prepare_era5_1998_2020.py
+# 第一批：复现全部 DA 结果只需要这些（2017–2023，28 片、约 91 GB）
+../../.venv/bin/python prepare_era5_1998_2020.py --years 2017-2020
 ../../.venv/bin/python prepare_era5_2021_2022.py
 # 2023：WB2 只有到 2023-01-10 的分片，全年需从 ARCO v3 保守重网格
 ../geoarches/.venv/bin/python prepare_era5_2023_arco.py --validate-2022
 ../geoarches/.venv/bin/python prepare_era5_2023_arco.py --make-2023     # 裸跑会静默空转，必须带 flag
+# 仅当要从头重训 ArchesWeather：再补 1998–2016（已有的分片会校验后跳过）
+../../.venv/bin/python prepare_era5_1998_2020.py
 ```
+- **为什么只要 2017–2023**：背景生成器按 `domain='all'` 使用目录里现存的分片。2026-12-05 实测：
+  只给 2017–2023 的 28 片时，从 2017 年底到 2023 年底 6 个起报时刻的模型输入（每个 476 万个数值）
+  与给全部 104 片时逐位相同。1998–2016 只在重训 ArchesWeather 时用到；2017 年是为了
+  2018-01-01T00 那个背景的初值（起报于 2017-12-31）。
 - 对账：`data/era5_240/prepare_*_report.json` 与入库快照
   `experiments/archesweather-reproduction/data_manifests/era5_240/` 逐片比较字节数与状态。
 - **约定**：该数据是面积平均（conservative）约定。一切与它对比或喂给 DA 的场必须同约定
@@ -262,7 +289,7 @@ CUDA_VISIBLE_DEVICES=0 ANEMOI_INFERENCE_NUM_CHUNKS=32 v1.1/.venv/bin/python run_
 | 项 | 大小 |
 |---|---:|
 | git + 搬运集 | 7.7 GB |
-| era5_240 | 约 13 GB/年（26 年共 337 GB）|
+| era5_240 | 约 13 GB/年；复现 DA 结果 2017–2023 共 28 片约 91 GB；全量 26 年 337 GB |
 | ArchesWeather T2M 背景（三个家族）| 2.7 GB |
 | ArchesWeather 全状态背景（2018–2021 + 2022 测试）| 45 GB + 12 GB |
 | METAR 观测缓存 | 22 GB |
@@ -270,6 +297,7 @@ CUDA_VISIBLE_DEVICES=0 ANEMOI_INFERENCE_NUM_CHUNKS=32 v1.1/.venv/bin/python run_
 | AIFS 输入 | 282 GB/年 |
 | AIFS 背景 | 12 GB/年（组装进 da_12 时是硬链接，不另占空间）|
 | 三个 venv | 约 17 GB |
+| **复现全部 DA 结果（不含 AIFS 线）** | **约 190 GB（估算）** |
 | **全量** | **2.05 TB** |
 
 AIFS 背景本身只有 60 GB，但再生它要先下载 1.4 TB 输入。若新机到 GCS 的带宽有限，

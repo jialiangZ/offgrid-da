@@ -5,8 +5,17 @@ Same source family and validation as prepare_era5_2021_2022.py: official WB2
 conservative 240x121 zarr -> era5_240_{year}_{h}h.nc per year/hour, atomic
 staging, skip-if-exists-and-validates (idempotent/resumable).
 
-Run with the repo root .venv: ../../.venv/bin/python prepare_era5_1998_2020.py
+Run with the repo root .venv:
+    ../../.venv/bin/python prepare_era5_1998_2020.py [--years FIRST-LAST]
+
+--years narrows the download (default: 1998-2020). The background generators
+index whatever shards are present (Era5Forecast domain='all'), so reproducing
+the DA line needs only 2017-2020 from this script, plus the 2021-2022 and 2023
+scripts; 1998-2016 matter for retraining ArchesWeather only. Checked on
+2026-12-05: with just the 2017-2023 shards (28 of 104) the generator inputs are
+bit-identical to those built from all 104, for six init times across 2017-2023.
 """
+import argparse
 import calendar
 import concurrent.futures
 import json
@@ -71,19 +80,34 @@ def job(year, hour):
             'bytes': size, 'source': SRC}
 
 
+def parse_years(spec):
+    """'FIRST-LAST' (inclusive) or 'A,B,C' -> the list of years to prepare."""
+    years = list(range(int(spec.split('-')[0]), int(spec.split('-')[1]) + 1)) if '-' in spec \
+        else [int(y) for y in spec.split(',')]
+    if not years or sorted(set(years)) != years or not all(1959 <= y <= 2022 for y in years):
+        raise argparse.ArgumentTypeError('years: an increasing list or FIRST-LAST within 1959-2022')
+    return years
+
+
 def main():
+    ap = argparse.ArgumentParser(description='Prepare validated ERA5 shards (WB2 conservative 240x121).')
+    ap.add_argument('--years', type=parse_years, default=list(YEARS),
+                    help='FIRST-LAST or a comma-separated list (default: 1998-2020)')
+    args = ap.parse_args()
+    years = args.years
+    span = f'{years[0]}-{years[-1]}' if len(years) == years[-1] - years[0] + 1 else ','.join(map(str, years))
     OUT.mkdir(parents=True, exist_ok=True)
     t0 = time.time()
     results = []
     with concurrent.futures.ProcessPoolExecutor(max_workers=4) as pool:
-        futures = [pool.submit(job, y, h) for y in YEARS for h in (0, 6, 12, 18)]
+        futures = [pool.submit(job, y, h) for y in years for h in (0, 6, 12, 18)]
         for i, f in enumerate(concurrent.futures.as_completed(futures)):
             results.append(f.result())
-            if (i + 1) % 8 == 0:
+            if (i + 1) % 8 == 0 or i + 1 == len(futures):
                 gb = sum(p.stat().st_size for p in OUT.glob('*.nc')) / 2**30
                 rate = (i + 1) / (time.time() - t0)
-                print(f'{i+1}/92 done | {gb:.0f} GiB total | {rate*3600:.1f} files/h', flush=True)
-    report = {'purpose': 'training-archive ERA5 shards 1998-2020 (migration rebuild)',
+                print(f'{i+1}/{len(futures)} done | {gb:.0f} GiB total | {rate*3600:.1f} files/h', flush=True)
+    report = {'purpose': f'training-archive ERA5 shards {span} (migration rebuild)',
               'variables': VARS, 'grid': 'WB2 conservative 1.5 degrees',
               'shards': sorted(results, key=lambda x: (x['year'], x['hour'])),
               'notes': 'Replaces geoarches dl_era path (dropped in migration); leap years validated at 366.'}
