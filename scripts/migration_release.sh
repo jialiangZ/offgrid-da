@@ -14,8 +14,9 @@
 #   SHA256SUMS                                  digests of all of the above
 # GitHub refuses a release asset of 2 GiB or more, hence the parts. Each part is a
 # complete archive of its own, so one failed download is re-fetched alone. fetch
-# uses a logged-in gh when there is one and otherwise curl plus a token in GH_TOKEN
-# (or GITHUB_TOKEN) that may read the private repository. The token goes to
+# uses a logged-in gh when there is one and otherwise curl plus a token that may
+# read the private repository: taken from GH_TOKEN (or GITHUB_TOKEN), or asked for
+# at a prompt when neither is set and stdin is a terminal. The token goes to
 # api.github.com only: each asset is asked for there and downloaded from the signed
 # storage URL it answers with. On the curl route a rerun resumes a partial file and
 # skips complete ones. unpack checks everything against SHA256SUMS, extracts the
@@ -144,9 +145,16 @@ fetch() {
     gh release download -R "$REPO_SLUG" -D "$DIR" -p '*'
   else
     local token="${GH_TOKEN:-${GITHUB_TOKEN:-}}"
-    [ -n "$token" ] || die "no logged-in gh and no token in GH_TOKEN. Create a fine-grained token with
-  Contents: read-only on $REPO_SLUG (https://github.com/settings/personal-access-tokens/new), then
-  run:  read -rs GH_TOKEN && export GH_TOKEN   (paste the token; it stays out of the shell history)"
+    if [ -z "$token" ] && [ -t 0 ]; then
+      # Ask here instead of relying on a two-step shell idiom: pasting the token onto
+      # the command line once left GH_TOKEN unset and put the token into the history.
+      # Read by this process only, it reaches neither the history nor the environment.
+      read -r -s -p "GitHub token for $REPO_SLUG (Contents: read; not echoed): " token || token=""
+      echo
+    fi
+    [ -n "$token" ] || die "no logged-in gh and no token. Create a fine-grained token with
+  Contents: read-only on $REPO_SLUG (https://github.com/settings/personal-access-tokens/new),
+  then rerun this command in a terminal and paste it when asked (or set GH_TOKEN)."
     command -v curl >/dev/null 2>&1 || die "curl is needed (it was not found on PATH)"
     # Only the API accepts a token for a private repository: the github.com/.../releases/download/
     # addresses answer 404 whatever headers are sent. The API lists the assets and, asked for

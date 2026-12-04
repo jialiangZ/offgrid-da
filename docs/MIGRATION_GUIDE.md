@@ -29,10 +29,8 @@ git clone https://github.com/jialiangZ/offgrid-da.git && cd offgrid-da
 #   方式 A：旧机可达 —— 把旧机上已 --apply 并 VERIFIED 的那份克隆拷过来
 #   方式 B：旧机已 --purge —— 把整个仓库目录拷过来（不要带根目录 .venv）
 #   方式 C：只能访问 GitHub —— 见下，从私有 Release 取搬运集（不需要 root，也不需要 gh）
-read -rs GH_TOKEN && export GH_TOKEN    # 方式 C：粘贴一个能读该私有仓库的令牌，回车；不进 shell 历史
-bash scripts/migration_release.sh fetch /tmp/keep-set
-bash scripts/migration_release.sh unpack /tmp/keep-set
-unset GH_TOKEN
+bash scripts/migration_release.sh fetch ~/keep-set    # 没设置令牌时会提示粘贴：粘贴后回车，不回显
+bash scripts/migration_release.sh unpack ~/keep-set
 # 然后：§3 路径 → §4 环境 → §5 数据（按需）→ §8 验证
 ```
 
@@ -75,7 +73,7 @@ unset GH_TOKEN
 |---|---|---|---|
 | A | 新机能连到旧机 | 旧机对新克隆跑 `migration_keep_set.sh --apply`，再把这份克隆拷过去 | `VERIFIED`（逐文件 sha256）|
 | B | 旧机已执行 `--purge` | 直接拷整个仓库目录（不带根目录 `.venv`）| 无；先在旧机跑 `migration_check_evidence.py` |
-| C | 新机只能访问 GitHub | `bash scripts/migration_release.sh fetch PARTS_DIR`：有已登录的 gh 就用 gh，否则用 `curl` + `GH_TOKEN` | `fetch` 核对 `SHA256SUMS`；`unpack` 逐文件比对 `MANIFEST.sha256` 与 `SYMLINKS.txt`。附件在私有仓库 `jialiangZ/offgrid-da-keep-set` 的最新 Release（标签 `keep-set-<提交短哈希>`）|
+| C | 新机只能访问 GitHub | `bash scripts/migration_release.sh fetch PARTS_DIR`：有已登录的 gh 就用 gh，否则用 `curl` + 令牌（没设置 `GH_TOKEN` 时提示粘贴）| `fetch` 核对 `SHA256SUMS`；`unpack` 逐文件比对 `MANIFEST.sha256` 与 `SYMLINKS.txt`。附件在私有仓库 `jialiangZ/offgrid-da-keep-set` 的最新 Release（标签 `keep-set-<提交短哈希>`）|
 
 方式 C 已于 2026-12-03 端到端验证（Release `keep-set-96798ed9d588`，5 卷共 6.11 GB）：从 GitHub
 下载、校验、在全新克隆里解包，再与源端逐文件比对，16,796 个文件与 2 个符号链接全部一致。
@@ -91,14 +89,18 @@ unset GH_TOKEN
    Fine-grained tokens → Generate new token。Repository access 选 Only select repositories →
    `jialiangZ/offgrid-da-keep-set`；Permissions → Repository permissions → Contents → Read-only；
    有效期按迁移需要设（例如 7 天）。
-2. 新机上 `read -rs GH_TOKEN && export GH_TOKEN`（粘贴后回车，不进 shell 历史），运行 `fetch`，
-   完事 `unset GH_TOKEN` 并在 GitHub 上删掉令牌。
+2. 新机上运行 `fetch`：没有设置 `GH_TOKEN` 时它会提示粘贴令牌（不回显）。令牌只存在于该进程
+   内，不进 shell 历史。完事在 GitHub 上删掉令牌。**不要把令牌粘到命令行上**——那既不会生效
+   （`GH_TOKEN` 没被赋值），又会留在 shell 历史里。
 3. 下载中断就重跑同一条命令：未完成的分卷续传，已完整的跳过。约 6 GB，旧机实测 4 分钟。
 
 令牌只发给 `api.github.com`，分卷从它返回的签名地址取。`github.com/…/releases/download/…` 那类
 网页地址对私有仓库一律 404，不要手工拼。令牌无效或无权时 `fetch` 会在几秒内报错退出。
 （本机验证用的是 gh 登录得到的令牌；细粒度令牌的最小权限按 GitHub 文档是 Contents 只读，
-没有实测。不确定时用经典令牌勾 `repo` 范围也可以。）解包之后 `/tmp/keep-set` 可以删。
+没有实测。不确定时用经典令牌勾 `repo` 范围也可以。）解包之后 `~/keep-set` 可以删。
+
+分卷目录放在 home 下，不要放 `/tmp`：有的机器 `/tmp` 是内存盘，或者会被定期清理，6 GB 的下载
+可能中途失败或重启后消失。
 
 **不留在原位的东西——背景家族的 `manifest.json`**：三个背景生成器都按"清单里有的时次 = 文件
 已存在"续跑，全状态版还比对清单头的 `generator_sha256` 与脚本自身摘要。清单在、数据文件不在时，
