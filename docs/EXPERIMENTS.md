@@ -107,3 +107,9 @@ JSON(protocol/frozen/status)仍嵌有改名前的绝对路径,反查请用该映
 seed42 因竞态失败后单进程补跑成功。结果:`evaluation_report.md`——
 DA 2.280/2.282 K 优于 free 2.311 与 NC 2.296/2.303(−1.3% vs free),留出站、
 北半球温带/欧洲/北美区域一致改善,热带微小(观测少),预声明协议无重选。
+
+## 可行性试点（2026-12-06）
+
+| 目录 | 内容 | 备注 |
+|---|---|---|
+| `outputs/res025_pilot/` | `summary.json`（两臂汇总 + 控制组复现检查）、`per_cycle_15.csv` / `per_cycle_025.csv`（逐周期）、`run.log`、`model_probe.json` / `model_probe.log` | 由 `scripts/pilot_res025_innovation.py` / `pilot_res025_model_probe.py` 生成，约 6 分钟可再生；不含权重。记录：`experiment_logs/2026-12-06_res025_可行性调研与试点_记录.md` |
