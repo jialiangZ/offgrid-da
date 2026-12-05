@@ -9,7 +9,9 @@
 # `*.lock` rule until 2026-12-03.
 set -euo pipefail
 ROOT=$(cd "$(dirname "$0")/.." && pwd)
-OUT=$ROOT/docs/env_freeze
+# OUT=<dir> freezes elsewhere, e.g. for a second machine (docs/env_freeze/<machine>/); the
+# top-level files are the 2026-12-03 (RTX 4090) reference and are kept as evidence.
+OUT=${OUT:-$ROOT/docs/env_freeze}
 mkdir -p "$OUT"
 
 freeze() {  # freeze <name> <venv-dir relative to ROOT>
