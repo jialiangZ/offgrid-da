@@ -10,6 +10,9 @@
 - 本文的规模数字来自 12-03 本机的 `scripts/migration_keep_set.sh --plan` 与迁移演练，
   耗时数字来自保留的运行日志；逐项出处见
   [`experiment_logs/2026-12-03_迁移前复核与清理_记录.md`](experiment_logs/2026-12-03_迁移前复核与清理_记录.md)。
+- 2026-12-05 在新机上第三次修订：§3 由"sed 替换绝对路径"改为"脚本自行解析仓库根"，并记下
+  环境、数据、权重经符号链接放到数据盘的布局与四个注意事项；新机实测与两次事故见同一记录的
+  "12-05 补记三"。
 
 ## 0. 一页流程
 
@@ -31,7 +34,7 @@ git clone https://github.com/jialiangZ/offgrid-da.git && cd offgrid-da
 #   方式 C：只能访问 GitHub —— 见下，从私有 Release 取搬运集（不需要 root，也不需要 gh）
 bash scripts/migration_release.sh fetch ~/keep-set    # 没设置令牌时会提示粘贴：粘贴后回车，不回显
 bash scripts/migration_release.sh unpack ~/keep-set
-# 然后：§3 路径 → §4 环境 → §5 数据（按需）→ §8 验证
+# 然后：§3 落盘（可选：环境/数据放别的盘）→ §4 环境 → §5 数据（按需）→ §8 验证
 ```
 
 只 `git clone` 拿不到训练权重、冻结包和任何实验结果（它们都不入库），也复评不了任何已有
@@ -113,19 +116,37 @@ schemas`）。所以这些目录**整目录清空**，清单进 git 存档：
   副本，带逐文件摘要的为摘要），以及组装清单的摘要（AIFS 背景跨次运行不逐位可复现，
   逐文件摘要不是再生目标）。
 
-## 3. 绝对路径
+## 3. 仓库根与数据落盘
 
-21 个代码文件写死了 `/home/jlzhang/Documents/offgrid-da`（AIFS 链脚本与 3 个 Python、
-era5 准备脚本 2 个、`scripts/` 下 9 个历史脚本、2 个测试）。新机路径不同时执行一次：
+代码不再写死任何绝对路径。原先写死 `/home/jlzhang/Documents/offgrid-da` 的 21 个文件（AIFS 链脚本与
+3 个 Python、era5 准备脚本 2 个、`scripts/` 下 9 个历史脚本、2 个测试）自 2026-12-05 起由脚本自己
+解析仓库根：Python 用 `Path(__file__).resolve().parents[N]`，shell 用
+`"$(dirname -- "${BASH_SOURCE[0]}")"`，与仓库其余脚本一直以来的写法一致。克隆到任何路径都可以直接
+运行，首版/第二版的 sed 替换步骤作废。仍含绝对路径的只有 `docs/`、`experiments/*/data_manifests/`
+与 `docs/env_freeze/*.txt`，那是历史记录的内容，不要改（`geoarches.txt` 的 `-e file://…` 一行因此
+在本机 `uv pip freeze` 对比时会差 1 行，属预期）。两个测试依赖本机数据，见 §8。
 
-```bash
-git grep -l '/home/jlzhang/Documents/offgrid-da' -- '*.py' '*.sh' ':!docs' \
-  | xargs sed -i "s#/home/jlzhang/Documents/offgrid-da#$(pwd)#g"
-git diff --stat            # 应为 21 个文件
-```
+环境、数据与权重可以放到别的盘。仓库只认下面的路径，把它们做成指向数据盘目录的符号链接即可，
+所有脚本和本文的命令都不用改（新机就是这么做的，见记录"12-05 补记三"）：
 
-不要扩大范围：`docs/` 与 `experiments/*/data_manifests/` 里出现的绝对路径是历史记录的内容，
-改了就不是原始记录了。两个测试因此依赖本机数据，见 §8。
+| 仓库内路径 | 内容 |
+|---|---|
+| `outputs/` | 搬运集权重与指标、今后所有实验输出与缓存（整个目录；git 不跟踪其中任何文件） |
+| `.venv`、`experiments/archesweather-reproduction/geoarches`、`experiments/aifs-background/v1.1/.venv` | 三个环境 |
+| `experiments/archesweather-reproduction/data`、`experiments/aifs-background/data` | era5_240；AIFS 输入与背景 |
+| `experiments/aifs-background/v1.1/aifs-single-mse-1.1.ckpt` | AIFS 权重（单个文件链接） |
+
+四个注意事项（都是新机上实测的）：
+
+1. 这些路径都在 `.gitignore` 里，但带斜杠的规则（`outputs/`、`.venv/`）**不匹配符号链接**，7 个
+   链接会显示为未跟踪。在本机 `.git/info/exclude` 里不带斜杠地再列一遍（不入库），否则
+   `git add -A` 会把链接本身提交进去。
+2. 链接要指向**已存在**的目录：`uv venv .venv`、`uv pip install --python .venv/bin/python`、
+   `git clone … geoarches` 都能直接穿过链接写入，悬空链接则报 "File exists"。
+3. `assemble_aifs_backgrounds.py` 用 `os.link` 硬链接组装且没有跨文件系统的回退，
+   `experiments/aifs-background/data/` 必须与 `outputs/` 在同一块盘上。
+4. shell 脚本按 `BASH_SOURCE[0]` 定位，通过符号链接调用脚本本身（如 `~/bin/x.sh → 仓库/…`）
+   会解析到链接所在目录；按仓库内路径调用即可。
 
 ## 4. 环境
 
