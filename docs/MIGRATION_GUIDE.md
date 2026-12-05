@@ -261,6 +261,11 @@ EOF
 新机的数字若低一个量级，era5 首批 91 GB 就要从几小时变成两天左右，这时应考虑从旧机直接传数据，
 而不是重新下载。显卡决定 torch 版本（§4）：Blackwell 按 §4 各节的新机写法，Ada 显卡按各节保留的旧机写法。
 
+新机 2026-12-05 实测：同一段单进程 **9.4 / 14.5 MiB/s**（两次；zarr 3 的异步分块读取约 10 个并发请求，
+单连接只有 0.3–0.5 MiB/s 但并发线性扩展），4 个独立进程 **29.9 MiB/s**，ARCO-ERA5 桶单进程 **38 MiB/s**
+——不劣于旧机，era5 直接下载（28 片约 91 GB，按 4 进程估算约 1 小时）。ARCO 的时间轴前 350,617 个条目是
+1900–1939 的占位（全 NaN），要用 `.sel(time=…)` 或按真实起点（1940-01-01T01）读取，不要 `isel(time=slice(0, …))`。
+
 ### 5.1 era5_240（WeatherBench2 公共 zarr）
 ```bash
 cd experiments/archesweather-reproduction/scripts
