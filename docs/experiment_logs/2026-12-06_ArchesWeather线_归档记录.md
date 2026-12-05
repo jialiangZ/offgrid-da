@@ -50,8 +50,8 @@ ArchesWeather 作为本项目的背景模型与复现对象，已完成其使命
 
 这些不属于归档范围，但会影响 AIFS 线在新机上重跑背景（指南 §5.5 / 5.6）：
 
-1. **`experiments/aifs-background/run_aifs_background.py` 的 `REF_NPZ`**（ArchesWeather 全状态背景 `state_20180101T00.npz`）只取其 `latitude / longitude / pressure_hpa` 作网格参照。这三者在 `src/offgrid_da/data/full_state_data.py` 中被断言等于 `linspace(90, −90, 121)`、`arange(240) × 1.5`、固定 13 层，可等价改写为常量。**待做。**
-2. **`experiments/aifs-background/train_year_prep.sh` 的验收门**逐通道比较 AIFS 与 ArchesWeather（`rmse_arches`），并读 1.5° era5_240 分片。归档后须改为只对 ERA5，或对存档的 ArchesWeather 通道 RMSE 数值。**待做。**
+1. **`experiments/aifs-background/run_aifs_background.py` 的 `REF_NPZ`**（ArchesWeather 全状态背景 `state_20180101T00.npz`）只取其 `latitude / longitude / pressure_hpa` 作网格参照。**已于 2026-12-06 解耦**：改为脚本内常量 `LATITUDE = linspace(90, −90, 121)`、`LONGITUDE = arange(240) × 1.5`、`np.array(PRESSURES)`——与 `generate_full_state_backgrounds.py` 写入 npz 的表达式逐字相同；验证：与搬运集里一个 ArchesWeather 生成的 npz 逐位相等（float64），与 `full_state_data.PRESSURE` 逐位相等（int64），按新写法写出的 npz 通过 `read_state()`，加载器对错误纬线轴的拒绝照旧。
+2. **（同日更正）`train_year_prep.sh` 的 P2 验收门不依赖 ArchesWeather 的数据文件**：它只等待 `p2_final.log` 的 `P2 FINAL DONE` 标记（已在搬运集）并读取**已入库**的 `p2_paired82/results.json`（n = 1458，0.42977 vs 0.44139）做完整性断言；`verify_smoke_rmse` 读的是 ERA5 1.5° 参考（只是文件位于名为 `archesweather-reproduction/data` 的目录）并对绝对阈值 0.65 判定。归档记录首版把它写成"须改为只对 ERA5"，属误判，无需改动。只有重跑 P2 本身（`eval_p2_paired82.py`）才需要重生成 `bg_t2m_val_2021`，而 P2 结果已归档。
 3. **P2 门**（`eval_p2_paired82.py`）以 ArchesWeather T2M 2021 背景为基线；结果已在搬运集（`p2_paired82/`），无需重跑。若要重跑需重生成 `bg_t2m_val_2021`（旧机实测不到 10 分钟 GPU）。
 4. `scripts/warmup_da_cache.py`、`scripts/prepare_multivar_metar.py` 属 da_06 线；da_12 的观测缓存由 `MultivarMetarDataset` 懒加载自建，不依赖它们。
 5. **geoarches 环境**仍被 `prepare_era5_2023_arco.py`（指南 §5.1 的 2023 分片）与传统 DA 的运行脚本引用；本机 2026-12-05 已建（torch 2.13.0），保留。
@@ -61,9 +61,9 @@ ArchesWeather 作为本项目的背景模型与复现对象，已完成其使命
 - §5.2 不再做：省去 T2M 三族 + 全状态两族背景（约 60 GB、GPU 约 1.5 小时）与逐位对账；`migration_check_backgrounds.py` 在新机预期退出码 2（家族缺失）。
 - §5.3 / 5.4 不再做（da_06 线）；da_12 的 METAR 缓存在首次运行时自建。
 - §8：pytest 预期 **181 通过 / 3 跳过**（归档提交时实测：181 passed, 3 skipped）。
-- 仍需：era5_240 1.5°（AIFS 线的参考与验收门都读它）、AIFS 输入与背景（§5.5 / 5.6），后者动手前先完成 §5 第 1、2 条的解耦。
+- 仍需：era5_240 1.5°（AIFS 线的参考与验收门都读它）、AIFS 输入与背景（§5.5 / 5.6）；`REF_NPZ` 已解耦（§5 第 1 条），AIFS 链在新机上不再触碰任何 ArchesWeather 数据文件。
 
 ## 7. 未验证项
 
-- §5 第 1、2 条的解耦改动尚未实施与验证。
+- 解耦后的 `run_aifs_background.py` 只做了导入、常量等价与 npz 往返验证，尚未在新机用真实输入跑完整链（§5.5 / 5.6 待做）。
 - 归档后未在新机重跑任何 ArchesWeather 相关脚本（按定义不再运行）。

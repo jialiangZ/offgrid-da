@@ -346,13 +346,12 @@ CUDA_VISIBLE_DEVICES=0 ANEMOI_INFERENCE_NUM_CHUNKS=32 v1.1/.venv/bin/python run_
 ../../.venv/bin/python eval_p2_paired82.py          # 权威口径；写入 p2_paired82/（入库文件，数字应不变）
 ../../.venv/bin/python ../../scripts/assemble_aifs_backgrounds.py   # 硬链接组装 + 新清单，complete 须为 true
 ```
-- `run_aifs_background.py` 用一个 ArchesWeather 全状态背景 npz 当网格参照（`REF_NPZ`）。ArchesWeather 线
-  已归档（2026-12-06），该 npz 不再生成——**动手前先解耦**：它只提供 `latitude / longitude / pressure_hpa`，
-  三者在 `src/offgrid_da/data/full_state_data.py` 中被断言等于 `linspace(90, −90, 121)`、`arange(240) × 1.5`、
-  固定 13 层，可等价改写为常量。见归档记录 §5。
-- `train_year_prep.sh` 的验收门逐通道比较 AIFS 与 ArchesWeather（`rmse_arches`），同样依赖已归档的全状态背景，
-  重放前须改为只对 ERA5（或对存档的通道 RMSE 数值）；其门还依赖 `p2_final.log` 里的 `P2 FINAL DONE` 标记。
-  见归档记录 §5。
+- `run_aifs_background.py` 曾用一个 ArchesWeather 全状态背景 npz 当网格参照（`REF_NPZ`）。ArchesWeather 线
+  已归档（2026-12-06），**同日已解耦**：网格改为脚本内常量（`LATITUDE` / `LONGITUDE` / `PRESSURES`），与原生成器
+  写入 npz 的表达式逐字相同、逐位等价（见归档记录 §5）。
+- `train_year_prep.sh` 的 P2 验收门只读**已入库**的 `p2_paired82/results.json` 与 `p2_final.log` 的 `P2 FINAL DONE`
+  标记（两者都在搬运集），`verify_smoke_rmse` 只对 ERA5 1.5° 参考与绝对阈值判定——不需要任何 ArchesWeather
+  数据文件；其门的依赖只剩 era5_240 分片。重放前读脚本头部注释。
 
 ## 6. 数据回来之后的复评入口
 
