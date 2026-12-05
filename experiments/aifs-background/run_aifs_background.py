@@ -8,7 +8,9 @@ For every 6h valid time t in the extracted input set:
      (input fields = stacked [t-6h, t] per anemoi multistep convention)
   4. regrid N320 -> 1.5deg (earthkit-regrid linear weights, batched, 82ch)
   5. write state_YYYYMMDDThh.npz (zlib) in the exact format of
-     outputs/single_da_05_input82_ablation/backgrounds/ (surface/level/lat/lon/pressure)
+     outputs/single_da_05_input82_ablation/backgrounds/ (surface/level/lat/lon/pressure);
+     the grid (LATITUDE / LONGITUDE / PRESSURES below) is the one the ArchesWeather full-state
+     generator wrote and the loader in src/offgrid_da/data/full_state_data.py asserts.
 
 Manifest mirrors the existing schema with AIFS provenance fields.
 
@@ -30,11 +32,16 @@ import sys
 sys.path.insert(0, str(HERE))
 import zstd_io
 CKPT = str(HERE / "v1.1" / "aifs-single-mse-1.1.ckpt")  # run with v1.1/.venv
-REF_NPZ = HERE.parents[1] / "outputs/single_da_05_input82_ablation/backgrounds/state_20180101T00.npz"
 
 SURFACE = ["10u", "10v", "2t", "msl"]                      # -> npz surface rows
 LEVEL_VARS = ["z", "u", "v", "t", "q", "w"]                # -> npz level rows (era5_240 order)
 PRESSURES = [50, 100, 150, 200, 250, 300, 400, 500, 600, 700, 850, 925, 1000]
+# Grid of the written npz, identical to what generate_full_state_backgrounds.py wrote into the ArchesWeather
+# backgrounds (np.linspace(90, -90, 121), np.arange(240) * 1.5, np.array(PRESSURE)); full_state_data.py
+# asserts exactly these values. Until 2026-12-06 they were read from an ArchesWeather background npz (REF_NPZ),
+# which is no longer generated now that the ArchesWeather line is archived.
+LATITUDE = np.linspace(90, -90, 121)
+LONGITUDE = np.arange(240) * 1.5
 ARCO = "gs://gcp-public-data-arco-era5/ar/full_37-1h-0p25deg-chunk-1.zarr-v3"
 CONSTANTS = {"lsm": "land_sea_mask", "z": "geopotential_at_surface",
              "slor": "slope_of_sub_gridscale_orography", "sdor": "standard_deviation_of_orography"}
@@ -115,10 +122,8 @@ def main():
     consts_n320 = (z_in @ consts.reshape(4, -1).T).T  # (4, 542080)
     const_fields = {name: np.stack([v, v]) for name, v in zip(CONSTANTS, consts_n320)}
 
-    ref = np.load(REF_NPZ)
-    lat, lon = ref["latitude"], ref["longitude"]
-    pressure_hpa = ref["pressure_hpa"]
-    np.testing.assert_array_equal(pressure_hpa, PRESSURES)
+    lat, lon = LATITUDE, LONGITUDE
+    pressure_hpa = np.array(PRESSURES)  # int64, as the generator wrote it
 
     names = input_channel_names()
     out_names = SURFACE + [f"{b}_{lv}" for b in LEVEL_VARS for lv in PRESSURES]
