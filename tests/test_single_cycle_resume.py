@@ -8,6 +8,7 @@ import pytest
 import torch
 
 
+@pytest.mark.skip(reason="ArchesWeather line archived 2026-12-06; its T2M training backgrounds are not regenerated")
 @pytest.mark.skipif(not torch.cuda.is_available(), reason="explicitly assigned GPU required")
 def test_interrupted_optimizer_scheduler_and_sampler_resume(monkeypatch, tmp_path):
     root = Path(__file__).resolve().parents[1]

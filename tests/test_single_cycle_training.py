@@ -1,5 +1,6 @@
 from pathlib import Path
 
+import pytest
 import torch
 
 from offgrid_da.data.arches_training import LazyArchesDataset, StationMembership
@@ -8,7 +9,12 @@ from offgrid_da.data.stations import station_role
 
 ROOT = Path(__file__).resolve().parents[1]
 
+# The ArchesWeather line was archived on 2026-12-06 (docs/experiment_logs/2026-12-06_ArchesWeather线_归档记录.md):
+# its T2M training backgrounds are no longer regenerated, so the two LazyArchesDataset tests below cannot run.
+ARCHIVED = pytest.mark.skip(reason="ArchesWeather line archived 2026-12-06; its backgrounds are not regenerated")
 
+
+@ARCHIVED
 def test_lazy_constructor_does_not_scan_observations(monkeypatch, tmp_path):
     def forbidden(*args, **kwargs):
         raise AssertionError("Construction scanned observations")
@@ -18,6 +24,7 @@ def test_lazy_constructor_does_not_scan_observations(monkeypatch, tmp_path):
     assert not list(tmp_path.rglob("*.pt"))
 
 
+@ARCHIVED
 def test_lazy_cache_uses_identical_normalized_sample(monkeypatch, tmp_path):
     ds = LazyArchesDataset(ROOT, "train", cache_root=tmp_path)
     first = ds[0]
