@@ -13,6 +13,10 @@
 - 2026-12-05 在新机上第三次修订：§3 由"sed 替换绝对路径"改为"脚本自行解析仓库根"，并记下
   环境、数据、权重经符号链接放到数据盘的布局与四个注意事项；新机实测与两次事故见同一记录的
   "12-05 补记三"。
+- 同日第四次修订：新机是 RTX PRO 6000 Blackwell（sm_120），§4 按三个环境在新机上的实测重写
+  （torch 2.13.0 / 2.13.0 / 2.8.0+cu128，只有 torch 一族偏离旧机冻结），§5 预检、§5.2 对账、§8 清单
+  相应更新；冻结文件分 `docs/env_freeze/`（旧机）与 `docs/env_freeze/2026-12-05_blackwell/`（新机）。
+  依据见同一记录的"12-05 补记四"。
 
 ## 0. 一页流程
 
@@ -152,16 +156,32 @@ schemas`）。所以这些目录**整目录清空**，清单进 git 存档：
 
 全程不需要 root。`uv` 装到用户目录：`curl -LsSf https://astral.sh/uv/install.sh | sh`，之后把
 `~/.local/bin` 加进 PATH；系统自带的 Python 版本不够时，`uv venv --python 3.12` 会自动下载一个。
+建议把 uv 缓存也放到数据盘（缓存的 wheel 与 venv 在同一文件系统时才会硬链接而不是复制；新机实测
+约 2.3 GB 的 torch 及 CUDA 运行库 38 秒装完）：`export UV_CACHE_DIR=/home/user/ssd/jialiang/offgrid-da/uv-cache`。
 
-三个环境的**实际包版本**冻结在 `docs/env_freeze/{root,aifs_v1.1,geoarches}.txt`，重建后用
-`uv pip freeze` 与之 diff。旧机的 venv 一律不迁。
+三个环境的**实际包版本**有两套冻结：顶层 `docs/env_freeze/{root,aifs_v1.1,geoarches}.txt` 是旧机
+（RTX 4090，2026-12-03）的，保留作证据；`docs/env_freeze/2026-12-05_blackwell/` 是新机（RTX PRO 6000
+Blackwell，驱动 580.196）的。重建后用 `OUT=docs/env_freeze/<机器> scripts/migration_env_freeze.sh`
+生成一份，与之 diff。旧机的 venv 一律不迁。
+
+**torch 版本由显卡决定。** 带 Blackwell（sm_120）内核的 torch 从 2.7.0 起且只在 cu128 及以上的构建里；
+CUDA 13 的构建要驱动 ≥ 580。三个环境里只有 torch 一族偏离旧机冻结，其余包与旧机冻结相同或仅补丁号不同：
+
+| 环境 | 新机 | 旧机（冻结） | 说明 |
+|---|---|---|---|
+| 根环境 | torch 2.13.0+cu130 | 2.6.0+cu124 | 其余按 pyproject 解析（numpy 2.5.5、xarray 2026.12.0、zarr 3.4.2、pandas 3.1.2） |
+| geoarches | 补丁后的 lock 原样：torch 2.13.0+cu130、torchvision 0.28.0 | `uv sync` 后用 pip 降级到 2.5.1+cu124 | 除 torch/torchvision/sympy/triton 与 12 个随 2.5.1 残留的 cu12 运行库外，其余与旧机冻结同版本（含 swanlab 0.10.3，由补丁后的 lock 自带） |
+| AIFS-1.1 | torch 2.8.0+cu128 + 官方 flash-attn 2.8.3.post2 | torch 2.4.1 + flash-attn 2.6.3（cu123） | 141 个包与旧机冻结同版本，0 个移除；triton 随 torch 3.0.0→3.4.0 |
 
 ### 4.0 根环境
 ```bash
 uv venv .venv --python 3.12
-uv pip install --python .venv/bin/python torch --index-url https://download.pytorch.org/whl/cu124
+uv pip install --python .venv/bin/python torch==2.13.0          # PyPI 默认即 CUDA 13.0 构建；驱动需 ≥ 580
 uv pip install --python .venv/bin/python -e ".[dev]"
+.venv/bin/python -c "import torch; print(torch.__version__, torch.cuda.get_arch_list())"   # 应含 sm_120
 ```
+Ada 显卡（RTX 4090 一类）把第二行换成旧机写法：
+`--index-url https://download.pytorch.org/whl/cu124 torch==2.6.0`。
 
 ### 4.1 geoarches（背景再生与 era5-2023 准备都需要，非仅复训）
 `generate_arches_backgrounds.py` / `generate_full_state_backgrounds.py` 均 import
@@ -170,9 +190,18 @@ uv pip install --python .venv/bin/python -e ".[dev]"
 cd experiments/archesweather-reproduction
 git clone https://github.com/INRIA/geoarches.git geoarches
 cd geoarches && git checkout fb2285fc960fca4a42ae6d3cfaadabbe68318544
-git apply ../../../outputs/forecast_freeze/archesweather_250k_20261031/geoarches_worktree.patch
-../../scripts/prepare_train_env.sh   # 从 PATH 找 uv（可用 UV= 指定）：uv sync --frozen + torch 2.5.1+cu124 + 自检
+git apply "$(cd ../../.. && pwd -P)/outputs/forecast_freeze/archesweather_250k_20261031/geoarches_worktree.patch"
+git diff --binary HEAD | sha256sum    # 须为 630acb76c488f6a5…（冻结包 manifest.json 的 geoarches.worktree_patch_sha256）
+../../scripts/prepare_train_env.sh    # 从 PATH 找 uv（可用 UV= 指定）：uv sync --frozen（lock 解析到 torch 2.13.0）+ 自检
 ```
+- 补丁会改 geoarches 的 `pyproject.toml` 与 `uv.lock`（加 swanlab 等），`--frozen` 装的是补丁后的 lock。
+- `geoarches` 若是符号链接到数据盘（§3），`git apply` 的相对路径按**物理** cwd 解析会找不到文件，
+  所以上面用绝对路径。
+- 旧机在 sync 之后把 torch 降级到 2.5.1+cu124，为的是与 ArchesWeather-250k 训练环境同版本以争取逐位一致。
+  Blackwell 没有 cu124 内核，这一步现为 opt-in，仅 Ada 显卡使用：
+  `GEOARCHES_TORCH124=1 ../../scripts/prepare_train_env.sh`。
+- 自检应打印 `2.13.0+cu130 cuda 13.0 devices 4 sm_120 [...]` 与 `SwanLab 0.10.3 SwanLabLogger`；脚本会断言
+  当前显卡的 sm 架构在 torch 的架构列表里。
 
 ### 4.2 AIFS-1.1（仅 AIFS 线需要）
 ```bash
@@ -180,13 +209,23 @@ cd experiments/aifs-background/v1.1
 curl -L -o aifs-single-mse-1.1.ckpt "https://huggingface.co/ecmwf/aifs-single-1.1/resolve/main/aifs-single-mse-1.1.ckpt"
 sha256sum aifs-single-mse-1.1.ckpt   # 6acedcd2baee0e4a9ac6e8a9193b594247305801a26932aca5a3dee49ac3da8c
 cd .. && uv venv v1.1/.venv --python 3.12
-uv pip install --python v1.1/.venv "torch==2.4.1" "torch-geometric==2.4.0" \
-  "anemoi-inference[huggingface]==0.6.3" "anemoi-models==0.5.0" \
-  "earthkit-regrid==0.4.0" zarr gcsfs numcodecs
-uv pip install --python v1.1/.venv "https://github.com/Dao-AILab/flash-attention/releases/download/v2.6.3/flash_attn-2.6.3+cu123torch2.4cxx11abiFALSE-cp312-cp312-linux_x86_64.whl"
+uv pip install --python v1.1/.venv --index-url https://download.pytorch.org/whl/cu128 \
+  --extra-index-url https://pypi.org/simple --index-strategy unsafe-best-match \
+  -r ../../docs/env_freeze/2026-12-05_blackwell/aifs_v1.1.txt
 ```
+整份冻结文件可直接当安装输入（2026-12-05 对空 venv 做过解析验证：158 个包）。Ada 显卡仍用旧机写法
+（torch 2.4.1 + `flash_attn-2.6.3+cu123torch2.4` wheel，见本节的 git 历史）。
+
+- **flash-attn 是硬依赖，不能省、也不能换成 PyTorch 自带的 SDPA**：anemoi-inference 0.6.3 加载的是整个
+  pickle 化的模型对象，注意力层把 `flash_attn.flash_attn_func` 存成了属性——没有这个包 checkpoint 无法
+  反序列化（`ModuleNotFoundError`），注意力实现也烤在对象里，`patch_metadata` 改配置实测无效。官方预编译
+  wheel 只覆盖到 torch 2.8（`+cu12torch2.8`），其 `setup.py` 默认架构列表 `80;90;100;120`，实测在 sm_120 上
+  前向/反向正常，所以 AIFS 环境停在 torch 2.8.0+cu128（torch 2.8 的 wheel 自带 CUDA 12.8 运行库，驱动 ≥ 570 即可）。
+- 模型以 `flash_attention` 训练（模型卡注明）。新机实测：真实 checkpoint 反序列化、模型构建（16 个
+  `FlashAttentionWrapper`）、bf16 与 fp32 的 6h 前向全部有限；峰值显存 19.9 GiB，约 2.2 s/步。
 - 必须用 `v1.1/.venv`（anemoi-models 0.9.x 无法加载 1.1 的 pickle）；
-  `ANEMOI_INFERENCE_NUM_CHUNKS=32`（默认不分块）；单步推理进程峰值约 20.4 GiB，需 ≥21 GiB 空闲的整卡。
+  `ANEMOI_INFERENCE_NUM_CHUNKS=32`（默认不分块）；需 ≥21 GiB 空闲的整卡——本机是共用的，`pick_gpu.py`
+  的空闲显存检查要保留（2026-12-05 曾有其他用户同时占满 4 卡）。
 - `experiments/aifs-background/uv.lock` 固定的是外层 AIFS-2.0 环境，只有历史的 wave 探针使用，可不建。
 
 ## 5. 数据重备（按需，顺序即依赖序）
@@ -218,8 +257,7 @@ EOF
 
 旧机这段读出 162 MiB，用时 26 秒，即 6.2 MiB/s（单线程；准备脚本是 4 个进程并发，会更快）。
 新机的数字若低一个量级，era5 首批 91 GB 就要从几小时变成两天左右，这时应考虑从旧机直接传数据，
-而不是重新下载。GPU 若不是 RTX 4090 一类（例如 RTX 50 系），§4.0 的 torch cu124 版本可能不支持，
-先不要装，环境部分需要另行调整。
+而不是重新下载。显卡决定 torch 版本（§4）：Blackwell 按 §4 各节的新机写法，Ada 显卡按各节保留的旧机写法。
 
 ### 5.1 era5_240（WeatherBench2 公共 zarr）
 ```bash
@@ -264,6 +302,7 @@ cd ../.. && .venv/bin/python scripts/migration_check_backgrounds.py     # 逐位
   现存 14,608 个文件，均与清单摘要一致）。同型号 GPU（RTX 4090）+ 冻结环境下，
   `migration_check_backgrounds.py` 应报五个家族全部 `identical`（它比对的是全部文件摘要的
   根哈希，约 2 分钟）；GPU 型号不同时可能末位有差异（退出码 1），此时以 §8 的数值锚点为准。
+  新机（Blackwell，torch 2.13.0 而非 2.5.1）属于后一种情况，预期退出码 1，不构成问题。
 
 ### 5.3 METAR 观测缓存（WeatherBench2 公共 parquet）
 ```bash
@@ -336,9 +375,13 @@ AIFS 背景本身只有 60 GB，但再生它要先下载 1.4 TB 输入。若新�
 4. `pytest -q`：**§5.2 的 T2M 训练期背景回来之前，预期 181 通过、3 失败**
    （`test_single_cycle_training.py` 两项、`test_single_cycle_resume.py` 一项，均因缺背景文件）；
    回来之后 184 全过。个别测试会读 WeatherBench2 云端并在 `outputs/cache/` 写缓存。
+   （新机 2026-12-05 实测：181 过 3 败，3 败均为 `FileNotFoundError: …/bg_t2m_train_2018_2020/manifest.json`，51 秒。）
 5. 背景再生后：`.venv/bin/python scripts/migration_check_backgrounds.py`——同型号 GPU 上
-   14,608 个文件全部 identical（约 2 分钟）。
-6. 数值锚点（T2M RMSE，单位 K；来自 `docs/experiment_logs/README.md`）：
+   14,608 个文件全部 identical（约 2 分钟）；新机（Blackwell）预期退出码 1，见 §5.2。
+6. 环境重建后：`OUT=docs/env_freeze/<机器> scripts/migration_env_freeze.sh`，与
+   `docs/env_freeze/2026-12-05_blackwell/`（新机）或顶层三份（旧机）逐行 diff，应无差异
+   （`-e file://…` 一行会随仓库路径变化，属预期）。
+7. 数值锚点（T2M RMSE，单位 K；来自 `docs/experiment_logs/README.md`）：
 
 | 锚点 | 数值 |
 |---|---|
