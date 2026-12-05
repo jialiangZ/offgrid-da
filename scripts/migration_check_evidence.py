@@ -203,8 +203,10 @@ def main() -> int:
         real = os.path.realpath(ROOT / h)
         key = os.path.relpath(real, str(ROOT)) if real.startswith(str(ROOT) + os.sep) else h
         # arches_backgrounds_* are symlinks to the bg_t2m_* families: a citation
-        # through the alias classifies like one through the target.
-        if os.path.isdir(ROOT / h) and not (ROOT / h).is_symlink():
+        # through the alias classifies like one through the target (key != h).
+        # A symlink whose target lies outside the tree (outputs/ -> a data disk,
+        # see guide §3) is the directory itself as far as the tree is concerned.
+        if os.path.isdir(ROOT / h) and (key == h or not (ROOT / h).is_symlink()):
             if h in tracked_dirs:
                 return "tracked"
             if covered(h, purge):
