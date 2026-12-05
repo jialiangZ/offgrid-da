@@ -10,7 +10,7 @@ import torch
 
 @pytest.mark.skipif(not torch.cuda.is_available(), reason="explicitly assigned GPU required")
 def test_interrupted_optimizer_scheduler_and_sampler_resume(monkeypatch, tmp_path):
-    root = Path('/home/jlzhang/Documents/offgrid-da')
+    root = Path(__file__).resolve().parents[1]
     sys.path.insert(0, str(root / 'scripts'))
     trainer = importlib.import_module('train_single_cycle')
     from offgrid_da.data.arches_training import LazyArchesDataset

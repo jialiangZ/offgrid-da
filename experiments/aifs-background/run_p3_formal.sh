@@ -7,7 +7,7 @@
 # Each arm retries with --resume from its own best.pt; run_single_da_12 exits
 # early once result.json exists, so restarts of this driver are idempotent.
 set -u
-cd /home/jlzhang/Documents/offgrid-da
+cd "$(dirname -- "${BASH_SOURCE[0]}")/../.."
 PY=./.venv/bin/python
 EXP=outputs/single_da_12_aifs_background
 say() { echo "$(date -Is) $*" >> "$EXP/formal_driver.status"; }

@@ -5,7 +5,7 @@ from hydra.utils import instantiate
 from omegaconf import OmegaConf
 from geoarches.dataloaders.era5 import Era5Forecast, surface_variables, level_variables, pressure_levels
 from geoarches.main_hydra import collate_fn
-root=Path('/home/jlzhang/Documents/offgrid-da'); sys.path.insert(0,str(root/'src'))
+root=Path(__file__).resolve().parents[1]; sys.path.insert(0,str(root/'src'))
 from offgrid_da.data.forecast_contract import archesweather_t2m_background
 geo=root/'experiments/archesweather-reproduction/geoarches'; exp=geo.parent
 freeze=root/'outputs/forecast_freeze/archesweather_250k_20261031/manifest.json'

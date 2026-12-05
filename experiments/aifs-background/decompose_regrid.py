@@ -24,8 +24,9 @@ from anemoi.inference.runners.simple import SimpleRunner
 from earthkit.regrid.db import find as find_matrix
 
 HERE = Path(__file__).resolve().parent
+ROOT = HERE.parents[1]
 IN = HERE / "data" / "aifs_inputs" / "2021"
-ERA5 = Path("/home/jlzhang/Documents/offgrid-da/experiments/archesweather-reproduction/data/era5_240/full")
+ERA5 = ROOT / "experiments/archesweather-reproduction/data/era5_240/full"
 CKPT = str(HERE / "v1.1" / "aifs-single-mse-1.1.ckpt")
 
 PRESS = [50, 100, 150, 200, 250, 300, 400, 500, 600, 700, 850, 925, 1000]

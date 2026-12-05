@@ -3,7 +3,7 @@
 import concurrent.futures,hashlib,json,os,sys,time
 from pathlib import Path
 import numpy as np,xarray as xr
-ROOT=Path('/home/jlzhang/Documents/offgrid-da/experiments/archesweather-reproduction')
+ROOT=Path(__file__).resolve().parents[1]
 OUT=ROOT/'data/era5_240/full'; STAGE=ROOT/'data/era5_240/staging_2021_2022'; REPORT=ROOT/'data/era5_240/prepare_2021_2022_report.json'
 SRC={2021:'gs://weatherbench2/datasets/era5/1959-2022-6h-240x121_equiangular_with_poles_conservative.zarr',2022:'gs://weatherbench2/datasets/era5/1959-2023_01_10-6h-240x121_equiangular_with_poles_conservative.zarr'}
 VARS=['10m_u_component_of_wind','10m_v_component_of_wind','2m_temperature','mean_sea_level_pressure','geopotential','u_component_of_wind','v_component_of_wind','temperature','specific_humidity','vertical_velocity']

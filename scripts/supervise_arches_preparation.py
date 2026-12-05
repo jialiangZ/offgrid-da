@@ -1,5 +1,5 @@
 import json,os,pathlib,subprocess,sys,time
-root=pathlib.Path('/home/jlzhang/Documents/offgrid-da'); out=root/'outputs/bg_t2m_train_2018_2020'; pid=int((out/'generation.pid').read_text()); print('waiting for generator',pid,flush=True)
+root=pathlib.Path(__file__).resolve().parents[1]; out=root/'outputs/bg_t2m_train_2018_2020'; pid=int((out/'generation.pid').read_text()); print('waiting for generator',pid,flush=True)
 while True:
  try:
   text=(pathlib.Path('/proc')/str(pid)/'stat').read_text(); status=text.split(') ',1)[1][0]

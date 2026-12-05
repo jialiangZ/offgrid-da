@@ -6,7 +6,7 @@ from omegaconf import OmegaConf
 from hydra.utils import instantiate
 from geoarches.dataloaders.era5 import Era5Forecast
 from geoarches.main_hydra import collate_fn
-root=Path('/home/jlzhang/Documents/offgrid-da'); sys.path.insert(0,str(root/'src'))
+root=Path(__file__).resolve().parents[1]; sys.path.insert(0,str(root/'src'))
 from offgrid_da.data.forecast_contract import archesweather_t2m_background
 geo=root/'experiments/archesweather-reproduction/geoarches'; exp=geo.parent
 p=argparse.ArgumentParser(); p.add_argument('--start',required=True); p.add_argument('--end',required=True); p.add_argument('--output',type=Path,required=True); p.add_argument('--device',default='cpu'); args=p.parse_args()

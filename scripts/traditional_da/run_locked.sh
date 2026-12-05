@@ -11,7 +11,8 @@
 # exit: 0 if the command ran, 3 if another process already holds the lock
 set -u
 NAME=$1; shift
-LOCK_DIR=/home/jlzhang/Documents/offgrid-da/outputs/traditional_da_v1/.locks
+ROOT="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/../.." && pwd)"
+LOCK_DIR=$ROOT/outputs/traditional_da_v1/.locks
 mkdir -p "$LOCK_DIR"
 exec 9>>"$LOCK_DIR/$NAME.lock"
 if ! flock -n 9; then

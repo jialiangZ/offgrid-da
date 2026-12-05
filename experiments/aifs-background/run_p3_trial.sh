@@ -3,7 +3,7 @@
 # GPU budget: at most 3 cards. Arms da_s42 / nc_s42 / da_s43 start in parallel
 # on GPU 0/1/2; nc_s43 follows on GPU0. Logs under the experiment dir.
 set -u
-cd /home/jlzhang/Documents/offgrid-da
+cd "$(dirname -- "${BASH_SOURCE[0]}")/../.."
 PY=./.venv/bin/python
 EXP=outputs/single_da_12_aifs_background
 say() { echo "$(date -Is) $*" >> "$EXP/trial_driver.status"; }

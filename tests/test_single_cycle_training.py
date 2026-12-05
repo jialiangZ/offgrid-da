@@ -1,21 +1,25 @@
+from pathlib import Path
+
 import torch
 
 from offgrid_da.data.arches_training import LazyArchesDataset, StationMembership
 from offgrid_da.data.metar import MetarReader
 from offgrid_da.data.stations import station_role
 
+ROOT = Path(__file__).resolve().parents[1]
+
 
 def test_lazy_constructor_does_not_scan_observations(monkeypatch, tmp_path):
     def forbidden(*args, **kwargs):
         raise AssertionError("Construction scanned observations")
     monkeypatch.setattr(MetarReader, "read_window", forbidden)
-    ds = LazyArchesDataset("/home/jlzhang/Documents/offgrid-da", "train", cache_root=tmp_path)
+    ds = LazyArchesDataset(ROOT, "train", cache_root=tmp_path)
     assert len(ds) == 4384
     assert not list(tmp_path.rglob("*.pt"))
 
 
 def test_lazy_cache_uses_identical_normalized_sample(monkeypatch, tmp_path):
-    ds = LazyArchesDataset("/home/jlzhang/Documents/offgrid-da", "train", cache_root=tmp_path)
+    ds = LazyArchesDataset(ROOT, "train", cache_root=tmp_path)
     first = ds[0]
     def forbidden(*args, **kwargs):
         raise AssertionError("Cache hit queried observations")

@@ -2,7 +2,7 @@
 import json,os,subprocess
 from pathlib import Path
 import numpy as np
-root=Path('/home/jlzhang/Documents/offgrid-da'); geo=root/'experiments/archesweather-reproduction/geoarches'; env=os.environ.copy(); env['PYTHONPATH']=str(geo)
+root=Path(__file__).resolve().parents[1]; geo=root/'experiments/archesweather-reproduction/geoarches'; env=os.environ.copy(); env['PYTHONPATH']=str(geo)
 for year,label in [(2021,'val'),(2022,'test')]:
  out=root/f'outputs/arches_backgrounds_{label}_{year}'; out.mkdir(parents=True,exist_ok=True)
  command=[str(geo/'.venv/bin/python'),'-u',str(root/'scripts/generate_arches_backgrounds.py'),'--start',f'{year}-01-01T00','--end',f'{year+1}-01-01T00','--output',str(out),'--device','cuda:3']

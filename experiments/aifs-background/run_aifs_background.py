@@ -30,7 +30,7 @@ import sys
 sys.path.insert(0, str(HERE))
 import zstd_io
 CKPT = str(HERE / "v1.1" / "aifs-single-mse-1.1.ckpt")  # run with v1.1/.venv
-REF_NPZ = Path("/home/jlzhang/Documents/offgrid-da/outputs/single_da_05_input82_ablation/backgrounds/state_20180101T00.npz")
+REF_NPZ = HERE.parents[1] / "outputs/single_da_05_input82_ablation/backgrounds/state_20180101T00.npz"
 
 SURFACE = ["10u", "10v", "2t", "msl"]                      # -> npz surface rows
 LEVEL_VARS = ["z", "u", "v", "t", "q", "w"]                # -> npz level rows (era5_240 order)

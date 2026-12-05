@@ -26,7 +26,7 @@ from pathlib import Path
 import numpy as np
 import xarray as xr
 
-ROOT = Path('/home/jlzhang/Documents/offgrid-da/experiments/archesweather-reproduction')
+ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / 'data/era5_240/full'
 STAGE = ROOT / 'data/era5_240/staging_1998_2020'
 REPORT = ROOT / 'data/era5_240/prepare_1998_2020_report.json'

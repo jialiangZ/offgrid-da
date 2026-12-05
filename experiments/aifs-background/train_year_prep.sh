@@ -6,7 +6,7 @@
 # inference smoke) -> continuous year extraction -> per-year background generation.
 set -uo pipefail
 cd "$(dirname "$0")"
-ROOT=/home/jlzhang/Documents/offgrid-da
+ROOT="$(cd ../.. && pwd)"
 PY=$ROOT/.venv/bin/python
 VENV=$PWD/v1.1/.venv/bin/python
 LOG=train_year_prep.log

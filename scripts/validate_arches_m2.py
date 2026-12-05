@@ -1,6 +1,6 @@
 import json,sys,time,torch
 from pathlib import Path
-root=Path('/home/jlzhang/Documents/offgrid-da'); sys.path.insert(0,str(root/'src'))
+root=Path(__file__).resolve().parents[1]; sys.path.insert(0,str(root/'src'))
 from offgrid_da.data.arches_dataset import ArchesSingleCycleDADataset
 from offgrid_da.data.collate import single_cycle_collate
 from offgrid_da.models import CrossAttentionAnalysisModel

@@ -24,8 +24,10 @@ from pathlib import Path
 import numpy as np
 import xarray as xr
 
+HERE = Path(__file__).resolve().parent
+ROOT = HERE.parents[1]
 BG = Path(sys.argv[1] if len(sys.argv) > 1 else "data/bg_aifs_2021")
-ERA5 = Path("/home/jlzhang/Documents/offgrid-da/experiments/archesweather-reproduction/data/era5_240/full")
+ERA5 = ROOT / "experiments/archesweather-reproduction/data/era5_240/full"
 ANCHOR = 0.441409  # ArchesWeather 2021 T2M 6h RMSE (250k contract)
 
 shards = {h: xr.open_dataset(ERA5 / f"era5_240_2021_{h}h.nc") for h in (0, 6, 12, 18)}

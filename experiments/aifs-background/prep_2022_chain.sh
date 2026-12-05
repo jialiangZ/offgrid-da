@@ -5,7 +5,7 @@
 # head overlap with 2021 is intentional (the consumer assembles/dedupes).
 # Runs as systemd unit aifs-2022.service (Restart=on-failure).
 set -u
-ROOT=/home/jlzhang/Documents/offgrid-da
+ROOT="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/../.." && pwd)"
 cd "$ROOT/experiments/aifs-background"
 PY=$ROOT/.venv/bin/python
 LOG=train_year_prep.log

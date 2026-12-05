@@ -10,7 +10,7 @@
 # safe. Runs as systemd unit aifs-bg-gen.service (Restart=on-failure).
 set -u
 cd "$(dirname "$0")"
-ROOT=/home/jlzhang/Documents/offgrid-da
+ROOT="$(cd ../.. && pwd)"
 VENV=$PWD/v1.1/.venv/bin/python
 LOG=train_year_prep.log
 GPU_MIN_FREE_MIB=21000

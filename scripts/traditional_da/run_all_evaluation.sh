@@ -11,7 +11,7 @@
 #  * LETKF is the long pole, so it runs first, with 3 shards on GPUs 0-2 (the
 #    user's cap is 3 GPUs). The cheap arms run afterwards on one GPU.
 set -u
-cd /home/jlzhang/Documents/offgrid-da || exit 1
+cd "$(dirname -- "${BASH_SOURCE[0]}")/../.." || exit 1
 PY=./.venv/bin/python
 GPY=experiments/archesweather-reproduction/geoarches/.venv/bin/python
 LOG=outputs/traditional_da_v1
