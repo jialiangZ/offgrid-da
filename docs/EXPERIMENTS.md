@@ -13,6 +13,11 @@ JSON(protocol/frozen/status)仍嵌有改名前的绝对路径,反查请用该映
 配置文件名未改:`configs/da/single_cycle_v1.json` ↔ `single_da_02`,
 `configs/da/full_state_input_v2.json` ↔ `single_da_05`。
 
+> **归档（2026-12-06）**：single_da 全系列（00–11）、cycling 全系列、下方「背景场数据」中的
+> ArchesWeather 家族，以及依赖它们的 traditional_da_v1，随 ArchesWeather 线一并归档；目录、权重与
+> 依赖关系原样保留以便复现，但不再重生成其背景。见 `experiment_logs/2026-12-06_ArchesWeather线_归档记录.md`。
+> 延续线只有 single_da_12（AIFS 背景）。
+
 ## Single DA 系列
 
 | 目录(新名) | 旧名 | 内容 | 状态 | 文档 |

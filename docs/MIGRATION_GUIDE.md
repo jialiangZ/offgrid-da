@@ -17,6 +17,9 @@
   （torch 2.13.0 / 2.13.0 / 2.8.0+cu128，只有 torch 一族偏离旧机冻结），§5 预检、§5.2 对账、§8 清单
   相应更新；冻结文件分 `docs/env_freeze/`（旧机）与 `docs/env_freeze/2026-12-05_blackwell/`（新机）。
   依据见同一记录的"12-05 补记四"。
+- 2026-12-06 第五次修订：ArchesWeather 线整线归档（AIFS 已验证更优），§4.1、§5.2–5.4、§6、§8 中为它
+  准备的步骤改为"已归档 / 仅复现配方"，迁移的必做数据只剩 era5_240 1.5°（AIFS 线的参考）与 AIFS
+  输入/背景；见 `experiment_logs/2026-12-06_ArchesWeather线_归档记录.md`。
 
 ## 0. 一页流程
 
@@ -185,9 +188,10 @@ uv pip install --python .venv/bin/python -e ".[dev]"
 Ada 显卡（RTX 4090 一类）把第二行换成旧机写法：
 `--index-url https://download.pytorch.org/whl/cu124 torch==2.6.0`。
 
-### 4.1 geoarches（背景再生与 era5-2023 准备都需要，非仅复训）
-`generate_arches_backgrounds.py` / `generate_full_state_backgrounds.py` 均 import
-`geoarches.dataloaders`，并校验 geoarches 的提交与补丁摘要——**§5.2 的前置**。
+### 4.1 geoarches（现为 era5-2023 准备所需；ArchesWeather 背景再生已归档）
+ArchesWeather 背景生成器（`generate_arches_backgrounds.py` / `generate_full_state_backgrounds.py`）import
+`geoarches.dataloaders` 并校验 geoarches 的提交与补丁摘要——这条用途自 2026-12-06 起归档（§5.2）。
+仍然需要这个环境的只有 `prepare_era5_2023_arco.py`（§5.1 的 2023 分片）与传统 DA 的运行脚本（已归档）。
 ```bash
 cd experiments/archesweather-reproduction
 git clone https://github.com/INRIA/geoarches.git geoarches
@@ -235,10 +239,9 @@ uv pip install --python v1.1/.venv --index-url https://download.pytorch.org/whl/
 | 步 | 内容 | 规模 | 旧机实测 |
 |---|---|---:|---|
 | 5.1 | era5_240 参考场 | 复现 DA 结果只需 2017–2023：28 片、约 91 GB；全量 104 片 337 GB 仅重训 ArchesWeather 时需要 | 日志未记耗时 |
-| 5.2 | ArchesWeather T2M 背景 | 2.7 GB | 训练 4,384 + 验证 1,460 + 测试 1,460，合计不到 20 分钟 |
-| 5.2 | ArchesWeather 全状态背景 | 57 GB | 5,844 片 64 分钟；2022 的 1,460 片按比例约 16 分钟 |
-| 5.3 | METAR 观测缓存 | 22 GB | 日志未记耗时 |
-| 5.4 | DA 采样缓存 | 11 GB | 首次运行自动重建 |
+| 5.2 | ArchesWeather 背景（T2M 三族 + 全状态两族） | 60 GB | **已归档（2026-12-06），不再生成**；旧机实测 T2M < 20 分钟、全状态约 80 分钟 |
+| 5.3 | METAR 观测缓存（da_06 线的预热） | 22 GB | **已归档**；da_12 线的观测缓存由数据集懒加载自建，不需要这一步 |
+| 5.4 | DA 采样缓存（da_06 线） | 11 GB | **已归档**；同上 |
 | 5.5 | AIFS 输入 | 282 GB/年 × 5 | 12 workers 约 312 时次/时 → 约 4.7 小时/年 |
 | 5.6 | AIFS 背景与组装 | 60 GB + 45 GB 硬链接 | 约 583 时次/时 → 约 2.5 小时/年 |
 
@@ -287,7 +290,12 @@ cd experiments/archesweather-reproduction/scripts
 - **约定**：该数据是面积平均（conservative）约定。一切与它对比或喂给 DA 的场必须同约定
   （AIFS 侧已内置 N320→0.25°→7×7 盒平均，勿改回线性；2023 脚本即一阶保守重网格）。
 
-### 5.2 ArchesWeather 背景（需 §4.1、§5.1、冻结包）
+### 5.2 ArchesWeather 背景（需 §4.1、§5.1、冻结包）——已归档，仅作复现配方
+
+> **2026-12-06 起不再需要**：ArchesWeather 线整线归档（`experiment_logs/2026-12-06_ArchesWeather线_归档记录.md`），
+> 延续线只有 AIFS。下面的命令保留为复现配方；只有要重跑 P2 基线（`bg_t2m_val_2021`）或传统 DA 时才按此生成。
+> 随之不再做的还有：`migration_check_backgrounds.py`（新机预期退出码 2）与依赖训练期背景的三项测试（已标记 skip）。
+
 ```bash
 cd experiments/archesweather-reproduction
 G=$PWD/geoarches/.venv/bin/python; export PYTHONPATH=$PWD/geoarches CUDA_VISIBLE_DEVICES=0
@@ -311,7 +319,11 @@ cd ../.. && .venv/bin/python scripts/migration_check_backgrounds.py     # 逐位
   根哈希，约 2 分钟）；GPU 型号不同时可能末位有差异（退出码 1），此时以 §8 的数值锚点为准。
   新机（Blackwell，torch 2.13.0 而非 2.5.1）属于后一种情况，预期退出码 1，不构成问题。
 
-### 5.3 METAR 观测缓存（WeatherBench2 公共 parquet）
+### 5.3 METAR 观测缓存（WeatherBench2 公共 parquet）——已归档（da_06 线）
+
+> da_12 线**不需要**这一步：它的观测缓存由 `MultivarMetarDataset` 在首次运行时从 WB2 懒加载自建
+> （`outputs/metar_multivar_cache/<token_signature>/` 与内容寻址的 `outputs/cache/`）。以下为 da_06 线的旧流程。
+
 ```bash
 .venv/bin/python scripts/prepare_multivar_metar.py
 ```
@@ -334,10 +346,13 @@ CUDA_VISIBLE_DEVICES=0 ANEMOI_INFERENCE_NUM_CHUNKS=32 v1.1/.venv/bin/python run_
 ../../.venv/bin/python eval_p2_paired82.py          # 权威口径；写入 p2_paired82/（入库文件，数字应不变）
 ../../.venv/bin/python ../../scripts/assemble_aifs_backgrounds.py   # 硬链接组装 + 新清单，complete 须为 true
 ```
-- `run_aifs_background.py` 用一个 ArchesWeather 全状态背景 npz 当网格参照
-  （`REF_NPZ`）——**先完成 §5.2**。
-- 全链也可用 `train_year_prep.sh`（含验收门与 GPU 选取）重放；其门依赖 `p2_final.log` 里的
-  `P2 FINAL DONE` 标记，重放前读脚本头部注释。
+- `run_aifs_background.py` 用一个 ArchesWeather 全状态背景 npz 当网格参照（`REF_NPZ`）。ArchesWeather 线
+  已归档（2026-12-06），该 npz 不再生成——**动手前先解耦**：它只提供 `latitude / longitude / pressure_hpa`，
+  三者在 `src/offgrid_da/data/full_state_data.py` 中被断言等于 `linspace(90, −90, 121)`、`arange(240) × 1.5`、
+  固定 13 层，可等价改写为常量。见归档记录 §5。
+- `train_year_prep.sh` 的验收门逐通道比较 AIFS 与 ArchesWeather（`rmse_arches`），同样依赖已归档的全状态背景，
+  重放前须改为只对 ERA5（或对存档的通道 RMSE 数值）；其门还依赖 `p2_final.log` 里的 `P2 FINAL DONE` 标记。
+  见归档记录 §5。
 
 ## 6. 数据回来之后的复评入口
 
@@ -346,8 +361,8 @@ CUDA_VISIBLE_DEVICES=0 ANEMOI_INFERENCE_NUM_CHUNKS=32 v1.1/.venv/bin/python run_
 | da_12 的 2022 独立时段 / 匹配 NC / 82 通道收益 | `scripts/eval_independent_2022_da12.py`、`summarize_nc_gain_da12.py`、`summarize_channels82_da12.py` |
 | 留出站实测验证与露点屏蔽 | `scripts/eval_heldout_station_da12.py`、`summarize_step8_heldout.py` |
 | P3 匹配训练（重训才需要）| `experiments/aifs-background/run_p3_trial.sh`、`run_p3_formal.sh` |
-| 传统 DA 对比 | `scripts/traditional_da/run_all_evaluation.sh` |
-| 空间分层 / 脉冲响应等诊断 | `scripts/step3_*.py` |
+| 传统 DA 对比（**已归档**，用 da_09 权重与 ArchesWeather 全状态背景） | `scripts/traditional_da/run_all_evaluation.sh` |
+| 空间分层 / 脉冲响应等诊断（**已归档**，ArchesWeather 背景） | `scripts/step3_*.py` |
 
 各实验的确切命令、时段与判读在 `docs/experiment_logs/` 对应记录里。
 
@@ -379,12 +394,13 @@ AIFS 背景本身只有 60 GB，但再生它要先下载 1.4 TB 输入。若新�
    = `267641ee1f0512a6ef38e4b0ccd7167b6fe64d7f1fbb5a199dd675a6b0c3d230`。
 3. `.venv/bin/python scripts/migration_check_evidence.py`：`LOST = 0`
    （可再生类别在数据重备前显示为未解析，属预期）。
-4. `pytest -q`：**§5.2 的 T2M 训练期背景回来之前，预期 181 通过、3 失败**
-   （`test_single_cycle_training.py` 两项、`test_single_cycle_resume.py` 一项，均因缺背景文件）；
-   回来之后 184 全过。个别测试会读 WeatherBench2 云端并在 `outputs/cache/` 写缓存。
-   （新机 2026-12-05 实测：181 过 3 败，3 败均为 `FileNotFoundError: …/bg_t2m_train_2018_2020/manifest.json`，51 秒。）
-5. 背景再生后：`.venv/bin/python scripts/migration_check_backgrounds.py`——同型号 GPU 上
-   14,608 个文件全部 identical（约 2 分钟）；新机（Blackwell）预期退出码 1，见 §5.2。
+4. `pytest -q`：**预期 181 通过、3 跳过**。那三项（`test_single_cycle_training.py` 两项、
+   `test_single_cycle_resume.py` 一项）读 ArchesWeather T2M 训练背景，该线 2026-12-06 归档后已标记 skip，
+   不再有待它们"回来"的时点。个别测试会读 WeatherBench2 云端并在 `outputs/cache/` 写缓存。
+   （新机实测：归档前 181 过 3 败，3 败均为 `FileNotFoundError: …/bg_t2m_train_2018_2020/manifest.json`；
+   归档后 181 过 3 跳过，53 秒。）
+5. ArchesWeather 背景逐位对账（`migration_check_backgrounds.py`）：**已归档**。新机上该脚本预期退出码 2
+   （五个家族缺失），不再作为验证项；§5.2 的命令只作复现配方。
 6. 环境重建后：`OUT=docs/env_freeze/<机器> scripts/migration_env_freeze.sh`，与
    `docs/env_freeze/2026-12-05_blackwell/`（新机）或顶层三份（旧机）逐行 diff，应无差异
    （`-e file://…` 一行会随仓库路径变化，属预期）。

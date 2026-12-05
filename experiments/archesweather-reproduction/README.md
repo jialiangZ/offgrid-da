@@ -1,5 +1,11 @@
 # ArchesWeather reproduction workspace
 
+> **ARCHIVED 2026-12-06.** AIFS-single-1.1 replaced ArchesWeather as the project's background model
+> (P2 paired 2021: T2M 0.42977 vs 0.44139, 81/82 channels); this workspace, the frozen package and the
+> background families are kept as evidence and are no longer regenerated. See
+> `docs/experiment_logs/2026-12-06_ArchesWeather线_归档记录.md`. The `geoarches/.venv` built here is
+> still used by `prepare_era5_2023_arco.py` and the archived traditional-DA runners.
+
 This workspace prepares a single deterministic ArchesWeather-M run on the 1.5-degree ERA5 grid.
 
 ## Reproduction target
