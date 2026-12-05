@@ -156,8 +156,10 @@ schemas`）。所以这些目录**整目录清空**，清单进 git 存档：
 
 全程不需要 root。`uv` 装到用户目录：`curl -LsSf https://astral.sh/uv/install.sh | sh`，之后把
 `~/.local/bin` 加进 PATH；系统自带的 Python 版本不够时，`uv venv --python 3.12` 会自动下载一个。
-建议把 uv 缓存也放到数据盘（缓存的 wheel 与 venv 在同一文件系统时才会硬链接而不是复制；新机实测
-约 2.3 GB 的 torch 及 CUDA 运行库 38 秒装完）：`export UV_CACHE_DIR=/home/user/ssd/jialiang/offgrid-da/uv-cache`。
+建议把 uv 缓存放到数据盘的用户级目录（缓存的 wheel 与 venv 在同一文件系统时才会硬链接而不是复制；新机实测
+约 2.3 GB 的 torch 及 CUDA 运行库 38 秒装完）。用 uv 自己的配置文件持久化，不依赖 shell：
+`~/.config/uv/uv.toml` 写一行 `cache-dir = "/home/user/ssd/jialiang/uv-cache"`（新机已这样配置；
+`uv cache dir` 可核对，`UV_CACHE_DIR` 环境变量可临时覆盖）。
 
 三个环境的**实际包版本**有两套冻结：顶层 `docs/env_freeze/{root,aifs_v1.1,geoarches}.txt` 是旧机
 （RTX 4090，2026-12-03）的，保留作证据；`docs/env_freeze/2026-12-05_blackwell/` 是新机（RTX PRO 6000
