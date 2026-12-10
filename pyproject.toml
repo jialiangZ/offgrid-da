@@ -19,6 +19,11 @@ dependencies = [
     "pyyaml",
     "matplotlib",
     "tensorboard",
+    # training logs (scripts/train_*.py import swanlab unconditionally) and the netCDF writer
+    # the era5_240 shards were frozen with (without h5netcdf, to_netcdf falls back to scipy and
+    # writes NetCDF3 - the 2026-12-11 rebuild hit both gaps; exact versions in docs/env_freeze/)
+    "swanlab>=0.10",
+    "h5netcdf>=1.4",
 ]
 
 [project.optional-dependencies]

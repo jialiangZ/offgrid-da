@@ -199,7 +199,7 @@ CUDA 13 的构建要驱动 ≥ 580。三个环境里只有 torch 一族偏离旧
 
 | 环境 | 新机 | 旧机（冻结） | 说明 |
 |---|---|---|---|
-| 根环境 | torch 2.13.0+cu130 | 2.6.0+cu124 | 其余按 pyproject 解析（numpy 2.5.5、xarray 2026.12.0、zarr 3.4.2、pandas 3.1.2） |
+| 根环境 | torch 2.13.0+cu130 | 2.6.0+cu124 | 其余按 pyproject 解析（numpy 2.5.5、xarray 2026.12.0、zarr 3.4.2、pandas 3.1.2）；12-11 补装 swanlab 0.10.3（及其依赖）与 h5netcdf 1.8.2 / h5py 3.16.0 |
 | geoarches | 补丁后的 lock 原样：torch 2.13.0+cu130、torchvision 0.28.0 | `uv sync` 后用 pip 降级到 2.5.1+cu124 | 除 torch/torchvision/sympy/triton 与 12 个随 2.5.1 残留的 cu12 运行库外，其余与旧机冻结同版本（含 swanlab 0.10.3，由补丁后的 lock 自带） |
 | AIFS-1.1 | torch 2.8.0+cu128 + 官方 flash-attn 2.8.3.post2 | torch 2.4.1 + flash-attn 2.6.3（cu123） | 141 个包与旧机冻结同版本，0 个移除；triton 随 torch 3.0.0→3.4.0 |
 
@@ -209,7 +209,12 @@ uv venv .venv --python 3.12
 uv pip install --python .venv/bin/python torch==2.13.0          # PyPI 默认即 CUDA 13.0 构建；驱动需 ≥ 580
 uv pip install --python .venv/bin/python -e ".[dev]"
 .venv/bin/python -c "import torch; print(torch.__version__, torch.cuda.get_arch_list())"   # 应含 sm_120
+.venv/bin/python -c "import swanlab, h5netcdf"   # 训练日志与 era5 分片的 NetCDF 写入库，见下
 ```
+- **`swanlab` 与 `h5netcdf` 不能缺**（2026-12-11 补入 `pyproject.toml`）：`scripts/train_*.py` 无条件 `import swanlab`，
+  缺了所有训练脚本都起不来；era5_240 分片旧机是用 h5netcdf（NetCDF4/HDF5）写的，只有 scipy 时 `to_netcdf` 会写成
+  NetCDF3——数值相同但字节数对不上入库快照。补上 `h5netcdf==1.8.2`、`h5py==3.16.0`、`swanlab==0.10.3`（旧机冻结的版本，
+  swanlab 会把 protobuf 降回 6.x）后重做，分片字节数与快照逐片相同。12-05 建的根环境缺这两组包，冻结文件已于 12-11 重出。
 Ada 显卡（RTX 4090 一类）把第二行换成旧机写法：
 `--index-url https://download.pytorch.org/whl/cu124 torch==2.6.0`。
 
@@ -444,9 +449,9 @@ AIFS 背景本身只有 60 GB，但再生它要先抽取 1.4 TB 输入。旧机�
 4. `pytest -q`：**数据重备前预期 181 通过、3 跳过**。那三项（`test_single_cycle_training.py` 两项、
    `test_single_cycle_resume.py` 一项，后者还需要 GPU）读 ArchesWeather T2M 训练背景。2026-12-06 归档时它们被无条件
    跳过；2026-12-11 起改为按数据是否在场条件跳过——T2M 两族是 da_12 数据集的依赖（§5.3），由 `t2m` 阶段重生成后
-   这三项自动恢复，预期 184 通过（新机实测见 `experiment_logs/2026-12-11_1p5数据重备_运行记录.md`）。
-   个别测试会读 WeatherBench2 云端并在 `outputs/cache/` 写缓存。（12-06 新机实测：181 过 3 跳过，53 秒；
-   12-11 改动后数据重备前仍为 181 过 3 跳过。）
+   这三项自动恢复。个别测试会读 WeatherBench2 云端并在 `outputs/cache/` 写缓存。新机实测：12-06 与 12-11（改动后、
+   数据重备前）都是 181 过 3 跳过；T2M 两族回来后为 **184 通过**（12-11 05:40，77 秒）——这还需要根环境里有
+   `swanlab`（§4.0），否则续训一致性那一项会以 `ModuleNotFoundError` 失败。
 5. ArchesWeather 背景逐位对账（`migration_check_backgrounds.py`）：T2M 两族由 §5.3 重生成后，脚本对它们报告
    `identical` 或 `NO`（GPU 型号不同时属预期），对另外三族报告缺失（退出码 2 或 1）；结果写在
    `outputs/data_rebuild_1p5/driver.log`。不作为独立验证项，以第 7 与第 9 项的数值锚点为准。

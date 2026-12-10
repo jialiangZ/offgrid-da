@@ -166,22 +166,23 @@ def check_t2m(report):
         else:
             warns.append(f"{directory}: not bit-identical to the old machine (different GPU model); "
                          "numerical anchor below is the acceptance criterion")
-    # numerical anchor: pooled cos-lat T2M RMSE of the val family vs era5_240 2021
+    # numerical anchor: pooled cos-lat T2M RMSE of the val family vs era5_240 2021.
+    # Files are named by INIT time; the valid time (init + 6 h, the one era5 is read at) comes from the manifest.
     import xarray as xr
 
     work = ROOT / "outputs/bg_t2m_val_2021"
     w = np.cos(np.deg2rad(np.linspace(90, -90, 121)))[:, None]
     sse, n = 0.0, 0
     shards = {}
-    for f in sorted(work.glob("background_*.npz")):
-        valid = f.name.split(".")[0].replace("background_", "")
-        t = np.datetime64(f"{valid[:4]}-{valid[4:6]}-{valid[6:8]}T{valid[9:11]}:00:00")
-        hour = int(valid[9:11])
+    for row in json.loads((work / "manifest.json").read_text())["samples"]:
+        valid = row["valid_utc"]                      # YYYY-MM-DDTHH:MM:SSZ
+        t = np.datetime64(valid[:19])
+        hour = int(valid[11:13])
         if hour not in shards:
             shards[hour] = xr.open_dataset(ERA5 / "full" / f"era5_240_2021_{hour}h.nc")
         ref = np.flipud(shards[hour].sel(time=t)["2m_temperature"].transpose("latitude", "longitude").values)
-        with np.load(f) as d:
-            e = d["surface"][2].astype(np.float64) - ref
+        with np.load(work / row["file"]) as data:
+            e = data["surface"][2].astype(np.float64) - ref
         sse += float((e ** 2 * w).sum())
         n += 1
     rmse = float(np.sqrt(sse / (n * w.sum() * 240)))
