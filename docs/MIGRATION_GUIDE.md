@@ -146,7 +146,7 @@ schemas`）。所以这些目录**整目录清空**，清单进 git 存档：
 |---|---|
 | `outputs/` | 搬运集权重与指标、今后所有实验输出与缓存（整个目录；git 不跟踪其中任何文件） |
 | `.venv`、`experiments/archesweather-reproduction/geoarches`、`experiments/aifs-background/v1.1/.venv` | 三个环境 |
-| `experiments/archesweather-reproduction/data`、`experiments/aifs-background/data` | era5_240；AIFS 输入与背景 |
+| `experiments/archesweather-reproduction/data`、`experiments/aifs-background/data` | era5_240；AIFS 输入与背景（2026-12-11 起指向 HDD 阵列，见表下说明） |
 | `experiments/aifs-background/v1.1/aifs-single-mse-1.1.ckpt` | AIFS 权重（单个文件链接） |
 
 四个注意事项（都是新机上实测的）：
@@ -160,6 +160,22 @@ schemas`）。所以这些目录**整目录清空**，清单进 git 存档：
    `experiments/aifs-background/data/` 必须与 `outputs/` 在同一块盘上。
 4. shell 脚本按 `BASH_SOURCE[0]` 定位，通过符号链接调用脚本本身（如 `~/bin/x.sh → 仓库/…`）
    会解析到链接所在目录；按仓库内路径调用即可。
+
+**2026-12-11 起，数据落 HDD 阵列**（用户要求：下载类数据不占 SSD，且任何资源都不要一次占满）。两个 `data`
+链接改指 `/home/user/hdd/jialiang/offgrid-da/data/{arches,aifs}`（`/dev/sda`，29 TB 硬件 RAID 阵列，实测顺序写
+约 1.5 GB/s）。另有三个链接指到其内：
+
+| 仓库内路径 | 指向 |
+|---|---|
+| `outputs/bg_t2m_train_2018_2020`、`outputs/bg_t2m_val_2021` | `/home/user/hdd/jialiang/offgrid-da/data/arches/bg_t2m_*` |
+| `outputs/single_da_12_aifs_background/backgrounds` | `/home/user/hdd/jialiang/offgrid-da/data/aifs/assembled_single_da_12` |
+
+这三个用绝对路径：`outputs/` 本身是指向 SSD 的符号链接，其内的相对链接会按物理位置解析而悬空（2026-12-11 实测）。
+
+组装集与各年背景因此仍在同一个文件系统上，上面第 3 条的硬链接约束照旧成立。采样与 token 缓存
+（`outputs/da_sample_cache`、`metar_multivar_cache`、`cache`）体量小、训练时随机读，留在 SSD。这些链接的
+目标目录要先建好再建链接（第 2 条）；`experiments/aifs-background/data/aifs_inputs_smoke`（硬链接的探针分片）
+与背景同盘，硬链接同样成立。
 
 ## 4. 环境
 
@@ -290,7 +306,7 @@ scripts/prepare_data_1p5.sh era5_core t2m    # 只重跑指定阶段（在当前
   模型输入与给全部 104 片时逐位相同（2026-12-05 实测）。2017 年是为了 2018-01-01T00 那个背景的初值（起报于 2017-12-31）。
   1998–2016 只在重训 ArchesWeather 时才需要（`prepare_era5_1998_2020.py` 不带 `--years`）。
 - 2023：WB2 只有到 2023-01-10 的分片，全年从 ARCO v3 一阶保守重网格；脚本先对 2022 的 WB2 分片验证（`--validate-2022 4`），
-  驱动再把 4 片拆成 4 个进程并行（旧机串行共 11.6 小时），最后不带 `--hour` 跑一遍得到汇总报告。
+  驱动再把 4 片拆成 2+2 个进程并行（旧机串行共 11.6 小时），最后不带 `--hour` 跑一遍得到汇总报告。
 - 对账：`data/era5_240/prepare_*_report.json` 与入库快照 `data_manifests/era5_240/` 逐片比较字节数与状态
   （`rebuild_1p5_check.py`）；字节数不同的分片改为对云端 zarr 逐值比较。
 - **约定**：该数据是面积平均（conservative）约定。一切与它对比或喂给 DA 的场必须同约定
@@ -330,7 +346,8 @@ cd experiments/aifs-background && ../../.venv/bin/python prepare_aifs_inputs.py 
 ```
 - 跨年头的背景需要上一年 12-31 12Z/18Z 两个输入：2017 年尾由探针阶段抽好后移进 2018 目录，其余年份由驱动硬链接进下一年
   目录；2020 是闰年（1464 片）。`verify_shard.py` 需要一片 2021 的同季参考（`2021011500`），探针阶段一并抽取。
-- **进程数按链路定**：一个进程约 12 MiB/s（一个时次约 200 MB 压缩数据、17 s），本机出口 1 Gbps，默认 4 个进程。
+- **速率由限速代理统一控制**（§5.7），进程数只决定并发，驱动默认 2 个。不受限速时一个进程能拉到 12 MiB/s
+  以上（一个时次约 17 s），所以不要脱离驱动单独多开。
 - **不要改回默认的 dask 打开方式**：`xr.open_zarr` 默认为整个约两千万分片的存储建任务图，每个进程打开就占 16.4 GiB、
   峰值 24.5 GiB，12 个进程在 220 GiB 的机器上会被 OOM 杀掉（2026-12-11 实测，见运行记录 §4）。现在用 `chunks=None`
   打开、只在选出的子集上 `.chunk()`，分片与原写法逐字节相同。
@@ -351,16 +368,26 @@ CUDA_VISIBLE_DEVICES=<空闲卡> ANEMOI_INFERENCE_NUM_CHUNKS=32 v1.1/.venv/bin/p
 - `make_bg2022_manifest.py` 生成的清单才是 `eval_independent_2022_da12.py` 能读的（生成器自己写的 `channel_names` 是
   `z_50` 这类短名）。
 
-### 5.7 新机的三条约束
-1. **内存**：ARCO 存储的打开方式见 §5.5。其余读云端 zarr 的脚本（WB2 的 era5、`ERA5Reader`）每进程不到 0.3 GiB，不受影响。
-   服务带 `MemoryMax=120G`：超限时被 OOM 杀掉的只有服务内的进程。
-2. **启动方式**：从 VS Code 隧道终端起的进程与隧道服务同处一个 cgroup（`…/app.slice/code-tunnel.service`，`OOMPolicy=stop`），
-   组内任一进程被 OOM 杀掉或隧道服务重启，整组进程都会被清掉——`setsid nohup` 也一样（2026-12-11 实测三次）。`launch`
-   把驱动放进独立的用户级 transient 服务（本机用户已启用 linger）。
-3. **出口带宽**：本机出口 1 Gbps（2026-12-05 实测：WB2 单进程 9.4–14.5 MiB/s、4 进程 29.9 MiB/s；ARCO 单进程 38 MiB/s；
-   2026-12-11 实测 era5 的 dask 读取一个阶段即可占满，rx 115 MiB/s）。所以网络阶段串行：era5_core 独占，之后是 AIFS 抽取
-  （默认 4 进程约 50 MiB/s），抽取结束后才做 2023 分片与两个缓存；GPU 阶段穿插其间。驱动给每个网络阶段配了停滞看门狗
-  （连续 20–120 分钟没有新产出就杀掉重启）。
+### 5.7 新机的四条约束（2026-12-11 定）
+这台机器是共用的：出口 1 Gbps、220 GiB 内存、128 核、SSD 与 HDD 阵列都有别人在用。两次把机器拖死之后
+（[运行记录](experiment_logs/2026-12-11_1p5数据重备_运行记录.md) §4），重备改成每类资源都有硬上限：
+
+1. **网络**：所有下载经本地限速代理 `scripts/rate_limit_proxy.py`（HTTP CONNECT 隧道，TLS 端到端，只按一个
+   全局时间表给字节排期）。总量默认 ≤ 30 MiB/s（约链路的 1/4），运行中改
+   `outputs/data_rebuild_1p5/net_budget_mib` 即时生效。gcsfs 默认不理会 `HTTPS_PROXY`，驱动通过 `PYTHONPATH`
+   上的 `scripts/data_prep_python/sitecustomize.py` 让它在 `GCSFS_TRUST_ENV=1` 时带上 `trust_env=True`——不改
+   任何数据脚本和 `src/`。**不要靠"少开几个进程"限速**：实测 8 个并发连接就能在 1 秒内冲到 112 MiB/s。
+2. **内存**：`launch` 起的服务带 `MemoryMax=48G`、`MemoryHigh=36G`、`MemorySwapMax=0`——宁可服务内的进程被
+   OOM 杀掉（阶段会自动续跑），也不换页拖死整机。用户级 cgroup 里只有 memory 控制器可用：`CPUQuota`、
+   `IOWeight` 不起作用，所以 CPU 另想办法（下一条）。
+3. **CPU**：整个服务用 `taskset -c 120-127` 绑在节点 1 的 8 个核上（与空闲的 GPU 2/3 同节点），`Nice=15`；
+   线程数用 `DASK_NUM_WORKERS=16`（每进程）与 `OMP/MKL/OPENBLAS/NUMEXPR=2` 压低。进程数：era5 抽取 2
+   （`ERA5_PREP_WORKERS`）、AIFS 抽取 2、2023 分片 2 个并行、legacy 预热 2、token 预热 4、AIFS 推理 1。
+4. **磁盘**：数据写 HDD 阵列（§3），一次性挪动用 `rsync --bwlimit`。网络限速后落盘速率自然 ≤ 下载速率。
+
+代价是慢：AIFS 输入一个时次实际要从 GCS 拉 660 MiB（源分片把 37 层整块存储，远大于落盘的 200 MB），五年
+约 4.7 TB；加上 era5 约 0.2 TB、2023 分片 0.5–1 TB，合计 5–6 TB。按 30 MiB/s 算需要 **2–2.5 天**（用户同意）。
+网络阶段仍然串行（era5_core → AIFS 抽取 → 2023 分片 → 缓存），只是为了让每个阶段独享同一个预算。
 
 ### 5.8 验收（`accept` 阶段）
 `scripts/rebuild_1p5_check.py` 两步，任一项不过则阶段失败：

@@ -58,7 +58,9 @@ def ensure_constants(cache: Path) -> np.ndarray:
     if cand.exists():
         return zstd_io.load_array(cand)
     import xarray as xr
-    ds = xr.open_zarr(ARCO, storage_options={"token": "anon"}, consolidated=True)
+    # chunks=None: see prepare_aifs_inputs._open_ds - the default dask open builds a 16.4 GiB task
+    # graph for the whole ~20M-chunk store. These four fields are two-dimensional; no dask needed.
+    ds = xr.open_zarr(ARCO, storage_options={"token": "anon"}, chunks=None)
     t = "2021-01-01T00:00:00"
     arr = np.stack([ds[v].sel(time=[t]).values[0] for v in CONSTANTS.values()]).astype(np.float32)
     ds.close()

@@ -99,7 +99,10 @@ def main():
     OUT.mkdir(parents=True, exist_ok=True)
     t0 = time.time()
     results = []
-    with concurrent.futures.ProcessPoolExecutor(max_workers=4) as pool:
+    # Worker count is env-tunable: on the shared Blackwell host (2026-12-11) the rebuild uses 2.
+    # Each worker reads through dask's threaded scheduler; cap its threads with DASK_NUM_WORKERS.
+    workers = int(os.environ.get('ERA5_PREP_WORKERS', 4))
+    with concurrent.futures.ProcessPoolExecutor(max_workers=workers) as pool:
         futures = [pool.submit(job, y, h) for y in years for h in (0, 6, 12, 18)]
         for i, f in enumerate(concurrent.futures.as_completed(futures)):
             results.append(f.result())

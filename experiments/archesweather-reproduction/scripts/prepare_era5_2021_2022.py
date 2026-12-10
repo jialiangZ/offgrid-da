@@ -37,7 +37,7 @@ def main():
    t=np.datetime64(f'2020-12-31T{hour:02d}:00:00','ns')
    if t not in ds.time.values: raise RuntimeError(f'missing boundary {t}')
  print('2020 boundary 12Z and 18Z present',flush=True); results=[]
- with concurrent.futures.ProcessPoolExecutor(max_workers=2) as pool:
+ with concurrent.futures.ProcessPoolExecutor(max_workers=int(os.environ.get('ERA5_PREP_WORKERS',2))) as pool:
   futures=[pool.submit(job,y,h) for y in (2021,2022) for h in (0,6,12,18)]
   for f in concurrent.futures.as_completed(futures): results.append(f.result())
  report={'purpose':'forecast inputs for 2021 and 2022','variables':VARS,'grid':'WB2 conservative 1.5 degrees','boundary_2020_12_18_verified':True,'shards':sorted(results,key=lambda x:(x['year'],x['hour'])),'notes':'2021 uses training archive; 2022 uses extended archive. Only ten forecast variables saved. Checks include all timestamps, grids, levels and finite first/last fields.'}

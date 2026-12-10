@@ -10,7 +10,7 @@
 #   aifs_probe_inputs  2017 年尾 2 片 + 2018 头 2 天 + verify_shard 的 2021 参照片
 #   aifs_inputs        2018–2022 逐年抽取（EXTRACT_WORKERS 进程）+ 跨年尾硬链接
 #   era5_core          era5_240 2017–2022（24 片，WB2）
-#   era5_2023          era5_240 2023（ARCO 一阶保守重网格；先对 2022 验证，再 4 片并行）
+#   era5_2023          era5_240 2023（ARCO 一阶保守重网格；先对 2022 验证，再 2+2 片并行）
 #   t2m                ArchesWeather T2M 背景 train/val —— legacy 数据集的索引与采样缓存依赖它
 #   aifs_smoke         10 个探针时次的 AIFS 推理 + 对 era5 的 T2M RMSE < 0.65（背景生成的门）
 #   aifs_bg            逐年 AIFS 背景（输入齐一年做一年，BG_PAR 个并发）→ 组装 5844 → 2022 清单
@@ -29,10 +29,19 @@
 # 服务（offgrid-data-prep-1p5），带 MemoryMax：万一超限，被 OOM 杀掉的只有本服务内的进程，
 # 不会波及隧道服务或其他用户的作业。
 #
-# 环境变量：RUN（日志目录，默认 outputs/data_rebuild_1p5）、BG_PAR（背景推理并发，默认 2；
-#   每个进程峰值约 20 GiB 显存，本机单卡 95 GiB，留余量给其他用户）、EXTRACT_WORKERS（默认 4；
-#   每个进程约 12 MiB/s，本机出口 1 Gbps，按链路而不是按 CPU 定）、TOKEN_WORKERS（默认 16）、
-#   GPU_MIN_FREE_MIB（AIFS 推理，默认 21000）、T2M_MIN_FREE_MIB（默认 8000）、MEMORY_MAX（默认 120G）。
+# 资源上限（这台机器是共用的：出口 1 Gbps、220 GiB 内存、128 核、SSD 与 HDD 阵列都是共享的）：
+#   网络  所有下载经本地限速代理 scripts/rate_limit_proxy.py，总速率 ≤ NET_BUDGET_MIB（MiB/s，默认 30，
+#         约 1/4 链路）；运行中改 $RUN/net_budget_mib 即时生效。并发靠 DASK_NUM_WORKERS（每进程线程数）
+#         与各阶段的进程数一起压低。不要靠"少开几个进程"限速：实测 8 个并发连接就能瞬时占满链路。
+#   内存  systemd 服务 MemoryMax=48G、MemoryHigh=36G、MemorySwapMax=0（宁可在服务内被 OOM 杀掉也不换页拖死整机）。
+#   CPU   整个服务 taskset 绑在 CPUSET（默认 8 个逻辑核）上，Nice=15；线程数用 OMP/DASK 环境变量压到很低。
+#   磁盘  数据经仓库内的符号链接落在 HDD 阵列（experiments/*/data -> /home/user/hdd/jialiang/offgrid-da/data）。
+# 在 `launch` 里起的服务与 VS Code 隧道服务不同组：隧道重启、或本服务自己被 OOM 杀掉，都不会互相牵连。
+#
+# 环境变量：RUN（日志目录，默认 outputs/data_rebuild_1p5）、NET_BUDGET_MIB（默认 30）、PROXY_PORT（18443）、
+#   DASK_THREADS（每进程 16）、EXTRACT_WORKERS（2）、ERA5_PREP_WORKERS（2）、BG_PAR（1，AIFS 推理并发；
+#   每个进程约 20 GiB 显存）、LEGACY_WORKERS（2）、TOKEN_WORKERS（4）、CPUSET（120-127）、
+#   GPU_MIN_FREE_MIB（AIFS 推理选卡门槛，21000）、T2M_MIN_FREE_MIB（8000）、MEMORY_MAX / MEMORY_HIGH。
 set -uo pipefail
 
 ROOT="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd -P)"
@@ -44,12 +53,19 @@ ARCH="$ROOT/experiments/archesweather-reproduction"
 EXP="$ROOT/outputs/single_da_12_aifs_background"
 ERA5="$ARCH/data/era5_240/full"
 RUN="${RUN:-$ROOT/outputs/data_rebuild_1p5}"
-BG_PAR="${BG_PAR:-2}"
-EXTRACT_WORKERS="${EXTRACT_WORKERS:-4}"
-TOKEN_WORKERS="${TOKEN_WORKERS:-16}"
+NET_BUDGET_MIB="${NET_BUDGET_MIB:-30}"
+PROXY_PORT="${PROXY_PORT:-18443}"
+DASK_THREADS="${DASK_THREADS:-16}"
+BG_PAR="${BG_PAR:-1}"
+EXTRACT_WORKERS="${EXTRACT_WORKERS:-2}"
+ERA5_PREP_WORKERS="${ERA5_PREP_WORKERS:-2}"
+LEGACY_WORKERS="${LEGACY_WORKERS:-2}"
+TOKEN_WORKERS="${TOKEN_WORKERS:-4}"
+CPUSET="${CPUSET:-120-127}"
 GPU_MIN_FREE_MIB="${GPU_MIN_FREE_MIB:-21000}"
 T2M_MIN_FREE_MIB="${T2M_MIN_FREE_MIB:-8000}"
-MEMORY_MAX="${MEMORY_MAX:-120G}"
+MEMORY_MAX="${MEMORY_MAX:-48G}"
+MEMORY_HIGH="${MEMORY_HIGH:-36G}"
 UNIT=offgrid-data-prep-1p5
 AIFS_CKPT_SHA="6acedcd2baee0e4a9ac6e8a9193b594247305801a26932aca5a3dee49ac3da8c"
 mkdir -p "$RUN"
@@ -131,11 +147,44 @@ run_inference() {  # run_inference <inputs> <out> <tag> <logfile>; skip-if-exist
   return 1
 }
 
+# ---------- network: everything downloads through the local rate-limiting proxy ----------
+export_rebuild_env() {  # environment for every child of this driver
+  export GCSFS_TRUST_ENV=1
+  export HTTPS_PROXY="http://127.0.0.1:$PROXY_PORT" https_proxy="http://127.0.0.1:$PROXY_PORT"
+  export NO_PROXY="localhost,127.0.0.1" no_proxy="localhost,127.0.0.1"
+  export PYTHONPATH="$ROOT/scripts/data_prep_python${PYTHONPATH:+:$PYTHONPATH}"   # gcsfs 钩子：sitecustomize.py
+  export DASK_NUM_WORKERS="$DASK_THREADS" OMP_NUM_THREADS=2 MKL_NUM_THREADS=2 OPENBLAS_NUM_THREADS=2 \
+         NUMEXPR_NUM_THREADS=2 BLOSC_NTHREADS=1
+  export ERA5_PREP_WORKERS
+}
+
+ensure_proxy() {  # must run in the main driver shell (stages are subshells and would take the proxy with them)
+  local pid i
+  pid=$(cat "$RUN/proxy.pid" 2>/dev/null || true)
+  if [ -z "$pid" ] || ! kill -0 "$pid" 2>/dev/null; then
+    echo "$NET_BUDGET_MIB" > "$RUN/net_budget_mib"
+    "$PY" "$ROOT/scripts/rate_limit_proxy.py" --listen "127.0.0.1:$PROXY_PORT" --budget-mib "$NET_BUDGET_MIB" \
+        --budget-file "$RUN/net_budget_mib" --max-tunnels 128 --log "$RUN/rate_limit_proxy.log" --log-interval 60 &
+    pid=$!
+    echo "$pid" > "$RUN/proxy.pid"
+    for i in $(seq 1 50); do
+      ss -ltn 2>/dev/null | grep -q ":$PROXY_PORT " && break
+      sleep 0.2
+    done
+    say "rate-limit proxy pid $pid on 127.0.0.1:$PROXY_PORT: all downloads capped at ${NET_BUDGET_MIB} MiB/s (live override: $RUN/net_budget_mib)"
+  fi
+  export_rebuild_env
+}
+
 # ---------- stages ----------
 stage_preflight() {
-  local avail_kb; avail_kb=$(df --output=avail -k "$RUN" | tail -1 | tr -d ' ')
-  awk -v k="$avail_kb" 'BEGIN{exit !(k >= 1.8 * 1073741824)}' || die "data filesystem has only $((avail_kb / 1073741824)) TiB free (< 1.8; need ~1.65)"
-  say "storage OK: $(awk -v k="$avail_kb" 'BEGIN{printf "%.2f", k / 1073741824}') TiB free on the data filesystem (need ~1.65)"
+  local data_fs; data_fs="$(readlink -f "$AIFS/data")"
+  local avail_kb; avail_kb=$(df --output=avail -k "$data_fs" | tail -1 | tr -d ' ')
+  awk -v k="$avail_kb" 'BEGIN{exit !(k >= 1.8 * 1073741824)}' || die "data filesystem ($data_fs) has only $((avail_kb / 1073741824)) TiB free (< 1.8; need ~1.65)"
+  say "storage OK: $(awk -v k="$avail_kb" 'BEGIN{printf "%.2f", k / 1073741824}') TiB free for data on $data_fs (need ~1.65); logs on $(df --output=avail -k "$RUN" | tail -1 | awk '{printf "%.2f", $1/1073741824}') TiB"
+  for tool in taskset ss ionice; do command -v "$tool" >/dev/null || die "missing tool: $tool"; done
+  [ -f "$ROOT/scripts/data_prep_python/sitecustomize.py" ] || die "gcsfs proxy hook missing"
+  say "limits: network <= ${NET_BUDGET_MIB} MiB/s via proxy, CPU pinned to $CPUSET, memory ${MEMORY_HIGH}/${MEMORY_MAX} without swap (when started with launch)"
   "$PY" -c "import xarray, zarr, gcsfs, numcodecs, scipy" || die "root .venv incomplete"
   "$GPY" -c "import geoarches.dataloaders.era5, scipy" || die "geoarches venv incomplete"
   "$APY" -c "import anemoi.inference, earthkit.regrid, flash_attn" || die "AIFS venv incomplete"
@@ -226,29 +275,31 @@ stage_era5_core() {
 stage_era5_2023() {
   ( "$GPY" "$ARCH/scripts/prepare_era5_2023_arco.py" --validate-2022 4 ) >> "$RUN/era5_2023_validate.log" 2>&1 \
     || die "era5 2023 regrid validation against WB2 2022 failed"
-  local h rc=0 pids=() i p hb cur last same
-  local hours=(0 6 12 18)
-  for h in "${hours[@]}"; do
-    "$GPY" "$ARCH/scripts/prepare_era5_2023_arco.py" --make-2023 --hour "$h" >> "$RUN/era5_2023_${h}h.log" 2>&1 &
-    pids+=($!)
+  local batch h rc=0 pids=() p hb cur last same alive
+  for batch in "0 6" "12 18"; do          # 限速下两个进程已足够喂满预算；四个一起只是各自更慢
+    pids=()
+    for h in $batch; do
+      "$GPY" "$ARCH/scripts/prepare_era5_2023_arco.py" --make-2023 --hour "$h" >> "$RUN/era5_2023_${h}h.log" 2>&1 &
+      pids+=($!)
+    done
+    hb="cat $RUN/era5_2023_*h.log 2>/dev/null | wc -c"
+    last=$(eval "$hb"); same=0
+    while :; do
+      alive=0
+      for p in "${pids[@]}"; do kill -0 "$p" 2>/dev/null && alive=$((alive + 1)); done
+      [ "$alive" -eq 0 ] && break
+      sleep 120
+      cur=$(eval "$hb")
+      if [ "$cur" != "$last" ]; then last=$cur; same=0; else same=$((same + 1)); fi
+      if [ "$same" -ge 90 ]; then   # 每片每 30 天打一行进度（限速下约 20–30 分钟一行）；3 小时无输出视为卡死
+        say "stall: era5 2023 logs silent for 3h; killing the two shard jobs (they restart on rerun)"
+        for p in "${pids[@]}"; do kill_tree "$p" & done; wait
+        die "era5 2023 stalled"
+      fi
+    done
+    for p in "${pids[@]}"; do wait "$p" || rc=1; done
+    [ $rc -eq 0 ] || die "era5 2023 shard generation failed (hours: $batch)"
   done
-  hb="cat $RUN/era5_2023_*h.log 2>/dev/null | wc -c"
-  last=$(eval "$hb"); same=0
-  while [ ${#pids[@]} -gt 0 ]; do
-    sleep 120
-    local alive=() ; for p in "${pids[@]}"; do kill -0 "$p" 2>/dev/null && alive+=("$p"); done
-    [ ${#alive[@]} -eq 0 ] && break
-    pids=("${alive[@]}")
-    cur=$(eval "$hb")
-    if [ "$cur" != "$last" ]; then last=$cur; same=0; else same=$((same + 1)); fi
-    if [ "$same" -ge 60 ]; then   # 每片每 30 天打一行进度（约 15 分钟）；2 小时无输出视为卡死
-      say "stall: era5 2023 logs silent for 2h; killing the four shard jobs (resumes on rerun)"
-      for p in "${pids[@]}"; do kill_tree "$p" & done; wait
-      die "era5 2023 stalled"
-    fi
-  done
-  for p in "${pids[@]}"; do wait "$p" || rc=1; done
-  [ $rc -eq 0 ] || die "era5 2023 shard generation failed"
   # 汇总报告：不带 --hour 再跑一遍，4 片都按 existing_verified 校验后写进同一份报告
   ( "$GPY" "$ARCH/scripts/prepare_era5_2023_arco.py" --make-2023 ) >> "$RUN/era5_2023.log" 2>&1 \
     || die "era5 2023 consolidated report failed"
@@ -376,7 +427,7 @@ stage_legacy_cache() {
   local rc attempt
   for attempt in 1 2 3 4; do
     run_watched legacy_count 15 \
-        "$PY" "$ROOT/scripts/warmup_da_cache.py" --workers 8 >> "$RUN/warmup_da_cache.log" 2>&1
+        "$PY" "$ROOT/scripts/warmup_da_cache.py" --workers "$LEGACY_WORKERS" >> "$RUN/warmup_da_cache.log" 2>&1
     rc=$?; [ $rc -eq 0 ] && break
     say "legacy warmup: attempt $attempt ended rc=$rc; retry in 120s (resumes)"; sleep 120
   done
@@ -431,12 +482,13 @@ stage_awaits() {  # wait for a background stage and require its marker
 
 run_all() {
   WRITE_EXIT=1
-  say "driver start: pid $$, EXTRACT_WORKERS=$EXTRACT_WORKERS BG_PAR=$BG_PAR TOKEN_WORKERS=$TOKEN_WORKERS"
+  say "driver start: pid $$, network <= ${NET_BUDGET_MIB} MiB/s, EXTRACT_WORKERS=$EXTRACT_WORKERS, ERA5_PREP_WORKERS=$ERA5_PREP_WORKERS, BG_PAR=$BG_PAR, DASK_NUM_WORKERS=$DASK_THREADS, affinity=$(taskset -pc $$ 2>/dev/null | sed 's/.*: //')"
+  ensure_proxy
   run_stage preflight || exit 1
   run_stage aifs_probe_inputs || exit 1
   # 网络阶段串行、GPU 阶段穿插：本机出口只有 1 Gbps，era5 的 dask 读取一个人就能占满
-  # （2026-12-11 实测 rx 115 MiB/s，并行启动的抽取被饿死 5 分钟）。因此 era5_core 独占链路，
-  # 之后是 AIFS 抽取（EXTRACT_WORKERS 个进程，约 50 MiB/s），抽取结束后才做 2023 分片与缓存。
+  # （2026-12-11 实测 rx 115 MiB/s，并行启动的抽取被饿死 5 分钟）。现在所有下载都经限速代理，
+  # 串行只是为了让每个阶段独享同一个预算：era5_core → AIFS 抽取 → 2023 分片 → 缓存。
   run_stage era5_core || exit 1
   run_stage aifs_inputs &          # 抽取不等待显卡；背景生成逐年跟进
   local IN=$!
@@ -458,14 +510,17 @@ launch_service() {
   systemctl --user reset-failed "$UNIT.service" 2>/dev/null
   rm -f "$RUN/exit.code"
   systemd-run --user --unit="$UNIT" --collect \
-      --property="MemoryMax=$MEMORY_MAX" --property=Restart=no --property=TimeoutStopSec=60 \
+      --property="MemoryMax=$MEMORY_MAX" --property="MemoryHigh=$MEMORY_HIGH" --property=MemorySwapMax=0 \
+      --property=Restart=no --property=TimeoutStopSec=60 --property=Nice=15 --property=IOWeight=20 \
       --property="WorkingDirectory=$ROOT" \
-      --setenv="RUN=$RUN" --setenv="BG_PAR=$BG_PAR" --setenv="EXTRACT_WORKERS=$EXTRACT_WORKERS" \
-      --setenv="TOKEN_WORKERS=$TOKEN_WORKERS" --setenv="GPU_MIN_FREE_MIB=$GPU_MIN_FREE_MIB" \
-      --setenv="T2M_MIN_FREE_MIB=$T2M_MIN_FREE_MIB" \
-      "$ROOT/scripts/prepare_data_1p5.sh" all
-  sleep 5
-  systemctl --user show "$UNIT.service" -p ActiveState -p MemoryMax -p MainPID --no-pager | tr '\n' ' '; echo
+      --setenv="RUN=$RUN" --setenv="NET_BUDGET_MIB=$NET_BUDGET_MIB" --setenv="PROXY_PORT=$PROXY_PORT" \
+      --setenv="DASK_THREADS=$DASK_THREADS" --setenv="BG_PAR=$BG_PAR" --setenv="EXTRACT_WORKERS=$EXTRACT_WORKERS" \
+      --setenv="ERA5_PREP_WORKERS=$ERA5_PREP_WORKERS" --setenv="LEGACY_WORKERS=$LEGACY_WORKERS" \
+      --setenv="TOKEN_WORKERS=$TOKEN_WORKERS" --setenv="CPUSET=$CPUSET" \
+      --setenv="GPU_MIN_FREE_MIB=$GPU_MIN_FREE_MIB" --setenv="T2M_MIN_FREE_MIB=$T2M_MIN_FREE_MIB" \
+      taskset -c "$CPUSET" "$ROOT/scripts/prepare_data_1p5.sh" all
+  sleep 6
+  systemctl --user show "$UNIT.service" -p ActiveState -p MemoryMax -p MemorySwapMax --no-pager | tr '\n' ' '; echo
   echo "logs: $LOG   (scripts/prepare_data_1p5.sh status)"
 }
 
@@ -487,8 +542,9 @@ show_status() {
   echo "tokens:   $(find "$ROOT/outputs/metar_multivar_cache" -name '20*.pt' 2>/dev/null | wc -l)/7304 samples; raw hours $(ls "$ROOT/outputs/cache" 2>/dev/null | wc -l)"
   local mem; mem=$(systemctl --user show "$UNIT.service" -p MemoryCurrent --value 2>/dev/null)
   case "$mem" in ''|*[!0-9]*|18446744073709551615) mem="-";; *) mem="$(awk -v m="$mem" 'BEGIN{printf "%.1f GiB", m/2^30}')";; esac
-  echo "mem:      $mem of $MEMORY_MAX (service cgroup)"
-  echo "disk:     $(df -h "$RUN" | tail -1 | awk '{print $3" used, "$4" free ("$5")"}')"
+  echo "mem:      $mem in the service cgroup (soft $MEMORY_HIGH, hard $MEMORY_MAX, no swap)"
+  echo "network:  $(tail -1 "$RUN/rate_limit_proxy.log" 2>/dev/null || echo 'proxy not started') | budget now: $(cat "$RUN/net_budget_mib" 2>/dev/null || echo "$NET_BUDGET_MIB") MiB/s"
+  echo "disk:     data $(df -h "$(readlink -f "$AIFS/data")" | tail -1 | awk '{print $4" free ("$5")"}'), logs $(df -h "$RUN" | tail -1 | awk '{print $4" free ("$5")"}')"
   echo "--- driver.log (last 12) ---"; tail -12 "$LOG" 2>/dev/null
 }
 
@@ -498,6 +554,7 @@ case "${1:-all}" in
   stop) stop_service ;;
   status) show_status ;;
   *)
+    ensure_proxy   # 单独重跑某个阶段时同样经限速代理
     for s in "$@"; do
       if [[ ! " ${STAGES[*]} " == *" $s "* ]]; then echo "unknown stage: $s" >&2; exit 2; fi
       run_stage "$s" || exit 1
