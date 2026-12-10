@@ -13,8 +13,10 @@ layout, same convention as the official notebook's Open Data path).
 Usage: prepare_aifs_inputs.py --year 2021 [--data-root ../data/aifs_inputs] [--workers N]
 Run with the repo .venv (xarray/gcsfs; zarr reads unaffected by the gcsfs bug).
 
-Throughput (measured, 19-timestep windows on the shared host, GCS latency varies):
-workers=1 ~40/h | 8 ~155/h | 12 ~190/h | 16 ~195/h (saturates at ~12).
+Throughput: network-bound. One worker pulls ~12 MiB/s (one timestep ~200 MB compressed in
+~17 s, 2026-12-11 on the Blackwell host); size --workers to the uplink (a 1 Gbps uplink is
+saturated by ~10 workers). On the old shared host (RTX 4090, 2026-11) the dask-open path gave
+~15 MiB/s total: workers=1 ~40/h | 8 ~155/h | 12 ~190/h.
 Idempotent: existing shards are skipped, so a killed run resumes where it stopped.
 On the first failure remaining queued timesteps are cancelled (fail fast).
 """
@@ -63,7 +65,13 @@ _DS = None
 def _open_ds():
     global _DS
     if _DS is None:
-        _DS = xr.open_zarr(ARCO, storage_options={"token": "anon"}, consolidated=True)
+        # chunks=None (lazy, no dask graph): the default dask open builds a task graph for
+        # the whole ~20M-chunk store - 16.4 GiB RSS per process just to open, and every
+        # .sel then slices that graph (~37 s). 12 such workers (~294 GiB) were OOM-killed on
+        # the 220 GiB host on 2026-12-11. Concurrency is restored per selection with
+        # .chunk() in fetch_one: one timestep went 84 s -> 17 s, peak RSS 24.5 -> 2.2 GiB.
+        # Shards are byte-identical (same sha256) to the dask-open path.
+        _DS = xr.open_zarr(ARCO, storage_options={"token": "anon"}, chunks=None)
     return _DS
 
 
@@ -80,8 +88,9 @@ def fetch_one(t, out_dir):
     ds = _open_ds()
     surf_names = [v[0] for v in MAP.values()]
     n_ch = len(MAP) + len(P3D) * len(LEVELS)
-    surf = ds[surf_names].sel(time=[t]).load()
-    p3d = ds[list(P3D.values())].sel(time=[t], level=LEVELS).load()
+    # .chunk() puts only this selection behind dask, so its ~90 chunk GETs run concurrently.
+    surf = ds[surf_names].sel(time=[t]).chunk().load()
+    p3d = ds[list(P3D.values())].sel(time=[t], level=LEVELS).chunk().load()
     arr = np.empty((n_ch, 721, 1440), dtype=np.float32)
     i = 0
     for name in MAP:
@@ -104,9 +113,9 @@ def main():
     ap.add_argument("--start", default=None, help="YYYY-MM-DDThh; with --end, extracts this range instead of the whole year (e.g. 2017-12-31T18 tail for the 2018 train cycle)")
     ap.add_argument("--end", default=None, help="YYYY-MM-DDThh, exclusive")
     ap.add_argument("--data-root", default=str(Path(__file__).resolve().parent / "data" / "aifs_inputs"))
-    ap.add_argument("--workers", type=int, default=12,
-                    help="parallel timestep fetchers (ARCO is latency-bound: ~84 serial chunk GETs/timestep). "
-                         "Measured on the shared host: 1 -> ~40/h, 8 -> ~155/h, 12 -> ~190/h, 16 -> ~195/h")
+    ap.add_argument("--workers", type=int, default=4,
+                    help="parallel timestep fetchers (each ~12 MiB/s: size to the uplink, not to the CPUs; "
+                         "4 ~ 0.4 Gbps)")
     args = ap.parse_args()
     out_dir = Path(args.data_root) / str(args.year)
     out_dir.mkdir(parents=True, exist_ok=True)

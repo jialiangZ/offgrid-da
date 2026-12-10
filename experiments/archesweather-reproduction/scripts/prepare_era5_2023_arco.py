@@ -83,7 +83,10 @@ def regrid(field, Wlat, Wlon):
 
 
 def open_arco():
-    return xr.open_zarr(ARCO, storage_options={'token': 'anon'}, consolidated=True)
+    # chunks=None (lazy, no dask graph): the default dask open builds a task graph for the
+    # whole ~20M-chunk store, 16.4 GiB RSS per process (see prepare_aifs_inputs._open_ds).
+    # Concurrency for a day's snapshot is restored with .chunk() in make_2023.
+    return xr.open_zarr(ARCO, storage_options={'token': 'anon'}, chunks=None)
 
 
 def arco_field(ds, var, t):
@@ -165,7 +168,7 @@ def make_2023(hour):
         snap = ds[VARS].sel(time=[t])
         if 'level' in snap.dims or 'level' in snap.coords:
             snap = snap.sel(level=LEVELS)
-        snap.load()  # parallel zarr chunk reads via dask
+        snap.chunk().load()  # parallel zarr chunk reads via dask, graph built for this day only
         for name in VARS:
             fields[name].append(regrid(snap[name].values[0], Wlat, Wlon).astype(np.float32))
         if (day + 1) % 30 == 0:

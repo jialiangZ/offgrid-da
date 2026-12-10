@@ -9,12 +9,16 @@ from offgrid_da.data.stations import station_role
 
 ROOT = Path(__file__).resolve().parents[1]
 
-# The ArchesWeather line was archived on 2026-12-06 (docs/experiment_logs/2026-12-06_ArchesWeather线_归档记录.md):
-# its T2M training backgrounds are no longer regenerated, so the two LazyArchesDataset tests below cannot run.
-ARCHIVED = pytest.mark.skip(reason="ArchesWeather line archived 2026-12-06; its backgrounds are not regenerated")
+# The ArchesWeather line was archived on 2026-12-06 (docs/experiment_logs/2026-12-06_ArchesWeather线_归档记录.md),
+# but its T2M train/val backgrounds are still regenerated (scripts/prepare_data_1p5.sh, stage `t2m`): the da_12
+# dataset indexes them (docs/experiment_logs/2026-12-11_ArchesWeather归档范围更正_da12活依赖_复核记录.md).
+# These two tests need them, so they skip until the data rebuild has produced the family.
+NEEDS_T2M = pytest.mark.skipif(
+    not (ROOT / "outputs/bg_t2m_train_2018_2020/manifest.json").is_file(),
+    reason="ArchesWeather T2M training backgrounds absent (data rebuild: scripts/prepare_data_1p5.sh t2m)")
 
 
-@ARCHIVED
+@NEEDS_T2M
 def test_lazy_constructor_does_not_scan_observations(monkeypatch, tmp_path):
     def forbidden(*args, **kwargs):
         raise AssertionError("Construction scanned observations")
@@ -24,7 +28,7 @@ def test_lazy_constructor_does_not_scan_observations(monkeypatch, tmp_path):
     assert not list(tmp_path.rglob("*.pt"))
 
 
-@ARCHIVED
+@NEEDS_T2M
 def test_lazy_cache_uses_identical_normalized_sample(monkeypatch, tmp_path):
     ds = LazyArchesDataset(ROOT, "train", cache_root=tmp_path)
     first = ds[0]

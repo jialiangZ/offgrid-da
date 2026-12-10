@@ -15,6 +15,12 @@
 
 本记录只做归档与指引；各实验的原始记录不改写。
 
+> **2026-12-11 更正**：§2（"`bg_t2m_*` 不再重生成"）、§5 第 4 条与 §6（"da_12 缓存自建、不依赖 warmup / AIFS 链不再触碰 ArchesWeather 数据文件"）
+> 对 da_12 的**数据集**不成立：`MultivarMetarDataset → FullStateInputDataset → LazyArchesDataset` 以 T2M 两族
+> （train/val）的清单为索引并据此建采样缓存，缺它们时训练与 2021/2022 评估都构造失败。迁移必做数据因此加回
+> T2M 两族、legacy 采样缓存与 METAR token 缓存；`bg_t2m_test_2022` 与全状态两族仍不必重生成。原文保留，见
+> [`2026-12-11_ArchesWeather归档范围更正_da12活依赖_复核记录.md`](2026-12-11_ArchesWeather归档范围更正_da12活依赖_复核记录.md)。
+
 ## 1. 归档理由
 
 1. **P2 配对（2021 全年 1458 时次）**：T2M AIFS **0.42977** vs ArchesWeather **0.44139**（ratio 0.974），82 通道中 81 个 AIFS 更好——背景质量 AIFS 胜（`2026-11-19_single_da_12_AIFS背景替换线P0-P4_最终报告.md`；`experiments/aifs-background/p2_paired82/results.json`）。
