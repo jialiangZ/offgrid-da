@@ -99,8 +99,11 @@ build_lists() {  # -> $TMP/keep.txt (LF, files+symlinks), $TMP/keep0, $TMP/purge
     for p in "${PURGE_FIXED[@]}"; do
       if [ -e "$ROOT/$p" ] || [ -L "$ROOT/$p" ]; then printf '%s\n' "$p"; fi
     done
+    # A family that is itself a symlink was relocated to another disk (guide §3, 2026-12-11):
+    # it is still regenerable data, so it stays in this list for the plan and the evidence
+    # checker. purge() keeps its own "not a symlink" guard and never follows such a link.
     for p in "${PURGE_OUTPUTS[@]}"; do
-      if [ -d "$ROOT/outputs/$p" ] && [ ! -L "$ROOT/outputs/$p" ]; then printf 'outputs/%s\n' "$p"; fi
+      if [ -d "$ROOT/outputs/$p" ]; then printf 'outputs/%s\n' "$p"; fi
     done
     (cd "$ROOT" && find outputs -type f \( -name '*.lock' -o -name '*.pid' \) | sort) || true
   } > "$TMP/purge.txt"
@@ -109,9 +112,9 @@ build_lists() {  # -> $TMP/keep.txt (LF, files+symlinks), $TMP/keep0, $TMP/purge
 
 # sizes need NUL-separated lists (no filename assumptions); entries are whole
 # directories, so hardlinked background files are counted once.
-size_of() {  # size_of <LF list of paths relative to ROOT>
+size_of() {  # size_of <LF list of paths relative to ROOT> [extra du options, e.g. -L to follow relocated families]
   [ -s "$1" ] || { echo 0; return; }
-  tr '\n' '\0' < "$1" | (cd "$ROOT" && du -cb --apparent-size --files0-from=- 2>/dev/null | tail -1 | cut -f1)
+  tr '\n' '\0' < "$1" | (cd "$ROOT" && du -cb --apparent-size ${2:-} --files0-from=- 2>/dev/null | tail -1 | cut -f1)
 }
 
 check_rules_mirror() {
@@ -149,7 +152,7 @@ check_required_kept() {  # after build_lists
   while IFS= read -r -d '' f; do
     grep -qxF -- "$f" "$TMP/keep.txt" || die "trained weight not in the keep set: $f"
     n=$((n + 1))
-  done < <(cd "$ROOT" && find outputs -type f \( -name best.pt -o -name '*.ckpt' \) -print0)
+  done < <(cd "$ROOT" && find outputs/ -type f \( -name best.pt -o -name '*.ckpt' \) -print0)   # trailing slash: outputs itself may be a symlink (guide §3)
   echo "required assets: ${#REQUIRED_KEPT[@]} named files + $n trained weights, all in the keep set" >&2
   return 0
 }
@@ -167,12 +170,13 @@ plan() {
   printf 'keep set : %6d entries  %8s GB  (copied onto a fresh clone on the new machine)\n' \
     "$(wc -l < "$TMP/keep.txt")" "$(gb "$(size_of "$TMP/keep.txt")")"
   printf 'purge set: %6d entries  %8s GB  (deleted here; regenerable per MIGRATION_GUIDE.md)\n' \
-    "$(wc -l < "$TMP/purge.txt")" "$(gb "$(size_of "$TMP/purge.txt")")"
+    "$(wc -l < "$TMP/purge.txt")" "$(gb "$(size_of "$TMP/purge.txt" -L)")"
   echo "keep/purge overlap: 0"
   echo "purge set:"
   { grep -vE '\.(lock|pid)$' "$TMP/purge.txt" || true; } | sed 's/^/  /'
   echo "  + $(grep -cE '\.(lock|pid)$' "$TMP/purge.txt" || true) stale runtime *.lock / *.pid files under outputs/"
-  echo "kept symlinks under outputs/ (aliases of purged families; copied, not followed): $(cd "$ROOT" && find outputs -type l | sort | tr '\n' ' ')"
+  echo "kept symlinks under outputs/ (aliases of purged families; copied, not followed): $(cd "$ROOT" && find outputs/ -type l | sort | grep -Fxf "$TMP/keep.txt" | tr '\n' ' ')"
+  echo "relocated families (symlink to another disk; in the purge list, link not copied): $(for p in "${PURGE_OUTPUTS[@]}"; do [ -L "$ROOT/outputs/$p" ] && printf 'outputs/%s ' "$p"; done)"
   return 0
 }
 

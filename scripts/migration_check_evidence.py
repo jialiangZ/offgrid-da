@@ -198,10 +198,41 @@ def main() -> int:
     purge = set(run([str(TOOL), "--list", "purge"]).splitlines())
     docs = sorted(p for p in tracked if p.endswith(".md"))
 
+    def in_tree_key(h: str) -> str:
+        """Key of a cited path for the keep / purge tables.
+
+        realpath() follows every symlink. Since the data directories are symlinks onto another
+        disk (guide §3, 2026-12-11: outputs -> a data disk, experiments/*/data and three
+        outputs/ entries -> the HDD array), that lands outside the repository and no longer
+        matches those tables, which are written against in-tree names. So relative symlinks are
+        resolved lexically (an alias such as outputs/arches_backgrounds_* -> bg_t2m_* stays
+        inside its tree) and the walk stops at the first link with an absolute target: from
+        there on the citation is below that in-tree link.
+        """
+        if h.endswith("/"):
+            return h                   # a cited directory as a whole: identity, as before
+        real = os.path.realpath(ROOT / h)
+        if real == str(ROOT) or real.startswith(str(ROOT) + os.sep):
+            return os.path.relpath(real, str(ROOT))
+        parts = h.split("/")
+        base = Path(os.path.realpath(ROOT / parts[0]))
+        cur = base
+        head = [parts[0]]
+        for i in range(1, len(parts)):
+            nxt = cur / parts[i]
+            if nxt.is_symlink():
+                if os.path.isabs(os.readlink(nxt)):
+                    inside = os.path.relpath(cur, base)
+                    return "/".join(head + ([inside] if inside != "." else []) + parts[i:])
+                cur = Path(os.path.normpath(os.path.join(cur, os.readlink(nxt))))
+            else:
+                cur = nxt
+        inside = os.path.relpath(cur, base)
+        return "/".join(head + ([inside] if inside != "." else []))
+
     def classify(h: str) -> str:
         """Where a cited, currently existing path goes when this machine is left behind."""
-        real = os.path.realpath(ROOT / h)
-        key = os.path.relpath(real, str(ROOT)) if real.startswith(str(ROOT) + os.sep) else h
+        key = in_tree_key(h)
         # arches_backgrounds_* are symlinks to the bg_t2m_* families: a citation
         # through the alias classifies like one through the target (key != h).
         # A symlink whose target lies outside the tree (outputs/ -> a data disk,

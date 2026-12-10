@@ -20,6 +20,15 @@
 - /bg_t2m_train_2018_2020/
 - /bg_t2m_val_2021/
 - /bg_t2m_test_2022/
+# 2026-12-11: when one of these families is itself a symlink (relocated to another disk,
+# docs/MIGRATION_GUIDE.md section 3), the link is not carried either - it would only dangle
+# on the next machine. The same pattern without the trailing slash covers that case.
+- /single_da_12_aifs_background/backgrounds
+- /single_da_05_input82_ablation/backgrounds
+- /fullstate_backgrounds_test_2022
+- /bg_t2m_train_2018_2020
+- /bg_t2m_val_2021
+- /bg_t2m_test_2022
 
 # Content-addressed download/sample caches (nothing but hash-named entries).
 - /metar_multivar_cache/
