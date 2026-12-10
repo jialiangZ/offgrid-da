@@ -137,7 +137,10 @@ schemas`）。所以这些目录**整目录清空**，清单进 git 存档：
 `"$(dirname -- "${BASH_SOURCE[0]}")"`，与仓库其余脚本一直以来的写法一致。克隆到任何路径都可以直接
 运行，首版/第二版的 sed 替换步骤作废。仍含绝对路径的只有 `docs/`、`experiments/*/data_manifests/`
 与 `docs/env_freeze/*.txt`，那是历史记录的内容，不要改（`geoarches.txt` 的 `-e file://…` 一行因此
-在本机 `uv pip freeze` 对比时会差 1 行，属预期）。两个测试依赖本机数据，见 §8。
+在本机 `uv pip freeze` 对比时会差 1 行，属预期）。**例外是冻结包**：`outputs/forecast_freeze/archesweather_250k_20261031/`
+的 `config.yaml`（三处）与 `manifest.json`（三处）里也写着旧机路径；它们的 sha256 被校验、不能改文件，
+`generate_arches_backgrounds.py` 在加载后把 `config.yaml` 的路径在内存里改写到当前仓库根（2026-12-11，
+起因是 `t2m` 阶段因此在 `norm_stats_path` 上 `FileNotFoundError`）。两个测试依赖本机数据，见 §8。
 
 环境、数据与权重可以放到别的盘。仓库只认下面的路径，把它们做成指向数据盘目录的符号链接即可，
 所有脚本和本文的命令都不用改（新机就是这么做的，见记录"12-05 补记三"）：
@@ -325,7 +328,9 @@ PYTHONPATH=… CUDA_VISIBLE_DEVICES=<空闲卡> $G scripts/generate_arches_backg
   --start 2021-01-01T00 --end 2022-01-01T00 --output outputs/bg_t2m_val_2021 --device cuda:0
 ```
 
-- 目录从空开始，**不要**把存档的清单副本放回去当 `manifest.json`；同一目录续跑期间不要改动生成器脚本（sha256 记在清单头里）。
+- 目录从空开始，**不要**把存档的清单副本放回去当 `manifest.json`。清单头记的是 checkpoint / config / 统计三个
+  文件的 sha256（启动时校验），不是生成器自身的摘要；生成器 2026-12-11 增加了"把冻结配置里的旧机路径在内存里改写到
+  当前仓库根"一步（§3），不改任何输出格式。
 - 逐位对账：`scripts/migration_check_backgrounds.py` 比对全部文件摘要的根哈希。GPU 型号不同时可能末位有差异，属预期；
   此时以数值锚点为准（val 族 1460 个背景对 era5_240 2021 的 T2M RMSE ≈ 0.4414 K，见 §8 第 7 项与 `rebuild_1p5_check.py`）。
 - 搬运集里的两个符号链接 `arches_backgrounds_{train_2018_2020,val_2021} -> bg_t2m_*` 此时自动生效。
