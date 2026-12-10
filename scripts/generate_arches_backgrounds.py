@@ -10,6 +10,19 @@ root=Path(__file__).resolve().parents[1]; sys.path.insert(0,str(root/'src'))
 from offgrid_da.data.forecast_contract import archesweather_t2m_background
 geo=root/'experiments/archesweather-reproduction/geoarches'; exp=geo.parent
 p=argparse.ArgumentParser(); p.add_argument('--start',required=True); p.add_argument('--end',required=True); p.add_argument('--output',type=Path,required=True); p.add_argument('--device',default='cpu'); args=p.parse_args()
+OLD_ROOT='/home/jlzhang/Documents/offgrid-da'  # the machine the frozen config.yaml was written on (2026-10-30)
+def relocate(value):
+ """Rewrite the frozen config's absolute paths onto the current repository root, in memory.
+
+ The config.yaml inside the freeze bundle embeds the paths of the machine it was written on (dataset directory and
+ norm_stats_path). Its sha256 is verified below, so the file is left untouched and the loaded copy is relocated
+ instead - the same rule the migration applied to scripts. Found on 2026-12-11: the first T2M regeneration on the
+ new machine failed in ForecastModuleWithCond with FileNotFoundError on the old norm_stats_path.
+ """
+ if isinstance(value,str) and value.startswith(OLD_ROOT+'/'):return str(root)+value[len(OLD_ROOT):]
+ if isinstance(value,dict):return {k:relocate(v) for k,v in value.items()}
+ if isinstance(value,list):return [relocate(v) for v in value]
+ return value
 def sha(path):
  h=hashlib.sha256()
  with open(path,'rb') as f:
@@ -37,7 +50,7 @@ if mp.exists():
 metadata.setdefault('device_history',[])
 if args.device not in metadata['device_history']: metadata['device_history'].append(args.device)
 completed={x['valid_utc']:x for x in metadata['samples']}
-torch.set_num_threads(4); torch.backends.cuda.matmul.allow_tf32=False; torch.backends.cudnn.allow_tf32=False; cfg=OmegaConf.load(config); OmegaConf.resolve(cfg); model=instantiate(cfg.module.module,cfg.module); state=torch.load(ck,map_location='cpu',weights_only=False)
+torch.set_num_threads(4); torch.backends.cuda.matmul.allow_tf32=False; torch.backends.cudnn.allow_tf32=False; cfg=OmegaConf.create(relocate(OmegaConf.to_container(OmegaConf.load(config),resolve=False))); assert sha(cfg.module.module.norm_stats_path)==f['normalization']['sha256'],'relocated norm stats are not the frozen file'; OmegaConf.resolve(cfg); model=instantiate(cfg.module.module,cfg.module); state=torch.load(ck,map_location='cpu',weights_only=False)
 assert state['global_step']==250000; model.load_state_dict(state['state_dict'],strict=True); del state; model.eval().to(args.device); stats=torch.load(sp,map_location='cpu',weights_only=True)
 ds=Era5Forecast(path=str(exp/'data/era5_240/full'),domain='all',multistep=0,lead_time_hours=6,load_prev=True,norm_scheme='train_stats',norm_stats_path=str(sp)); mapping={ds.id2pt[i+1][2]:i for i in range(len(ds))}
 valids=np.arange(start,end,np.timedelta64(6,'h')).astype('datetime64[ns]')

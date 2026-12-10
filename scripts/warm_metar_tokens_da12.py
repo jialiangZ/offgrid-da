@@ -95,7 +95,7 @@ def build(task):
     target = CTX["mm"].cache / (valid.strftime("%Y%m%dT%H") + ".pt")
     if target.exists():
         return kind, valid_utc, "existing"
-    shim = SimpleNamespace(mm=CTX["mm"], cache=CTX["mm"].cache, reader=CTX["mm"].reader,
+    shim = SimpleNamespace(mm=CTX["mm"], root=ROOT, cache=CTX["mm"].cache, reader=CTX["mm"].reader,
                            scales=CTX["mm"].scales, token_signature=CTX["mm"].token_signature,
                            valid_time=lambda i, v=valid: v)
     if kind == "2022":
