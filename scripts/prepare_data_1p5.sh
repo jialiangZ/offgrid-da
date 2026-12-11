@@ -8,7 +8,7 @@
 # 阶段（依赖顺序；每个阶段可单独重跑，通过后写 <阶段>.done，再次运行时跳过）：
 #   preflight          数据盘空间、三个环境、AIFS 权重 sha256
 #   aifs_probe_inputs  2017 年尾 2 片 + 2018 头 2 天 + verify_shard 的 2021 参照片
-#   aifs_inputs        2018–2022 逐年抽取（EXTRACT_WORKERS 进程）+ 跨年尾硬链接
+#   aifs_inputs        2018–2022 逐年抽取（EXTRACT_WORKERS 进程）+ 跨年尾硬链接（每年抽完即链，先于 .done）
 #   era5_core          era5_240 2017–2022（24 片，WB2）
 #   era5_2023          era5_240 2023（ARCO 一阶保守重网格；先对 2022 验证，再 2+2 片并行）
 #   t2m                ArchesWeather T2M 背景 train/val —— legacy 数据集的索引与采样缓存依赖它
@@ -231,6 +231,10 @@ link_prev_tails() {  # link_prev_tails <prev_year> <cur_year>
 stage_aifs_inputs() {
   cd "$AIFS"
   local YEAR rc attempt n need
+  # 续跑：已标记完成的年份先补链尾片。aifs_bg 只看 inputs_<年>.done 就开工，尾片必须先于标记到位。
+  for YEAR in 2019 2020 2021 2022; do
+    [ -f "$RUN/inputs_$YEAR.done" ] && { link_prev_tails $((YEAR - 1)) "$YEAR" || die "$YEAR head inputs"; }
+  done
   for YEAR in 2018 2019 2020 2021 2022; do
     [ -f "$RUN/inputs_$YEAR.done" ] && continue
     need=$(years_need "$YEAR")
@@ -245,11 +249,10 @@ stage_aifs_inputs() {
     done
     n=$(count "data/aifs_inputs/$YEAR")
     [ $rc -eq 0 ] && [ "$n" -ge "$need" ] || die "inputs $YEAR incomplete (rc=$rc, $n < $need)"
+    # 尾片先于 .done 链入：2026-12-11 22:17 生成 2019 年时尾片还没链，少生成 state_20190101T06。
+    [ "$YEAR" = "2018" ] || link_prev_tails $((YEAR - 1)) "$YEAR" || die "$YEAR head inputs"
     touch "$RUN/inputs_$YEAR.done"
     say "inputs $YEAR complete: $n shards"
-  done
-  for YEAR in 2019 2020 2021 2022; do
-    link_prev_tails $((YEAR - 1)) "$YEAR" || die "$YEAR head inputs"
   done
   say "AIFS inputs complete (2018-2022 + year-boundary tails)"
 }
@@ -374,6 +377,11 @@ EOF
 
 gen_year() {  # gen_year <year> <out_name> <min_backgrounds>   (runs as a background job)
   local Y=$1 out=$2 min=$3 rc=1 gpu attempt nb
+  # 每年头两个背景（0101T00、0101T06）要用上一年最后两片输入：先确认尾片在，链不上就不开工。
+  if [ "$Y" != "2018" ]; then
+    ( cd "$AIFS" && link_prev_tails $((Y - 1)) "$Y" ) \
+      || { say "bg-$Y: tail inputs of $((Y - 1)) missing, not generating"; echo 2 > "$RUN/bg_$Y.rc"; return 2; }
+  fi
   # np.savez_compressed 不是原子写：被中断会留下打不开的 npz，而生成器按"文件已存在"跳过它。先清掉。
   "$PY" - "$AIFS/data/$out" >> "$RUN/bg_gen_$Y.log" 2>&1 <<PYEOF || true
 import sys, pathlib, numpy as np
