@@ -17,8 +17,10 @@
                            against era5_240 2021 must match the P2 / da_09 background value.
       AIFS inputs          per year: shard count; meta.json identical to the archived copy; year tails.
       AIFS backgrounds     per year: checkpoint sha256 and channel_names identical to the archived
-                           manifest; counts. Assembled set complete = true with 5844 samples and the
-                           archived header. 2022 evaluation manifest complete.
+                           manifest; counts; every state_*.npz opens with the expected arrays (a file cut
+                           short by an interrupted write is skipped by the generator by name and would
+                           otherwise go unnoticed). Assembled set complete = true with 5844 samples and
+                           the archived header. 2022 evaluation manifest complete.
       legacy cache         MultivarMetarDataset(train / val) for da_12 construct with 4384 / 1460 samples.
       METAR tokens         all 7304 token files of train / val / 2022 exist.
 
@@ -220,6 +222,18 @@ def check_aifs_inputs(report):
                     "meta.json identical to the archived copies", (), problems)
 
 
+def npz_opens(path) -> bool:
+    """A background file that was cut short (np.savez_compressed is not an atomic write) does not
+    open at all: the zip central directory sits at the end of the file. The generator skips any
+    existing file by name, so such a file would otherwise travel into the assembled set unseen."""
+    try:
+        with np.load(path, allow_pickle=False) as data:
+            return (data["surface"].shape == (4, 1, 121, 240) and data["level"].shape == (6, 13, 121, 240)
+                    and all(k in data for k in ("latitude", "longitude", "pressure_hpa")))
+    except Exception:  # noqa: BLE001
+        return False
+
+
 def check_aifs_bg(report):
     from offgrid_da.data.full_state_data import CHANNELS
 
@@ -242,6 +256,10 @@ def check_aifs_bg(report):
             rows_2022 = [r for r in new["samples"] if r["valid_utc"].startswith("2022")]
             if not new.get("complete") or len(rows_2022) != 1460 or new["channel_names"] != CHANNELS:
                 problems.append("2022: evaluation manifest incomplete or in the wrong channel order")
+        broken = [f.name for f in sorted(directory.glob("state_*.npz")) if not npz_opens(f)]
+        if broken:
+            problems.append(f"{year}: {len(broken)} background file(s) do not open (cut short by an interrupted "
+                            f"write?); delete them and rerun the stage: {broken[:3]}")
     assembled = EXP / "backgrounds/manifest.json"
     archived = json.loads((AIFS_SNAP / "da12_assembled_backgrounds_manifest_summary.json").read_text())
     if not assembled.is_file():

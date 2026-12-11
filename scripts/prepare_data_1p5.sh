@@ -374,6 +374,17 @@ EOF
 
 gen_year() {  # gen_year <year> <out_name> <min_backgrounds>   (runs as a background job)
   local Y=$1 out=$2 min=$3 rc=1 gpu attempt nb
+  # np.savez_compressed 不是原子写：被中断会留下打不开的 npz，而生成器按"文件已存在"跳过它。先清掉。
+  "$PY" - "$AIFS/data/$out" >> "$RUN/bg_gen_$Y.log" 2>&1 <<PYEOF || true
+import sys, pathlib, numpy as np
+for f in sorted(pathlib.Path(sys.argv[1]).glob("state_*.npz")):
+    try:
+        with np.load(f, allow_pickle=False) as d:
+            _ = d["surface"].shape, d["level"].shape
+    except Exception as error:
+        print("removing a background file that does not open:", f.name, repr(error), flush=True)
+        f.unlink()
+PYEOF
   for attempt in 1 2 3 4 5; do
     gpu=$(pick_gpu "$GPU_MIN_FREE_MIB") || { echo 2 > "$RUN/bg_$Y.rc"; say "bg-$Y: no free GPU"; return 2; }
     say "bg-$Y: attempt $attempt on cuda:$gpu"
