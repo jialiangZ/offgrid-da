@@ -30,18 +30,24 @@
 # 不会波及隧道服务或其他用户的作业。
 #
 # 资源上限（这台机器是共用的：出口 1 Gbps、220 GiB 内存、128 核、SSD 与 HDD 阵列都是共享的）：
-#   网络  所有下载经本地限速代理 scripts/rate_limit_proxy.py，总速率 ≤ NET_BUDGET_MIB（MiB/s，默认 30，
-#         约 1/4 链路）；运行中改 $RUN/net_budget_mib 即时生效。并发靠 DASK_NUM_WORKERS（每进程线程数）
-#         与各阶段的进程数一起压低。不要靠"少开几个进程"限速：实测 8 个并发连接就能瞬时占满链路。
-#   内存  systemd 服务 MemoryMax=48G、MemoryHigh=36G、MemorySwapMax=0（宁可在服务内被 OOM 杀掉也不换页拖死整机）。
-#   CPU   整个服务 taskset 绑在 CPUSET（默认 8 个逻辑核）上，Nice=15；线程数用 OMP/DASK 环境变量压到很低。
+#   网络  所有下载经本地限速代理 scripts/rate_limit_proxy.py，总速率 ≤ NET_BUDGET_MIB（MiB/s，默认 50，
+#         约 2/5 链路）；运行中改 $RUN/net_budget_mib 即时生效。并发靠 DASK_NUM_WORKERS（每进程线程数）
+#         与各阶段的进程数一起压低。不要靠"少开进程"限速：实测 8 个并发连接就能瞬时占满链路。
+#   内存  systemd 服务 MemoryMax=109G、MemoryHigh=87G、MemorySwapMax=0（全机 219 GiB 的一半；宁可在服务内被
+#         OOM 杀掉也不换页拖死整机）。
+#   CPU   整个服务 taskset 绑在 CPUSET（默认 64-127：节点 1 的 64 个核 = 全机一半，与 GPU 2/3 同节点）上，Nice=15。
+#   2026-12-11 13:23 之前是 30 MiB/s / 48 GiB / 8 核 / 2 进程；用户随后放宽为 50 MiB/s、内存与 CPU 各一半。
 #   磁盘  数据经仓库内的符号链接落在 HDD 阵列（experiments/*/data -> /home/user/hdd/jialiang/offgrid-da/data）。
 # 在 `launch` 里起的服务与 VS Code 隧道服务不同组：隧道重启、或本服务自己被 OOM 杀掉，都不会互相牵连。
 #
-# 环境变量：RUN（日志目录，默认 outputs/data_rebuild_1p5）、NET_BUDGET_MIB（默认 30）、PROXY_PORT（18443）、
-#   DASK_THREADS（每进程 16）、EXTRACT_WORKERS（2）、ERA5_PREP_WORKERS（2）、BG_PAR（1，AIFS 推理并发；
-#   每个进程约 20 GiB 显存）、LEGACY_WORKERS（2）、TOKEN_WORKERS（4）、CPUSET（120-127）、
-#   GPU_MIN_FREE_MIB（AIFS 推理选卡门槛，21000）、T2M_MIN_FREE_MIB（8000）、MEMORY_MAX / MEMORY_HIGH。
+# 环境变量：RUN（日志目录，默认 outputs/data_rebuild_1p5）、NET_BUDGET_MIB（默认 50）、PROXY_PORT（18443）、
+#   DASK_THREADS（每进程 24）、EXTRACT_WORKERS（12：每个进程下完一片后约有 7 秒在压缩落盘、不下载；实测
+#   4 个进程到 44 MiB/s，按此推算 12 个约 48 MiB/s，内存约 20 GiB）、
+#   ERA5_PREP_WORKERS（4）、BG_PAR（1，AIFS 推理并发；每个进程约 20 GiB 显存）、LEGACY_WORKERS（4）、
+#   TOKEN_WORKERS（8）、CPUSET（64-127）、GPU_MIN_FREE_MIB（AIFS 推理选卡门槛，21000）、T2M_MIN_FREE_MIB（8000）、
+#   MEMORY_MAX（109G）/ MEMORY_HIGH（87G）。运行中调整不必重启：网络改 $RUN/net_budget_mib；
+#   内存 systemctl --user set-property offgrid-data-prep-1p5.service MemoryMax=… MemoryHigh=…；
+#   绑核对服务 cgroup 里的每个进程执行 taskset -a -cp <核列表> <pid>。
 set -uo pipefail
 
 ROOT="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd -P)"
@@ -53,19 +59,19 @@ ARCH="$ROOT/experiments/archesweather-reproduction"
 EXP="$ROOT/outputs/single_da_12_aifs_background"
 ERA5="$ARCH/data/era5_240/full"
 RUN="${RUN:-$ROOT/outputs/data_rebuild_1p5}"
-NET_BUDGET_MIB="${NET_BUDGET_MIB:-30}"
+NET_BUDGET_MIB="${NET_BUDGET_MIB:-50}"
 PROXY_PORT="${PROXY_PORT:-18443}"
-DASK_THREADS="${DASK_THREADS:-16}"
+DASK_THREADS="${DASK_THREADS:-24}"
 BG_PAR="${BG_PAR:-1}"
-EXTRACT_WORKERS="${EXTRACT_WORKERS:-2}"
-ERA5_PREP_WORKERS="${ERA5_PREP_WORKERS:-2}"
-LEGACY_WORKERS="${LEGACY_WORKERS:-2}"
-TOKEN_WORKERS="${TOKEN_WORKERS:-4}"
-CPUSET="${CPUSET:-120-127}"
+EXTRACT_WORKERS="${EXTRACT_WORKERS:-12}"
+ERA5_PREP_WORKERS="${ERA5_PREP_WORKERS:-4}"
+LEGACY_WORKERS="${LEGACY_WORKERS:-4}"
+TOKEN_WORKERS="${TOKEN_WORKERS:-8}"
+CPUSET="${CPUSET:-64-127}"
 GPU_MIN_FREE_MIB="${GPU_MIN_FREE_MIB:-21000}"
 T2M_MIN_FREE_MIB="${T2M_MIN_FREE_MIB:-8000}"
-MEMORY_MAX="${MEMORY_MAX:-48G}"
-MEMORY_HIGH="${MEMORY_HIGH:-36G}"
+MEMORY_MAX="${MEMORY_MAX:-109G}"
+MEMORY_HIGH="${MEMORY_HIGH:-87G}"
 UNIT=offgrid-data-prep-1p5
 AIFS_CKPT_SHA="6acedcd2baee0e4a9ac6e8a9193b594247305801a26932aca5a3dee49ac3da8c"
 mkdir -p "$RUN"
@@ -164,7 +170,7 @@ ensure_proxy() {  # must run in the main driver shell (stages are subshells and 
   if [ -z "$pid" ] || ! kill -0 "$pid" 2>/dev/null; then
     echo "$NET_BUDGET_MIB" > "$RUN/net_budget_mib"
     "$PY" "$ROOT/scripts/rate_limit_proxy.py" --listen "127.0.0.1:$PROXY_PORT" --budget-mib "$NET_BUDGET_MIB" \
-        --budget-file "$RUN/net_budget_mib" --max-tunnels 128 --log "$RUN/rate_limit_proxy.log" --log-interval 60 &
+        --budget-file "$RUN/net_budget_mib" --max-tunnels 384 --log "$RUN/rate_limit_proxy.log" --log-interval 60 &
     pid=$!
     echo "$pid" > "$RUN/proxy_pid"   # 不叫 *.pid：搬运规则排除 *.pid，证据检查会把它判为 LOST
     for i in $(seq 1 50); do
@@ -276,7 +282,7 @@ stage_era5_2023() {
   ( "$GPY" "$ARCH/scripts/prepare_era5_2023_arco.py" --validate-2022 4 ) >> "$RUN/era5_2023_validate.log" 2>&1 \
     || die "era5 2023 regrid validation against WB2 2022 failed"
   local batch h rc=0 pids=() p hb cur last same alive
-  for batch in "0 6" "12 18"; do          # 限速下两个进程已足够喂满预算；四个一起只是各自更慢
+  for batch in "0 6 12 18"; do             # 4 片并行；每片的重网格是单线程的，并行数决定这一阶段的墙钟
     pids=()
     for h in $batch; do
       "$GPY" "$ARCH/scripts/prepare_era5_2023_arco.py" --make-2023 --hour "$h" >> "$RUN/era5_2023_${h}h.log" 2>&1 &
@@ -292,7 +298,7 @@ stage_era5_2023() {
       cur=$(eval "$hb")
       if [ "$cur" != "$last" ]; then last=$cur; same=0; else same=$((same + 1)); fi
       if [ "$same" -ge 90 ]; then   # 每片每 30 天打一行进度（限速下约 20–30 分钟一行）；3 小时无输出视为卡死
-        say "stall: era5 2023 logs silent for 3h; killing the two shard jobs (they restart on rerun)"
+        say "stall: era5 2023 logs silent for 3h; killing the shard jobs (they restart on rerun)"
         for p in "${pids[@]}"; do kill_tree "$p" & done; wait
         die "era5 2023 stalled"
       fi

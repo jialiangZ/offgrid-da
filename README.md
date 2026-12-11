@@ -10,8 +10,8 @@ Residual single-cycle DA: `analysis = background + Δθ(background, off-grid obs
 - 🚧 **留在 1.5°，数据重备进行中（2026-12-11）**：用户决定后续实验继续在 1.5°（res025 另立一线、暂不启动），
   先备齐数据、**不启动训练**。`scripts/prepare_data_1p5.sh launch`（systemd 用户服务）重备六项：
   era5_240 2017–2023、ArchesWeather T2M 两族、AIFS 输入与背景 2018–2022、legacy 采样缓存、METAR token。
-  这台机器是共用的，重备带资源硬上限：下载经限速代理 ≤ 30 MiB/s、内存 ≤ 48 GiB 且禁 swap、CPU 绑 8 核、
-  数据落 HDD 阵列；下载量 5–6 TB，预计 2–2.5 天。
+  这台机器是共用的，重备带资源硬上限：下载经限速代理 ≤ 50 MiB/s、内存 ≤ 109 GiB（全机一半）且禁 swap、
+  CPU 绑在 64 个核上、数据落 HDD 阵列；下载量 5–6 TB，预计约 1.5 天。
   见 `docs/experiment_logs/2026-12-11_1p5数据重备_运行记录.md`。
 
 - 📦 **ArchesWeather 线整线归档（2026-12-06）**：AIFS 已验证更优（P2 配对 2021 全年 T2M 0.4298 vs 0.4414，81/82 通道），

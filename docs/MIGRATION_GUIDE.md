@@ -314,7 +314,7 @@ scripts/prepare_data_1p5.sh era5_core t2m    # 只重跑指定阶段（在当前
   模型输入与给全部 104 片时逐位相同（2026-12-05 实测）。2017 年是为了 2018-01-01T00 那个背景的初值（起报于 2017-12-31）。
   1998–2016 只在重训 ArchesWeather 时才需要（`prepare_era5_1998_2020.py` 不带 `--years`）。
 - 2023：WB2 只有到 2023-01-10 的分片，全年从 ARCO v3 一阶保守重网格；脚本先对 2022 的 WB2 分片验证（`--validate-2022 4`），
-  驱动再把 4 片拆成 2+2 个进程并行（旧机串行共 11.6 小时），最后不带 `--hour` 跑一遍得到汇总报告。
+  驱动让 4 片并行（旧机串行共 11.6 小时），最后不带 `--hour` 跑一遍得到汇总报告。
 - 对账：`data/era5_240/prepare_*_report.json` 与入库快照 `data_manifests/era5_240/` 逐片比较字节数与状态
   （`rebuild_1p5_check.py`）；字节数不同的分片改为对云端 zarr 逐值比较。
 - **约定**：该数据是面积平均（conservative）约定。一切与它对比或喂给 DA 的场必须同约定
@@ -356,8 +356,8 @@ cd experiments/aifs-background && ../../.venv/bin/python prepare_aifs_inputs.py 
 ```
 - 跨年头的背景需要上一年 12-31 12Z/18Z 两个输入：2017 年尾由探针阶段抽好后移进 2018 目录，其余年份由驱动硬链接进下一年
   目录；2020 是闰年（1464 片）。`verify_shard.py` 需要一片 2021 的同季参考（`2021011500`），探针阶段一并抽取。
-- **速率由限速代理统一控制**（§5.7），进程数只决定并发，驱动默认 2 个。不受限速时一个进程能拉到 12 MiB/s
-  以上（一个时次约 17 s），所以不要脱离驱动单独多开。
+- **速率由限速代理统一控制**（§5.7），进程数只决定并发，驱动默认 12 个（每个进程下完一片后约有 7 秒不下载，
+  见 §5.7）。不受限速时一个进程能拉到 12 MiB/s 以上，所以不要脱离驱动单独多开。
 - **不要改回默认的 dask 打开方式**：`xr.open_zarr` 默认为整个约两千万分片的存储建任务图，每个进程打开就占 16.4 GiB、
   峰值 24.5 GiB，12 个进程在 220 GiB 的机器上会被 OOM 杀掉（2026-12-11 实测，见运行记录 §4）。现在用 `chunks=None`
   打开、只在选出的子集上 `.chunk()`，分片与原写法逐字节相同。
@@ -383,20 +383,22 @@ CUDA_VISIBLE_DEVICES=<空闲卡> ANEMOI_INFERENCE_NUM_CHUNKS=32 v1.1/.venv/bin/p
 （[运行记录](experiment_logs/2026-12-11_1p5数据重备_运行记录.md) §4），重备改成每类资源都有硬上限：
 
 1. **网络**：所有下载经本地限速代理 `scripts/rate_limit_proxy.py`（HTTP CONNECT 隧道，TLS 端到端，只按一个
-   全局时间表给字节排期）。总量默认 ≤ 30 MiB/s（约链路的 1/4），运行中改
-   `outputs/data_rebuild_1p5/net_budget_mib` 即时生效。gcsfs 默认不理会 `HTTPS_PROXY`，驱动通过 `PYTHONPATH`
+   全局时间表给字节排期）。总量默认 ≤ 50 MiB/s（约链路的 2/5；2026-12-11 13:23 之前是 30），运行中改
+   `outputs/data_rebuild_1p5/net_budget_mib` 即时生效；并发连接由代理的隧道上限（384）兜底。gcsfs 默认不理会 `HTTPS_PROXY`，驱动通过 `PYTHONPATH`
    上的 `scripts/data_prep_python/sitecustomize.py` 让它在 `GCSFS_TRUST_ENV=1` 时带上 `trust_env=True`——不改
    任何数据脚本和 `src/`。**不要靠"少开几个进程"限速**：实测 8 个并发连接就能在 1 秒内冲到 112 MiB/s。
-2. **内存**：`launch` 起的服务带 `MemoryMax=48G`、`MemoryHigh=36G`、`MemorySwapMax=0`——宁可服务内的进程被
-   OOM 杀掉（阶段会自动续跑），也不换页拖死整机。用户级 cgroup 里只有 memory 控制器可用：`CPUQuota`、
+2. **内存**：`launch` 起的服务带 `MemoryMax=109G`、`MemoryHigh=87G`、`MemorySwapMax=0`（全机 219 GiB 的一半；
+   13:23 之前是 48G/36G）——宁可服务内的进程被 OOM 杀掉（阶段会自动续跑），也不换页拖死整机。用户级 cgroup 里只有 memory 控制器可用：`CPUQuota`、
    `IOWeight` 不起作用，所以 CPU 另想办法（下一条）。
-3. **CPU**：整个服务用 `taskset -c 120-127` 绑在节点 1 的 8 个核上（与空闲的 GPU 2/3 同节点），`Nice=15`；
-   线程数用 `DASK_NUM_WORKERS=16`（每进程）与 `OMP/MKL/OPENBLAS/NUMEXPR=2` 压低。进程数：era5 抽取 2
-   （`ERA5_PREP_WORKERS`）、AIFS 抽取 2、2023 分片 2 个并行、legacy 预热 2、token 预热 4、AIFS 推理 1。
+3. **CPU**：整个服务用 `taskset -c 64-127` 绑在节点 1 的 64 个核上（全机一半，与 GPU 2/3 同节点；13:23 之前是
+   120–127 这 8 个核），`Nice=15`；`DASK_NUM_WORKERS=24`（每进程）、`OMP/MKL/OPENBLAS/NUMEXPR=2`。进程数：era5
+   抽取 4（`ERA5_PREP_WORKERS`）、AIFS 抽取 12、2023 分片 4 片并行、legacy 预热 4、token 预热 8、AIFS 推理 1。
+   AIFS 抽取开到 12 个是因为每个进程下完一片（660 MiB）后约有 7 秒在压缩落盘、不下载：实测 2 个进程 40 MiB/s、
+   4 个 44、12 个贴住 50 的上限（13:37–13:41 实测 48.0–50.0）。
 4. **磁盘**：数据写 HDD 阵列（§3），一次性挪动用 `rsync --bwlimit`。网络限速后落盘速率自然 ≤ 下载速率。
 
 代价是慢：AIFS 输入一个时次实际要从 GCS 拉 660 MiB（源分片把 37 层整块存储，远大于落盘的 200 MB），五年
-约 4.7 TB；加上 era5 约 0.2 TB、2023 分片 0.5–1 TB，合计 5–6 TB。按 30 MiB/s 算需要 **2–2.5 天**（用户同意）。
+约 4.7 TB；加上 era5 约 0.2 TB、2023 分片 0.5–1 TB，合计 5–6 TB。按 50 MiB/s 算约 **1.5 天**（用户同意）。
 网络阶段仍然串行（era5_core → AIFS 抽取 → 2023 分片 → 缓存），只是为了让每个阶段独享同一个预算。
 
 ### 5.8 验收（`accept` 阶段）
