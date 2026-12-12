@@ -332,3 +332,40 @@ def test_interrupted_resume_matches_continuous(tmp_path):
     hist = json.loads((ROOT / "outputs/single_da_12_aifs_background/seed42/da/formal/training.jsonl").read_text().splitlines()[0])
     assert abs(rf[0]["train_loss"] - hist["train_loss"]) < 1e-3 * hist["train_loss"]
     assert abs(rf[0]["gradient_norm"] - hist["gradient_norm"]) < 1e-3 * hist["gradient_norm"]
+
+
+# ---------------------------------------------------------------------------------------------
+# summariser reproduces the recorded Step 7 / Step 8 numbers from their per-cycle files
+# ---------------------------------------------------------------------------------------------
+def _step7_present():
+    return (ROOT / "outputs/step7_nc_gain_da12/per_cycle_2022_o0.jsonl").is_file() and \
+           (ROOT / "outputs/step8_heldout_station_td_mask_da12/per_cycle_2022_o0.jsonl").is_file()
+
+
+@pytest.mark.skipif(not _step7_present(), reason="recorded Step 7/8 per-cycle files absent")
+def test_summariser_reproduces_step7_and_step8(tmp_path):
+    import summarize_step8_5_scaling as S
+    recs = S.load_per_cycle(ROOT / "outputs/step7_nc_gain_da12/per_cycle_2022_o0.jsonl")
+    summ = S.summarise_locked(recs, tmp_path, selection=None)
+    rec = json.loads((ROOT / "outputs/step7_nc_gain_da12/summary.json").read_text())["years"]["2022"]
+    for g in ("background", "da12_s42", "da12_s43", "nc12_s42", "nc12_s43"):
+        assert abs(summ["t2m_rmse_K"][g] - rec["rmse_t2m_K"][g]) < 1e-9
+        assert abs(summ["score_82ch"][g] - rec["score_82ch"][g]) < 1e-9
+    G = summ["anchor_G"]
+    assert abs(G["mean"] - rec["delta_K"]["mean"]) < 1e-12 and abs(G["s42"] - rec["delta_K"]["s42"]) < 1e-12
+    ci_rec = rec["bootstrap"]["7"]["mean"]["ci95"]
+    assert abs(G["ci_mean"][0] - ci_rec[0]) < 1e-9 and abs(G["ci_mean"][1] - ci_rec[1]) < 1e-9
+    assert abs(G["ci_s42"][0] - rec["bootstrap"]["7"]["s42"]["ci95"][0]) < 1e-9
+    for L in (3, 14):
+        assert abs(summ["bootstrap"]["block_sensitivity_G_mean"][str(L)]["anchor"][0] - rec["bootstrap"][str(L)]["mean"]["ci95"][0]) < 1e-9
+    # Step 8 held-out per-report G (pooled, per station equal weight, 7-day MBB)
+    recs8 = S.load_per_cycle(ROOT / "outputs/step8_heldout_station_td_mask_da12/per_cycle_2022_o0.jsonl")
+    held = S.heldout_summary(recs8, list(recs8[0]["sse_n"].keys()))
+    s8 = json.loads((ROOT / "outputs/step8_heldout_station_td_mask_da12/summary.json").read_text())
+    assert abs(held["anchor_G_mean"]["mean"] - s8["vs_metar"]["pooled"]["G"]["mean"]) < 1e-9
+    ci8 = s8["bootstrap"]["7"]["pooled"]["G"]["mean"]["ci95"]
+    assert abs(held["anchor_G_mean"]["ci"][0] - ci8[0]) < 1e-9 and abs(held["anchor_G_mean"]["ci"][1] - ci8[1]) < 1e-9
+    assert held["n_reports"] == s8["report_level"]["n_reports"] and held["n_stations"] == s8["report_level"]["n_stations"]
+    # per-arm pooled RMSE is recorded inside bootstrap means only indirectly; check the G and C derived values instead
+    c = s8["vs_metar"]["pooled"]["C"]["mean"]
+    assert abs(((held["rmse_pooled"]["da12td_s42"] - held["rmse_pooled"]["da12_s42"]) + (held["rmse_pooled"]["da12td_s43"] - held["rmse_pooled"]["da12_s43"])) / 2 - c) < 1e-9

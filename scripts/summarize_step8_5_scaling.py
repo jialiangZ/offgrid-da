@@ -141,7 +141,8 @@ def summarise_locked(recs, out_dir, selection):
     if "da12_s42" in names and "nc12_s42" in names:
         anchor_G = {"s42": point["nc12_s42"] - point["da12_s42"], "s43": point["nc12_s43"] - point["da12_s43"],
                     "mean": 0.5 * (point["nc12_s42"] - point["da12_s42"] + point["nc12_s43"] - point["da12_s43"]),
-                    "ci_mean": ci(0.5 * (rep["nc12_s42"] - rep["da12_s42"] + rep["nc12_s43"] - rep["da12_s43"]))}
+                    "ci_mean": ci(0.5 * (rep["nc12_s42"] - rep["da12_s42"] + rep["nc12_s43"] - rep["da12_s43"])),
+                    "ci_s42": ci(rep["nc12_s42"] - rep["da12_s42"]), "ci_s43": ci(rep["nc12_s43"] - rep["da12_s43"])}
     # fixed last-step (no selection) variants
     last = {g: point[g] for g in names if g.endswith("_last")}
     # sensitivity block lengths for the main G means
@@ -153,8 +154,10 @@ def summarise_locked(recs, out_dir, selection):
             if scale in G:
                 a42, b42 = seed_pairs[f"{scale}_s42"]; a43, b43 = seed_pairs[f"{scale}_s43"]
                 sens[L][scale] = ci(0.5 * (repL[a42] - repL[b42] + repL[a43] - repL[b43]))
-    # held-out station T2M (Step 8 conventions)
-    held = heldout_summary(recs, names)
+        if anchor_G is not None:
+            sens[L]["anchor"] = ci(0.5 * (repL["nc12_s42"] - repL["da12_s42"] + repL["nc12_s43"] - repL["da12_s43"]))
+    # held-out station T2M (Step 8 conventions; only when the per-cycle file carries per-report values)
+    held = heldout_summary(recs, names) if "heldout_t2m" in recs[0] else None
     summary = {"generated": time.strftime("%Y-%m-%dT%H:%M:%S"), "cycles": N, "first": recs[0]["valid_utc"], "last": recs[-1]["valid_utc"],
                "groups": names, "t2m_rmse_K": point, "score_82ch": score82, "anchors_2022": anchors, "anchor_G": anchor_G,
                "G_by_scale": G, "difference_in_differences": did, "controls_selected_scale": controls, "selected_scale": sel_scale,
