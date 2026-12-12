@@ -123,6 +123,9 @@ def main():
     if not torch.cuda.is_available():
         raise RuntimeError("An explicitly assigned GPU is required for this experiment")
     device = torch.device("cuda:0")
+    physical_gpu = os.environ.get("CUDA_VISIBLE_DEVICES", "all")
+    print(f"DEVICE cuda:0 -> {torch.cuda.get_device_name(0)} | CUDA_VISIBLE_DEVICES={physical_gpu} | "
+          f"free/total MiB {torch.cuda.mem_get_info()[0] // 2**20}/{torch.cuda.mem_get_info()[1] // 2**20}", flush=True)
     prep = json.loads(args.preparation.read_text())
     if not prep["complete"]:
         raise ValueError("Full train/validation preparation did not pass")
@@ -285,7 +288,8 @@ def main():
               "convolution_sha256": conv_sha, "loss_statistics_sha256": cfg["loss_statistics_sha256"],
               "model_config": cfg["model"], "nc_wide_dim": cfg.get("nc_wide_dim"),
               "observation_values_zeroed": cfg["observation_values_zeroed"],
-              "peak_memory_MiB": torch.cuda.max_memory_allocated() / 2**20,
+              "peak_memory_MiB": torch.cuda.max_memory_allocated() / 2**20, "device": torch.cuda.get_device_name(0),
+              "cuda_visible_devices": physical_gpu, "torch_version": torch.__version__,
               "training_compute_seconds": train_seconds, "data_wait_seconds": data_seconds,
               "wall_seconds": time.time() - started, "signature": resume_signature,
               "validation_history": [json.loads(l) for l in (args.output / "validation.jsonl").read_text().splitlines()]}

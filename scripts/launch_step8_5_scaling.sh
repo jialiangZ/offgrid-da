@@ -37,8 +37,8 @@ case "${1:-status}" in
         --property="WorkingDirectory=$ROOT" \
         --setenv="CUDA_VISIBLE_DEVICES=$GPU" --setenv=OMP_NUM_THREADS=2 --setenv=MKL_NUM_THREADS=2 \
         --setenv="PYTHONUNBUFFERED=1" \
-        taskset -c "$CPUSET" "$PY" -u "$ROOT/scripts/run_step8_5_scaling.py" --stage queue --gpu 0 --phase "$PHASE"
-    # note: inside the service CUDA_VISIBLE_DEVICES=$GPU, so the queue addresses the card as index 0
+        taskset -c "$CPUSET" "$PY" -u "$ROOT/scripts/run_step8_5_scaling.py" --stage queue --gpu "$GPU" --phase "$PHASE"
+    # the queue sets CUDA_VISIBLE_DEVICES=<physical index> for every arm (same value as the service env)
     sleep 5
     systemctl --user show "$UNIT.service" -p ActiveState -p MemoryMax -p MainPID --no-pager | tr '\n' ' '; echo
     echo "driver log: $LOG   (scripts/launch_step8_5_scaling.sh status)"

@@ -494,3 +494,31 @@
   峰值显存 ×29–32（B=16 在 97 GB 卡上 OOM），站点—格点注意力覆盖半径 333 → 55 km。
 - **结论**：数据可行、科学收益有限但真实（其余 ~2.26 K 不随分辨率消失）、工程上需架构重设计；0.25°
   是新实验线而非迁移，启动与否由用户决定。在此之前迁移指南 §5 的 1.5° 数据重备暂缓。
+
+## 阶段 6：强基线与模型规模（step8_5_scaling_da12，2026-12-13 启动）
+
+**动机**：da_12 的四臂（NC/DA × s42/s43）最佳步**全部停在末步 43,840 且末 3 轮仍在改善**，说明 10 epoch
+预算下"NC 占总降幅 96.7%、观测边际 0.0018 K"的结论可能受训练不足影响；同时 Tiny（1.3M/1.6M 参数）是否
+已饱和未知。本阶段在同一冻结配方下只改 **dim×depth**（Tiny 128×4 / Small 192×6 / Base 256×8）与
+**预算**（30 epoch），回答延长训练、加宽加深、增加无观测参数（NC-Wide）、保留观测元数据（DA-Metadata）
+各自的作用。**允许 Tiny 获胜，允许 DA 落后；不得按 NC−DA 最大选择论文基线。**
+
+**做法**（预注册：[`experiment_logs/2026-12-13_step8_5_scaling_da12_预注册协议.md`](experiment_logs/2026-12-13_step8_5_scaling_da12_预注册协议.md)，git `909298c`）：
+- 历史审计 A 不重训：逐 epoch 表、最佳步、配对初始化（卷积 sha 由日志证实）、样本顺序（只能由代码重建）、
+  2021/2022/留出站数字复核、观测密度（截断前 ~16% 格点 >80 token，top-80 实际约 19 站）、数据签名核验。
+- 实现：`scripts/run_step8_5_scaling.py`（audit/prepare/smoke/profile/train/queue/select/status）、
+  `train_step8_5_scaling.py`（逐步镜像 da_12 配方：同 randperm(seed+epoch)、同 AdamW/余弦、同 balanced
+  loss 与验证 score；30 epoch、禁早停、epoch-10 检查点、每 epoch 落盘样本序列哈希）、`eval_step8_5_scaling.py`
+  （Step 7 逐周期充分统计 + Step 8 留出站逐报告，按组增量）、`summarize_step8_5_scaling.py`（MBB 7/3/14 日）。
+- 测试 17 项：参数表逐位复现、零初始化=背景、空观测精确恒等、NC 无观测参数、配对初始化、首步零输出头
+  阻断上游梯度/第二步观测分支有梯度、Metadata 数值不变性、留出站互斥、query_chunk 容差、续跑等价
+  （8 步损失逐位同）、历史首步回归（1.2e−4）。全套 161 过 0 败。
+- 资源：单卡 GPU 2；Tiny/Small/Base DA 每次 13.2/28.3/47.0 h，NC 同卡搭车（2–3 h）；两次 DA 同卡无增益。
+- 运行：systemd 用户服务 `offgrid-step8_5-scaling`（`scripts/launch_step8_5_scaling.sh`），顺序 Tiny→Small→Base，
+  每档 s42 对通过技术门后再跑 s43 对；主线 12 次完成后机械选档（DA-Raw 两种子 best score 均值最低，≤0.1%
+  取小档），再跑 D 阶段 4 次。
+
+**结论**：进行中（见结果报告 `experiment_logs/2026-12-13_step8_5_scaling_da12_结果报告.md`）。
+
+**产物**：`outputs/step8_5_scaling_da12/{audit,profile,runs,evaluation,summary,selection.json,queue_status.json}`；
+日志 `logs/`。本轮到 Step 8.5 结束，不启动 Step 9。
