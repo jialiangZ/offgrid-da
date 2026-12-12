@@ -21,7 +21,8 @@
                            short by an interrupted write is skipped by the generator by name and would
                            otherwise go unnoticed). Assembled set complete = true with 5844 samples and
                            the archived header. 2022 evaluation manifest complete.
-      legacy cache         MultivarMetarDataset(train / val) for da_12 construct with 4384 / 1460 samples.
+      legacy cache         MultivarMetarDataset(train / val) for da_12 construct with 4384 / 1460 samples; every
+                           legacy .pt its base loads (LazyArchesDataset.sample_path) is on disk.
       METAR tokens         all 7304 token files of train / val / 2022 exist.
 
 --phase anchors: the re-run 2021 and 2022 stride-4 evaluations with the shipped da_12 weights
@@ -291,17 +292,24 @@ def da12_datasets():
 def check_legacy(report):
     problems = []
     try:
+        # The da_12 adapter's base (FullStateInputDataset) builds its sample list from LazyArchesDataset and
+        # refuses to construct unless every legacy .pt is on disk. sample_path belongs to that lazy dataset,
+        # not to the adapter: on 2026-12-12 21:11 this check called it on the adapter and the stage failed.
         data = da12_datasets()
         sizes = {s: len(d) for s, d in data.items()}
         files = len(list((ROOT / "outputs/da_sample_cache").glob("*/arches_*.pt")))
         if sizes != {"train": 4384, "val": 1460} or files != 5844:
             problems.append(f"{sizes}, {files} sample files")
-        if not all(d.sample_path(i).is_file() for d in data.values() for i in range(len(d))):
-            problems.append("a legacy sample file is missing")
+        missing = {s: sum(not p.is_file() for p in d.base.cache_paths) for s, d in data.items()}
+        if any(missing.values()):
+            problems.append(f"legacy sample files missing: {missing}")
+        sigs = {s: d.base.legacy_signature[:12] for s, d in data.items()}
     except Exception as error:  # noqa: BLE001
-        sizes, files, problems = {}, 0, [f"dataset construction failed: {error!r}"]
+        sizes, files, sigs, missing = {}, 0, {}, {}
+        problems = [f"dataset construction failed: {error!r}"]
     return record(report, "legacy_sample_cache", not problems,
-                  f"MultivarMetarDataset(da_12) train={sizes.get('train')} val={sizes.get('val')}; {files} .pt files", (), problems)
+                  f"MultivarMetarDataset(da_12) train={sizes.get('train')} val={sizes.get('val')} on legacy caches "
+                  f"{sigs}; {files} .pt files, {sum(missing.values())} missing", (), problems)
 
 
 def token_stamps():
