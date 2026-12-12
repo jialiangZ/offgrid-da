@@ -7,7 +7,7 @@
 | 依据 | `docs/offgrid-da_Step8.5_Scaling_Plan.md`（2026-12-13 独立交接版） |
 | 历史锚点 | `single_da_12`（AIFS-1.1 背景，10 epoch，Tiny 128×4，NC/DA × s42/s43）：`outputs/single_da_12_aifs_background/seed{42,43}/{da,neural_correction}/formal/` |
 | 输出根 | `outputs/step8_5_scaling_da12/`：`audit/`、`smoke/`、`profile/`、`runs/<scale>/<arm>/seed<seed>/`、`logs/`、`evaluation/`、`summary/`、`selection.json`、`preparation.json`、`queue_status.json` |
-| 执行机器 | RTX PRO 6000 Blackwell（97,887 MiB）× **1 张**（GPU 2），torch 2.13.0+cu130，`.venv`；systemd 用户服务 `offgrid-step8-5-scaling`（MemoryMax 64G、CPU 64–127、Nice 15） |
+| 执行机器 | RTX PRO 6000 Blackwell（97,887 MiB）× **1 张**（GPU 2），torch 2.13.0+cu130，`.venv`；systemd 用户服务 `offgrid-step8-5-scaling`（MemoryMax 100G、CPU 64–127、Nice 15） |
 
 ## 1. 问题与判读原则
 

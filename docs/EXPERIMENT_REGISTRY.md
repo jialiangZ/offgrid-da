@@ -514,7 +514,7 @@
   阻断上游梯度/第二步观测分支有梯度、Metadata 数值不变性、留出站互斥、query_chunk 容差、续跑等价
   （8 步损失逐位同）、历史首步回归（1.2e−4）。全套 161 过 0 败。
 - 资源：单卡 GPU 2；Tiny/Small/Base DA 每次 13.2/28.3/47.0 h，NC 同卡搭车（2–3 h）；两次 DA 同卡无增益。
-- 运行：systemd 用户服务 `offgrid-step8_5-scaling`（`scripts/launch_step8_5_scaling.sh`），顺序 Tiny→Small→Base，
+- 运行：systemd 用户服务 `offgrid-step8-5-scaling`（`scripts/launch_step8_5_scaling.sh`），顺序 Tiny→Small→Base，
   每档 s42 对通过技术门后再跑 s43 对；主线 12 次完成后机械选档（DA-Raw 两种子 best score 均值最低，≤0.1%
   取小档），再跑 D 阶段 4 次。
 
