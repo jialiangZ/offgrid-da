@@ -168,7 +168,9 @@ def make_2023(hour):
         snap = ds[VARS].sel(time=[t])
         if 'level' in snap.dims or 'level' in snap.coords:
             snap = snap.sel(level=LEVELS)
-        snap.chunk().load()  # parallel zarr chunk reads via dask, graph built for this day only
+        # 必须赋值：load() 只作用于 chunk() 返回的新对象。2026-12-12 之前写作 `snap.chunk().load()`，
+        # snap 仍是懒对象，下面逐变量的 .values 又把每个分片取了一遍（每天 1.2 GiB 而不是 614 MiB）。
+        snap = snap.chunk().load()  # parallel zarr chunk reads via dask, graph built for this day only
         for name in VARS:
             fields[name].append(regrid(snap[name].values[0], Wlat, Wlon).astype(np.float32))
         if (day + 1) % 30 == 0:
