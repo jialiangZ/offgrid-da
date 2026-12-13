@@ -110,8 +110,8 @@ class ExpData(rfu.Data):
             latest = history["history_mask"].float().argmax(-1)  # slot of the latest report (first valid slot)
             mask[torch.arange(n), latest] = history["history_mask"][torch.arange(n), latest]
             history["history_mask"] = mask
-        if not history["history_mask"][:, 0].any() and arm == "m1":
-            raise ValueError("m1 tokens must have slot 0 valid")
+        if arm == "m1" and n and not history["history_mask"][:, 0].all():
+            raise ValueError("m1 tokens must all have slot 0 valid (empty cycles excepted)")
         sample.update(history)   # keys are already history_values / history_mask / history_age_hours / history_variables
         sample.pop("_m1_index", None)
         sample["obs_time_arm"] = arm

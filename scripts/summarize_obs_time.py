@@ -26,7 +26,9 @@ from offgrid_da.obs_time.aliases import load_exclusion  # noqa: E402
 EVAL = olib.OUT / "evaluation"; SUMMARY = olib.OUT / "summary"; TABLES = SUMMARY / "tables"
 N_BOOT, BOOT_SEED = 5000, 20261213
 FAMILY = {"NC10": ("nc10_s42", "nc10_s43"), "DA10": ("da10_s42", "da10_s43"), "NC30": ("nc30_s42", "nc30_s43"), "DA30": ("da30_s42", "da30_s43"),
-          "M1": ("m1_s42", "m1_s43"), "L6": ("l6_s42", "l6_s43"), "H6": ("h6_s42", "h6_s43"), "BG": ("background",)}
+          "M1": ("m1_s42", "m1_s43"), "L6": ("l6_s42", "l6_s43"), "H6": ("h6_s42", "h6_s43"), "BG": ("background",),
+          "H6L": ("h6latest_s42", "h6latest_s43"), "H6S": ("h6shuffle_s42", "h6shuffle_s43"), "H6NW": ("h6nowind_s42", "h6nowind_s43"), "H6NT": ("h6notemp_s42", "h6notemp_s43")}
+DIAG_CONTRASTS = [("H6_minus_Latest", "H6", "H6L"), ("H6_minus_Shuffle", "H6", "H6S"), ("H6_minus_NoWindHistory", "H6", "H6NW"), ("H6_minus_NoTempHistory", "H6", "H6NT")]
 CONTRASTS = [("G10", "NC10", "DA10"), ("G30", "NC30", "DA30"), ("G_coverage", "M1", "L6"), ("G_history", "L6", "H6"), ("G_total", "M1", "H6"), ("M1_minus_DA30", "M1", "DA30")]
 P0 = ["10m_u_component_of_wind", "10m_v_component_of_wind", "2m_temperature", "mean_sea_level_pressure"]
 P1 = ["u_component_of_wind@850hPa", "v_component_of_wind@850hPa", "u_component_of_wind@500hPa", "v_component_of_wind@500hPa", "u_component_of_wind@250hPa", "v_component_of_wind@250hPa", "temperature@850hPa", "temperature@500hPa", "geopotential@500hPa"]
@@ -252,6 +254,18 @@ def main():
                     bt = dg["boot"][cch]
                     crows.append({"contrast": "dG", "channel": cch, "gain_rmse_mean": dg["mean"][cch], "rel_pct_mean": np.nan, "ci95_lo_norm": bt["ci"][0], "ci95_hi_norm": bt["ci"][1], **{f"gain_s{s}": dg["per_seed"][s][cch] for s in dg["per_seed"]}, "score_gain_mean": np.nan, "block_cycles": 7 * (4 if len(sub) > 400 else 1)})
             ctab = pd.DataFrame(crows); ctab.to_csv(TABLES / f"contrasts_{year}_{sname}.csv", index=False)
+            drows = []
+            for name, a, b in DIAG_CONTRASTS:
+                c = contrast(sub, a, b, istd, w, 7, channels=ch)
+                if c is None:
+                    continue
+                for cch in ch:
+                    drows.append({"contrast": name, "channel": cch, "gain_rmse_mean": c["mean"]["gain_rmse"][cch], "rel_pct_mean": c["mean"]["rel_pct"][cch], "ci95_lo_norm": c["mean"]["boot"][cch]["ci"][0], "ci95_hi_norm": c["mean"]["boot"][cch]["ci"][1], **{f"gain_s{s}": c["per_seed"][s]["gain_rmse"][cch] for s in c["per_seed"]}})
+            if drows:
+                dt_ = pd.DataFrame(drows); dt_.to_csv(TABLES / f"h6_diagnostics_{year}_{sname}.csv", index=False)
+                aff = {g: float(np.mean([r.get("diag_affected_fraction", {}).get(g, np.nan) for r in sub])) for fam in ("H6L", "H6S", "H6NW", "H6NT") for g in FAMILY[fam] if any(g in r.get("sse_n", {}) for r in sub)}
+                out_md += [f"### H6 推理期诊断（{sname}；同一 H6 checkpoint，仅改推理输入；受影响 token 比例均值：{ {k: round(v, 3) for k, v in aff.items()} }）", "",
+                           dt_.pivot(index="channel", columns="contrast", values="gain_rmse_mean").reindex(ch).round(6).to_markdown(), ""]
             if len(ctab):
                 piv = ctab.pivot(index="channel", columns="contrast", values="gain_rmse_mean").reindex(ch)
                 out_md += [f"### 增益（RMSE 差，正 = 改善；两种子均值；{sname}）", "", piv.round(6).to_markdown(), ""]

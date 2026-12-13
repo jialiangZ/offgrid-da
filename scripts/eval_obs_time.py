@@ -55,7 +55,43 @@ def discover_groups():
             d = olib.run_dir(arm, seed)
             if (d / "result.json").exists() and (d / "best.pt").exists():
                 groups.append((f"{arm}_s{seed}", d, "best", arm, "tiny", seed, "obs_time"))
+                if arm == "h6" and DIAGNOSTICS:
+                    for v in DIAGNOSTICS:            # inference-time dependency diagnostics of the same H6 checkpoint
+                        groups.append((f"h6{v}_s{seed}", d, "best", "h6", "tiny", seed, f"obs_time_diag:{v}"))
     return groups
+
+
+DIAGNOSTICS = ("latest", "shuffle", "nowind", "notemp")   # H6-Latest / H6-Shuffle / H6-NoWindHistory / H6-NoTempHistory
+DIAG_WIND_VARS = (1, 2); DIAG_TEMP_VARS = (0, 3)
+
+
+def apply_diagnostic(hist, variant, generator):
+    """Return (history copy, affected fraction of tokens). Slots and neighbours are untouched; only visibility/values change."""
+    h = {k: v.clone() for k, v in hist.items()}
+    m = h["mask"]; n = m.shape[0]
+    latest = m.float().argmax(-1); is_latest = torch.nn.functional.one_hot(latest, m.shape[-1]).bool() & m
+    if variant == "latest":
+        affected = float(((m & ~is_latest).any(-1)).float().sum() / max(1, int(m.any(-1).sum())))
+        h["mask"] = is_latest
+    elif variant == "shuffle":
+        vals = h["values"]; affected_tokens = 0
+        for i in range(n):
+            idx = torch.nonzero(m[i]).flatten()
+            if len(idx) >= 2:
+                perm = idx[torch.randperm(len(idx), generator=generator)]
+                vals[i, idx] = h["values"][i, perm]; affected_tokens += 1
+        affected = affected_tokens / max(1, int(m.any(-1).sum()))
+    elif variant == "nowind":
+        drop = torch.isin(h["variables"], torch.tensor(DIAG_WIND_VARS, device=h["variables"].device))
+        affected = float(((m & ~is_latest) & drop[:, None]).any(-1).float().sum() / max(1, int(m.any(-1).sum())))
+        h["mask"] = torch.where(drop[:, None], is_latest, m)
+    elif variant == "notemp":
+        drop = torch.isin(h["variables"], torch.tensor(DIAG_TEMP_VARS, device=h["variables"].device))
+        affected = float(((m & ~is_latest) & drop[:, None]).any(-1).float().sum() / max(1, int(m.any(-1).sum())))
+        h["mask"] = torch.where(drop[:, None], is_latest, m)
+    else:
+        raise ValueError(variant)
+    return h, affected
 
 
 def load_model(name, d, which, arm, scale, seed, wide, device):
@@ -124,6 +160,7 @@ def main():
     ap.add_argument("--gpu", type=int, default=3); ap.add_argument("--year", type=int, default=2021, choices=(2021, 2022))
     ap.add_argument("--stride", type=int, default=None); ap.add_argument("--offset", type=int, default=0); ap.add_argument("--limit", type=int, default=None)
     ap.add_argument("--groups", default=None, help="comma list to restrict (default: all discovered)")
+    ap.add_argument("--diagnostics", action="store_true", help="also compute H6 inference diagnostics (latest/shuffle/nowind/notemp) for finished H6 checkpoints")
     a = ap.parse_args()
     stride = a.stride if a.stride is not None else (1 if a.year == 2021 else 4)
     os.environ.setdefault("CUDA_VISIBLE_DEVICES", str(a.gpu))
@@ -135,6 +172,9 @@ def main():
     from eval_heldout_station_da12 import heldout_t2m, nearest_input_km
     EVAL_DIR.mkdir(parents=True, exist_ok=True)
     per_cycle_path = EVAL_DIR / f"per_cycle_{a.year}_o{a.offset}.jsonl"
+    global DIAGNOSTICS
+    if not a.diagnostics:
+        DIAGNOSTICS = ()
     groups = discover_groups()
     if a.groups:
         keep = set(a.groups.split(",")); groups = [g for g in groups if g[0] in keep]
@@ -143,10 +183,18 @@ def main():
     for name, d, which, arm, scale, seed, kind in groups:
         if d is None:
             continue
+        if kind and kind.startswith("obs_time_diag:"):
+            models[name] = None                                   # same checkpoint as h6_s<seed>; loaded below by reference
+            manifest[name] = {"run_dir": str(d), "arm": "h6", "scale": scale, "seed": seed, "kind": kind, "checkpoint": which, "diagnostic": kind.split(":")[1],
+                              "sha256": hashlib.sha256((d / f"{which}.pt").read_bytes()).hexdigest()}
+            continue
         m, arm_ = load_model(name, d, which, arm, scale, seed, None, device)
         models[name] = m
         manifest[name] = {"run_dir": str(d), "arm": arm_, "scale": scale, "seed": seed, "kind": kind or "production_tokens", "checkpoint": which,
                           "sha256": hashlib.sha256((d / f"{which}.pt").read_bytes()).hexdigest()}
+    for name, man in manifest.items():
+        if man["kind"].startswith("obs_time_diag:"):
+            models[name] = models[f"h6_s{man['seed']}"]
     ds = ObsTimeTestDataset(a.year, stride, a.offset)
     idxs = ds.idxs[:a.limit] if a.limit else ds.idxs
     stats = lib.loss_statistics(); phys_std = np.array(stats["physical_std"]); istd = olib.np.array(json.loads((lib.AIFS_EXP / "normalization.json").read_text())["input_std"])
@@ -174,7 +222,7 @@ def main():
                 den = float(latw.sum()) * x.shape[-1]
                 valid = pd.Timestamp(sample["valid_times"][0])
                 prod = {kk: sample[kk].to(device) for kk in ("obs_values_normalized", "obs_locations", "obs_time_offsets", "obs_variables", "obs_sources", "obs_quality", "observation_mask")}
-                views = {arm: ds.arm_view(valid, arm) for arm in olib.ARMS if any(n.startswith(arm + "_") for n in names)}
+                views = {arm: ds.arm_view(valid, arm) for arm in olib.ARMS if any(n.startswith(arm + "_") for n in names) or (arm == "h6" and any(n.startswith("h6") and n not in ("h6_s42", "h6_s43") for n in names))}
                 rec = records.get(sid) or {"valid_utc": valid.isoformat(), "sample_id": sid, "year": a.year}
                 todo = [g for g in names if g not in rec.get("sse_n", {})]
                 if not todo:
@@ -219,6 +267,12 @@ def main():
                     elif manifest[g]["kind"] == "obs_time":
                         o, hh, _ = views[g.rsplit("_", 1)[0]]
                         f = models[g](x, to_batch_obs(o), {kk: v[None].to(device) for kk, v in hh.items()})["analysis"]
+                    elif manifest[g]["kind"].startswith("obs_time_diag:"):
+                        o, hh, _ = views["h6"]
+                        gen = torch.Generator(device="cpu").manual_seed(int(valid.strftime("%Y%m%d%H")) + 7919 * manifest[g]["seed"])
+                        hd, affected = apply_diagnostic(hh, manifest[g]["diagnostic"], gen)
+                        f = models[g](x, to_batch_obs(o), {kk: v[None].to(device) for kk, v in hd.items()})["analysis"]
+                        rec.setdefault("diag_affected_fraction", {})[g] = affected
                     else:
                         f = models[g](x, lib.prepare_batch_obs(manifest[g]["arm"], prod))["analysis"]
                     if not torch.isfinite(f).all():

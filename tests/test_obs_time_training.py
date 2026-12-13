@@ -137,6 +137,27 @@ def test_collate_pads_history_like_tokens(val_ds):
     assert batch["history_variables"].shape == (2, n_max) and torch.equal(batch["history_variables"][0, :n0], val_ds[idx[0]]["history_variables"]) and not batch["history_variables"][0, n0:].any()
 
 
+@needs_cache
+def test_empty_source_gap_cycle_is_identity_for_all_arms():
+    """WB2 has empty partitions (e.g. 2018-02-20T17Z..2018-02-21T00Z): the cache stores an empty sample like the production
+    cache; every arm must yield analysis == background for that row and survive a mixed batch."""
+    import pandas as pd
+    for arm in olib.ARMS:
+        olib.ExpData.arm = arm
+        ds = olib.ExpData(ROOT, "train")
+        i = next(i for i in range(len(ds)) if ds.valid_time(i) == pd.Timestamp("2018-02-21T00:00"))
+        s = ds[i]
+        assert int(s["observation_mask"].sum()) == 0 and s["history_values"].shape == (0, 6)
+        b = olib.collate([s, ds[4]])
+        model = olib.make_model(arm, 42, query_chunk=1024).eval()
+        with torch.no_grad():
+            for p_ in model.output.parameters():
+                p_.normal_(std=0.05)
+            x, obs, hist, _ = olib.pack(b, "cpu")
+            out = model(x, obs, hist)["analysis"]
+        assert torch.equal(out[0], x[0]) and torch.isfinite(out).all() and not torch.equal(out[1], x[1])
+
+
 # ---------------------------------------------------------------------------------------------- model / visibility
 def test_paired_initialisation_matches_step85_template():
     for seed in (42, 43):
@@ -192,7 +213,7 @@ def test_resume_equivalence(tmp_path):
     import subprocess
     out = tmp_path / "r"
     cfgp = tmp_path / "cfg.json"
-    cfg = olib.build_config("h6", 42, query_chunk=1024); cfgp.write_text(json.dumps(cfg))
+    cfg = olib.build_config("h6", 42, query_chunk=1024, log_every_steps=1); cfgp.write_text(json.dumps(cfg))
     prep = {"complete": True, "signatures": {"train": "x", "val": "x"}, "loss_statistics_sha256": cfg["loss_statistics_sha256"], "cache_signature": olib.CACHE_SIG}
     # the trainer validates signatures against the real datasets: patch by running with real signatures
     sigs = olib.dataset_signatures(); prep["signatures"] = sigs

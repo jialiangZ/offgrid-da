@@ -30,8 +30,15 @@ OUT = olib.OUT
 PLAN = [(arm, seed) for seed in olib.SEEDS for arm in olib.ARMS]   # m1 s42, l6 s42, h6 s42, m1 s43, l6 s43, h6 s43
 
 
+_LOGFILE = None
+
+
 def log(msg):
-    print(time.strftime("%Y-%m-%dT%H:%M:%S"), msg, flush=True)
+    line = time.strftime("%Y-%m-%dT%H:%M:%S") + " " + str(msg)
+    print(line, flush=True)
+    if _LOGFILE is not None:
+        with open(_LOGFILE, "a") as f:
+            f.write(line + "\n")
 
 
 def stage_prepare(a):
@@ -130,7 +137,9 @@ def _pid_alive(pid):
 
 
 def stage_queue(a):
+    global _LOGFILE
     OUT.joinpath("logs").mkdir(parents=True, exist_ok=True)
+    _LOGFILE = OUT / "logs" / f"queue_gpu{a.gpu}.log"
     qlock = OUT / f"queue_gpu{a.gpu}.lock"
     if qlock.exists() and _pid_alive(qlock.read_text().strip()):
         log(f"queue on gpu {a.gpu} already running pid={qlock.read_text().strip()}"); return 0
