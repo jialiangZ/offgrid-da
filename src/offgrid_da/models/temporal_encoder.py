@@ -58,6 +58,8 @@ class TemporalEncoder(nn.Module):
         if T > self.max_steps:
             raise ValueError(f"sequence length {T} exceeds max_steps {self.max_steps}")
         mask = mask.bool() & torch.isfinite(values) & torch.isfinite(age_hours)
+        if S == 0:  # source gap: no tokens at all -> no temporal contribution
+            return values.new_zeros((B, 0, self.value.out_features)), mask.new_zeros((B, 0))
         valid_seq = mask.any(-1)  # [B, S]
         safe_values = torch.where(mask, values, torch.zeros_like(values))
         safe_age = torch.where(mask, age_hours, torch.zeros_like(age_hours))

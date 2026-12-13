@@ -362,3 +362,77 @@ def print_audit(res: dict):
         b = c["strict_bands"]
         print(f"{c['cycle']} reports {c['reports']} TEMP {c['profiles_with_TEMP_parts']} strict {c['strict']} (T {c['strict_with_T']}, uv {c['strict_with_uv']}) by_t {c['by_t']} retro {c['retrospective_only']} outside {c['launch_outside_window']} noreceipt {c['received_missing']} | strict bands T/uv: "
               f"{b.get('850-1100',{}).get('profiles_with_T',0)}/{b.get('850-1100',{}).get('profiles_with_uv',0)}, {b.get('500-850',{}).get('profiles_with_T',0)}/{b.get('500-850',{}).get('profiles_with_uv',0)}, {b.get('0-500',{}).get('profiles_with_T',0)}/{b.get('0-500',{}).get('profiles_with_uv',0)} | grid1000km strict {100*c['grid_1000km_strict']['fraction_area']:.1f}% time_ok {100*c['grid_1000km_time_ok']['fraction_area']:.1f}%")
+
+
+# ---------------------------------------------------------------------------------------------- lookback windows 6/12/24 h
+MANDATORY = [1000, 925, 850, 700, 500, 400, 300, 250, 200, 150, 100, 70, 50, 30, 20, 10]
+
+
+def audit_windows(decoded_dir: Path, cycles, windows=(6, 12, 24), latency_min: int = LATENCY_MIN, ascent_minutes: float = 90.0, tag: str | None = None) -> dict:
+    """Availability of ALREADY-ARRIVED radiosonde reports in the past W hours for each analysis time t.
+
+    strict   : launch in (t-W, t] and TEMP parts received <= t+30 min  (real-time main line; whole-profile rule, no per-level time)
+    by_t     : launch in (t-W, t] and received <= t                   (sensitivity)
+    next_cycle: launch in (t-W, t] and received <= t+6h30             (reported only; NOT usable for the real-time experiment)
+    time_ok  : launch in (t-W, t] regardless of receipt               (retrospective)
+    Per level counts use exact mandatory pressures; causality of individual levels cannot be verified (no per-level time),
+    so the fraction of strict profiles launched >= ascent_minutes before t is reported as the only provable bound.
+    """
+    rep, parts, lev = read_decoded(decoded_dir, tag)
+    lev = levels_with_uv(lev)
+    rep["file_cycle"] = rep.file.map(lambda f: pd.Timestamp(__import__("re").search(r"(\d{8})\.t(\d{2})z", f).group(1) + " " + __import__("re").search(r"(\d{8})\.t(\d{2})z", f).group(2) + ":00"))
+    out = {"generated": __import__("time").strftime("%Y-%m-%dT%H:%M:%S"), "source": "NNJA conv/convbufr/adpupa (decoded parquet)", "windows": list(windows), "latency_min": latency_min,
+           "ascent_minutes": ascent_minutes, "level_time": "none; whole profile bounded by its TEMP-part receipt", "cycles": [], "summary": {}}
+    for t in cycles:
+        t = pd.Timestamp(t)
+        sub = rep.loc[rep.file_cycle <= t]                      # only files of cycles up to t (no future file)
+        pp = parts.loc[parts.file.isin(sub.file)]
+        entry = {"cycle": t.isoformat(), "hour": int(t.hour)}
+        for W in windows:
+            sel = select_profiles(sub, pp, t, W, latency_min).loc[lambda d: d.n_temp_parts.fillna(0) > 0]
+            s = sel.loc[sel.strict]
+            lv = lev.loc[lev.profile_id.isin(s.profile_id)]
+            bands = {name: {"profiles": int(sel.profile_id.isin(lv.loc[(lv.p_hpa >= p0) & (lv.p_hpa < p1), "profile_id"]).nunique()) if p1 <= 1100 else int(sel.profile_id.isin(lv.loc[lv.p_hpa >= p0, "profile_id"]).nunique()),
+                            "profiles_with_T": int(sel.profile_id.isin(lv.loc[(lv.p_hpa >= p0) & (lv.p_hpa < p1) & lv.t_k.notna(), "profile_id"]).nunique()) if p1 <= 1100 else int(sel.profile_id.isin(lv.loc[(lv.p_hpa >= p0) & lv.t_k.notna(), "profile_id"]).nunique()),
+                            "profiles_with_uv": int(sel.profile_id.isin(lv.loc[(lv.p_hpa >= p0) & (lv.p_hpa < p1) & lv.u_ms.notna(), "profile_id"]).nunique()) if p1 <= 1100 else int(sel.profile_id.isin(lv.loc[(lv.p_hpa >= p0) & lv.u_ms.notna(), "profile_id"]).nunique()),
+                            "levels": int(((lv.p_hpa >= p0) & (lv.p_hpa < p1)).sum()) if p1 <= 1100 else int((lv.p_hpa >= p0).sum())} for name, (p0, p1) in zip(("ge850", "500_850", "lt500"), RADIOSONDE_BANDS)}
+            mand = {str(p): {"T": int(lv.loc[lv.p_hpa.round(0) == p, "profile_id"][lv.t_k.notna()].nunique()), "uv": int(lv.loc[lv.p_hpa.round(0) == p, "profile_id"][lv.u_ms.notna()].nunique())} for p in MANDATORY}
+            age = s.age_min.dropna()
+            entry[f"W{W}"] = {"in_window": int(sel.time_ok.sum()), "strict": int(len(s)), "by_t": int(sel.by_t.sum()), "next_cycle": int((sel.time_ok & sel.received.notna() & (sel.received <= t + pd.Timedelta(minutes=390))).sum()),
+                              "retrospective_only": int(sel.retrospective_only.sum()), "received_missing": int(sel.received_missing.sum()), "launch_basis_nominal": int((sel.time_basis == "nominal").sum()),
+                              "strict_launched_ge_ascent_before_t": int((s.age_min >= ascent_minutes).sum()),
+                              "age_min_p5_p50_p95": [float(np.percentile(age, 5)), float(np.percentile(age, 50)), float(np.percentile(age, 95))] if len(age) else None,
+                              "strict_bands": bands, "strict_mandatory_level_profiles": mand,
+                              "grid_1000km_strict": grid_coverage(s.lat.to_numpy(), s.lon.to_numpy()), "grid_1000km_time_ok": grid_coverage(sel.loc[sel.time_ok, "lat"].to_numpy(), sel.loc[sel.time_ok, "lon"].to_numpy()),
+                              "grid_1000km_next_cycle": grid_coverage(sel.loc[sel.time_ok & sel.received.notna() & (sel.received <= t + pd.Timedelta(minutes=390)), "lat"].to_numpy(), sel.loc[sel.time_ok & sel.received.notna() & (sel.received <= t + pd.Timedelta(minutes=390)), "lon"].to_numpy())}
+        out["cycles"].append(entry)
+    # summary by phase and window
+    summ = {}
+    for W in windows:
+        for ph in (0, 6, 12, 18):
+            e = [c[f"W{W}"] for c in out["cycles"] if c["hour"] == ph]
+            summ[f"W{W}_{ph:02d}Z"] = {"in_window_med": float(np.median([x["in_window"] for x in e])), "strict_med": float(np.median([x["strict"] for x in e])), "strict_min": int(min(x["strict"] for x in e)), "strict_max": int(max(x["strict"] for x in e)),
+                                      "by_t_med": float(np.median([x["by_t"] for x in e])), "next_cycle_med": float(np.median([x["next_cycle"] for x in e])), "retro_med": float(np.median([x["retrospective_only"] for x in e])),
+                                      "age_p50_med": float(np.median([x["age_min_p5_p50_p95"][1] for x in e if x["age_min_p5_p50_p95"]])) if any(x["age_min_p5_p50_p95"] for x in e) else None,
+                                      "launched_ge_ascent_med": float(np.median([x["strict_launched_ge_ascent_before_t"] for x in e])),
+                                      "area_strict_med_pct": 100 * float(np.median([x["grid_1000km_strict"]["fraction_area"] for x in e])), "area_time_ok_med_pct": 100 * float(np.median([x["grid_1000km_time_ok"]["fraction_area"] for x in e])),
+                                      "area_next_cycle_med_pct": 100 * float(np.median([x["grid_1000km_next_cycle"]["fraction_area"] for x in e])),
+                                      "T_profiles_ge850_med": float(np.median([x["strict_bands"]["ge850"]["profiles_with_T"] for x in e])), "T_profiles_500_850_med": float(np.median([x["strict_bands"]["500_850"]["profiles_with_T"] for x in e])), "T_profiles_lt500_med": float(np.median([x["strict_bands"]["lt500"]["profiles_with_T"] for x in e]))}
+    out["summary"] = summ
+    return out
+
+
+def windows_markdown(res: dict, path: Path):
+    L = ["# 历史探空可用性（过去 6/12/24 h，已到报，接收 ≤ t+30 min）", "",
+         f"源：{res['source']}；{len(res['cycles'])} 个试点周期（2021-01/04/07/10 各 15–16 日 × 4 相位）；到报截止 t+{res['latency_min']} min；整条廓线受 TEMP 部分最晚到报时间限制（无逐层时间）；" 
+         f"可证明的因果性上界：放球时刻 ≥ {res['ascent_minutes']:.0f} min 早于 t（典型升空时长）的严格廓线数。`next_cycle`（≤ t+6h30）与 `time_ok`（不看到报）仅作报告，**不用于实时主实验**。", "",
+         "| 窗口 | 相位 | 窗口内 TEMP 廓线 (中位) | 严格组 中位 (min–max) | 其中放球 ≥90 min 前 | 年龄 p50 (min) | 收到 ≤ t | 收到 ≤ t+6h30 | 仅回顾组 | 面积 ≤1000 km：严格 / 下一周期 / 不看到报 | 严格组含 T 的廓线：≥850 / 500–850 / <500 |", "|---|---|---:|---|---:|---:|---:|---:|---:|---|---|"]
+    for key, s in res["summary"].items():
+        W, ph = key.split("_")
+        L.append(f"| {W[1:]} h | {ph} | {s['in_window_med']:.0f} | **{s['strict_med']:.0f}** ({s['strict_min']}–{s['strict_max']}) | {s['launched_ge_ascent_med']:.0f} | {s['age_p50_med'] if s['age_p50_med'] is None else round(s['age_p50_med'])} | {s['by_t_med']:.0f} | {s['next_cycle_med']:.0f} | {s['retro_med']:.0f} | {s['area_strict_med_pct']:.1f}% / {s['area_next_cycle_med_pct']:.1f}% / {s['area_time_ok_med_pct']:.1f}% | {s['T_profiles_ge850_med']:.0f} / {s['T_profiles_500_850_med']:.0f} / {s['T_profiles_lt500_med']:.0f} |")
+    L += ["", "## 逐周期严格组各规定层含 T 的廓线数（中位 over cycles）", "", "| 窗口 | 相位 | " + " | ".join(str(p) for p in MANDATORY) + " |", "|---|---|" + "---|" * len(MANDATORY)]
+    for W in res["windows"]:
+        for ph in (0, 6, 12, 18):
+            e = [c[f"W{W}"]["strict_mandatory_level_profiles"] for c in res["cycles"] if c["hour"] == ph]
+            L.append(f"| {W} h | {ph:02d}Z | " + " | ".join(f"{np.median([x[str(p)]['T'] for x in e]):.0f}" for p in MANDATORY) + " |")
+    path.write_text("\n".join(L) + "\n")

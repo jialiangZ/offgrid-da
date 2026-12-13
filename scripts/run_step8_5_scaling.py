@@ -488,8 +488,10 @@ def stage_queue(args):
             if entry is None:
                 entry = {"scale": scale, "seed": seed, "arms": [], "note": "already complete before this queue process"}; state["pairs"].append(entry)
             entry["gate"] = text; lib.atomic_json(status_path, state)
-        for scale in ("tiny", "small", "base"):
-            if args.phase in ("main", "all"):
+        # scales of the main line per phase: "tiny" (added 2026-12-13, Tiny-only completion) / "main" / "all"
+        scales = {"tiny": ("tiny",), "main": ("tiny", "small", "base"), "all": ("tiny", "small", "base"), "d": ()}[args.phase]
+        for scale in scales:
+            if True:
                 run_pair(scale, 42, ("nc", "da"))
                 if not pair_ok(scale, 42):
                     log(f"seed-42 pair of {scale} failed its technical gate; seed 43 of this scale is NOT started")
@@ -577,7 +579,8 @@ def main():
     ap.add_argument("--loader-workers", type=int, default=4)
     ap.add_argument("--steps", type=int, default=256, help="smoke trial steps")
     ap.add_argument("--val-cycles", type=int, default=16, help="smoke validation cycles")
-    ap.add_argument("--phase", default="all", choices=("main", "d", "all"))
+    ap.add_argument("--phase", default="all", choices=("tiny", "main", "d", "all"),
+                    help="tiny = Tiny pairs only (no selection, no Small/Base, no D stage); main = all three scales; all = main + select + D")
     args = ap.parse_args()
     {"audit": stage_audit, "prepare": stage_prepare, "smoke": stage_smoke, "train": stage_train,
      "queue": stage_queue, "select": stage_select, "status": stage_status,
