@@ -4,7 +4,7 @@
 |---|---|
 | 实验 ID | `step8_5_scaling_da12` |
 | 报告日期 | **2026-12-13**（首次落稿 04:30，09:45 更新 §7：Tiny NC s42 完成；训练于 2026-12-13 03:47 启动） |
-| 运行日期 / 区间 | 2026-12-13 03:47 → 进行中（预计主线 2026-12-25 前后完成，D 阶段再 +1–4 天） |
+| 运行日期 / 区间 | 2026-12-13 03:47 → **16:06 按用户指令暂停**（Tiny DA s42 停在 step 118,000/131,520 = epoch 26/30，`last.pt` 完整可续跑；恢复后主线预计再需 ≈12 天，D 阶段 +1–4 天） |
 | 预注册 | [`2026-12-13_step8_5_scaling_da12_预注册协议.md`](2026-12-13_step8_5_scaling_da12_预注册协议.md)，正式训练前提交 git `909298c`；后续 `d43ec35`（GPU 指派修正）、`8e9215b`（服务内存上限）、`ab221dc`（汇总脚本回归测试） |
 | 配置与模型版本 | 三档 Tiny/Small/Base = `dim×depth` 128×4 / 192×6 / 256×8，heads 8，radius 1000 km，max_neighbors 80，layered，`use_innovation=False`；DA 参数 1,610,194 / 5,158,546 / 11,977,554，NC 1,285,842 / 4,141,330 / 9,651,538（实例化逐模块统计，`audit/parameter_counts.json`）；每个 run 的 `config.json`、`best.pt`/`last.pt`/`epoch10.pt` sha 见 `summary/run_ledger.json`；配对初始化卷积 sha s42 `436cc3b2…`、s43 `25913743…`（与 da_12 历史逐位同） |
 | 数据与时段 | 训练 2018–2020 全 4,384 周期；验证/选模 2021 全 1,460 周期；2022 每日 00Z 365 周期仅锁定后复评；2023 封存。数据集签名（本机）train `ac2daa82…` / val `acb6650c…`；loss_statistics sha `bb22d606…`；normalization sha `2c434e65…`；AIFS 背景 manifest sha `a9ba025a…`（本机重生成，与历史 `ac9738c3…` 不同） |
@@ -77,11 +77,13 @@
 - 服务内存：anon ≈12.4 GiB；页缓存 ≈40 GiB（可回收）。首次启动 MemoryHigh=56G 导致 2,751 次节流（NC 掉到 2.3 步/s），改为 MemoryHigh=infinity / MemoryMax=100G 后恢复。
 - **事故记录**：首次启动（03:36）队列把服务级 `CUDA_VISIBLE_DEVICES=2` 覆盖成队列内相对索引 0，训练落到 **GPU 0**（另一用户随后在该卡启动 94 GB 的 VLLM）；5 分钟内发现并停止，清除部分产物，03:47 以物理索引重启到 GPU 2（日志 `DEVICE … CUDA_VISIBLE_DEVICES=2`）。无历史文件受影响。
 
-## 6. 运行状态与恢复（截至本稿）
+## 6. 运行状态与恢复（截至 2026-12-13 16:06：**已暂停**）
 
+- **当前状态**：用户 16:05 指令暂停。训练队列服务 `offgrid-step8-5-scaling` 与评估定时器 `offgrid-step8-5-summary.timer` 均已 `stop`，GPU 2 已释放（15 MiB）。完成：Tiny NC s42（30/30）；中断可续：Tiny DA s42（last.pt @ step 118,000，epoch 26/30，best 0.809468 @ 113,984，`epoch10.pt` 已存）；未开始：Tiny s43 对、Small ×4、Base ×4、D 阶段 ×4。
+- **恢复**：`scripts/launch_step8_5_scaling.sh start all`（DA s42 从 `last.pt` 续跑，签名校验通过才续）；再 `systemctl --user start offgrid-step8-5-summary.timer` 恢复 12 h 自动评估。
 - 服务：`systemctl --user status offgrid-step8-5-scaling`（MainPID 见 `queue_status.json`；`Linger=yes`，登出不中断）。驱动日志：`journalctl --user -u offgrid-step8-5-scaling -f`；各臂日志 `outputs/step8_5_scaling_da12/logs/<scale>_<arm>_s<seed>.log`。
 - 顺序：Tiny s42 对（NC ∥ DA 同卡）→ 技术门 → Tiny s43 对 → Small s42 → s43 → Base s42 → s43 → `--stage select` → D 阶段（NC-Wide ∥ DA-Metadata，s42 对 → s43 对）。
-- 进度（09:45）：**Tiny NC s42 完成**（5.46 h）；Tiny DA s42 epoch 10/30，≈28 min/epoch，预计 18:30 完成 → 技术门 → Tiny s43 对（≈ 12-14 12:30）→ Small 两对（≈ 12-17）→ Base 两对（≈ 12-25）→ 选档 → D 阶段 +1–4 天。
+- 暂停前进度（16:05）：**Tiny NC s42 完成**（5.46 h，2021 score 0.811382 / T2M 0.374729）；Tiny DA s42 epoch 26/30（验证 0.809468 / 0.373635，≈27 min/epoch，原预计 18:10 完成）。若恢复：DA s42 剩 ≈6.2 h → 技术门 → Tiny s43 对（≈ 14 h）→ Small 两对（各 ≈ 28 h）→ Base 两对（各 ≈ 47 h）→ 选档 → D 阶段。
 - **恢复命令**：`scripts/launch_step8_5_scaling.sh start all`（已完成臂跳过，中断臂从各自 `last.pt` 续跑，签名完全相符才续；失败臂自动重试一次后标记并继续）；`scripts/launch_step8_5_scaling.sh status`。
 - 机器重启后服务不自启（`Restart=no`，避免抢占 GPU），需手动执行上面的恢复命令。
 - 锁定后评估：`python scripts/eval_step8_5_scaling.py --gpu 2 --d-stage`（按组增量、按 sample_id 续跑；锚点自检 <1e−4 K 否则暂停），`python scripts/summarize_step8_5_scaling.py`。两者在历史逐周期文件上已验证逐位复现 step7/step8 数字。**自动刷新**：systemd 定时器 `offgrid-step8-5-summary.timer`（每日 06:30 / 18:30）运行 `scripts/update_step8_5_summary.sh`，把已完成臂增量加入 2022 评估并重写 `summary/`；它不参与选档（选档只用 2021）。

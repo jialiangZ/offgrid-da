@@ -518,7 +518,7 @@
   每档 s42 对通过技术门后再跑 s43 对；主线 12 次完成后机械选档（DA-Raw 两种子 best score 均值最低，≤0.1%
   取小档），再跑 D 阶段 4 次。
 
-**结论**：进行中（见结果报告 `experiment_logs/2026-12-13_step8_5_scaling_da12_结果报告.md`）。
+**结论**：部分结果（2026-12-13 16:06 按用户指令暂停，12 次主线完成 1 次）。NC Tiny 30 epoch：2021 T2M 0.374729 K，比 10 epoch 的 NC（0.377711）好 0.0030 K，且低于 10 epoch 的 DA（0.375869）；最佳步仍在末步。2022 锁定评估（锚点自检 ≤1.6e−6 K）：NC 30 ep 网格 T2M 0.348238 超历史 DA（0.348967/0.349198），但留出站实测 2.3408 仍落后历史 DA（2.3323/2.3291）——训练预算压缩了网格差距，未改变站点口径的 DA 优势。三档比较、G 随规模变化、NC-Wide/DA-Metadata 均待训练完成。见结果报告 `experiment_logs/2026-12-13_step8_5_scaling_da12_结果报告.md`。
 
 **产物**：`outputs/step8_5_scaling_da12/{audit,profile,runs,evaluation,summary,selection.json,queue_status.json}`；
 日志 `logs/`。本轮到 Step 8.5 结束，不启动 Step 9。
