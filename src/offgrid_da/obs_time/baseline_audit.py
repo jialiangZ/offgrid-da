@@ -77,87 +77,110 @@ def extra_per_cycle_path(year: int) -> Path:
     return OUT / "baseline_audit" / f"per_cycle_{year}_o0_extra.jsonl"
 
 
-GROUP_ALIAS = {"da12": "DA10", "nc12": "NC10", "tiny_nc": "NC30", "tiny_da": "DA30"}
+GROUP_ALIAS = {"nc10": "NC10", "da10": "DA10", "nc12": "NC10", "da12": "DA10", "nc30": "NC30", "tiny_nc": "NC30", "da30": "DA30", "tiny_da": "DA30", "m1": "M1", "l6": "L6", "h6": "H6"}
 RECHECKS: list = []
+ARMS = ("NC10", "NC30", "DA10", "DA30", "M1", "L6", "H6", "BG")
+PHASES_2021 = {"all": (0, 6, 12, 18), "00Z": (0,), "06Z": (6,), "12Z": (12,), "18Z": (18,)}
 
 
 def group_to_arm(group: str):
     if group == "background":
-        return None, None
+        return "BG", 0
     for prefix, arm in GROUP_ALIAS.items():
         if group.startswith(prefix + "_s"):
             rest = group[len(prefix) + 2:]
             seed, _, suffix = rest.partition("_")
-            return arm, int(seed) if seed.isdigit() else None
+            return (arm, int(seed)) if seed.isdigit() else (None, None)
     return None, None
 
 
+def _unified_eval_path(year: int) -> Path:
+    return OUT / "evaluation" / f"per_cycle_{year}_o0.jsonl"
+
+
+def _legacy_sources():
+    """(arm, seed, year, phase, kind, path) of the pre-existing statistics (result.json / Step 7 / Step 8.5 per-cycle)."""
+    rows = []
+    for seed in (42, 43):
+        rows.append(("NC10", seed, 2021, "all", "result", AIFS_EXP / f"seed{seed}/neural_correction/formal/result.json"))
+        rows.append(("DA10", seed, 2021, "all", "result", AIFS_EXP / f"seed{seed}/da/formal/result.json"))
+        rows.append(("NC10", seed, 2021, "00Z", "per_cycle", STEP7 / "per_cycle_2021_o0.jsonl", f"nc12_s{seed}"))
+        rows.append(("DA10", seed, 2021, "00Z", "per_cycle", STEP7 / "per_cycle_2021_o0.jsonl", f"da12_s{seed}"))
+        rows.append(("NC10", seed, 2022, "00Z", "per_cycle", STEP85 / "evaluation/per_cycle_2022_o0.jsonl", f"nc12_s{seed}"))
+        rows.append(("DA10", seed, 2022, "00Z", "per_cycle", STEP85 / "evaluation/per_cycle_2022_o0.jsonl", f"da12_s{seed}"))
+    rows.append(("NC30", 42, 2021, "all", "result", STEP85 / "runs/tiny/nc/seed42/result.json"))
+    for seed in (42, 43):
+        rows.append(("NC30", seed, 2022, "00Z", "per_cycle", STEP85 / "evaluation/per_cycle_2022_o0.jsonl", f"tiny_nc_s{seed}"))
+        rows.append(("DA30", seed, 2022, "00Z", "per_cycle", STEP85 / "evaluation/per_cycle_2022_o0.jsonl", f"tiny_da_s{seed}"))
+    for seed in (42, 43):
+        for arm, kind in (("NC30", "nc"), ("DA30", "da")):
+            r = STEP85 / f"runs/tiny/{kind}/seed{seed}/result.json"
+            if r.exists():
+                rows.append((arm, seed, 2021, "all", "result", r))
+    p = extra_per_cycle_path(2021)
+    if p.exists():
+        rows.append(("NC30", 42, 2021, "00Z", "per_cycle", p, "tiny_nc_s42"))
+    rows.append(("BG", 0, 2021, "00Z", "per_cycle", STEP7 / "per_cycle_2021_o0.jsonl", "background"))
+    rows.append(("BG", 0, 2022, "00Z", "per_cycle", STEP85 / "evaluation/per_cycle_2022_o0.jsonl", "background"))
+    return [r for r in rows if Path(r[5]).exists()]
+
+
 def build(ev: dict | None = None) -> pd.DataFrame:
-    """Assemble the long table.  ``ev`` maps (arm, seed, year, phase) -> mse_n[82] (optional extra evidence)."""
+    """Assemble the long table: unified per-cycle evaluation (obs_time_pilot/evaluation) first, legacy statistics as
+    fallback (and as anchors: duplicates are compared, never silently overwritten).  DA30 / arms not finished -> absent (NA)."""
     names = channel_names(); units = _units(); ratio = _ratio_input_over_physical(); istd = input_std()
     loss_w = np.asarray(loss_statistics()["loss_weights"], dtype=np.float64)
-    table = {}  # (arm, seed, year, phase) -> mse_n
-    meta = {}
+    table = {}; meta = {}
 
     def put(arm, seed, year, phase, mse_n, cycles, src):
         key = (arm, seed, year, phase)
         if key in table:
-            raise ValueError(f"duplicate {key}")
+            ref = np.sqrt(table[key]) * istd; new = np.sqrt(np.asarray(mse_n)) * istd
+            RECHECKS.append({"arm": arm, "seed": seed, "year": year, "phase": phase, "ours": src, "ref": meta[key]["source"], "cycles": cycles,
+                             "max_abs_diff": float(np.abs(new - ref).max()), "t2m_abs_diff": float(abs(new[2] - ref[2])), "pass_1e-4_t2m": bool(abs(new[2] - ref[2]) < 1e-4)})
+            return
         table[key] = np.asarray(mse_n, dtype=np.float64); meta[key] = {"cycles": int(cycles), "source": src}
 
-    # 1) 2021 all-phase from result.json
-    for arm, seed, year, phase, kind, path in arm_sources():
-        r = json.loads(path.read_text())
-        put(arm, seed, year, phase, mse_n_from_result(r), r["selected_validation"]["cycles"], str(path.relative_to(OUT.parent.parent)))
-    # 2) per-cycle evidence
+    # 1) unified per-cycle evaluation (all arms present in it), 2021 by phase and all, 2022 00Z
     for year in (2021, 2022):
-        recs = read_jsonl(per_cycle_source(year))
-        if len(recs) != 365:
-            raise ValueError(f"{year}: expected 365 per-cycle records, got {len(recs)}")
-        groups = recs[0]["sse_n"].keys()
-        for g in groups:
-            arm, seed = group_to_arm(g)
-            if arm is None:
-                if g == "background":
-                    put("BG", 0, year, "00Z", (rmse_from_per_cycle(recs, g, np.ones(82)) ** 2), len(recs), str(per_cycle_source(year).relative_to(OUT.parent.parent)))
-                continue
-            if arm == "DA30":
-                continue  # not a finished arm; partial checkpoints are never used as DA30
-            if g.endswith("_last"):
-                continue
-            put(arm, seed, year, "00Z", rmse_from_per_cycle(recs, g, np.ones(82)) ** 2, len(recs), str(per_cycle_source(year).relative_to(OUT.parent.parent)))
-        # 3) extra per-cycle evidence computed by this pilot (NC30 2021-00Z), optional
-        p = extra_per_cycle_path(year)
-        if p.exists():
-            extra = read_jsonl(p)
-            for g in extra[0]["sse_n"]:
+        p = _unified_eval_path(year)
+        if not p.exists():
+            continue
+        recs = read_jsonl(p); src = str(p.relative_to(OUT.parent.parent))
+        phases = PHASES_2021 if year == 2021 else {"00Z": (0,)}
+        for phase, hours in phases.items():
+            sub = [r for r in recs if pd.Timestamp(r["valid_utc"]).hour in hours]
+            if len(sub) < (1400 if phase == "all" else 360):
+                continue                                   # incomplete evaluation (still running) must not enter the table
+            for g in sub[0]["sse_n"]:
                 arm, seed = group_to_arm(g)
-                if arm is None:
+                if arm is None or (year == 2021 and phase == "all" and len(sub) < 1400):
                     continue
-                key = (arm, seed, year, "00Z")
-                if key in table:
-                    # anchor cross-check (e.g., DA10 s42 re-evaluated here) instead of a duplicate row
-                    ref = np.sqrt(table[key]) * istd
-                    new = rmse_from_per_cycle(extra, g, istd)
-                    RECHECKS.append({"arm": arm, "seed": seed, "year": year, "group": g, "cycles": len(extra),
-                                     "ref_source": meta[key]["source"], "max_abs_diff": float(np.abs(new - ref).max()),
-                                     "t2m_abs_diff": float(abs(new[2] - ref[2])), "pass_1e-4_t2m": bool(abs(new[2] - ref[2]) < 1e-4)})
-                    continue
-                put(arm, seed, year, "00Z", rmse_from_per_cycle(extra, g, np.ones(82)) ** 2, len(extra), str(p.relative_to(OUT.parent.parent)))
-        if ev:
-            for (arm, seed, yr, phase), mse_n in ev.items():
-                if yr == year and (arm, seed, yr, phase) not in table:
-                    put(arm, seed, yr, phase, mse_n, 365, "in-memory evaluation")
-    # long table
+                put(arm, seed, year, phase, rmse_from_per_cycle(sub, g, np.ones(82)) ** 2, len(sub), src)
+    # 2) legacy statistics for whatever is still missing
+    for arm, seed, year, phase, kind, path, *g in _legacy_sources():
+        if (arm, seed, year, phase) in table:
+            continue
+        if kind == "result":
+            r = json.loads(Path(path).read_text())
+            if r["selected_validation"]["cycles"] == (1460 if year == 2021 else 1460):
+                put(arm, seed, year, "all", mse_n_from_result(r), r["selected_validation"]["cycles"], str(Path(path).relative_to(OUT.parent.parent)))
+        else:
+            recs = read_jsonl(path)
+            if not recs or g[0] not in recs[0]["sse_n"]:
+                continue                                   # group not (yet) evaluated in that file
+            put(arm, seed, year, phase, rmse_from_per_cycle(recs, g[0], np.ones(82)) ** 2, len(recs), str(Path(path).relative_to(OUT.parent.parent)))
+    if ev:
+        for (arm, seed, yr, phase), mse_n in ev.items():
+            if (arm, seed, yr, phase) not in table:
+                put(arm, seed, yr, phase, mse_n, 365, "in-memory evaluation")
     rows = []
-    keys = sorted(table, key=lambda k: (k[0], k[1], k[2], k[3]))
-    for (arm, seed, year, phase), mse_n in zip(keys, [table[k] for k in keys]):
-        rmse = np.sqrt(mse_n) * istd
-        score = float(np.sqrt((mse_n * loss_w).sum()))
+    keys = sorted(table, key=lambda k: (ARMS.index(k[0]) if k[0] in ARMS else 99, k[1], k[2], k[3]))
+    for key in keys:
+        mse_n = table[key]; rmse = np.sqrt(mse_n) * istd; score = float(np.sqrt((mse_n * loss_w).sum()))
         for i, c in enumerate(names):
-            rows.append({"arm": arm, "seed": seed, "year": year, "phase": phase, "cycles": meta[(arm, seed, year, phase)]["cycles"],
-                         "channel": c, "group": GROUP_OF[c], "unit": units[c], "rmse": float(rmse[i]), "mse_n": float(mse_n[i]),
-                         "score_82ch": score, "source": meta[(arm, seed, year, phase)]["source"]})
+            rows.append({"arm": key[0], "seed": key[1], "year": key[2], "phase": key[3], "cycles": meta[key]["cycles"], "channel": c, "group": GROUP_OF[c], "unit": units[c],
+                         "rmse": float(rmse[i]), "mse_n": float(mse_n[i]), "score_82ch": score, "source": meta[key]["source"]})
     return pd.DataFrame(rows)
 
 
@@ -172,12 +195,12 @@ def pivot(long: pd.DataFrame) -> pd.DataFrame:
     combos = long[key].drop_duplicates()
     base = long.drop_duplicates(key)[key + ["group", "unit"]]
     w = base.merge(combos, on=key, how="right")
-    for arm in ("NC10", "NC30", "DA10", "DA30", "BG"):
+    for arm in ARMS:
         sub = long[long.arm == arm]
         w = w.merge(sub[key + ["rmse", "cycles"]].rename(columns={"rmse": arm, "cycles": f"cycles_{arm}"}), on=key, how="left")
         sc = sub[["seed", "year", "phase", "score_82ch"]].drop_duplicates().rename(columns={"score_82ch": f"score_{arm}"})
         w = w.merge(sc, on=["seed", "year", "phase"], how="left")
-    for arm in ("NC10", "NC30", "DA10", "DA30", "BG"):
+    for arm in ARMS:
         if arm not in w:
             w[arm] = np.nan
         w[f"cycles_{arm}"] = w[f"cycles_{arm}"] if f"cycles_{arm}" in w else pd.Series(np.nan, index=w.index)
@@ -190,9 +213,10 @@ def pivot(long: pd.DataFrame) -> pd.DataFrame:
     w["DA10_minus_NC30"] = w["DA10"] - w["NC30"]
     w["BG_minus_NC10"] = w["BG"] - w["NC10"]
     w["BG_minus_NC30"] = w["BG"] - w["NC30"]
+    w["G_coverage"] = w["M1"] - w["L6"]; w["G_history"] = w["L6"] - w["H6"]; w["G_total"] = w["M1"] - w["H6"]
     w["DA30_status"] = "NA"
-    cols = ["seed", "year", "phase", "channel", "group", "unit"] + [c for arm in ("BG", "NC10", "NC30", "DA10", "DA30") for c in (arm, f"cycles_{arm}", f"score_{arm}")] + \
-           ["gain_NC10_minus_NC30", "gain_DA10_minus_DA30", "G10", "G30", "G30_minus_G10", "DA10_minus_NC30", "BG_minus_NC10", "BG_minus_NC30", "DA30_status"]
+    cols = ["seed", "year", "phase", "channel", "group", "unit"] + [c for arm in ARMS for c in (arm, f"cycles_{arm}", f"score_{arm}")] + \
+           ["gain_NC10_minus_NC30", "gain_DA10_minus_DA30", "G10", "G30", "G30_minus_G10", "DA10_minus_NC30", "BG_minus_NC10", "BG_minus_NC30", "G_coverage", "G_history", "G_total", "DA30_status"]
     return w[cols].sort_values(["year", "phase", "seed", "channel"]).reset_index(drop=True)
 
 
@@ -268,11 +292,7 @@ def write_outputs(w: pd.DataFrame, long: pd.DataFrame, out: Path):
     to_csv(st, out / "baseline_audit_scores.csv")
     chk = group_contribution_check()
     manifest = {"generated": timestamp(), "git_head": git_head(), "experiment_id": "obs_time_pilot",
-                "inputs": {str(p.relative_to(out.parent.parent.parent)): sha256_file(p) for p in [
-                    AIFS_EXP / "seed42/neural_correction/formal/result.json", AIFS_EXP / "seed43/neural_correction/formal/result.json",
-                    AIFS_EXP / "seed42/da/formal/result.json", AIFS_EXP / "seed43/da/formal/result.json",
-                    STEP85 / "runs/tiny/nc/seed42/result.json", STEP7 / "per_cycle_2021_o0.jsonl", STEP7 / "channels82/summary.json",
-                    STEP85 / "evaluation/per_cycle_2022_o0.jsonl"]},
+                "inputs": {str(p.relative_to(out.parent.parent.parent)): sha256_file(p) for p in [Path(r[5]) for r in _legacy_sources()] + [STEP7 / "channels82/summary.json"] + ([_unified_eval_path(y) for y in (2021, 2022) if _unified_eval_path(y).exists()])},
                 "DA30_status": "NA (Tiny s42 paused at step 118000/131520, epoch 26/30, best 0.809468 @113984; no result.json; not used)",
                 "NC30_seeds": "s42 only (s43 not started)",
                 "scale": "per-channel physical RMSE in actual input_std units; score = sqrt(sum mse_n*loss_weights) (da_09 frozen)",

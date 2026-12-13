@@ -35,6 +35,19 @@ P1 = ["u_component_of_wind@850hPa", "v_component_of_wind@850hPa", "u_component_o
 RISK = ["v_component_of_wind@50hPa", "vertical_velocity@50hPa", "vertical_velocity@100hPa"]
 
 
+def md(df, digits=6):
+    """GitHub-flavoured markdown table without the tabulate dependency."""
+    def fmt(v):
+        if isinstance(v, (float, np.floating)):
+            return "NA" if not np.isfinite(v) else f"{v:.{digits}g}" if abs(v) < 1e-3 or abs(v) >= 1e5 else f"{v:.{digits}f}"
+        return str(v)
+    cols = [str(c) for c in df.columns]
+    lines = ["| " + " | ".join([str(df.index.name or "")] + cols) + " |", "|" + "---|" * (len(cols) + 1)]
+    for idx, row in df.iterrows():
+        lines.append("| " + " | ".join([str(idx)] + [fmt(v) for v in row.values]) + " |")
+    return "\n".join(lines)
+
+
 def load_records(year: int):
     p = EVAL / f"per_cycle_{year}_o0.jsonl"
     if not p.exists():
@@ -67,7 +80,7 @@ def block_indices(n, block, n_boot=N_BOOT, seed=BOOT_SEED):
     idx = np.empty((n_boot, nb * block), dtype=np.int64)
     for b in range(n_boot):
         pick = rng.integers(0, nb, nb)
-        idx[b] = np.concatenate([np.arange(s0, min(s0 + block, n)) for s0 in starts[pick]])
+        idx[b] = np.concatenate([(np.arange(s0, s0 + block) % n) for s0 in starts[pick]])   # circular moving-block bootstrap
     return idx
 
 
@@ -208,7 +221,7 @@ def heldout_table(records):
         for excl_alias in (False, True):
             se = 0.; n = 0; st_se = {}; st_n = {}
             for r in records:
-                h = r["heldout_t2m"]; st = np.array(h["station"]); tobs = np.array(h["t_obs"]); hv = np.array(h["h"][g]); al = np.array(h["alias"])
+                h = r["heldout_t2m"]; st = np.array(h["station"]); tobs = np.array(h["t_obs"]); hv = np.array(h["h"][g], dtype=np.float64); al = np.array(h["alias"], dtype=bool)
                 keep = np.isfinite(hv) & np.isfinite(tobs)
                 if excl_alias:
                     keep &= ~al
@@ -223,7 +236,7 @@ def heldout_table(records):
 def main():
     import matplotlib; matplotlib.use("Agg"); import matplotlib.pyplot as plt  # noqa: E402
     TABLES.mkdir(parents=True, exist_ok=True)
-    stats = olib.lib.loss_statistics(); w = np.array(stats["loss_weights"]); istd = olib.input_std()
+    stats = olib.lib.loss_statistics(); w = np.array(stats["loss_weights"]); istd = np.array(json.loads((olib.lib.AIFS_EXP / "normalization.json").read_text())["input_std"])
     out_md = [f"# obs_time_pilot Phase D-METAR 汇总（生成 {pd.Timestamp.now().isoformat()}）", ""]
     all_tables = {}
     for year, label in ((2021, "2021 全年 1,460 周期"), (2022, "2022 每日 00Z 365 周期")):
@@ -237,7 +250,7 @@ def main():
             tab = pd.DataFrame({fam: {"score": v["mean"]["score"], "wind_rmse": v["mean"]["wind_rmse"], "t2m": v["mean"]["t2m"], "score_s42": v["per_seed"].get(sorted(v["per_seed"])[0], {}).get("score") if v["per_seed"] else np.nan} for fam, v in fams.items() if v}).T
             tab["n_cycles"] = len(sub); tab.to_csv(TABLES / f"groups_{year}_{sname}.csv")
             all_tables[f"{year}_{sname}_groups"] = tab
-            out_md += [f"## {label} ｜ {sname}（{len(sub)} 周期）", "", tab.round(6).to_markdown(), ""]
+            out_md += [f"## {label} ｜ {sname}（{len(sub)} 周期）", "", md(tab), ""]
             ch = P0 + P1 + RISK
             crows = []
             for name, a, b in CONTRASTS:
@@ -246,13 +259,13 @@ def main():
                     continue
                 for cch in ch:
                     bt = c["mean"]["boot"][cch]
-                    crows.append({"contrast": name, "channel": cch, "gain_rmse_mean": c["mean"]["gain_rmse"][cch], "rel_pct_mean": c["mean"]["rel_pct"][cch], "ci95_lo_norm": bt["ci"][0], "ci95_hi_norm": bt["ci"][1],
+                    crows.append({"contrast": name, "channel": cch, "n_seeds": len(c["per_seed"]), "gain_rmse_mean": c["mean"]["gain_rmse"][cch], "rel_pct_mean": c["mean"]["rel_pct"][cch], "ci95_lo_norm": bt["ci"][0], "ci95_hi_norm": bt["ci"][1],
                                   **{f"gain_s{s}": c["per_seed"][s]["gain_rmse"][cch] for s in c["per_seed"]}, "score_gain_mean": c["mean"]["score_gain"], "block_cycles": c["block_cycles"]})
             dg = derived_dG(sub, istd, w, 7, ch)
             if dg is not None:
                 for cch in ch:
                     bt = dg["boot"][cch]
-                    crows.append({"contrast": "dG", "channel": cch, "gain_rmse_mean": dg["mean"][cch], "rel_pct_mean": np.nan, "ci95_lo_norm": bt["ci"][0], "ci95_hi_norm": bt["ci"][1], **{f"gain_s{s}": dg["per_seed"][s][cch] for s in dg["per_seed"]}, "score_gain_mean": np.nan, "block_cycles": 7 * (4 if len(sub) > 400 else 1)})
+                    crows.append({"contrast": "dG", "channel": cch, "n_seeds": len(dg["per_seed"]), "gain_rmse_mean": dg["mean"][cch], "rel_pct_mean": np.nan, "ci95_lo_norm": bt["ci"][0], "ci95_hi_norm": bt["ci"][1], **{f"gain_s{s}": dg["per_seed"][s][cch] for s in dg["per_seed"]}, "score_gain_mean": np.nan, "block_cycles": 7 * (4 if len(sub) > 400 else 1)})
             ctab = pd.DataFrame(crows); ctab.to_csv(TABLES / f"contrasts_{year}_{sname}.csv", index=False)
             drows = []
             for name, a, b in DIAG_CONTRASTS:
@@ -260,15 +273,15 @@ def main():
                 if c is None:
                     continue
                 for cch in ch:
-                    drows.append({"contrast": name, "channel": cch, "gain_rmse_mean": c["mean"]["gain_rmse"][cch], "rel_pct_mean": c["mean"]["rel_pct"][cch], "ci95_lo_norm": c["mean"]["boot"][cch]["ci"][0], "ci95_hi_norm": c["mean"]["boot"][cch]["ci"][1], **{f"gain_s{s}": c["per_seed"][s]["gain_rmse"][cch] for s in c["per_seed"]}})
+                    drows.append({"contrast": name, "channel": cch, "n_seeds": len(c["per_seed"]), "gain_rmse_mean": c["mean"]["gain_rmse"][cch], "rel_pct_mean": c["mean"]["rel_pct"][cch], "ci95_lo_norm": c["mean"]["boot"][cch]["ci"][0], "ci95_hi_norm": c["mean"]["boot"][cch]["ci"][1], **{f"gain_s{s}": c["per_seed"][s]["gain_rmse"][cch] for s in c["per_seed"]}})
             if drows:
                 dt_ = pd.DataFrame(drows); dt_.to_csv(TABLES / f"h6_diagnostics_{year}_{sname}.csv", index=False)
                 aff = {g: float(np.mean([r.get("diag_affected_fraction", {}).get(g, np.nan) for r in sub])) for fam in ("H6L", "H6S", "H6NW", "H6NT") for g in FAMILY[fam] if any(g in r.get("sse_n", {}) for r in sub)}
                 out_md += [f"### H6 推理期诊断（{sname}；同一 H6 checkpoint，仅改推理输入；受影响 token 比例均值：{ {k: round(v, 3) for k, v in aff.items()} }）", "",
-                           dt_.pivot(index="channel", columns="contrast", values="gain_rmse_mean").reindex(ch).round(6).to_markdown(), ""]
+                           md(dt_.pivot(index="channel", columns="contrast", values="gain_rmse_mean").reindex(ch)), ""]
             if len(ctab):
                 piv = ctab.pivot(index="channel", columns="contrast", values="gain_rmse_mean").reindex(ch)
-                out_md += [f"### 增益（RMSE 差，正 = 改善；两种子均值；{sname}）", "", piv.round(6).to_markdown(), ""]
+                out_md += [f"### 增益（RMSE 差，正 = 改善；可用种子均值，n_seeds 见 CSV；{sname}）", "", md(piv), ""]
             # 82-channel full table for the three obs_time contrasts + G10/G30 (exploratory)
             full = []
             for name, a, b in CONTRASTS:
@@ -301,7 +314,7 @@ def main():
         pd.DataFrame(sens).to_csv(TABLES / f"bootstrap_sensitivity_{year}.csv", index=False)
         # heldout
         ht = heldout_table(recs); ht.to_csv(TABLES / f"heldout_{year}.csv", index=False)
-        out_md += [f"### 留出站实测 T2M（{label}；按报告池化 / 每站等权；含别名站剔除敏感性）", "", ht.round(6).to_markdown(index=False), ""]
+        out_md += [f"### 留出站实测 T2M（{label}；按报告池化 / 每站等权；含别名站剔除敏感性）", "", md(ht), ""]
         # distance / density strata
         st = strata_tables(recs, istd)
         st.to_csv(TABLES / f"dist_strata_{year}.csv", index=False)
@@ -318,7 +331,7 @@ def main():
                         all_tables.setdefault("hist_len_rows", []).append({"year": year, "stratum": name, "contrast": cn, "channel": cch, "gain_rmse": c["mean"]["gain_rmse"][cch], "n_cycles": len(sub)})
         if "hist_len_rows" in all_tables:
             pd.DataFrame(all_tables["hist_len_rows"]).to_csv(TABLES / "hist_len_strata.csv", index=False)
-            out_md += ["### 周期级历史有效长度分层（mean_slots 三分位；RMSE 增益）", "", pd.DataFrame(all_tables["hist_len_rows"]).round(6).to_markdown(index=False), ""]
+            out_md += ["### 周期级历史有效长度分层（mean_slots 三分位；RMSE 增益）", "", md(pd.DataFrame(all_tables["hist_len_rows"])), ""]
     # figures: 82-channel heatmaps for the obs_time contrasts on 2021 all and 2022 00Z
     for year in (2021, 2022):
         for sname in ("all",):
@@ -338,6 +351,33 @@ def main():
                 im = axes[1].imshow(M, cmap="RdBu_r", vmin=-2, vmax=2, aspect="auto"); axes[1].set_xticks(range(len(levels)), [str(p) for p in levels]); axes[1].set_yticks(range(len(vars_)), ["Z", "U", "V", "T", "q", "w"])
                 axes[1].set_xlabel("hPa"); axes[1].set_title(f"{name}: rel % RMSE gain (seed mean), {year} {sname}"); fig.colorbar(im, ax=axes[1], fraction=0.03)
                 fig.suptitle("exploratory: 82 channels, no multiplicity correction; blue = improvement"); fig.tight_layout(); fig.savefig(SUMMARY / f"heatmap_{name}_{year}_{sname}.png", dpi=130); plt.close(fig)
+    # time-window gain figure: G_coverage / G_history / G_total (seed mean, relative %) for P0/P1 channels, 2021 all + per phase, 2022 00Z
+    rows_f = []
+    for year in (2021, 2022):
+        for sname in ("all", "00Z", "06Z", "12Z", "18Z"):
+            f = TABLES / f"contrasts82_{year}_{sname}.csv"
+            if not f.exists():
+                continue
+            d = pd.read_csv(f); d = d[d.channel.isin(P0 + P1)]
+            for name in ("G_coverage", "G_history", "G_total", "G10", "G30"):
+                dd = d[d.contrast == name]
+                for _, r_ in dd.iterrows():
+                    rows_f.append({"year": year, "subset": sname, "contrast": name, "channel": r_["channel"], "rel_pct": r_["rel_pct_mean"]})
+    if rows_f:
+        ff = pd.DataFrame(rows_f); ff.to_csv(TABLES / "window_gains_long.csv", index=False)
+        for year in (2021, 2022):
+            for name in ("G_coverage", "G_history", "G_total", "G10", "G30"):
+                d = ff[(ff.year == year) & (ff.contrast == name)]
+                if d.empty:
+                    continue
+                piv = d.pivot_table(index="channel", columns="subset", values="rel_pct").reindex(P0 + P1)
+                subsets = [c for c in ("all", "00Z", "06Z", "12Z", "18Z") if c in piv.columns]
+                fig, ax = plt.subplots(figsize=(11, 5.5)); x = np.arange(len(piv)); wd = 0.8 / max(1, len(subsets))
+                for j, c in enumerate(subsets):
+                    ax.bar(x + j * wd - 0.4 + wd / 2, piv[c].values, width=wd, label=c)
+                ax.set_xticks(x, [c.replace("_component_of_wind", "").replace("temperature", "T").replace("geopotential", "Z").replace("mean_sea_level_pressure", "MSLP").replace("@", "@") for c in piv.index], rotation=45, ha="right")
+                ax.axhline(0, color="k", lw=0.8); ax.set_ylabel("relative RMSE gain (%) — positive = improvement"); ax.set_title(f"{name} ({year}); seed mean; exploratory, no multiplicity correction"); ax.legend(title="subset")
+                fig.tight_layout(); fig.savefig(SUMMARY / f"window_gains_{name}_{year}.png", dpi=130); plt.close(fig)
     (SUMMARY / "summary_D.md").write_text("\n".join(out_md) + "\n")
     print(SUMMARY / "summary_D.md")
 
