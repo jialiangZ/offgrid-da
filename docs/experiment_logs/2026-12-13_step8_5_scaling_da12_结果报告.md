@@ -84,7 +84,7 @@
 - 进度（09:45）：**Tiny NC s42 完成**（5.46 h）；Tiny DA s42 epoch 10/30，≈28 min/epoch，预计 18:30 完成 → 技术门 → Tiny s43 对（≈ 12-14 12:30）→ Small 两对（≈ 12-17）→ Base 两对（≈ 12-25）→ 选档 → D 阶段 +1–4 天。
 - **恢复命令**：`scripts/launch_step8_5_scaling.sh start all`（已完成臂跳过，中断臂从各自 `last.pt` 续跑，签名完全相符才续；失败臂自动重试一次后标记并继续）；`scripts/launch_step8_5_scaling.sh status`。
 - 机器重启后服务不自启（`Restart=no`，避免抢占 GPU），需手动执行上面的恢复命令。
-- 锁定后评估：`python scripts/eval_step8_5_scaling.py --gpu 2 [--scales tiny,small,base --d-stage]`（按组增量、按 sample_id 续跑；锚点自检 <1e−4 K 否则暂停），`python scripts/summarize_step8_5_scaling.py`。两者在历史逐周期文件上已验证逐位复现 step7/step8 数字。
+- 锁定后评估：`python scripts/eval_step8_5_scaling.py --gpu 2 --d-stage`（按组增量、按 sample_id 续跑；锚点自检 <1e−4 K 否则暂停），`python scripts/summarize_step8_5_scaling.py`。两者在历史逐周期文件上已验证逐位复现 step7/step8 数字。**自动刷新**：systemd 定时器 `offgrid-step8-5-summary.timer`（每日 06:30 / 18:30）运行 `scripts/update_step8_5_summary.sh`，把已完成臂增量加入 2022 评估并重写 `summary/`；它不参与选档（选档只用 2021）。
 
 ## 7. 结果（部分：12 次主线中 1 次完成）
 
