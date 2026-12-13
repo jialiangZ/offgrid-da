@@ -522,3 +522,23 @@
 
 **产物**：`outputs/step8_5_scaling_da12/{audit,profile,runs,evaluation,summary,selection.json,queue_status.json}`；
 日志 `logs/`。本轮到 Step 8.5 结束，不启动 Step 9。
+
+## 阶段 7：多源观测与时间窗口（obs_time_pilot，2026-12-13，Phase A–C）
+
+**动机**：Step 8.5 §7.1b 显示 NC 延长训练的收益遍及 82 通道，需先分清"训练收益"与"信息收益"；同时现有 DA 只读 (t−60 min, t] 的 METAR 最新值，没有任何历史观测与高空观测。计划（`docs/offgrid-da_Multisource_Temporal_Plan.md`）要求先做数据审计与真实小样本，再决定是否为 M1/L6/H6 与探空臂做匹配重训。本轮只到 Phase C：审计、统一基线表、小样本、代码、测试、资源测量与本地提交；D–E 不启动，Step 8.5 保持暂停。
+
+**做法**：
+- 统一基线表 `baseline_audit.csv`（NC10/NC30/DA10/DA30 × seed × 年 × 相位 × 82 通道，复用现有统计量；DA30 = NA）；为与 2022 同频次比较，用只读评估补齐 NC30 s42 的 2021-00Z（DA10 s42 锚点 T2M 差 3.2e-6 K）。
+- METAR 逐小时历史：对 32 个预先固定的 2021 周期（四季各 2 天 × 4 相位）统计 W=1/3/6/12/24 h 的站数、(站,变量) 对、延迟分位、t 截止敏感性、同址别名；补下 120 个缺失小时分区（33.5 MiB）。
+- 探空：NNJA S3 清单 2018–2022；用隔离的 pybufrkit 环境解码 32 个周期的 `adpupa` BUFR（含逐部分接收时间 RCTS/RCYR…）；按放球窗口 + 到报截止分层统计；IGRA 3 站全记录抽样。
+- 实现：`TemporalEncoder`（因果时间注意力，空序列严格零）、`RadiosondeEncoder` + 独立注意力支路、`MultisourceAnalysisModel`（旧路径逐位等价，历史 checkpoint 严格加载）；L6/H6/R 样本构建；五臂冒烟与资源测量；17 项测试。
+
+**结论**：
+- 训练 vs 信息：NC30 s42 在 2021-00Z 子集 T2M 0.347165 K 已优于历史 DA10 0.347864 K；G10 在 00Z 子集 0.0025 K，约为全相位 0.0018 K 的 1.4 倍（相位组成影响观测增益，不同分母不可比）。§7.1b "组内归一化 MSE 改善"列是组内未加权均值聚合，与 loss 加权的 score² 份额口径不同（T 0.52% vs 0.80%，w 0.90% vs 1.57%）。
+- METAR 历史：所有窗口可用；W=6 使最新对 +9%（风 +10.5% 站），W=12/24 边际递减；延迟 p50 7 min / p95 14 min；若截止改为"收到 ≤ t"将丢 17–31% 最新报告。线性代理：上一小时槽对 u10/v10 的 R² 增量 +0.036/+0.072，对 T2M/MSLP ≈0。7 组同址异名的 context/heldout 别名需在输入端屏蔽。
+- 探空：NNJA adpupa 有可验证到报时间但 TEMP AA 中位 96 min 到达 → 严格组每周期 6–24 条廓线（6–8% 格点面积；不看到报 58%）；两源均无逐层时间；IGRA 仅回顾性。
+- 资源（Tiny，GPU 2）：L6 +0.7%、H6 +3.3%、M1R +12.3%、H6R +15.5% 单步；显存 14.9→15.9 GB；H6R 30 epoch ≈ 14–16 h。
+
+**产物**：`outputs/obs_time_pilot/`（`summary/summary.md` 为汇总入口）；代码 `src/offgrid_da/obs_time/`、`src/offgrid_da/models/{temporal_encoder,radiosonde_encoder,multisource_analysis}.py`、`scripts/obs_time_pilot.py`、`scripts/nnja_bufr_decode.py`、`scripts/obs_time_pilot_setup_bufr_env.sh`；测试 `tests/test_obs_time_pilot.py`；记录 `experiment_logs/2026-12-13_obs_time_pilot_多源观测与时间窗口_审计与实现记录.md`。
+
+**待决**（进入 D 阶段前）：补齐逐小时分区与 L6/H6 缓存；探空组别（严格组太稀疏，建议主检验用"下一周期可见"或回顾组并标注）；与 Step 8.5 剩余臂的 GPU 顺序。

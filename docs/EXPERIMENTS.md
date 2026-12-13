@@ -71,6 +71,8 @@ JSON(protocol/frozen/status)仍嵌有改名前的绝对路径,反查请用该映
 | `step7_nc_gain_da12` | da_12 匹配 NC/DA 的跨年观测边际(2021/2022 各 365 × 00Z;Δ = RMSE(NC) − RMSE(DA);逐周期充分统计量 + 按日期移动块 bootstrap + 距离/站点/季节分层;2026-12-02) | 完成 |
 | `step7_nc_gain_da12/channels82` | Step 7 补充:全部 82 通道的观测收益(纯后处理 Step 7 逐周期统计量;逐通道 RMSE/G/相对收益 + 7 日 bootstrap;6×13 热图;2022 主 / 2021 参照;2026-12-02) | 完成 |
 | `step8_heldout_station_td_mask_da12` | 留出站实测验证 + 露点屏蔽消融(2022 365 × 00Z;参考 = 留出站自己的 METAR T2M;臂 背景/NC/DA/DA 屏蔽露点;距离/海拔/时间偏移分层;配对 bootstrap;2026-12-02;含 `PROTOCOL.md`) | 完成 |
+| `step8_5_scaling_da12` | 强基线与模型规模(Tiny/Small/Base × NC/DA × s42/s43,30 epoch;D 阶段 NC-Wide/DA-Metadata;含 audit/profile/smoke/runs/evaluation/summary;2026-12-13)。**权重依赖**:各臂 `runs/<scale>/<arm>/seed<seed>/{best,last,epoch10}.pt` 可续跑但不得改写;`last.pt` 带签名校验;恢复命令见结果报告 §6 | ⏸ 已暂停(1/12 完成,Tiny DA s42 可续跑) |
+| `obs_time_pilot` | 多源观测与时间窗口 Phase A–C(统一基线表 `baseline_audit/`、METAR 逐小时历史审计 `metar_history/`、NNJA/IGRA 探空审计 `radiosonde/`(原始报文与解码 parquet 在 `raw_nnja/`、`igra/`、`decoded/`,git 忽略)、32 周期 L6/H6/R 样本 `samples/`、五臂冒烟 `smoke/`、汇总 `summary/summary.md`;2026-12-13)。**权重依赖**:只读引用 da_12 四臂与 Step 8.5 NC30 s42 的 `best.pt`,不产生新 checkpoint | 完成(A–C;D–E 待立项) |
 
 结论速览（首轮收官版，详见 `experiment_logs/2026-11-18_合成观测诊断Round1_最终报告.md`；其中 2026-11-15 复核已将噪声交点更正为 k≈0.78–0.83）：**H1 为主（增益幅度
 不足而非结构错误）+ H2 由噪声量级充分解释（k≈0.95 剂量闭合）**——完美观测下
