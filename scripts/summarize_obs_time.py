@@ -75,20 +75,33 @@ def score(sse, den, w):
     return float(np.sqrt(((sse.sum(0) / den.sum()) * w).sum()))
 
 
+_IDX_CACHE = {}
+
+
 def block_indices(n, block, n_boot=N_BOOT, seed=BOOT_SEED):
+    key = (n, block, n_boot, seed)
+    if key in _IDX_CACHE:
+        return _IDX_CACHE[key]
     rng = np.random.default_rng(seed); nb = int(np.ceil(n / block)); starts = np.arange(0, n, block)
     idx = np.empty((n_boot, nb * block), dtype=np.int64)
     for b in range(n_boot):
         pick = rng.integers(0, nb, nb)
         idx[b] = np.concatenate([(np.arange(s0, s0 + block) % n) for s0 in starts[pick]])   # circular moving-block bootstrap
+    _IDX_CACHE[key] = idx
     return idx
 
 
+def boot_ci_matrix(values, block, n_boot=N_BOOT, seed=BOOT_SEED):
+    """values [T, C] per-cycle paired differences; returns (mean [C], lo [C], hi [C]) over the circular block bootstrap."""
+    n = values.shape[0]; idx = block_indices(n, block, n_boot, seed)
+    means = values[idx].mean(1)                     # [n_boot, C]
+    return values.mean(0), np.percentile(means, 2.5, axis=0), np.percentile(means, 97.5, axis=0)
+
+
 def boot_ci(values, block, n_boot=N_BOOT, seed=BOOT_SEED):
-    """values [T] per-cycle paired differences (already summed per cycle); returns mean, ci95 over block bootstrap."""
-    n = len(values); idx = block_indices(n, block, n_boot, seed)
-    means = values[idx].mean(1)
-    return float(values.mean()), float(np.percentile(means, 2.5)), float(np.percentile(means, 97.5))
+    """values [T] per-cycle paired differences; returns mean, ci95 over block bootstrap."""
+    m, lo, hi = boot_ci_matrix(np.asarray(values)[:, None], block, n_boot, seed)
+    return float(m[0]), float(lo[0]), float(hi[0])
 
 
 def phase_of(records):
@@ -136,32 +149,31 @@ def contrast(records, a, b, istd, w, block_days, channels=None):
             continue
         sa, da_, _ = per_cycle_mse(records, ga, istd); sb, db, _ = per_cycle_mse(records, gb, istd)
         Ra, Rb = rmse(sa, da_, istd), rmse(sb, db, istd)
-        entry = {"gain_rmse": {c: float(Ra[i] - Rb[i]) for i, c in enumerate(ch)}, "rel_pct": {c: float(100 * (Ra[i] - Rb[i]) / Rb[i]) for i, c in enumerate(ch)},
+        cols = [CHANNELS.index(c) for c in ch]
+        entry = {"gain_rmse": {c: float(Ra[i] - Rb[i]) for i, c in zip(cols, ch)}, "rel_pct": {c: float(100 * (Ra[i] - Rb[i]) / Rb[i]) for i, c in zip(cols, ch)},
                  "score_gain": score(sa, da_, w) - score(sb, db, w)}
         # bootstrap on the per-cycle difference of normalised MSE (sum sse_a - sse_b)/den per cycle, by channel -> gain in squared units
-        ma = (sa / da_[:, None]); mb = (sb / db[:, None])
         entry["boot"] = {}
-        for c in ch:
-            i = CHANNELS.index(c); m, lo, hi = boot_ci(ma[:, i] - mb[:, i], block)
-            # convert mean squared-error gain to RMSE-scale gain using the pooled RMSE of b
-            rb = Rb[i] / istd[i]; g2 = m
-            entry["boot"][c] = {"mse_gain_norm": m, "ci": [lo, hi], "rmse_gain_approx": float((1 - (1 - g2 / (rb ** 2)) ** 0.5) * Rb[i]) if g2 < rb ** 2 else float("nan")}
+        gm, lo, hi = boot_gain_rmse(sa[:, cols], sb[:, cols], da_, block, istd[cols])
+        for j, c in enumerate(ch):
+            entry["boot"][c] = {"gain": float(gm[j]), "ci": [float(lo[j]), float(hi[j])]}
         per_seed[s] = entry
     if not per_seed:
         return None
     mean = {"gain_rmse": {c: float(np.mean([per_seed[s]["gain_rmse"][c] for s in per_seed])) for c in ch}, "rel_pct": {c: float(np.mean([per_seed[s]["rel_pct"][c] for s in per_seed])) for c in ch},
             "score_gain": float(np.mean([per_seed[s]["score_gain"] for s in per_seed]))}
     # seed-mean bootstrap: average the per-cycle normalised MSE gains over available seeds, then bootstrap
-    ma_all = []; mb_all = []
+    se_a = []; se_b = []; den = None
     for s in per_seed:
         ga, gb = f"{a.lower()}_s{s}", f"{b.lower()}_s{s}"
         sa, da_, _ = per_cycle_mse(records, ga, istd); sb, db, _ = per_cycle_mse(records, gb, istd)
-        ma_all.append(sa / da_[:, None]); mb_all.append(sb / db[:, None])
-    ma_mean = np.mean(ma_all, 0); mb_mean = np.mean(mb_all, 0)
+        se_a.append(sa); se_b.append(sb); den = da_
+    se_a = np.mean(se_a, 0); se_b = np.mean(se_b, 0)                 # seed-mean per-cycle SSE (same den for all groups)
     mean["boot"] = {}
-    for c in ch:
-        i = CHANNELS.index(c); m, lo, hi = boot_ci(ma_mean[:, i] - mb_mean[:, i], block)
-        mean["boot"][c] = {"mse_gain_norm": m, "ci": [lo, hi]}
+    cols = [CHANNELS.index(c) for c in ch]
+    gm, lo, hi = boot_gain_rmse(se_a[:, cols], se_b[:, cols], den, block, istd[cols])
+    for j, c in enumerate(ch):
+        mean["boot"][c] = {"gain": float(gm[j]), "ci": [float(lo[j]), float(hi[j])]}
     return {"per_seed": per_seed, "mean": mean, "n_cycles": len(records), "block_cycles": block}
 
 
@@ -200,20 +212,40 @@ def derived_dG(records, istd, w, block_days, channels):
             continue
         m = {k: per_cycle_mse(records, g, istd) for k, g in gs.items()}
         R = {k: rmse(v[0], v[1], istd) for k, v in m.items()}
-        gain = {c: float((R["NC30"][i] - R["DA30"][i]) - (R["NC10"][i] - R["DA10"][i])) for i, c in enumerate(channels)}
+        cols = [CHANNELS.index(c) for c in channels]
+        gain = {c: float((R["NC30"][cols[j]] - R["DA30"][cols[j]]) - (R["NC10"][cols[j]] - R["DA10"][cols[j]])) for j, c in enumerate(channels)}
         mm = {k: v[0] / v[1][:, None] for k, v in m.items()}
-        per_seed[s_] = {"gain": gain, "mse": mm}
+        per_seed[s_] = {"gain": gain, "mse": mm, "den": m["NC10"][1]}
     if not per_seed:
         return None
     mean_mse = {k: np.mean([per_seed[s_]["mse"][k] for s_ in per_seed], 0) for k in ("NC10", "DA10", "NC30", "DA30")}
     boot = {}
-    for c in channels:
-        i = CHANNELS.index(c); m, lo, hi = boot_ci((mean_mse["NC30"][:, i] - mean_mse["DA30"][:, i]) - (mean_mse["NC10"][:, i] - mean_mse["DA10"][:, i]), block_days * (4 if len(records) > 400 else 1))
-        boot[c] = {"mse_gain_norm": m, "ci": [lo, hi]}
+    cols = [CHANNELS.index(c) for c in channels]
+    se = {k: np.mean([per_seed[s_]["mse"][k][:, cols] for s_ in per_seed], 0) for k in ("NC10", "DA10", "NC30", "DA30")}   # seed-mean SSE
+    den = np.mean([per_seed[s_]["mse"]["NC10"][:, cols] for s_ in per_seed], 0)  # placeholder, replaced below
+    den = np.mean([per_seed[s_]["den"] for s_ in per_seed], 0)
+    block = block_days * (4 if len(records) > 400 else 1)
+    idx = block_indices(len(records), block); d = den[idx].sum(1)
+    r = {k: np.sqrt(v[idx].sum(1) / d[:, None]) for k, v in se.items()}
+    gains = ((r["NC30"] - r["DA30"]) - (r["NC10"] - r["DA10"])) * istd[cols][None, :]
+    mm, lo, hi = gains.mean(0), np.percentile(gains, 2.5, axis=0), np.percentile(gains, 97.5, axis=0)
+    for j, c in enumerate(channels):
+        boot[c] = {"gain": float(mm[j]), "ci": [float(lo[j]), float(hi[j])]}
     return {"per_seed": {s_: v["gain"] for s_, v in per_seed.items()}, "mean": {c: float(np.mean([v["gain"][c] for v in per_seed.values()])) for c in channels}, "boot": boot}
 
 
-def heldout_table(records):
+def boot_gain_rmse(se_a, se_b, den, block, istd_cols):
+    """Paired circular-block bootstrap of RMSE(a) - RMSE(b) on the RMSE scale.
+    se_a/se_b: per-cycle weighted SSE per channel [T, C] (normalised units); den: per-cycle weight sum [T]."""
+    n = se_a.shape[0]; idx = block_indices(n, block)
+    d = den[idx].sum(1)                                              # [n_boot]
+    ra = np.sqrt(se_a[idx].sum(1) / d[:, None])                      # [n_boot, C]
+    rb = np.sqrt(se_b[idx].sum(1) / d[:, None])
+    gains = (ra - rb) * istd_cols[None, :]
+    return gains.mean(0), np.percentile(gains, 2.5, axis=0), np.percentile(gains, 97.5, axis=0)
+
+
+def heldout_table(records, boot=True):
     excl = set(load_exclusion()[1]["exclude_from_input"]) | set(load_exclusion()[1]["heldout_twins"])
     groups = list(records[0]["heldout_t2m"]["h"].keys())
     rows = []
@@ -230,7 +262,38 @@ def heldout_table(records):
                     st_se[s_] = st_se.get(s_, 0.) + dd * dd; st_n[s_] = st_n.get(s_, 0) + 1
             rows.append({"group": g, "exclude_alias_stations": excl_alias, "rmse_pooled": (se / n) ** 0.5 if n else np.nan, "n_reports": n, "n_stations": len(st_se),
                          "rmse_station_equal": float(np.sqrt(np.mean([st_se[k] / st_n[k] for k in st_se]))) if st_se else np.nan})
-    return pd.DataFrame(rows)
+    df = pd.DataFrame(rows)
+    if boot:
+        df.attrs["bootstrap"] = heldout_bootstrap(records, excl)
+    return df
+
+
+def heldout_bootstrap(records, excl, block_days=7):
+    """Per-cycle held-out squared-error sums per group (with and without alias stations); paired circular block bootstrap of
+    RMSE(a) - RMSE(b) on the pooled scale for the key contrasts."""
+    groups = [g for g in records[0]["heldout_t2m"]["h"].keys() if g != "era5"]
+    out = {}
+    for excl_alias in (False, True):
+        se = {g: np.zeros(len(records)) for g in groups}; n = np.zeros(len(records))
+        for t, r in enumerate(records):
+            h = r["heldout_t2m"]; tobs = np.array(h["t_obs"]); al = np.array(h["alias"], dtype=bool)
+            keep = np.isfinite(tobs) & (~al if excl_alias else True)
+            n[t] = keep.sum()
+            for g in groups:
+                hv = np.array(h["h"][g], dtype=np.float64); k = keep & np.isfinite(hv)
+                se[g][t] = ((hv[k] - tobs[k]) ** 2).sum()
+        block = block_days * (4 if len(records) > 400 else 1); idx = block_indices(len(records), block)
+        d = n[idx].sum(1)
+        rm = {g: np.sqrt(se[g][idx].sum(1) / d) for g in groups}
+        fam = {"G10": (("nc10_s42", "nc10_s43"), ("da10_s42", "da10_s43")), "G30": (("nc30_s42", "nc30_s43"), ("da30_s42", "da30_s43"))}
+        for name, (na, da_) in fam.items():
+            seeds = [i for i in (0, 1) if na[i] in rm and da_[i] in rm]
+            if not seeds:
+                continue
+            g0 = np.mean([(rm[na[i]] - rm[da_[i]]) for i in seeds], 0)
+            out[f"{name}{'_excl_alias' if excl_alias else ''}"] = {"mean": float(g0.mean()), "ci": [float(np.percentile(g0, 2.5)), float(np.percentile(g0, 97.5))], "n_seeds": len(seeds),
+                                                                        "per_seed": {na[i].split('_s')[1]: float((rm[na[i]] - rm[da_[i]]).mean()) for i in seeds}}
+    return out
 
 
 def main():
@@ -259,13 +322,13 @@ def main():
                     continue
                 for cch in ch:
                     bt = c["mean"]["boot"][cch]
-                    crows.append({"contrast": name, "channel": cch, "n_seeds": len(c["per_seed"]), "gain_rmse_mean": c["mean"]["gain_rmse"][cch], "rel_pct_mean": c["mean"]["rel_pct"][cch], "ci95_lo_norm": bt["ci"][0], "ci95_hi_norm": bt["ci"][1],
+                    crows.append({"contrast": name, "channel": cch, "n_seeds": len(c["per_seed"]), "gain_rmse_mean": c["mean"]["gain_rmse"][cch], "rel_pct_mean": c["mean"]["rel_pct"][cch], "ci95_lo": bt["ci"][0], "ci95_hi": bt["ci"][1], "boot_mean": bt["gain"],
                                   **{f"gain_s{s}": c["per_seed"][s]["gain_rmse"][cch] for s in c["per_seed"]}, "score_gain_mean": c["mean"]["score_gain"], "block_cycles": c["block_cycles"]})
             dg = derived_dG(sub, istd, w, 7, ch)
             if dg is not None:
                 for cch in ch:
                     bt = dg["boot"][cch]
-                    crows.append({"contrast": "dG", "channel": cch, "n_seeds": len(dg["per_seed"]), "gain_rmse_mean": dg["mean"][cch], "rel_pct_mean": np.nan, "ci95_lo_norm": bt["ci"][0], "ci95_hi_norm": bt["ci"][1], **{f"gain_s{s}": dg["per_seed"][s][cch] for s in dg["per_seed"]}, "score_gain_mean": np.nan, "block_cycles": 7 * (4 if len(sub) > 400 else 1)})
+                    crows.append({"contrast": "dG", "channel": cch, "n_seeds": len(dg["per_seed"]), "gain_rmse_mean": dg["mean"][cch], "rel_pct_mean": np.nan, "ci95_lo": bt["ci"][0], "ci95_hi": bt["ci"][1], "boot_mean": bt["gain"], **{f"gain_s{s}": dg["per_seed"][s][cch] for s in dg["per_seed"]}, "score_gain_mean": np.nan, "block_cycles": 7 * (4 if len(sub) > 400 else 1)})
             ctab = pd.DataFrame(crows); ctab.to_csv(TABLES / f"contrasts_{year}_{sname}.csv", index=False)
             drows = []
             for name, a, b in DIAG_CONTRASTS:
@@ -273,7 +336,7 @@ def main():
                 if c is None:
                     continue
                 for cch in ch:
-                    drows.append({"contrast": name, "channel": cch, "n_seeds": len(c["per_seed"]), "gain_rmse_mean": c["mean"]["gain_rmse"][cch], "rel_pct_mean": c["mean"]["rel_pct"][cch], "ci95_lo_norm": c["mean"]["boot"][cch]["ci"][0], "ci95_hi_norm": c["mean"]["boot"][cch]["ci"][1], **{f"gain_s{s}": c["per_seed"][s]["gain_rmse"][cch] for s in c["per_seed"]}})
+                    drows.append({"contrast": name, "channel": cch, "n_seeds": len(c["per_seed"]), "gain_rmse_mean": c["mean"]["gain_rmse"][cch], "rel_pct_mean": c["mean"]["rel_pct"][cch], "ci95_lo": c["mean"]["boot"][cch]["ci"][0], "ci95_hi": c["mean"]["boot"][cch]["ci"][1], **{f"gain_s{s}": c["per_seed"][s]["gain_rmse"][cch] for s in c["per_seed"]}})
             if drows:
                 dt_ = pd.DataFrame(drows); dt_.to_csv(TABLES / f"h6_diagnostics_{year}_{sname}.csv", index=False)
                 aff = {g: float(np.mean([r.get("diag_affected_fraction", {}).get(g, np.nan) for r in sub])) for fam in ("H6L", "H6S", "H6NW", "H6NT") for g in FAMILY[fam] if any(g in r.get("sse_n", {}) for r in sub)}
@@ -290,13 +353,13 @@ def main():
                     continue
                 for cch in CHANNELS:
                     bt = c["mean"]["boot"][cch]
-                    full.append({"contrast": name, "channel": cch, "gain_rmse_mean": c["mean"]["gain_rmse"][cch], "rel_pct_mean": c["mean"]["rel_pct"][cch], "ci95_lo_norm": bt["ci"][0], "ci95_hi_norm": bt["ci"][1],
+                    full.append({"contrast": name, "channel": cch, "n_seeds": len(c["per_seed"]), "gain_rmse_mean": c["mean"]["gain_rmse"][cch], "rel_pct_mean": c["mean"]["rel_pct"][cch], "ci95_lo": bt["ci"][0], "ci95_hi": bt["ci"][1],
                                  "significant_ci_excludes_zero": bool(bt["ci"][0] > 0 or bt["ci"][1] < 0), **{f"gain_s{s}": c["per_seed"][s]["gain_rmse"][cch] for s in c["per_seed"]}})
             dg = derived_dG(sub, istd, w, 7, CHANNELS)
             if dg is not None:
                 for cch in CHANNELS:
                     bt = dg["boot"][cch]
-                    full.append({"contrast": "dG", "channel": cch, "gain_rmse_mean": dg["mean"][cch], "rel_pct_mean": np.nan, "ci95_lo_norm": bt["ci"][0], "ci95_hi_norm": bt["ci"][1], "significant_ci_excludes_zero": bool(bt["ci"][0] > 0 or bt["ci"][1] < 0),
+                    full.append({"contrast": "dG", "channel": cch, "n_seeds": len(dg["per_seed"]), "gain_rmse_mean": dg["mean"][cch], "rel_pct_mean": np.nan, "ci95_lo": bt["ci"][0], "ci95_hi": bt["ci"][1], "significant_ci_excludes_zero": bool(bt["ci"][0] > 0 or bt["ci"][1] < 0),
                                  **{f"gain_s{s}": dg["per_seed"][s][cch] for s in dg["per_seed"]}})
             ftab = pd.DataFrame(full); ftab.to_csv(TABLES / f"contrasts82_{year}_{sname}.csv", index=False)
             all_tables[f"{year}_{sname}_contrasts82"] = ftab
@@ -314,6 +377,10 @@ def main():
         pd.DataFrame(sens).to_csv(TABLES / f"bootstrap_sensitivity_{year}.csv", index=False)
         # heldout
         ht = heldout_table(recs); ht.to_csv(TABLES / f"heldout_{year}.csv", index=False)
+        hb = ht.attrs.get("bootstrap", {})
+        if hb:
+            pd.DataFrame([{"contrast": k, **v} for k, v in hb.items()]).to_csv(TABLES / f"heldout_bootstrap_{year}.csv", index=False)
+            out_md += ["留出站配对 bootstrap（7 日块，5,000 次；RMSE 差 K，正 = DA 优于 NC）：", "", md(pd.DataFrame([{"contrast": k, "gain_K": v["mean"], "ci_lo": v["ci"][0], "ci_hi": v["ci"][1], "n_seeds": v["n_seeds"], **{f"gain_s{s_}": g for s_, g in v["per_seed"].items()}} for k, v in hb.items()])), ""]
         out_md += [f"### 留出站实测 T2M（{label}；按报告池化 / 每站等权；含别名站剔除敏感性）", "", md(ht), ""]
         # distance / density strata
         st = strata_tables(recs, istd)
