@@ -115,6 +115,10 @@ def main():
     cfg = json.loads(args.config.read_text())
     if cfg["arm"] != args.arm:
         raise ValueError("config arm mismatch")
+    if not args.trial:
+        args.output.mkdir(parents=True, exist_ok=True)
+        if not (args.output / "config.json").exists():
+            (args.output / "config.json").write_text(json.dumps(cfg, indent=1) + "\n")   # same convention as Step 8.5 run dirs
     config_sha = hashlib.sha256(args.config.read_bytes()).hexdigest()
     seed = int(cfg["seed"]); arm = args.arm
     torch.manual_seed(seed); np.random.seed(seed); random.seed(seed)

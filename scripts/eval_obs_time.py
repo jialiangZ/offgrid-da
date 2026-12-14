@@ -97,6 +97,11 @@ def apply_diagnostic(hist, variant, generator):
 def load_model(name, d, which, arm, scale, seed, wide, device):
     if name in ("background",):
         return None, arm
+    cfg_path = d / "config.json"
+    if not cfg_path.exists() and arm in olib.ARMS:                      # obs_time runs keep the config centrally
+        cfg_path = olib.OUT / "configs" / f"{arm}_s{seed}.json"
+        if cfg_path.exists():
+            (d / "config.json").write_text(cfg_path.read_text())      # materialise for the generic loader
     if (d / "config.json").exists() and json.loads((d / "config.json").read_text()).get("arm") in olib.ARMS:
         from eval_step8_5_scaling import load_group_model as lg
         return lg(d, which, arm, scale, seed, wide, device)[0], arm
