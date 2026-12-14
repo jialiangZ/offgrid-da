@@ -138,15 +138,15 @@ def contrast(records, a, b, istd, w, block_days, channels=None):
     of the seed-mean per-cycle paired difference of normalised MSE -> converted to RMSE gain on the RMSE scale (sqrt of mean MSE
     ratio); the CI is computed on the gain in squared-error terms then reported as RMSE difference."""
     out = {}
-    seeds = sorted({g.split("_s")[-1] for fam in (a, b) for g in FAMILY[fam] if g in records[0]["sse_n"]})
+    present = set(records[0]["sse_n"])
+    name_of = {fam: {g.rsplit("_s", 1)[1]: g for g in FAMILY[fam]} for fam in (a, b)}
+    seeds = sorted(s for s in name_of[a] if s in name_of[b] and name_of[a][s] in present and name_of[b][s] in present)
     per_seed = {}
     cycles_per_day = 4 if len({pd.Timestamp(r["valid_utc"]).normalize() for r in records}) * 4 == len(records) else 1
     block = block_days * cycles_per_day
     ch = channels if channels is not None else CHANNELS
     for s in seeds:
-        ga, gb = f"{a.lower()}_s{s}", f"{b.lower()}_s{s}"
-        if ga not in records[0]["sse_n"] or gb not in records[0]["sse_n"]:
-            continue
+        ga, gb = name_of[a][s], name_of[b][s]
         sa, da_, _ = per_cycle_mse(records, ga, istd); sb, db, _ = per_cycle_mse(records, gb, istd)
         Ra, Rb = rmse(sa, da_, istd), rmse(sb, db, istd)
         cols = [CHANNELS.index(c) for c in ch]
@@ -165,7 +165,7 @@ def contrast(records, a, b, istd, w, block_days, channels=None):
     # seed-mean bootstrap: average the per-cycle normalised MSE gains over available seeds, then bootstrap
     se_a = []; se_b = []; den = None
     for s in per_seed:
-        ga, gb = f"{a.lower()}_s{s}", f"{b.lower()}_s{s}"
+        ga, gb = name_of[a][s], name_of[b][s]
         sa, da_, _ = per_cycle_mse(records, ga, istd); sb, db, _ = per_cycle_mse(records, gb, istd)
         se_a.append(sa); se_b.append(sb); den = da_
     se_a = np.mean(se_a, 0); se_b = np.mean(se_b, 0)                 # seed-mean per-cycle SSE (same den for all groups)
@@ -189,7 +189,7 @@ def strata_tables(records, istd):
     for g in groups:
         ds = np.array([r["dist_sse"][g] for r in records]).sum(0)
         for b in range(ds.shape[0]):
-            r_ = np.sqrt(ds[b] / np.maximum(dd[b], 1e-12)) * istd
+            r_ = np.sqrt(ds[b] / np.maximum(dd[b], 1e-12))            # dist_sse is physical squared error (no istd)
             rows.append({"group": g, "stratum": f"dist {dist_bins[b]:.0f}-{dist_bins[b+1]:.0f} km", "area_weight": float(dd[b].mean()), **{c: float(r_[i]) for i, c in enumerate(CHANNELS)}})
     out = pd.DataFrame(rows)
     if "dens_den" in records[0]:
@@ -197,7 +197,7 @@ def strata_tables(records, istd):
         for g in groups:
             xs = np.array([r["dens_sse"][g] for r in records]).sum(0)
             for b in range(xs.shape[0]):
-                r_ = np.sqrt(xs[b] / np.maximum(dn[b], 1e-12)) * np.array([istd[CHANNELS.index(c)] for c in P1_CHANNELS])
+                r_ = np.sqrt(xs[b] / np.maximum(dn[b], 1e-12))           # dens_sse is physical squared error
                 dens_rows.append({"group": g, "stratum": f"tokens<1000km {bins[b]:.0f}-{bins[b+1]:.0f}", **{c: float(r_[j]) for j, c in enumerate(P1_CHANNELS)}})
         out = pd.concat([out, pd.DataFrame(dens_rows)], ignore_index=True)
     return out

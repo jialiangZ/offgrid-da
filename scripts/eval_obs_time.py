@@ -254,7 +254,9 @@ def main():
                             for b in range(nn):
                                 dens_den[b, j] = float(cosw[didx == b].sum())
                         rec["dens_den"] = dens_den.tolist(); rec["dens_bins"] = list(DENS_BINS); rec["n_obs_valid_L6"] = int(views["l6"][0]["mask"].sum())
-                        hm = views["l6"][1]["mask"]; rec["hist_len"] = {"frac_ge2": float((hm.sum(-1) >= 2).float().mean()), "frac_ge4": float((hm.sum(-1) >= 4).float().mean()), "mean_slots": float(hm.sum(-1).float().mean())}
+                    if "l6" in views and "hist_len" not in rec:                      # FULL H6 history length per cycle (from the cache, not the L6-visible mask)
+                        hm_full = ds.cache_sample(valid)["H6"]["history_mask"]
+                        rec["hist_len"] = {"frac_ge2": float((hm_full.sum(-1) >= 2).float().mean()), "frac_ge4": float((hm_full.sum(-1) >= 4).float().mean()), "mean_slots": float(hm_full.sum(-1).float().mean())}
                 h = heldout_t2m(sample); hlat, hlon = np.array(h["lat"]), np.array(h["lon"])
                 if "heldout_t2m" not in rec:
                     norm = json.loads((lib.AIFS_EXP / "normalization.json").read_text()); mean_t = np.array(norm["input_mean"])
