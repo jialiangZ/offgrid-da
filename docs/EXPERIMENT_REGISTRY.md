@@ -523,6 +523,8 @@
 **产物**：`outputs/step8_5_scaling_da12/{audit,profile,runs,evaluation,summary,selection.json,queue_status.json}`；
 日志 `logs/`。本轮到 Step 8.5 结束，不启动 Step 9。
 
+**2026-12-14 补记（Tiny 完成）**：用户授权恢复"仅 Tiny"（新增 `--phase tiny`，避免 `start all/main` 误启 Small/Base/D）。Tiny 四臂两种子完成：NC30 0.811526 / T2M 0.374796 K，DA30 0.808628 / 0.373393 K（10 ep：NC10 0.817142 / 0.377722，DA10 0.813989 / 0.375962）；30 epoch 曲线近平台（末 3 轮 −0.02～−0.06%）。两种子统一评估（2021 全 1,460 周期按相位、2022 00Z，7 日块 bootstrap）回答了本阶段的"训练不足"问题：延长训练的收益（NC30−NC10 ≈ −0.00293 K T2M）与观测收益同量级（DA10−NC10 ≈ −0.00176 K），且**延长后 DA 的额外收益在地面收缩 15～25%（T2M G30 0.00140 K）、高空不收缩**；留出站口径 ΔG 两年方向相反。Small/Base/D 阶段未训练，"三档谁最好"仍待定。全部数字见结果报告 §7.3–7.4 与 `outputs/obs_time_pilot/summary/`。
+
 ## 阶段 7：多源观测与时间窗口（obs_time_pilot，2026-12-13，Phase A–C）
 
 **动机**：Step 8.5 §7.1b 显示 NC 延长训练的收益遍及 82 通道，需先分清"训练收益"与"信息收益"；同时现有 DA 只读 (t−60 min, t] 的 METAR 最新值，没有任何历史观测与高空观测。计划（`docs/offgrid-da_Multisource_Temporal_Plan.md`）要求先做数据审计与真实小样本，再决定是否为 M1/L6/H6 与探空臂做匹配重训。本轮只到 Phase C：审计、统一基线表、小样本、代码、测试、资源测量与本地提交；D–E 不启动，Step 8.5 保持暂停。

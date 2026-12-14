@@ -103,8 +103,13 @@ def load_model(name, d, which, arm, scale, seed, wide, device):
         if cfg_path.exists():
             (d / "config.json").write_text(cfg_path.read_text())      # materialise for the generic loader
     if (d / "config.json").exists() and json.loads((d / "config.json").read_text()).get("arm") in olib.ARMS:
-        from eval_step8_5_scaling import load_group_model as lg
-        return lg(d, which, arm, scale, seed, wide, device)[0], arm
+        ck = torch.load(d / f"{which}.pt", map_location="cpu", weights_only=False)
+        if ck["signature"]["kind"] != arm:
+            raise ValueError("checkpoint arm mismatch")
+        qc = json.loads((d / "config.json").read_text())["model"]["query_chunk"]
+        m = olib.make_model(arm, seed, query_chunk=qc).to(device)
+        m.load_state_dict(ck["model"], strict=True); m.eval()
+        return m, arm
     from eval_step8_5_scaling import load_group_model as lg
     m, a, info = lg(d, which, arm, scale, seed, wide, device)
     return m, a
@@ -147,17 +152,11 @@ class ObsTimeTestDataset:
         return obs, hist, s["funnel"]
 
 
-def to_batch_obs(obs):
-    """obs dict [N] -> batched OBSERVATION_KEYS tensors [1, N]."""
-    out = {}
-    out["obs_values_normalized"] = obs["values_normalized"][None]
-    out["obs_locations"] = obs["locations"][None]
-    out["obs_time_offsets"] = obs["time_offsets"][None]
-    out["obs_variables"] = obs["variables"][None]
-    out["obs_sources"] = obs["sources"][None]
-    out["obs_quality"] = obs["quality"][None]
-    out["observation_mask"] = obs["mask"][None]
-    return out
+def to_batch_obs(obs, device=None):
+    """obs dict [N] -> batched OBSERVATION_KEYS tensors [1, N] (optionally moved to ``device``)."""
+    mv = (lambda t: t[None]) if device is None else (lambda t: t[None].to(device))
+    return {"obs_values_normalized": mv(obs["values_normalized"]), "obs_locations": mv(obs["locations"]), "obs_time_offsets": mv(obs["time_offsets"]),
+            "obs_variables": mv(obs["variables"]), "obs_sources": mv(obs["sources"]), "obs_quality": mv(obs["quality"]), "observation_mask": mv(obs["mask"])}
 
 
 def main():
@@ -271,12 +270,12 @@ def main():
                         f = x
                     elif manifest[g]["kind"] == "obs_time":
                         o, hh, _ = views[g.rsplit("_", 1)[0]]
-                        f = models[g](x, to_batch_obs(o), {kk: v[None].to(device) for kk, v in hh.items()})["analysis"]
+                        f = models[g](x, to_batch_obs(o, device), {kk: v[None].to(device) for kk, v in hh.items()})["analysis"]
                     elif manifest[g]["kind"].startswith("obs_time_diag:"):
                         o, hh, _ = views["h6"]
                         gen = torch.Generator(device="cpu").manual_seed(int(valid.strftime("%Y%m%d%H")) + 7919 * manifest[g]["seed"])
                         hd, affected = apply_diagnostic(hh, manifest[g]["diagnostic"], gen)
-                        f = models[g](x, to_batch_obs(o), {kk: v[None].to(device) for kk, v in hd.items()})["analysis"]
+                        f = models[g](x, to_batch_obs(o, device), {kk: v[None].to(device) for kk, v in hd.items()})["analysis"]
                         rec.setdefault("diag_affected_fraction", {})[g] = affected
                     else:
                         f = models[g](x, lib.prepare_batch_obs(manifest[g]["arm"], prod))["analysis"]
