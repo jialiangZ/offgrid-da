@@ -5,10 +5,12 @@ Background-Aware Off-Grid Observation Assimilation with WeatherBench 2
 
 Residual single-cycle DA: `analysis = background + Δθ(background, off-grid observations)`.
 
-## Status (2026-12-13 更新；原为 2026-12-12 快照)
+## Status (2026-12-16 更新；原为 2026-12-12 快照)
 
-- 🔬 **多源观测与时间窗口 pilot（obs_time_pilot，Phase A–C 完成，2026-12-13，无训练）**：统一基线表证实 NC 30 epoch 的收益遍及 82 通道，且在 2021-00Z 子集 T2M 已超历史 DA（0.347165 vs 0.347864）；METAR 逐小时历史支持 1–24 h 窗口（W=6 最新对 +9%，延迟 p50 7 min）；NNJA adpupa 探空带可验证到报时间但严格组每周期仅 6–24 条廓线；L6/H6/探空模块与五臂冒烟通过（Tiny H6R 单步 +15.5%）。D 阶段重训待立项。见 `docs/experiment_logs/2026-12-13_obs_time_pilot_多源观测与时间窗口_审计与实现记录.md`。
-- ⏸ **Step 8.5 已暂停（2026-12-13 16:06，用户指令）**：Tiny NC s42 30 epoch 完成（2021 T2M 0.374729），Tiny DA s42 停在 26/30 可续跑；恢复命令见结果报告 §6。
+- ✅ **obs_time_pilot Phase D-METAR 完成（2026-12-16）**：M1（1 h）/ L6（6 h 最新）/ H6（6 h 逐小时序列）× Tiny × 两种子匹配重训。2021 score 0.808836 → 0.806665 → 0.805628；T2M G_coverage +0.0033 K、G_history +0.0016 K、G_total +0.0049 K（≈ DA−NC 边际的 3.5 倍）；历史收益由温度序列承载而非风（预注册假设被否定）；高空 Z/T 有间接改善。METAR 逐小时数据 2018–2022 补齐并建新缓存；历史探空审计与 AIFS 写回检查并行完成。见 `docs/experiment_logs/2026-12-16_obs_time_pilot_PhaseD-METAR_结果报告.md`。
+- ✅ **Step 8.5 Tiny 四臂完成（2026-12-14）**：NC30 0.811526 / DA30 0.808628（两种子，2021）；延长训练使 DA 相对 NC 的地面边际收益收缩 15–25%、高空不收缩；Small/Base/D 未启动。见 Step 8.5 结果报告 §7.3–7.4。
+
+- 🔬 **多源观测与时间窗口 pilot（obs_time_pilot，Phase A–C 审计，2026-12-13）**：统一基线表证实 NC 30 epoch 的收益遍及 82 通道，且在 2021-00Z 子集 T2M 已超历史 DA（0.347165 vs 0.347864）；METAR 逐小时历史支持 1–24 h 窗口（W=6 最新对 +9%，延迟 p50 7 min）；NNJA adpupa 探空带可验证到报时间但严格组每周期仅 6–24 条廓线；L6/H6/探空模块与五臂冒烟通过（Tiny H6R 单步 +15.5%）。D 阶段重训待立项。见 `docs/experiment_logs/2026-12-13_obs_time_pilot_多源观测与时间窗口_审计与实现记录.md`。
 
 - ✅ **留在 1.5°，数据重备完成并通过验收（2026-12-12 21:24）**：用户决定后续实验继续在 1.5°（res025 另立一线、暂不启动），
   先备齐数据、**不启动训练**（下一个实验待用户决定）。`scripts/prepare_data_1p5.sh`（systemd 用户服务）重备了六项：

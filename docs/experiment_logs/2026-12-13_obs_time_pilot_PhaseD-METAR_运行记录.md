@@ -3,7 +3,7 @@
 | 项 | 值 |
 |---|---|
 | 实验 ID | `obs_time_pilot`（Phase D-METAR）；并行完成 `step8_5_scaling_da12` Tiny 四臂 |
-| 日期 | 运行 **2026-12-13 18:20 启动**（本机）；本记录首稿 2026-12-13 20:15（已启动 / 部分结果），训练完成后更新为最终结果 |
+| 日期 | 运行 **2026-12-13 18:20 启动 → 2026-12-16 03:38 全部完成**；本记录 2026-12-13 20:15 首稿、12-14 10:40 与 12-15 02:00 更新；最终结果见 [`2026-12-16_obs_time_pilot_PhaseD-METAR_结果报告.md`](2026-12-16_obs_time_pilot_PhaseD-METAR_结果报告.md) |
 | 代码基线 | `2af6476`（含 `edc1c05` pilot）；预注册协议 + 训练代码提交 **`d4774ea`**（正式训练前）；本记录随结果提交 |
 | 预注册 | [`2026-12-13_obs_time_pilot_M1L6H6_预注册协议.md`](2026-12-13_obs_time_pilot_M1L6H6_预注册协议.md) |
 | 设备 / GPU | GPU 2：Step 8.5 Tiny 队列（`--phase tiny`）；GPU 3：obs_time 队列。GPU 0 由其他用户使用，GPU 1 未用（按"最多 2 张"） |
@@ -13,7 +13,7 @@
 | 指标与单位 | 82 通道物理 RMSE（实际 input_std）、loss 加权 score、近地面风矢量 RMSE（m/s）、留出站实测 T2M（K）；G10/G30/ΔG、G_coverage/G_history/G_total |
 | DA 标注 | 背景 AIFS-single-1.1 6 h、ERA5 1.5° 参考；NC 不读观测，DA/M1/L6/H6 读当次 METAR（可见性 t−W < t_obs ≤ t，t_recv ≤ t+30 min）；单周期；评估分析场；AIFS +6 h 写回检查为单次起报 |
 | 证据路径 | `outputs/obs_time_pilot/{metar_fetch,metar_cache,runs,logs,evaluation,summary,radiosonde,aifs_writeback,baseline_audit}/`；`outputs/step8_5_scaling_da12/runs/tiny/` |
-| 状态 | 见 §2（训练进行中） |
+| 状态 | ✅ 已完成评估（6/6 臂；两种子统一评估、H6 诊断、分层、bootstrap 见结果报告） |
 
 ---
 
@@ -155,3 +155,9 @@ score：M1 0.925830 / L6 0.924070 / H6 0.923364；风矢量 RMSE 0.57929 / 0.578
 2. **风场并不比温度更依赖历史**：G_history 的相对增益 T2M 0.47% > MSLP 0.27% > U10 0.11% > V10 0.07%；推理诊断中去掉温度历史使 T2M 变差 5.9%、U10 变差 2.1%，而去掉风历史只使 U10 变差 0.1%——H6 模型的历史依赖几乎全部由温度（T2M/Td）序列承载，与线性代理的预期相反。
 3. 历史改善了未直接观测的高空变量：G_history 对 Z 全层 0.2–0.5%、T@850 0.12%、T@500 0.05%、q@1000 0.5%（CI 不含零）；u/v 高空风 ≤0.05%。
 4. 顺序敏感：Shuffle 使 T2M 变差 3.4%（Latest 变差 5.3%）→ 时间顺序本身携带信息，但注意这些是训练后模型的依赖性诊断，不等于匹配重训的收益（G_history 0.47%）。
+
+## 6. 完成记录（2026-12-16 补记）
+
+- 6 次训练全部完成（m1 s43 12-15 13:4x、l6 s43 12-15 13:49、h6 s43 12-16 03:38），检查全过；两个 obs_time 队列与 Step 8.5 队列均已正常退出（"no runnable arms left"）。
+- 最终评估 2021-12-16 15:59–16:49 在 GPU 3 完成（23 组：背景 + NC10/DA10/NC30/DA30 × 两种子 + M1/L6/H6 × 两种子 + H6 四项推理诊断 × 两种子）；会话服务重启中断了汇总链，17:10 手动补跑 `audit-baseline` / `summarize_obs_time.py` / `figures_obs_time.py` / `report_obs_time_final.py`，无数据损失（逐周期文件按 sample_id 续算）。
+- 结果、图表、配置与提交见结果报告。
