@@ -1,6 +1,6 @@
 # docs 索引
 
-更新：2026-12-02（原 2026-11-10）。命名规范：**实验文档与其 outputs 目录同名**（`single_da_NN_*` /
+更新：2026-12-16（原 2026-11-10）。命名规范：**实验文档与其 outputs 目录同名**（`single_da_NN_*` /
 `cycling_NN_*` 系列，2026-11-03 起）；**主题文档 UPPER_SNAKE**；历史对照映射见
 `renames.json`（outputs 目录）与各文档头部的历史口径注记。
 **2026-12-02 起**：人工撰写的实验日志、最终/汇总报告、复核记录统一归档在 `experiment_logs/`，按日期倒序浏览见 `experiment_logs/README.md`。
@@ -10,6 +10,7 @@
 | 想知道… | 看这里 |
 |---|---|
 | **某天/某个实验做了什么、状态如何、证据在哪** | `experiment_logs/README.md`（按日期倒序的唯一入口）|
+| H6 新增观测选择（待执行，首轮 A–B 数据审计与候选筛选） | [OBSERVATION_SELECTION_PLAN.md](OBSERVATION_SELECTION_PLAN.md) |
 | 时间窗口 / 历史 METAR（M1/L6/H6）的正式结果与下一步 | `experiment_logs/2026-12-16_obs_time_pilot_PhaseD-METAR_结果报告.md`（预注册 `2026-12-13_obs_time_pilot_M1L6H6_预注册协议.md`） |
 | 多源观测（METAR 逐小时历史、探空）与时间窗口的数据审计、小样本实现与下一步 | `experiment_logs/2026-12-13_obs_time_pilot_多源观测与时间窗口_审计与实现记录.md`（计划 `offgrid-da_Multisource_Temporal_Plan.md`；汇总 `outputs/obs_time_pilot/summary/summary.md`） |
 | 合成观测诊断的最终结论是什么 | `experiment_logs/2026-11-18_合成观测诊断Round1_最终报告.md` |
