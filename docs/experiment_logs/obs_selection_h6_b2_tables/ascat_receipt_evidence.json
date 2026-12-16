@@ -1,0 +1,59 @@
+{
+  "generated": "2026-12-16T23:56:36",
+  "git_head": "e2ef36b930013c178703dd1c35ba0d2c6c577199",
+  "cycle": "2021-01-15T00",
+  "aircar": {
+    "n": 99819,
+    "receipt_minus_cycle_h_p50_p95_max": [
+      -0.2,
+      3.07,
+      3.92
+    ],
+    "obs_minus_cycle_h_min_max": [
+      -3.25,
+      3.27
+    ],
+    "frac_received_within_t30": 0.6217553772327914
+  },
+  "aircft": {
+    "n": 20097,
+    "receipt_minus_cycle_h_p50_p95_max": [
+      0.13,
+      3.17,
+      5.75
+    ],
+    "obs_minus_cycle_h_min_max": [
+      -3.25,
+      3.27
+    ],
+    "frac_received_within_t30": 0.566004876349704
+  },
+  "satwnd": {
+    "n": 690874,
+    "receipt_minus_cycle_h_p50_p95_max": [
+      0.77,
+      3.07,
+      3.6
+    ],
+    "obs_minus_cycle_h_min_max": [
+      -3.0,
+      2.75
+    ],
+    "frac_received_within_t30": 0.454118985516896
+  },
+  "ascatw": {
+    "n": 236882,
+    "receipt_field_present": false,
+    "obs_minus_cycle_h_min_max": [
+      -3.0,
+      3.0
+    ],
+    "obs_age_h_bins_0_1_2_3": [
+      44913,
+      51048,
+      54363,
+      15
+    ]
+  },
+  "conclusion": "ascatw BUFR carries no receipt time and no NNJA/NNJA-AI product for 2018–2022 provides one (NNJA prepbufr subset has no ASCAT; NNJA-AI v2 ASCATW parquet exists only from 2025-07 and has DHR but no RCT). The cycle file is the GDAS dump (earth2studio documents the GDAS dump as posted ≈6 h after the cycle vs ≈3 h for the GFS early dump), consistent with receipt times up to t+5.8 h in the same file; therefore the file name/upload time is NOT an availability bound. With the t+30 min rule the strict group is unprovable → retrospective only; the earliest defensible use is the next cycle with a 12 h window."
+}

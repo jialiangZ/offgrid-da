@@ -5,8 +5,9 @@ Background-Aware Off-Grid Observation Assimilation with WeatherBench 2
 
 Residual single-cycle DA: `analysis = background + Δθ(background, off-grid observations)`.
 
-## Status (2026-12-16 更新；原为 2026-12-12 快照)
+## Status (2026-12-17 更新；原为 2026-12-12 快照)
 
+- ✅ **obs_selection_h6 B2 补充筛选完成（2026-12-17）**：按计划 e2ef36b §B2 复核飞机资料并补齐 S1/S2/S5/S6/S3 调查。**S4 Aircraft 通过 B2.4 门槛**（时刻/许可可核实、去重与高度核验、四季 36 个独立验证日期、风矢量相对 meta 全年改善 u +1.42% / v +1.65% 且四季同向；固定 250 hPa 网格有覆盖格点 +1.0%；温度给定风后 +0.6%）→ 推荐进入 Phase C（6 次训练 ≈ 100 GPU·h，未启动）；单流独立代理显示 ACARS 单独已给出几乎全部增益（合并无显著增量），默认 ACARS 单流、AMDAR 低成本备选。S1 浮标（漂流浮标风 +0.7–0.9%）与 S2 SYNOP 新站（T2M +1.2%，新增 7.6k 站/周期）列为第 2/3 顺位条件入围；S5 仍无接收时刻证据（仅回顾）；S6 的 NNJA-AI 低成本 Parquet 不覆盖 2018–2022（待定）；S3/S3q 逐层时间不可证。B2 新增下载 2.74 GiB / 4 GiB（独立账本，首轮只读）。无训练/无 AIFS 起报；9 项新测试。见 `docs/experiment_logs/2026-12-17_obs_selection_h6_B2_复核报告.md`。
 - ✅ **obs_selection_h6 Phase A–B 首轮完成（2026-12-16）**：按研究端计划 `docs/OBSERVATION_SELECTION_PLAN.md`（e888f20）审计四类新增观测并冻结名单。NNJA 清单 2018–2022（仅列表）+ 真实小样本解码（新增下载 2,042.8 MiB / 2 GiB）。结论：**S4 Aircraft 入围**（逐报接收时刻可验证、公开、五年原始 106 GiB；代理风 +1.0–2.6%）；S3q 探空湿度零新增下载、随 S3 条件入围（q@700 代理 +6.3%，严格组每周期 3–16 条）；**S5 ASCAT 原始 BUFR 无接收时刻→仅回顾组**（300 km 覆盖 84–87% 为 H6 未覆盖海洋，探索候选）；**S6 AMV 可用性/最后影像可验证、覆盖最广（新增面积 42%）但五年原始 1.75 TiB + 解码 1,715 CPU·h → 待定**；V 类（V2/V3/V4 ≤0.45%）空缺。`ascatt` 为土壤湿度产品、`amv/merged` 仅到 2019、NNJA prepbufr 仅含飞机+GOES 子集。无训练/无 AIFS 起报；13 项新测试、全套 199 过。见 `docs/experiment_logs/2026-12-16_obs_selection_h6_PhaseAB_审计与筛选报告.md`。
 - ✅ **obs_time_pilot Phase D-METAR 完成（2026-12-16）**：M1（1 h）/ L6（6 h 最新）/ H6（6 h 逐小时序列）× Tiny × 两种子匹配重训。2021 score 0.808836 → 0.806665 → 0.805628；T2M G_coverage +0.0033 K、G_history +0.0016 K、G_total +0.0049 K（≈ DA−NC 边际的 3.5 倍）；历史收益由温度序列承载而非风（预注册假设被否定）；高空 Z/T 有间接改善。METAR 逐小时数据 2018–2022 补齐并建新缓存；历史探空审计与 AIFS 写回检查并行完成。见 `docs/experiment_logs/2026-12-16_obs_time_pilot_PhaseD-METAR_结果报告.md`。
 - ✅ **Step 8.5 Tiny 四臂完成（2026-12-14）**：NC30 0.811526 / DA30 0.808628（两种子，2021）；延长训练使 DA 相对 NC 的地面边际收益收缩 15–25%、高空不收缩；Small/Base/D 未启动。见 Step 8.5 结果报告 §7.3–7.4。

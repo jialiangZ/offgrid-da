@@ -1,0 +1,40 @@
+{
+  "generated": "2026-12-16T23:45:00",
+  "kind": "surface",
+  "files": [
+    {
+      "file": "gdas.20210115.t00z.sfcshp.bufr_d.nr",
+      "bytes": 5992688,
+      "sha256": "42158e356ac626418cd381bc3c3d20f8033b1a70e4e208219402e751394aebdc",
+      "data_messages": 16051,
+      "subsets": 28715,
+      "decode_seconds": 32.12,
+      "n_distinct_sequences": 287,
+      "other_descriptors": {
+        "4002:MNTH     MONTH": 45430,
+        "4003:DAYS     DAY": 45430,
+        "4004:HOUR     HOUR": 45430,
+        "4005:MINU     MINUTE": 45430,
+        "35195:SEQNUM   CHANNEL SEQUENCE NUMBER": 28790,
+        "4200:RCYR     YEAR   - TIME OF RECEIPT": 28790,
+        "4201:RCMO     MONTH  - TIME OF RECEIPT": 28790,
+        "4202:RCDY     DAY    - TIME OF RECEIPT": 28790,
+        "4203:RCHR     HOUR   - TIME OF RECEIPT": 28790,
+        "4204:RCMI     MINUTE - TIME OF RECEIPT": 28790,
+        "63000:BYTCNT": 28715,
+        "8021:TSIG     TIME SIGNIFICANCE": 25275,
+        "7033:HSAWS    Height of sensor abovewater surface": 19857,
+        "4001:YEAR     YEAR": 16715,
+        "22038:TERC     TIDAL ELEV WITH RESPECT TO CHART": 16385,
+        "22040:TIDER    METEOROLOGICAL RESIDUAL TIDAL ELEVATION": 16385,
+        "5001:CLATH    LATITUDE (HIGH ACCURACY)": 15414,
+        "6001:CLONH    LONGITUDE (HIGH ACCURACY)": 15414,
+        "2149:BUYT     BUOY TYPE": 15414,
+        "1087:WMOP     WMO marine observing platform extended identifier": 15044
+      }
+    }
+  ],
+  "rows": 28715,
+  "levels": 0,
+  "decode_seconds": 32.12
+}

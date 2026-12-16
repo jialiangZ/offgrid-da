@@ -1,0 +1,12 @@
+stream,candidate,raw_5y_GiB,decoded_parquet_5y_GiB,cpu_decode_h_5y,compact_cache_64B_GiB,compact_cache_76B_GiB,download_h,source,decode_note
+S3q_adpupa,S3q,6.08,1.59,3.9,0.0,0.0,1.5,round-1 inventory/budget,
+S4_aircar,S4,76.88,9.6,37.1,16.8,19.94,19.1,round-1 inventory/budget,
+S4_aircft,S4,28.95,3.18,10.0,4.14,4.91,7.2,round-1 inventory/budget,
+S4_acftprof,S4,89.75,24.18,70.0,,,22.3,round-1 inventory/budget,
+S5_ascatw,S5,47.82,23.2,44.4,57.33,68.08,11.9,round-1 inventory/budget,
+S5_ascatt,S5,223.42,12.84,475.0,,,55.6,round-1 inventory/budget,
+S6_satwnd,S6,1747.55,197.66,1714.9,159.42,189.31,435.1,round-1 inventory/budget,
+S6_merged,S6,191.33,,,,,47.6,round-1 inventory/budget,
+prepbufr,shared,528.24,80.56,765.7,,,131.5,round-1 inventory/budget,
+S1_sfcshp,S1,39.666587091982365,1.6694548403630491,45.52765395664564,,,9.402450273655079,B2 inventory (listing) + decode timing,single-process estimate 46 h from 4.0 s/MiB (2021 sample); B2 parallel decode 4.6 s/MiB per file under 6 processes
+S2_adpsfc,S2,106.59669011086226,10.963441034809488,191.41996309862307,,,25.26736358183402,B2 inventory (listing) + decode timing,single-process estimate 191 h from 6.3 s/MiB (2021 sample); B2 parallel decode 6.2 s/MiB per file under 6 processes

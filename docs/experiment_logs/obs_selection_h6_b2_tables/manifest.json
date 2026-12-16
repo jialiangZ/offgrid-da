@@ -1,0 +1,62 @@
+{
+  "generated": "2026-12-17T03:53:16",
+  "git_head": "e2ef36b930013c178703dd1c35ba0d2c6c577199",
+  "git_dirty": true,
+  "plan_head": "e2ef36b930013c178703dd1c35ba0d2c6c577199",
+  "experiment_id": "obs_selection_h6 (B2)",
+  "b2_download": {
+    "budget_bytes": 4294967296,
+    "used_bytes": 2873606059,
+    "n_objects": 343,
+    "reused_hardlinks": 14
+  },
+  "cumulative_with_round1_bytes": 5015646763,
+  "decision": {
+    "S4_pass_B24_gate": true,
+    "wind_u_vs_meta_pct": 1.4180203657985446,
+    "wind_v_vs_meta_pct": 1.646594110997257,
+    "seasons_same_direction_u_v": [
+      4,
+      4
+    ],
+    "grid250_covered_wind_vs_meta_pct": [
+      1.0082084267921898,
+      1.0170352222752865
+    ],
+    "grid250_global_wind_vs_meta_pct": [
+      -0.13567056260237464,
+      -0.6247152680070256
+    ],
+    "validation_dates": 36,
+    "qc_cross_stream_pairs_median": 69.5
+  },
+  "tables": [
+    "b2/aircraft_cross_stream_sensitivity.csv",
+    "b2/aircraft_qc.csv",
+    "b2/cost.csv",
+    "b2/coverage_s1.csv",
+    "b2/coverage_s2.csv",
+    "b2/download_plan_log.csv",
+    "b2/proxy_by_date.csv",
+    "b2/proxy_by_date_detail.csv",
+    "b2/proxy_single_stream.csv",
+    "b2/proxy_surface.csv",
+    "b2/proxy_surface_by_date.csv",
+    "b2/satwnd_thinning.csv",
+    "b2/source_inventory_b2_streams.csv",
+    "b2/source_inventory_b2_streams_monthly.csv",
+    "b2/thinning.csv",
+    "b2/aircraft_units.json",
+    "b2/ascat_receipt_evidence.json",
+    "b2/download_ledger.json",
+    "b2/manifest.json",
+    "b2/nnja_inventory_b2_streams.json",
+    "b2/proxy_aircraft_manifest.json",
+    "b2/s3_time_evidence.json",
+    "b2/sample_manifest.json",
+    "b2/satwnd_thinning.json",
+    "b2/smoke_merged_branch.json",
+    "b2/surface_fields.json",
+    "outputs/obs_selection_h6/b2/shortlist.md"
+  ]
+}

@@ -1,0 +1,339 @@
+priority,stream,valid,bytes,seconds,note
+1,S4_aircar,2020-01-05T00:00:00,16439608,4.4,validation month_idx=0 day_idx=0 season=DJF
+1,S4_aircft,2020-01-05T00:00:00,5324872,3.3,validation month_idx=0 day_idx=0 season=DJF
+1,S4_aircar,2020-01-15T06:00:00,8716848,3.6,validation month_idx=0 day_idx=1 season=DJF
+1,S4_aircft,2020-01-15T06:00:00,5931608,4.1,validation month_idx=0 day_idx=1 season=DJF
+1,S4_aircar,2020-01-25T12:00:00,7609432,3.9,validation month_idx=0 day_idx=2 season=DJF
+1,S4_aircft,2020-01-25T12:00:00,6713392,3.6,validation month_idx=0 day_idx=2 season=DJF
+1,S4_aircar,2020-02-05T06:00:00,8485904,3.7,validation month_idx=1 day_idx=0 season=DJF
+1,S4_aircft,2020-02-05T06:00:00,5554384,3.3,validation month_idx=1 day_idx=0 season=DJF
+1,S4_aircar,2020-02-15T12:00:00,7782312,3.7,validation month_idx=1 day_idx=1 season=DJF
+1,S4_aircft,2020-02-15T12:00:00,6264688,3.4,validation month_idx=1 day_idx=1 season=DJF
+1,S4_aircar,2020-02-25T18:00:00,18872856,4.4,validation month_idx=1 day_idx=2 season=DJF
+1,S4_aircft,2020-02-25T18:00:00,5482744,3.6,validation month_idx=1 day_idx=2 season=DJF
+1,S4_aircar,2020-03-05T12:00:00,10130936,3.6,validation month_idx=2 day_idx=0 season=MAM
+1,S4_aircft,2020-03-05T12:00:00,6060152,3.3,validation month_idx=2 day_idx=0 season=MAM
+1,S4_aircar,2020-03-15T18:00:00,17464104,4.5,validation month_idx=2 day_idx=1 season=MAM
+1,S4_aircft,2020-03-15T18:00:00,5237880,3.4,validation month_idx=2 day_idx=1 season=MAM
+1,S4_aircar,2020-03-25T00:00:00,13307728,4.2,validation month_idx=2 day_idx=2 season=MAM
+1,S4_aircft,2020-03-25T00:00:00,1871864,3.1,validation month_idx=2 day_idx=2 season=MAM
+1,S4_aircar,2020-04-05T18:00:00,7099400,3.9,validation month_idx=3 day_idx=0 season=MAM
+1,S4_aircft,2020-04-05T18:00:00,787128,2.6,validation month_idx=3 day_idx=0 season=MAM
+1,S4_aircar,2020-04-15T00:00:00,5680376,0.0,validation month_idx=3 day_idx=1 season=MAM
+1,S4_aircft,2020-04-15T00:00:00,876744,0.0,validation month_idx=3 day_idx=1 season=MAM
+1,S4_aircar,2020-04-25T06:00:00,1798808,3.1,validation month_idx=3 day_idx=2 season=MAM
+1,S4_aircft,2020-04-25T06:00:00,1076552,2.9,validation month_idx=3 day_idx=2 season=MAM
+1,S4_aircar,2020-05-05T00:00:00,5276056,3.4,validation month_idx=4 day_idx=0 season=MAM
+1,S4_aircft,2020-05-05T00:00:00,965144,2.9,validation month_idx=4 day_idx=0 season=MAM
+1,S4_aircar,2020-05-15T06:00:00,2770192,3.2,validation month_idx=4 day_idx=1 season=MAM
+1,S4_aircft,2020-05-15T06:00:00,1233320,2.9,validation month_idx=4 day_idx=1 season=MAM
+1,S4_aircar,2020-05-25T12:00:00,2240016,3.1,validation month_idx=4 day_idx=2 season=MAM
+1,S4_aircft,2020-05-25T12:00:00,1327712,2.8,validation month_idx=4 day_idx=2 season=MAM
+1,S4_aircar,2020-06-05T06:00:00,2923888,3.0,validation month_idx=5 day_idx=0 season=JJA
+1,S4_aircft,2020-06-05T06:00:00,1678408,3.2,validation month_idx=5 day_idx=0 season=JJA
+1,S4_aircar,2020-06-15T12:00:00,3355104,3.4,validation month_idx=5 day_idx=1 season=JJA
+1,S4_aircft,2020-06-15T12:00:00,1838640,3.1,validation month_idx=5 day_idx=1 season=JJA
+1,S4_aircar,2020-06-25T18:00:00,7971504,3.9,validation month_idx=5 day_idx=2 season=JJA
+1,S4_aircft,2020-06-25T18:00:00,1378992,3.1,validation month_idx=5 day_idx=2 season=JJA
+1,S4_aircar,2020-07-05T12:00:00,3808728,3.5,validation month_idx=6 day_idx=0 season=JJA
+1,S4_aircft,2020-07-05T12:00:00,2416224,3.1,validation month_idx=6 day_idx=0 season=JJA
+1,S4_aircar,2020-07-15T18:00:00,9036096,3.7,validation month_idx=6 day_idx=1 season=JJA
+1,S4_aircft,2020-07-15T18:00:00,1970432,3.1,validation month_idx=6 day_idx=1 season=JJA
+1,S4_aircar,2020-07-25T00:00:00,7921720,3.6,validation month_idx=6 day_idx=2 season=JJA
+1,S4_aircft,2020-07-25T00:00:00,1803560,3.1,validation month_idx=6 day_idx=2 season=JJA
+1,S4_aircar,2020-08-05T18:00:00,9085000,3.8,validation month_idx=7 day_idx=0 season=JJA
+1,S4_aircft,2020-08-05T18:00:00,2373464,3.1,validation month_idx=7 day_idx=0 season=JJA
+1,S4_aircar,2020-08-15T00:00:00,8144344,3.7,validation month_idx=7 day_idx=1 season=JJA
+1,S4_aircft,2020-08-15T00:00:00,1876648,3.1,validation month_idx=7 day_idx=1 season=JJA
+1,S4_aircar,2020-08-25T06:00:00,4316440,3.3,validation month_idx=7 day_idx=2 season=JJA
+1,S4_aircft,2020-08-25T06:00:00,2698952,3.2,validation month_idx=7 day_idx=2 season=JJA
+1,S4_aircar,2020-09-05T00:00:00,10511952,3.9,validation month_idx=8 day_idx=0 season=SON
+1,S4_aircft,2020-09-05T00:00:00,2001656,3.1,validation month_idx=8 day_idx=0 season=SON
+1,S4_aircar,2020-09-15T06:00:00,3899360,3.4,validation month_idx=8 day_idx=1 season=SON
+1,S4_aircft,2020-09-15T06:00:00,2565544,3.1,validation month_idx=8 day_idx=1 season=SON
+1,S4_aircar,2020-09-25T12:00:00,6452216,3.4,validation month_idx=8 day_idx=2 season=SON
+1,S4_aircft,2020-09-25T12:00:00,3637128,3.3,validation month_idx=8 day_idx=2 season=SON
+1,S4_aircar,2020-10-05T06:00:00,1777640,3.1,validation month_idx=9 day_idx=0 season=SON
+1,S4_aircft,2020-10-05T06:00:00,2741480,3.1,validation month_idx=9 day_idx=0 season=SON
+1,S4_aircar,2020-10-15T12:00:00,7484624,3.6,validation month_idx=9 day_idx=1 season=SON
+1,S4_aircft,2020-10-15T12:00:00,3422392,3.4,validation month_idx=9 day_idx=1 season=SON
+1,S4_aircar,2020-10-25T18:00:00,10561256,3.8,validation month_idx=9 day_idx=2 season=SON
+1,S4_aircft,2020-10-25T18:00:00,3202264,3.2,validation month_idx=9 day_idx=2 season=SON
+1,S4_aircar,2020-11-05T12:00:00,6757672,3.6,validation month_idx=10 day_idx=0 season=SON
+1,S4_aircft,2020-11-05T12:00:00,3354560,3.3,validation month_idx=10 day_idx=0 season=SON
+1,S4_aircar,2020-11-15T18:00:00,11225400,3.9,validation month_idx=10 day_idx=1 season=SON
+1,S4_aircft,2020-11-15T18:00:00,2885608,3.1,validation month_idx=10 day_idx=1 season=SON
+1,S4_aircar,2020-11-25T00:00:00,13336672,4.3,validation month_idx=10 day_idx=2 season=SON
+1,S4_aircft,2020-11-25T00:00:00,2580088,3.1,validation month_idx=10 day_idx=2 season=SON
+1,S4_aircar,2020-12-05T18:00:00,10251096,3.9,validation month_idx=11 day_idx=0 season=DJF
+1,S4_aircft,2020-12-05T18:00:00,2733000,3.1,validation month_idx=11 day_idx=0 season=DJF
+1,S4_aircar,2020-12-15T00:00:00,11460440,3.9,validation month_idx=11 day_idx=1 season=DJF
+1,S4_aircft,2020-12-15T00:00:00,2821160,3.1,validation month_idx=11 day_idx=1 season=DJF
+1,S4_aircar,2020-12-25T06:00:00,3482840,3.4,validation month_idx=11 day_idx=2 season=DJF
+1,S4_aircft,2020-12-25T06:00:00,2303000,3.2,validation month_idx=11 day_idx=2 season=DJF
+2,S4_aircar,2018-01-05T00:00:00,15097288,4.5,fit-extension month_idx=0 day_idx=0
+2,S4_aircft,2018-01-05T00:00:00,4761408,3.3,fit-extension month_idx=0 day_idx=0
+2,S4_aircar,2018-01-15T06:00:00,6032344,3.5,fit-extension month_idx=0 day_idx=1
+2,S4_aircft,2018-01-15T06:00:00,6226080,3.4,fit-extension month_idx=0 day_idx=1
+2,S4_aircar,2018-01-25T12:00:00,9851392,3.8,fit-extension month_idx=0 day_idx=2
+2,S4_aircft,2018-01-25T12:00:00,6023376,3.4,fit-extension month_idx=0 day_idx=2
+2,S4_aircar,2018-02-05T06:00:00,5125120,3.4,fit-extension month_idx=1 day_idx=0
+2,S4_aircft,2018-02-05T06:00:00,6078424,3.5,fit-extension month_idx=1 day_idx=0
+2,S4_aircar,2018-02-15T12:00:00,9848816,3.9,fit-extension month_idx=1 day_idx=1
+2,S4_aircft,2018-02-15T12:00:00,5820864,3.4,fit-extension month_idx=1 day_idx=1
+2,S4_aircar,2018-02-25T18:00:00,15303280,4.4,fit-extension month_idx=1 day_idx=2
+2,S4_aircft,2018-02-25T18:00:00,5650528,4.6,fit-extension month_idx=1 day_idx=2
+2,S4_aircar,2018-03-05T12:00:00,7235776,3.7,fit-extension month_idx=2 day_idx=0
+2,S4_aircft,2018-03-05T12:00:00,6503648,3.9,fit-extension month_idx=2 day_idx=0
+2,S4_aircar,2018-03-15T18:00:00,17018432,4.4,fit-extension month_idx=2 day_idx=1
+2,S4_aircft,2018-03-15T18:00:00,5530608,3.5,fit-extension month_idx=2 day_idx=1
+2,S4_aircar,2018-03-25T00:00:00,14944928,4.1,fit-extension month_idx=2 day_idx=2
+2,S4_aircft,2018-03-25T00:00:00,4954328,3.5,fit-extension month_idx=2 day_idx=2
+2,S4_aircar,2018-04-05T18:00:00,17231000,4.8,fit-extension month_idx=3 day_idx=0
+2,S4_aircft,2018-04-05T18:00:00,5575752,3.4,fit-extension month_idx=3 day_idx=0
+2,S4_aircar,2018-04-15T00:00:00,13743744,0.0,fit-extension month_idx=3 day_idx=1
+2,S4_aircft,2018-04-15T00:00:00,5001560,0.0,fit-extension month_idx=3 day_idx=1
+2,S4_aircar,2018-04-25T06:00:00,8338056,3.9,fit-extension month_idx=3 day_idx=2
+2,S4_aircft,2018-04-25T06:00:00,6107712,3.3,fit-extension month_idx=3 day_idx=2
+2,S4_aircar,2018-05-05T00:00:00,16605584,4.3,fit-extension month_idx=4 day_idx=0
+2,S4_aircft,2018-05-05T00:00:00,5518024,3.4,fit-extension month_idx=4 day_idx=0
+2,S4_aircar,2018-05-15T06:00:00,9322816,3.9,fit-extension month_idx=4 day_idx=1
+2,S4_aircft,2018-05-15T06:00:00,6312176,3.6,fit-extension month_idx=4 day_idx=1
+2,S4_aircar,2018-05-25T12:00:00,12676272,3.8,fit-extension month_idx=4 day_idx=2
+2,S4_aircft,2018-05-25T12:00:00,7156160,3.6,fit-extension month_idx=4 day_idx=2
+2,S4_aircar,2018-06-05T06:00:00,8832696,3.9,fit-extension month_idx=5 day_idx=0
+2,S4_aircft,2018-06-05T06:00:00,6489280,3.6,fit-extension month_idx=5 day_idx=0
+2,S4_aircar,2018-06-15T12:00:00,13028904,4.3,fit-extension month_idx=5 day_idx=1
+2,S4_aircft,2018-06-15T12:00:00,6973624,3.6,fit-extension month_idx=5 day_idx=1
+2,S4_aircar,2018-06-25T18:00:00,17310536,4.8,fit-extension month_idx=5 day_idx=2
+2,S4_aircft,2018-06-25T18:00:00,5433576,3.4,fit-extension month_idx=5 day_idx=2
+2,S4_aircar,2018-07-05T12:00:00,12672296,4.3,fit-extension month_idx=6 day_idx=0
+2,S4_aircft,2018-07-05T12:00:00,6833976,3.6,fit-extension month_idx=6 day_idx=0
+2,S4_aircar,2018-07-15T18:00:00,16515720,4.3,fit-extension month_idx=6 day_idx=1
+2,S4_aircft,2018-07-15T18:00:00,5641384,3.4,fit-extension month_idx=6 day_idx=1
+2,S4_aircar,2018-07-25T00:00:00,18361200,4.5,fit-extension month_idx=6 day_idx=2
+2,S4_aircft,2018-07-25T00:00:00,5940936,3.4,fit-extension month_idx=6 day_idx=2
+2,S4_aircar,2018-08-05T18:00:00,17176528,4.8,fit-extension month_idx=7 day_idx=0
+2,S4_aircft,2018-08-05T18:00:00,5846320,3.5,fit-extension month_idx=7 day_idx=0
+2,S4_aircar,2018-08-15T00:00:00,18334752,0.0,fit-extension month_idx=7 day_idx=1
+2,S4_aircft,2018-08-15T00:00:00,5790928,0.0,fit-extension month_idx=7 day_idx=1
+2,S4_aircar,2018-08-25T06:00:00,6616640,4.0,fit-extension month_idx=7 day_idx=2
+2,S4_aircft,2018-08-25T06:00:00,6869192,3.5,fit-extension month_idx=7 day_idx=2
+2,S4_aircar,2018-09-05T00:00:00,17208056,4.4,fit-extension month_idx=8 day_idx=0
+2,S4_aircft,2018-09-05T00:00:00,5636472,3.3,fit-extension month_idx=8 day_idx=0
+2,S4_aircar,2018-09-15T06:00:00,6338992,3.7,fit-extension month_idx=8 day_idx=1
+2,S4_aircft,2018-09-15T06:00:00,6512928,4.2,fit-extension month_idx=8 day_idx=1
+2,S4_aircar,2018-09-25T12:00:00,12833728,4.4,fit-extension month_idx=8 day_idx=2
+2,S4_aircft,2018-09-25T12:00:00,6636640,3.6,fit-extension month_idx=8 day_idx=2
+2,S4_aircar,2018-10-05T06:00:00,7986936,3.6,fit-extension month_idx=9 day_idx=0
+2,S4_aircft,2018-10-05T06:00:00,7125392,3.6,fit-extension month_idx=9 day_idx=0
+2,S4_aircar,2018-10-15T12:00:00,10492712,4.2,fit-extension month_idx=9 day_idx=1
+2,S4_aircft,2018-10-15T12:00:00,7107584,3.6,fit-extension month_idx=9 day_idx=1
+2,S4_aircar,2018-10-25T18:00:00,18587512,4.4,fit-extension month_idx=9 day_idx=2
+2,S4_aircft,2018-10-25T18:00:00,5942528,3.4,fit-extension month_idx=9 day_idx=2
+2,S4_aircar,2018-11-05T12:00:00,8199624,4.7,fit-extension month_idx=10 day_idx=0
+2,S4_aircft,2018-11-05T12:00:00,6364592,3.4,fit-extension month_idx=10 day_idx=0
+2,S4_aircar,2018-11-15T18:00:00,17406464,4.6,fit-extension month_idx=10 day_idx=1
+2,S4_aircft,2018-11-15T18:00:00,5712792,3.4,fit-extension month_idx=10 day_idx=1
+2,S4_aircar,2018-11-25T00:00:00,17810120,4.6,fit-extension month_idx=10 day_idx=2
+2,S4_aircft,2018-11-25T00:00:00,4915080,3.4,fit-extension month_idx=10 day_idx=2
+2,S4_aircar,2018-12-05T18:00:00,18731032,4.5,fit-extension month_idx=11 day_idx=0
+2,S4_aircft,2018-12-05T18:00:00,5686320,3.3,fit-extension month_idx=11 day_idx=0
+2,S4_aircar,2018-12-15T00:00:00,18120712,0.0,fit-extension month_idx=11 day_idx=1
+2,S4_aircft,2018-12-15T00:00:00,5665344,0.0,fit-extension month_idx=11 day_idx=1
+2,S4_aircar,2018-12-25T06:00:00,5608752,3.6,fit-extension month_idx=11 day_idx=2
+2,S4_aircft,2018-12-25T06:00:00,4499680,3.4,fit-extension month_idx=11 day_idx=2
+2,S4_aircar,2019-01-05T00:00:00,17702136,4.4,fit-extension month_idx=0 day_idx=0
+2,S4_aircft,2019-01-05T00:00:00,5714920,3.3,fit-extension month_idx=0 day_idx=0
+2,S4_aircar,2019-01-15T06:00:00,8966760,3.7,fit-extension month_idx=0 day_idx=1
+2,S4_aircft,2019-01-15T06:00:00,6042760,3.4,fit-extension month_idx=0 day_idx=1
+2,S4_aircar,2019-01-25T12:00:00,10228784,3.9,fit-extension month_idx=0 day_idx=2
+2,S4_aircft,2019-01-25T12:00:00,6862776,3.6,fit-extension month_idx=0 day_idx=2
+2,S4_aircar,2019-02-05T06:00:00,9030984,3.7,fit-extension month_idx=1 day_idx=0
+2,S4_aircft,2019-02-05T06:00:00,5996888,3.6,fit-extension month_idx=1 day_idx=0
+2,S4_aircar,2019-02-15T12:00:00,10162856,4.1,fit-extension month_idx=1 day_idx=1
+2,S4_aircft,2019-02-15T12:00:00,6831496,3.8,fit-extension month_idx=1 day_idx=1
+2,S4_aircar,2019-02-25T18:00:00,16408656,4.4,fit-extension month_idx=1 day_idx=2
+2,S4_aircft,2019-02-25T18:00:00,5742272,3.4,fit-extension month_idx=1 day_idx=2
+2,S4_aircar,2019-03-05T12:00:00,10098112,4.1,fit-extension month_idx=2 day_idx=0
+2,S4_aircft,2019-03-05T12:00:00,7064000,3.6,fit-extension month_idx=2 day_idx=0
+2,S4_aircar,2019-03-15T18:00:00,17743384,4.3,fit-extension month_idx=2 day_idx=1
+2,S4_aircft,2019-03-15T18:00:00,5859880,3.3,fit-extension month_idx=2 day_idx=1
+2,S4_aircar,2019-03-25T00:00:00,17067288,4.4,fit-extension month_idx=2 day_idx=2
+2,S4_aircft,2019-03-25T00:00:00,5799416,3.4,fit-extension month_idx=2 day_idx=2
+2,S4_aircar,2019-04-05T18:00:00,18162384,4.4,fit-extension month_idx=3 day_idx=0
+2,S4_aircft,2019-04-05T18:00:00,6060976,3.5,fit-extension month_idx=3 day_idx=0
+2,S4_aircar,2019-04-15T00:00:00,15999888,0.0,fit-extension month_idx=3 day_idx=1
+2,S4_aircft,2019-04-15T00:00:00,5909952,0.0,fit-extension month_idx=3 day_idx=1
+2,S4_aircar,2019-04-25T06:00:00,8966512,3.6,fit-extension month_idx=3 day_idx=2
+2,S4_aircft,2019-04-25T06:00:00,6477408,3.7,fit-extension month_idx=3 day_idx=2
+2,S4_aircar,2019-05-05T00:00:00,14983968,4.1,fit-extension month_idx=4 day_idx=0
+2,S4_aircft,2019-05-05T00:00:00,5460544,3.4,fit-extension month_idx=4 day_idx=0
+2,S4_aircar,2019-05-15T06:00:00,8769344,3.6,fit-extension month_idx=4 day_idx=1
+2,S4_aircft,2019-05-15T06:00:00,6425832,3.4,fit-extension month_idx=4 day_idx=1
+2,S4_aircar,2019-05-25T12:00:00,11195992,3.9,fit-extension month_idx=4 day_idx=2
+2,S4_aircft,2019-05-25T12:00:00,6984616,3.7,fit-extension month_idx=4 day_idx=2
+2,S4_aircar,2019-06-05T06:00:00,8773984,3.7,fit-extension month_idx=5 day_idx=0
+2,S4_aircft,2019-06-05T06:00:00,6641216,3.5,fit-extension month_idx=5 day_idx=0
+2,S4_aircar,2019-06-15T12:00:00,12170288,4.0,fit-extension month_idx=5 day_idx=1
+2,S4_aircft,2019-06-15T12:00:00,7616992,3.9,fit-extension month_idx=5 day_idx=1
+2,S4_aircar,2019-06-25T18:00:00,19217048,4.5,fit-extension month_idx=5 day_idx=2
+2,S4_aircft,2019-06-25T18:00:00,6339064,3.7,fit-extension month_idx=5 day_idx=2
+2,S4_aircar,2019-07-05T12:00:00,10730080,3.9,fit-extension month_idx=6 day_idx=0
+2,S4_aircft,2019-07-05T12:00:00,7737784,3.7,fit-extension month_idx=6 day_idx=0
+2,S4_aircar,2019-07-15T18:00:00,18685672,4.8,fit-extension month_idx=6 day_idx=1
+2,S4_aircft,2019-07-15T18:00:00,6378304,3.6,fit-extension month_idx=6 day_idx=1
+2,S4_aircar,2019-07-25T00:00:00,20030032,4.7,fit-extension month_idx=6 day_idx=2
+2,S4_aircft,2019-07-25T00:00:00,6336592,3.6,fit-extension month_idx=6 day_idx=2
+2,S4_aircar,2019-08-05T18:00:00,18618032,4.4,fit-extension month_idx=7 day_idx=0
+2,S4_aircft,2019-08-05T18:00:00,5567488,3.6,fit-extension month_idx=7 day_idx=0
+2,S4_aircar,2019-08-15T00:00:00,19525576,0.0,fit-extension month_idx=7 day_idx=1
+2,S4_aircft,2019-08-15T00:00:00,5889312,0.0,fit-extension month_idx=7 day_idx=1
+2,S4_aircar,2019-08-25T06:00:00,3635808,3.4,fit-extension month_idx=7 day_idx=2
+2,S4_aircft,2019-08-25T06:00:00,6776192,3.6,fit-extension month_idx=7 day_idx=2
+2,S4_aircar,2019-09-05T00:00:00,18767880,5.1,fit-extension month_idx=8 day_idx=0
+2,S4_aircft,2019-09-05T00:00:00,5901328,3.3,fit-extension month_idx=8 day_idx=0
+2,S4_aircar,2019-09-15T06:00:00,3358728,3.3,fit-extension month_idx=8 day_idx=1
+2,S4_aircft,2019-09-15T06:00:00,7025000,3.6,fit-extension month_idx=8 day_idx=1
+2,S4_aircar,2019-09-25T12:00:00,12823224,3.9,fit-extension month_idx=8 day_idx=2
+2,S4_aircft,2019-09-25T12:00:00,7136208,3.7,fit-extension month_idx=8 day_idx=2
+2,S4_aircar,2019-10-05T06:00:00,7051712,3.6,fit-extension month_idx=9 day_idx=0
+2,S4_aircft,2019-10-05T06:00:00,6243336,3.4,fit-extension month_idx=9 day_idx=0
+2,S4_aircar,2019-10-15T12:00:00,13208008,4.4,fit-extension month_idx=9 day_idx=1
+2,S4_aircft,2019-10-15T12:00:00,6292656,3.6,fit-extension month_idx=9 day_idx=1
+2,S4_aircar,2019-10-25T18:00:00,18999032,4.3,fit-extension month_idx=9 day_idx=2
+2,S4_aircft,2019-10-25T18:00:00,6310176,3.7,fit-extension month_idx=9 day_idx=2
+2,S4_aircar,2019-11-05T12:00:00,10578344,4.0,fit-extension month_idx=10 day_idx=0
+2,S4_aircft,2019-11-05T12:00:00,6603296,3.7,fit-extension month_idx=10 day_idx=0
+2,S4_aircar,2019-11-15T18:00:00,18790744,4.5,fit-extension month_idx=10 day_idx=1
+2,S4_aircft,2019-11-15T18:00:00,5801888,3.4,fit-extension month_idx=10 day_idx=1
+2,S4_aircar,2019-11-25T00:00:00,18761368,4.3,fit-extension month_idx=10 day_idx=2
+2,S4_aircft,2019-11-25T00:00:00,5466776,3.4,fit-extension month_idx=10 day_idx=2
+2,S4_aircar,2019-12-05T18:00:00,18992200,10.6,fit-extension month_idx=11 day_idx=0
+2,S4_aircft,2019-12-05T18:00:00,6015960,3.5,fit-extension month_idx=11 day_idx=0
+2,S4_aircar,2019-12-15T00:00:00,15540184,0.0,fit-extension month_idx=11 day_idx=1
+2,S4_aircft,2019-12-15T00:00:00,4876560,0.0,fit-extension month_idx=11 day_idx=1
+2,S4_aircar,2019-12-25T06:00:00,6960904,3.7,fit-extension month_idx=11 day_idx=2
+2,S4_aircft,2019-12-25T06:00:00,4714032,3.6,fit-extension month_idx=11 day_idx=2
+3,S1_sfcshp,2020-01-05T00:00:00,3685904,3.3,validation month_idx=0 day_idx=0 season=DJF
+3,S2_adpsfc,2020-01-05T00:00:00,14666688,4.2,validation month_idx=0 day_idx=0 season=DJF
+3,S1_sfcshp,2020-01-15T06:00:00,3587144,3.4,validation month_idx=0 day_idx=1 season=DJF
+3,S2_adpsfc,2020-01-15T06:00:00,15467672,4.3,validation month_idx=0 day_idx=1 season=DJF
+3,S1_sfcshp,2020-01-25T12:00:00,3449464,3.3,validation month_idx=0 day_idx=2 season=DJF
+3,S2_adpsfc,2020-01-25T12:00:00,15531960,4.2,validation month_idx=0 day_idx=2 season=DJF
+3,S1_sfcshp,2020-02-05T06:00:00,3510480,3.4,validation month_idx=1 day_idx=0 season=DJF
+3,S2_adpsfc,2020-02-05T06:00:00,15373936,4.5,validation month_idx=1 day_idx=0 season=DJF
+3,S1_sfcshp,2020-02-15T12:00:00,3571600,3.4,validation month_idx=1 day_idx=1 season=DJF
+3,S2_adpsfc,2020-02-15T12:00:00,15243744,4.4,validation month_idx=1 day_idx=1 season=DJF
+3,S1_sfcshp,2020-02-25T18:00:00,3560064,3.3,validation month_idx=1 day_idx=2 season=DJF
+3,S2_adpsfc,2020-02-25T18:00:00,15527896,4.6,validation month_idx=1 day_idx=2 season=DJF
+3,S1_sfcshp,2020-03-05T12:00:00,3546104,3.3,validation month_idx=2 day_idx=0 season=MAM
+3,S2_adpsfc,2020-03-05T12:00:00,15525352,4.5,validation month_idx=2 day_idx=0 season=MAM
+3,S1_sfcshp,2020-03-15T18:00:00,3567448,3.3,validation month_idx=2 day_idx=1 season=MAM
+3,S2_adpsfc,2020-03-15T18:00:00,14941680,4.5,validation month_idx=2 day_idx=1 season=MAM
+3,S1_sfcshp,2020-03-25T00:00:00,2945608,3.2,validation month_idx=2 day_idx=2 season=MAM
+3,S2_adpsfc,2020-03-25T00:00:00,14319544,4.6,validation month_idx=2 day_idx=2 season=MAM
+3,S1_sfcshp,2020-04-05T18:00:00,3590744,3.4,validation month_idx=3 day_idx=0 season=MAM
+3,S2_adpsfc,2020-04-05T18:00:00,14570952,4.1,validation month_idx=3 day_idx=0 season=MAM
+3,S1_sfcshp,2020-04-15T00:00:00,3561504,3.4,validation month_idx=3 day_idx=1 season=MAM
+3,S2_adpsfc,2020-04-15T00:00:00,14338800,4.1,validation month_idx=3 day_idx=1 season=MAM
+3,S1_sfcshp,2020-04-25T06:00:00,3627848,3.3,validation month_idx=3 day_idx=2 season=MAM
+3,S2_adpsfc,2020-04-25T06:00:00,14812768,4.1,validation month_idx=3 day_idx=2 season=MAM
+3,S1_sfcshp,2020-05-05T00:00:00,3662088,3.4,validation month_idx=4 day_idx=0 season=MAM
+3,S2_adpsfc,2020-05-05T00:00:00,14269336,4.1,validation month_idx=4 day_idx=0 season=MAM
+3,S1_sfcshp,2020-05-15T06:00:00,3648632,3.4,validation month_idx=4 day_idx=1 season=MAM
+3,S2_adpsfc,2020-05-15T06:00:00,14785552,4.7,validation month_idx=4 day_idx=1 season=MAM
+3,S1_sfcshp,2020-05-25T12:00:00,3622984,3.3,validation month_idx=4 day_idx=2 season=MAM
+3,S2_adpsfc,2020-05-25T12:00:00,15318200,4.1,validation month_idx=4 day_idx=2 season=MAM
+3,S1_sfcshp,2020-06-05T06:00:00,3712080,3.4,validation month_idx=5 day_idx=0 season=JJA
+3,S2_adpsfc,2020-06-05T06:00:00,14759496,4.2,validation month_idx=5 day_idx=0 season=JJA
+3,S1_sfcshp,2020-06-15T12:00:00,3734608,3.4,validation month_idx=5 day_idx=1 season=JJA
+3,S2_adpsfc,2020-06-15T12:00:00,14824680,4.1,validation month_idx=5 day_idx=1 season=JJA
+3,S1_sfcshp,2020-06-25T18:00:00,3783400,3.4,validation month_idx=5 day_idx=2 season=JJA
+3,S2_adpsfc,2020-06-25T18:00:00,14754512,4.3,validation month_idx=5 day_idx=2 season=JJA
+3,S1_sfcshp,2020-07-05T12:00:00,3809664,3.3,validation month_idx=6 day_idx=0 season=JJA
+3,S2_adpsfc,2020-07-05T12:00:00,14737744,4.9,validation month_idx=6 day_idx=0 season=JJA
+3,S1_sfcshp,2020-07-15T18:00:00,3683008,3.4,validation month_idx=6 day_idx=1 season=JJA
+3,S2_adpsfc,2020-07-15T18:00:00,14564616,4.2,validation month_idx=6 day_idx=1 season=JJA
+3,S1_sfcshp,2020-07-25T00:00:00,3881368,3.4,validation month_idx=6 day_idx=2 season=JJA
+3,S2_adpsfc,2020-07-25T00:00:00,14148200,4.2,validation month_idx=6 day_idx=2 season=JJA
+3,S1_sfcshp,2020-08-05T18:00:00,3913656,3.3,validation month_idx=7 day_idx=0 season=JJA
+3,S2_adpsfc,2020-08-05T18:00:00,14329952,4.1,validation month_idx=7 day_idx=0 season=JJA
+3,S1_sfcshp,2020-08-15T00:00:00,3805768,3.3,validation month_idx=7 day_idx=1 season=JJA
+3,S2_adpsfc,2020-08-15T00:00:00,14010704,4.5,validation month_idx=7 day_idx=1 season=JJA
+3,S1_sfcshp,2020-08-25T06:00:00,3995792,3.4,validation month_idx=7 day_idx=2 season=JJA
+3,S2_adpsfc,2020-08-25T06:00:00,14481552,4.1,validation month_idx=7 day_idx=2 season=JJA
+3,S1_sfcshp,2020-09-05T00:00:00,3997608,3.3,validation month_idx=8 day_idx=0 season=SON
+3,S2_adpsfc,2020-09-05T00:00:00,13760296,4.2,validation month_idx=8 day_idx=0 season=SON
+3,S1_sfcshp,2020-09-15T06:00:00,3977352,3.4,validation month_idx=8 day_idx=1 season=SON
+3,S2_adpsfc,2020-09-15T06:00:00,14523984,4.2,validation month_idx=8 day_idx=1 season=SON
+3,S1_sfcshp,2020-09-25T12:00:00,3963648,3.3,validation month_idx=8 day_idx=2 season=SON
+3,S2_adpsfc,2020-09-25T12:00:00,15172440,4.4,validation month_idx=8 day_idx=2 season=SON
+3,S1_sfcshp,2020-10-05T06:00:00,4044088,3.4,validation month_idx=9 day_idx=0 season=SON
+3,S2_adpsfc,2020-10-05T06:00:00,14228368,4.1,validation month_idx=9 day_idx=0 season=SON
+3,S1_sfcshp,2020-10-15T12:00:00,3900096,3.4,validation month_idx=9 day_idx=1 season=SON
+3,S2_adpsfc,2020-10-15T12:00:00,14549376,4.1,validation month_idx=9 day_idx=1 season=SON
+3,S1_sfcshp,2020-10-25T18:00:00,6266240,3.7,validation month_idx=9 day_idx=2 season=SON
+3,S2_adpsfc,2020-10-25T18:00:00,16474600,4.8,validation month_idx=9 day_idx=2 season=SON
+3,S1_sfcshp,2020-11-05T12:00:00,4215064,3.3,validation month_idx=10 day_idx=0 season=SON
+3,S2_adpsfc,2020-11-05T12:00:00,16634800,4.3,validation month_idx=10 day_idx=0 season=SON
+3,S1_sfcshp,2020-11-15T18:00:00,6141448,3.3,validation month_idx=10 day_idx=1 season=SON
+3,S2_adpsfc,2020-11-15T18:00:00,16716728,4.8,validation month_idx=10 day_idx=1 season=SON
+3,S1_sfcshp,2020-11-25T00:00:00,6019640,3.4,validation month_idx=10 day_idx=2 season=SON
+3,S2_adpsfc,2020-11-25T00:00:00,16140024,5.5,validation month_idx=10 day_idx=2 season=SON
+3,S1_sfcshp,2020-12-05T18:00:00,6066080,3.4,validation month_idx=11 day_idx=0 season=DJF
+3,S2_adpsfc,2020-12-05T18:00:00,16180288,4.4,validation month_idx=11 day_idx=0 season=DJF
+3,S1_sfcshp,2020-12-15T00:00:00,6008528,3.7,validation month_idx=11 day_idx=1 season=DJF
+3,S2_adpsfc,2020-12-15T00:00:00,16122112,4.8,validation month_idx=11 day_idx=1 season=DJF
+3,S1_sfcshp,2020-12-25T06:00:00,6025768,3.4,validation month_idx=11 day_idx=2 season=DJF
+3,S2_adpsfc,2020-12-25T06:00:00,16747088,4.9,validation month_idx=11 day_idx=2 season=DJF
+4,S1_sfcshp,2018-01-05T00:00:00,3830464,3.3,fit-subset month_idx=0 day_idx=0
+4,S2_adpsfc,2018-01-05T00:00:00,13954872,4.3,fit-subset month_idx=0 day_idx=0
+4,S1_sfcshp,2018-02-25T18:00:00,3864176,3.4,fit-subset month_idx=1 day_idx=2
+4,S2_adpsfc,2018-02-25T18:00:00,14637496,4.2,fit-subset month_idx=1 day_idx=2
+4,S1_sfcshp,2018-03-15T18:00:00,3793448,3.4,fit-subset month_idx=2 day_idx=1
+4,S2_adpsfc,2018-03-15T18:00:00,14873592,4.2,fit-subset month_idx=2 day_idx=1
+4,S1_sfcshp,2018-04-05T18:00:00,3812992,3.4,fit-subset month_idx=3 day_idx=0
+4,S2_adpsfc,2018-04-05T18:00:00,14375904,4.1,fit-subset month_idx=3 day_idx=0
+4,S1_sfcshp,2018-05-25T12:00:00,4045728,3.4,fit-subset month_idx=4 day_idx=2
+4,S2_adpsfc,2018-05-25T12:00:00,15112560,4.6,fit-subset month_idx=4 day_idx=2
+4,S1_sfcshp,2018-06-15T12:00:00,4021344,3.4,fit-subset month_idx=5 day_idx=1
+4,S2_adpsfc,2018-06-15T12:00:00,15087064,4.6,fit-subset month_idx=5 day_idx=1
+4,S1_sfcshp,2018-07-05T12:00:00,4015096,3.4,fit-subset month_idx=6 day_idx=0
+4,S2_adpsfc,2018-07-05T12:00:00,15088840,4.9,fit-subset month_idx=6 day_idx=0
+4,S1_sfcshp,2018-08-25T06:00:00,3998904,3.4,fit-subset month_idx=7 day_idx=2
+4,S2_adpsfc,2018-08-25T06:00:00,14479984,4.5,fit-subset month_idx=7 day_idx=2
+4,S1_sfcshp,2018-09-15T06:00:00,4042024,3.5,fit-subset month_idx=8 day_idx=1
+4,S2_adpsfc,2018-09-15T06:00:00,14735544,4.7,fit-subset month_idx=8 day_idx=1
+4,S1_sfcshp,2018-10-05T06:00:00,4009248,3.3,fit-subset month_idx=9 day_idx=0
+4,S2_adpsfc,2018-10-05T06:00:00,15001472,4.8,fit-subset month_idx=9 day_idx=0
+4,S1_sfcshp,2018-11-25T00:00:00,3777144,3.4,fit-subset month_idx=10 day_idx=2
+4,S2_adpsfc,2018-11-25T00:00:00,14801248,4.6,fit-subset month_idx=10 day_idx=2
+4,S1_sfcshp,2018-12-15T00:00:00,3747528,3.3,fit-subset month_idx=11 day_idx=1
+4,S2_adpsfc,2018-12-15T00:00:00,14912336,4.2,fit-subset month_idx=11 day_idx=1
+4,S1_sfcshp,2019-01-05T00:00:00,3785272,3.3,fit-subset month_idx=0 day_idx=0
+4,S2_adpsfc,2019-01-05T00:00:00,14446704,4.1,fit-subset month_idx=0 day_idx=0
+4,S1_sfcshp,2019-02-25T18:00:00,3784584,3.3,fit-subset month_idx=1 day_idx=2
+4,S2_adpsfc,2019-02-25T18:00:00,15257384,4.2,fit-subset month_idx=1 day_idx=2
+4,S1_sfcshp,2019-03-15T18:00:00,2975448,3.4,fit-subset month_idx=2 day_idx=1
+4,S2_adpsfc,2019-03-15T18:00:00,15421440,4.2,fit-subset month_idx=2 day_idx=1
+4,S1_sfcshp,2019-04-05T18:00:00,3647928,3.3,fit-subset month_idx=3 day_idx=0
+4,S2_adpsfc,2019-04-05T18:00:00,15150864,4.4,fit-subset month_idx=3 day_idx=0
+4,S1_sfcshp,2019-05-25T12:00:00,3984096,3.3,fit-subset month_idx=4 day_idx=2
+4,S2_adpsfc,2019-05-25T12:00:00,14980216,4.2,fit-subset month_idx=4 day_idx=2
+4,S1_sfcshp,2019-06-15T12:00:00,3905296,3.3,fit-subset month_idx=5 day_idx=1
+4,S2_adpsfc,2019-06-15T12:00:00,14933232,4.2,fit-subset month_idx=5 day_idx=1
+4,S1_sfcshp,2019-07-05T12:00:00,4010184,3.3,fit-subset month_idx=6 day_idx=0
+4,S2_adpsfc,2019-07-05T12:00:00,14990256,4.1,fit-subset month_idx=6 day_idx=0
+4,S1_sfcshp,2019-08-25T06:00:00,4075448,3.4,fit-subset month_idx=7 day_idx=2
+4,S2_adpsfc,2019-08-25T06:00:00,13854176,4.1,fit-subset month_idx=7 day_idx=2
+4,S1_sfcshp,2019-09-15T06:00:00,4004632,3.3,fit-subset month_idx=8 day_idx=1
+4,S2_adpsfc,2019-09-15T06:00:00,14690784,4.1,fit-subset month_idx=8 day_idx=1
+4,S1_sfcshp,2019-10-05T06:00:00,3994312,3.4,fit-subset month_idx=9 day_idx=0
+4,S2_adpsfc,2019-10-05T06:00:00,14955936,4.2,fit-subset month_idx=9 day_idx=0
+4,S1_sfcshp,2019-11-25T00:00:00,3892648,3.7,fit-subset month_idx=10 day_idx=2
+4,S2_adpsfc,2019-11-25T00:00:00,14571048,4.2,fit-subset month_idx=10 day_idx=2
+4,S1_sfcshp,2019-12-15T00:00:00,3791912,3.4,fit-subset month_idx=11 day_idx=1
+4,S2_adpsfc,2019-12-15T00:00:00,14690648,4.2,fit-subset month_idx=11 day_idx=1
+5,S5_ascatw,2022-03-15T00:00:00,4068344,3.4,2022 sample (gap/obs-time check)
+5,S5_ascatw,2022-09-15T12:00:00,3775744,3.4,2022 sample (gap/obs-time check)

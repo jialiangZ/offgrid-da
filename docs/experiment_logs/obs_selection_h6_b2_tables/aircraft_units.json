@@ -1,0 +1,18 @@
+{
+  "generated": "2026-12-17T01:45:10",
+  "git_head": "e2ef36b930013c178703dd1c35ba0d2c6c577199",
+  "wind": "WDIR 011001 degrees true (meteorological 'from'), WSPD 011002 m/s; u = −s·sin(dir), v = −s·cos(dir)",
+  "temperature": "TMDB 012101 K (ACARS/AMDAR); range check [180, 340] K applied",
+  "pressure": "PRLC 007004 Pa → hPa; FLVL 007197 / FLVLST 007010 / PSAL 007196 / IALT 010070 are metres of pressure altitude → standard atmosphere (flagged); HMSL 007002 / HEIT 007007 reference undocumented → dropped",
+  "mislabel_corrected": "first-round 'u_ms/v_ms' were NCEP local 011031 DGOT (degree of turbulence) / 011032 (turbulence height) — not wind components; B2 derives wind only from WDIR/WSPD",
+  "height_sources_2021_01_15T00": {
+    "S4_aircar": {
+      "ialt_std_atm": 55300
+    },
+    "S4_aircft": {
+      "flvlst_std_atm": 6236,
+      "flvl_std_atm": 1338,
+      "psal_std_atm": 414
+    }
+  }
+}

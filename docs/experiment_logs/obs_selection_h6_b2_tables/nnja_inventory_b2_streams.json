@@ -1,0 +1,1555 @@
+{
+  "generated": "2026-12-16T23:58:00",
+  "git_head": "e2ef36b930013c178703dd1c35ba0d2c6c577199",
+  "bucket": "s3://noaa-reanalyses-pds",
+  "method": "ListObjectsV2 listing only; no object downloaded",
+  "years": [
+    2018,
+    2019,
+    2020,
+    2021,
+    2022
+  ],
+  "streams": {
+    "S1_sfcshp": {
+      "prefix": "observations/reanalysis/conv/convbufr/sfcshp",
+      "candidate": "S1",
+      "note": "surface ship/marine BUFR (NCEP decode, receipt per report)",
+      "years": {
+        "2018": {
+          "n_objects_listed": 1460,
+          "pages": 2,
+          "n_cycle_files": 1460,
+          "bytes": 5694302728,
+          "median_bytes": 3895916.0,
+          "min_bytes": 2595720,
+          "max_bytes": 4137568,
+          "cycles_present": 1460,
+          "expected_cycles": 1460,
+          "missing_cycles": [],
+          "n_missing_cycles": 0,
+          "duplicate_cycles": {},
+          "patterns": {
+            "gdas.YYYYMMDD.tHHz.sfcshp.bufr_d.nr": 1460
+          },
+          "odd_keys": [],
+          "n_odd_keys": 0,
+          "first_cycle": "20180101t00",
+          "last_cycle": "20181231t18",
+          "last_modified_range": [
+            "2026-03-09T20:04:25.000Z",
+            "2026-03-09T20:21:17.000Z"
+          ],
+          "months": {
+            "01": {
+              "n_files": 124,
+              "bytes": 473033024,
+              "median_bytes": 3816336.0,
+              "min_bytes": 3747792,
+              "max_bytes": 3930528,
+              "cycles_present": 124,
+              "expected_cycles": 124,
+              "missing_cycles": []
+            },
+            "02": {
+              "n_files": 112,
+              "bytes": 432800120,
+              "median_bytes": 3876136.0,
+              "min_bytes": 3706616,
+              "max_bytes": 3961456,
+              "cycles_present": 112,
+              "expected_cycles": 112,
+              "missing_cycles": []
+            },
+            "03": {
+              "n_files": 124,
+              "bytes": 472568296,
+              "median_bytes": 3820476.0,
+              "min_bytes": 2595720,
+              "max_bytes": 3977456,
+              "cycles_present": 124,
+              "expected_cycles": 124,
+              "missing_cycles": []
+            },
+            "04": {
+              "n_files": 120,
+              "bytes": 460753432,
+              "median_bytes": 3849320.0,
+              "min_bytes": 3473688,
+              "max_bytes": 3915112,
+              "cycles_present": 120,
+              "expected_cycles": 120,
+              "missing_cycles": []
+            },
+            "05": {
+              "n_files": 124,
+              "bytes": 488366184,
+              "median_bytes": 3941140.0,
+              "min_bytes": 3639304,
+              "max_bytes": 4137568,
+              "cycles_present": 124,
+              "expected_cycles": 124,
+              "missing_cycles": []
+            },
+            "06": {
+              "n_files": 120,
+              "bytes": 481791632,
+              "median_bytes": 4018192.0,
+              "min_bytes": 3799640,
+              "max_bytes": 4084648,
+              "cycles_present": 120,
+              "expected_cycles": 120,
+              "missing_cycles": []
+            },
+            "07": {
+              "n_files": 124,
+              "bytes": 493737232,
+              "median_bytes": 4004424.0,
+              "min_bytes": 3083216,
+              "max_bytes": 4066176,
+              "cycles_present": 124,
+              "expected_cycles": 124,
+              "missing_cycles": []
+            },
+            "08": {
+              "n_files": 124,
+              "bytes": 492886992,
+              "median_bytes": 4006560.0,
+              "min_bytes": 2695408,
+              "max_bytes": 4107144,
+              "cycles_present": 124,
+              "expected_cycles": 124,
+              "missing_cycles": []
+            },
+            "09": {
+              "n_files": 120,
+              "bytes": 483928736,
+              "median_bytes": 4034280.0,
+              "min_bytes": 3949392,
+              "max_bytes": 4125680,
+              "cycles_present": 120,
+              "expected_cycles": 120,
+              "missing_cycles": []
+            },
+            "10": {
+              "n_files": 124,
+              "bytes": 491625624,
+              "median_bytes": 3971464.0,
+              "min_bytes": 3827120,
+              "max_bytes": 4078216,
+              "cycles_present": 124,
+              "expected_cycles": 124,
+              "missing_cycles": []
+            },
+            "11": {
+              "n_files": 120,
+              "bytes": 455620576,
+              "median_bytes": 3787060.0,
+              "min_bytes": 3650552,
+              "max_bytes": 3960016,
+              "cycles_present": 120,
+              "expected_cycles": 120,
+              "missing_cycles": []
+            },
+            "12": {
+              "n_files": 124,
+              "bytes": 467190880,
+              "median_bytes": 3771640.0,
+              "min_bytes": 3152200,
+              "max_bytes": 3903360,
+              "cycles_present": 124,
+              "expected_cycles": 124,
+              "missing_cycles": []
+            }
+          }
+        },
+        "2019": {
+          "n_objects_listed": 1460,
+          "pages": 2,
+          "n_cycle_files": 1460,
+          "bytes": 5640835568,
+          "median_bytes": 3880080.0,
+          "min_bytes": 2969136,
+          "max_bytes": 4172896,
+          "cycles_present": 1460,
+          "expected_cycles": 1460,
+          "missing_cycles": [],
+          "n_missing_cycles": 0,
+          "duplicate_cycles": {},
+          "patterns": {
+            "gdas.YYYYMMDD.tHHz.sfcshp.bufr_d.nr": 1460
+          },
+          "odd_keys": [],
+          "n_odd_keys": 0,
+          "first_cycle": "20190101t00",
+          "last_cycle": "20191231t18",
+          "last_modified_range": [
+            "2026-03-10T01:38:34.000Z",
+            "2026-03-10T01:54:30.000Z"
+          ],
+          "months": {
+            "01": {
+              "n_files": 124,
+              "bytes": 469357584,
+              "median_bytes": 3776244.0,
+              "min_bytes": 3248168,
+              "max_bytes": 3949104,
+              "cycles_present": 124,
+              "expected_cycles": 124,
+              "missing_cycles": []
+            },
+            "02": {
+              "n_files": 112,
+              "bytes": 422904872,
+              "median_bytes": 3783172.0,
+              "min_bytes": 3672544,
+              "max_bytes": 3880000,
+              "cycles_present": 112,
+              "expected_cycles": 112,
+              "missing_cycles": []
+            },
+            "03": {
+              "n_files": 124,
+              "bytes": 458279480,
+              "median_bytes": 3711960.0,
+              "min_bytes": 2975448,
+              "max_bytes": 3806984,
+              "cycles_present": 124,
+              "expected_cycles": 124,
+              "missing_cycles": []
+            },
+            "04": {
+              "n_files": 120,
+              "bytes": 429410296,
+              "median_bytes": 3643416.0,
+              "min_bytes": 2969136,
+              "max_bytes": 3735776,
+              "cycles_present": 120,
+              "expected_cycles": 120,
+              "missing_cycles": []
+            },
+            "05": {
+              "n_files": 124,
+              "bytes": 480093392,
+              "median_bytes": 3889696.0,
+              "min_bytes": 3643344,
+              "max_bytes": 3990264,
+              "cycles_present": 124,
+              "expected_cycles": 124,
+              "missing_cycles": []
+            },
+            "06": {
+              "n_files": 120,
+              "bytes": 468402672,
+              "median_bytes": 3950644.0,
+              "min_bytes": 3383552,
+              "max_bytes": 4088912,
+              "cycles_present": 120,
+              "expected_cycles": 120,
+              "missing_cycles": []
+            },
+            "07": {
+              "n_files": 124,
+              "bytes": 502735560,
+              "median_bytes": 4058480.0,
+              "min_bytes": 3766992,
+              "max_bytes": 4116480,
+              "cycles_present": 124,
+              "expected_cycles": 124,
+              "missing_cycles": []
+            },
+            "08": {
+              "n_files": 124,
+              "bytes": 505947688,
+              "median_bytes": 4083764.0,
+              "min_bytes": 3867248,
+              "max_bytes": 4163512,
+              "cycles_present": 124,
+              "expected_cycles": 124,
+              "missing_cycles": []
+            },
+            "09": {
+              "n_files": 120,
+              "bytes": 480042608,
+              "median_bytes": 3994044.0,
+              "min_bytes": 3155760,
+              "max_bytes": 4172896,
+              "cycles_present": 120,
+              "expected_cycles": 120,
+              "missing_cycles": []
+            },
+            "10": {
+              "n_files": 124,
+              "bytes": 492805048,
+              "median_bytes": 3975520.0,
+              "min_bytes": 3810624,
+              "max_bytes": 4115304,
+              "cycles_present": 124,
+              "expected_cycles": 124,
+              "missing_cycles": []
+            },
+            "11": {
+              "n_files": 120,
+              "bytes": 466454352,
+              "median_bytes": 3897164.0,
+              "min_bytes": 3549032,
+              "max_bytes": 3980544,
+              "cycles_present": 120,
+              "expected_cycles": 120,
+              "missing_cycles": []
+            },
+            "12": {
+              "n_files": 124,
+              "bytes": 464402016,
+              "median_bytes": 3741340.0,
+              "min_bytes": 3270224,
+              "max_bytes": 3889616,
+              "cycles_present": 124,
+              "expected_cycles": 124,
+              "missing_cycles": []
+            }
+          }
+        },
+        "2020": {
+          "n_objects_listed": 1464,
+          "pages": 2,
+          "n_cycle_files": 1464,
+          "bytes": 6069114136,
+          "median_bytes": 3743828.0,
+          "min_bytes": 952000,
+          "max_bytes": 6981896,
+          "cycles_present": 1464,
+          "expected_cycles": 1464,
+          "missing_cycles": [],
+          "n_missing_cycles": 0,
+          "duplicate_cycles": {},
+          "patterns": {
+            "gdas.YYYYMMDD.tHHz.sfcshp.bufr_d.nr": 1464
+          },
+          "odd_keys": [],
+          "n_odd_keys": 0,
+          "first_cycle": "20200101t00",
+          "last_cycle": "20201231t18",
+          "last_modified_range": [
+            "2026-03-25T14:36:44.000Z",
+            "2026-03-25T15:03:40.000Z"
+          ],
+          "months": {
+            "01": {
+              "n_files": 124,
+              "bytes": 445425080,
+              "median_bytes": 3586964.0,
+              "min_bytes": 3278200,
+              "max_bytes": 3758840,
+              "cycles_present": 124,
+              "expected_cycles": 124,
+              "missing_cycles": []
+            },
+            "02": {
+              "n_files": 116,
+              "bytes": 410328704,
+              "median_bytes": 3549064.0,
+              "min_bytes": 2871520,
+              "max_bytes": 3629048,
+              "cycles_present": 116,
+              "expected_cycles": 116,
+              "missing_cycles": []
+            },
+            "03": {
+              "n_files": 124,
+              "bytes": 430901776,
+              "median_bytes": 3538864.0,
+              "min_bytes": 952000,
+              "max_bytes": 3601720,
+              "cycles_present": 124,
+              "expected_cycles": 124,
+              "missing_cycles": []
+            },
+            "04": {
+              "n_files": 120,
+              "bytes": 426997944,
+              "median_bytes": 3568980.0,
+              "min_bytes": 2608376,
+              "max_bytes": 3672696,
+              "cycles_present": 120,
+              "expected_cycles": 120,
+              "missing_cycles": []
+            },
+            "05": {
+              "n_files": 124,
+              "bytes": 450165136,
+              "median_bytes": 3638716.0,
+              "min_bytes": 3202736,
+              "max_bytes": 3706528,
+              "cycles_present": 124,
+              "expected_cycles": 124,
+              "missing_cycles": []
+            },
+            "06": {
+              "n_files": 120,
+              "bytes": 446485392,
+              "median_bytes": 3731916.0,
+              "min_bytes": 3479832,
+              "max_bytes": 3812880,
+              "cycles_present": 120,
+              "expected_cycles": 120,
+              "missing_cycles": []
+            },
+            "07": {
+              "n_files": 124,
+              "bytes": 460976856,
+              "median_bytes": 3801756.0,
+              "min_bytes": 2885984,
+              "max_bytes": 3923760,
+              "cycles_present": 124,
+              "expected_cycles": 124,
+              "missing_cycles": []
+            },
+            "08": {
+              "n_files": 124,
+              "bytes": 482298304,
+              "median_bytes": 3923884.0,
+              "min_bytes": 2794288,
+              "max_bytes": 4718104,
+              "cycles_present": 124,
+              "expected_cycles": 124,
+              "missing_cycles": []
+            },
+            "09": {
+              "n_files": 120,
+              "bytes": 477698312,
+              "median_bytes": 3984056.0,
+              "min_bytes": 3899720,
+              "max_bytes": 4032856,
+              "cycles_present": 120,
+              "expected_cycles": 120,
+              "missing_cycles": []
+            },
+            "10": {
+              "n_files": 124,
+              "bytes": 571175968,
+              "median_bytes": 3984004.0,
+              "min_bytes": 2934784,
+              "max_bytes": 6290336,
+              "cycles_present": 124,
+              "expected_cycles": 124,
+              "missing_cycles": []
+            },
+            "11": {
+              "n_files": 120,
+              "bytes": 725112136,
+              "median_bytes": 6114068.0,
+              "min_bytes": 4210624,
+              "max_bytes": 6981896,
+              "cycles_present": 120,
+              "expected_cycles": 120,
+              "missing_cycles": []
+            },
+            "12": {
+              "n_files": 124,
+              "bytes": 741548528,
+              "median_bytes": 6006284.0,
+              "min_bytes": 3315552,
+              "max_bytes": 6089776,
+              "cycles_present": 124,
+              "expected_cycles": 124,
+              "missing_cycles": []
+            }
+          }
+        },
+        "2021": {
+          "n_objects_listed": 1460,
+          "pages": 2,
+          "n_cycle_files": 1460,
+          "bytes": 10664741528,
+          "median_bytes": 6017956.0,
+          "min_bytes": 3849712,
+          "max_bytes": 10388632,
+          "cycles_present": 1460,
+          "expected_cycles": 1460,
+          "missing_cycles": [],
+          "n_missing_cycles": 0,
+          "duplicate_cycles": {},
+          "patterns": {
+            "gdas.YYYYMMDD.tHHz.sfcshp.bufr_d.nr": 1460
+          },
+          "odd_keys": [],
+          "n_odd_keys": 0,
+          "first_cycle": "20210101t00",
+          "last_cycle": "20211231t18",
+          "last_modified_range": [
+            "2026-03-25T15:24:27.000Z",
+            "2026-03-25T15:53:33.000Z"
+          ],
+          "months": {
+            "01": {
+              "n_files": 124,
+              "bytes": 727528120,
+              "median_bytes": 5915672.0,
+              "min_bytes": 5323728,
+              "max_bytes": 6066048,
+              "cycles_present": 124,
+              "expected_cycles": 124,
+              "missing_cycles": []
+            },
+            "02": {
+              "n_files": 112,
+              "bytes": 642595080,
+              "median_bytes": 5791160.0,
+              "min_bytes": 5154072,
+              "max_bytes": 5915848,
+              "cycles_present": 112,
+              "expected_cycles": 112,
+              "missing_cycles": []
+            },
+            "03": {
+              "n_files": 124,
+              "bytes": 640070920,
+              "median_bytes": 5544796.0,
+              "min_bytes": 3849712,
+              "max_bytes": 5915552,
+              "cycles_present": 124,
+              "expected_cycles": 124,
+              "missing_cycles": []
+            },
+            "04": {
+              "n_files": 120,
+              "bytes": 721863488,
+              "median_bytes": 6117412.0,
+              "min_bytes": 5116728,
+              "max_bytes": 6273896,
+              "cycles_present": 120,
+              "expected_cycles": 120,
+              "missing_cycles": []
+            },
+            "05": {
+              "n_files": 124,
+              "bytes": 730532288,
+              "median_bytes": 5885048.0,
+              "min_bytes": 5487296,
+              "max_bytes": 6215864,
+              "cycles_present": 124,
+              "expected_cycles": 124,
+              "missing_cycles": []
+            },
+            "06": {
+              "n_files": 120,
+              "bytes": 700479952,
+              "median_bytes": 5850880.0,
+              "min_bytes": 5613800,
+              "max_bytes": 5988664,
+              "cycles_present": 120,
+              "expected_cycles": 120,
+              "missing_cycles": []
+            },
+            "07": {
+              "n_files": 124,
+              "bytes": 745756616,
+              "median_bytes": 6001996.0,
+              "min_bytes": 4871400,
+              "max_bytes": 6343192,
+              "cycles_present": 124,
+              "expected_cycles": 124,
+              "missing_cycles": []
+            },
+            "08": {
+              "n_files": 124,
+              "bytes": 960583480,
+              "median_bytes": 6076464.0,
+              "min_bytes": 5746272,
+              "max_bytes": 10100560,
+              "cycles_present": 124,
+              "expected_cycles": 124,
+              "missing_cycles": []
+            },
+            "09": {
+              "n_files": 120,
+              "bytes": 1208536376,
+              "median_bytes": 10121988.0,
+              "min_bytes": 9622992,
+              "max_bytes": 10388632,
+              "cycles_present": 120,
+              "expected_cycles": 120,
+              "missing_cycles": []
+            },
+            "10": {
+              "n_files": 124,
+              "bytes": 1230182032,
+              "median_bytes": 9996704.0,
+              "min_bytes": 8492952,
+              "max_bytes": 10228840,
+              "cycles_present": 124,
+              "expected_cycles": 124,
+              "missing_cycles": []
+            },
+            "11": {
+              "n_files": 120,
+              "bytes": 1159672000,
+              "median_bytes": 9740856.0,
+              "min_bytes": 9111584,
+              "max_bytes": 9861552,
+              "cycles_present": 120,
+              "expected_cycles": 120,
+              "missing_cycles": []
+            },
+            "12": {
+              "n_files": 124,
+              "bytes": 1196941176,
+              "median_bytes": 9678476.0,
+              "min_bytes": 7546272,
+              "max_bytes": 9826760,
+              "cycles_present": 124,
+              "expected_cycles": 124,
+              "missing_cycles": []
+            }
+          }
+        },
+        "2022": {
+          "n_objects_listed": 1460,
+          "pages": 2,
+          "n_cycle_files": 1460,
+          "bytes": 14522679616,
+          "median_bytes": 9905508.0,
+          "min_bytes": 6319032,
+          "max_bytes": 10786248,
+          "cycles_present": 1460,
+          "expected_cycles": 1460,
+          "missing_cycles": [],
+          "n_missing_cycles": 0,
+          "duplicate_cycles": {},
+          "patterns": {
+            "gdas.YYYYMMDD.tHHz.sfcshp.bufr_d.nr": 1460
+          },
+          "odd_keys": [],
+          "n_odd_keys": 0,
+          "first_cycle": "20220101t00",
+          "last_cycle": "20221231t18",
+          "last_modified_range": [
+            "2026-03-27T12:41:04.000Z",
+            "2026-03-27T13:02:39.000Z"
+          ],
+          "months": {
+            "01": {
+              "n_files": 124,
+              "bytes": 1188809896,
+              "median_bytes": 9630124.0,
+              "min_bytes": 8587544,
+              "max_bytes": 9726560,
+              "cycles_present": 124,
+              "expected_cycles": 124,
+              "missing_cycles": []
+            },
+            "02": {
+              "n_files": 112,
+              "bytes": 1086599984,
+              "median_bytes": 9709436.0,
+              "min_bytes": 9052728,
+              "max_bytes": 9875632,
+              "cycles_present": 112,
+              "expected_cycles": 112,
+              "missing_cycles": []
+            },
+            "03": {
+              "n_files": 124,
+              "bytes": 1204572256,
+              "median_bytes": 9744028.0,
+              "min_bytes": 9358840,
+              "max_bytes": 9856744,
+              "cycles_present": 124,
+              "expected_cycles": 124,
+              "missing_cycles": []
+            },
+            "04": {
+              "n_files": 120,
+              "bytes": 1173796984,
+              "median_bytes": 9771412.0,
+              "min_bytes": 9626560,
+              "max_bytes": 9922528,
+              "cycles_present": 120,
+              "expected_cycles": 120,
+              "missing_cycles": []
+            },
+            "05": {
+              "n_files": 124,
+              "bytes": 1218071984,
+              "median_bytes": 9908236.0,
+              "min_bytes": 8864408,
+              "max_bytes": 10086728,
+              "cycles_present": 124,
+              "expected_cycles": 124,
+              "missing_cycles": []
+            },
+            "06": {
+              "n_files": 120,
+              "bytes": 1209005840,
+              "median_bytes": 10081988.0,
+              "min_bytes": 8790248,
+              "max_bytes": 10347688,
+              "cycles_present": 120,
+              "expected_cycles": 120,
+              "missing_cycles": []
+            },
+            "07": {
+              "n_files": 124,
+              "bytes": 1226748496,
+              "median_bytes": 9981404.0,
+              "min_bytes": 8337160,
+              "max_bytes": 10232176,
+              "cycles_present": 124,
+              "expected_cycles": 124,
+              "missing_cycles": []
+            },
+            "08": {
+              "n_files": 124,
+              "bytes": 1275654392,
+              "median_bytes": 10331156.0,
+              "min_bytes": 8382904,
+              "max_bytes": 10482728,
+              "cycles_present": 124,
+              "expected_cycles": 124,
+              "missing_cycles": []
+            },
+            "09": {
+              "n_files": 120,
+              "bytes": 1253121552,
+              "median_bytes": 10484236.0,
+              "min_bytes": 9039528,
+              "max_bytes": 10786248,
+              "cycles_present": 120,
+              "expected_cycles": 120,
+              "missing_cycles": []
+            },
+            "10": {
+              "n_files": 124,
+              "bytes": 1285336024,
+              "median_bytes": 10411460.0,
+              "min_bytes": 8791952,
+              "max_bytes": 10665072,
+              "cycles_present": 124,
+              "expected_cycles": 124,
+              "missing_cycles": []
+            },
+            "11": {
+              "n_files": 120,
+              "bytes": 1202712464,
+              "median_bytes": 10033388.0,
+              "min_bytes": 9333496,
+              "max_bytes": 10390776,
+              "cycles_present": 120,
+              "expected_cycles": 120,
+              "missing_cycles": []
+            },
+            "12": {
+              "n_files": 124,
+              "bytes": 1198249744,
+              "median_bytes": 9844136.0,
+              "min_bytes": 6319032,
+              "max_bytes": 9982592,
+              "cycles_present": 124,
+              "expected_cycles": 124,
+              "missing_cycles": []
+            }
+          }
+        }
+      }
+    },
+    "S2_adpsfc": {
+      "prefix": "observations/reanalysis/conv/convbufr/adpsfc",
+      "candidate": "S2/S1",
+      "note": "land surface BUFR (SYNOP + METAR copies) and possibly fixed buoys",
+      "years": {
+        "2018": {
+          "n_objects_listed": 1459,
+          "pages": 2,
+          "n_cycle_files": 1459,
+          "bytes": 21422102144,
+          "median_bytes": 14754080.0,
+          "min_bytes": 11032704,
+          "max_bytes": 16229432,
+          "cycles_present": 1459,
+          "expected_cycles": 1460,
+          "missing_cycles": [
+            "20181105t18"
+          ],
+          "n_missing_cycles": 1,
+          "duplicate_cycles": {},
+          "patterns": {
+            "gdas.YYYYMMDD.tHHz.adpsfc.bufr_d.nr": 1459
+          },
+          "odd_keys": [],
+          "n_odd_keys": 0,
+          "first_cycle": "20180101t00",
+          "last_cycle": "20181231t18",
+          "last_modified_range": [
+            "2025-01-01T14:39:37.000Z",
+            "2025-01-01T21:45:54.000Z"
+          ],
+          "months": {
+            "01": {
+              "n_files": 124,
+              "bytes": 1810099448,
+              "median_bytes": 14599000.0,
+              "min_bytes": 13395272,
+              "max_bytes": 15913480,
+              "cycles_present": 124,
+              "expected_cycles": 124,
+              "missing_cycles": []
+            },
+            "02": {
+              "n_files": 112,
+              "bytes": 1667735456,
+              "median_bytes": 14941644.0,
+              "min_bytes": 12697592,
+              "max_bytes": 16229432,
+              "cycles_present": 112,
+              "expected_cycles": 112,
+              "missing_cycles": []
+            },
+            "03": {
+              "n_files": 124,
+              "bytes": 1830308608,
+              "median_bytes": 14855256.0,
+              "min_bytes": 11049120,
+              "max_bytes": 15810944,
+              "cycles_present": 124,
+              "expected_cycles": 124,
+              "missing_cycles": []
+            },
+            "04": {
+              "n_files": 120,
+              "bytes": 1749388216,
+              "median_bytes": 14659896.0,
+              "min_bytes": 11032704,
+              "max_bytes": 15737720,
+              "cycles_present": 120,
+              "expected_cycles": 120,
+              "missing_cycles": []
+            },
+            "05": {
+              "n_files": 124,
+              "bytes": 1796079664,
+              "median_bytes": 14561484.0,
+              "min_bytes": 12111208,
+              "max_bytes": 15600592,
+              "cycles_present": 124,
+              "expected_cycles": 124,
+              "missing_cycles": []
+            },
+            "06": {
+              "n_files": 120,
+              "bytes": 1744784480,
+              "median_bytes": 14626816.0,
+              "min_bytes": 13039240,
+              "max_bytes": 15350200,
+              "cycles_present": 120,
+              "expected_cycles": 120,
+              "missing_cycles": []
+            },
+            "07": {
+              "n_files": 124,
+              "bytes": 1800627168,
+              "median_bytes": 14586544.0,
+              "min_bytes": 12169408,
+              "max_bytes": 15257768,
+              "cycles_present": 124,
+              "expected_cycles": 124,
+              "missing_cycles": []
+            },
+            "08": {
+              "n_files": 124,
+              "bytes": 1808002400,
+              "median_bytes": 14683704.0,
+              "min_bytes": 12882912,
+              "max_bytes": 15377528,
+              "cycles_present": 124,
+              "expected_cycles": 124,
+              "missing_cycles": []
+            },
+            "09": {
+              "n_files": 120,
+              "bytes": 1699291376,
+              "median_bytes": 14396496.0,
+              "min_bytes": 11781576,
+              "max_bytes": 15369704,
+              "cycles_present": 120,
+              "expected_cycles": 120,
+              "missing_cycles": []
+            },
+            "10": {
+              "n_files": 124,
+              "bytes": 1843976136,
+              "median_bytes": 14903464.0,
+              "min_bytes": 13969616,
+              "max_bytes": 15838664,
+              "cycles_present": 124,
+              "expected_cycles": 124,
+              "missing_cycles": []
+            },
+            "11": {
+              "n_files": 119,
+              "bytes": 1800278000,
+              "median_bytes": 15189616.0,
+              "min_bytes": 13917304,
+              "max_bytes": 16069664,
+              "cycles_present": 119,
+              "expected_cycles": 120,
+              "missing_cycles": [
+                "20181105t18"
+              ]
+            },
+            "12": {
+              "n_files": 124,
+              "bytes": 1871531192,
+              "median_bytes": 15137564.0,
+              "min_bytes": 14010464,
+              "max_bytes": 16003160,
+              "cycles_present": 124,
+              "expected_cycles": 124,
+              "missing_cycles": []
+            }
+          }
+        },
+        "2019": {
+          "n_objects_listed": 1460,
+          "pages": 2,
+          "n_cycle_files": 1460,
+          "bytes": 21790547760,
+          "median_bytes": 14912944.0,
+          "min_bytes": 11250320,
+          "max_bytes": 16565520,
+          "cycles_present": 1460,
+          "expected_cycles": 1460,
+          "missing_cycles": [],
+          "n_missing_cycles": 0,
+          "duplicate_cycles": {},
+          "patterns": {
+            "gdas.YYYYMMDD.tHHz.adpsfc.bufr_d.nr": 1460
+          },
+          "odd_keys": [],
+          "n_odd_keys": 0,
+          "first_cycle": "20190101t00",
+          "last_cycle": "20191231t18",
+          "last_modified_range": [
+            "2025-01-01T14:40:26.000Z",
+            "2025-01-31T19:30:39.000Z"
+          ],
+          "months": {
+            "01": {
+              "n_files": 124,
+              "bytes": 1884583816,
+              "median_bytes": 15234508.0,
+              "min_bytes": 14047456,
+              "max_bytes": 16112992,
+              "cycles_present": 124,
+              "expected_cycles": 124,
+              "missing_cycles": []
+            },
+            "02": {
+              "n_files": 112,
+              "bytes": 1728377088,
+              "median_bytes": 15408076.0,
+              "min_bytes": 14184536,
+              "max_bytes": 16558792,
+              "cycles_present": 112,
+              "expected_cycles": 112,
+              "missing_cycles": []
+            },
+            "03": {
+              "n_files": 124,
+              "bytes": 1872592080,
+              "median_bytes": 15153556.0,
+              "min_bytes": 13104592,
+              "max_bytes": 16189616,
+              "cycles_present": 124,
+              "expected_cycles": 124,
+              "missing_cycles": []
+            },
+            "04": {
+              "n_files": 120,
+              "bytes": 1790542680,
+              "median_bytes": 14963636.0,
+              "min_bytes": 13981504,
+              "max_bytes": 15712416,
+              "cycles_present": 120,
+              "expected_cycles": 120,
+              "missing_cycles": []
+            },
+            "05": {
+              "n_files": 124,
+              "bytes": 1840333272,
+              "median_bytes": 14872192.0,
+              "min_bytes": 13537992,
+              "max_bytes": 15923848,
+              "cycles_present": 124,
+              "expected_cycles": 124,
+              "missing_cycles": []
+            },
+            "06": {
+              "n_files": 120,
+              "bytes": 1754552064,
+              "median_bytes": 14617964.0,
+              "min_bytes": 13980096,
+              "max_bytes": 15438992,
+              "cycles_present": 120,
+              "expected_cycles": 120,
+              "missing_cycles": []
+            },
+            "07": {
+              "n_files": 124,
+              "bytes": 1794707712,
+              "median_bytes": 14484876.0,
+              "min_bytes": 13463264,
+              "max_bytes": 15158800,
+              "cycles_present": 124,
+              "expected_cycles": 124,
+              "missing_cycles": []
+            },
+            "08": {
+              "n_files": 124,
+              "bytes": 1804724096,
+              "median_bytes": 14591080.0,
+              "min_bytes": 13714992,
+              "max_bytes": 15361480,
+              "cycles_present": 124,
+              "expected_cycles": 124,
+              "missing_cycles": []
+            },
+            "09": {
+              "n_files": 120,
+              "bytes": 1749054520,
+              "median_bytes": 14644156.0,
+              "min_bytes": 11250320,
+              "max_bytes": 15419360,
+              "cycles_present": 120,
+              "expected_cycles": 120,
+              "missing_cycles": []
+            },
+            "10": {
+              "n_files": 124,
+              "bytes": 1865211264,
+              "median_bytes": 15063348.0,
+              "min_bytes": 13890656,
+              "max_bytes": 16232192,
+              "cycles_present": 124,
+              "expected_cycles": 124,
+              "missing_cycles": []
+            },
+            "11": {
+              "n_files": 120,
+              "bytes": 1809498704,
+              "median_bytes": 15124092.0,
+              "min_bytes": 13761688,
+              "max_bytes": 16036104,
+              "cycles_present": 120,
+              "expected_cycles": 120,
+              "missing_cycles": []
+            },
+            "12": {
+              "n_files": 124,
+              "bytes": 1896370464,
+              "median_bytes": 15275060.0,
+              "min_bytes": 14068224,
+              "max_bytes": 16565520,
+              "cycles_present": 124,
+              "expected_cycles": 124,
+              "missing_cycles": []
+            }
+          }
+        },
+        "2020": {
+          "n_objects_listed": 1449,
+          "pages": 2,
+          "n_cycle_files": 1449,
+          "bytes": 21798750920,
+          "median_bytes": 14846040.0,
+          "min_bytes": 9802248,
+          "max_bytes": 17535224,
+          "cycles_present": 1449,
+          "expected_cycles": 1464,
+          "missing_cycles": [
+            "20200307t00",
+            "20200307t06",
+            "20200307t12",
+            "20200307t18",
+            "20200414t06",
+            "20200414t12",
+            "20200414t18",
+            "20200521t06",
+            "20200521t12",
+            "20200521t18",
+            "20200523t00",
+            "20200523t18",
+            "20200525t00",
+            "20200525t18",
+            "20200624t12"
+          ],
+          "n_missing_cycles": 15,
+          "duplicate_cycles": {},
+          "patterns": {
+            "gdas.YYYYMMDD.tHHz.adpsfc.bufr_d.nr": 1449
+          },
+          "odd_keys": [],
+          "n_odd_keys": 0,
+          "first_cycle": "20200101t00",
+          "last_cycle": "20201231t18",
+          "last_modified_range": [
+            "2025-03-13T16:05:19.000Z",
+            "2025-03-15T17:00:36.000Z"
+          ],
+          "months": {
+            "01": {
+              "n_files": 124,
+              "bytes": 1866284720,
+              "median_bytes": 15110484.0,
+              "min_bytes": 13431088,
+              "max_bytes": 16012136,
+              "cycles_present": 124,
+              "expected_cycles": 124,
+              "missing_cycles": []
+            },
+            "02": {
+              "n_files": 116,
+              "bytes": 1766816688,
+              "median_bytes": 15233356.0,
+              "min_bytes": 12166128,
+              "max_bytes": 16581152,
+              "cycles_present": 116,
+              "expected_cycles": 116,
+              "missing_cycles": []
+            },
+            "03": {
+              "n_files": 120,
+              "bytes": 1806530072,
+              "median_bytes": 15075524.0,
+              "min_bytes": 11695376,
+              "max_bytes": 16051928,
+              "cycles_present": 120,
+              "expected_cycles": 124,
+              "missing_cycles": [
+                "20200307t00",
+                "20200307t06",
+                "20200307t12",
+                "20200307t18"
+              ]
+            },
+            "04": {
+              "n_files": 117,
+              "bytes": 1737201264,
+              "median_bytes": 14859776.0,
+              "min_bytes": 13897792,
+              "max_bytes": 16006584,
+              "cycles_present": 117,
+              "expected_cycles": 120,
+              "missing_cycles": [
+                "20200414t06",
+                "20200414t12",
+                "20200414t18"
+              ]
+            },
+            "05": {
+              "n_files": 117,
+              "bytes": 1728076816,
+              "median_bytes": 14785968.0,
+              "min_bytes": 13864632,
+              "max_bytes": 15646544,
+              "cycles_present": 117,
+              "expected_cycles": 124,
+              "missing_cycles": [
+                "20200521t06",
+                "20200521t12",
+                "20200521t18",
+                "20200523t00",
+                "20200523t18",
+                "20200525t00",
+                "20200525t18"
+              ]
+            },
+            "06": {
+              "n_files": 119,
+              "bytes": 1738661248,
+              "median_bytes": 14677800.0,
+              "min_bytes": 13857696,
+              "max_bytes": 15285576,
+              "cycles_present": 119,
+              "expected_cycles": 120,
+              "missing_cycles": [
+                "20200624t12"
+              ]
+            },
+            "07": {
+              "n_files": 124,
+              "bytes": 1798317480,
+              "median_bytes": 14507900.0,
+              "min_bytes": 13807048,
+              "max_bytes": 15291344,
+              "cycles_present": 124,
+              "expected_cycles": 124,
+              "missing_cycles": []
+            },
+            "08": {
+              "n_files": 124,
+              "bytes": 1783861664,
+              "median_bytes": 14439404.0,
+              "min_bytes": 11451928,
+              "max_bytes": 15148544,
+              "cycles_present": 124,
+              "expected_cycles": 124,
+              "missing_cycles": []
+            },
+            "09": {
+              "n_files": 120,
+              "bytes": 1722706200,
+              "median_bytes": 14359968.0,
+              "min_bytes": 13430800,
+              "max_bytes": 15238216,
+              "cycles_present": 120,
+              "expected_cycles": 120,
+              "missing_cycles": []
+            },
+            "10": {
+              "n_files": 124,
+              "bytes": 1831961392,
+              "median_bytes": 14439872.0,
+              "min_bytes": 10877440,
+              "max_bytes": 17422672,
+              "cycles_present": 124,
+              "expected_cycles": 124,
+              "missing_cycles": []
+            },
+            "11": {
+              "n_files": 120,
+              "bytes": 1972392688,
+              "median_bytes": 16395660.0,
+              "min_bytes": 13821136,
+              "max_bytes": 17535224,
+              "cycles_present": 120,
+              "expected_cycles": 120,
+              "missing_cycles": []
+            },
+            "12": {
+              "n_files": 124,
+              "bytes": 2045940688,
+              "median_bytes": 16533144.0,
+              "min_bytes": 9802248,
+              "max_bytes": 17457400,
+              "cycles_present": 124,
+              "expected_cycles": 124,
+              "missing_cycles": []
+            }
+          }
+        },
+        "2021": {
+          "n_objects_listed": 1460,
+          "pages": 2,
+          "n_cycle_files": 1460,
+          "bytes": 23902132912,
+          "median_bytes": 16383008.0,
+          "min_bytes": 14190248,
+          "max_bytes": 18313648,
+          "cycles_present": 1460,
+          "expected_cycles": 1460,
+          "missing_cycles": [],
+          "n_missing_cycles": 0,
+          "duplicate_cycles": {},
+          "patterns": {
+            "gdas.YYYYMMDD.tHHz.adpsfc.bufr_d.nr": 1460
+          },
+          "odd_keys": [],
+          "n_odd_keys": 0,
+          "first_cycle": "20210101t00",
+          "last_cycle": "20211231t18",
+          "last_modified_range": [
+            "2023-11-10T20:52:54.000Z",
+            "2026-06-03T14:40:20.000Z"
+          ],
+          "months": {
+            "01": {
+              "n_files": 124,
+              "bytes": 1963694912,
+              "median_bytes": 15889076.0,
+              "min_bytes": 14362176,
+              "max_bytes": 16764504,
+              "cycles_present": 124,
+              "expected_cycles": 124,
+              "missing_cycles": []
+            },
+            "02": {
+              "n_files": 112,
+              "bytes": 1820709872,
+              "median_bytes": 16283824.0,
+              "min_bytes": 14614992,
+              "max_bytes": 17495616,
+              "cycles_present": 112,
+              "expected_cycles": 112,
+              "missing_cycles": []
+            },
+            "03": {
+              "n_files": 124,
+              "bytes": 2029359112,
+              "median_bytes": 16338444.0,
+              "min_bytes": 15404408,
+              "max_bytes": 17505528,
+              "cycles_present": 124,
+              "expected_cycles": 124,
+              "missing_cycles": []
+            },
+            "04": {
+              "n_files": 120,
+              "bytes": 1947987536,
+              "median_bytes": 16289020.0,
+              "min_bytes": 14190248,
+              "max_bytes": 17197944,
+              "cycles_present": 120,
+              "expected_cycles": 120,
+              "missing_cycles": []
+            },
+            "05": {
+              "n_files": 124,
+              "bytes": 2011209248,
+              "median_bytes": 16283024.0,
+              "min_bytes": 15223920,
+              "max_bytes": 17054632,
+              "cycles_present": 124,
+              "expected_cycles": 124,
+              "missing_cycles": []
+            },
+            "06": {
+              "n_files": 120,
+              "bytes": 1941897992,
+              "median_bytes": 16149672.0,
+              "min_bytes": 15344760,
+              "max_bytes": 17057392,
+              "cycles_present": 120,
+              "expected_cycles": 120,
+              "missing_cycles": []
+            },
+            "07": {
+              "n_files": 124,
+              "bytes": 1993068696,
+              "median_bytes": 16120604.0,
+              "min_bytes": 14792840,
+              "max_bytes": 17130920,
+              "cycles_present": 124,
+              "expected_cycles": 124,
+              "missing_cycles": []
+            },
+            "08": {
+              "n_files": 124,
+              "bytes": 1998520376,
+              "median_bytes": 16204704.0,
+              "min_bytes": 14774192,
+              "max_bytes": 17195592,
+              "cycles_present": 124,
+              "expected_cycles": 124,
+              "missing_cycles": []
+            },
+            "09": {
+              "n_files": 120,
+              "bytes": 1967435360,
+              "median_bytes": 16418052.0,
+              "min_bytes": 15642608,
+              "max_bytes": 17289376,
+              "cycles_present": 120,
+              "expected_cycles": 120,
+              "missing_cycles": []
+            },
+            "10": {
+              "n_files": 124,
+              "bytes": 2073451200,
+              "median_bytes": 16765164.0,
+              "min_bytes": 15241872,
+              "max_bytes": 17619128,
+              "cycles_present": 124,
+              "expected_cycles": 124,
+              "missing_cycles": []
+            },
+            "11": {
+              "n_files": 120,
+              "bytes": 2019295760,
+              "median_bytes": 16833532.0,
+              "min_bytes": 15589800,
+              "max_bytes": 17903200,
+              "cycles_present": 120,
+              "expected_cycles": 120,
+              "missing_cycles": []
+            },
+            "12": {
+              "n_files": 124,
+              "bytes": 2135502848,
+              "median_bytes": 17241920.0,
+              "min_bytes": 16214352,
+              "max_bytes": 18313648,
+              "cycles_present": 124,
+              "expected_cycles": 124,
+              "missing_cycles": []
+            }
+          }
+        },
+        "2022": {
+          "n_objects_listed": 1464,
+          "pages": 2,
+          "n_cycle_files": 1464,
+          "bytes": 25543790736,
+          "median_bytes": 17463776.0,
+          "min_bytes": 14684456,
+          "max_bytes": 19396320,
+          "cycles_present": 1460,
+          "expected_cycles": 1460,
+          "missing_cycles": [],
+          "n_missing_cycles": 0,
+          "duplicate_cycles": {
+            "20220701t00": [
+              "observations/reanalysis/conv/convbufr/adpsfc/2022/05/gdas.20220701.t00z.adpsfc.bufr_d.nr",
+              "observations/reanalysis/conv/convbufr/adpsfc/2022/07/gdas.20220701.t00z.adpsfc.bufr_d.nr"
+            ],
+            "20220701t06": [
+              "observations/reanalysis/conv/convbufr/adpsfc/2022/05/gdas.20220701.t06z.adpsfc.bufr_d.nr",
+              "observations/reanalysis/conv/convbufr/adpsfc/2022/07/gdas.20220701.t06z.adpsfc.bufr_d.nr"
+            ],
+            "20220701t12": [
+              "observations/reanalysis/conv/convbufr/adpsfc/2022/05/gdas.20220701.t12z.adpsfc.bufr_d.nr",
+              "observations/reanalysis/conv/convbufr/adpsfc/2022/07/gdas.20220701.t12z.adpsfc.bufr_d.nr"
+            ],
+            "20220701t18": [
+              "observations/reanalysis/conv/convbufr/adpsfc/2022/05/gdas.20220701.t18z.adpsfc.bufr_d.nr",
+              "observations/reanalysis/conv/convbufr/adpsfc/2022/07/gdas.20220701.t18z.adpsfc.bufr_d.nr"
+            ]
+          },
+          "patterns": {
+            "gdas.YYYYMMDD.tHHz.adpsfc.bufr_d.nr": 1464
+          },
+          "odd_keys": [],
+          "n_odd_keys": 0,
+          "first_cycle": "20220101t00",
+          "last_cycle": "20221231t18",
+          "last_modified_range": [
+            "2023-11-14T19:29:05.000Z",
+            "2026-06-03T15:00:00.000Z"
+          ],
+          "months": {
+            "01": {
+              "n_files": 124,
+              "bytes": 2097127096,
+              "median_bytes": 16967468.0,
+              "min_bytes": 14684456,
+              "max_bytes": 18055496,
+              "cycles_present": 124,
+              "expected_cycles": 124,
+              "missing_cycles": []
+            },
+            "02": {
+              "n_files": 112,
+              "bytes": 1916438576,
+              "median_bytes": 17062736.0,
+              "min_bytes": 15437176,
+              "max_bytes": 18390968,
+              "cycles_present": 112,
+              "expected_cycles": 112,
+              "missing_cycles": []
+            },
+            "03": {
+              "n_files": 124,
+              "bytes": 2119584048,
+              "median_bytes": 17100748.0,
+              "min_bytes": 16323232,
+              "max_bytes": 17880136,
+              "cycles_present": 124,
+              "expected_cycles": 124,
+              "missing_cycles": []
+            },
+            "04": {
+              "n_files": 120,
+              "bytes": 2083954752,
+              "median_bytes": 17407488.0,
+              "min_bytes": 16424448,
+              "max_bytes": 18215456,
+              "cycles_present": 120,
+              "expected_cycles": 120,
+              "missing_cycles": []
+            },
+            "05": {
+              "n_files": 124,
+              "bytes": 2180431056,
+              "median_bytes": 17597828.0,
+              "min_bytes": 16443296,
+              "max_bytes": 18473640,
+              "cycles_present": 124,
+              "expected_cycles": 124,
+              "missing_cycles": []
+            },
+            "06": {
+              "n_files": 120,
+              "bytes": 2023240448,
+              "median_bytes": 16842740.0,
+              "min_bytes": 16154320,
+              "max_bytes": 17807704,
+              "cycles_present": 120,
+              "expected_cycles": 120,
+              "missing_cycles": []
+            },
+            "07": {
+              "n_files": 128,
+              "bytes": 2168183568,
+              "median_bytes": 16976292.0,
+              "min_bytes": 15341952,
+              "max_bytes": 17744920,
+              "cycles_present": 124,
+              "expected_cycles": 124,
+              "missing_cycles": []
+            },
+            "08": {
+              "n_files": 124,
+              "bytes": 2203255552,
+              "median_bytes": 17794296.0,
+              "min_bytes": 15598936,
+              "max_bytes": 18762856,
+              "cycles_present": 124,
+              "expected_cycles": 124,
+              "missing_cycles": []
+            },
+            "09": {
+              "n_files": 120,
+              "bytes": 2128820864,
+              "median_bytes": 17799680.0,
+              "min_bytes": 16179400,
+              "max_bytes": 18386856,
+              "cycles_present": 120,
+              "expected_cycles": 120,
+              "missing_cycles": []
+            },
+            "10": {
+              "n_files": 124,
+              "bytes": 2200744128,
+              "median_bytes": 17771416.0,
+              "min_bytes": 16964392,
+              "max_bytes": 18564952,
+              "cycles_present": 124,
+              "expected_cycles": 124,
+              "missing_cycles": []
+            },
+            "11": {
+              "n_files": 120,
+              "bytes": 2159765832,
+              "median_bytes": 17991848.0,
+              "min_bytes": 16893040,
+              "max_bytes": 19150640,
+              "cycles_present": 120,
+              "expected_cycles": 120,
+              "missing_cycles": []
+            },
+            "12": {
+              "n_files": 124,
+              "bytes": 2262244816,
+              "median_bytes": 18255820.0,
+              "min_bytes": 17326584,
+              "max_bytes": 19396320,
+              "cycles_present": 124,
+              "expected_cycles": 124,
+              "missing_cycles": []
+            }
+          }
+        }
+      }
+    }
+  }
+}

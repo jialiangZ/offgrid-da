@@ -1,0 +1,31 @@
+{
+  "generated": "2026-12-17T00:02:32",
+  "git_head": "e2ef36b930013c178703dd1c35ba0d2c6c577199",
+  "cycle": "2021-01-15T00",
+  "n_merged_tokens": 55993,
+  "n_aircar": 55300,
+  "n_aircft_after_cross_stream_dedup": 1732,
+  "cross_stream_pairs": 20,
+  "device": "NVIDIA RTX PRO 6000 Blackwell Workstation Edition",
+  "checks": {
+    "init_analysis_equals_background_H6_only": true,
+    "init_analysis_equals_background_with_branch": true,
+    "grad_value_dims_at_init_blocked_by_zero_head": true,
+    "empty_source_increment_exactly_zero": true,
+    "h6_query_tensor_identical_with_branch": true,
+    "h6_base_calls_recorded": 0,
+    "branch_changes_analysis": true,
+    "active_grid_fraction": 1.0,
+    "meta_output_identical_regardless_of_perturbed_measurements": true,
+    "meta_vs_real_outputs_differ": true,
+    "grad_abs_sum_value_dims": 3.476647592037807e-08,
+    "grad_abs_sum_meta_dims": 1.6205765973609232e-07,
+    "grad_nonzero_value_dims": true,
+    "forward_reproducible_bitwise": true
+  },
+  "step_ms_median_H6": 335.4,
+  "step_ms_median_H6_plus_merged_aircraft": 413.1,
+  "peak_MiB_H6": 15370.0,
+  "peak_MiB_with_branch": 16579.0,
+  "all_pass": true
+}

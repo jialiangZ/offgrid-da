@@ -1,0 +1,40 @@
+{
+  "generated": "2026-12-16T23:46:34",
+  "kind": "surface",
+  "files": [
+    {
+      "file": "gdas.20210115.t00z.adpsfc.bufr_d.nr",
+      "bytes": 15362648,
+      "sha256": "d1e28e228d2963a8ab687379978db8454c8ed34be8a087ddafdce0a66d7a2155",
+      "data_messages": 29204,
+      "subsets": 78990,
+      "decode_seconds": 93.19,
+      "n_distinct_sequences": 2338,
+      "other_descriptors": {
+        "4002:MNTH     MONTH": 125270,
+        "4003:DAYS     DAY": 125270,
+        "4004:HOUR     HOUR": 125270,
+        "4005:MINU     MINUTES": 125270,
+        "7032:HSALG    HEIGHT OF SENSOR ABOVELOCAL GROUND": 107216,
+        "7033:HSAWS    HEIGHT OF SENSOR ABOVEWATER SURFACE": 107216,
+        "20012:CLTP     CLOUD TYPE": 88140,
+        "35195:SEQNUM   CHANNEL SEQUENCE NUMBER": 79046,
+        "4200:RCYR     YEAR   - TIME OF RECEIPT": 79046,
+        "4201:RCMO     MONTH  - TIME OF RECEIPT": 79046,
+        "4202:RCDY     DAY    - TIME OF RECEIPT": 79046,
+        "4203:RCHR     HOUR   - TIME OF RECEIPT": 79046,
+        "4204:RCMI     MINUTE - TIME OF RECEIPT": 79046,
+        "63000:BYTCNT": 78990,
+        "8002:VSSO     VERT. SIGNIFICANCE (SFC OBSERVATION)": 67153,
+        "4024:TPHR     TIME PERIOD OR DISPLACEMENT": 48536,
+        "10052:ALSE     ALTIMETER SETTING": 46280,
+        "4001:YEAR     YEAR": 46280,
+        "11202:PKWDDR   PEAK WIND DIRECTION": 46280,
+        "11203:PKWDSP   PEAK WIND SPEED": 46280
+      }
+    }
+  ],
+  "rows": 78990,
+  "levels": 0,
+  "decode_seconds": 93.19
+}

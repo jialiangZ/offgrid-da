@@ -1,0 +1,30 @@
+{
+  "generated": "2026-12-16T23:56:38",
+  "git_head": "e2ef36b930013c178703dd1c35ba0d2c6c577199",
+  "adpupa_per_level_time": false,
+  "adpupa_per_part_receipt": true,
+  "n_levels": 1651713,
+  "n_parts": 71994,
+  "receipt_available_fraction_parts": 1.0,
+  "level_columns": [
+    "report",
+    "vsig",
+    "pressure_pa",
+    "gph_m",
+    "t_k",
+    "td_k",
+    "wdir",
+    "wspd",
+    "qmpr",
+    "qmgp",
+    "qmat",
+    "qmdd",
+    "qmwn",
+    "file",
+    "report_global",
+    "profile_id"
+  ],
+  "igra_etime_available_fraction_2018_2022": "<0.1 % (2026-12-13 audit)",
+  "prepbufr_HRDR": "present in the operational prepbufr format (acft_profiles sample carries HRDR per level) but the NNJA prepbufr subset has no RAOB reports (first-round §5.5) → not available for S3/S3q from NNJA",
+  "conclusion": "Only per-part receipt is provable; whether an individual level was observed before t cannot be shown from NNJA adpupa. S3/S3q keep the whole-profile receipt bound (strict group = TEMP parts received ≤ t+30 min) and the retrospective group; no change to the first-round conclusion."
+}

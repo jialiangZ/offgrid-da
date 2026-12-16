@@ -1,0 +1,52 @@
+{
+  "generated": "2026-12-16T23:56:36",
+  "git_head": "e2ef36b930013c178703dd1c35ba0d2c6c577199",
+  "cycle": "2021-01-15T00",
+  "bufr_per_file": [
+    {
+      "file": "gdas.20210115.t00z.satwnd.tm00.bufr_d",
+      "bytes": 249840240,
+      "subsets": 3519886,
+      "bufr_bytes_per_subset": 71.0,
+      "cpu_seconds": 851.6,
+      "wall_seconds": 190.3,
+      "skipped": 835
+    },
+    {
+      "file": "gdas.20210115.t06z.satwnd.tm00.bufr_d",
+      "bytes": 228125848,
+      "subsets": 2120734,
+      "bufr_bytes_per_subset": 107.6,
+      "cpu_seconds": 739.7,
+      "wall_seconds": 157.6,
+      "skipped": 1024
+    },
+    {
+      "file": "gdas.20210115.t12z.satwnd.tm00.bufr_d",
+      "bytes": 249315368,
+      "subsets": 2477458,
+      "bufr_bytes_per_subset": 100.6,
+      "cpu_seconds": 861.9,
+      "wall_seconds": 183.2,
+      "skipped": 982
+    },
+    {
+      "file": "gdas.20210115.t18z.satwnd.tm00.bufr_d",
+      "bytes": 248962816,
+      "subsets": 3299143,
+      "bufr_bytes_per_subset": 75.5,
+      "cpu_seconds": 840.7,
+      "wall_seconds": 185.0,
+      "skipped": 537
+    }
+  ],
+  "decoded_parquet_bytes_per_row": 10.18,
+  "decoded_parquet_MiB": 110.8,
+  "thinning_rule": "one vector per (cos-lat cell × 25 hPa bin), highest PCCF first (tie: earliest receipt)",
+  "nnja_ai": {
+    "v2_amv_satwnd": "gs://nnja-ai data/v2/amv/satwnd/NC0050xx/OBS_DATE=… daily parquet; first OBS_DATE 2025-07-10 (near-real-time), NO 2018–2022 history; schema has TSIG/PRLC/AMVQIC but no receipt time",
+    "v2_sample": "NC005081 2025-07-10: 325,980 vectors, 90.9 bytes/row (parquet)",
+    "v2_conv_prepbufr": "ASCATW/AIRCAR/… from 2025-07-10 only; ASCATW parquet has DHR but no RCT",
+    "v1": "conv/adpsfc NC000001… + adpupa NC002001 daily parquet 2018–2022 (SYNOP/RAOB subsets, 1.6–5 MB/day), no aircraft/ASCAT/AMV"
+  }
+}

@@ -131,12 +131,13 @@ def _first(els, kid):
 # ---------------------------------------------------------------------------------------------- aircraft
 AIRCRAFT_FIELDS = {35200: "rsrd", 35201: "exprsrd_h", 35021: "buhd", 35023: "borg", 35022: "bultim", 35194: "bbb", 33215: "corn",
                    1198: "rpid", 1006: "acid", 1008: "acrn", 1111: "oapt", 1112: "dapt", 2065: "arst",
-                   7197: "flvl_m", 7196: "psal_m", 7004: "prlc_pa", 10070: "ialt_m", 7002: "height_m", 7007: "flvl_hpa",
+                   7197: "flvl_m", 7196: "psal_m", 7004: "prlc_pa", 10070: "ialt_m", 7002: "hmsl_m", 7007: "heit_m",   # NCEP local table (verified B2): 007002 HMSL "height or altitude", 007007 HEIT "height" (reference undocumented), 007197 FLVL, 007196 PSAL, 010070 IALT, 007010 FLVLST
                    8004: "pof", 8009: "dpof", 2062: "tadr", 2001: "tost", 2064: "rolq", 2070: "osll", 2005: "pcat", 2002: "tiwm", 33025: "intv", 33026: "mstq",
-                   33193: "qmat", 12101: "t_k", 33195: "qmwn", 11001: "wdir", 11002: "wspd", 11031: "u_ms", 11032: "v_ms", 11036: "w_component?",
+                   33193: "qmat", 12101: "t_k", 33195: "qmwn", 11001: "wdir", 11002: "wspd",
+                   11031: "turb_deg", 11032: "turb_h_m", 11033: "turb_code3", 11036: "turb_intensity",   # NCEP local 011031 = DGOT degree of turbulence (NOT a u/v component; first-round mislabel corrected in B2)
                    33194: "qmdd", 12103: "td_k", 13002: "mixr", 13003: "rehu", 11100: "tasp", 11101: "avlu", 11102: "avlv", 11104: "acth",
-                   20061: "lat_displacement", 20062: "lon_displacement", 1009: "aircraft_type?", 20001: "flight_type?", 7010: "height_of_sensor_m",
-                   11033: "w_vertical_ms", 11076: "turbulence?", 20003: "flight_phase_detail?", 20041: "icing?", 2061: "mixing_ratio_type?",
+                   20061: "lat_displacement", 20062: "lon_displacement", 1009: "aircraft_type?", 20001: "flight_type?", 7010: "flvlst_m",
+                   11076: "peak_turb_intensity", 20003: "present_weather", 20041: "airframe_icing", 2061: "instrument_type?",
                    1023: "aircraft_type_code?", 20194: "turbulence_code1?", 20195: "turbulence_code2?", 20196: "icing_code1?", 20197: "icing_code2?"}
 
 
@@ -295,7 +296,7 @@ def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = ap.add_subparsers(dest="cmd", required=True)
     p = sub.add_parser("inspect"); p.add_argument("file"); p.add_argument("--max-messages", type=int, default=400)
-    p = sub.add_parser("decode"); p.add_argument("kind", choices=["aircraft", "ascat", "satwnd", "prepbufr"]); p.add_argument("files", nargs="+"); p.add_argument("--out", required=True); p.add_argument("--tag", required=True)
+    p = sub.add_parser("decode"); p.add_argument("kind", choices=["aircraft", "ascat", "satwnd", "prepbufr", "surface"]); p.add_argument("files", nargs="+"); p.add_argument("--out", required=True); p.add_argument("--tag", required=True)
     p.add_argument("--types", default=None, help="prepbufr: comma-separated TYP values to keep")
     a = ap.parse_args(argv)
     if a.cmd == "inspect":
@@ -322,6 +323,8 @@ def main(argv=None):
             df, st = decode_ascat(f)
         elif a.kind == "satwnd":
             df, st = satwnd.decode_satwnd(f)
+        elif a.kind == "surface":
+            df, st = decode_surface(f)
         else:
             types = {int(x) for x in a.types.split(",")} if a.types else None
             df, lev, st = decode_prepbufr(f, types=types); L.append(lev)
@@ -334,6 +337,61 @@ def main(argv=None):
     (out / f"{a.tag}_manifest.json").write_text(json.dumps({"generated": time.strftime("%Y-%m-%dT%H:%M:%S"), "kind": a.kind, "files": M, "rows": len(rep),
                                                             "levels": int(sum(m.get("levels", 0) for m in M)), "decode_seconds": round(sum(m["decode_seconds"] for m in M), 2)}, indent=2, default=str) + "\n")
     print("written", out / a.tag, "rows", len(rep))
+
+
+
+# ---------------------------------------------------------------------------------------------- surface (adpsfc / sfcshp)
+SURFACE_FIELDS = {1198: "rpid", 1001: "wmob", 1002: "wmos", 1203: "shpc", 33215: "corn", 35200: "rsrd", 35201: "exprsrd_h", 35021: "buhd", 35023: "borg", 35022: "bultim", 35194: "bbb",
+                  2193: "itso", 2001: "tost", 13194: "inpc", 20001: "hovi_m", 2002: "tiwm", 33195: "qmwn", 11001: "wdir", 11002: "wspd", 33193: "qmat", 12101: "t_k", 33194: "qmdd", 12103: "td_k",
+                  2038: "msst", 33218: "qmst", 22043: "sst_k", 33207: "qmpr", 10004: "pres_pa", 10051: "pmsl_pa", 10063: "chpt", 10061: "hpc3_pa", 10062: "hpc24_pa", 13021: "tp06", 11031: "turb_deg", 11032: "turb_h_m", 11033: "turb_code3", 11036: "turb_intensity",
+                  20010: "tocc_pct", 20201: "hblcs", 8002: "vsso", 20011: "clam", 20012: "cltp", 20013: "hocb_m", 22012: "poww_s", 22011: "wcow", 22014: "howv_m", 22013: "whwm", 22021: "pswq", 11041: "wlot",
+                  11031: "turb_deg", 11032: "turb_h_m", 12102: "tmax_k", 12111: "tmin_k", 12112: "tmin12_k", 13019: "tp01", 13020: "tp03", 13022: "tp12", 13023: "tp24", 20003: "wtw1", 20004: "wtw2", 20005: "waw1",
+                  7004: "prlc_pa", 10008: "gph_m", 22061: "seaice_k", 20062: "ice_pct", 1005: "bpid", 7033: "hsaws_m", 8021: "tsig", 4025: "tpmi_h", 22038: "terc_dm", 22040: "tider_m",
+                  2005: "pcat", 13003: "rehu", 12111: "tmin_k", 12112: "tmin12_k", 1012: "domo", 1062: "icao", 1199: "thrpt", 4024: "tphr_h", 20002: "vtvi_m", 7032: "hsalg_m", 8201: "relation", 12100 + 0: "t_extra", 11042 + 0: "w_extra"}
+
+
+def decode_surface(path) -> tuple[pd.DataFrame, dict]:
+    """One row per subset (= one surface report) for ``adpsfc`` (land SYNOP/METAR copies, fixed buoys) and ``sfcshp`` (ships, drifting buoys)."""
+    path = Path(path); t0 = time.time(); rows = []; n_msg = 0; seqs = Counter(); vocab = OrderedDict(); others = Counter()
+    for mi, m in enumerate(messages(path)):
+        if _val(m, "data_category") not in (0, 1):      # surface data: adpsfc = category 0 (surface data - land), sfcshp = 1 (surface data - sea); definitions (11) skipped
+            continue
+        n_msg += 1
+        td = m.template_data.value
+        for si, (ds, vs) in enumerate(zip(td.decoded_descriptors_all_subsets, td.decoded_values_all_subsets)):
+            els = _flatten(ds, vs)
+            seqs[tuple(k for k, _ in els if k not in (31000, 31001, 63255))] += 1
+            r = {"file": path.name, "msg": mi, "subset": si}
+            obs = None; recv = None
+            for j, (k, v) in enumerate(els):
+                if k in (31000, 31001, 63255):
+                    continue
+                if k == 4001 and obs is None:
+                    obs = _time_from(els, j, with_seconds=False)
+                elif k == 8202:
+                    r["rcts"] = v; recv = _receipt(els, j)
+                elif k in SURFACE_FIELDS and SURFACE_FIELDS[k] not in r:
+                    r[SURFACE_FIELDS[k]] = _s(v)
+                elif k == 58008:
+                    r["n_raw_strings"] = r.get("n_raw_strings", 0) + 1
+                elif k == 5002 and "lat" not in r:
+                    r["lat"] = float(v) if v is not None else None
+                elif k == 6002 and "lon" not in r:
+                    r["lon"] = float(v) if v is not None else None
+                elif k == 7001 and "selv_m" not in r:
+                    r["selv_m"] = v
+                else:
+                    if getattr(ds[0], "F", None) == 0:
+                        others[k] += 1
+                    if k not in vocab:
+                        d = next(dd for dd, vv in zip(ds, vs) if dd.id == k)
+                        vocab[k] = getattr(d, "name", "?")
+            r["obs_time"] = obs; r["received"] = recv; r["n_elements"] = len(els)
+            rows.append(r)
+    df = pd.DataFrame(rows)
+    stats = {"file": path.name, "bytes": path.stat().st_size, "sha256": hashlib.sha256(path.read_bytes()).hexdigest(), "data_messages": n_msg, "subsets": len(rows),
+             "decode_seconds": round(time.time() - t0, 2), "n_distinct_sequences": len(seqs), "other_descriptors": {f"{k}:{vocab.get(k, '?')}": int(c) for k, c in others.most_common(20)}}
+    return df, stats
 
 
 if __name__ == "__main__":
