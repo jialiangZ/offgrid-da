@@ -1,0 +1,9 @@
+source,file,cycle,TYP,type_name,n_reports,n_in_window_6h,n_receipt_le_t30,n_strict,rct_h_p50,rct_h_p95,rct_missing,dhr_h_min,dhr_h_max,n_levels_total,n_levels_strict,strict_levels_TOB,strict_levels_QOB,strict_levels_UOB,strict_levels_VOB,strict_levels_ZOB,strict_levels_POB,strict_levels_TDO,strict_levels_TFC,strict_levels_UFC,strict_levels_VFC,hrdr_available_frac,rsrd_128_frac,exprsrd_h_values,n_sid
+prepbufr,gdas.20210115.t00z.prepbufr.nr,2021-01-15,133,AIRTEMP,92054,40996,0,0,,,92054,-3.0,3.0,92054,0,0,0,0,0,0,0,0,0,0,0,,1.0,48.0,1766
+prepbufr,gdas.20210115.t00z.prepbufr.nr,2021-01-15,233,SATWND GOES IR,91864,40890,0,0,,,91864,-3.0,3.0,91864,0,0,0,0,0,0,0,0,0,0,0,,1.0,48.0,1766
+prepbufr,gdas.20210115.t00z.prepbufr.nr,2021-01-15,131,AIRTEMP,16353,7869,1829,904,3.1,23.73,0,-3.0,3.0,16353,904,904,0,0,0,904,904,0,904,0,0,,1.0,48.0,359
+prepbufr,gdas.20210115.t00z.prepbufr.nr,2021-01-15,231,SATWND GOES SW,16350,7869,1828,904,3.1,23.73,0,-3.0,3.0,16350,904,0,0,904,904,904,904,0,0,904,904,,1.0,48.0,359
+prepbufr,gdas.20210115.t00z.prepbufr.nr,2021-01-15,130,AIRTEMP (AMDAR),1195,506,94,72,21.43,23.7,0,-3.0,3.0,1195,72,46,0,0,0,72,72,0,46,0,0,,0.0,,776
+prepbufr,gdas.20210115.t00z.prepbufr.nr,2021-01-15,230,SATWND GOES LW,449,217,36,26,3.1,23.63,0,-3.0,2.98333,449,26,0,0,26,26,26,26,0,0,26,26,,0.0,,215
+prepbufr,gdas.20210115.t00z.prepbufr.nr,2021-01-15,135,AIRTEMP,277,123,70,70,21.32,22.07,0,-3.0,1.36667,277,70,70,0,0,0,70,70,0,70,0,0,,1.0,48.0,5
+prepbufr,gdas.20210115.t00z.prepbufr.nr,2021-01-15,235,SATWND GOES VIS,277,123,70,70,21.32,22.07,0,-3.0,1.36667,277,70,0,0,70,70,70,70,0,0,70,70,,1.0,48.0,5

@@ -7,6 +7,7 @@ Residual single-cycle DA: `analysis = background + Δθ(background, off-grid obs
 
 ## Status (2026-12-16 更新；原为 2026-12-12 快照)
 
+- ✅ **obs_selection_h6 Phase A–B 首轮完成（2026-12-16）**：按研究端计划 `docs/OBSERVATION_SELECTION_PLAN.md`（e888f20）审计四类新增观测并冻结名单。NNJA 清单 2018–2022（仅列表）+ 真实小样本解码（新增下载 2,042.8 MiB / 2 GiB）。结论：**S4 Aircraft 入围**（逐报接收时刻可验证、公开、五年原始 106 GiB；代理风 +1.0–2.6%）；S3q 探空湿度零新增下载、随 S3 条件入围（q@700 代理 +6.3%，严格组每周期 3–16 条）；**S5 ASCAT 原始 BUFR 无接收时刻→仅回顾组**（300 km 覆盖 84–87% 为 H6 未覆盖海洋，探索候选）；**S6 AMV 可用性/最后影像可验证、覆盖最广（新增面积 42%）但五年原始 1.75 TiB + 解码 1,715 CPU·h → 待定**；V 类（V2/V3/V4 ≤0.45%）空缺。`ascatt` 为土壤湿度产品、`amv/merged` 仅到 2019、NNJA prepbufr 仅含飞机+GOES 子集。无训练/无 AIFS 起报；13 项新测试、全套 199 过。见 `docs/experiment_logs/2026-12-16_obs_selection_h6_PhaseAB_审计与筛选报告.md`。
 - ✅ **obs_time_pilot Phase D-METAR 完成（2026-12-16）**：M1（1 h）/ L6（6 h 最新）/ H6（6 h 逐小时序列）× Tiny × 两种子匹配重训。2021 score 0.808836 → 0.806665 → 0.805628；T2M G_coverage +0.0033 K、G_history +0.0016 K、G_total +0.0049 K（≈ DA−NC 边际的 3.5 倍）；历史收益由温度序列承载而非风（预注册假设被否定）；高空 Z/T 有间接改善。METAR 逐小时数据 2018–2022 补齐并建新缓存；历史探空审计与 AIFS 写回检查并行完成。见 `docs/experiment_logs/2026-12-16_obs_time_pilot_PhaseD-METAR_结果报告.md`。
 - ✅ **Step 8.5 Tiny 四臂完成（2026-12-14）**：NC30 0.811526 / DA30 0.808628（两种子，2021）；延长训练使 DA 相对 NC 的地面边际收益收缩 15–25%、高空不收缩；Small/Base/D 未启动。见 Step 8.5 结果报告 §7.3–7.4。
 

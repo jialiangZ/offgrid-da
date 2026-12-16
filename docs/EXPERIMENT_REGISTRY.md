@@ -546,3 +546,26 @@
 **待决**（进入 D 阶段前）：补齐逐小时分区与 L6/H6 缓存；探空组别（严格组太稀疏，建议主检验用"下一周期可见"或回顾组并标注）；与 Step 8.5 剩余臂的 GPU 顺序。
 
 **2026-12-16 补记（Phase D-METAR 完成）**：6 次匹配重训完成（M1/L6/H6 × s42/s43，Tiny 1.7M 参数，每次 13.9 h）。两种子 2021 score：M1 0.808836 → L6 0.806665 → H6 0.805628（DA30 0.808628，NC30 0.811526）。预注册对比（T2M，7 日块区间不含零）：G_coverage +0.00330 K（0.89%）、G_history +0.00159 K（0.43%）、G_total +0.00489 K（1.33%）——时间窗口收益 ≈ DA−NC 边际的 3.5 倍，其中覆盖 : 历史 ≈ 2 : 1。预注册的"风更依赖历史"假设被否定：G_history 相对增益 T2M 0.43% > MSLP 0.27% > U10 0.10% > V10 0.05%，H6 推理诊断（去掉温度历史 T2M −5.6% / U10 −2.1%，去掉风历史仅 −0.1%）表明历史依赖几乎全由温度序列承载。历史对 Z 全层 0.2–0.5%、T@850 0.16% 有间接改善；高空风 ≤0.04%。分层：覆盖收益在报告稀疏周期最大并延伸到 1000 km，历史收益集中在 <300 km、随 token 密度增加。并行完成：METAR 逐小时数据补齐（43,848 分区，manifest）、历史探空 6/12/24 h 审计（严格组 6 h 每周期 10–19 条廓线，到报延迟是唯一瓶颈）、AIFS 原生写回（单变量有益、整包写回有害）、Step 8 留出站别名敏感性（G −1%）。结果报告 `experiment_logs/2026-12-16_obs_time_pilot_PhaseD-METAR_结果报告.md`。**未启动**：Small/Base、探空正式训练、全年 AIFS 推理、L12/H12 臂（下一轮建议）。
+
+## 阶段 8：H6 之后增加哪些观测（obs_selection_h6，2026-12-16，Phase A–B 首轮）
+
+**动机**：Phase D-METAR 证实 H6（6 h 逐小时 METAR 历史）的收益约为 DA−NC 边际的 3.5 倍，但 H6 没有任何高空或海洋直接观测。研究端计划 `docs/OBSERVATION_SELECTION_PLAN.md`（e888f20）要求在固定 H6 上每次只加一类，先做可用性/泄漏审计与低成本筛选再决定重训；本轮按用户指令在原七类候选之外新增 S3q 探空湿度、S4 Aircraft、S5 ASCAT、S6 AMV 四类调查，执行 A–B 首轮后停止。
+
+**做法**：
+- 仅列对象元数据：NNJA `noaa-reanalyses-pds` 9 条流 2018–2022 全部对象（分页去重；流 × 年 × 月文件数/字节/缺档；全部对象键存档）。
+- 真实小样本解码（隔离 pybufrkit 环境，新增下载账本硬约束 2 GiB，实用 2,042.8 MiB）：2021-01-15 四相位 × aircar/aircft/acft_profiles/ascatw/satwnd + ascatt + prepbufr；复用 2026-12-13 的 48 个 adpupa 周期；代理集 2018-01→2020-06 每月 15 日。SATWND 单进程 ≈70 min/周期，实现了按报文边界切块 + 定义前缀的并行解码器（24 进程 196 s）。
+- 审计：统一输入开关 `select_strict`（(t−6h,t] 且接收 ≤ t+30 min；AMV 另要求 TSIG 29 最后影像 ≤ t；t 之后的报一律丢弃）；按平台/时间去重；cos-lat 面积覆盖 100/300/1000 km 及相对 H6 的新增面积；延迟分位；与 H6 站距离。V1–V4 用本地 WB2 43 列分区做同站字段审计。
+- 预算：五年原始/解码 parquet/紧凑缓存（64 B 与 76 B）/流式与全量峰值/CPU 解码小时/下载小时，全部由清单与实测解码速率外推。
+- 单步成本：H6 vs H6+{ACARS, AMDAR, ASCAT(20k), AMV(20k)}（Tiny，独立支路 1000 km/≤12 token，未训练模型），含候选检索与截断率。
+- 代理：同容量 HistGradientBoosting，2018–2019 拟合、2020 逐月验证，base/meta/real 三臂，目标为观测点处 ERA5 − AIFS 背景；S3q/S5 用回顾组并标注。
+
+**结论**：
+- 可用性：飞机（ACARS/AMDAR）逐报 NCEP 接收时刻可验证（ACARS p50 6 min / p95 17 min），RSRD 48 h 再分发限制对 2018–2022 早已过期→公开可用；ASCAT 原始 BUFR **无接收时刻**、NNJA prepbufr 不含 ASCAT → 严格组不可证明，只能作 12 h 窗口/回顾臂；AMV 逐矢量接收时刻与最后影像扫描结束（TSIG 29）可验证；探空湿度与 S3 同文件同到报规则，严格组每周期 3–16 条廓线。`ascatt` 为 EUMETSAT 土壤湿度产品（无风场）、`amv/merged` 仅到 2019、NNJA prepbufr 仅含飞机 + GOES 子集且含 GSI *FC 字段（禁用）、`acft_profiles` 为迟到廓线产品（RCT p50 11.7 h）。
+- 覆盖（相对 H6 新增面积，300 km）：AMV 42% > ASCAT 20–25% > 飞机 5–9%；AMV/ASCAT 几乎全在 H6 未覆盖区，飞机 47–79% 在 H6 站 50 km 内（价值在高空 T/u/v）。
+- 代理（2020，全部月同向）：ASCAT 海面风 +5.3–6.6%（回顾组）、探空 q@700 +6.3%（回顾组）、飞机风 +1.0–2.6%、飞机 T +0.4–0.5%；元数据臂 ≈0。V2/V3/V4 ≤0.45% → V 类空缺；V1 云底/云量与 V4 实测站压源中缺失。
+- 预算：五年原始 S3q 6.1 GiB（新增 0）/ ACARS 77 / AMDAR 29 / ASCAT 48 / **AMV 1,747 GiB**；pybufrkit 解码 CPU 3.9 / 37 / 10 / 44 / **1,715 h**；紧凑缓存（64 B）0.004 / 16.8 / 4.1 / 57 / 159 GiB；本地可用 2,672 GiB。单步成本 ACARS +22%、AMDAR +16%、ASCAT/AMV（20k 封顶）+14–18%；支路 12 token 上限对 21–50% 格点截断 → 需稀疏化。
+- **名单**：S4 Aircraft 入围（S 类第 1）；S3q 条件入围（只在 S3 入围时进入）；S5 探索候选；S6 待定（成本阻塞；下一步核查 NNJA-AI `satwnd_v2` 稀疏日 parquet）；V 类空缺。C–D 未启动。
+
+**产物**：`outputs/obs_selection_h6/`（`inventory/`、`proxy/`、`decoded*/`、`summary/shortlist.md`、`manifest.json`、`download_ledger.json`）；小表副本 `docs/experiment_logs/obs_selection_h6_tables/`；代码 `src/offgrid_da/obs_selection/`、`scripts/obs_selection_h6.py`；测试 `tests/test_obs_selection_h6.py`（13 项）；记录 `experiment_logs/2026-12-16_obs_selection_h6_PhaseAB_审计与筛选报告.md`。
+
+**待决**（研究端复核）：是否预注册 Phase C（S4 为首选；B0 复用 H6；K-meta/K-real 各 2 种子）；S3q 是否随 S3 以回顾/12 h 口径进入；S5 探索臂的窗口与标注；S6 的稀疏产品路径；飞机高度统一规则与 WVCQ 位表解读。

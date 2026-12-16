@@ -1,0 +1,1538 @@
+{
+  "generated": "2026-12-16T20:00:44",
+  "budget_bytes": 2147483648,
+  "files": [
+    {
+      "stream": "S4_aircft",
+      "key": "observations/reanalysis/conv/convbufr/aircft/2021/01/gdas.20210115.t00z.aircft.bufr_d.nr",
+      "path": "outputs/obs_selection_h6/raw/S4_aircft/gdas.20210115.t00z.aircft.bufr_d.nr",
+      "bytes": 2744472,
+      "sha256": "9b67e9d437f92d3de49c690c64033fcd3654dfd83a878a7fb3ea6a7d543b8e01",
+      "seconds": 2.58,
+      "recorded": "2026-12-16T20:00:44"
+    },
+    {
+      "stream": "S4_aircft",
+      "key": "observations/reanalysis/conv/convbufr/aircft/2021/01/gdas.20210115.t06z.aircft.bufr_d.nr",
+      "path": "outputs/obs_selection_h6/raw/S4_aircft/gdas.20210115.t06z.aircft.bufr_d.nr",
+      "bytes": 2502592,
+      "sha256": "e9188b77a93c80dddb4983dcef693ee888ea24b692b6d5c926c49b62a274dc83",
+      "seconds": 2.51,
+      "recorded": "2026-12-16T20:00:47"
+    },
+    {
+      "stream": "S4_aircft",
+      "key": "observations/reanalysis/conv/convbufr/aircft/2021/01/gdas.20210115.t12z.aircft.bufr_d.nr",
+      "path": "outputs/obs_selection_h6/raw/S4_aircft/gdas.20210115.t12z.aircft.bufr_d.nr",
+      "bytes": 2814600,
+      "sha256": "6abf8af68fc81525ee7650a964bab3eeed969146c4ae537b5dc6bb365ff012c8",
+      "seconds": 2.56,
+      "recorded": "2026-12-16T20:00:51"
+    },
+    {
+      "stream": "S4_aircft",
+      "key": "observations/reanalysis/conv/convbufr/aircft/2021/01/gdas.20210115.t18z.aircft.bufr_d.nr",
+      "path": "outputs/obs_selection_h6/raw/S4_aircft/gdas.20210115.t18z.aircft.bufr_d.nr",
+      "bytes": 2929672,
+      "sha256": "a8467b84c5accd67c78ea0c0b6422d4f3f3977131445c5e1e9301a353bf5cfe1",
+      "seconds": 2.33,
+      "recorded": "2026-12-16T20:00:54"
+    },
+    {
+      "stream": "S4_aircar",
+      "key": "observations/reanalysis/conv/convbufr/aircar/2021/01/gdas.20210115.t00z.aircar.bufr_d.nr",
+      "path": "outputs/obs_selection_h6/raw/S4_aircar/gdas.20210115.t00z.aircar.bufr_d.nr",
+      "bytes": 11868904,
+      "sha256": "6c44e42cfeab6eef2e554cef898983856b909dd8b09e770e99643ff1d213a1a4",
+      "seconds": 3.34,
+      "recorded": "2026-12-16T20:00:58"
+    },
+    {
+      "stream": "S4_aircar",
+      "key": "observations/reanalysis/conv/convbufr/aircar/2021/01/gdas.20210115.t06z.aircar.bufr_d.nr",
+      "path": "outputs/obs_selection_h6/raw/S4_aircar/gdas.20210115.t06z.aircar.bufr_d.nr",
+      "bytes": 5026888,
+      "sha256": "55db560e7ac33e3d9a576e8109dbd9271784b9c2fa46c5551ed24d29a4ac8692",
+      "seconds": 2.81,
+      "recorded": "2026-12-16T20:01:02"
+    },
+    {
+      "stream": "S4_aircar",
+      "key": "observations/reanalysis/conv/convbufr/aircar/2021/01/gdas.20210115.t12z.aircar.bufr_d.nr",
+      "path": "outputs/obs_selection_h6/raw/S4_aircar/gdas.20210115.t12z.aircar.bufr_d.nr",
+      "bytes": 5976920,
+      "sha256": "1911cee8fff2e24f6f4af65bb074f834cb931b3254396c6d5eaed06cf6c3bbda",
+      "seconds": 2.91,
+      "recorded": "2026-12-16T20:01:05"
+    },
+    {
+      "stream": "S4_aircar",
+      "key": "observations/reanalysis/conv/convbufr/aircar/2021/01/gdas.20210115.t18z.aircar.bufr_d.nr",
+      "path": "outputs/obs_selection_h6/raw/S4_aircar/gdas.20210115.t18z.aircar.bufr_d.nr",
+      "bytes": 11457376,
+      "sha256": "69921ee716777673a3e2602457c2517f11e0526371fec93534579c0f29000037",
+      "seconds": 3.44,
+      "recorded": "2026-12-16T20:01:10"
+    },
+    {
+      "stream": "S4_acftprof",
+      "key": "observations/reanalysis/conv/prepbufr.acft_profiles/2021/01/bufr/gdas.20210115.t00z.prepbufr.acft_profiles.nr",
+      "path": "outputs/obs_selection_h6/raw/S4_acftprof/gdas.20210115.t00z.prepbufr.acft_profiles.nr",
+      "bytes": 10699144,
+      "sha256": "130a6eb7ba8e51e8fb65d839b60df32d3a9e8638c5cc70bf546910b042e9f75d",
+      "seconds": 3.09,
+      "recorded": "2026-12-16T20:01:14"
+    },
+    {
+      "stream": "S4_acftprof",
+      "key": "observations/reanalysis/conv/prepbufr.acft_profiles/2021/01/bufr/gdas.20210115.t06z.prepbufr.acft_profiles.nr",
+      "path": "outputs/obs_selection_h6/raw/S4_acftprof/gdas.20210115.t06z.prepbufr.acft_profiles.nr",
+      "bytes": 5129696,
+      "sha256": "a6383bb58e92a86fbe77783ada8d5303e163708bd322d430c41462bd6b92c572",
+      "seconds": 2.62,
+      "recorded": "2026-12-16T20:01:17"
+    },
+    {
+      "stream": "S4_acftprof",
+      "key": "observations/reanalysis/conv/prepbufr.acft_profiles/2021/01/bufr/gdas.20210115.t12z.prepbufr.acft_profiles.nr",
+      "path": "outputs/obs_selection_h6/raw/S4_acftprof/gdas.20210115.t12z.prepbufr.acft_profiles.nr",
+      "bytes": 6178392,
+      "sha256": "df8384b44456512c856dab67b7ad0a7395d1abf9db1bc21bfce7a5c9a121b3a2",
+      "seconds": 3.07,
+      "recorded": "2026-12-16T20:01:21"
+    },
+    {
+      "stream": "S4_acftprof",
+      "key": "observations/reanalysis/conv/prepbufr.acft_profiles/2021/01/bufr/gdas.20210115.t18z.prepbufr.acft_profiles.nr",
+      "path": "outputs/obs_selection_h6/raw/S4_acftprof/gdas.20210115.t18z.prepbufr.acft_profiles.nr",
+      "bytes": 10445320,
+      "sha256": "9584b35d9a344081dd83705069c43c701193ca0d8e42bd1ee4b4ac8f3c9b0613",
+      "seconds": 3.1,
+      "recorded": "2026-12-16T20:01:25"
+    },
+    {
+      "stream": "S5_ascatw",
+      "key": "observations/reanalysis/conv/convbufr/ascatw/2021/01/gdas.20210115.t00z.ascatw.bufr_d.nr",
+      "path": "outputs/obs_selection_h6/raw/S5_ascatw/gdas.20210115.t00z.ascatw.bufr_d.nr",
+      "bytes": 8103216,
+      "sha256": "eaccab56ba5ac4f0610ae5dadc4beed5c54f2c7bd41a62ae8ca26a99878b5705",
+      "seconds": 2.93,
+      "recorded": "2026-12-16T20:01:29"
+    },
+    {
+      "stream": "S5_ascatw",
+      "key": "observations/reanalysis/conv/convbufr/ascatw/2021/01/gdas.20210115.t06z.ascatw.bufr_d.nr",
+      "path": "outputs/obs_selection_h6/raw/S5_ascatw/gdas.20210115.t06z.ascatw.bufr_d.nr",
+      "bytes": 8553168,
+      "sha256": "495a151a1494b3d716ea24620317da5c3d5387309f013e9054bca6c2a7d5f8f5",
+      "seconds": 4.35,
+      "recorded": "2026-12-16T20:01:34"
+    },
+    {
+      "stream": "S5_ascatw",
+      "key": "observations/reanalysis/conv/convbufr/ascatw/2021/01/gdas.20210115.t12z.ascatw.bufr_d.nr",
+      "path": "outputs/obs_selection_h6/raw/S5_ascatw/gdas.20210115.t12z.ascatw.bufr_d.nr",
+      "bytes": 8461488,
+      "sha256": "99d6d58a02e555ed7a24075d139c667e8529adc85d487e27acbd441d906e7ad7",
+      "seconds": 2.93,
+      "recorded": "2026-12-16T20:01:38"
+    },
+    {
+      "stream": "S5_ascatw",
+      "key": "observations/reanalysis/conv/convbufr/ascatw/2021/01/gdas.20210115.t18z.ascatw.bufr_d.nr",
+      "path": "outputs/obs_selection_h6/raw/S5_ascatw/gdas.20210115.t18z.ascatw.bufr_d.nr",
+      "bytes": 8115288,
+      "sha256": "144cc3fa82ce8653de924d5d560b658a242c4775d65508478fdae028fc60b892",
+      "seconds": 3.4,
+      "recorded": "2026-12-16T20:01:42"
+    },
+    {
+      "stream": "S5_ascatt",
+      "key": "observations/reanalysis/conv/convbufr/ascatt/2021/01/gdas.20210115.t00z.ascatt.bufr_d.nr",
+      "path": "outputs/obs_selection_h6/raw/S5_ascatt/gdas.20210115.t00z.ascatt.bufr_d.nr",
+      "bytes": 71786816,
+      "sha256": "8ef0a58a84fe470c1843b2c68c55d397896c62c2900fd9807b455c833d918b2e",
+      "seconds": 7.84,
+      "recorded": "2026-12-16T20:03:53"
+    },
+    {
+      "stream": "S6_satwnd",
+      "key": "observations/reanalysis/amv/satwnd/2021/01/bufr/gdas.20210115.t00z.satwnd.tm00.bufr_d",
+      "path": "outputs/obs_selection_h6/raw/S6_satwnd/gdas.20210115.t00z.satwnd.tm00.bufr_d",
+      "bytes": 249840240,
+      "sha256": "4862f2801d0e6fe382a11b56eb349b30eacb3750565e562dfdcd2dd4601a9010",
+      "seconds": 24.37,
+      "recorded": "2026-12-16T20:04:18"
+    },
+    {
+      "stream": "S6_satwnd",
+      "key": "observations/reanalysis/amv/satwnd/2021/01/bufr/gdas.20210115.t06z.satwnd.tm00.bufr_d",
+      "path": "outputs/obs_selection_h6/raw/S6_satwnd/gdas.20210115.t06z.satwnd.tm00.bufr_d",
+      "bytes": 228125848,
+      "sha256": "e0a291c524193c97d0a96cfd067dfe86a6d758181c9761a98ecf30b126af8fe2",
+      "seconds": 19.98,
+      "recorded": "2026-12-16T20:04:39"
+    },
+    {
+      "stream": "S6_satwnd",
+      "key": "observations/reanalysis/amv/satwnd/2021/01/bufr/gdas.20210115.t12z.satwnd.tm00.bufr_d",
+      "path": "outputs/obs_selection_h6/raw/S6_satwnd/gdas.20210115.t12z.satwnd.tm00.bufr_d",
+      "bytes": 249315368,
+      "sha256": "4daa14818bfd702f9a3a053406c495e60bb23a0bfaafb9b531191c3c3c2da5f2",
+      "seconds": 73.13,
+      "recorded": "2026-12-16T20:05:53"
+    },
+    {
+      "stream": "S6_satwnd",
+      "key": "observations/reanalysis/amv/satwnd/2021/01/bufr/gdas.20210115.t18z.satwnd.tm00.bufr_d",
+      "path": "outputs/obs_selection_h6/raw/S6_satwnd/gdas.20210115.t18z.satwnd.tm00.bufr_d",
+      "bytes": 248962816,
+      "sha256": "897e41f6efd90aef2cff884bd46fe9eb45983961a8ce3155a99ab0d1da63f629",
+      "seconds": 21.18,
+      "recorded": "2026-12-16T20:06:16"
+    },
+    {
+      "stream": "S3q_adpupa",
+      "key": "observations/reanalysis/conv/convbufr/adpupa/2018/01/gdas.20180115.t00z.adpupa.bufr_d.nr",
+      "path": "outputs/obs_selection_h6/raw/S3q_adpupa/gdas.20180115.t00z.adpupa.bufr_d.nr",
+      "bytes": 1654600,
+      "sha256": "8f62294c37291301a1f8af4bd451027470b0acba73fce4ee18850a6152c32016",
+      "seconds": 21.19,
+      "recorded": "2026-12-16T20:29:40"
+    },
+    {
+      "stream": "S3q_adpupa",
+      "key": "observations/reanalysis/conv/convbufr/adpupa/2018/01/gdas.20180115.t12z.adpupa.bufr_d.nr",
+      "path": "outputs/obs_selection_h6/raw/S3q_adpupa/gdas.20180115.t12z.adpupa.bufr_d.nr",
+      "bytes": 1560472,
+      "sha256": "65f0eb1d09c4ada247ca31be02ae8a855cbbd1d66f1f740e16dd1a4e4b7f509e",
+      "seconds": 2.39,
+      "recorded": "2026-12-16T20:29:43"
+    },
+    {
+      "stream": "S4_aircft",
+      "key": "observations/reanalysis/conv/convbufr/aircft/2018/01/gdas.20180115.t00z.aircft.bufr_d.nr",
+      "path": "outputs/obs_selection_h6/raw/S4_aircft/gdas.20180115.t00z.aircft.bufr_d.nr",
+      "bytes": 5324568,
+      "sha256": "efe1c0becc5045e6968fee2048c0388ebbbb05bf69189475dac515d4551c71eb",
+      "seconds": 30.6,
+      "recorded": "2026-12-16T20:30:15"
+    },
+    {
+      "stream": "S5_ascatw",
+      "key": "observations/reanalysis/conv/convbufr/ascatw/2018/01/gdas.20180115.t00z.ascatw.bufr_d.nr",
+      "path": "outputs/obs_selection_h6/raw/S5_ascatw/gdas.20180115.t00z.ascatw.bufr_d.nr",
+      "bytes": 8586496,
+      "sha256": "79d0f2f2c45b506aefb98c211da74f8fb64fa422a8e7454c322ab28f30ca2941",
+      "seconds": 59.12,
+      "recorded": "2026-12-16T20:31:15"
+    },
+    {
+      "stream": "S4_aircar",
+      "key": "observations/reanalysis/conv/convbufr/aircar/2018/01/gdas.20180115.t00z.aircar.bufr_d.nr",
+      "path": "outputs/obs_selection_h6/raw/S4_aircar/gdas.20180115.t00z.aircar.bufr_d.nr",
+      "bytes": 15251688,
+      "sha256": "259de4238699ae9e54e15fba3a79a28a474c4917a674ffffbbf2b3f3697d6ef2",
+      "seconds": 3.27,
+      "recorded": "2026-12-16T20:31:19"
+    },
+    {
+      "stream": "S3q_adpupa",
+      "key": "observations/reanalysis/conv/convbufr/adpupa/2018/02/gdas.20180215.t00z.adpupa.bufr_d.nr",
+      "path": "outputs/obs_selection_h6/raw/S3q_adpupa/gdas.20180215.t00z.adpupa.bufr_d.nr",
+      "bytes": 1760096,
+      "sha256": "11b0570f436b43bccc7c4f706ad6d18a2bfdf92194e336aa13d2511289c3eec0",
+      "seconds": 6.66,
+      "recorded": "2026-12-16T20:31:26"
+    },
+    {
+      "stream": "S3q_adpupa",
+      "key": "observations/reanalysis/conv/convbufr/adpupa/2018/02/gdas.20180215.t12z.adpupa.bufr_d.nr",
+      "path": "outputs/obs_selection_h6/raw/S3q_adpupa/gdas.20180215.t12z.adpupa.bufr_d.nr",
+      "bytes": 1662120,
+      "sha256": "80e21d0047a98f87fea2991c92527cb919d7f2ca377bd3c9d5117ac7e81b7b3d",
+      "seconds": 26.42,
+      "recorded": "2026-12-16T20:31:53"
+    },
+    {
+      "stream": "S4_aircft",
+      "key": "observations/reanalysis/conv/convbufr/aircft/2018/02/gdas.20180215.t00z.aircft.bufr_d.nr",
+      "path": "outputs/obs_selection_h6/raw/S4_aircft/gdas.20180215.t00z.aircft.bufr_d.nr",
+      "bytes": 5060528,
+      "sha256": "40aa861ff8c4795ad90b50ad1bfd8056e94dac7c3648148f51b7ddb895946460",
+      "seconds": 2.74,
+      "recorded": "2026-12-16T20:31:57"
+    },
+    {
+      "stream": "S5_ascatw",
+      "key": "observations/reanalysis/conv/convbufr/ascatw/2018/02/gdas.20180215.t00z.ascatw.bufr_d.nr",
+      "path": "outputs/obs_selection_h6/raw/S5_ascatw/gdas.20180215.t00z.ascatw.bufr_d.nr",
+      "bytes": 8388272,
+      "sha256": "74554ef10b722e630dc53899c3f745461a40a481f5562f77c22aa403cfaf7f1a",
+      "seconds": 27.5,
+      "recorded": "2026-12-16T20:32:25"
+    },
+    {
+      "stream": "S4_aircar",
+      "key": "observations/reanalysis/conv/convbufr/aircar/2018/02/gdas.20180215.t00z.aircar.bufr_d.nr",
+      "path": "outputs/obs_selection_h6/raw/S4_aircar/gdas.20180215.t00z.aircar.bufr_d.nr",
+      "bytes": 16039680,
+      "sha256": "80bca38991e4a2a5fabe6595374d09dda7654f3503c201f672820ae6498464c9",
+      "seconds": 14.09,
+      "recorded": "2026-12-16T20:32:40"
+    },
+    {
+      "stream": "S3q_adpupa",
+      "key": "observations/reanalysis/conv/convbufr/adpupa/2018/03/gdas.20180315.t00z.adpupa.bufr_d.nr",
+      "path": "outputs/obs_selection_h6/raw/S3q_adpupa/gdas.20180315.t00z.adpupa.bufr_d.nr",
+      "bytes": 1701720,
+      "sha256": "404187ac2aa6a666e3381134b1a769692e3366be70110654f14e852dfab8b584",
+      "seconds": 2.31,
+      "recorded": "2026-12-16T20:32:44"
+    },
+    {
+      "stream": "S3q_adpupa",
+      "key": "observations/reanalysis/conv/convbufr/adpupa/2018/03/gdas.20180315.t12z.adpupa.bufr_d.nr",
+      "path": "outputs/obs_selection_h6/raw/S3q_adpupa/gdas.20180315.t12z.adpupa.bufr_d.nr",
+      "bytes": 1628392,
+      "sha256": "73725fe86c201d00914787fa6e72ed683277776d7555df76eb10892afdd927de",
+      "seconds": 2.3,
+      "recorded": "2026-12-16T20:32:47"
+    },
+    {
+      "stream": "S4_aircft",
+      "key": "observations/reanalysis/conv/convbufr/aircft/2018/03/gdas.20180315.t00z.aircft.bufr_d.nr",
+      "path": "outputs/obs_selection_h6/raw/S4_aircft/gdas.20180315.t00z.aircft.bufr_d.nr",
+      "bytes": 5059640,
+      "sha256": "36d0670fb8f3a03201ea52d8323518376b10edab2a3ed81a0e327f0ec6f17235",
+      "seconds": 3.11,
+      "recorded": "2026-12-16T20:32:51"
+    },
+    {
+      "stream": "S5_ascatw",
+      "key": "observations/reanalysis/conv/convbufr/ascatw/2018/03/gdas.20180315.t00z.ascatw.bufr_d.nr",
+      "path": "outputs/obs_selection_h6/raw/S5_ascatw/gdas.20180315.t00z.ascatw.bufr_d.nr",
+      "bytes": 8684344,
+      "sha256": "8e35e0ec602f8cfb510a4c5b3604bddec471d297b764e8d7ce284c099d311383",
+      "seconds": 2.81,
+      "recorded": "2026-12-16T20:32:54"
+    },
+    {
+      "stream": "S4_aircar",
+      "key": "observations/reanalysis/conv/convbufr/aircar/2018/03/gdas.20180315.t00z.aircar.bufr_d.nr",
+      "path": "outputs/obs_selection_h6/raw/S4_aircar/gdas.20180315.t00z.aircar.bufr_d.nr",
+      "bytes": 17590024,
+      "sha256": "51c822f2ce8ee4b51f0acb9ebeb59f32b559d92f3cfcba58544264a33c5d0e1e",
+      "seconds": 57.6,
+      "recorded": "2026-12-16T20:33:53"
+    },
+    {
+      "stream": "S3q_adpupa",
+      "key": "observations/reanalysis/conv/convbufr/adpupa/2018/04/gdas.20180415.t00z.adpupa.bufr_d.nr",
+      "path": "outputs/obs_selection_h6/raw/S3q_adpupa/gdas.20180415.t00z.adpupa.bufr_d.nr",
+      "bytes": 1804056,
+      "sha256": "55013e6215f9bc77c26e74b6aa7ea2ba38824c07c654720b8273aedd9bd433e9",
+      "seconds": 2.29,
+      "recorded": "2026-12-16T20:33:56"
+    },
+    {
+      "stream": "S3q_adpupa",
+      "key": "observations/reanalysis/conv/convbufr/adpupa/2018/04/gdas.20180415.t12z.adpupa.bufr_d.nr",
+      "path": "outputs/obs_selection_h6/raw/S3q_adpupa/gdas.20180415.t12z.adpupa.bufr_d.nr",
+      "bytes": 1700096,
+      "sha256": "d1c56ad9a58dfc1c05b62074390e092f10b7ca138e843dd3450d49f60905174e",
+      "seconds": 2.64,
+      "recorded": "2026-12-16T20:33:59"
+    },
+    {
+      "stream": "S4_aircft",
+      "key": "observations/reanalysis/conv/convbufr/aircft/2018/04/gdas.20180415.t00z.aircft.bufr_d.nr",
+      "path": "outputs/obs_selection_h6/raw/S4_aircft/gdas.20180415.t00z.aircft.bufr_d.nr",
+      "bytes": 5001560,
+      "sha256": "3d5e5ecb5026b50f602beae44f015ba685badf9f2f059b591e704b5e05abbe2f",
+      "seconds": 8.01,
+      "recorded": "2026-12-16T20:34:08"
+    },
+    {
+      "stream": "S5_ascatw",
+      "key": "observations/reanalysis/conv/convbufr/ascatw/2018/04/gdas.20180415.t00z.ascatw.bufr_d.nr",
+      "path": "outputs/obs_selection_h6/raw/S5_ascatw/gdas.20180415.t00z.ascatw.bufr_d.nr",
+      "bytes": 8369280,
+      "sha256": "8aa45c0b55a58f8df79d06d55ba0a448e6593bed4fb415b93a9cea19890beaf3",
+      "seconds": 21.2,
+      "recorded": "2026-12-16T20:34:30"
+    },
+    {
+      "stream": "S4_aircar",
+      "key": "observations/reanalysis/conv/convbufr/aircar/2018/04/gdas.20180415.t00z.aircar.bufr_d.nr",
+      "path": "outputs/obs_selection_h6/raw/S4_aircar/gdas.20180415.t00z.aircar.bufr_d.nr",
+      "bytes": 13743744,
+      "sha256": "7286926e375debcd74576d7317cbe29f2b052d70a62e112bd534ae1e2eecc940",
+      "seconds": 9.05,
+      "recorded": "2026-12-16T20:34:40"
+    },
+    {
+      "stream": "S3q_adpupa",
+      "key": "observations/reanalysis/conv/convbufr/adpupa/2018/05/gdas.20180515.t00z.adpupa.bufr_d.nr",
+      "path": "outputs/obs_selection_h6/raw/S3q_adpupa/gdas.20180515.t00z.adpupa.bufr_d.nr",
+      "bytes": 1765352,
+      "sha256": "5883660b47ac4959ac38e9a9a319bc47e2195a2d8aeae645ac3b67d453950d66",
+      "seconds": 2.33,
+      "recorded": "2026-12-16T20:34:43"
+    },
+    {
+      "stream": "S3q_adpupa",
+      "key": "observations/reanalysis/conv/convbufr/adpupa/2018/05/gdas.20180515.t12z.adpupa.bufr_d.nr",
+      "path": "outputs/obs_selection_h6/raw/S3q_adpupa/gdas.20180515.t12z.adpupa.bufr_d.nr",
+      "bytes": 1709528,
+      "sha256": "fddada96ed8dceda549cd5c97ad07a8e8db63b25488951fbae9faffc648afdf7",
+      "seconds": 4.88,
+      "recorded": "2026-12-16T20:34:49"
+    },
+    {
+      "stream": "S4_aircft",
+      "key": "observations/reanalysis/conv/convbufr/aircft/2018/05/gdas.20180515.t00z.aircft.bufr_d.nr",
+      "path": "outputs/obs_selection_h6/raw/S4_aircft/gdas.20180515.t00z.aircft.bufr_d.nr",
+      "bytes": 5395672,
+      "sha256": "f56d74e574b570b40756b3a31374110f0858c8d7b929221ee1f9117b82f1fc51",
+      "seconds": 13.36,
+      "recorded": "2026-12-16T20:35:03"
+    },
+    {
+      "stream": "S5_ascatw",
+      "key": "observations/reanalysis/conv/convbufr/ascatw/2018/05/gdas.20180515.t00z.ascatw.bufr_d.nr",
+      "path": "outputs/obs_selection_h6/raw/S5_ascatw/gdas.20180515.t00z.ascatw.bufr_d.nr",
+      "bytes": 8335096,
+      "sha256": "e7e093480dad3a5812e42cf89a7c54151491fc9ff3299b085301bccab90a1a24",
+      "seconds": 2.79,
+      "recorded": "2026-12-16T20:35:07"
+    },
+    {
+      "stream": "S4_aircar",
+      "key": "observations/reanalysis/conv/convbufr/aircar/2018/05/gdas.20180515.t00z.aircar.bufr_d.nr",
+      "path": "outputs/obs_selection_h6/raw/S4_aircar/gdas.20180515.t00z.aircar.bufr_d.nr",
+      "bytes": 16306864,
+      "sha256": "101df04e968059684591bf092162748eee8424a9eddf84827f87976a26d4da31",
+      "seconds": 11.92,
+      "recorded": "2026-12-16T20:35:20"
+    },
+    {
+      "stream": "S3q_adpupa",
+      "key": "observations/reanalysis/conv/convbufr/adpupa/2018/06/gdas.20180615.t00z.adpupa.bufr_d.nr",
+      "path": "outputs/obs_selection_h6/raw/S3q_adpupa/gdas.20180615.t00z.adpupa.bufr_d.nr",
+      "bytes": 1780128,
+      "sha256": "4cb686190faafedc11a5b5deeed17b292aac1f9bfee6e4b63e00f7d52334417e",
+      "seconds": 3.52,
+      "recorded": "2026-12-16T20:35:24"
+    },
+    {
+      "stream": "S3q_adpupa",
+      "key": "observations/reanalysis/conv/convbufr/adpupa/2018/06/gdas.20180615.t12z.adpupa.bufr_d.nr",
+      "path": "outputs/obs_selection_h6/raw/S3q_adpupa/gdas.20180615.t12z.adpupa.bufr_d.nr",
+      "bytes": 1726064,
+      "sha256": "23992c080cda80ca755a06575d13d604ccea12b8958fbc1e5f81a9e16fdbee43",
+      "seconds": 2.41,
+      "recorded": "2026-12-16T20:35:27"
+    },
+    {
+      "stream": "S4_aircft",
+      "key": "observations/reanalysis/conv/convbufr/aircft/2018/06/gdas.20180615.t00z.aircft.bufr_d.nr",
+      "path": "outputs/obs_selection_h6/raw/S4_aircft/gdas.20180615.t00z.aircft.bufr_d.nr",
+      "bytes": 5819768,
+      "sha256": "b2afb81679352cb18f6116fe5bdddeeb604ccb7c14a116e236e9cb6829cde246",
+      "seconds": 6.46,
+      "recorded": "2026-12-16T20:35:35"
+    },
+    {
+      "stream": "S5_ascatw",
+      "key": "observations/reanalysis/conv/convbufr/ascatw/2018/06/gdas.20180615.t00z.ascatw.bufr_d.nr",
+      "path": "outputs/obs_selection_h6/raw/S5_ascatw/gdas.20180615.t00z.ascatw.bufr_d.nr",
+      "bytes": 8337824,
+      "sha256": "05e86819f1eb838998e85b0a4455a6c7b35f6640582cf4ca0887c86bad0716f7",
+      "seconds": 3.12,
+      "recorded": "2026-12-16T20:35:39"
+    },
+    {
+      "stream": "S4_aircar",
+      "key": "observations/reanalysis/conv/convbufr/aircar/2018/06/gdas.20180615.t00z.aircar.bufr_d.nr",
+      "path": "outputs/obs_selection_h6/raw/S4_aircar/gdas.20180615.t00z.aircar.bufr_d.nr",
+      "bytes": 18490192,
+      "sha256": "a2e6f72b04a71029e99a6025c4d8ad1c21fdcf5b43925eb0ea1e88b5c75e5018",
+      "seconds": 25.19,
+      "recorded": "2026-12-16T20:36:05"
+    },
+    {
+      "stream": "S3q_adpupa",
+      "key": "observations/reanalysis/conv/convbufr/adpupa/2018/07/gdas.20180715.t00z.adpupa.bufr_d.nr",
+      "path": "outputs/obs_selection_h6/raw/S3q_adpupa/gdas.20180715.t00z.adpupa.bufr_d.nr",
+      "bytes": 1654744,
+      "sha256": "357880cd9752dc9fc0c7134f229ab8363733d0dfade353e0c538af8f47fab0d3",
+      "seconds": 2.3,
+      "recorded": "2026-12-16T20:36:08"
+    },
+    {
+      "stream": "S3q_adpupa",
+      "key": "observations/reanalysis/conv/convbufr/adpupa/2018/07/gdas.20180715.t12z.adpupa.bufr_d.nr",
+      "path": "outputs/obs_selection_h6/raw/S3q_adpupa/gdas.20180715.t12z.adpupa.bufr_d.nr",
+      "bytes": 1623480,
+      "sha256": "5223d92ddb95dc5b69bedf971b7a7af06bf2469cf8cce422086f57e734372f57",
+      "seconds": 2.28,
+      "recorded": "2026-12-16T20:36:11"
+    },
+    {
+      "stream": "S4_aircft",
+      "key": "observations/reanalysis/conv/convbufr/aircft/2018/07/gdas.20180715.t00z.aircft.bufr_d.nr",
+      "path": "outputs/obs_selection_h6/raw/S4_aircft/gdas.20180715.t00z.aircft.bufr_d.nr",
+      "bytes": 5638568,
+      "sha256": "2c4be614d354b5d36c732164dae55b5b6a415d9ed180ffc6df33d79b8d895e30",
+      "seconds": 2.87,
+      "recorded": "2026-12-16T20:36:15"
+    },
+    {
+      "stream": "S5_ascatw",
+      "key": "observations/reanalysis/conv/convbufr/ascatw/2018/07/gdas.20180715.t00z.ascatw.bufr_d.nr",
+      "path": "outputs/obs_selection_h6/raw/S5_ascatw/gdas.20180715.t00z.ascatw.bufr_d.nr",
+      "bytes": 7802896,
+      "sha256": "28553d5aa40ef55320ebbe4186f85d5c47a7b34d3745298981277a94289844bd",
+      "seconds": 2.81,
+      "recorded": "2026-12-16T20:36:19"
+    },
+    {
+      "stream": "S4_aircar",
+      "key": "observations/reanalysis/conv/convbufr/aircar/2018/07/gdas.20180715.t00z.aircar.bufr_d.nr",
+      "path": "outputs/obs_selection_h6/raw/S4_aircar/gdas.20180715.t00z.aircar.bufr_d.nr",
+      "bytes": 15926272,
+      "sha256": "e510c7f74f4f0270b2d50e7075fa55eb88b33c57a44ad98a22a43dabb72723f0",
+      "seconds": 68.82,
+      "recorded": "2026-12-16T20:37:28"
+    },
+    {
+      "stream": "S3q_adpupa",
+      "key": "observations/reanalysis/conv/convbufr/adpupa/2018/08/gdas.20180815.t00z.adpupa.bufr_d.nr",
+      "path": "outputs/obs_selection_h6/raw/S3q_adpupa/gdas.20180815.t00z.adpupa.bufr_d.nr",
+      "bytes": 1829680,
+      "sha256": "813af2b2abe60d1ea6334c2a2093cf671458cad36a14e2645cc70a7786f1b6aa",
+      "seconds": 2.34,
+      "recorded": "2026-12-16T20:37:31"
+    },
+    {
+      "stream": "S3q_adpupa",
+      "key": "observations/reanalysis/conv/convbufr/adpupa/2018/08/gdas.20180815.t12z.adpupa.bufr_d.nr",
+      "path": "outputs/obs_selection_h6/raw/S3q_adpupa/gdas.20180815.t12z.adpupa.bufr_d.nr",
+      "bytes": 1729880,
+      "sha256": "20ef87f6769fcea151de9ab306f460e3dcc1b2d6dfda41a84108734bf5e43ed1",
+      "seconds": 2.38,
+      "recorded": "2026-12-16T20:37:35"
+    },
+    {
+      "stream": "S4_aircft",
+      "key": "observations/reanalysis/conv/convbufr/aircft/2018/08/gdas.20180815.t00z.aircft.bufr_d.nr",
+      "path": "outputs/obs_selection_h6/raw/S4_aircft/gdas.20180815.t00z.aircft.bufr_d.nr",
+      "bytes": 5790928,
+      "sha256": "348ad34da32d41d55cbcb9085f080981ef31abc9537da0f8437b835714488613",
+      "seconds": 3.14,
+      "recorded": "2026-12-16T20:37:39"
+    },
+    {
+      "stream": "S5_ascatw",
+      "key": "observations/reanalysis/conv/convbufr/ascatw/2018/08/gdas.20180815.t00z.ascatw.bufr_d.nr",
+      "path": "outputs/obs_selection_h6/raw/S5_ascatw/gdas.20180815.t00z.ascatw.bufr_d.nr",
+      "bytes": 8275216,
+      "sha256": "82fe843d32c642c2ed27dd3a0e252ee1c5f28b7700a04c01905706f2a7b30618",
+      "seconds": 11.23,
+      "recorded": "2026-12-16T20:37:51"
+    },
+    {
+      "stream": "S4_aircar",
+      "key": "observations/reanalysis/conv/convbufr/aircar/2018/08/gdas.20180815.t00z.aircar.bufr_d.nr",
+      "path": "outputs/obs_selection_h6/raw/S4_aircar/gdas.20180815.t00z.aircar.bufr_d.nr",
+      "bytes": 18334752,
+      "sha256": "58712822e576847d62c2307299787613e1ba6c3c2f3df662e2f6db37e5c92112",
+      "seconds": 3.99,
+      "recorded": "2026-12-16T20:37:56"
+    },
+    {
+      "stream": "S3q_adpupa",
+      "key": "observations/reanalysis/conv/convbufr/adpupa/2018/09/gdas.20180915.t00z.adpupa.bufr_d.nr",
+      "path": "outputs/obs_selection_h6/raw/S3q_adpupa/gdas.20180915.t00z.adpupa.bufr_d.nr",
+      "bytes": 1789920,
+      "sha256": "379b209e147b6bad765b8d77b389cba8c021764c03d4fa8dcd33a2ad7b29d1b1",
+      "seconds": 2.6,
+      "recorded": "2026-12-16T20:37:59"
+    },
+    {
+      "stream": "S3q_adpupa",
+      "key": "observations/reanalysis/conv/convbufr/adpupa/2018/09/gdas.20180915.t12z.adpupa.bufr_d.nr",
+      "path": "outputs/obs_selection_h6/raw/S3q_adpupa/gdas.20180915.t12z.adpupa.bufr_d.nr",
+      "bytes": 1717088,
+      "sha256": "a5a0d7d639202187e878d1446e4aade2e4a0df666dfa33179c8e0f3931bfeac1",
+      "seconds": 2.29,
+      "recorded": "2026-12-16T20:38:02"
+    },
+    {
+      "stream": "S4_aircft",
+      "key": "observations/reanalysis/conv/convbufr/aircft/2018/09/gdas.20180915.t00z.aircft.bufr_d.nr",
+      "path": "outputs/obs_selection_h6/raw/S4_aircft/gdas.20180915.t00z.aircft.bufr_d.nr",
+      "bytes": 5132008,
+      "sha256": "b2fc62354d159593baeb6197e94bc663796fe040cf5cfb60002cd7bf05059ec5",
+      "seconds": 2.88,
+      "recorded": "2026-12-16T20:38:06"
+    },
+    {
+      "stream": "S5_ascatw",
+      "key": "observations/reanalysis/conv/convbufr/ascatw/2018/09/gdas.20180915.t00z.ascatw.bufr_d.nr",
+      "path": "outputs/obs_selection_h6/raw/S5_ascatw/gdas.20180915.t00z.ascatw.bufr_d.nr",
+      "bytes": 8361608,
+      "sha256": "012e958872c184b6370e7403b8f5438b97a128269e91af9b6547009670b86325",
+      "seconds": 3.38,
+      "recorded": "2026-12-16T20:38:10"
+    },
+    {
+      "stream": "S4_aircar",
+      "key": "observations/reanalysis/conv/convbufr/aircar/2018/09/gdas.20180915.t00z.aircar.bufr_d.nr",
+      "path": "outputs/obs_selection_h6/raw/S4_aircar/gdas.20180915.t00z.aircar.bufr_d.nr",
+      "bytes": 16919488,
+      "sha256": "b98ec7c9582b4df8dfb7b4af8ce5965d0a613701420558bf00ae6ffa6b7aa18c",
+      "seconds": 4.02,
+      "recorded": "2026-12-16T20:38:15"
+    },
+    {
+      "stream": "S3q_adpupa",
+      "key": "observations/reanalysis/conv/convbufr/adpupa/2018/10/gdas.20181015.t00z.adpupa.bufr_d.nr",
+      "path": "outputs/obs_selection_h6/raw/S3q_adpupa/gdas.20181015.t00z.adpupa.bufr_d.nr",
+      "bytes": 1825128,
+      "sha256": "6c4a494de3ee3658c2570766617553e3a62869b610968a8e8753a34b96962af2",
+      "seconds": 2.32,
+      "recorded": "2026-12-16T20:38:18"
+    },
+    {
+      "stream": "S3q_adpupa",
+      "key": "observations/reanalysis/conv/convbufr/adpupa/2018/10/gdas.20181015.t12z.adpupa.bufr_d.nr",
+      "path": "outputs/obs_selection_h6/raw/S3q_adpupa/gdas.20181015.t12z.adpupa.bufr_d.nr",
+      "bytes": 1800640,
+      "sha256": "97b10fa47a767ad5086b1bb5b840c79b9298fecabd80417d6eda1a8922756b1c",
+      "seconds": 3.96,
+      "recorded": "2026-12-16T20:38:23"
+    },
+    {
+      "stream": "S4_aircft",
+      "key": "observations/reanalysis/conv/convbufr/aircft/2018/10/gdas.20181015.t00z.aircft.bufr_d.nr",
+      "path": "outputs/obs_selection_h6/raw/S4_aircft/gdas.20181015.t00z.aircft.bufr_d.nr",
+      "bytes": 6292208,
+      "sha256": "993e426053c93571408a24078f3d43b9da6d1f0adeed55a1fd3a5f7173251ef0",
+      "seconds": 3.28,
+      "recorded": "2026-12-16T20:38:27"
+    },
+    {
+      "stream": "S5_ascatw",
+      "key": "observations/reanalysis/conv/convbufr/ascatw/2018/10/gdas.20181015.t00z.ascatw.bufr_d.nr",
+      "path": "outputs/obs_selection_h6/raw/S5_ascatw/gdas.20181015.t00z.ascatw.bufr_d.nr",
+      "bytes": 7950280,
+      "sha256": "ae97a93aac7fa06cb82d73a352694131ac0c844d989b385d71ce57697ee20406",
+      "seconds": 2.99,
+      "recorded": "2026-12-16T20:38:31"
+    },
+    {
+      "stream": "S4_aircar",
+      "key": "observations/reanalysis/conv/convbufr/aircar/2018/10/gdas.20181015.t00z.aircar.bufr_d.nr",
+      "path": "outputs/obs_selection_h6/raw/S4_aircar/gdas.20181015.t00z.aircar.bufr_d.nr",
+      "bytes": 17281608,
+      "sha256": "66ae0541a5a2a7d84d61289e3989fab86f3779d55d11145ff119ae6de14065a7",
+      "seconds": 4.35,
+      "recorded": "2026-12-16T20:38:36"
+    },
+    {
+      "stream": "S3q_adpupa",
+      "key": "observations/reanalysis/conv/convbufr/adpupa/2018/11/gdas.20181115.t00z.adpupa.bufr_d.nr",
+      "path": "outputs/obs_selection_h6/raw/S3q_adpupa/gdas.20181115.t00z.adpupa.bufr_d.nr",
+      "bytes": 1764464,
+      "sha256": "6389bf4c3b5e2f0e39b09ff6de85e4e0648e0a22c06d5df249c302e0dd777475",
+      "seconds": 2.3,
+      "recorded": "2026-12-16T20:38:40"
+    },
+    {
+      "stream": "S3q_adpupa",
+      "key": "observations/reanalysis/conv/convbufr/adpupa/2018/11/gdas.20181115.t12z.adpupa.bufr_d.nr",
+      "path": "outputs/obs_selection_h6/raw/S3q_adpupa/gdas.20181115.t12z.adpupa.bufr_d.nr",
+      "bytes": 1693944,
+      "sha256": "6ec696423548711b08222a2e023f43bc29c52f76576d7d21b784438f8d906394",
+      "seconds": 2.62,
+      "recorded": "2026-12-16T20:38:43"
+    },
+    {
+      "stream": "S4_aircft",
+      "key": "observations/reanalysis/conv/convbufr/aircft/2018/11/gdas.20181115.t00z.aircft.bufr_d.nr",
+      "path": "outputs/obs_selection_h6/raw/S4_aircft/gdas.20181115.t00z.aircft.bufr_d.nr",
+      "bytes": 5501768,
+      "sha256": "7ef1ada279ee9af0357b1c2c0e80660cf8b800bafe53b8532e441e2b5a0ea2ac",
+      "seconds": 2.54,
+      "recorded": "2026-12-16T20:38:46"
+    },
+    {
+      "stream": "S5_ascatw",
+      "key": "observations/reanalysis/conv/convbufr/ascatw/2018/11/gdas.20181115.t00z.ascatw.bufr_d.nr",
+      "path": "outputs/obs_selection_h6/raw/S5_ascatw/gdas.20181115.t00z.ascatw.bufr_d.nr",
+      "bytes": 8196736,
+      "sha256": "6dc0924b1d0c5960ded866ef453d543f37ae12f252b1f5dce9a7062f1b9d87b4",
+      "seconds": 2.9,
+      "recorded": "2026-12-16T20:38:50"
+    },
+    {
+      "stream": "S4_aircar",
+      "key": "observations/reanalysis/conv/convbufr/aircar/2018/11/gdas.20181115.t00z.aircar.bufr_d.nr",
+      "path": "outputs/obs_selection_h6/raw/S4_aircar/gdas.20181115.t00z.aircar.bufr_d.nr",
+      "bytes": 18742176,
+      "sha256": "882a20c5542006e29c6740e94518e8227ae4d510553435baf6dac0f2b470febd",
+      "seconds": 4.07,
+      "recorded": "2026-12-16T20:38:55"
+    },
+    {
+      "stream": "S3q_adpupa",
+      "key": "observations/reanalysis/conv/convbufr/adpupa/2018/12/gdas.20181215.t00z.adpupa.bufr_d.nr",
+      "path": "outputs/obs_selection_h6/raw/S3q_adpupa/gdas.20181215.t00z.adpupa.bufr_d.nr",
+      "bytes": 1740888,
+      "sha256": "d9760410f89ecd293f05fdf9e4ce1196d68e835b6cf3122bc216938d99e93532",
+      "seconds": 2.68,
+      "recorded": "2026-12-16T20:38:59"
+    },
+    {
+      "stream": "S3q_adpupa",
+      "key": "observations/reanalysis/conv/convbufr/adpupa/2018/12/gdas.20181215.t12z.adpupa.bufr_d.nr",
+      "path": "outputs/obs_selection_h6/raw/S3q_adpupa/gdas.20181215.t12z.adpupa.bufr_d.nr",
+      "bytes": 1667592,
+      "sha256": "58b6bd106cd141f29bd2cd751917c6d2f1632bcc6bd21aa3d2c317ec3d5d6a04",
+      "seconds": 2.69,
+      "recorded": "2026-12-16T20:39:02"
+    },
+    {
+      "stream": "S4_aircft",
+      "key": "observations/reanalysis/conv/convbufr/aircft/2018/12/gdas.20181215.t00z.aircft.bufr_d.nr",
+      "path": "outputs/obs_selection_h6/raw/S4_aircft/gdas.20181215.t00z.aircft.bufr_d.nr",
+      "bytes": 5665344,
+      "sha256": "02aa6f8c5245fdb571b3fdfd480527344a8bdb51f6d329eaa7c39c367279b779",
+      "seconds": 9.25,
+      "recorded": "2026-12-16T20:39:12"
+    },
+    {
+      "stream": "S5_ascatw",
+      "key": "observations/reanalysis/conv/convbufr/ascatw/2018/12/gdas.20181215.t00z.ascatw.bufr_d.nr",
+      "path": "outputs/obs_selection_h6/raw/S5_ascatw/gdas.20181215.t00z.ascatw.bufr_d.nr",
+      "bytes": 7967936,
+      "sha256": "5d7f960e96a89f17e7ae1e60b73bfc81675706537429f9dd15f532c211f616ec",
+      "seconds": 2.85,
+      "recorded": "2026-12-16T20:39:16"
+    },
+    {
+      "stream": "S4_aircar",
+      "key": "observations/reanalysis/conv/convbufr/aircar/2018/12/gdas.20181215.t00z.aircar.bufr_d.nr",
+      "path": "outputs/obs_selection_h6/raw/S4_aircar/gdas.20181215.t00z.aircar.bufr_d.nr",
+      "bytes": 18120712,
+      "sha256": "e62f6171ef96a49bf8c54727be54f2059e6e5c9071bb02fa4ce7fc7d2608396b",
+      "seconds": 3.58,
+      "recorded": "2026-12-16T20:39:21"
+    },
+    {
+      "stream": "S3q_adpupa",
+      "key": "observations/reanalysis/conv/convbufr/adpupa/2019/01/gdas.20190115.t00z.adpupa.bufr_d.nr",
+      "path": "outputs/obs_selection_h6/raw/S3q_adpupa/gdas.20190115.t00z.adpupa.bufr_d.nr",
+      "bytes": 1721176,
+      "sha256": "20f225f1b48b2295002f5f4a6bc8547dbb325e2adbb78a252ec5a0cc24f6c8a4",
+      "seconds": 2.58,
+      "recorded": "2026-12-16T20:39:24"
+    },
+    {
+      "stream": "S3q_adpupa",
+      "key": "observations/reanalysis/conv/convbufr/adpupa/2019/01/gdas.20190115.t12z.adpupa.bufr_d.nr",
+      "path": "outputs/obs_selection_h6/raw/S3q_adpupa/gdas.20190115.t12z.adpupa.bufr_d.nr",
+      "bytes": 1654008,
+      "sha256": "31e11c0c91490bcc419260f1818bfe01d8940c09c0a1d9af07e295f23ad76841",
+      "seconds": 2.4,
+      "recorded": "2026-12-16T20:39:27"
+    },
+    {
+      "stream": "S4_aircft",
+      "key": "observations/reanalysis/conv/convbufr/aircft/2019/01/gdas.20190115.t00z.aircft.bufr_d.nr",
+      "path": "outputs/obs_selection_h6/raw/S4_aircft/gdas.20190115.t00z.aircft.bufr_d.nr",
+      "bytes": 5426608,
+      "sha256": "3e9b4c5178b56b57fd055e9c924e3c66a2c7fc158eb26674ce8fbdf5ca5c2724",
+      "seconds": 2.99,
+      "recorded": "2026-12-16T20:39:31"
+    },
+    {
+      "stream": "S5_ascatw",
+      "key": "observations/reanalysis/conv/convbufr/ascatw/2019/01/gdas.20190115.t00z.ascatw.bufr_d.nr",
+      "path": "outputs/obs_selection_h6/raw/S5_ascatw/gdas.20190115.t00z.ascatw.bufr_d.nr",
+      "bytes": 8261656,
+      "sha256": "79d824e66fcd908cdbfa6d66bd26674e0285653cbc743a7cb4392b58244bf15e",
+      "seconds": 2.83,
+      "recorded": "2026-12-16T20:39:35"
+    },
+    {
+      "stream": "S4_aircar",
+      "key": "observations/reanalysis/conv/convbufr/aircar/2019/01/gdas.20190115.t00z.aircar.bufr_d.nr",
+      "path": "outputs/obs_selection_h6/raw/S4_aircar/gdas.20190115.t00z.aircar.bufr_d.nr",
+      "bytes": 18054720,
+      "sha256": "0b708f888fb976a4bc5bea5fc78ea7ad10407511483d2bb3c61e44ff9619c131",
+      "seconds": 3.59,
+      "recorded": "2026-12-16T20:39:39"
+    },
+    {
+      "stream": "S3q_adpupa",
+      "key": "observations/reanalysis/conv/convbufr/adpupa/2019/02/gdas.20190215.t00z.adpupa.bufr_d.nr",
+      "path": "outputs/obs_selection_h6/raw/S3q_adpupa/gdas.20190215.t00z.adpupa.bufr_d.nr",
+      "bytes": 1777120,
+      "sha256": "c978ca314df2f78417da666f7b3c1ec42827a41d41747be21558d576fc27c158",
+      "seconds": 2.35,
+      "recorded": "2026-12-16T20:39:42"
+    },
+    {
+      "stream": "S3q_adpupa",
+      "key": "observations/reanalysis/conv/convbufr/adpupa/2019/02/gdas.20190215.t12z.adpupa.bufr_d.nr",
+      "path": "outputs/obs_selection_h6/raw/S3q_adpupa/gdas.20190215.t12z.adpupa.bufr_d.nr",
+      "bytes": 1606056,
+      "sha256": "cbf43f6080187890ea43588f6760470ce062a3b208f19583b4df6013dbedc8e1",
+      "seconds": 2.57,
+      "recorded": "2026-12-16T20:39:46"
+    },
+    {
+      "stream": "S4_aircft",
+      "key": "observations/reanalysis/conv/convbufr/aircft/2019/02/gdas.20190215.t00z.aircft.bufr_d.nr",
+      "path": "outputs/obs_selection_h6/raw/S4_aircft/gdas.20190215.t00z.aircft.bufr_d.nr",
+      "bytes": 5551816,
+      "sha256": "11089e39f8ae0c63c8f438bb26e03f157d69bfa3762a66a7879b71952009fa61",
+      "seconds": 2.94,
+      "recorded": "2026-12-16T20:39:49"
+    },
+    {
+      "stream": "S5_ascatw",
+      "key": "observations/reanalysis/conv/convbufr/ascatw/2019/02/gdas.20190215.t00z.ascatw.bufr_d.nr",
+      "path": "outputs/obs_selection_h6/raw/S5_ascatw/gdas.20190215.t00z.ascatw.bufr_d.nr",
+      "bytes": 8495080,
+      "sha256": "011186e29949f13959fa58559bb185dc2b6e5bd9f7c03645fcbe10dd293a2c2a",
+      "seconds": 3.32,
+      "recorded": "2026-12-16T20:39:54"
+    },
+    {
+      "stream": "S4_aircar",
+      "key": "observations/reanalysis/conv/convbufr/aircar/2019/02/gdas.20190215.t00z.aircar.bufr_d.nr",
+      "path": "outputs/obs_selection_h6/raw/S4_aircar/gdas.20190215.t00z.aircar.bufr_d.nr",
+      "bytes": 18019208,
+      "sha256": "46c3a0be01923405793ab01e15638ee0c1832cd42f72d5bb2e41389a63b0cb2c",
+      "seconds": 4.0,
+      "recorded": "2026-12-16T20:39:59"
+    },
+    {
+      "stream": "S3q_adpupa",
+      "key": "observations/reanalysis/conv/convbufr/adpupa/2019/03/gdas.20190315.t00z.adpupa.bufr_d.nr",
+      "path": "outputs/obs_selection_h6/raw/S3q_adpupa/gdas.20190315.t00z.adpupa.bufr_d.nr",
+      "bytes": 1726840,
+      "sha256": "6f479b6aee43df4dab8e1255fc1684802607a7b0c0a88104a3086d35e1abd76c",
+      "seconds": 2.64,
+      "recorded": "2026-12-16T20:40:02"
+    },
+    {
+      "stream": "S3q_adpupa",
+      "key": "observations/reanalysis/conv/convbufr/adpupa/2019/03/gdas.20190315.t12z.adpupa.bufr_d.nr",
+      "path": "outputs/obs_selection_h6/raw/S3q_adpupa/gdas.20190315.t12z.adpupa.bufr_d.nr",
+      "bytes": 1628592,
+      "sha256": "740bc858ec8981231dec0cf75fe0b937bd969c687375aecdefada4281b6479be",
+      "seconds": 2.29,
+      "recorded": "2026-12-16T20:40:05"
+    },
+    {
+      "stream": "S4_aircft",
+      "key": "observations/reanalysis/conv/convbufr/aircft/2019/03/gdas.20190315.t00z.aircft.bufr_d.nr",
+      "path": "outputs/obs_selection_h6/raw/S4_aircft/gdas.20190315.t00z.aircft.bufr_d.nr",
+      "bytes": 5710408,
+      "sha256": "3c5c422ce06e3680bdf4b0c6d4f371db84aae9ca9390305baac511b8ed86c87d",
+      "seconds": 2.88,
+      "recorded": "2026-12-16T20:40:09"
+    },
+    {
+      "stream": "S5_ascatw",
+      "key": "observations/reanalysis/conv/convbufr/ascatw/2019/03/gdas.20190315.t00z.ascatw.bufr_d.nr",
+      "path": "outputs/obs_selection_h6/raw/S5_ascatw/gdas.20190315.t00z.ascatw.bufr_d.nr",
+      "bytes": 8466264,
+      "sha256": "b6169f555804ec0cce4cd75a025a8b9c014f741a99cfc566475ad6fb97ab0538",
+      "seconds": 2.85,
+      "recorded": "2026-12-16T20:40:13"
+    },
+    {
+      "stream": "S4_aircar",
+      "key": "observations/reanalysis/conv/convbufr/aircar/2019/03/gdas.20190315.t00z.aircar.bufr_d.nr",
+      "path": "outputs/obs_selection_h6/raw/S4_aircar/gdas.20190315.t00z.aircar.bufr_d.nr",
+      "bytes": 18671336,
+      "sha256": "52b0ceb133a7036907276d533b2e5457ff20355c252f6a3d29ea21255415298d",
+      "seconds": 4.03,
+      "recorded": "2026-12-16T20:40:17"
+    },
+    {
+      "stream": "S3q_adpupa",
+      "key": "observations/reanalysis/conv/convbufr/adpupa/2019/04/gdas.20190415.t00z.adpupa.bufr_d.nr",
+      "path": "outputs/obs_selection_h6/raw/S3q_adpupa/gdas.20190415.t00z.adpupa.bufr_d.nr",
+      "bytes": 1727944,
+      "sha256": "178efda79cfb489ed4dd13a912b05de912499066c21d17685cb4327630c65305",
+      "seconds": 2.94,
+      "recorded": "2026-12-16T20:40:21"
+    },
+    {
+      "stream": "S3q_adpupa",
+      "key": "observations/reanalysis/conv/convbufr/adpupa/2019/04/gdas.20190415.t12z.adpupa.bufr_d.nr",
+      "path": "outputs/obs_selection_h6/raw/S3q_adpupa/gdas.20190415.t12z.adpupa.bufr_d.nr",
+      "bytes": 1600952,
+      "sha256": "080d84dfcb3f41e24735f5bcb618a65c1f36712d5dfc4015b41397eb4324e55b",
+      "seconds": 2.64,
+      "recorded": "2026-12-16T20:40:25"
+    },
+    {
+      "stream": "S4_aircft",
+      "key": "observations/reanalysis/conv/convbufr/aircft/2019/04/gdas.20190415.t00z.aircft.bufr_d.nr",
+      "path": "outputs/obs_selection_h6/raw/S4_aircft/gdas.20190415.t00z.aircft.bufr_d.nr",
+      "bytes": 5909952,
+      "sha256": "6bd4bbf63fcda1ca1632bfad07cfa7bc5b4637f927fdf81816727c8baa68d2f3",
+      "seconds": 2.6,
+      "recorded": "2026-12-16T20:40:28"
+    },
+    {
+      "stream": "S5_ascatw",
+      "key": "observations/reanalysis/conv/convbufr/ascatw/2019/04/gdas.20190415.t00z.ascatw.bufr_d.nr",
+      "path": "outputs/obs_selection_h6/raw/S5_ascatw/gdas.20190415.t00z.ascatw.bufr_d.nr",
+      "bytes": 8504672,
+      "sha256": "a03d6bc4418611f7335272279020a6cffaedbde040911637cd41031ce2611b61",
+      "seconds": 2.83,
+      "recorded": "2026-12-16T20:40:32"
+    },
+    {
+      "stream": "S4_aircar",
+      "key": "observations/reanalysis/conv/convbufr/aircar/2019/04/gdas.20190415.t00z.aircar.bufr_d.nr",
+      "path": "outputs/obs_selection_h6/raw/S4_aircar/gdas.20190415.t00z.aircar.bufr_d.nr",
+      "bytes": 15999888,
+      "sha256": "0c139d8be78420309cf0fa034fc4c11693e9955a778b629ddc7ce47e33ffa3e3",
+      "seconds": 4.51,
+      "recorded": "2026-12-16T20:40:37"
+    },
+    {
+      "stream": "S3q_adpupa",
+      "key": "observations/reanalysis/conv/convbufr/adpupa/2019/05/gdas.20190515.t00z.adpupa.bufr_d.nr",
+      "path": "outputs/obs_selection_h6/raw/S3q_adpupa/gdas.20190515.t00z.adpupa.bufr_d.nr",
+      "bytes": 1746360,
+      "sha256": "05f6064dc9d13bd911f9f3020b6f0185e1009dc3f774582622b40ed3a1fb2dba",
+      "seconds": 2.31,
+      "recorded": "2026-12-16T20:40:40"
+    },
+    {
+      "stream": "S3q_adpupa",
+      "key": "observations/reanalysis/conv/convbufr/adpupa/2019/05/gdas.20190515.t12z.adpupa.bufr_d.nr",
+      "path": "outputs/obs_selection_h6/raw/S3q_adpupa/gdas.20190515.t12z.adpupa.bufr_d.nr",
+      "bytes": 1606784,
+      "sha256": "c1163de2c30257edd178818b786bc058d67d960b6048e35c219df0bbff28c0ca",
+      "seconds": 2.12,
+      "recorded": "2026-12-16T20:40:43"
+    },
+    {
+      "stream": "S4_aircft",
+      "key": "observations/reanalysis/conv/convbufr/aircft/2019/05/gdas.20190515.t00z.aircft.bufr_d.nr",
+      "path": "outputs/obs_selection_h6/raw/S4_aircft/gdas.20190515.t00z.aircft.bufr_d.nr",
+      "bytes": 5614864,
+      "sha256": "591741bedeab586614ccaa6c3b8518f181cca4dfa657423c06923fd1ee05039c",
+      "seconds": 2.89,
+      "recorded": "2026-12-16T20:40:47"
+    },
+    {
+      "stream": "S5_ascatw",
+      "key": "observations/reanalysis/conv/convbufr/ascatw/2019/05/gdas.20190515.t00z.ascatw.bufr_d.nr",
+      "path": "outputs/obs_selection_h6/raw/S5_ascatw/gdas.20190515.t00z.ascatw.bufr_d.nr",
+      "bytes": 7978720,
+      "sha256": "19b271fa99aeea965789169a6926010b0e4033dc76e8421ec5a261d9f5a14ffa",
+      "seconds": 2.85,
+      "recorded": "2026-12-16T20:40:50"
+    },
+    {
+      "stream": "S4_aircar",
+      "key": "observations/reanalysis/conv/convbufr/aircar/2019/05/gdas.20190515.t00z.aircar.bufr_d.nr",
+      "path": "outputs/obs_selection_h6/raw/S4_aircar/gdas.20190515.t00z.aircar.bufr_d.nr",
+      "bytes": 19522256,
+      "sha256": "bf7aa0fc03c0953bb05b729552a8210ebffa4e9ddcb698ac66d526811929ee6f",
+      "seconds": 4.28,
+      "recorded": "2026-12-16T20:40:56"
+    },
+    {
+      "stream": "S3q_adpupa",
+      "key": "observations/reanalysis/conv/convbufr/adpupa/2019/06/gdas.20190615.t00z.adpupa.bufr_d.nr",
+      "path": "outputs/obs_selection_h6/raw/S3q_adpupa/gdas.20190615.t00z.adpupa.bufr_d.nr",
+      "bytes": 1763184,
+      "sha256": "2e7bff3373d30975f7b66bc986991abf0703e22554e599d0d9e5c3e1f6d2d430",
+      "seconds": 2.58,
+      "recorded": "2026-12-16T20:40:59"
+    },
+    {
+      "stream": "S3q_adpupa",
+      "key": "observations/reanalysis/conv/convbufr/adpupa/2019/06/gdas.20190615.t12z.adpupa.bufr_d.nr",
+      "path": "outputs/obs_selection_h6/raw/S3q_adpupa/gdas.20190615.t12z.adpupa.bufr_d.nr",
+      "bytes": 1641616,
+      "sha256": "e262fc26e288f22cdac59e3c6f106d15c251b5d3eb03f6216100dde02187bde2",
+      "seconds": 2.31,
+      "recorded": "2026-12-16T20:41:02"
+    },
+    {
+      "stream": "S4_aircft",
+      "key": "observations/reanalysis/conv/convbufr/aircft/2019/06/gdas.20190615.t00z.aircft.bufr_d.nr",
+      "path": "outputs/obs_selection_h6/raw/S4_aircft/gdas.20190615.t00z.aircft.bufr_d.nr",
+      "bytes": 6102552,
+      "sha256": "63968810c0b8c8ec461c4ccfd629a24806d01f181d1c0a70741d840821713dd7",
+      "seconds": 2.62,
+      "recorded": "2026-12-16T20:41:06"
+    },
+    {
+      "stream": "S5_ascatw",
+      "key": "observations/reanalysis/conv/convbufr/ascatw/2019/06/gdas.20190615.t00z.ascatw.bufr_d.nr",
+      "path": "outputs/obs_selection_h6/raw/S5_ascatw/gdas.20190615.t00z.ascatw.bufr_d.nr",
+      "bytes": 8345768,
+      "sha256": "d424a3af51c35ac19ab507725e1606594964c13f1801ae8658c214fe5795729c",
+      "seconds": 2.81,
+      "recorded": "2026-12-16T20:41:09"
+    },
+    {
+      "stream": "S4_aircar",
+      "key": "observations/reanalysis/conv/convbufr/aircar/2019/06/gdas.20190615.t00z.aircar.bufr_d.nr",
+      "path": "outputs/obs_selection_h6/raw/S4_aircar/gdas.20190615.t00z.aircar.bufr_d.nr",
+      "bytes": 18743552,
+      "sha256": "b0999adffd228689cc5c8266612070c028ea732ddd49eefb9b22ee7e97756815",
+      "seconds": 3.56,
+      "recorded": "2026-12-16T20:41:14"
+    },
+    {
+      "stream": "S3q_adpupa",
+      "key": "observations/reanalysis/conv/convbufr/adpupa/2019/07/gdas.20190715.t00z.adpupa.bufr_d.nr",
+      "path": "outputs/obs_selection_h6/raw/S3q_adpupa/gdas.20190715.t00z.adpupa.bufr_d.nr",
+      "bytes": 1771664,
+      "sha256": "168b90f9f340ccfd9910e79f8be854c54ac456c5bb8b4742ccdf3c74ea3d64ee",
+      "seconds": 2.36,
+      "recorded": "2026-12-16T20:41:17"
+    },
+    {
+      "stream": "S3q_adpupa",
+      "key": "observations/reanalysis/conv/convbufr/adpupa/2019/07/gdas.20190715.t12z.adpupa.bufr_d.nr",
+      "path": "outputs/obs_selection_h6/raw/S3q_adpupa/gdas.20190715.t12z.adpupa.bufr_d.nr",
+      "bytes": 1643272,
+      "sha256": "31f2a7e1ec9fd283c3e4c738198b67c5a8b571b0c0a8efb80f781be86374f0d2",
+      "seconds": 9.08,
+      "recorded": "2026-12-16T20:41:27"
+    },
+    {
+      "stream": "S4_aircft",
+      "key": "observations/reanalysis/conv/convbufr/aircft/2019/07/gdas.20190715.t00z.aircft.bufr_d.nr",
+      "path": "outputs/obs_selection_h6/raw/S4_aircft/gdas.20190715.t00z.aircft.bufr_d.nr",
+      "bytes": 6325184,
+      "sha256": "34d46efb02b058cfa4c54ef5c1747f3b205995025cdf86680075dd6ec8975e55",
+      "seconds": 3.24,
+      "recorded": "2026-12-16T20:41:31"
+    },
+    {
+      "stream": "S5_ascatw",
+      "key": "observations/reanalysis/conv/convbufr/ascatw/2019/07/gdas.20190715.t00z.ascatw.bufr_d.nr",
+      "path": "outputs/obs_selection_h6/raw/S5_ascatw/gdas.20190715.t00z.ascatw.bufr_d.nr",
+      "bytes": 8053288,
+      "sha256": "296ae8f64849fb70a31db2c01d4250421db72a147fbf91daeb8e03247772e4d6",
+      "seconds": 2.79,
+      "recorded": "2026-12-16T20:41:35"
+    },
+    {
+      "stream": "S4_aircar",
+      "key": "observations/reanalysis/conv/convbufr/aircar/2019/07/gdas.20190715.t00z.aircar.bufr_d.nr",
+      "path": "outputs/obs_selection_h6/raw/S4_aircar/gdas.20190715.t00z.aircar.bufr_d.nr",
+      "bytes": 18201368,
+      "sha256": "bb61f7bf776deb684af865ee9fb69d7a4cb827fc0b72eed023ea9c8c279c00c7",
+      "seconds": 3.87,
+      "recorded": "2026-12-16T20:41:39"
+    },
+    {
+      "stream": "S3q_adpupa",
+      "key": "observations/reanalysis/conv/convbufr/adpupa/2019/08/gdas.20190815.t00z.adpupa.bufr_d.nr",
+      "path": "outputs/obs_selection_h6/raw/S3q_adpupa/gdas.20190815.t00z.adpupa.bufr_d.nr",
+      "bytes": 1837440,
+      "sha256": "70a3be8246112e63c57590ea062c82308a4ad10c71f8f86965884c4d2b3e6d7c",
+      "seconds": 6.03,
+      "recorded": "2026-12-16T20:41:46"
+    },
+    {
+      "stream": "S3q_adpupa",
+      "key": "observations/reanalysis/conv/convbufr/adpupa/2019/08/gdas.20190815.t12z.adpupa.bufr_d.nr",
+      "path": "outputs/obs_selection_h6/raw/S3q_adpupa/gdas.20190815.t12z.adpupa.bufr_d.nr",
+      "bytes": 1718320,
+      "sha256": "7ccf530b6a24f357a178bb233227da48da6dfd6d536f52b7f4dbf9c3cffb0f2b",
+      "seconds": 2.25,
+      "recorded": "2026-12-16T20:41:49"
+    },
+    {
+      "stream": "S4_aircft",
+      "key": "observations/reanalysis/conv/convbufr/aircft/2019/08/gdas.20190815.t00z.aircft.bufr_d.nr",
+      "path": "outputs/obs_selection_h6/raw/S4_aircft/gdas.20190815.t00z.aircft.bufr_d.nr",
+      "bytes": 5889312,
+      "sha256": "9a8ae0df0477b1d6a777e33bbf0ff135f43163f056f45d3c035633a3b89b5d00",
+      "seconds": 2.74,
+      "recorded": "2026-12-16T20:41:53"
+    },
+    {
+      "stream": "S5_ascatw",
+      "key": "observations/reanalysis/conv/convbufr/ascatw/2019/08/gdas.20190815.t00z.ascatw.bufr_d.nr",
+      "path": "outputs/obs_selection_h6/raw/S5_ascatw/gdas.20190815.t00z.ascatw.bufr_d.nr",
+      "bytes": 7875416,
+      "sha256": "4edefd4104ca1f7a9284037c4c31ed4b1a67a265d194042379924fd8dca3bfdb",
+      "seconds": 2.85,
+      "recorded": "2026-12-16T20:41:56"
+    },
+    {
+      "stream": "S4_aircar",
+      "key": "observations/reanalysis/conv/convbufr/aircar/2019/08/gdas.20190815.t00z.aircar.bufr_d.nr",
+      "path": "outputs/obs_selection_h6/raw/S4_aircar/gdas.20190815.t00z.aircar.bufr_d.nr",
+      "bytes": 19525576,
+      "sha256": "c358cee9e188ad8fa77544ead560a9073ed3790d6175381e9df84f4bbba165be",
+      "seconds": 3.86,
+      "recorded": "2026-12-16T20:42:01"
+    },
+    {
+      "stream": "S3q_adpupa",
+      "key": "observations/reanalysis/conv/convbufr/adpupa/2019/09/gdas.20190915.t00z.adpupa.bufr_d.nr",
+      "path": "outputs/obs_selection_h6/raw/S3q_adpupa/gdas.20190915.t00z.adpupa.bufr_d.nr",
+      "bytes": 1815152,
+      "sha256": "67faffb538384bb270bf74ab98019fe3995e6ff6128476ba13e25312ba92816c",
+      "seconds": 2.29,
+      "recorded": "2026-12-16T20:42:04"
+    },
+    {
+      "stream": "S3q_adpupa",
+      "key": "observations/reanalysis/conv/convbufr/adpupa/2019/09/gdas.20190915.t12z.adpupa.bufr_d.nr",
+      "path": "outputs/obs_selection_h6/raw/S3q_adpupa/gdas.20190915.t12z.adpupa.bufr_d.nr",
+      "bytes": 1665376,
+      "sha256": "273c39f2f912decdfd0523e5743086bb5ef9030c5c83cc02f4b97e3fe3dac579",
+      "seconds": 2.31,
+      "recorded": "2026-12-16T20:42:07"
+    },
+    {
+      "stream": "S4_aircft",
+      "key": "observations/reanalysis/conv/convbufr/aircft/2019/09/gdas.20190915.t00z.aircft.bufr_d.nr",
+      "path": "outputs/obs_selection_h6/raw/S4_aircft/gdas.20190915.t00z.aircft.bufr_d.nr",
+      "bytes": 5694968,
+      "sha256": "7bb65404f36fe4de80d57a3ee65d96d633db3ab4c8971ad8e54346c30b44536a",
+      "seconds": 2.62,
+      "recorded": "2026-12-16T20:42:11"
+    },
+    {
+      "stream": "S5_ascatw",
+      "key": "observations/reanalysis/conv/convbufr/ascatw/2019/09/gdas.20190915.t00z.ascatw.bufr_d.nr",
+      "path": "outputs/obs_selection_h6/raw/S5_ascatw/gdas.20190915.t00z.ascatw.bufr_d.nr",
+      "bytes": 8535384,
+      "sha256": "c1bb08a11eda8d1e789d02dec9926204fa442a3c976a81286d39a9e99d9882b1",
+      "seconds": 3.24,
+      "recorded": "2026-12-16T20:42:15"
+    },
+    {
+      "stream": "S4_aircar",
+      "key": "observations/reanalysis/conv/convbufr/aircar/2019/09/gdas.20190915.t00z.aircar.bufr_d.nr",
+      "path": "outputs/obs_selection_h6/raw/S4_aircar/gdas.20190915.t00z.aircar.bufr_d.nr",
+      "bytes": 14421312,
+      "sha256": "c6684b4e5ba53950608abbe2bc16c5c3c78859858357057f2518533aad69fe2d",
+      "seconds": 3.26,
+      "recorded": "2026-12-16T20:42:19"
+    },
+    {
+      "stream": "S3q_adpupa",
+      "key": "observations/reanalysis/conv/convbufr/adpupa/2019/10/gdas.20191015.t00z.adpupa.bufr_d.nr",
+      "path": "outputs/obs_selection_h6/raw/S3q_adpupa/gdas.20191015.t00z.adpupa.bufr_d.nr",
+      "bytes": 1793400,
+      "sha256": "4dd1be818477b570c64351715fa5d5762d128710682b9e1668982aae2e03b6d3",
+      "seconds": 2.41,
+      "recorded": "2026-12-16T20:42:22"
+    },
+    {
+      "stream": "S3q_adpupa",
+      "key": "observations/reanalysis/conv/convbufr/adpupa/2019/10/gdas.20191015.t12z.adpupa.bufr_d.nr",
+      "path": "outputs/obs_selection_h6/raw/S3q_adpupa/gdas.20191015.t12z.adpupa.bufr_d.nr",
+      "bytes": 1610520,
+      "sha256": "9017fadab25403d4cf372b6138fbac41d7668910068116c312344c9afa6f2d41",
+      "seconds": 2.32,
+      "recorded": "2026-12-16T20:42:25"
+    },
+    {
+      "stream": "S4_aircft",
+      "key": "observations/reanalysis/conv/convbufr/aircft/2019/10/gdas.20191015.t00z.aircft.bufr_d.nr",
+      "path": "outputs/obs_selection_h6/raw/S4_aircft/gdas.20191015.t00z.aircft.bufr_d.nr",
+      "bytes": 5559648,
+      "sha256": "bb24365f2ae09d6450db07565847a17437aabdefaad5525248a3850979898cf1",
+      "seconds": 2.94,
+      "recorded": "2026-12-16T20:42:29"
+    },
+    {
+      "stream": "S5_ascatw",
+      "key": "observations/reanalysis/conv/convbufr/ascatw/2019/10/gdas.20191015.t00z.ascatw.bufr_d.nr",
+      "path": "outputs/obs_selection_h6/raw/S5_ascatw/gdas.20191015.t00z.ascatw.bufr_d.nr",
+      "bytes": 7965040,
+      "sha256": "8bc12a01e9a29c3db7db016b16985b11bfcda19ff62d11305735c29875d5dd20",
+      "seconds": 2.85,
+      "recorded": "2026-12-16T20:42:33"
+    },
+    {
+      "stream": "S4_aircar",
+      "key": "observations/reanalysis/conv/convbufr/aircar/2019/10/gdas.20191015.t00z.aircar.bufr_d.nr",
+      "path": "outputs/obs_selection_h6/raw/S4_aircar/gdas.20191015.t00z.aircar.bufr_d.nr",
+      "bytes": 19277536,
+      "sha256": "94869e11c161255a58d80dc4f1764d8380f0bf9a8ac10b0405bc73fe9d51203d",
+      "seconds": 3.64,
+      "recorded": "2026-12-16T20:42:37"
+    },
+    {
+      "stream": "S3q_adpupa",
+      "key": "observations/reanalysis/conv/convbufr/adpupa/2019/11/gdas.20191115.t00z.adpupa.bufr_d.nr",
+      "path": "outputs/obs_selection_h6/raw/S3q_adpupa/gdas.20191115.t00z.adpupa.bufr_d.nr",
+      "bytes": 1755328,
+      "sha256": "a132dfa23230bf8d53cba7e1264578c775845f8e56673da7bd2b1df6cea3ec12",
+      "seconds": 2.32,
+      "recorded": "2026-12-16T20:42:40"
+    },
+    {
+      "stream": "S3q_adpupa",
+      "key": "observations/reanalysis/conv/convbufr/adpupa/2019/11/gdas.20191115.t12z.adpupa.bufr_d.nr",
+      "path": "outputs/obs_selection_h6/raw/S3q_adpupa/gdas.20191115.t12z.adpupa.bufr_d.nr",
+      "bytes": 1646792,
+      "sha256": "af12bb38f0b3ac7d27cdef2dbb6f884df817772e2ab2d4de775f7cc97722a386",
+      "seconds": 34.3,
+      "recorded": "2026-12-16T20:43:16"
+    },
+    {
+      "stream": "S4_aircft",
+      "key": "observations/reanalysis/conv/convbufr/aircft/2019/11/gdas.20191115.t00z.aircft.bufr_d.nr",
+      "path": "outputs/obs_selection_h6/raw/S4_aircft/gdas.20191115.t00z.aircft.bufr_d.nr",
+      "bytes": 5483320,
+      "sha256": "a34d3d46324e4cd3207449475cf58307be9ecc9fe8e9b21459ee0ee0e6b896f3",
+      "seconds": 2.54,
+      "recorded": "2026-12-16T20:43:19"
+    },
+    {
+      "stream": "S5_ascatw",
+      "key": "observations/reanalysis/conv/convbufr/ascatw/2019/11/gdas.20191115.t00z.ascatw.bufr_d.nr",
+      "path": "outputs/obs_selection_h6/raw/S5_ascatw/gdas.20191115.t00z.ascatw.bufr_d.nr",
+      "bytes": 7643672,
+      "sha256": "c05eb4f445622b65d3faf08b931a13323560aa083c0e6c575d18553be987b0a7",
+      "seconds": 2.86,
+      "recorded": "2026-12-16T20:43:23"
+    },
+    {
+      "stream": "S4_aircar",
+      "key": "observations/reanalysis/conv/convbufr/aircar/2019/11/gdas.20191115.t00z.aircar.bufr_d.nr",
+      "path": "outputs/obs_selection_h6/raw/S4_aircar/gdas.20191115.t00z.aircar.bufr_d.nr",
+      "bytes": 19748616,
+      "sha256": "5ce310a04ab8dea81222c62b21c560b9d54346421add3de61d6a9b60c5d02fed",
+      "seconds": 3.77,
+      "recorded": "2026-12-16T20:43:27"
+    },
+    {
+      "stream": "S3q_adpupa",
+      "key": "observations/reanalysis/conv/convbufr/adpupa/2019/12/gdas.20191215.t00z.adpupa.bufr_d.nr",
+      "path": "outputs/obs_selection_h6/raw/S3q_adpupa/gdas.20191215.t00z.adpupa.bufr_d.nr",
+      "bytes": 1663856,
+      "sha256": "a56f961c984639b168e0b6ee4b80343474c26f3739a0ddcf26ce468039d12ece",
+      "seconds": 3.03,
+      "recorded": "2026-12-16T20:43:31"
+    },
+    {
+      "stream": "S3q_adpupa",
+      "key": "observations/reanalysis/conv/convbufr/adpupa/2019/12/gdas.20191215.t12z.adpupa.bufr_d.nr",
+      "path": "outputs/obs_selection_h6/raw/S3q_adpupa/gdas.20191215.t12z.adpupa.bufr_d.nr",
+      "bytes": 1566352,
+      "sha256": "f435255a44f4f7556a0a2707ba0b9bde16b2ffeac2b98cb64a7f462f337afe5e",
+      "seconds": 2.2,
+      "recorded": "2026-12-16T20:43:34"
+    },
+    {
+      "stream": "S4_aircft",
+      "key": "observations/reanalysis/conv/convbufr/aircft/2019/12/gdas.20191215.t00z.aircft.bufr_d.nr",
+      "path": "outputs/obs_selection_h6/raw/S4_aircft/gdas.20191215.t00z.aircft.bufr_d.nr",
+      "bytes": 4876560,
+      "sha256": "384a57f177ad8d70383428530a93127af8dc8e6b69b2752ae249211e0971bb8b",
+      "seconds": 14.1,
+      "recorded": "2026-12-16T20:43:49"
+    },
+    {
+      "stream": "S5_ascatw",
+      "key": "observations/reanalysis/conv/convbufr/ascatw/2019/12/gdas.20191215.t00z.ascatw.bufr_d.nr",
+      "path": "outputs/obs_selection_h6/raw/S5_ascatw/gdas.20191215.t00z.ascatw.bufr_d.nr",
+      "bytes": 7824536,
+      "sha256": "e86a61426cf38d292de95290a6dd6a976401c952b6bd9b40fbb3d4766aa73564",
+      "seconds": 2.8,
+      "recorded": "2026-12-16T20:43:53"
+    },
+    {
+      "stream": "S4_aircar",
+      "key": "observations/reanalysis/conv/convbufr/aircar/2019/12/gdas.20191215.t00z.aircar.bufr_d.nr",
+      "path": "outputs/obs_selection_h6/raw/S4_aircar/gdas.20191215.t00z.aircar.bufr_d.nr",
+      "bytes": 15540184,
+      "sha256": "0ee02f3c0d032fc7b2167a998ef76f17ee816741614c740d6528a6a1c296ef0f",
+      "seconds": 124.58,
+      "recorded": "2026-12-16T20:45:58"
+    },
+    {
+      "stream": "S3q_adpupa",
+      "key": "observations/reanalysis/conv/convbufr/adpupa/2020/01/gdas.20200115.t00z.adpupa.bufr_d.nr",
+      "path": "outputs/obs_selection_h6/raw/S3q_adpupa/gdas.20200115.t00z.adpupa.bufr_d.nr",
+      "bytes": 1810568,
+      "sha256": "3fcc25793266d867c20ba3b9b4e5bc086206873b6df581cbd5dc6b5ca5cabe51",
+      "seconds": 2.29,
+      "recorded": "2026-12-16T20:46:01"
+    },
+    {
+      "stream": "S3q_adpupa",
+      "key": "observations/reanalysis/conv/convbufr/adpupa/2020/01/gdas.20200115.t12z.adpupa.bufr_d.nr",
+      "path": "outputs/obs_selection_h6/raw/S3q_adpupa/gdas.20200115.t12z.adpupa.bufr_d.nr",
+      "bytes": 1720104,
+      "sha256": "ff1f5a7014a26c050ebc15470f94b0774c20ad293f6b7b5bac95d80c6e7f73e9",
+      "seconds": 17.05,
+      "recorded": "2026-12-16T20:46:19"
+    },
+    {
+      "stream": "S4_aircft",
+      "key": "observations/reanalysis/conv/convbufr/aircft/2020/01/gdas.20200115.t00z.aircft.bufr_d.nr",
+      "path": "outputs/obs_selection_h6/raw/S4_aircft/gdas.20200115.t00z.aircft.bufr_d.nr",
+      "bytes": 5505752,
+      "sha256": "0c202fc46632d03913c137842699386a3f1374b461507f5f47d823814fd388c4",
+      "seconds": 2.88,
+      "recorded": "2026-12-16T20:46:24"
+    },
+    {
+      "stream": "S5_ascatw",
+      "key": "observations/reanalysis/conv/convbufr/ascatw/2020/01/gdas.20200115.t00z.ascatw.bufr_d.nr",
+      "path": "outputs/obs_selection_h6/raw/S5_ascatw/gdas.20200115.t00z.ascatw.bufr_d.nr",
+      "bytes": 8410576,
+      "sha256": "80e5d80ef8085ca5b30385d92310fe5704124b6ef1bb9c5bd9db83d2a52a5631",
+      "seconds": 3.7,
+      "recorded": "2026-12-16T20:46:29"
+    },
+    {
+      "stream": "S4_aircar",
+      "key": "observations/reanalysis/conv/convbufr/aircar/2020/01/gdas.20200115.t00z.aircar.bufr_d.nr",
+      "path": "outputs/obs_selection_h6/raw/S4_aircar/gdas.20200115.t00z.aircar.bufr_d.nr",
+      "bytes": 18720880,
+      "sha256": "226bb9f1d1747f8d4149e5270b326199116d05c0620d6014c883c0279b8c1ddd",
+      "seconds": 93.43,
+      "recorded": "2026-12-16T20:48:03"
+    },
+    {
+      "stream": "S3q_adpupa",
+      "key": "observations/reanalysis/conv/convbufr/adpupa/2020/02/gdas.20200215.t00z.adpupa.bufr_d.nr",
+      "path": "outputs/obs_selection_h6/raw/S3q_adpupa/gdas.20200215.t00z.adpupa.bufr_d.nr",
+      "bytes": 1850160,
+      "sha256": "7c4a8a16f7cb74819df7d2e52e184c9edfbe4dda69412715968f88bb9afafe41",
+      "seconds": 2.34,
+      "recorded": "2026-12-16T20:48:06"
+    },
+    {
+      "stream": "S3q_adpupa",
+      "key": "observations/reanalysis/conv/convbufr/adpupa/2020/02/gdas.20200215.t12z.adpupa.bufr_d.nr",
+      "path": "outputs/obs_selection_h6/raw/S3q_adpupa/gdas.20200215.t12z.adpupa.bufr_d.nr",
+      "bytes": 1671720,
+      "sha256": "8bcd818e49e34f4b3a4446119de03e4361ba4bec9a069cd48d33996cf13a94b1",
+      "seconds": 3.22,
+      "recorded": "2026-12-16T20:48:10"
+    },
+    {
+      "stream": "S4_aircft",
+      "key": "observations/reanalysis/conv/convbufr/aircft/2020/02/gdas.20200215.t00z.aircft.bufr_d.nr",
+      "path": "outputs/obs_selection_h6/raw/S4_aircft/gdas.20200215.t00z.aircft.bufr_d.nr",
+      "bytes": 5216408,
+      "sha256": "9ca062763d9c7cf0415b032fe901f4befd6d00dcc9d9630d7e02e798f7ae0a97",
+      "seconds": 2.52,
+      "recorded": "2026-12-16T20:48:16"
+    },
+    {
+      "stream": "S5_ascatw",
+      "key": "observations/reanalysis/conv/convbufr/ascatw/2020/02/gdas.20200215.t00z.ascatw.bufr_d.nr",
+      "path": "outputs/obs_selection_h6/raw/S5_ascatw/gdas.20200215.t00z.ascatw.bufr_d.nr",
+      "bytes": 7994072,
+      "sha256": "ea64baa4f4216607dce4b399f4b1964d50f437aba8c2e430ed55b373bdf35be7",
+      "seconds": 79.17,
+      "recorded": "2026-12-16T20:49:36"
+    },
+    {
+      "stream": "S4_aircar",
+      "key": "observations/reanalysis/conv/convbufr/aircar/2020/02/gdas.20200215.t00z.aircar.bufr_d.nr",
+      "path": "outputs/obs_selection_h6/raw/S4_aircar/gdas.20200215.t00z.aircar.bufr_d.nr",
+      "bytes": 18374072,
+      "sha256": "f2130b064bcd8471d5c79c71efbf301c97aef4b56ca6d8cd8dc05e4036bf4703",
+      "seconds": 180.03,
+      "recorded": "2026-12-16T20:52:37"
+    },
+    {
+      "stream": "S3q_adpupa",
+      "key": "observations/reanalysis/conv/convbufr/adpupa/2020/03/gdas.20200315.t00z.adpupa.bufr_d.nr",
+      "path": "outputs/obs_selection_h6/raw/S3q_adpupa/gdas.20200315.t00z.adpupa.bufr_d.nr",
+      "bytes": 1789640,
+      "sha256": "36b53e592eca29ad1b2a048305fc9e5e265f93b9921a374f09960af31cc52266",
+      "seconds": 4.59,
+      "recorded": "2026-12-16T20:52:42"
+    },
+    {
+      "stream": "S3q_adpupa",
+      "key": "observations/reanalysis/conv/convbufr/adpupa/2020/03/gdas.20200315.t12z.adpupa.bufr_d.nr",
+      "path": "outputs/obs_selection_h6/raw/S3q_adpupa/gdas.20200315.t12z.adpupa.bufr_d.nr",
+      "bytes": 1656264,
+      "sha256": "8638b7ba609c90c98a08c876453b97864fd2835576dd2b6a67348d26b4c734a8",
+      "seconds": 2.34,
+      "recorded": "2026-12-16T20:52:45"
+    },
+    {
+      "stream": "S4_aircft",
+      "key": "observations/reanalysis/conv/convbufr/aircft/2020/03/gdas.20200315.t00z.aircft.bufr_d.nr",
+      "path": "outputs/obs_selection_h6/raw/S4_aircft/gdas.20200315.t00z.aircft.bufr_d.nr",
+      "bytes": 4195944,
+      "sha256": "6fbd28175433f365a9bbe3286e93dcca2de8d16f6ac0947ed559b441627fc389",
+      "seconds": 2.62,
+      "recorded": "2026-12-16T20:52:49"
+    },
+    {
+      "stream": "S5_ascatw",
+      "key": "observations/reanalysis/conv/convbufr/ascatw/2020/03/gdas.20200315.t00z.ascatw.bufr_d.nr",
+      "path": "outputs/obs_selection_h6/raw/S5_ascatw/gdas.20200315.t00z.ascatw.bufr_d.nr",
+      "bytes": 7841936,
+      "sha256": "5f9f9581b9a7b7981a57fd47bdfbefd1cad791c2a63f9573f9161b83a91e2042",
+      "seconds": 3.19,
+      "recorded": "2026-12-16T20:52:53"
+    },
+    {
+      "stream": "S4_aircar",
+      "key": "observations/reanalysis/conv/convbufr/aircar/2020/03/gdas.20200315.t00z.aircar.bufr_d.nr",
+      "path": "outputs/obs_selection_h6/raw/S4_aircar/gdas.20200315.t00z.aircar.bufr_d.nr",
+      "bytes": 16400760,
+      "sha256": "5d3037725a9c4dd7e2313478d1a3a0c7bb32a8622d2bddf0246d0453167e860e",
+      "seconds": 3.53,
+      "recorded": "2026-12-16T20:52:57"
+    },
+    {
+      "stream": "S3q_adpupa",
+      "key": "observations/reanalysis/conv/convbufr/adpupa/2020/04/gdas.20200415.t00z.adpupa.bufr_d.nr",
+      "path": "outputs/obs_selection_h6/raw/S3q_adpupa/gdas.20200415.t00z.adpupa.bufr_d.nr",
+      "bytes": 1713736,
+      "sha256": "9159ec09a2995d183b703b5c712997077b631e8d43d001d8a8303e56dc144029",
+      "seconds": 2.34,
+      "recorded": "2026-12-16T20:53:00"
+    },
+    {
+      "stream": "S3q_adpupa",
+      "key": "observations/reanalysis/conv/convbufr/adpupa/2020/04/gdas.20200415.t12z.adpupa.bufr_d.nr",
+      "path": "outputs/obs_selection_h6/raw/S3q_adpupa/gdas.20200415.t12z.adpupa.bufr_d.nr",
+      "bytes": 1631048,
+      "sha256": "8229d7e96591122e3127cfe62a58f8115efbdcc344bd0d76abbc42ee93c1e26f",
+      "seconds": 2.57,
+      "recorded": "2026-12-16T20:53:04"
+    },
+    {
+      "stream": "S4_aircft",
+      "key": "observations/reanalysis/conv/convbufr/aircft/2020/04/gdas.20200415.t00z.aircft.bufr_d.nr",
+      "path": "outputs/obs_selection_h6/raw/S4_aircft/gdas.20200415.t00z.aircft.bufr_d.nr",
+      "bytes": 876744,
+      "sha256": "b69f4a9d6d1274f7b857c22efe0ea0be68af0d4f9f739ee747e33df98c34f94b",
+      "seconds": 2.28,
+      "recorded": "2026-12-16T20:53:07"
+    },
+    {
+      "stream": "S5_ascatw",
+      "key": "observations/reanalysis/conv/convbufr/ascatw/2020/04/gdas.20200415.t00z.ascatw.bufr_d.nr",
+      "path": "outputs/obs_selection_h6/raw/S5_ascatw/gdas.20200415.t00z.ascatw.bufr_d.nr",
+      "bytes": 8481176,
+      "sha256": "e638b857028170798dfdbefe7d3fe70154371a05ebc979e5cc6b9e1729c861e2",
+      "seconds": 3.11,
+      "recorded": "2026-12-16T20:53:11"
+    },
+    {
+      "stream": "S4_aircar",
+      "key": "observations/reanalysis/conv/convbufr/aircar/2020/04/gdas.20200415.t00z.aircar.bufr_d.nr",
+      "path": "outputs/obs_selection_h6/raw/S4_aircar/gdas.20200415.t00z.aircar.bufr_d.nr",
+      "bytes": 5680376,
+      "sha256": "9fb73effe808089af7bcd726dfc9d58dfd5b74e3155861d310b10a22a7d0d5ae",
+      "seconds": 2.82,
+      "recorded": "2026-12-16T20:53:14"
+    },
+    {
+      "stream": "S3q_adpupa",
+      "key": "observations/reanalysis/conv/convbufr/adpupa/2020/05/gdas.20200515.t00z.adpupa.bufr_d.nr",
+      "path": "outputs/obs_selection_h6/raw/S3q_adpupa/gdas.20200515.t00z.adpupa.bufr_d.nr",
+      "bytes": 1745736,
+      "sha256": "44f767d7409cf51b7568844a0bf80341e2a380a19708f01bb4ee68801b3f2f8f",
+      "seconds": 2.37,
+      "recorded": "2026-12-16T20:53:18"
+    },
+    {
+      "stream": "S3q_adpupa",
+      "key": "observations/reanalysis/conv/convbufr/adpupa/2020/05/gdas.20200515.t12z.adpupa.bufr_d.nr",
+      "path": "outputs/obs_selection_h6/raw/S3q_adpupa/gdas.20200515.t12z.adpupa.bufr_d.nr",
+      "bytes": 1689512,
+      "sha256": "00c87ed840b961bfccbf67b5b3eba18d1ff274fc5cedf3a1fdf855ae70e3565e",
+      "seconds": 2.56,
+      "recorded": "2026-12-16T20:53:21"
+    },
+    {
+      "stream": "S4_aircft",
+      "key": "observations/reanalysis/conv/convbufr/aircft/2020/05/gdas.20200515.t00z.aircft.bufr_d.nr",
+      "path": "outputs/obs_selection_h6/raw/S4_aircft/gdas.20200515.t00z.aircft.bufr_d.nr",
+      "bytes": 950976,
+      "sha256": "ac4f28919dda6d0aa34cb198f3a5ff5f757ef26c433629d1036f17d1e5d4758e",
+      "seconds": 2.04,
+      "recorded": "2026-12-16T20:53:24"
+    },
+    {
+      "stream": "S5_ascatw",
+      "key": "observations/reanalysis/conv/convbufr/ascatw/2020/05/gdas.20200515.t00z.ascatw.bufr_d.nr",
+      "path": "outputs/obs_selection_h6/raw/S5_ascatw/gdas.20200515.t00z.ascatw.bufr_d.nr",
+      "bytes": 8245528,
+      "sha256": "878c2b071302c6aafcef5bd62d984856219d46cdc15a58126f83f674fda3d45e",
+      "seconds": 10.79,
+      "recorded": "2026-12-16T20:53:36"
+    },
+    {
+      "stream": "S4_aircar",
+      "key": "observations/reanalysis/conv/convbufr/aircar/2020/05/gdas.20200515.t00z.aircar.bufr_d.nr",
+      "path": "outputs/obs_selection_h6/raw/S4_aircar/gdas.20200515.t00z.aircar.bufr_d.nr",
+      "bytes": 5450224,
+      "sha256": "dd24dd89c32ff9a225a6ef07c6ae008f83107a03476c1c78d14c48fc60d2d083",
+      "seconds": 2.6,
+      "recorded": "2026-12-16T20:53:39"
+    },
+    {
+      "stream": "S3q_adpupa",
+      "key": "observations/reanalysis/conv/convbufr/adpupa/2020/06/gdas.20200615.t00z.adpupa.bufr_d.nr",
+      "path": "outputs/obs_selection_h6/raw/S3q_adpupa/gdas.20200615.t00z.adpupa.bufr_d.nr",
+      "bytes": 1609416,
+      "sha256": "19b65ce737ccfe6fecfbc8fdda5217fb2ee3d211a07cfd54bdfe01ec383337fc",
+      "seconds": 2.35,
+      "recorded": "2026-12-16T20:53:42"
+    },
+    {
+      "stream": "S3q_adpupa",
+      "key": "observations/reanalysis/conv/convbufr/adpupa/2020/06/gdas.20200615.t12z.adpupa.bufr_d.nr",
+      "path": "outputs/obs_selection_h6/raw/S3q_adpupa/gdas.20200615.t12z.adpupa.bufr_d.nr",
+      "bytes": 1592872,
+      "sha256": "dc5c2781ccbd257329ebe36e6aa0d3e0b435902a9fabe50370ee828571c4ff79",
+      "seconds": 2.33,
+      "recorded": "2026-12-16T20:53:45"
+    },
+    {
+      "stream": "S4_aircft",
+      "key": "observations/reanalysis/conv/convbufr/aircft/2020/06/gdas.20200615.t00z.aircft.bufr_d.nr",
+      "path": "outputs/obs_selection_h6/raw/S4_aircft/gdas.20200615.t00z.aircft.bufr_d.nr",
+      "bytes": 1231600,
+      "sha256": "fa331eb90a2403b70fa4c8d79716ef1eb52ba442cf902d2819462160a2ea02be",
+      "seconds": 2.51,
+      "recorded": "2026-12-16T20:53:49"
+    },
+    {
+      "stream": "S5_ascatw",
+      "key": "observations/reanalysis/conv/convbufr/ascatw/2020/06/gdas.20200615.t00z.ascatw.bufr_d.nr",
+      "path": "outputs/obs_selection_h6/raw/S5_ascatw/gdas.20200615.t00z.ascatw.bufr_d.nr",
+      "bytes": 7460520,
+      "sha256": "ce57d3c947aa195c0c2635cc0a466d03eb3d269faec4e3e8efa3dd4ae41f2ab8",
+      "seconds": 3.09,
+      "recorded": "2026-12-16T20:53:53"
+    }
+  ],
+  "total_bytes": 2142040704,
+  "total_seconds": 1539.7
+}

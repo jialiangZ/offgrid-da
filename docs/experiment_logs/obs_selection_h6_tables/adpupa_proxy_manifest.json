@@ -1,0 +1,1032 @@
+{
+  "generated": "2026-12-16T21:41:17",
+  "files": [
+    {
+      "file": "gdas.20180115.t00z.adpupa.bufr_d.nr",
+      "sha256": "8f62294c37291301a1f8af4bd451027470b0acba73fce4ee18850a6152c32016",
+      "bytes": 1654600,
+      "reports": 758,
+      "parts": 3182,
+      "levels": 61285,
+      "decode_seconds": 3.8,
+      "nominal_hours": [
+        NaN,
+        0.0,
+        1.0,
+        2.0,
+        22.0,
+        23.0
+      ]
+    },
+    {
+      "file": "gdas.20180115.t12z.adpupa.bufr_d.nr",
+      "sha256": "65f0eb1d09c4ada247ca31be02ae8a855cbbd1d66f1f740e16dd1a4e4b7f509e",
+      "bytes": 1560472,
+      "reports": 712,
+      "parts": 3079,
+      "levels": 57365,
+      "decode_seconds": 3.58,
+      "nominal_hours": [
+        NaN,
+        10.0,
+        11.0,
+        12.0,
+        13.0,
+        14.0
+      ]
+    },
+    {
+      "file": "gdas.20180215.t00z.adpupa.bufr_d.nr",
+      "sha256": "11b0570f436b43bccc7c4f706ad6d18a2bfdf92194e336aa13d2511289c3eec0",
+      "bytes": 1760096,
+      "reports": 779,
+      "parts": 3274,
+      "levels": 64824,
+      "decode_seconds": 4.1,
+      "nominal_hours": [
+        NaN,
+        0.0,
+        1.0,
+        2.0,
+        21.0,
+        22.0,
+        23.0
+      ]
+    },
+    {
+      "file": "gdas.20180215.t12z.adpupa.bufr_d.nr",
+      "sha256": "80e21d0047a98f87fea2991c92527cb919d7f2ca377bd3c9d5117ac7e81b7b3d",
+      "bytes": 1662120,
+      "reports": 753,
+      "parts": 3193,
+      "levels": 60892,
+      "decode_seconds": 3.87,
+      "nominal_hours": [
+        NaN,
+        10.0,
+        11.0,
+        12.0,
+        13.0,
+        14.0
+      ]
+    },
+    {
+      "file": "gdas.20180315.t00z.adpupa.bufr_d.nr",
+      "sha256": "404187ac2aa6a666e3381134b1a769692e3366be70110654f14e852dfab8b584",
+      "bytes": 1701720,
+      "reports": 783,
+      "parts": 3171,
+      "levels": 62991,
+      "decode_seconds": 4.03,
+      "nominal_hours": [
+        NaN,
+        0.0,
+        1.0,
+        22.0,
+        23.0
+      ]
+    },
+    {
+      "file": "gdas.20180315.t12z.adpupa.bufr_d.nr",
+      "sha256": "73725fe86c201d00914787fa6e72ed683277776d7555df76eb10892afdd927de",
+      "bytes": 1628392,
+      "reports": 736,
+      "parts": 3136,
+      "levels": 59719,
+      "decode_seconds": 3.8,
+      "nominal_hours": [
+        NaN,
+        9.0,
+        10.0,
+        11.0,
+        12.0,
+        14.0
+      ]
+    },
+    {
+      "file": "gdas.20180415.t00z.adpupa.bufr_d.nr",
+      "sha256": "55013e6215f9bc77c26e74b6aa7ea2ba38824c07c654720b8273aedd9bd433e9",
+      "bytes": 1804056,
+      "reports": 770,
+      "parts": 3286,
+      "levels": 67733,
+      "decode_seconds": 4.3,
+      "nominal_hours": [
+        NaN,
+        0.0,
+        1.0,
+        2.0,
+        22.0,
+        23.0
+      ]
+    },
+    {
+      "file": "gdas.20180415.t12z.adpupa.bufr_d.nr",
+      "sha256": "d1c56ad9a58dfc1c05b62074390e092f10b7ca138e843dd3450d49f60905174e",
+      "bytes": 1700096,
+      "reports": 744,
+      "parts": 3192,
+      "levels": 64294,
+      "decode_seconds": 4.03,
+      "nominal_hours": [
+        NaN,
+        10.0,
+        11.0,
+        12.0,
+        13.0
+      ]
+    },
+    {
+      "file": "gdas.20180515.t00z.adpupa.bufr_d.nr",
+      "sha256": "5883660b47ac4959ac38e9a9a319bc47e2195a2d8aeae645ac3b67d453950d66",
+      "bytes": 1765352,
+      "reports": 791,
+      "parts": 3266,
+      "levels": 66920,
+      "decode_seconds": 4.18,
+      "nominal_hours": [
+        NaN,
+        0.0,
+        1.0,
+        2.0,
+        22.0,
+        23.0
+      ]
+    },
+    {
+      "file": "gdas.20180515.t12z.adpupa.bufr_d.nr",
+      "sha256": "fddada96ed8dceda549cd5c97ad07a8e8db63b25488951fbae9faffc648afdf7",
+      "bytes": 1709528,
+      "reports": 752,
+      "parts": 3185,
+      "levels": 64965,
+      "decode_seconds": 4.04,
+      "nominal_hours": [
+        NaN,
+        9.0,
+        10.0,
+        11.0,
+        12.0,
+        13.0,
+        14.0
+      ]
+    },
+    {
+      "file": "gdas.20180615.t00z.adpupa.bufr_d.nr",
+      "sha256": "4cb686190faafedc11a5b5deeed17b292aac1f9bfee6e4b63e00f7d52334417e",
+      "bytes": 1780128,
+      "reports": 778,
+      "parts": 3250,
+      "levels": 66650,
+      "decode_seconds": 4.27,
+      "nominal_hours": [
+        NaN,
+        0.0,
+        1.0,
+        2.0,
+        21.0,
+        22.0,
+        23.0
+      ]
+    },
+    {
+      "file": "gdas.20180615.t12z.adpupa.bufr_d.nr",
+      "sha256": "23992c080cda80ca755a06575d13d604ccea12b8958fbc1e5f81a9e16fdbee43",
+      "bytes": 1726064,
+      "reports": 739,
+      "parts": 3146,
+      "levels": 64559,
+      "decode_seconds": 4.08,
+      "nominal_hours": [
+        NaN,
+        9.0,
+        10.0,
+        11.0,
+        12.0,
+        14.0
+      ]
+    },
+    {
+      "file": "gdas.20180715.t00z.adpupa.bufr_d.nr",
+      "sha256": "357880cd9752dc9fc0c7134f229ab8363733d0dfade353e0c538af8f47fab0d3",
+      "bytes": 1654744,
+      "reports": 754,
+      "parts": 3115,
+      "levels": 61974,
+      "decode_seconds": 3.91,
+      "nominal_hours": [
+        NaN,
+        0.0,
+        1.0,
+        2.0,
+        21.0,
+        22.0,
+        23.0
+      ]
+    },
+    {
+      "file": "gdas.20180715.t12z.adpupa.bufr_d.nr",
+      "sha256": "5223d92ddb95dc5b69bedf971b7a7af06bf2469cf8cce422086f57e734372f57",
+      "bytes": 1623480,
+      "reports": 699,
+      "parts": 3022,
+      "levels": 61226,
+      "decode_seconds": 3.87,
+      "nominal_hours": [
+        NaN,
+        10.0,
+        11.0,
+        12.0,
+        13.0
+      ]
+    },
+    {
+      "file": "gdas.20180815.t00z.adpupa.bufr_d.nr",
+      "sha256": "813af2b2abe60d1ea6334c2a2093cf671458cad36a14e2645cc70a7786f1b6aa",
+      "bytes": 1829680,
+      "reports": 788,
+      "parts": 3365,
+      "levels": 69200,
+      "decode_seconds": 4.38,
+      "nominal_hours": [
+        NaN,
+        0.0,
+        1.0,
+        2.0,
+        21.0,
+        22.0,
+        23.0
+      ]
+    },
+    {
+      "file": "gdas.20180815.t12z.adpupa.bufr_d.nr",
+      "sha256": "20ef87f6769fcea151de9ab306f460e3dcc1b2d6dfda41a84108734bf5e43ed1",
+      "bytes": 1729880,
+      "reports": 755,
+      "parts": 3230,
+      "levels": 65017,
+      "decode_seconds": 4.15,
+      "nominal_hours": [
+        NaN,
+        10.0,
+        11.0,
+        12.0,
+        13.0,
+        14.0
+      ]
+    },
+    {
+      "file": "gdas.20180915.t00z.adpupa.bufr_d.nr",
+      "sha256": "379b209e147b6bad765b8d77b389cba8c021764c03d4fa8dcd33a2ad7b29d1b1",
+      "bytes": 1789920,
+      "reports": 772,
+      "parts": 3257,
+      "levels": 66825,
+      "decode_seconds": 4.27,
+      "nominal_hours": [
+        NaN,
+        0.0,
+        1.0,
+        2.0,
+        21.0,
+        22.0,
+        23.0
+      ]
+    },
+    {
+      "file": "gdas.20180915.t12z.adpupa.bufr_d.nr",
+      "sha256": "a5a0d7d639202187e878d1446e4aade2e4a0df666dfa33179c8e0f3931bfeac1",
+      "bytes": 1717088,
+      "reports": 739,
+      "parts": 3210,
+      "levels": 63758,
+      "decode_seconds": 4.12,
+      "nominal_hours": [
+        NaN,
+        10.0,
+        11.0,
+        12.0,
+        13.0
+      ]
+    },
+    {
+      "file": "gdas.20181015.t00z.adpupa.bufr_d.nr",
+      "sha256": "6c4a494de3ee3658c2570766617553e3a62869b610968a8e8753a34b96962af2",
+      "bytes": 1825128,
+      "reports": 786,
+      "parts": 3340,
+      "levels": 69532,
+      "decode_seconds": 4.43,
+      "nominal_hours": [
+        NaN,
+        0.0,
+        1.0,
+        2.0,
+        22.0,
+        23.0
+      ]
+    },
+    {
+      "file": "gdas.20181015.t12z.adpupa.bufr_d.nr",
+      "sha256": "97b10fa47a767ad5086b1bb5b840c79b9298fecabd80417d6eda1a8922756b1c",
+      "bytes": 1800640,
+      "reports": 780,
+      "parts": 3357,
+      "levels": 68312,
+      "decode_seconds": 4.35,
+      "nominal_hours": [
+        NaN,
+        10.0,
+        11.0,
+        12.0,
+        13.0,
+        14.0
+      ]
+    },
+    {
+      "file": "gdas.20181115.t00z.adpupa.bufr_d.nr",
+      "sha256": "6389bf4c3b5e2f0e39b09ff6de85e4e0648e0a22c06d5df249c302e0dd777475",
+      "bytes": 1764464,
+      "reports": 768,
+      "parts": 3251,
+      "levels": 65209,
+      "decode_seconds": 4.22,
+      "nominal_hours": [
+        NaN,
+        0.0,
+        1.0,
+        2.0,
+        21.0,
+        22.0,
+        23.0
+      ]
+    },
+    {
+      "file": "gdas.20181115.t12z.adpupa.bufr_d.nr",
+      "sha256": "6ec696423548711b08222a2e023f43bc29c52f76576d7d21b784438f8d906394",
+      "bytes": 1693944,
+      "reports": 751,
+      "parts": 3210,
+      "levels": 62491,
+      "decode_seconds": 4.05,
+      "nominal_hours": [
+        NaN,
+        10.0,
+        11.0,
+        12.0,
+        13.0,
+        14.0
+      ]
+    },
+    {
+      "file": "gdas.20181215.t00z.adpupa.bufr_d.nr",
+      "sha256": "d9760410f89ecd293f05fdf9e4ce1196d68e835b6cf3122bc216938d99e93532",
+      "bytes": 1740888,
+      "reports": 760,
+      "parts": 3280,
+      "levels": 65230,
+      "decode_seconds": 4.21,
+      "nominal_hours": [
+        NaN,
+        0.0,
+        1.0,
+        2.0,
+        21.0,
+        22.0,
+        23.0
+      ]
+    },
+    {
+      "file": "gdas.20181215.t12z.adpupa.bufr_d.nr",
+      "sha256": "58b6bd106cd141f29bd2cd751917c6d2f1632bcc6bd21aa3d2c317ec3d5d6a04",
+      "bytes": 1667592,
+      "reports": 740,
+      "parts": 3204,
+      "levels": 62476,
+      "decode_seconds": 4.01,
+      "nominal_hours": [
+        NaN,
+        10.0,
+        11.0,
+        12.0,
+        13.0,
+        14.0
+      ]
+    },
+    {
+      "file": "gdas.20190115.t00z.adpupa.bufr_d.nr",
+      "sha256": "20f225f1b48b2295002f5f4a6bc8547dbb325e2adbb78a252ec5a0cc24f6c8a4",
+      "bytes": 1721176,
+      "reports": 751,
+      "parts": 3202,
+      "levels": 64669,
+      "decode_seconds": 4.19,
+      "nominal_hours": [
+        NaN,
+        0.0,
+        1.0,
+        2.0,
+        21.0,
+        22.0,
+        23.0
+      ]
+    },
+    {
+      "file": "gdas.20190115.t12z.adpupa.bufr_d.nr",
+      "sha256": "31e11c0c91490bcc419260f1818bfe01d8940c09c0a1d9af07e295f23ad76841",
+      "bytes": 1654008,
+      "reports": 730,
+      "parts": 3166,
+      "levels": 61754,
+      "decode_seconds": 3.98,
+      "nominal_hours": [
+        NaN,
+        9.0,
+        10.0,
+        11.0,
+        12.0,
+        13.0,
+        14.0
+      ]
+    },
+    {
+      "file": "gdas.20190215.t00z.adpupa.bufr_d.nr",
+      "sha256": "c978ca314df2f78417da666f7b3c1ec42827a41d41747be21558d576fc27c158",
+      "bytes": 1777120,
+      "reports": 738,
+      "parts": 3235,
+      "levels": 66474,
+      "decode_seconds": 4.29,
+      "nominal_hours": [
+        NaN,
+        0.0,
+        1.0,
+        2.0,
+        22.0,
+        23.0
+      ]
+    },
+    {
+      "file": "gdas.20190215.t12z.adpupa.bufr_d.nr",
+      "sha256": "cbf43f6080187890ea43588f6760470ce062a3b208f19583b4df6013dbedc8e1",
+      "bytes": 1606056,
+      "reports": 696,
+      "parts": 3004,
+      "levels": 59115,
+      "decode_seconds": 3.82,
+      "nominal_hours": [
+        NaN,
+        10.0,
+        11.0,
+        12.0,
+        14.0
+      ]
+    },
+    {
+      "file": "gdas.20190315.t00z.adpupa.bufr_d.nr",
+      "sha256": "6f479b6aee43df4dab8e1255fc1684802607a7b0c0a88104a3086d35e1abd76c",
+      "bytes": 1726840,
+      "reports": 741,
+      "parts": 3219,
+      "levels": 64153,
+      "decode_seconds": 4.15,
+      "nominal_hours": [
+        NaN,
+        0.0,
+        1.0,
+        2.0,
+        22.0,
+        23.0
+      ]
+    },
+    {
+      "file": "gdas.20190315.t12z.adpupa.bufr_d.nr",
+      "sha256": "740bc858ec8981231dec0cf75fe0b937bd969c687375aecdefada4281b6479be",
+      "bytes": 1628592,
+      "reports": 715,
+      "parts": 3092,
+      "levels": 59914,
+      "decode_seconds": 3.92,
+      "nominal_hours": [
+        NaN,
+        10.0,
+        11.0,
+        12.0,
+        13.0
+      ]
+    },
+    {
+      "file": "gdas.20190415.t00z.adpupa.bufr_d.nr",
+      "sha256": "178efda79cfb489ed4dd13a912b05de912499066c21d17685cb4327630c65305",
+      "bytes": 1727944,
+      "reports": 744,
+      "parts": 3200,
+      "levels": 64510,
+      "decode_seconds": 4.22,
+      "nominal_hours": [
+        NaN,
+        0.0,
+        1.0,
+        2.0,
+        22.0,
+        23.0
+      ]
+    },
+    {
+      "file": "gdas.20190415.t12z.adpupa.bufr_d.nr",
+      "sha256": "080d84dfcb3f41e24735f5bcb618a65c1f36712d5dfc4015b41397eb4324e55b",
+      "bytes": 1600952,
+      "reports": 713,
+      "parts": 3064,
+      "levels": 58422,
+      "decode_seconds": 3.85,
+      "nominal_hours": [
+        NaN,
+        9.0,
+        10.0,
+        11.0,
+        12.0,
+        13.0,
+        14.0
+      ]
+    },
+    {
+      "file": "gdas.20190515.t00z.adpupa.bufr_d.nr",
+      "sha256": "05f6064dc9d13bd911f9f3020b6f0185e1009dc3f774582622b40ed3a1fb2dba",
+      "bytes": 1746360,
+      "reports": 746,
+      "parts": 3215,
+      "levels": 66173,
+      "decode_seconds": 4.24,
+      "nominal_hours": [
+        NaN,
+        0.0,
+        1.0,
+        2.0,
+        21.0,
+        22.0,
+        23.0
+      ]
+    },
+    {
+      "file": "gdas.20190515.t12z.adpupa.bufr_d.nr",
+      "sha256": "c1163de2c30257edd178818b786bc058d67d960b6048e35c219df0bbff28c0ca",
+      "bytes": 1606784,
+      "reports": 715,
+      "parts": 3071,
+      "levels": 59916,
+      "decode_seconds": 3.91,
+      "nominal_hours": [
+        NaN,
+        10.0,
+        11.0,
+        12.0,
+        13.0,
+        14.0
+      ]
+    },
+    {
+      "file": "gdas.20190615.t00z.adpupa.bufr_d.nr",
+      "sha256": "2e7bff3373d30975f7b66bc986991abf0703e22554e599d0d9e5c3e1f6d2d430",
+      "bytes": 1763184,
+      "reports": 759,
+      "parts": 3222,
+      "levels": 64885,
+      "decode_seconds": 4.29,
+      "nominal_hours": [
+        NaN,
+        0.0,
+        1.0,
+        2.0,
+        21.0,
+        22.0,
+        23.0
+      ]
+    },
+    {
+      "file": "gdas.20190615.t12z.adpupa.bufr_d.nr",
+      "sha256": "e262fc26e288f22cdac59e3c6f106d15c251b5d3eb03f6216100dde02187bde2",
+      "bytes": 1641616,
+      "reports": 712,
+      "parts": 3067,
+      "levels": 60441,
+      "decode_seconds": 3.98,
+      "nominal_hours": [
+        NaN,
+        10.0,
+        11.0,
+        12.0,
+        13.0,
+        14.0
+      ]
+    },
+    {
+      "file": "gdas.20190715.t00z.adpupa.bufr_d.nr",
+      "sha256": "168b90f9f340ccfd9910e79f8be854c54ac456c5bb8b4742ccdf3c74ea3d64ee",
+      "bytes": 1771664,
+      "reports": 763,
+      "parts": 3276,
+      "levels": 64838,
+      "decode_seconds": 4.33,
+      "nominal_hours": [
+        NaN,
+        0.0,
+        1.0,
+        2.0,
+        21.0,
+        22.0,
+        23.0
+      ]
+    },
+    {
+      "file": "gdas.20190715.t12z.adpupa.bufr_d.nr",
+      "sha256": "31f2a7e1ec9fd283c3e4c738198b67c5a8b571b0c0a8efb80f781be86374f0d2",
+      "bytes": 1643272,
+      "reports": 723,
+      "parts": 3156,
+      "levels": 61296,
+      "decode_seconds": 4.01,
+      "nominal_hours": [
+        NaN,
+        10.0,
+        11.0,
+        12.0,
+        13.0,
+        14.0
+      ]
+    },
+    {
+      "file": "gdas.20190815.t00z.adpupa.bufr_d.nr",
+      "sha256": "70a3be8246112e63c57590ea062c82308a4ad10c71f8f86965884c4d2b3e6d7c",
+      "bytes": 1837440,
+      "reports": 779,
+      "parts": 3344,
+      "levels": 68001,
+      "decode_seconds": 4.51,
+      "nominal_hours": [
+        NaN,
+        0.0,
+        1.0,
+        2.0,
+        22.0,
+        23.0
+      ]
+    },
+    {
+      "file": "gdas.20190815.t12z.adpupa.bufr_d.nr",
+      "sha256": "7ccf530b6a24f357a178bb233227da48da6dfd6d536f52b7f4dbf9c3cffb0f2b",
+      "bytes": 1718320,
+      "reports": 740,
+      "parts": 3230,
+      "levels": 63649,
+      "decode_seconds": 4.2,
+      "nominal_hours": [
+        NaN,
+        10.0,
+        11.0,
+        12.0,
+        13.0,
+        14.0
+      ]
+    },
+    {
+      "file": "gdas.20190915.t00z.adpupa.bufr_d.nr",
+      "sha256": "67faffb538384bb270bf74ab98019fe3995e6ff6128476ba13e25312ba92816c",
+      "bytes": 1815152,
+      "reports": 767,
+      "parts": 3270,
+      "levels": 66890,
+      "decode_seconds": 4.45,
+      "nominal_hours": [
+        NaN,
+        0.0,
+        1.0,
+        2.0,
+        21.0,
+        22.0,
+        23.0
+      ]
+    },
+    {
+      "file": "gdas.20190915.t12z.adpupa.bufr_d.nr",
+      "sha256": "273c39f2f912decdfd0523e5743086bb5ef9030c5c83cc02f4b97e3fe3dac579",
+      "bytes": 1665376,
+      "reports": 706,
+      "parts": 3039,
+      "levels": 61885,
+      "decode_seconds": 4.08,
+      "nominal_hours": [
+        NaN,
+        9.0,
+        10.0,
+        11.0,
+        12.0,
+        13.0
+      ]
+    },
+    {
+      "file": "gdas.20191015.t00z.adpupa.bufr_d.nr",
+      "sha256": "4dd1be818477b570c64351715fa5d5762d128710682b9e1668982aae2e03b6d3",
+      "bytes": 1793400,
+      "reports": 772,
+      "parts": 3292,
+      "levels": 67707,
+      "decode_seconds": 4.45,
+      "nominal_hours": [
+        NaN,
+        0.0,
+        1.0,
+        22.0,
+        23.0
+      ]
+    },
+    {
+      "file": "gdas.20191015.t12z.adpupa.bufr_d.nr",
+      "sha256": "9017fadab25403d4cf372b6138fbac41d7668910068116c312344c9afa6f2d41",
+      "bytes": 1610520,
+      "reports": 714,
+      "parts": 3025,
+      "levels": 60933,
+      "decode_seconds": 4.04,
+      "nominal_hours": [
+        NaN,
+        9.0,
+        10.0,
+        11.0,
+        12.0,
+        13.0,
+        14.0
+      ]
+    },
+    {
+      "file": "gdas.20191115.t00z.adpupa.bufr_d.nr",
+      "sha256": "a132dfa23230bf8d53cba7e1264578c775845f8e56673da7bd2b1df6cea3ec12",
+      "bytes": 1755328,
+      "reports": 752,
+      "parts": 3200,
+      "levels": 64944,
+      "decode_seconds": 4.35,
+      "nominal_hours": [
+        NaN,
+        0.0,
+        1.0,
+        2.0,
+        21.0,
+        22.0,
+        23.0
+      ]
+    },
+    {
+      "file": "gdas.20191115.t12z.adpupa.bufr_d.nr",
+      "sha256": "af12bb38f0b3ac7d27cdef2dbb6f884df817772e2ab2d4de775f7cc97722a386",
+      "bytes": 1646792,
+      "reports": 703,
+      "parts": 3071,
+      "levels": 61242,
+      "decode_seconds": 4.05,
+      "nominal_hours": [
+        NaN,
+        10.0,
+        11.0,
+        12.0,
+        14.0
+      ]
+    },
+    {
+      "file": "gdas.20191215.t00z.adpupa.bufr_d.nr",
+      "sha256": "a56f961c984639b168e0b6ee4b80343474c26f3739a0ddcf26ce468039d12ece",
+      "bytes": 1663856,
+      "reports": 717,
+      "parts": 3114,
+      "levels": 61938,
+      "decode_seconds": 4.12,
+      "nominal_hours": [
+        NaN,
+        0.0,
+        1.0,
+        22.0,
+        23.0
+      ]
+    },
+    {
+      "file": "gdas.20191215.t12z.adpupa.bufr_d.nr",
+      "sha256": "f435255a44f4f7556a0a2707ba0b9bde16b2ffeac2b98cb64a7f462f337afe5e",
+      "bytes": 1566352,
+      "reports": 690,
+      "parts": 3010,
+      "levels": 58497,
+      "decode_seconds": 3.86,
+      "nominal_hours": [
+        NaN,
+        10.0,
+        11.0,
+        12.0
+      ]
+    },
+    {
+      "file": "gdas.20200115.t00z.adpupa.bufr_d.nr",
+      "sha256": "3fcc25793266d867c20ba3b9b4e5bc086206873b6df581cbd5dc6b5ca5cabe51",
+      "bytes": 1810568,
+      "reports": 765,
+      "parts": 3284,
+      "levels": 68585,
+      "decode_seconds": 4.55,
+      "nominal_hours": [
+        NaN,
+        0.0,
+        1.0,
+        21.0,
+        22.0,
+        23.0
+      ]
+    },
+    {
+      "file": "gdas.20200115.t12z.adpupa.bufr_d.nr",
+      "sha256": "ff1f5a7014a26c050ebc15470f94b0774c20ad293f6b7b5bac95d80c6e7f73e9",
+      "bytes": 1720104,
+      "reports": 801,
+      "parts": 3235,
+      "levels": 64410,
+      "decode_seconds": 4.37,
+      "nominal_hours": [
+        NaN,
+        10.0,
+        11.0,
+        12.0,
+        13.0,
+        14.0
+      ]
+    },
+    {
+      "file": "gdas.20200215.t00z.adpupa.bufr_d.nr",
+      "sha256": "7c4a8a16f7cb74819df7d2e52e184c9edfbe4dda69412715968f88bb9afafe41",
+      "bytes": 1850160,
+      "reports": 858,
+      "parts": 3223,
+      "levels": 68059,
+      "decode_seconds": 4.67,
+      "nominal_hours": [
+        NaN,
+        0.0,
+        1.0,
+        2.0,
+        21.0,
+        22.0,
+        23.0
+      ]
+    },
+    {
+      "file": "gdas.20200215.t12z.adpupa.bufr_d.nr",
+      "sha256": "8bcd818e49e34f4b3a4446119de03e4361ba4bec9a069cd48d33996cf13a94b1",
+      "bytes": 1671720,
+      "reports": 763,
+      "parts": 3042,
+      "levels": 63819,
+      "decode_seconds": 4.28,
+      "nominal_hours": [
+        NaN,
+        9.0,
+        10.0,
+        11.0,
+        12.0,
+        13.0
+      ]
+    },
+    {
+      "file": "gdas.20200315.t00z.adpupa.bufr_d.nr",
+      "sha256": "36b53e592eca29ad1b2a048305fc9e5e265f93b9921a374f09960af31cc52266",
+      "bytes": 1789640,
+      "reports": 807,
+      "parts": 3212,
+      "levels": 67935,
+      "decode_seconds": 4.57,
+      "nominal_hours": [
+        NaN,
+        0.0,
+        1.0,
+        22.0,
+        23.0
+      ]
+    },
+    {
+      "file": "gdas.20200315.t12z.adpupa.bufr_d.nr",
+      "sha256": "8638b7ba609c90c98a08c876453b97864fd2835576dd2b6a67348d26b4c734a8",
+      "bytes": 1656264,
+      "reports": 754,
+      "parts": 3081,
+      "levels": 63572,
+      "decode_seconds": 4.23,
+      "nominal_hours": [
+        NaN,
+        10.0,
+        11.0,
+        12.0,
+        13.0
+      ]
+    },
+    {
+      "file": "gdas.20200415.t00z.adpupa.bufr_d.nr",
+      "sha256": "9159ec09a2995d183b703b5c712997077b631e8d43d001d8a8303e56dc144029",
+      "bytes": 1713736,
+      "reports": 779,
+      "parts": 3056,
+      "levels": 66669,
+      "decode_seconds": 4.44,
+      "nominal_hours": [
+        NaN,
+        0.0,
+        1.0,
+        21.0,
+        22.0,
+        23.0
+      ]
+    },
+    {
+      "file": "gdas.20200415.t12z.adpupa.bufr_d.nr",
+      "sha256": "8229d7e96591122e3127cfe62a58f8115efbdcc344bd0d76abbc42ee93c1e26f",
+      "bytes": 1631048,
+      "reports": 728,
+      "parts": 2988,
+      "levels": 63298,
+      "decode_seconds": 4.14,
+      "nominal_hours": [
+        NaN,
+        10.0,
+        11.0,
+        12.0,
+        13.0,
+        14.0
+      ]
+    },
+    {
+      "file": "gdas.20200515.t00z.adpupa.bufr_d.nr",
+      "sha256": "44f767d7409cf51b7568844a0bf80341e2a380a19708f01bb4ee68801b3f2f8f",
+      "bytes": 1745736,
+      "reports": 780,
+      "parts": 3046,
+      "levels": 67537,
+      "decode_seconds": 4.5,
+      "nominal_hours": [
+        NaN,
+        0.0,
+        21.0,
+        23.0
+      ]
+    },
+    {
+      "file": "gdas.20200515.t12z.adpupa.bufr_d.nr",
+      "sha256": "00c87ed840b961bfccbf67b5b3eba18d1ff274fc5cedf3a1fdf855ae70e3565e",
+      "bytes": 1689512,
+      "reports": 730,
+      "parts": 2986,
+      "levels": 65567,
+      "decode_seconds": 4.35,
+      "nominal_hours": [
+        NaN,
+        10.0,
+        11.0,
+        12.0,
+        13.0
+      ]
+    },
+    {
+      "file": "gdas.20200615.t00z.adpupa.bufr_d.nr",
+      "sha256": "19b65ce737ccfe6fecfbc8fdda5217fb2ee3d211a07cfd54bdfe01ec383337fc",
+      "bytes": 1609416,
+      "reports": 741,
+      "parts": 2908,
+      "levels": 62028,
+      "decode_seconds": 4.11,
+      "nominal_hours": [
+        NaN,
+        0.0,
+        1.0,
+        22.0,
+        23.0
+      ]
+    },
+    {
+      "file": "gdas.20200615.t12z.adpupa.bufr_d.nr",
+      "sha256": "dc5c2781ccbd257329ebe36e6aa0d3e0b435902a9fabe50370ee828571c4ff79",
+      "bytes": 1592872,
+      "reports": 743,
+      "parts": 2883,
+      "levels": 62031,
+      "decode_seconds": 4.16,
+      "nominal_hours": [
+        NaN,
+        9.0,
+        10.0,
+        11.0,
+        12.0,
+        13.0,
+        14.0
+      ]
+    }
+  ],
+  "reports": 45022,
+  "parts": 189929,
+  "levels": 3839203,
+  "decoder": "pybufrkit",
+  "layout": "Decode NOAA/NASA Joint Archive (NNJA) upper-air conventional BUFR (``conv/convbufr/adpupa``) into flat parquet.\n\nRuns in the *isolated* BUFR environment (pybufrkit, pure Python; the project venv is deliberately untouched):\n    uv venv /home/user/ssd/jialiang/offgrid-da/venv-bufr && uv pip install --python .../bin/python pybufrkit pandas pyarrow\n    .../venv-bufr/bin/python scripts/nnja_bufr_decode.py --files <adpupa.bufr_d.nr ...> --out outputs/obs_time_pilot/radiosonde/decoded\n\nMessage layout (verified 2026-12-13 on gdas.20210115.t00z.adpupa.bufr_d, centre 7, master table 29, local table 1,\nWMO sequence 3-10-200 wrapped in NCEP local sequences 3-063-218/220/222 + 3-10-001 + 2-06-001):\n  nominal YEAR/MNTH/DAYS/HOUR (004001-004004) | per part: RCTS (008202, NCEP local table 0-08-202: 1=NCEP, 2=NWSTG,\n  4-7 = TEMP AA/BB/CC/DD receipt, 8-11 = PILOT AA..DD receipt) + RCYR/RCMO/RCDY/RCHR/RCMI (004200-004204) |\n  bulletin SEQNUM/BUHD/BORG/BULTIM/BBB (035195/035021/035023/035022/035194) | RPID (001198) CLAT (005002) CLON (006002)\n  SELV (007001) WMOB/WMOS (001001/001002) | optional SST1, SIRC, TTSS, UALNHR/UALNMN (004210/004211 launch time) |\n  per part: RATP (002011) A4ME (002003) CORN (033215 corrected-report indicator) UAPART (001192 TTAA/TTBB/TTCC/TTDD/\n  PPAA/..) TIWM (002002) then delayed-replicated levels: VSIG (008001) QMPR PRLC (007004 Pa) QMGP [GP07 (007008 m2/s2)\n  | GP10 (010008 m)] [QMWN WDIR (011001) WSPD (011002)] [QMAT TMDB (012101 K)] [QMDD TMDP (012103 K)] ...\nThere is NO per-level elapsed time and no receipt time per level: the whole profile is limited by the part receipt time.\nRaw report strings (058008 RRSTG) and embedded table-definition messages (205064) are skipped.\n"
+}

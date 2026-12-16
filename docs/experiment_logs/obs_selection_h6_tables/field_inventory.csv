@@ -1,0 +1,344 @@
+source,field,nonnull_fraction_sampled_cycles,role
+S4_aircft,file,1.0,metadata
+S4_aircft,msg,1.0,metadata
+S4_aircft,subset,1.0,metadata
+S4_aircft,obs_time,1.0,time / receipt
+S4_aircft,received,1.0,time / receipt
+S4_aircft,rcts,1.0,time / receipt
+S4_aircft,platform_id,1.0,position / level
+S4_aircft,n_raw_strings,1.0,metadata
+S4_aircft,n_elements,1.0,metadata
+S4_aircft,buhd,1.0,platform identifier
+S4_aircft,borg,1.0,platform identifier
+S4_aircft,bultim,1.0,metadata
+S4_aircft,bbb,0.0883,metadata
+S4_aircft,rpid,0.2416,platform identifier
+S4_aircft,corn,1.0,metadata
+S4_aircft,lat,1.0,position / level
+S4_aircft,lon,1.0,position / level
+S4_aircft,flvl_m,0.1611,position / level
+S4_aircft,psal_m,0.093,position / level
+S4_aircft,qmat,0.0437,quality mark — metadata
+S4_aircft,t_k,0.9214,observed value
+S4_aircft,qmwn,0.0361,quality mark — metadata
+S4_aircft,wdir,0.9027,observed value
+S4_aircft,wspd,0.9026,observed value
+S4_aircft,acid,0.5773,platform identifier
+S4_aircft,u_ms,0.1688,observed value
+S4_aircft,v_ms,0.0185,observed value
+S4_aircft,w_vertical_ms,0.0187,metadata
+S4_aircft,aircraft_type?,0.0285,metadata
+S4_aircft,flight_type?,0.0002,metadata
+S4_aircft,icing?,0.0061,metadata
+S4_aircft,turbulence_code1?,0.0059,metadata
+S4_aircft,turbulence_code2?,0.006,metadata
+S4_aircft,flight_phase_detail?,0.0003,metadata
+S4_aircft,icing_code1?,0.0,metadata
+S4_aircft,icing_code2?,0.0,metadata
+S4_aircft,rsrd,0.8788,metadata
+S4_aircft,exprsrd_h,0.8788,metadata
+S4_aircft,qmdd,0.0095,quality mark — metadata
+S4_aircft,td_k,0.0,observed value
+S4_aircft,rehu,0.0,observed value
+S4_aircft,pof,0.269,metadata
+S4_aircft,mixing_ratio_type?,0.1143,metadata
+S4_aircft,tadr,0.1196,metadata
+S4_aircft,pcat,0.1602,metadata
+S4_aircft,w_component?,0.1998,metadata
+S4_aircft,oapt,0.0669,metadata
+S4_aircft,dapt,0.0669,metadata
+S4_aircft,acrn,0.7584,platform identifier
+S4_aircft,height_m,0.1538,position / level
+S4_aircft,flvl_hpa,0.0,position / level
+S4_aircft,turbulence?,0.0,metadata
+S4_aircft,rolq,0.0509,metadata
+S4_aircft,mixr,0.0089,observed value
+S4_aircft,height_of_sensor_m,0.6046,position / level
+S4_aircft,aircraft_type_code?,0.11,metadata
+S4_aircft,dpof,0.6046,metadata
+S4_aircft,intv,0.1094,metadata
+S4_aircft,tasp,0.0,metadata
+S4_aircft,avlu,0.0,metadata
+S4_aircft,avlv,0.0,metadata
+S4_aircft,acth,0.0,metadata
+S4_aircar,file,1.0,metadata
+S4_aircar,msg,1.0,metadata
+S4_aircar,subset,1.0,metadata
+S4_aircar,obs_time,1.0,time / receipt
+S4_aircar,received,1.0,time / receipt
+S4_aircar,rcts,1.0,time / receipt
+S4_aircar,platform_id,1.0,position / level
+S4_aircar,n_raw_strings,1.0,metadata
+S4_aircar,n_elements,1.0,metadata
+S4_aircar,rsrd,1.0,metadata
+S4_aircar,exprsrd_h,1.0,metadata
+S4_aircar,buhd,1.0,platform identifier
+S4_aircar,borg,1.0,platform identifier
+S4_aircar,bultim,1.0,metadata
+S4_aircar,bbb,0.0,metadata
+S4_aircar,corn,1.0,metadata
+S4_aircar,oapt,0.8191,metadata
+S4_aircar,dapt,0.8186,metadata
+S4_aircar,acid,1.0,platform identifier
+S4_aircar,acrn,1.0,platform identifier
+S4_aircar,arst,0.0,metadata
+S4_aircar,lat,1.0,position / level
+S4_aircar,lon,1.0,position / level
+S4_aircar,prlc_pa,0.0,position / level
+S4_aircar,ialt_m,1.0,position / level
+S4_aircar,osll,0.0,metadata
+S4_aircar,pcat,0.0,metadata
+S4_aircar,tiwm,0.0,metadata
+S4_aircar,dpof,1.0,metadata
+S4_aircar,pof,0.0,metadata
+S4_aircar,tadr,0.0,metadata
+S4_aircar,tost,0.0,metadata
+S4_aircar,rolq,0.347,metadata
+S4_aircar,mstq,0.2925,metadata
+S4_aircar,intv,0.0,metadata
+S4_aircar,qmat,0.0179,quality mark — metadata
+S4_aircar,t_k,1.0,observed value
+S4_aircar,qmwn,0.0053,quality mark — metadata
+S4_aircar,wdir,0.9979,observed value
+S4_aircar,wspd,0.9979,observed value
+S4_aircar,tasp,0.0,metadata
+S4_aircar,avlu,0.0,metadata
+S4_aircar,avlv,0.0,metadata
+S4_aircar,acth,0.0,metadata
+S4_aircar,qmdd,0.0158,quality mark — metadata
+S4_aircar,mixr,0.1169,observed value
+S4_aircar,rehu,0.0,observed value
+S5_ascatw,file,1.0,metadata
+S5_ascatw,msg,1.0,metadata
+S5_ascatw,subset,1.0,metadata
+S5_ascatw,lat,1.0,position / level
+S5_ascatw,lon,1.0,position / level
+S5_ascatw,ctcn,1.0,metadata
+S5_ascatw,wd10,1.0,observed value
+S5_ascatw,ws10,1.0,observed value
+S5_ascatw,wvcq,1.0,quality mark — metadata
+S5_ascatw,rpid,1.0,platform identifier
+S5_ascatw,said,1.0,platform identifier
+S5_ascatw,acav,1.0,metadata
+S5_ascatw,bscd,1.0,metadata
+S5_ascatw,lkcs,1.0,metadata
+S5_ascatw,obs_time,1.0,time / receipt
+S5_ascatw,received,0.0,time / receipt
+S5_ascatw,n_elements,1.0,metadata
+S6_satwnd,file,1.0,metadata
+S6_satwnd,msg,1.0,metadata
+S6_satwnd,subset,1.0,metadata
+S6_satwnd,seqnum,1.0,metadata
+S6_satwnd,buhd,1.0,platform identifier
+S6_satwnd,borg,1.0,platform identifier
+S6_satwnd,bultim,1.0,metadata
+S6_satwnd,bbb,0.0,metadata
+S6_satwnd,rcts,1.0,time / receipt
+S6_satwnd,rpid,1.0,platform identifier
+S6_satwnd,corn,1.0,metadata
+S6_satwnd,said,1.0,platform identifier
+S6_satwnd,sclf,1.0,metadata
+S6_satwnd,saza,1.0,metadata
+S6_satwnd,ssnx_m,0.7459,metadata
+S6_satwnd,ssny_m,0.7459,metadata
+S6_satwnd,lat,1.0,position / level
+S6_satwnd,lon,1.0,position / level
+S6_satwnd,sidp,0.8553,platform identifier
+S6_satwnd,swcm,1.0,metadata
+S6_satwnd,sccf_hz,1.0,metadata
+S6_satwnd,scbw_hz,1.0,metadata
+S6_satwnd,prlc_pa,1.0,position / level
+S6_satwnd,wdir,0.9986,observed value
+S6_satwnd,wspd,1.0,observed value
+S6_satwnd,ccst_k,0.5475,observed value
+S6_satwnd,hamd,0.8708,metadata
+S6_satwnd,q_gnap,1.0,platform identifier
+S6_satwnd,q_pccf,1.0,metadata
+S6_satwnd,q_maqc,0.1984,metadata
+S6_satwnd,q_ncth,0.4525,metadata
+S6_satwnd,q_pccf_max,1.0,metadata
+S6_satwnd,n_quality_blocks,1.0,metadata
+S6_satwnd,obs_time,1.0,time / receipt
+S6_satwnd,received,1.0,time / receipt
+S6_satwnd,first_image_time,1.0,time / receipt
+S6_satwnd,last_image_time,1.0,time / receipt
+S6_satwnd,n_intervals,1.0,metadata
+S6_satwnd,n_wind_blocks,1.0,metadata
+S6_satwnd,n_height_blocks,1.0,position / level
+S6_satwnd,tmdbst_k,0.5475,observed value
+S3q_adpupa,report,1.0,metadata
+S3q_adpupa,vsig,0.9989,metadata
+S3q_adpupa,pressure_pa,0.8264,metadata
+S3q_adpupa,gph_m,0.4041,metadata
+S3q_adpupa,t_k,0.5569,observed value
+S3q_adpupa,td_k,0.489,observed value
+S3q_adpupa,wdir,0.6779,observed value
+S3q_adpupa,wspd,0.6779,observed value
+S3q_adpupa,qmpr,0.003,metadata
+S3q_adpupa,qmgp,0.0081,metadata
+S3q_adpupa,qmat,0.0059,quality mark — metadata
+S3q_adpupa,qmdd,0.0058,quality mark — metadata
+S3q_adpupa,qmwn,0.0082,quality mark — metadata
+S3q_adpupa,file,1.0,metadata
+S3q_adpupa,report_global,1.0,metadata
+S3q_adpupa,profile_id,1.0,metadata
+S3q_adpupa,u_ms,0.6779,observed value
+S3q_adpupa,v_ms,0.6779,observed value
+S3q_adpupa,p_hpa,0.8264,metadata
+S3q_adpupa,band,1.0,metadata
+prepbufr_d15t00,ACID,,platform identifier
+prepbufr_d15t00,BYTCNT,,metadata
+prepbufr_d15t00,DHR,,time / receipt
+prepbufr_d15t00,DRF1BIT,,metadata
+prepbufr_d15t00,DRF8BIT,,metadata
+prepbufr_d15t00,ELV,,position / level
+prepbufr_d15t00,EXPRSRD,,metadata
+prepbufr_d15t00,IALR,,metadata
+prepbufr_d15t00,ITP,,metadata
+prepbufr_d15t00,MSTQ,,metadata
+prepbufr_d15t00,PROCN,,metadata
+prepbufr_d15t00,RCT,,time / receipt
+prepbufr_d15t00,ROLF,,metadata
+prepbufr_d15t00,RPT,,time / receipt
+prepbufr_d15t00,RSRD,,metadata
+prepbufr_d15t00,SID,,platform identifier
+prepbufr_d15t00,SQN,,metadata
+prepbufr_d15t00,T29,,metadata
+prepbufr_d15t00,TCOR,,metadata
+prepbufr_d15t00,TSB,,metadata
+prepbufr_d15t00,TYP,,metadata
+prepbufr_d15t00,XOB,,position / level
+prepbufr_d15t00,YOB,,position / level
+prepbufr_d15t00,file,,metadata
+prepbufr_d15t00,msg,,metadata
+prepbufr_d15t00,n_levels,,metadata
+prepbufr_d15t00,report,,metadata
+prepbufr_d15t00,subset,,metadata
+prepbufr_d15t00,AFIC,,metadata
+prepbufr_d15t00,CAT,,metadata
+prepbufr_d15t00,CLAM,,metadata
+prepbufr_d15t00,CLTP,,metadata
+prepbufr_d15t00,DDO,,metadata
+prepbufr_d15t00,DFP,,metadata
+prepbufr_d15t00,DFQ,,metadata
+prepbufr_d15t00,DFR,,metadata
+prepbufr_d15t00,DGOT,,metadata
+prepbufr_d15t00,FFO,,metadata
+prepbufr_d15t00,HBOI,,metadata
+prepbufr_d15t00,HBOT,,metadata
+prepbufr_d15t00,HOCB,,metadata
+prepbufr_d15t00,HTOI,,metadata
+prepbufr_d15t00,HTOT,,metadata
+prepbufr_d15t00,NRLQMS,,metadata
+prepbufr_d15t00,PCAT,,metadata
+prepbufr_d15t00,POAF,,metadata
+prepbufr_d15t00,POB,,position / level
+prepbufr_d15t00,PPC,,"QC event program/reason code (background-based) — metadata only, leakage caveat"
+prepbufr_d15t00,PQM,,quality mark — metadata
+prepbufr_d15t00,PRC,,"QC event program/reason code (background-based) — metadata only, leakage caveat"
+prepbufr_d15t00,PRWE,,metadata
+prepbufr_d15t00,QFC,,GSI background interpolation — FORBIDDEN as input (plan §A.3)
+prepbufr_d15t00,QOB,,observed value
+prepbufr_d15t00,QOE,,metadata
+prepbufr_d15t00,QPC,,"QC event program/reason code (background-based) — metadata only, leakage caveat"
+prepbufr_d15t00,QQM,,quality mark — metadata
+prepbufr_d15t00,QRC,,"QC event program/reason code (background-based) — metadata only, leakage caveat"
+prepbufr_d15t00,TDO,,observed value
+prepbufr_d15t00,TFC,,GSI background interpolation — FORBIDDEN as input (plan §A.3)
+prepbufr_d15t00,TOB,,observed value
+prepbufr_d15t00,TOE,,metadata
+prepbufr_d15t00,TPC,,"QC event program/reason code (background-based) — metadata only, leakage caveat"
+prepbufr_d15t00,TQM,,quality mark — metadata
+prepbufr_d15t00,TRC,,"QC event program/reason code (background-based) — metadata only, leakage caveat"
+prepbufr_d15t00,TVO,,metadata
+prepbufr_d15t00,UFC,,GSI background interpolation — FORBIDDEN as input (plan §A.3)
+prepbufr_d15t00,UOB,,observed value
+prepbufr_d15t00,VFC,,GSI background interpolation — FORBIDDEN as input (plan §A.3)
+prepbufr_d15t00,VOB,,observed value
+prepbufr_d15t00,VSSO,,metadata
+prepbufr_d15t00,WOE,,metadata
+prepbufr_d15t00,WPC,,"QC event program/reason code (background-based) — metadata only, leakage caveat"
+prepbufr_d15t00,WQM,,quality mark — metadata
+prepbufr_d15t00,WRC,,"QC event program/reason code (background-based) — metadata only, leakage caveat"
+prepbufr_d15t00,XCOR,,metadata
+prepbufr_d15t00,XORG,,metadata
+prepbufr_d15t00,YCOR,,metadata
+prepbufr_d15t00,YORG,,metadata
+prepbufr_d15t00,ZFC,,GSI background interpolation — FORBIDDEN as input (plan §A.3)
+prepbufr_d15t00,ZOB,,position / level
+prepbufr_d15t00,ZPC,,"QC event program/reason code (background-based) — metadata only, leakage caveat"
+prepbufr_d15t00,ZQM,,quality mark — metadata
+prepbufr_d15t00,ZRC,,"QC event program/reason code (background-based) — metadata only, leakage caveat"
+prepbufr_d15t00,level,,metadata
+acftprof_d15,ACID,,platform identifier
+acftprof_d15,BYTCNT,,metadata
+acftprof_d15,DHR,,time / receipt
+acftprof_d15,DRF1BIT,,metadata
+acftprof_d15,DRF8BIT,,metadata
+acftprof_d15,ELV,,position / level
+acftprof_d15,EXPRSRD,,metadata
+acftprof_d15,IALR,,metadata
+acftprof_d15,ITP,,metadata
+acftprof_d15,MSTQ,,metadata
+acftprof_d15,PROCN,,metadata
+acftprof_d15,RCT,,time / receipt
+acftprof_d15,ROLF,,metadata
+acftprof_d15,RPT,,time / receipt
+acftprof_d15,RSRD,,metadata
+acftprof_d15,SID,,platform identifier
+acftprof_d15,SQN,,metadata
+acftprof_d15,T29,,metadata
+acftprof_d15,TCOR,,metadata
+acftprof_d15,TSB,,metadata
+acftprof_d15,TYP,,metadata
+acftprof_d15,XOB,,position / level
+acftprof_d15,YOB,,position / level
+acftprof_d15,file,,metadata
+acftprof_d15,msg,,metadata
+acftprof_d15,n_levels,,metadata
+acftprof_d15,report,,metadata
+acftprof_d15,subset,,metadata
+acftprof_d15,CAT,,metadata
+acftprof_d15,DDO,,metadata
+acftprof_d15,DFP,,metadata
+acftprof_d15,DFQ,,metadata
+acftprof_d15,DFR,,metadata
+acftprof_d15,FFO,,metadata
+acftprof_d15,HRDR,,metadata
+acftprof_d15,NRLQMS,,metadata
+acftprof_d15,PCAT,,metadata
+acftprof_d15,POAF,,metadata
+acftprof_d15,POB,,position / level
+acftprof_d15,PPC,,"QC event program/reason code (background-based) — metadata only, leakage caveat"
+acftprof_d15,PQM,,quality mark — metadata
+acftprof_d15,PRC,,"QC event program/reason code (background-based) — metadata only, leakage caveat"
+acftprof_d15,QFC,,GSI background interpolation — FORBIDDEN as input (plan §A.3)
+acftprof_d15,QOB,,observed value
+acftprof_d15,QOE,,metadata
+acftprof_d15,QPC,,"QC event program/reason code (background-based) — metadata only, leakage caveat"
+acftprof_d15,QQM,,quality mark — metadata
+acftprof_d15,QRC,,"QC event program/reason code (background-based) — metadata only, leakage caveat"
+acftprof_d15,TDO,,observed value
+acftprof_d15,TFC,,GSI background interpolation — FORBIDDEN as input (plan §A.3)
+acftprof_d15,TOB,,observed value
+acftprof_d15,TOE,,metadata
+acftprof_d15,TPC,,"QC event program/reason code (background-based) — metadata only, leakage caveat"
+acftprof_d15,TQM,,quality mark — metadata
+acftprof_d15,TRC,,"QC event program/reason code (background-based) — metadata only, leakage caveat"
+acftprof_d15,TVO,,metadata
+acftprof_d15,UFC,,GSI background interpolation — FORBIDDEN as input (plan §A.3)
+acftprof_d15,UOB,,observed value
+acftprof_d15,VFC,,GSI background interpolation — FORBIDDEN as input (plan §A.3)
+acftprof_d15,VOB,,observed value
+acftprof_d15,WOE,,metadata
+acftprof_d15,WPC,,"QC event program/reason code (background-based) — metadata only, leakage caveat"
+acftprof_d15,WQM,,quality mark — metadata
+acftprof_d15,WRC,,"QC event program/reason code (background-based) — metadata only, leakage caveat"
+acftprof_d15,XDR,,position / level
+acftprof_d15,YDR,,position / level
+acftprof_d15,ZFC,,GSI background interpolation — FORBIDDEN as input (plan §A.3)
+acftprof_d15,ZOB,,position / level
+acftprof_d15,ZPC,,"QC event program/reason code (background-based) — metadata only, leakage caveat"
+acftprof_d15,ZQM,,quality mark — metadata
+acftprof_d15,ZRC,,"QC event program/reason code (background-based) — metadata only, leakage caveat"
+acftprof_d15,level,,metadata

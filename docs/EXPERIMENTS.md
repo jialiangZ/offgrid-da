@@ -115,3 +115,9 @@ DA 2.280/2.282 K 优于 free 2.311 与 NC 2.296/2.303(−1.3% vs free),留出站
 | 目录 | 内容 | 备注 |
 |---|---|---|
 | `outputs/res025_pilot/` | `summary.json`（两臂汇总 + 控制组复现检查）、`per_cycle_15.csv` / `per_cycle_025.csv`（逐周期）、`run.log`、`model_probe.json` / `model_probe.log` | 由 `scripts/pilot_res025_innovation.py` / `pilot_res025_model_probe.py` 生成，约 6 分钟可再生；不含权重。记录：`experiment_logs/2026-12-06_res025_可行性调研与试点_记录.md` |
+
+## 观测选择调查（2026-12-16）
+
+| 目录 | 内容 | 备注 |
+|---|---|---|
+| `outputs/obs_selection_h6/` | `inventory/`（`source_inventory.csv`、`source_inventory_monthly.csv`、`nnja_inventory_2018_2022.json`、`coverage.csv`、`coverage_by_phase.csv`、`coverage_satwnd_d15.csv`、`field_inventory.csv`、`storage_budget.csv`、`ingest_profile.csv`、`prepbufr_d15t00_by_type.csv`、`metar_field_audit.csv`）、`proxy/`（`proxy_S.csv`、`proxy_V.csv`、`*_monthly.csv`）、`decoded*/`（parquet + 逐文件 sha256 manifest）、`raw/`（git 忽略）、`download_ledger.json`、`summary/shortlist.md`、`manifest.json` | 由 `scripts/obs_selection_h6.py` 生成（inventory / download-samples / download-proxy / decode / audit / budget / ingest / proxy / report）；解码在隔离 `venv-bufr`。小表副本提交于 `docs/experiment_logs/obs_selection_h6_tables/`。不含权重；记录 `experiment_logs/2026-12-16_obs_selection_h6_PhaseAB_审计与筛选报告.md` |
