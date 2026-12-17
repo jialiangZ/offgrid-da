@@ -101,16 +101,23 @@ def cmd_smoke(a):
     tri.write_text(json.dumps(idx["fit_2018_2019_train_split"])); vai.write_text(json.dumps(idx["validation_2020_train_split"]))
     common = ["--trial", "--val-split", "train", "--val-indices-json", str(vai), "--train-indices-json", str(tri)]
     results = {}
-    if len(a.gpus) > 1:                                   # one arm per GPU (parallel smoke); wall time is then not per-arm
-        procs = {}
-        for i, arm in enumerate(a.arms):
-            procs[arm] = _run(arm, a.seed, a.gpus[i % len(a.gpus)], common, f"smoke_{arm}_s{a.seed}.log", wait=False)
-        t0 = time.time()
-        for arm, (prc, out) in procs.items():
-            rc = prc.wait()
-            res = json.loads((out / "result.json").read_text()) if (out / "result.json").exists() else None
-            results[arm] = {"rc": rc, "seconds_parallel_wall": round(time.time() - t0), "result": res}
-            print(arm, "rc", rc, "score", res["selected_validation"]["score"] if res else None, "checks", {k: v for k, v in (res or {}).get("checks", {}).items() if isinstance(v, bool)} if res else None, flush=True)
+    if len(a.gpus) > 1:                                   # one arm per GPU at a time (never two training processes on one card)
+        pending = list(a.arms); running = {}; t0 = time.time()
+        while pending or running:
+            busy = {v[2] for v in running.values()}
+            free = [g for g in a.gpus if g not in busy]
+            while pending and free:
+                arm = pending.pop(0); g = free.pop(0)
+                prc, out = _run(arm, a.seed, g, common, f"smoke_{arm}_s{a.seed}.log", wait=False); running[arm] = (prc, out, g)
+                print(f"{timestamp()} START {arm} on GPU {g}", flush=True)
+            time.sleep(5)
+            for arm in [k for k in running]:
+                prc, out, g = running[arm]
+                if prc.poll() is not None:
+                    res = json.loads((out / "result.json").read_text()) if (out / "result.json").exists() else None
+                    results[arm] = {"rc": prc.returncode, "gpu": g, "seconds_parallel_wall": round(time.time() - t0), "result": res}
+                    print(f"{timestamp()} END {arm} rc {prc.returncode} on GPU {g}", flush=True)
+                    del running[arm]
     else:
         for arm in a.arms:
             t0 = time.time(); rc, out = _run(arm, a.seed, a.gpu, common, f"smoke_{arm}_s{a.seed}.log")
@@ -130,7 +137,7 @@ def cmd_smoke(a):
         results["resume_test"] = {"arm": arm, "rc_part1_rc_part2": [rc1, rc2], "same_final_step": same_step, "final_step": c2["step"], "max_param_abs_diff": max_diff,
                                  "validation_score_resumed": r1, "validation_score_uninterrupted": r2, "bitwise_equal": bool(same_step and max_diff == 0.0)}
         print("resume test", results["resume_test"])
-    atomic_json(C0_DIR / f"smoke_results_s{a.seed}.json", {"generated": timestamp(), "git_head": git_head(), "gpu": a.gpu, "runs": results})
+    atomic_json(C0_DIR / f"smoke_results_s{a.seed}.json", {"generated": timestamp(), "git_head": git_head(), "gpu": a.gpu, "gpus": a.gpus, "arms": a.arms, "runs": results})
 
 
 def torch_load(p):

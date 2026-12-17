@@ -10,7 +10,7 @@
 | 比较臂 | 一个模型、按源开关：**B0**（两源 off，≡ H6）/ **A**（ACARS full）/ **D**（浮标 full）/ **AD**；另有 meta / wind 数值屏蔽臂（已建配置与单测，未冒烟） |
 | 指标与单位 | 计数（报 / 标量 / token / 邻居）、面积占比（余弦加权）、km、min、h、GiB、MiB、ms、s；82 通道无量纲 score（da_09 冻结权重）；RMSE：K / m·s⁻¹ / Pa |
 | DA 标注 | 单周期；背景 AIFS-single-1.1 6 h（N320→0.25°→盒平均→1.5°），参考 ERA5 1.5°；所有臂**读取当次观测**（DA 臂，(t−6h, t]，到报 ≤ t+30 min）；评估对象为**分析场**；无 AIFS 写回、无预报、无循环 |
-| 证据路径 | `outputs/obs_selection_h6/c0/`（git 忽略）：`cache/{aircraft,drifter}/<sig>/*.pt + manifest.json`、`configs/`（18 份臂配置 + `cycle_indices.json`）、`runs/{a_full,d_full,ad_full}/seed42/`（`best.pt`/`last.pt`/`result.json`/`validation.jsonl`/`training.jsonl`）、`runs/ad_full_resume/`、`runs/*_run1` / `*_rerun` / `*_resume_run1`（确定性对照）、`smoke_results_s42.json`、`resume_determinism.json`、`profile/resource_table.{csv,json}`、`coverage_2020.csv`、`neighbours_2020{,_r300_k12,_r500_k12}.csv`、`evaluation/per_cycle_2020_*.jsonl + summary_2020_*.json`、`tables.md`、`logs/`。小表副本（36 份）提交于 [`obs_selection_h6_c0_tables/`](obs_selection_h6_c0_tables/)。代码 §13 |
+| 证据路径 | `outputs/obs_selection_h6/c0/`（git 忽略）：`cache/{aircraft,drifter}/<sig>/*.pt + manifest.json`、`configs/`（18 份臂配置 + `cycle_indices.json`）、`runs/{a_full,d_full,ad_full}/seed42/`（`best.pt`/`last.pt`/`result.json`/`validation.jsonl`/`training.jsonl`）、`runs/ad_full_resume/`（seed 42/43）、`runs/{a_full,d_full,ad_full}/seed43/`（并行路径补验）、`runs/*_run1` / `*_rerun` / `*_resume_run1`（确定性对照）、`smoke_results_s42.json`、`smoke_results_s43.json`、`resume_determinism.json`、`profile/resource_table.{csv,json}`、`coverage_2020.csv`、`neighbours_2020{,_r300_k12,_r500_k12}.csv`、`evaluation/per_cycle_2020_*.jsonl + summary_2020_*.json`、`tables.md`、`logs/`。小表副本（41 份）提交于 [`obs_selection_h6_c0_tables/`](obs_selection_h6_c0_tables/)。代码 §13 |
 | 结论 | §1；未验证项 §12 |
 
 ---
@@ -24,7 +24,7 @@
 - **范围**：仅计划 §C0——接入、真实样本核验、冒烟、资源测量、C1 预注册草案。**未**启动全量下载、正式（C1）训练、SYNOP、新静态地理特征、METAR 窗口改动、骨干扩容、AIFS 写回/预报/循环；未修改任何既有结果、缓存或 checkpoint；未恢复任何暂停作业。
 - **加法实现**：`multisource_analysis.py` 仅新增 `branches=` 参数、`sources=`/`source_modes=` 入参、`load_base_state_dict`；无分支时构造与前进路径与改动前逐位相同（既有 17 项 obs_time 测试 + 12 项新测试通过）。
 - **冻结配方不变**：Tiny 128×4 / 8 头 / 30 epoch / batch 1 / AdamW 3e-4 / 预热 200 / 余弦 / 梯度裁剪 1.0 / da_09 冻结平衡损失 / 按 2021 最低 82 通道 score 选模 / seed+epoch 样本顺序，与 `train_obs_time.py` 逐步一致。
-- **GPU 规则**："最多 2 张卡、GPU 0/1 留给其他用户"此前只是 Phase D 运行记录与 M1L6H6 预注册里的惯例，根 `AGENTS.md` 没有明文；本轮有两次越界（§11），已按要求把规则写入 `AGENTS.md`「共享机器的 GPU 使用」。最终冒烟、profile、评估均在 GPU 2 单卡串行完成。
+- **GPU 与后台运行规则**："最多 2 张卡、GPU 0/1 留给其他用户"此前只是 Phase D 运行记录与 M1L6H6 预注册里的惯例，根 `AGENTS.md` 没有明文；本轮有两次越界（§11），已按要求把规则写入 `AGENTS.md`「共享机器的 GPU 使用」。最终冒烟、profile、评估均在 GPU 2 单卡串行完成；并行路径补验（§6）在 GPU 2 + 3 上完成。按用户要求，**长作业必须在 tmux 中运行**的规则同日写入 `AGENTS.md`「长作业必须放在 tmux 中」（原因：用户常关闭终端/关机，对话后台作业会随之消失）；本轮此前的作业均在对话后台 shell 中运行，补验起改用 tmux。
 
 ## 3. 数据管线（逐源）
 
@@ -125,6 +125,7 @@ ACARS QC 链与特征（未来/范围/重复/高度/QM 拒收计数、气压高�
 
 - 第 0 步 score ≡ 背景（零初始化输出头）；各臂在第 64 步已出现差异，说明支路在联合批次中即时生效。**256 步的数字只证明管线可训练、可验证，不是结果**，与 30 epoch 的 H6（2020 子集 0.79236）不可比。
 - 数据等待 36 s / 256 步（≈0.14 s/步）来自冒烟使用的 2 个加载进程；样本加载 0.19 s（热缓存，基座 0.184 s + 源 0.007 s）。C1 沿用 H6 默认 4 进程（H6 实测 131,520 步总等待 142 s）。
+- **并行路径补验**（13:25–13:35，tmux 会话 `h6c0_par_smoke`，GPU 2 + 3 各一臂、按卡排队，seed 43；日志 `logs/smoke_driver_s43_parallel.log`）：a_full（GPU 2）与 d_full（GPU 3）同时 175 s 完成，ad_full 随后接 GPU 2（185 s），恢复测试在 GPU 2；三臂 rc 0、全部布尔检查通过，数值敏感性 0.081 / 0.100 / 0.078+0.098，激活分支梯度 0.159 / 0.160 / 0.144+0.153、关闭分支 0；恢复末步相同、score 一致到 10 位、参数差 1.0e-6。seed 43 结果只作并行路径与第二种子的工程证据，不替换上表的 s42。驱动脚本此前的并行分支会把两臂放到同一张卡上，已改为每卡一臂排队。
 
 ## 7. 资源表（GPU 2；4 个设计周期 2020-01-05T00 / 01-15T06 / 01-25T12 / 02-25T18；未训练模型；中位）
 

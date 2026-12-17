@@ -6,14 +6,17 @@
 文件：- `a_full_run1_seed42_result.json`
 - `a_full_s42.json`
 - `a_full_seed42_result.json`
+- `a_full_seed43_result.json`
 - `a_meta_s42.json`
 - `a_wind_s42.json`
 - `ad_full_rerun_seed42_result.json`
 - `ad_full_resume_run1_seed42_result.json`
 - `ad_full_resume_seed42_result.json`
+- `ad_full_resume_seed43_result.json`
 - `ad_full_run1_seed42_result.json`
 - `ad_full_s42.json`
 - `ad_full_seed42_result.json`
+- `ad_full_seed43_result.json`
 - `ad_meta_s42.json`
 - `ad_wind_s42.json`
 - `aircraft_manifest.json`
@@ -23,6 +26,7 @@
 - `d_full_run1_seed42_result.json`
 - `d_full_s42.json`
 - `d_full_seed42_result.json`
+- `d_full_seed43_result.json`
 - `d_meta_s42.json`
 - `drifter_manifest.json`
 - `neighbours_2020.csv`
@@ -32,6 +36,7 @@
 - `resource_table.csv`
 - `resource_table.json`
 - `smoke_results_s42.json`
+- `smoke_results_s43.json`
 - `smoke_train_indices.json`
 - `smoke_val_indices.json`
 - `summary_2020_a_full_s42_smoke.json`
