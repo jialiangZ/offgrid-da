@@ -1,0 +1,39 @@
+{
+  "generated": "2026-12-18T02:13:57",
+  "git_head": "c8f69b1c6cf2fc9ad8cba5e8de8e6d5fe4e85f71",
+  "cycles": 36,
+  "radius_km": 1000.0,
+  "band_edges_hPa": [
+    300.0,
+    500.0,
+    700.0,
+    850.0
+  ],
+  "configs": {
+    "aircraft": [
+      "nearest_K12",
+      "nearest_K24",
+      "nearest_K48",
+      "stratified_K12",
+      "stratified_K24",
+      "stratified_K48"
+    ],
+    "drifter": [
+      "nearest_K12",
+      "nearest_K24",
+      "nearest_K48"
+    ]
+  },
+  "selection_code": "MultisourceAnalysisModel._select (production path)",
+  "definitions": {
+    "active_cell": ">=1 in-radius (1000 km) candidate token",
+    "pairs_dropped_frac": "1 - sum(selected)/sum(in-radius candidates)",
+    "tokens_never_selected_frac": "1 - |tokens selected by >=1 active cell| / tokens",
+    "slot_ret": "|1-hour slots among selected| / |among candidates|",
+    "layer_ret": "|pressure bands among selected| / |among candidates| (A)",
+    "cov200_300": "active cell with >=1 selected token 200-300 hPa with wind (A)",
+    "cov_T / cov_MSLP": "active cell with >=1 selected token with T2M / MSLP (D)",
+    "area": "cos-lat weighted over active cells"
+  },
+  "elapsed_seconds": 382.0455148220062
+}

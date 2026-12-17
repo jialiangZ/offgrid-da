@@ -17,7 +17,7 @@ from __future__ import annotations
 import numpy as np
 import pandas as pd
 
-from .common import (ACARS_LAYOUT, LAYOUTS, WINDOW_H, LEVELV, PRESS_LEVELS, normalization, nearest_level, bilinear, background_fields, xyz, empty_token_block)
+from .common import (read_range_files, ACARS_LAYOUT, LAYOUTS, WINDOW_H, LEVELV, PRESS_LEVELS, normalization, nearest_level, bilinear, background_fields, xyz, empty_token_block)
 from ..obs_selection.b2_aircraft import qc as _qc, CROSS_STREAM_THRESH
 
 DEFAULT_PARAMS = {"thin": "track_10min", "pband_hpa": 50, "max_per_platform": 24, "qm_max": 2, "t_range_K": [180.0, 340.0], "wspd_max": 130.0,
@@ -33,9 +33,10 @@ def build_cycle(valid, df: pd.DataFrame | None, params: dict | None = None):
     if df is None or not len(df):
         funnel["status"] = "archive_missing"; funnel["n_raw"] = 0
         return empty_token_block("aircraft"), funnel
-    stamp = valid.strftime("%Y%m%d") + f".t{valid.hour:02d}z"
-    sub = df.loc[df.file.str.contains(stamp, regex=False)]
-    funnel["n_raw"] = int(len(sub)); funnel["files"] = sorted(sub.file.unique().tolist())
+    names = read_range_files("aircar", valid)                      # read range t−6h, t, t+6h by exact file name (C0+ window audit)
+    sub = df.loc[df.file.isin(names)]
+    funnel["n_raw"] = int(len(sub)); funnel["files"] = sorted(sub.file.unique().tolist()); funnel["read_range_files"] = names
+    funnel["rows_by_file"] = {n: int((sub.file == n).sum()) for n in names}
     if sub.obs_time.notna().sum() == 0:
         funnel["status"] = "decode_failed" if len(sub) else "archive_missing"
         return empty_token_block("aircraft"), funnel

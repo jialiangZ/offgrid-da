@@ -56,12 +56,16 @@ def arm_modes(arm: str) -> dict:
 
 
 def cache_signatures() -> dict:
+    """Signature of the caches built with the CURRENT code (common.source_signature over the source module's default params); the
+    manifest must exist for exactly that signature, so stale caches (e.g. C0's same-name-only read range) can never be picked up."""
     out = {}
     for s in SOURCES:
-        man = next((sc.CACHE_ROOT / s).glob("*/manifest.json"), None)
-        if man is None:
-            raise FileNotFoundError(f"source cache manifest missing for {s}; run python -m offgrid_da.obs_sources.cache {s}")
-        out[s] = json.loads(man.read_text())["signature"]
+        sig = sc.source_signature(s, sc.resolved_params(s))
+        man = sc.CACHE_ROOT / s / sig / "manifest.json"
+        if not man.exists():
+            raise FileNotFoundError(f"source cache for the current code signature {sig[:12]}… missing for {s}; run python -m offgrid_da.obs_sources.cache {s}")
+        assert json.loads(man.read_text())["signature"] == sig
+        out[s] = sig
     return out
 
 
@@ -70,8 +74,16 @@ def cache_dirs():
     return {s: sc.CACHE_ROOT / s / sigs[s] for s in SOURCES}
 
 
-def branch_config(radius_km: float = 1000.0, max_tokens: int = 12) -> dict:
-    return {s: {"in_features": len(LAYOUTS[s]), "numeric_dims": NUMERIC_DIMS[s], "wind_mask_dims": WIND_MASK_DIMS[s], "radius_km": radius_km, "max_tokens": max_tokens} for s in SOURCES}
+ACARS_BAND_EDGES = (300.0, 500.0, 700.0, 850.0)      # plan @ c8f69b1 §1: p<300, 300-500, 500-700, 700-850, >=850 hPa
+
+
+def branch_config(radius_km: float = 1000.0, max_tokens: int = 12, max_tokens_drifter: int | None = None, selection: str = "nearest", radius_km_drifter: float | None = None) -> dict:
+    """Per-source branch config.  ``selection`` ("nearest" | "stratified") and ``radius_km``/``max_tokens`` apply to ACARS; drifters have a
+    single pressure level so they are always "nearest" with their own budget (``max_tokens_drifter``, default = max_tokens)."""
+    return {s: {"in_features": len(LAYOUTS[s]), "numeric_dims": NUMERIC_DIMS[s], "wind_mask_dims": WIND_MASK_DIMS[s],
+                "radius_km": radius_km if s == "aircraft" else (radius_km if radius_km_drifter is None else radius_km_drifter),
+                "max_tokens": max_tokens if s == "aircraft" else (max_tokens if max_tokens_drifter is None else max_tokens_drifter),
+                "selection": selection if s == "aircraft" else "nearest", "band_edges": ACARS_BAND_EDGES if s == "aircraft" else None} for s in SOURCES}
 
 
 class SourceExpData(olib.ExpData):
@@ -150,21 +162,25 @@ def make_model(cfg: dict, seed: int):
                                     branches=m["branches"])
 
 
-def model_config(radius_km: float = 1000.0, max_tokens: int = 12) -> dict:
-    return {**lib.model_config("tiny"), "temporal": True, "radiosonde": False, "max_steps": olib.WINDOW_H, "branches": branch_config(radius_km, max_tokens),
+def model_config(radius_km: float = 1000.0, max_tokens: int = 12, max_tokens_drifter: int | None = None, selection: str = "nearest") -> dict:
+    return {**lib.model_config("tiny"), "temporal": True, "radiosonde": False, "max_steps": olib.WINDOW_H, "branches": branch_config(radius_km, max_tokens, max_tokens_drifter, selection),
             "note": "base identical to H6 (dim/depth/heads/METAR 80 neighbours/temporal); one SourceBranch per additional source with its own radius and neighbour budget"}
 
 
-def build_config(arm: str, seed: int, loader_workers: int = 4, save_every_steps: int = 1000, log_every_steps: int = 20, radius_km: float = 1000.0, max_tokens: int = 12) -> dict:
+def build_config(arm: str, seed: int, loader_workers: int = 4, save_every_steps: int = 1000, log_every_steps: int = 20, radius_km: float = 1000.0, max_tokens: int = 12,
+                max_tokens_drifter: int | None = None, selection: str = "nearest") -> dict:
     excl, _ = olib.load_exclusion()
     modes = arm_modes(arm); sigs = cache_signatures()
     src_cfg = {}
     for s in SOURCES:
         man = json.loads((sc.CACHE_ROOT / s / sigs[s] / "manifest.json").read_text())
-        src_cfg[s] = {"stream": "NNJA conv/convbufr/" + ("aircar" if s == "aircraft" else "sfcshp"), "cache_signature": sigs[s], "layout": LAYOUTS[s], "numeric_dims": NUMERIC_DIMS[s],
+        src_cfg[s] = {"stream": "NNJA conv/convbufr/" + ("aircar" if s == "aircraft" else "sfcshp"), "cache_signature": sigs[s], "read_range": "files t-6h, t, t+6h by exact name (common.read_range_files); time rule (t-6h, t] and receipt <= t+30 min enforced by QC",
+                      "layout": LAYOUTS[s], "numeric_dims": NUMERIC_DIMS[s],
                       "wind_mask_dims": WIND_MASK_DIMS[s], "mode": modes[s], "params": man["params"], "cycles_cached": man["cycles"], "status_counts": man["status_counts"]}
     return {"name": f"{EXP_ID}_c0_{arm}_s{seed}", "experiment_id": EXP_ID, "phase": "C0", "arm": arm, "arm_label": ARM_LABEL[arm], "scale": "tiny", "seed": int(seed),
-            "model": model_config(radius_km, max_tokens), "sources": modes, "source_configs": src_cfg,
+            "model": model_config(radius_km, max_tokens, max_tokens_drifter, selection), "sources": modes, "source_configs": src_cfg,
+            "neighbour_policy": {"aircraft": {"selection": selection, "radius_km": radius_km, "max_tokens": max_tokens, "band_edges_hPa": ACARS_BAND_EDGES},
+                                 "drifter": {"selection": "nearest", "radius_km": radius_km, "max_tokens": max_tokens if max_tokens_drifter is None else max_tokens_drifter}},
             "batch_size": olib.BATCH_SIZE, "optimizer": {"lr": olib.LR, "weight_decay": olib.WEIGHT_DECAY}, "epochs": olib.EPOCHS, "warmup_steps": olib.WARMUP_STEPS,
             "gradient_clip": olib.GRADIENT_CLIP, "save_every_steps": int(save_every_steps), "log_every_steps": int(log_every_steps), "patience_epochs": olib.lib.PATIENCE_EPOCHS,
             "loader_workers": int(loader_workers), "trial_steps": 256, "trial_validate_every": 64, "trial_validation_cycles": 32,

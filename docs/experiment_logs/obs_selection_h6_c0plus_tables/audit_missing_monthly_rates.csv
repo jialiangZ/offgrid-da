@@ -1,0 +1,25 @@
+set,year,month,expected_cycles,missing,missing_rate,pending_gt5pct
+2021 all phases (validation set),2021,1,124,0,0.0,False
+2021 all phases (validation set),2021,2,112,0,0.0,False
+2021 all phases (validation set),2021,3,124,0,0.0,False
+2021 all phases (validation set),2021,4,120,0,0.0,False
+2021 all phases (validation set),2021,5,124,0,0.0,False
+2021 all phases (validation set),2021,6,120,0,0.0,False
+2021 all phases (validation set),2021,7,124,8,0.06451612903225806,True
+2021 all phases (validation set),2021,8,124,8,0.06451612903225806,True
+2021 all phases (validation set),2021,9,120,8,0.06666666666666667,True
+2021 all phases (validation set),2021,10,124,8,0.06451612903225806,True
+2021 all phases (validation set),2021,11,120,0,0.0,False
+2021 all phases (validation set),2021,12,124,0,0.0,False
+2022 00Z (locked re-evaluation set),2022,1,31,0,0.0,False
+2022 00Z (locked re-evaluation set),2022,2,28,0,0.0,False
+2022 00Z (locked re-evaluation set),2022,3,31,1,0.03225806451612903,False
+2022 00Z (locked re-evaluation set),2022,4,30,30,1.0,True
+2022 00Z (locked re-evaluation set),2022,5,31,0,0.0,False
+2022 00Z (locked re-evaluation set),2022,6,30,0,0.0,False
+2022 00Z (locked re-evaluation set),2022,7,31,0,0.0,False
+2022 00Z (locked re-evaluation set),2022,8,31,0,0.0,False
+2022 00Z (locked re-evaluation set),2022,9,30,0,0.0,False
+2022 00Z (locked re-evaluation set),2022,10,31,0,0.0,False
+2022 00Z (locked re-evaluation set),2022,11,30,0,0.0,False
+2022 00Z (locked re-evaluation set),2022,12,31,0,0.0,False

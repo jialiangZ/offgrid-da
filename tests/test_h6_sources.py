@@ -368,3 +368,96 @@ def test_real_h6_checkpoints_reproduce_bitwise_gpu(seed):
         ext = model(x, obs, hist, sources=sources, source_modes={"aircraft": "off", "drifter": "off"})["analysis"]
         assert torch.equal(ext, h6_out) and torch.equal(ext, model(x, obs, hist)["analysis"])
         assert int(sources["aircraft"]["mask"].sum()) > 0 and int(sources["drifter"]["mask"].sum()) > 0
+
+
+def _bruteforce_stratified(sim_q, valid_q, bands_q, cosine, k):
+    """Reference implementation of the plan's stratified rule for one query (python loops)."""
+    cands = {}
+    for b in range(5):
+        c = [(i, float(sim_q[i])) for i in range(len(sim_q)) if valid_q[i] and bands_q[i] == b and sim_q[i] >= cosine]
+        c.sort(key=lambda t: (-t[1], t[0])); cands[b] = c
+    order = sorted([b for b in cands if cands[b]], key=lambda b: (-cands[b][0][1], b))
+    out = []
+    r = 0
+    while len(out) < k:
+        took = False
+        for b in order:
+            if r < len(cands[b]):
+                out.append(cands[b][r][0]); took = True
+                if len(out) == k:
+                    break
+        if not took:
+            break
+        r += 1
+    return out
+
+
+def test_select_nearest_and_stratified_follow_the_plan_rule():
+    from offgrid_da.models.multisource_analysis import MultisourceAnalysisModel
+    sel = MultisourceAnalysisModel._select
+    g = torch.Generator().manual_seed(3); B, Q, R = 1, 24, 60
+    sim = (torch.rand(B, Q, R, generator=g) * 2 - 1)                      # cosine-like values in [-1, 1)
+    sim[0, 0, 1] = sim[0, 0, 0]                                            # an exact tie
+    valid = torch.ones(B, R, dtype=torch.bool); valid[0, 40:] = False
+    bands = torch.randint(0, 5, (B, R), generator=g).masked_fill(~valid, -1)
+    cosine = 0.3
+    idx, good = sel(sim, valid, cosine, 12, "nearest")
+    tie = torch.arange(R) * (1e-7 / R)
+    for q in range(Q):
+        s = sim[0, q].masked_fill(~valid[0], -2.); inr = torch.nonzero(s >= cosine).flatten()
+        expected = inr[torch.argsort(-(s[inr] - tie[inr]), stable=True)][:12]
+        assert torch.equal(idx[0, q][good[0, q]], expected) and int(good[0, q].sum()) == min(12, len(inr))
+    for k in (12, 24):
+        idx_s, good_s = sel(sim, valid, cosine, k, "stratified", bands)
+        for q in range(Q):
+            exp = _bruteforce_stratified(sim[0, q], valid[0], bands[0], cosine, k)
+            assert idx_s[0, q][good_s[0, q]].tolist() == exp, (q, k)
+            assert len(set(exp)) == len(exp)
+    i12, g12 = sel(sim, valid, cosine, 12, "stratified", bands); i24, g24 = sel(sim, valid, cosine, 24, "stratified", bands)
+    assert all(torch.equal(i12[0, q][g12[0, q]], i24[0, q][:int(g12[0, q].sum())]) for q in range(Q))      # K12 selection = prefix of K24
+    # no candidate at all -> nothing selected, no NaN; radius test applied
+    idx0, good0 = sel(sim, valid, 1.5, 12, "nearest"); assert not good0.any()
+    with pytest.raises(ValueError):
+        sel(sim, valid, cosine, 12, "stratified", None)
+    with pytest.raises(ValueError):
+        sel(sim, valid, cosine, 12, "bogus")
+
+
+def test_selected_neighbours_are_valid_unique_and_mode_independent():
+    br = {"aircraft": {"in_features": 18, "numeric_dims": (12, 13, 14, 15, 16, 17), "wind_mask_dims": (12, 13), "radius_km": 1000., "max_tokens": 5},
+          "drifter": {"in_features": 16, "numeric_dims": (8, 9, 10, 11, 12, 13, 14, 15), "wind_mask_dims": (8, 9, 14, 15), "radius_km": 1000., "max_tokens": 3,
+                      "selection": "stratified", "band_edges": (300., 500., 700., 850.)}}
+    m = _tiny_model(br); bg, obs, hist, src = _fake_batch()
+    g = torch.Generator().manual_seed(5); R = 300
+    feat = torch.randn(1, R, 16, generator=g); feat[..., 0] = torch.linspace(-1.5, 1.5, R)[None]           # log2(p/500) spread -> all 5 bands
+    feat[:, :, 8:] = 0.; feat[:, :, 4] = 1.0
+    loc = torch.stack((torch.rand(1, R, generator=g) * 140 - 70, torch.rand(1, R, generator=g) * 360, torch.zeros(1, R)), -1)
+    src2 = {"drifter": {"features": feat, "mask": torch.ones(1, R, dtype=torch.bool), "locations": loc}}
+    idx, good = m.selected_neighbours("drifter", src2)
+    assert idx.shape == (1, 121 * 240, 3) and good.shape == idx.shape
+    gi = idx[0][good[0]]; assert (gi >= 0).all() and (gi < R).all()
+    per_q = [r[gg].tolist() for r, gg in zip(idx[0], good[0])]
+    assert all(len(set(r)) == len(r) for r in per_q) and good.any()
+    fp = feat.clone(); fp[..., 8:] += 1.0                                                                   # perturb the numeric (Meta-masked) dims only
+    pert = {"drifter": {**src2["drifter"], "features": fp}}
+    idx2, good2 = m.selected_neighbours("drifter", pert); assert torch.equal(idx, idx2) and torch.equal(good, good2)   # selection reads locations, mask and the pressure coordinate only
+    # the stratified branch in a full forward gives finite output and uses the same selection as the audit helper
+    m.eval()
+    with torch.inference_mode():
+        out = m(bg, obs, hist, sources=src2, source_modes={"aircraft": "off", "drifter": "full"})["analysis"]; assert torch.isfinite(out).all()
+    assert m.source_branches["drifter"].bands(feat, src2["drifter"]["mask"]).min() >= 0 and m.source_branches["drifter"].bands(feat, src2["drifter"]["mask"]).max() == 4
+
+
+def test_read_range_files_and_cache_signature_change():
+    from offgrid_da.obs_sources.common import read_range_files, source_signature
+    from offgrid_da.obs_sources import aircraft as AC
+    v = pd.Timestamp("2021-01-15T00:00")
+    assert read_range_files("aircar", v) == ["gdas.20210114.t18z.aircar.bufr_d.nr", "gdas.20210115.t00z.aircar.bufr_d.nr", "gdas.20210115.t06z.aircar.bufr_d.nr"]
+    assert read_range_files("sfcshp", pd.Timestamp("2020-12-31T18:00"))[0] == "gdas.20201231.t12z.sfcshp.bufr_d.nr" and read_range_files("sfcshp", pd.Timestamp("2020-12-31T18:00"))[2] == "gdas.20210101.t00z.sfcshp.bufr_d.nr"
+    assert len(source_signature("aircraft", AC.DEFAULT_PARAMS)) == 64
+    # the production build reads t-6h, t, t+6h rows: a report that lives only in the t-6h file and is inside the window is kept
+    t = PILOT; rows = _aircar_rows(t); rows["file"] = "gdas.20210114.t18z.aircar.bufr_d.nr"       # same-name file absent, adjacent file present
+    block, f = AC.build_cycle(t, rows)
+    assert f["status"] == "ok" and f["n_raw"] == 9 and "gdas.20210114.t18z.aircar.bufr_d.nr" in f["files"] and f["rows_by_file"]["gdas.20210114.t18z.aircar.bufr_d.nr"] == 9
+    rows2 = _aircar_rows(t); rows2["file"] = "gdas.20210115.t12z.aircar.bufr_d.nr"              # a file outside the read range is ignored
+    _, f2 = AC.build_cycle(t, rows2); assert f2["status"] == "archive_missing" and f2["n_raw"] == 0

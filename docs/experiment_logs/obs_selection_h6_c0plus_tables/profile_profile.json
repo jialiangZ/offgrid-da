@@ -1,0 +1,24 @@
+{
+  "generated": "2026-12-18T03:09:51",
+  "git_head": "c8f69b1c6cf2fc9ad8cba5e8de8e6d5fe4e85f71",
+  "device": "NVIDIA RTX PRO 6000 Blackwell Workstation Edition",
+  "gpu": 2,
+  "warmup": 2,
+  "measured_steps": 10,
+  "cache_signatures": {
+    "aircraft": "f5c9ecdd1810e4ecf4adbc4370bda588e37d72e5341ec98e588b7d245ccd96cb",
+    "drifter": "bdafd6c52944a11a2f67cab2e79534af9a87650fb5d0bf378d536264f7aaeb53"
+  },
+  "cycles": {
+    "dense": "2020-01-05T00:00:00",
+    "sparse": "2020-01-25T12:00:00"
+  },
+  "configs": [
+    "A_K12",
+    "D_K12",
+    "AD_K12_K12",
+    "AD_K48_K24",
+    "AD_K48_K12"
+  ],
+  "rule": "candidate replaces K12 only if step time <= +15% and peak memory <= +20% vs its single-source K12 (joint: vs AD_K12_K12); then the audit's information criteria decide"
+}

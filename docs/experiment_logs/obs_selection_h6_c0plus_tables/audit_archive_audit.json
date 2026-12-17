@@ -1,0 +1,379 @@
+{
+  "generated": "2026-12-18T02:09:44",
+  "git_head": "c8f69b1c6cf2fc9ad8cba5e8de8e6d5fe4e85f71",
+  "aircar_missing_by_year": {
+    "2018": 6,
+    "2020": 15,
+    "2021": 32,
+    "2022": 121
+  },
+  "aircar_2022_00Z_missing_of_365": 31,
+  "aircar_2022_00Z_missing_dates": [
+    "2022-03-22T00:00:00",
+    "2022-04-01T00:00:00",
+    "2022-04-02T00:00:00",
+    "2022-04-03T00:00:00",
+    "2022-04-04T00:00:00",
+    "2022-04-05T00:00:00",
+    "2022-04-06T00:00:00",
+    "2022-04-07T00:00:00",
+    "2022-04-08T00:00:00",
+    "2022-04-09T00:00:00",
+    "2022-04-10T00:00:00",
+    "2022-04-11T00:00:00",
+    "2022-04-12T00:00:00",
+    "2022-04-13T00:00:00",
+    "2022-04-14T00:00:00",
+    "2022-04-15T00:00:00",
+    "2022-04-16T00:00:00",
+    "2022-04-17T00:00:00",
+    "2022-04-18T00:00:00",
+    "2022-04-19T00:00:00",
+    "2022-04-20T00:00:00",
+    "2022-04-21T00:00:00",
+    "2022-04-22T00:00:00",
+    "2022-04-23T00:00:00",
+    "2022-04-24T00:00:00",
+    "2022-04-25T00:00:00",
+    "2022-04-26T00:00:00",
+    "2022-04-27T00:00:00",
+    "2022-04-28T00:00:00",
+    "2022-04-29T00:00:00",
+    "2022-04-30T00:00:00"
+  ],
+  "aircar_2021_missing_cycles": [
+    "2021-07-25T00:00:00",
+    "2021-07-25T06:00:00",
+    "2021-07-25T12:00:00",
+    "2021-07-25T18:00:00",
+    "2021-07-26T00:00:00",
+    "2021-07-26T06:00:00",
+    "2021-07-26T12:00:00",
+    "2021-07-26T18:00:00",
+    "2021-08-25T00:00:00",
+    "2021-08-25T06:00:00",
+    "2021-08-25T12:00:00",
+    "2021-08-25T18:00:00",
+    "2021-08-26T00:00:00",
+    "2021-08-26T06:00:00",
+    "2021-08-26T12:00:00",
+    "2021-08-26T18:00:00",
+    "2021-09-25T00:00:00",
+    "2021-09-25T06:00:00",
+    "2021-09-25T12:00:00",
+    "2021-09-25T18:00:00",
+    "2021-09-26T00:00:00",
+    "2021-09-26T06:00:00",
+    "2021-09-26T12:00:00",
+    "2021-09-26T18:00:00",
+    "2021-10-25T00:00:00",
+    "2021-10-25T06:00:00",
+    "2021-10-25T12:00:00",
+    "2021-10-25T18:00:00",
+    "2021-10-26T00:00:00",
+    "2021-10-26T06:00:00",
+    "2021-10-26T12:00:00",
+    "2021-10-26T18:00:00"
+  ],
+  "aircar_gaps_by_month": [
+    [
+      2018,
+      8,
+      2
+    ],
+    [
+      2018,
+      11,
+      1
+    ],
+    [
+      2018,
+      12,
+      3
+    ],
+    [
+      2020,
+      3,
+      4
+    ],
+    [
+      2020,
+      4,
+      3
+    ],
+    [
+      2020,
+      5,
+      7
+    ],
+    [
+      2020,
+      6,
+      1
+    ],
+    [
+      2021,
+      7,
+      8
+    ],
+    [
+      2021,
+      8,
+      8
+    ],
+    [
+      2021,
+      9,
+      8
+    ],
+    [
+      2021,
+      10,
+      8
+    ],
+    [
+      2022,
+      3,
+      1
+    ],
+    [
+      2022,
+      4,
+      120
+    ]
+  ],
+  "aircar_missing_with_any_adjacent_object": 27,
+  "aircar_missing_with_both_adjacent_objects": 7,
+  "decoded_files_checked": {
+    "total": 281,
+    "zero_report_files": 0,
+    "decode_failures_recorded": 0,
+    "sources": "round-1 + B2 decode manifests (aircar 112, aircft 112, adpupa/sfcshp/adpsfc/ascatw 57)"
+  },
+  "sfcshp": "B2 listing 2018–2022: 7,304 cycle files = all expected cycles (0 missing)",
+  "monthly": [
+    {
+      "set": "2021 all phases (validation set)",
+      "year": 2021,
+      "month": 1,
+      "expected_cycles": 124,
+      "missing": 0,
+      "missing_rate": 0.0,
+      "pending_gt5pct": false
+    },
+    {
+      "set": "2021 all phases (validation set)",
+      "year": 2021,
+      "month": 2,
+      "expected_cycles": 112,
+      "missing": 0,
+      "missing_rate": 0.0,
+      "pending_gt5pct": false
+    },
+    {
+      "set": "2021 all phases (validation set)",
+      "year": 2021,
+      "month": 3,
+      "expected_cycles": 124,
+      "missing": 0,
+      "missing_rate": 0.0,
+      "pending_gt5pct": false
+    },
+    {
+      "set": "2021 all phases (validation set)",
+      "year": 2021,
+      "month": 4,
+      "expected_cycles": 120,
+      "missing": 0,
+      "missing_rate": 0.0,
+      "pending_gt5pct": false
+    },
+    {
+      "set": "2021 all phases (validation set)",
+      "year": 2021,
+      "month": 5,
+      "expected_cycles": 124,
+      "missing": 0,
+      "missing_rate": 0.0,
+      "pending_gt5pct": false
+    },
+    {
+      "set": "2021 all phases (validation set)",
+      "year": 2021,
+      "month": 6,
+      "expected_cycles": 120,
+      "missing": 0,
+      "missing_rate": 0.0,
+      "pending_gt5pct": false
+    },
+    {
+      "set": "2021 all phases (validation set)",
+      "year": 2021,
+      "month": 7,
+      "expected_cycles": 124,
+      "missing": 8,
+      "missing_rate": 0.06451612903225806,
+      "pending_gt5pct": true
+    },
+    {
+      "set": "2021 all phases (validation set)",
+      "year": 2021,
+      "month": 8,
+      "expected_cycles": 124,
+      "missing": 8,
+      "missing_rate": 0.06451612903225806,
+      "pending_gt5pct": true
+    },
+    {
+      "set": "2021 all phases (validation set)",
+      "year": 2021,
+      "month": 9,
+      "expected_cycles": 120,
+      "missing": 8,
+      "missing_rate": 0.06666666666666667,
+      "pending_gt5pct": true
+    },
+    {
+      "set": "2021 all phases (validation set)",
+      "year": 2021,
+      "month": 10,
+      "expected_cycles": 124,
+      "missing": 8,
+      "missing_rate": 0.06451612903225806,
+      "pending_gt5pct": true
+    },
+    {
+      "set": "2021 all phases (validation set)",
+      "year": 2021,
+      "month": 11,
+      "expected_cycles": 120,
+      "missing": 0,
+      "missing_rate": 0.0,
+      "pending_gt5pct": false
+    },
+    {
+      "set": "2021 all phases (validation set)",
+      "year": 2021,
+      "month": 12,
+      "expected_cycles": 124,
+      "missing": 0,
+      "missing_rate": 0.0,
+      "pending_gt5pct": false
+    },
+    {
+      "set": "2022 00Z (locked re-evaluation set)",
+      "year": 2022,
+      "month": 1,
+      "expected_cycles": 31,
+      "missing": 0,
+      "missing_rate": 0.0,
+      "pending_gt5pct": false
+    },
+    {
+      "set": "2022 00Z (locked re-evaluation set)",
+      "year": 2022,
+      "month": 2,
+      "expected_cycles": 28,
+      "missing": 0,
+      "missing_rate": 0.0,
+      "pending_gt5pct": false
+    },
+    {
+      "set": "2022 00Z (locked re-evaluation set)",
+      "year": 2022,
+      "month": 3,
+      "expected_cycles": 31,
+      "missing": 1,
+      "missing_rate": 0.03225806451612903,
+      "pending_gt5pct": false
+    },
+    {
+      "set": "2022 00Z (locked re-evaluation set)",
+      "year": 2022,
+      "month": 4,
+      "expected_cycles": 30,
+      "missing": 30,
+      "missing_rate": 1.0,
+      "pending_gt5pct": true
+    },
+    {
+      "set": "2022 00Z (locked re-evaluation set)",
+      "year": 2022,
+      "month": 5,
+      "expected_cycles": 31,
+      "missing": 0,
+      "missing_rate": 0.0,
+      "pending_gt5pct": false
+    },
+    {
+      "set": "2022 00Z (locked re-evaluation set)",
+      "year": 2022,
+      "month": 6,
+      "expected_cycles": 30,
+      "missing": 0,
+      "missing_rate": 0.0,
+      "pending_gt5pct": false
+    },
+    {
+      "set": "2022 00Z (locked re-evaluation set)",
+      "year": 2022,
+      "month": 7,
+      "expected_cycles": 31,
+      "missing": 0,
+      "missing_rate": 0.0,
+      "pending_gt5pct": false
+    },
+    {
+      "set": "2022 00Z (locked re-evaluation set)",
+      "year": 2022,
+      "month": 8,
+      "expected_cycles": 31,
+      "missing": 0,
+      "missing_rate": 0.0,
+      "pending_gt5pct": false
+    },
+    {
+      "set": "2022 00Z (locked re-evaluation set)",
+      "year": 2022,
+      "month": 9,
+      "expected_cycles": 30,
+      "missing": 0,
+      "missing_rate": 0.0,
+      "pending_gt5pct": false
+    },
+    {
+      "set": "2022 00Z (locked re-evaluation set)",
+      "year": 2022,
+      "month": 10,
+      "expected_cycles": 31,
+      "missing": 0,
+      "missing_rate": 0.0,
+      "pending_gt5pct": false
+    },
+    {
+      "set": "2022 00Z (locked re-evaluation set)",
+      "year": 2022,
+      "month": 11,
+      "expected_cycles": 30,
+      "missing": 0,
+      "missing_rate": 0.0,
+      "pending_gt5pct": false
+    },
+    {
+      "set": "2022 00Z (locked re-evaluation set)",
+      "year": 2022,
+      "month": 12,
+      "expected_cycles": 31,
+      "missing": 0,
+      "missing_rate": 0.0,
+      "pending_gt5pct": false
+    }
+  ],
+  "categories": {
+    "object_missing_listing": "object absent from the NNJA listing (fact, per cycle)",
+    "decode_failed": "0 in all decoded files",
+    "legit_empty_file": "0 (no decoded file with 0 reports; smallest aircar file 86 KB, 2018-08-12 t06, not decoded)",
+    "partial_coverage": "window coverage of same-name vs adjacent files: see window_audit.csv",
+    "recovered_or_missing_after_adjacent": "content check of adjacent objects on a downloaded sample: see window_audit.csv (missing_cycles_recovery)"
+  }
+}

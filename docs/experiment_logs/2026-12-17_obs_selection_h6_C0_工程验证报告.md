@@ -13,6 +13,8 @@
 | 证据路径 | `outputs/obs_selection_h6/c0/`（git 忽略）：`cache/{aircraft,drifter}/<sig>/*.pt + manifest.json`、`configs/`（18 份臂配置 + `cycle_indices.json`）、`runs/{a_full,d_full,ad_full}/seed42/`（`best.pt`/`last.pt`/`result.json`/`validation.jsonl`/`training.jsonl`）、`runs/ad_full_resume/`（seed 42/43）、`runs/{a_full,d_full,ad_full}/seed43/`（并行路径补验）、`runs/*_run1` / `*_rerun` / `*_resume_run1`（确定性对照）、`smoke_results_s42.json`、`smoke_results_s43.json`、`resume_determinism.json`、`profile/resource_table.{csv,json}`、`coverage_2020.csv`、`neighbours_2020{,_r300_k12,_r500_k12}.csv`、`evaluation/per_cycle_2020_*.jsonl + summary_2020_*.json`、`tables.md`、`logs/`。小表副本（41 份）提交于 [`obs_selection_h6_c0_tables/`](obs_selection_h6_c0_tables/)。代码 §13 |
 | 结论 | §1；未验证项 §12 |
 
+> **勘误（2026-12-18，C0+ 复核，原文不改写）**：① 小表副本 `obs_selection_h6_c0_tables/summary_2020_*.json` 中的 `global_uv250_ms*`、`acars_cov_uv250_ms*`、`oceanproxy_uv10_ms*` 列因括号错误（逐格开方后再求和）**不是 RMSE，作废**；正式评估器 `scripts/eval_h6_sources.py` 与正确数值见 C0+ 审计报告。② C0 缓存只读**同名文件**，漏掉每个窗口 3–6 h 时段的合规报（同名文件只覆盖 obs ≈ t−3h15 … t；t−6h 文件提供其余部分）：2020 设计周期 token 中位 A 11,907 → 19,304、D 2,136 → 4,179；生产读取范围已改为 t−6h 与 t 同名两文件，缓存签名随之更新（C0+ 报告 §2）。本文 §3–§7 的漏斗、邻居与资源数字均基于旧缓存，只作历史记录。
+
 ---
 
 ## 1. 一句话

@@ -21,9 +21,14 @@ from torch import nn
 
 
 class SourceBranch(nn.Module):
-    def __init__(self, dim: int, heads: int, in_features: int, numeric_dims, wind_mask_dims, radius_km: float = 1000.0, max_tokens: int = 12):
+    def __init__(self, dim: int, heads: int, in_features: int, numeric_dims, wind_mask_dims, radius_km: float = 1000.0, max_tokens: int = 12,
+                 selection: str = "nearest", band_edges=None):
         super().__init__()
+        if selection not in ("nearest", "stratified"):
+            raise ValueError(f"unknown neighbour selection {selection!r}")
         self.in_features = int(in_features); self.radius_km = float(radius_km); self.max_tokens = int(max_tokens)
+        self.selection = selection                                   # "nearest": k nearest in-radius tokens; "stratified": round-robin over pressure bands
+        self.band_edges = tuple(float(e) for e in band_edges) if band_edges else None   # e.g. ACARS (300, 500, 700, 850) hPa -> 5 bands
         self.register_buffer("numeric_mask", torch.zeros(self.in_features, dtype=torch.bool), persistent=False)
         self.register_buffer("wind_mask", torch.zeros(self.in_features, dtype=torch.bool), persistent=False)
         self.numeric_mask[list(numeric_dims)] = True
@@ -31,6 +36,17 @@ class SourceBranch(nn.Module):
         self.proj = nn.Sequential(nn.LayerNorm(self.in_features), nn.Linear(self.in_features, dim), nn.GELU(), nn.Linear(dim, dim))
         self.attention = nn.MultiheadAttention(dim, heads, batch_first=True)
         self.norm = nn.LayerNorm(dim)
+
+    def bands(self, features: torch.Tensor, mask: torch.Tensor) -> torch.Tensor:
+        """Pressure band index per token [B, R] (0..len(band_edges); -1 = invalid) from feature 0 (log2 p / 500 hPa); needs ``band_edges``.
+        Used only by the stratified selection; it reads metadata (the pressure coordinate), never a masked measurement."""
+        if self.band_edges is None:
+            return torch.full(mask.shape, 0 if False else -1, dtype=torch.long, device=features.device)
+        p = torch.exp2(features[..., 0]) * 500.0
+        band = torch.zeros_like(p, dtype=torch.long)
+        for i, e in enumerate(self.band_edges):
+            band = band + (p >= e).long()
+        return band.masked_fill(~mask, -1)
 
     def apply_mode(self, features: torch.Tensor, mode: str) -> torch.Tensor:
         if mode == "full":

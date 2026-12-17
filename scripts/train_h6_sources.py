@@ -88,11 +88,35 @@ def source_checks(model, batch, device, modes):
             pert = {**sources[s], "features": f}
             sp = {**sources, s: pert}
             checks[f"{s}_value_sensitivity"] = float((hlib.forward(model, x, obs, hist, sp, modes) - base).abs().max())
-            if checks[f"{s}_value_sensitivity"] == 0.0:
-                raise ValueError(f"{s}: the analysis is insensitive to a +1 perturbation of the measurement dims after training")
+            if modes[s] == "full":
+                if checks[f"{s}_value_sensitivity"] == 0.0:
+                    raise ValueError(f"{s}: the analysis is insensitive to a +1 perturbation of the measurement dims after training")
+            elif modes[s] == "meta":                                              # Meta arm: the measurement dims must be invisible (bitwise)
+                if checks[f"{s}_value_sensitivity"] != 0.0:
+                    raise ValueError(f"{s}: Meta mode reads the measurement dims")
             meta = {**modes, s: "meta"}
             meta_ref = hlib.forward(model, x, obs, hist, sources, meta)
             checks[f"{s}_meta_insensitive_to_perturbed_values"] = bool(torch.equal(hlib.forward(model, x, obs, hist, sp, meta), meta_ref))
+            # A-Wind / D-Wind: the wind-masked dims (T and its innovation; D also MSLP) are invisible in mode 'wind', the wind dims still act
+            if s == "aircraft":
+                wm = list(hlib.WIND_MASK_DIMS[s]); f2 = sources[s]["features"].clone(); sub2 = f2[valid].clone(); sub2[:, wm] += 1.0; f2[valid] = sub2
+                wind_mode = {**modes, s: "wind"}; wind_ref = hlib.forward(model, x, obs, hist, sources, wind_mode)
+                checks[f"{s}_wind_mode_insensitive_to_perturbed_T"] = bool(torch.equal(hlib.forward(model, x, obs, hist, {**sources, s: {**sources[s], "features": f2}}, wind_mode), wind_ref))
+                sub3 = sources[s]["features"][valid].clone(); sub3[:, [14, 15, 16, 17]] += 1.0; f3 = sources[s]["features"].clone(); f3[valid] = sub3
+                checks[f"{s}_wind_mode_responds_to_wind"] = float((hlib.forward(model, x, obs, hist, {**sources, s: {**sources[s], "features": f3}}, wind_mode) - wind_ref).abs().max())
+                if not checks[f"{s}_wind_mode_insensitive_to_perturbed_T"]:
+                    raise ValueError("aircraft: wind mode reads the temperature dims")
+                if checks[f"{s}_wind_mode_responds_to_wind"] == 0.0:
+                    raise ValueError("aircraft: wind mode does not respond to the wind dims after training")
+            # neighbour identity (Meta vs Full vs perturbed values): the selection reads only locations/mask, so it must be bitwise identical
+            idx0, good0 = model.selected_neighbours(s, sources); idx1, good1 = model.selected_neighbours(s, sp)
+            checks[f"{s}_neighbour_ids_identical_under_perturbed_values"] = bool(torch.equal(idx0, idx1) and torch.equal(good0, good1))
+            tokmask = sources[s]["mask"][0]; g = good0[0]; sel = idx0[0][g]
+            checks[f"{s}_neighbours_valid_tokens"] = bool(tokmask[sel].all()) if sel.numel() else True
+            per_q = [r[gi].tolist() for r, gi in zip(idx0[0], g)]
+            checks[f"{s}_neighbours_unique_per_query"] = all(len(set(r)) == len(r) for r in per_q)
+            checks[f"{s}_active_cells_fraction"] = float(g.any(-1).float().mean())
+            checks[f"{s}_selected_per_active_cell_mean"] = float(g.sum() / max(1, g.any(-1).sum()))
             empty = {**sources, s: {k: v[:, :0] for k, v in sources[s].items()}}
             checks[f"{s}_empty_equals_off"] = bool(torch.equal(hlib.forward(model, x, obs, hist, empty, modes), without))
     return checks

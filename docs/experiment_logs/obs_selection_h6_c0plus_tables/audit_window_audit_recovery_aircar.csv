@@ -1,0 +1,6 @@
+source,missing_cycle,adjacent_files_available,n_raw,n_strict,n_tokens_recovered,n_platforms,slots,category
+aircar,2022-03-22T00:00:00,"['gdas.20220321.t18z.aircar.bufr_d.nr', 'gdas.20220322.t06z.aircar.bufr_d.nr']",127803,0,0,0,"[0, 0, 0, 0, 0, 0]",missing_after_adjacent
+aircar,2022-04-01T00:00:00,['gdas.20220331.t18z.aircar.bufr_d.nr'],137096,68265,26180,2493,"[0, 0, 1653, 6700, 8522, 9305]",recovered_partially_from_adjacent
+aircar,2022-04-30T18:00:00,['gdas.20220501.t00z.aircar.bufr_d.nr'],107724,0,0,0,"[0, 0, 0, 0, 0, 0]",missing_after_adjacent
+aircar,2021-07-25T00:00:00,['gdas.20210724.t18z.aircar.bufr_d.nr'],119556,60429,23121,2238,"[0, 0, 1320, 5997, 7576, 8228]",recovered_partially_from_adjacent
+aircar,2021-07-26T18:00:00,['gdas.20210727.t00z.aircar.bufr_d.nr'],133544,0,0,0,"[0, 0, 0, 0, 0, 0]",missing_after_adjacent

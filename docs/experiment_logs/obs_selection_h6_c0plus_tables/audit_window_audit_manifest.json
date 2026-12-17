@@ -1,0 +1,47 @@
+{
+  "generated": "2026-12-18T03:29:11",
+  "git_head": "c8f69b1c6cf2fc9ad8cba5e8de8e6d5fe4e85f71",
+  "cycles": {
+    "aircar": [
+      "2021-01-15T00:00:00",
+      "2021-01-15T06:00:00",
+      "2021-01-15T12:00:00",
+      "2021-01-15T18:00:00",
+      "2020-01-05T00:00:00",
+      "2020-01-15T06:00:00",
+      "2020-01-25T12:00:00",
+      "2020-02-25T18:00:00"
+    ],
+    "sfcshp": [
+      "2021-01-15T00:00:00",
+      "2020-01-05T00:00:00",
+      "2020-01-15T06:00:00",
+      "2020-01-25T12:00:00",
+      "2020-02-25T18:00:00"
+    ]
+  },
+  "recovery_cycles": {
+    "aircar": [
+      "2022-03-22T00:00:00",
+      "2022-04-01T00:00:00",
+      "2022-04-30T18:00:00",
+      "2021-07-25T00:00:00",
+      "2021-07-26T18:00:00"
+    ],
+    "sfcshp": []
+  },
+  "read_range_files": {
+    "aircar": [
+      "gdas.20210114.t18z.aircar.bufr_d.nr",
+      "gdas.20210115.t00z.aircar.bufr_d.nr",
+      "gdas.20210115.t06z.aircar.bufr_d.nr"
+    ],
+    "sfcshp": [
+      "gdas.20210114.t18z.sfcshp.bufr_d.nr",
+      "gdas.20210115.t00z.sfcshp.bufr_d.nr",
+      "gdas.20210115.t06z.sfcshp.bufr_d.nr"
+    ]
+  },
+  "innovation_background_time": "AIFS background valid at t (background_<t>.npz) is compared with every report in (t-6h, t]; the difference is asynchronous for reports older than t (age distribution reported); no time interpolation",
+  "ledger_used_MiB": 551.4
+}

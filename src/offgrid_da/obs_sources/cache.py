@@ -21,11 +21,14 @@ import pandas as pd
 from .common import (C0_DIR, CACHE_ROOT, SOURCES, LAYOUTS, NUMERIC_DIMS, WIND_MASK_DIMS, source_signature, cache_path, empty_token_block, sha256_files, WINDOW_H)
 from ..obs_selection.common import OUT as SELECTION_OUT, atomic_json, timestamp, git_head
 from ..obs_selection.b2 import B2_DIR, validation_dates
+from ..obs_selection.c0plus import DECODED as C0PLUS_DECODED
 
 DECODED_B2 = B2_DIR / "decoded"
 DECODED_R1 = SELECTION_OUT / "decoded"
-ACARS_PARQUETS = [DECODED_B2 / "aircar_b2val_reports.parquet", DECODED_B2 / "aircar_b2fit_reports.parquet", DECODED_B2 / "aircar_d15_reports.parquet", DECODED_R1 / "aircar_d15_reports.parquet"]
-DRIFTER_PARQUETS = [DECODED_B2 / "sfcshp_b2_reports.parquet", DECODED_B2 / "S1_sfcshp_d15_reports.parquet", DECODED_R1 / "S1_sfcshp_d15_reports.parquet"]
+# decoded NNJA rows available locally: round-1 + B2 (same-name files of the design cycles) + C0+ adjacent files (t−6h of every 2020 design
+# cycle, 2021-01-14/16 boundaries, recovery sample).  All inputs are recorded in the cache signature (``params.decoded_inputs``).
+ACARS_PARQUETS = [DECODED_B2 / "aircar_b2val_reports.parquet", DECODED_B2 / "aircar_b2fit_reports.parquet", DECODED_B2 / "aircar_d15_reports.parquet", DECODED_R1 / "aircar_d15_reports.parquet"] + sorted(C0PLUS_DECODED.glob("aircar_*_reports.parquet"))
+DRIFTER_PARQUETS = [DECODED_B2 / "sfcshp_b2_reports.parquet", DECODED_B2 / "S1_sfcshp_d15_reports.parquet", DECODED_R1 / "S1_sfcshp_d15_reports.parquet"] + sorted(C0PLUS_DECODED.glob("sfcshp_*_reports.parquet"))
 
 PARAMS = {"aircraft": None, "drifter": None}   # None -> DEFAULT_PARAMS of the source module (resolved at build time)
 
@@ -70,10 +73,18 @@ def _ledger_sha():
     return out
 
 
+def resolved_params(source: str, params: dict | None = None) -> dict:
+    """Default parameters of the source + the list of decoded input files present locally (so the cache signature is tied to its inputs)."""
+    from . import aircraft, drifter
+    mod = aircraft if source == "aircraft" else drifter
+    paths = ACARS_PARQUETS if source == "aircraft" else DRIFTER_PARQUETS
+    return {**getattr(mod, "DEFAULT_PARAMS"), **(params or {}), "decoded_inputs": [p.name for p in paths if p.exists()]}
+
+
 def build(source: str, cycles=None, params: dict | None = None, workers: int = 1) -> dict:
     from . import aircraft, drifter
     mod = aircraft if source == "aircraft" else drifter
-    params = {**getattr(mod, "DEFAULT_PARAMS"), **(params or {})}
+    params = resolved_params(source, params)
     sig = source_signature(source, params)
     paths = ACARS_PARQUETS if source == "aircraft" else DRIFTER_PARQUETS
     frames = [pd.read_parquet(p) for p in paths if p.exists()]

@@ -198,12 +198,14 @@ def cmd_eval(a):
                 IU500, IV500 = CHANNELS.index("u_component_of_wind@500hPa"), CHANNELS.index("v_component_of_wind@500hPa"); IU850, IV850 = CHANNELS.index("u_component_of_wind@850hPa"), CHANNELS.index("v_component_of_wind@850hPa")
                 IT250 = CHANNELS.index("temperature@250hPa")
                 IU10, IV10, IT2M, IMSLP = CHANNELS.index("10m_u_component_of_wind"), CHANNELS.index("10m_v_component_of_wind"), CHANNELS.index("2m_temperature"), CHANNELS.index("mean_sea_level_pressure")
-                def uv_rmse(iu, iv, mask):                                                                                  # physical m/s: normalised difference × std
+                def uv_rmse(iu, iv, mask):                                                                                  # physical m/s vector RMSE = sqrt(sum((du*su)^2+(dv*sv)^2)*w / (2*sum w))
                     su = float(stats["physical_std"][iu]); sv = float(stats["physical_std"][iv]); ww = w * mask.double()
-                    return float(T.sqrt((((pred.double()[0, iu] - y.double()[0, iu]) * su) ** 2 + ((pred.double()[0, iv] - y.double()[0, iv]) * sv) ** 2) * ww).sum() / (2 * ww.sum()))
-                def uv_rmse_bg(iu, iv, mask):
+                    du = (pred.double()[0, iu] - y.double()[0, iu]) * su; dv = (pred.double()[0, iv] - y.double()[0, iv]) * sv
+                    return float(T.sqrt(((du ** 2 + dv ** 2) * ww).sum() / (2 * ww.sum())))
+                def uv_rmse_bg(iu, iv, mask):                                                                                # (C0+ erratum: the C0 version applied sqrt element-wise before summing)
                     su = float(stats["physical_std"][iu]); sv = float(stats["physical_std"][iv]); ww = w * mask.double()
-                    return float(T.sqrt((((x.double()[0, iu] - y.double()[0, iu]) * su) ** 2 + ((x.double()[0, iv] - y.double()[0, iv]) * sv) ** 2) * ww).sum() / (2 * ww.sum()))
+                    du = (x.double()[0, iu] - y.double()[0, iu]) * su; dv = (x.double()[0, iv] - y.double()[0, iv]) * sv
+                    return float(T.sqrt(((du ** 2 + dv ** 2) * ww).sum() / (2 * ww.sum())))
                 def ch_rmse(ic, mask):
                     ww = w * mask.double(); return float(T.sqrt(((pred.double()[0, ic] - y.double()[0, ic]) ** 2 * ww).sum() / ww.sum())) * float(stats["physical_std"][ic])
                 def ch_rmse_bg(ic, mask):

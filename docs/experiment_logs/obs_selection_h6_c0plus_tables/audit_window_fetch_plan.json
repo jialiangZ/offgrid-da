@@ -1,0 +1,382 @@
+{
+  "generated": "2026-12-18T02:20:01",
+  "fetched": [
+    {
+      "stream": "aircar",
+      "file": "gdas.20200425.t00z.aircar.bufr_d.nr",
+      "note": "t-6h file of design cycle 2020-04-25T06:00:00"
+    },
+    {
+      "stream": "aircar",
+      "file": "gdas.20200504.t18z.aircar.bufr_d.nr",
+      "note": "t-6h file of design cycle 2020-05-05T00:00:00"
+    },
+    {
+      "stream": "aircar",
+      "file": "gdas.20200525.t06z.aircar.bufr_d.nr",
+      "note": "t-6h file of design cycle 2020-05-25T12:00:00"
+    },
+    {
+      "stream": "aircar",
+      "file": "gdas.20200605.t00z.aircar.bufr_d.nr",
+      "note": "t-6h file of design cycle 2020-06-05T06:00:00"
+    },
+    {
+      "stream": "aircar",
+      "file": "gdas.20200615.t06z.aircar.bufr_d.nr",
+      "note": "t-6h file of design cycle 2020-06-15T12:00:00"
+    },
+    {
+      "stream": "aircar",
+      "file": "gdas.20200625.t12z.aircar.bufr_d.nr",
+      "note": "t-6h file of design cycle 2020-06-25T18:00:00"
+    },
+    {
+      "stream": "aircar",
+      "file": "gdas.20200705.t06z.aircar.bufr_d.nr",
+      "note": "t-6h file of design cycle 2020-07-05T12:00:00"
+    },
+    {
+      "stream": "aircar",
+      "file": "gdas.20200715.t12z.aircar.bufr_d.nr",
+      "note": "t-6h file of design cycle 2020-07-15T18:00:00"
+    },
+    {
+      "stream": "aircar",
+      "file": "gdas.20200724.t18z.aircar.bufr_d.nr",
+      "note": "t-6h file of design cycle 2020-07-25T00:00:00"
+    },
+    {
+      "stream": "aircar",
+      "file": "gdas.20200805.t12z.aircar.bufr_d.nr",
+      "note": "t-6h file of design cycle 2020-08-05T18:00:00"
+    },
+    {
+      "stream": "aircar",
+      "file": "gdas.20200814.t18z.aircar.bufr_d.nr",
+      "note": "t-6h file of design cycle 2020-08-15T00:00:00"
+    },
+    {
+      "stream": "aircar",
+      "file": "gdas.20200825.t00z.aircar.bufr_d.nr",
+      "note": "t-6h file of design cycle 2020-08-25T06:00:00"
+    },
+    {
+      "stream": "aircar",
+      "file": "gdas.20200904.t18z.aircar.bufr_d.nr",
+      "note": "t-6h file of design cycle 2020-09-05T00:00:00"
+    },
+    {
+      "stream": "aircar",
+      "file": "gdas.20200915.t00z.aircar.bufr_d.nr",
+      "note": "t-6h file of design cycle 2020-09-15T06:00:00"
+    },
+    {
+      "stream": "aircar",
+      "file": "gdas.20200925.t06z.aircar.bufr_d.nr",
+      "note": "t-6h file of design cycle 2020-09-25T12:00:00"
+    },
+    {
+      "stream": "aircar",
+      "file": "gdas.20201005.t00z.aircar.bufr_d.nr",
+      "note": "t-6h file of design cycle 2020-10-05T06:00:00"
+    },
+    {
+      "stream": "aircar",
+      "file": "gdas.20201015.t06z.aircar.bufr_d.nr",
+      "note": "t-6h file of design cycle 2020-10-15T12:00:00"
+    },
+    {
+      "stream": "aircar",
+      "file": "gdas.20201025.t12z.aircar.bufr_d.nr",
+      "note": "t-6h file of design cycle 2020-10-25T18:00:00"
+    },
+    {
+      "stream": "aircar",
+      "file": "gdas.20201105.t06z.aircar.bufr_d.nr",
+      "note": "t-6h file of design cycle 2020-11-05T12:00:00"
+    },
+    {
+      "stream": "aircar",
+      "file": "gdas.20201115.t12z.aircar.bufr_d.nr",
+      "note": "t-6h file of design cycle 2020-11-15T18:00:00"
+    },
+    {
+      "stream": "aircar",
+      "file": "gdas.20201124.t18z.aircar.bufr_d.nr",
+      "note": "t-6h file of design cycle 2020-11-25T00:00:00"
+    },
+    {
+      "stream": "aircar",
+      "file": "gdas.20201205.t12z.aircar.bufr_d.nr",
+      "note": "t-6h file of design cycle 2020-12-05T18:00:00"
+    },
+    {
+      "stream": "aircar",
+      "file": "gdas.20201214.t18z.aircar.bufr_d.nr",
+      "note": "t-6h file of design cycle 2020-12-15T00:00:00"
+    },
+    {
+      "stream": "aircar",
+      "file": "gdas.20201225.t00z.aircar.bufr_d.nr",
+      "note": "t-6h file of design cycle 2020-12-25T06:00:00"
+    },
+    {
+      "stream": "aircar",
+      "file": "gdas.20210114.t18z.aircar.bufr_d.nr",
+      "note": "adjacent of 2021-01-15T00:00:00"
+    },
+    {
+      "stream": "aircar",
+      "file": "gdas.20210116.t00z.aircar.bufr_d.nr",
+      "note": "adjacent of 2021-01-15T18:00:00"
+    },
+    {
+      "stream": "aircar",
+      "file": "gdas.20210724.t18z.aircar.bufr_d.nr",
+      "note": "recovery check for missing cycle 2021-07-25T00:00:00"
+    },
+    {
+      "stream": "aircar",
+      "file": "gdas.20210727.t00z.aircar.bufr_d.nr",
+      "note": "recovery check for missing cycle 2021-07-26T18:00:00"
+    },
+    {
+      "stream": "aircar",
+      "file": "gdas.20220321.t18z.aircar.bufr_d.nr",
+      "note": "recovery check for missing cycle 2022-03-22T00:00:00"
+    },
+    {
+      "stream": "aircar",
+      "file": "gdas.20220322.t06z.aircar.bufr_d.nr",
+      "note": "recovery check for missing cycle 2022-03-22T00:00:00"
+    },
+    {
+      "stream": "aircar",
+      "file": "gdas.20220331.t18z.aircar.bufr_d.nr",
+      "note": "recovery check for missing cycle 2022-04-01T00:00:00"
+    },
+    {
+      "stream": "aircar",
+      "file": "gdas.20220501.t00z.aircar.bufr_d.nr",
+      "note": "recovery check for missing cycle 2022-04-30T18:00:00"
+    },
+    {
+      "stream": "sfcshp",
+      "file": "gdas.20200104.t18z.sfcshp.bufr_d.nr",
+      "note": "t-6h file of design cycle 2020-01-05T00:00:00"
+    },
+    {
+      "stream": "sfcshp",
+      "file": "gdas.20200105.t06z.sfcshp.bufr_d.nr",
+      "note": "adjacent of 2020-01-05T00:00:00"
+    },
+    {
+      "stream": "sfcshp",
+      "file": "gdas.20200115.t00z.sfcshp.bufr_d.nr",
+      "note": "t-6h file of design cycle 2020-01-15T06:00:00"
+    },
+    {
+      "stream": "sfcshp",
+      "file": "gdas.20200115.t12z.sfcshp.bufr_d.nr",
+      "note": "adjacent of 2020-01-15T06:00:00"
+    },
+    {
+      "stream": "sfcshp",
+      "file": "gdas.20200125.t06z.sfcshp.bufr_d.nr",
+      "note": "t-6h file of design cycle 2020-01-25T12:00:00"
+    },
+    {
+      "stream": "sfcshp",
+      "file": "gdas.20200125.t18z.sfcshp.bufr_d.nr",
+      "note": "adjacent of 2020-01-25T12:00:00"
+    },
+    {
+      "stream": "sfcshp",
+      "file": "gdas.20200205.t00z.sfcshp.bufr_d.nr",
+      "note": "t-6h file of design cycle 2020-02-05T06:00:00"
+    },
+    {
+      "stream": "sfcshp",
+      "file": "gdas.20200215.t06z.sfcshp.bufr_d.nr",
+      "note": "t-6h file of design cycle 2020-02-15T12:00:00"
+    },
+    {
+      "stream": "sfcshp",
+      "file": "gdas.20200225.t12z.sfcshp.bufr_d.nr",
+      "note": "t-6h file of design cycle 2020-02-25T18:00:00"
+    },
+    {
+      "stream": "sfcshp",
+      "file": "gdas.20200226.t00z.sfcshp.bufr_d.nr",
+      "note": "adjacent of 2020-02-25T18:00:00"
+    },
+    {
+      "stream": "sfcshp",
+      "file": "gdas.20200305.t06z.sfcshp.bufr_d.nr",
+      "note": "t-6h file of design cycle 2020-03-05T12:00:00"
+    },
+    {
+      "stream": "sfcshp",
+      "file": "gdas.20200315.t12z.sfcshp.bufr_d.nr",
+      "note": "t-6h file of design cycle 2020-03-15T18:00:00"
+    },
+    {
+      "stream": "sfcshp",
+      "file": "gdas.20200324.t18z.sfcshp.bufr_d.nr",
+      "note": "t-6h file of design cycle 2020-03-25T00:00:00"
+    },
+    {
+      "stream": "sfcshp",
+      "file": "gdas.20200405.t12z.sfcshp.bufr_d.nr",
+      "note": "t-6h file of design cycle 2020-04-05T18:00:00"
+    },
+    {
+      "stream": "sfcshp",
+      "file": "gdas.20200414.t18z.sfcshp.bufr_d.nr",
+      "note": "t-6h file of design cycle 2020-04-15T00:00:00"
+    },
+    {
+      "stream": "sfcshp",
+      "file": "gdas.20200425.t00z.sfcshp.bufr_d.nr",
+      "note": "t-6h file of design cycle 2020-04-25T06:00:00"
+    },
+    {
+      "stream": "sfcshp",
+      "file": "gdas.20200504.t18z.sfcshp.bufr_d.nr",
+      "note": "t-6h file of design cycle 2020-05-05T00:00:00"
+    },
+    {
+      "stream": "sfcshp",
+      "file": "gdas.20200515.t00z.sfcshp.bufr_d.nr",
+      "note": "t-6h file of design cycle 2020-05-15T06:00:00"
+    },
+    {
+      "stream": "sfcshp",
+      "file": "gdas.20200525.t06z.sfcshp.bufr_d.nr",
+      "note": "t-6h file of design cycle 2020-05-25T12:00:00"
+    },
+    {
+      "stream": "sfcshp",
+      "file": "gdas.20200605.t00z.sfcshp.bufr_d.nr",
+      "note": "t-6h file of design cycle 2020-06-05T06:00:00"
+    },
+    {
+      "stream": "sfcshp",
+      "file": "gdas.20200615.t06z.sfcshp.bufr_d.nr",
+      "note": "t-6h file of design cycle 2020-06-15T12:00:00"
+    },
+    {
+      "stream": "sfcshp",
+      "file": "gdas.20200625.t12z.sfcshp.bufr_d.nr",
+      "note": "t-6h file of design cycle 2020-06-25T18:00:00"
+    },
+    {
+      "stream": "sfcshp",
+      "file": "gdas.20200705.t06z.sfcshp.bufr_d.nr",
+      "note": "t-6h file of design cycle 2020-07-05T12:00:00"
+    },
+    {
+      "stream": "sfcshp",
+      "file": "gdas.20200715.t12z.sfcshp.bufr_d.nr",
+      "note": "t-6h file of design cycle 2020-07-15T18:00:00"
+    },
+    {
+      "stream": "sfcshp",
+      "file": "gdas.20200724.t18z.sfcshp.bufr_d.nr",
+      "note": "t-6h file of design cycle 2020-07-25T00:00:00"
+    },
+    {
+      "stream": "sfcshp",
+      "file": "gdas.20200805.t12z.sfcshp.bufr_d.nr",
+      "note": "t-6h file of design cycle 2020-08-05T18:00:00"
+    },
+    {
+      "stream": "sfcshp",
+      "file": "gdas.20200814.t18z.sfcshp.bufr_d.nr",
+      "note": "t-6h file of design cycle 2020-08-15T00:00:00"
+    },
+    {
+      "stream": "sfcshp",
+      "file": "gdas.20200825.t00z.sfcshp.bufr_d.nr",
+      "note": "t-6h file of design cycle 2020-08-25T06:00:00"
+    },
+    {
+      "stream": "sfcshp",
+      "file": "gdas.20200904.t18z.sfcshp.bufr_d.nr",
+      "note": "t-6h file of design cycle 2020-09-05T00:00:00"
+    },
+    {
+      "stream": "sfcshp",
+      "file": "gdas.20200915.t00z.sfcshp.bufr_d.nr",
+      "note": "t-6h file of design cycle 2020-09-15T06:00:00"
+    },
+    {
+      "stream": "sfcshp",
+      "file": "gdas.20200925.t06z.sfcshp.bufr_d.nr",
+      "note": "t-6h file of design cycle 2020-09-25T12:00:00"
+    },
+    {
+      "stream": "sfcshp",
+      "file": "gdas.20201005.t00z.sfcshp.bufr_d.nr",
+      "note": "t-6h file of design cycle 2020-10-05T06:00:00"
+    },
+    {
+      "stream": "sfcshp",
+      "file": "gdas.20201015.t06z.sfcshp.bufr_d.nr",
+      "note": "t-6h file of design cycle 2020-10-15T12:00:00"
+    },
+    {
+      "stream": "sfcshp",
+      "file": "gdas.20201025.t12z.sfcshp.bufr_d.nr",
+      "note": "t-6h file of design cycle 2020-10-25T18:00:00"
+    },
+    {
+      "stream": "sfcshp",
+      "file": "gdas.20201105.t06z.sfcshp.bufr_d.nr",
+      "note": "t-6h file of design cycle 2020-11-05T12:00:00"
+    },
+    {
+      "stream": "sfcshp",
+      "file": "gdas.20201115.t12z.sfcshp.bufr_d.nr",
+      "note": "t-6h file of design cycle 2020-11-15T18:00:00"
+    },
+    {
+      "stream": "sfcshp",
+      "file": "gdas.20201124.t18z.sfcshp.bufr_d.nr",
+      "note": "t-6h file of design cycle 2020-11-25T00:00:00"
+    },
+    {
+      "stream": "sfcshp",
+      "file": "gdas.20201205.t12z.sfcshp.bufr_d.nr",
+      "note": "t-6h file of design cycle 2020-12-05T18:00:00"
+    },
+    {
+      "stream": "sfcshp",
+      "file": "gdas.20201214.t18z.sfcshp.bufr_d.nr",
+      "note": "t-6h file of design cycle 2020-12-15T00:00:00"
+    },
+    {
+      "stream": "sfcshp",
+      "file": "gdas.20201225.t00z.sfcshp.bufr_d.nr",
+      "note": "t-6h file of design cycle 2020-12-25T06:00:00"
+    },
+    {
+      "stream": "sfcshp",
+      "file": "gdas.20210114.t18z.sfcshp.bufr_d.nr",
+      "note": "adjacent of 2021-01-15T00:00:00"
+    },
+    {
+      "stream": "sfcshp",
+      "file": "gdas.20210115.t06z.sfcshp.bufr_d.nr",
+      "note": "adjacent of 2021-01-15T00:00:00"
+    }
+  ],
+  "absent_in_archive": [
+    {
+      "stream": "aircar",
+      "file": "gdas.20200414.t18z.aircar.bufr_d.nr",
+      "note": "t-6h file of design cycle 2020-04-15T00:00:00"
+    }
+  ]
+}

@@ -1,0 +1,60 @@
+{
+  "generated": "2026-12-18T03:06:54",
+  "note": "background npz evicted from the page cache before each run (posix_fadvise DONTNEED); METAR/source caches (NVMe) and the ERA5 reference not evicted; readers are separate processes with 4 threads",
+  "runs": [
+    {
+      "n_processes": 1,
+      "rcs": [
+        0
+      ],
+      "n_files": 48,
+      "background_MiB": 376.618558883667,
+      "wall_s": 16.51689577102661,
+      "s_per_sample_median": 0.2505950927734375,
+      "s_per_sample_p95": 0.2629301428794861,
+      "samples_per_s": 2.9061150875699053,
+      "background_MiB_per_s": 22.802018254805404
+    },
+    {
+      "n_processes": 2,
+      "rcs": [
+        0,
+        0
+      ],
+      "n_files": 48,
+      "background_MiB": 376.618558883667,
+      "wall_s": 10.166548252105713,
+      "s_per_sample_median": 0.2428206205368042,
+      "s_per_sample_p95": 0.2974717378616333,
+      "samples_per_s": 4.72136646674137,
+      "background_MiB_per_s": 37.044879888870945
+    },
+    {
+      "n_processes": 1,
+      "rcs": [
+        0
+      ],
+      "n_files": 48,
+      "background_MiB": 376.618558883667,
+      "wall_s": 15.439971446990967,
+      "s_per_sample_median": 0.228265643119812,
+      "s_per_sample_p95": 0.2688343286514282,
+      "samples_per_s": 3.1088140392484034,
+      "background_MiB_per_s": 24.392438818730113
+    },
+    {
+      "n_processes": 2,
+      "rcs": [
+        0,
+        0
+      ],
+      "n_files": 48,
+      "background_MiB": 376.618558883667,
+      "wall_s": 10.108763217926025,
+      "s_per_sample_median": 0.232627272605896,
+      "s_per_sample_p95": 0.2711134672164917,
+      "samples_per_s": 4.74835535912849,
+      "background_MiB_per_s": 37.25664067546894
+    }
+  ]
+}

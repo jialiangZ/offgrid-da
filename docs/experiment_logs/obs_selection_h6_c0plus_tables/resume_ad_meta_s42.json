@@ -1,0 +1,14 @@
+{
+  "arm": "ad_meta",
+  "rc": [
+    0,
+    0
+  ],
+  "same_final_step": true,
+  "final_step": 256,
+  "max_param_abs_diff": 1.912936568260193e-06,
+  "validation_score_resumed": 0.8698843435249595,
+  "validation_score_uninterrupted": 0.869884343568625,
+  "run_to_run_nondeterminism_baseline_max_abs_w": 4.5e-06,
+  "note": "bitwise equality is not attainable (GPU kernels); the C0 baseline for two uninterrupted identical runs is 4.4-4.5e-6"
+}

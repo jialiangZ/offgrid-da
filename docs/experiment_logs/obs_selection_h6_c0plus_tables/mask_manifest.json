@@ -1,0 +1,51 @@
+{
+  "generated": "2026-12-18T02:02:39",
+  "git_head": "c8f69b1c6cf2fc9ad8cba5e8de8e6d5fe4e85f71",
+  "source": "https://storage.googleapis.com/gcp-public-data-arco-era5/ar/1959-2022-6h-1440x721.zarr/land_sea_mask (ERA5 lsm, 0-1; single chunk, blosc lz4)",
+  "raw_chunk_sha256": "03111ffe4a9da8dd3f2bf5201dc37cd5542e8c4c55cf3b220a863a7c201f98a3",
+  "raw_bytes": 808766,
+  "output": "outputs/obs_selection_h6/c0plus/mask/era5_lsm_1p5.npz",
+  "output_sha256": "644c090f127b0b22ca7e0d2846d7e3e538a35d0128feb8ed40064e1670635131",
+  "conversion": "box7_stride6 (run_aifs_background.py convention): 7x7 box mean on the 0.25-deg grid with edge padding, stride-6 sampling -> (121, 240); lat 90 -> -90, lon 0 -> 358.5 (background grid, verified against background_20210115T00.npz)",
+  "grid_checks": {
+    "lat_first_last": [
+      90.0,
+      -90.0
+    ],
+    "lat_step": 0.25,
+    "n_lat": 721,
+    "lon_first_last": [
+      0.0,
+      359.75
+    ],
+    "lon_step": 0.25,
+    "n_lon": 1440,
+    "lsm_range": [
+      0.0,
+      1.0
+    ],
+    "lsm_binary_fraction": 0.7867400601017106,
+    "north_pole_row_lsm": 0.0,
+    "south_pole_row_lsm": 1.0,
+    "sahara_23N_10E": 1.0,
+    "central_pacific_0N_210E": 0.0,
+    "global_land_fraction_area_weighted": 0.2859307825565338
+  },
+  "area_fractions_cos_lat_weighted": {
+    "ocean_lt0.5": 0.7129450533705447,
+    "ocean_lt0.1": 0.6676493878207372,
+    "land_ge0.5": 0.2870549466294553,
+    "land_ge0.9": 0.24126325703865623
+  },
+  "cells": {
+    "ocean_lt0.5": 19210,
+    "ocean_lt0.1": 17839,
+    "total": 29040
+  },
+  "scoring_masks": {
+    "ocean_main": "land_fraction < 0.5",
+    "ocean_sensitivity": "land_fraction < 0.1",
+    "land": "land_fraction >= 0.5"
+  },
+  "usage": "scoring strata only (D main metrics: ocean T2M / MSLP); never a model input; the C0 'no METAR within 300 km' proxy is retired"
+}

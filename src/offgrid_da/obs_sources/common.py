@@ -75,6 +75,18 @@ def sha256_files(paths) -> list[str]:
     return [hashlib.sha256(Path(p).read_bytes()).hexdigest() for p in paths]
 
 
+READ_RANGE_H = (-6, 0, 6)   # NNJA conv files read for cycle t: file stamps t-6h, t, t+6h (each file spans obs times of about t-3h15 .. t+3h15)
+
+
+def read_range_files(stream: str, valid) -> list[str]:
+    """Exact NNJA object names whose obs-time span can intersect (t−6h, t]: the file named t (≈ obs t−3h15 … t+3h15) and the one named
+    t−6h (≈ t−9h15 … t+3h15); t+6h is listed for completeness (its first obs is ≈ t+2h45, never inside the window).  Verified empirically
+    on 2021-01-15 (C0+ window audit): reading only the same-name file loses every report older than ≈3 h."""
+    import pandas as pd
+    v = pd.Timestamp(valid)
+    return [f"gdas.{(v + pd.Timedelta(hours=dh)).strftime('%Y%m%d')}.t{(v + pd.Timedelta(hours=dh)).hour:02d}z.{stream}.bufr_d.nr" for dh in READ_RANGE_H]
+
+
 def source_signature(source: str, params: dict) -> str:
     srcs = [Path(__file__), Path(__file__).parent / f"{source}.py", NORMALIZATION]
     h = hashlib.sha256(json.dumps({"source": source, "window_h": WINDOW_H, "latency_min": LATENCY_MIN, "layout": LAYOUTS[source], "params": params,

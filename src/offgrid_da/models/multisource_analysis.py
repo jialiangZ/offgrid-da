@@ -54,7 +54,8 @@ class MultisourceAnalysisModel(CrossAttentionAnalysisModel):
         # additional source branches are created last (paired initialisation of base + temporal modules is unchanged)
         self.source_branches = nn.ModuleDict({name: SourceBranch(dim, heads, in_features=int(cfg["in_features"]), numeric_dims=cfg.get("numeric_dims", ()),
                                                                  wind_mask_dims=cfg.get("wind_mask_dims", ()), radius_km=float(cfg.get("radius_km", 1000.)),
-                                                                 max_tokens=int(cfg.get("max_tokens", 12))) for name, cfg in sorted((branches or {}).items())})
+                                                                 max_tokens=int(cfg.get("max_tokens", 12)), selection=cfg.get("selection", "nearest"),
+                                                                 band_edges=cfg.get("band_edges")) for name, cfg in sorted((branches or {}).items())})
 
     # ------------------------------------------------------------------------------------------
     @classmethod
@@ -63,7 +64,76 @@ class MultisourceAnalysisModel(CrossAttentionAnalysisModel):
         keys = {k: config[k] for k in ("dim", "heads", "depth", "injection", "radius_km", "max_neighbors", "query_chunk") if k in config}
         return cls(channels=config.get("channels", 82), **keys, **extra)
 
-    def _attend(self, q, tokens, mask, locations, h, w, attention, norm, radius_km, kn_max):
+    @staticmethod
+    def _select(sim, valid, cosine, k: int, selection: str = "nearest", bands=None):
+        """Neighbour selection shared by the attention path and the audits.
+
+        ``nearest``    : k highest cosine similarities, then the radius test (``good``).
+        ``stratified`` : per pressure band the k nearest (by cosine) in-radius candidates; bands ordered by their nearest candidate
+                         (nearest band first); round-robin over the non-empty bands (one candidate per band per round, nearest first)
+                         until k slots are filled; the ordering covers every in-radius candidate, so leftover slots fall to the next
+                         candidates in that order.  Ties are broken by the lower token index (stable id).  Returns idx [B, Q, k] and
+                         good [B, Q, k] (False = padding slot, never used by the attention)."""
+        r = sim.shape[-1]
+        sim = sim.masked_fill(~valid[:, None, :], -2.)                                                    # invalid tokens can never be selected (idempotent)
+        tie = torch.arange(r, device=sim.device, dtype=sim.dtype) * (1e-7 / max(r, 1))     # stable id: earlier index wins exact ties
+        if selection == "nearest":
+            dist, idx = (sim - tie).topk(k, dim=-1)
+            return idx, dist >= cosine
+        if selection != "stratified" or bands is None:
+            raise ValueError("stratified selection needs bands [B, R]")
+        b, q, _ = sim.shape
+        dist_b, idx_b, good_b = [], [], []
+        for band in range(int(bands.max().item()) + 1):
+            inb = valid & (bands == band)
+            d, i = (sim - tie).masked_fill(~inb[:, None, :], -2.).topk(k, dim=-1)
+            dist_b.append(d); idx_b.append(i); good_b.append(d >= cosine)
+        dist_b = torch.stack(dist_b, 2); idx_b = torch.stack(idx_b, 2); good_b = torch.stack(good_b, 2)        # [B, Q, bands, k]
+        sortkey = torch.where(good_b[..., 0], -dist_b[..., 0], torch.full_like(dist_b[..., 0], 3.0))
+        order = sortkey.argsort(dim=-1, stable=True)                                                         # non-empty bands by nearest candidate (ties: lower band), empty bands last
+        dist_b = dist_b.gather(2, order[..., None].expand(-1, -1, -1, k)); idx_b = idx_b.gather(2, order[..., None].expand(-1, -1, -1, k))
+        good_b = good_b.gather(2, order[..., None].expand(-1, -1, -1, k))
+        seq_good = good_b.permute(0, 1, 3, 2).reshape(b, q, -1)                                            # round-major: band order inner, round outer
+        seq_idx = idx_b.permute(0, 1, 3, 2).reshape(b, q, -1)
+        rank = seq_good.long().cumsum(-1) - 1                                                               # 0..n-1 for in-radius candidates in order
+        sel = seq_good & (rank < k)
+        key = torch.where(sel, rank.float(), torch.full_like(rank.float(), float(k))) + torch.arange(seq_good.shape[-1], device=sim.device, dtype=torch.float32) * (1.0 / max(seq_good.shape[-1], 1))
+        _, pos = key.sort(dim=-1, stable=True)
+        idx = seq_idx.gather(-1, pos[..., :k]); good = sel.gather(-1, pos[..., :k])
+        return idx, good
+
+    def selected_neighbours(self, name: str, sources: dict, h: int = 121, w: int = 240):
+        """Production neighbour selection of source ``name`` for every grid cell (no attention, mode independent): idx [B, N, k], good [B, N, k].
+        Used by the C0+ neighbour audit and by the Meta/Full neighbour-identity checks.  Validity = token mask & finite features &
+        finite in-range location (the same rule the attention applies); ``k`` = min(tokens, max_tokens)."""
+        br = self.source_branches[name]; src = sources[name]
+        feat, mask = src["features"].float(), src["mask"].bool() & torch.isfinite(src["features"]).all(-1)
+        loc = src["locations"].float()
+        valid = mask & torch.isfinite(loc).all(-1) & (loc[:, :, 0].abs() <= 90)
+        return self._selection(valid, loc, br.radius_km, br.max_tokens, br.selection, br.bands(feat, valid) if br.selection == "stratified" else None, h, w)
+
+    def _selection(self, valid, loc, radius_km, kn_max, selection, bands, h, w):
+        b, r = valid.shape
+        device = loc.device
+        if r == 0:
+            e = torch.empty(b, h * w, 0, dtype=torch.long, device=device)
+            return e, e.bool()
+        lat = torch.linspace(90, -90, h, device=device, dtype=torch.float32)
+        lon = torch.arange(w, device=device, dtype=torch.float32) * (360. / w)
+        glat, glon = torch.meshgrid(lat, lon, indexing='ij')
+        grid = self._xyz(glat.reshape(-1), glon.reshape(-1))
+        safe = torch.where(valid.unsqueeze(-1), loc, torch.zeros_like(loc))
+        xyz = self._xyz(safe[:, :, 0], safe[:, :, 1])
+        cosine = math.cos(min(radius_km / 6371.0, math.pi))
+        k = min(r, int(kn_max)); idxs, goods = [], []
+        for start in range(0, h * w, self.query_chunk):
+            end = min(start + self.query_chunk, h * w)
+            sim = torch.einsum('qd,bnd->bqn', grid[start:end], xyz).masked_fill(~valid[:, None, :], -2.)
+            idx, good = self._select(sim, valid, cosine, k, selection, bands)
+            idxs.append(idx); goods.append(good)
+        return torch.cat(idxs, 1), torch.cat(goods, 1)
+
+    def _attend(self, q, tokens, mask, locations, h, w, attention, norm, radius_km, kn_max, selection: str = "nearest", bands=None):
         """Radius-limited cross attention of grid queries ``q`` [B, N, d] to ``tokens`` [B, R, d] (explicit modules)."""
         b, n, d = tokens.shape
         if n == 0:
@@ -82,8 +152,7 @@ class MultisourceAnalysisModel(CrossAttentionAnalysisModel):
         for start in range(0, h * w, self.query_chunk):
             end = min(start + self.query_chunk, h * w)
             sim = torch.einsum('qd,bnd->bqn', grid[start:end], xyz).masked_fill(~valid[:, None, :], -2.)
-            dist, idx = sim.topk(k, dim=-1)
-            good = dist >= cosine
+            idx, good = self._select(sim, valid, cosine, k, selection, bands)
             count = end - start
             chosen = tokens[torch.arange(b, device=tokens.device)[:, None, None], idx]
             anygood = good.any(-1)
@@ -136,8 +205,9 @@ class MultisourceAnalysisModel(CrossAttentionAnalysisModel):
             s_tokens, s_mask = self.source_branches[name].encode(src["features"], src["mask"], mode)
             if s_tokens.shape[1] and s_mask.any():
                 q = x.flatten(2).transpose(1, 2)
-                s_update = self._attend(q, s_tokens, s_mask, src["locations"], h, w, self.source_branches[name].attention, self.source_branches[name].norm,
-                                        self.source_branches[name].radius_km, self.source_branches[name].max_tokens)
+                br = self.source_branches[name]
+                s_update = self._attend(q, s_tokens, s_mask, src["locations"], h, w, br.attention, br.norm, br.radius_km, br.max_tokens, br.selection,
+                                        br.bands(src["features"].float(), s_mask) if br.selection == "stratified" else None)
                 x = x + s_update.transpose(1, 2).reshape(b, d, h, w)
                 active = (s_update.abs().sum(-1) > 0)
                 any_source = any_source | active.any(dim=1)

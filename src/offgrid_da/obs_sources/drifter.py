@@ -18,7 +18,7 @@ from __future__ import annotations
 import numpy as np
 import pandas as pd
 
-from .common import (DRIFTER_LAYOUT, WINDOW_H, SURFACEV, normalization, bilinear, background_fields, xyz, empty_token_block)
+from .common import (read_range_files, DRIFTER_LAYOUT, WINDOW_H, SURFACEV, normalization, bilinear, background_fields, xyz, empty_token_block)
 from ..obs_selection.b2_surface import classify_s1
 from ..obs_selection.audit import select_strict
 from offgrid_da.obs_time.radiosonde import wind_uv
@@ -35,9 +35,10 @@ def build_cycle(valid, df: pd.DataFrame | None, params: dict | None = None):
     if df is None or not len(df):
         funnel["status"] = "archive_missing"; funnel["n_raw"] = 0
         return empty_token_block("drifter"), funnel
-    stamp = valid.strftime("%Y%m%d") + f".t{valid.hour:02d}z"
-    sub = df.loc[df.file.str.contains(stamp, regex=False)]
-    funnel["n_raw"] = int(len(sub)); funnel["files"] = sorted(sub.file.unique().tolist())
+    names = read_range_files("sfcshp", valid)                      # read range t−6h, t, t+6h by exact file name (C0+ window audit)
+    sub = df.loc[df.file.isin(names)]
+    funnel["n_raw"] = int(len(sub)); funnel["files"] = sorted(sub.file.unique().tolist()); funnel["read_range_files"] = names
+    funnel["rows_by_file"] = {n: int((sub.file == n).sum()) for n in names}
     if sub.obs_time.notna().sum() == 0:
         funnel["status"] = "decode_failed" if len(sub) else "archive_missing"
         return empty_token_block("drifter"), funnel
