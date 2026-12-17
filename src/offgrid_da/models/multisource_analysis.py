@@ -8,7 +8,15 @@ same observation encoder and spatial attention) plus two OPTIONAL additive input
                 ``max_sonde_tokens`` tokens per grid query) whose update is added to the grid features before
                 the output convolution.  No valid segment within the radius -> update exactly zero.
 
-The old path is untouched: with ``temporal=False, radiosonde=False`` the module has exactly the base
+  * source branches (plan obs_selection_h6 §C0) — one ``SourceBranch`` per additional observation source (``branches`` dict,
+                e.g. ``{"aircraft": {...}, "drifter": {...}}``): own encoder, own radius-limited cross-attention with its own
+                neighbour budget (``max_tokens`` per grid query), applied as a residual after the METAR path so the METAR 80
+                neighbours are never shared.  Each source is passed in ``sources[name] = {features, mask, locations}`` and can be
+                switched independently through ``source_modes[name]`` ∈ {off, meta, wind, full}; an empty or masked-out source
+                contributes exactly zero.  Branches are created AFTER the base and temporal modules, so the paired initialisation
+                of the shared modules is identical to the H6 model of the same seed.
+
+The old path is untouched: with ``temporal=False, radiosonde=False, branches={}`` the module has exactly the base
 parameters and a historical checkpoint loads with ``strict=True``; the forward is bitwise identical.
 Construction keeps the paired-initialisation rule (``torch.manual_seed(seed)`` right before the base model;
 new modules are created afterwards so they never perturb the base layers).
@@ -22,16 +30,20 @@ from torch import nn
 
 from .analysis import CrossAttentionAnalysisModel
 from .radiosonde_encoder import RadiosondeEncoder
+from .source_branch import SourceBranch
 from .temporal_encoder import TemporalEncoder
+
+SOURCE_MODES = ("off", "meta", "wind", "full")
 
 
 class MultisourceAnalysisModel(CrossAttentionAnalysisModel):
     def __init__(self, channels=82, dim=128, heads=8, depth=4, injection='layered', radius_km=1000., max_neighbors=80, query_chunk=1024,
                  temporal: bool = False, radiosonde: bool = False, max_steps: int = 24, max_sonde_tokens: int = 12, sonde_radius_km: float = 1000.,
-                 num_variables: int = 32):
+                 num_variables: int = 32, branches: dict | None = None):
         super().__init__(channels=channels, dim=dim, heads=heads, depth=depth, injection=injection, radius_km=radius_km,
                          max_neighbors=max_neighbors, query_chunk=query_chunk)
         self.use_temporal = bool(temporal); self.use_radiosonde = bool(radiosonde)
+        self.branch_names = tuple(sorted((branches or {}).keys()))
         self.max_sonde_tokens = int(max_sonde_tokens); self.sonde_radius_km = float(sonde_radius_km)
         if self.use_temporal:
             self.temporal = TemporalEncoder(dim, max_steps=max_steps, heads=max(1, heads // 2), num_variables=num_variables)
@@ -39,6 +51,10 @@ class MultisourceAnalysisModel(CrossAttentionAnalysisModel):
             self.sonde_encoder = RadiosondeEncoder(dim)
             self.sonde_attention = nn.MultiheadAttention(dim, heads, batch_first=True)
             self.sonde_norm = nn.LayerNorm(dim)
+        # additional source branches are created last (paired initialisation of base + temporal modules is unchanged)
+        self.source_branches = nn.ModuleDict({name: SourceBranch(dim, heads, in_features=int(cfg["in_features"]), numeric_dims=cfg.get("numeric_dims", ()),
+                                                                 wind_mask_dims=cfg.get("wind_mask_dims", ()), radius_km=float(cfg.get("radius_km", 1000.)),
+                                                                 max_tokens=int(cfg.get("max_tokens", 12))) for name, cfg in sorted((branches or {}).items())})
 
     # ------------------------------------------------------------------------------------------
     @classmethod
@@ -80,7 +96,8 @@ class MultisourceAnalysisModel(CrossAttentionAnalysisModel):
             chunks.append(update.reshape(b, count, d).masked_fill(~anygood.unsqueeze(-1), 0))
         return torch.cat(chunks, dim=1)
 
-    def forward(self, background, observations, history: dict | None = None, radiosonde: dict | None = None):
+    def forward(self, background, observations, history: dict | None = None, radiosonde: dict | None = None, sources: dict | None = None,
+                source_modes: dict | None = None):
         encoded = self.observation_encoder(observations)
         tokens = encoded['tokens']; mask = encoded['observation_mask']
         if self.use_temporal and history is not None:
@@ -108,6 +125,26 @@ class MultisourceAnalysisModel(CrossAttentionAnalysisModel):
                 any_source = any_source | (r_update.abs().sum(-1) > 0).any(dim=1)
                 if not self.training:
                     encoded['sonde_active_queries_fraction'] = float((r_update.abs().sum(-1) > 0).float().mean())
+        # independent source branches (own budgets; empty or switched-off source -> exactly zero contribution)
+        for name in self.branch_names:
+            mode = (source_modes or {}).get(name, "off")
+            if mode == "off":
+                encoded[f"source_{name}_active_queries_fraction"] = 0.0; continue
+            src = (sources or {}).get(name)
+            if src is None or src["mask"].shape[1] == 0:
+                encoded[f"source_{name}_active_queries_fraction"] = 0.0; continue
+            s_tokens, s_mask = self.source_branches[name].encode(src["features"], src["mask"], mode)
+            if s_tokens.shape[1] and s_mask.any():
+                q = x.flatten(2).transpose(1, 2)
+                s_update = self._attend(q, s_tokens, s_mask, src["locations"], h, w, self.source_branches[name].attention, self.source_branches[name].norm,
+                                        self.source_branches[name].radius_km, self.source_branches[name].max_tokens)
+                x = x + s_update.transpose(1, 2).reshape(b, d, h, w)
+                active = (s_update.abs().sum(-1) > 0)
+                any_source = any_source | active.any(dim=1)
+                encoded[f"source_{name}_active_queries_fraction"] = float(active.float().mean())
+                encoded[f"source_{name}_tokens"] = int(s_mask.sum())
+            else:
+                encoded[f"source_{name}_active_queries_fraction"] = 0.0; encoded[f"source_{name}_tokens"] = 0
         # with every source empty the increment is exactly zero (analysis == background), as in the frozen model
         increment = self.output(x).masked_fill(~any_source[:, None, None, None], 0)
         return {'analysis': background + increment, **encoded}
@@ -125,7 +162,7 @@ class MultisourceAnalysisModel(CrossAttentionAnalysisModel):
         unexpected = [k for k in sd if k not in own]
         if unexpected:
             raise ValueError(f"unexpected keys in checkpoint: {unexpected[:5]}")
-        if strict and any(not k.split('.')[0] in ('temporal', 'sonde_encoder', 'sonde_attention', 'sonde_norm') for k in missing):
+        if strict and any(not k.split('.')[0] in ('temporal', 'sonde_encoder', 'sonde_attention', 'sonde_norm', 'source_branches') for k in missing):
             raise ValueError(f"base layers missing from checkpoint: {[k for k in missing if k not in new_modules][:5]}")
         super().load_state_dict(sd, strict=False)
         return {"missing_new_module_keys": len(missing), "loaded_base_keys": len(sd)}

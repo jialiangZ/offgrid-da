@@ -1,0 +1,5000 @@
+{
+  "generated": "2026-12-17T12:19:28",
+  "git_head": "2b027a68e5dab6c6bfea59db9ac3c89f447d92b9",
+  "source": "aircraft",
+  "signature": "16c0230ed7c1e25bf5c9e5cef7f711ef1bc7d955c8d6332e192d42edd203dd09",
+  "params": {
+    "thin": "track_10min",
+    "pband_hpa": 50,
+    "max_per_platform": 24,
+    "qm_max": 2,
+    "t_range_K": [
+      180.0,
+      340.0
+    ],
+    "wspd_max": 130.0,
+    "height_sources": [
+      "prlc_direct",
+      "ialt_std_atm"
+    ],
+    "stream": "aircar",
+    "cross_stream": "not applicable (aircar only; AMDAR excluded by design)",
+    "dedup": "platform, minute, 0.001 deg; earliest receipt",
+    "wind": "u=-s*sin(dir), v=-s*cos(dir)"
+  },
+  "layout": [
+    "logp",
+    "x",
+    "y",
+    "z",
+    "age_h",
+    "p_direct",
+    "band_ge850",
+    "band_500_850",
+    "band_lt500",
+    "cruise",
+    "has_T",
+    "has_uv",
+    "T_n",
+    "innov_T_n",
+    "u_n",
+    "v_n",
+    "innov_u_n",
+    "innov_v_n"
+  ],
+  "numeric_dims": [
+    12,
+    13,
+    14,
+    15,
+    16,
+    17
+  ],
+  "wind_mask_dims": [
+    12,
+    13
+  ],
+  "decoded_inputs": [
+    "/home/user/ssd/jialiang/Projects/offgrid-da/outputs/obs_selection_h6/b2/decoded/aircar_b2val_reports.parquet",
+    "/home/user/ssd/jialiang/Projects/offgrid-da/outputs/obs_selection_h6/b2/decoded/aircar_b2fit_reports.parquet",
+    "/home/user/ssd/jialiang/Projects/offgrid-da/outputs/obs_selection_h6/b2/decoded/aircar_d15_reports.parquet",
+    "/home/user/ssd/jialiang/Projects/offgrid-da/outputs/obs_selection_h6/decoded/aircar_d15_reports.parquet"
+  ],
+  "cycles": 64,
+  "built": 64,
+  "status_counts": {
+    "ok": 64
+  },
+  "bytes": 146457472,
+  "elapsed_seconds": 61.1,
+  "cycles_detail": [
+    {
+      "valid": "2018-01-05T00:00:00",
+      "status": "ok",
+      "n_raw": 162311,
+      "n_tokens": 29853,
+      "n_platforms": 2274,
+      "bytes": 3556825,
+      "sha256": "782a954fd6ae0410b9747a64e22543579366fad6925ecab94ee3f6b57f5edd9c",
+      "funnel": {
+        "source": "aircraft",
+        "valid": "2018-01-05T00:00:00",
+        "params": {
+          "thin": "track_10min",
+          "pband_hpa": 50,
+          "max_per_platform": 24,
+          "qm_max": 2,
+          "t_range_K": [
+            180.0,
+            340.0
+          ],
+          "wspd_max": 130.0,
+          "height_sources": [
+            "prlc_direct",
+            "ialt_std_atm"
+          ],
+          "stream": "aircar",
+          "cross_stream": "not applicable (aircar only; AMDAR excluded by design)",
+          "dedup": "platform, minute, 0.001 deg; earliest receipt",
+          "wind": "u=-s*sin(dir), v=-s*cos(dir)"
+        },
+        "status": "ok",
+        "n_raw": 162311,
+        "files": [
+          "gdas.20180105.t00z.aircar.bufr_d.nr"
+        ],
+        "n_future_after_t": 78350,
+        "n_outside_window_before": 0,
+        "n_receipt_missing": 3,
+        "n_positioned_valid_range": 162307,
+        "n_strict_receipt_le_t30": 83895,
+        "n_after_dedup": 83895,
+        "n_dropped_height_unusable": 0,
+        "p_source_counts": {
+          "ialt_std_atm": 83895
+        },
+        "n_rejected_qmat": 1860,
+        "n_rejected_qmwn": 114,
+        "n_after_track_thinning": 38030,
+        "n_dropped_track_thinning": 43891,
+        "n_after_platform_cap": 29853,
+        "n_dropped_platform_cap": 8177,
+        "n_platforms": 2274,
+        "n_valid_T": 29853,
+        "n_valid_uv": 29733,
+        "n_tokens": 29853,
+        "n_tokens_with_T": 29853,
+        "n_tokens_with_uv": 29733,
+        "n_tokens_with_both": 29733,
+        "n_tokens_with_finite_bg": 29853,
+        "frac_cruise": 0.7247177958488464,
+        "p_hpa_p10_p50_p90": [
+          216.6,
+          467.8,
+          899.1
+        ],
+        "age_h_p50": 1.9166667461395264,
+        "latency_min_p50_p95": [
+          6.6,
+          17.0
+        ],
+        "platform_tokens_p50_p95_max": [
+          13,
+          24,
+          24
+        ]
+      }
+    },
+    {
+      "valid": "2018-02-25T18:00:00",
+      "status": "ok",
+      "n_raw": 163898,
+      "n_tokens": 29995,
+      "n_platforms": 2432,
+      "bytes": 3573785,
+      "sha256": "dc2650341536ac49d170f9fb3d561c7a1d207589c1fa58af4b87d0523b72b07a",
+      "funnel": {
+        "source": "aircraft",
+        "valid": "2018-02-25T18:00:00",
+        "params": {
+          "thin": "track_10min",
+          "pband_hpa": 50,
+          "max_per_platform": 24,
+          "qm_max": 2,
+          "t_range_K": [
+            180.0,
+            340.0
+          ],
+          "wspd_max": 130.0,
+          "height_sources": [
+            "prlc_direct",
+            "ialt_std_atm"
+          ],
+          "stream": "aircar",
+          "cross_stream": "not applicable (aircar only; AMDAR excluded by design)",
+          "dedup": "platform, minute, 0.001 deg; earliest receipt",
+          "wind": "u=-s*sin(dir), v=-s*cos(dir)"
+        },
+        "status": "ok",
+        "n_raw": 163898,
+        "files": [
+          "gdas.20180225.t18z.aircar.bufr_d.nr"
+        ],
+        "n_future_after_t": 82825,
+        "n_outside_window_before": 0,
+        "n_receipt_missing": 3,
+        "n_positioned_valid_range": 163880,
+        "n_strict_receipt_le_t30": 80752,
+        "n_after_dedup": 80752,
+        "n_dropped_height_unusable": 0,
+        "p_source_counts": {
+          "ialt_std_atm": 80752
+        },
+        "n_rejected_qmat": 1168,
+        "n_rejected_qmwn": 320,
+        "n_after_track_thinning": 37484,
+        "n_dropped_track_thinning": 41780,
+        "n_after_platform_cap": 29995,
+        "n_dropped_platform_cap": 7489,
+        "n_platforms": 2432,
+        "n_valid_T": 29995,
+        "n_valid_uv": 29882,
+        "n_tokens": 29995,
+        "n_tokens_with_T": 29995,
+        "n_tokens_with_uv": 29882,
+        "n_tokens_with_both": 29882,
+        "n_tokens_with_finite_bg": 29995,
+        "frac_cruise": 0.7418236136436462,
+        "p_hpa_p10_p50_p90": [
+          207.7,
+          436.6,
+          893.9
+        ],
+        "age_h_p50": 1.8833332061767578,
+        "latency_min_p50_p95": [
+          7.0,
+          18.0
+        ],
+        "platform_tokens_p50_p95_max": [
+          11,
+          24,
+          24
+        ]
+      }
+    },
+    {
+      "valid": "2018-03-15T18:00:00",
+      "status": "ok",
+      "n_raw": 182442,
+      "n_tokens": 33711,
+      "n_platforms": 2738,
+      "bytes": 4015833,
+      "sha256": "7d66eabbaf145ac50e97319d310ab638934aeee585f044cdd8c541e71475a85c",
+      "funnel": {
+        "source": "aircraft",
+        "valid": "2018-03-15T18:00:00",
+        "params": {
+          "thin": "track_10min",
+          "pband_hpa": 50,
+          "max_per_platform": 24,
+          "qm_max": 2,
+          "t_range_K": [
+            180.0,
+            340.0
+          ],
+          "wspd_max": 130.0,
+          "height_sources": [
+            "prlc_direct",
+            "ialt_std_atm"
+          ],
+          "stream": "aircar",
+          "cross_stream": "not applicable (aircar only; AMDAR excluded by design)",
+          "dedup": "platform, minute, 0.001 deg; earliest receipt",
+          "wind": "u=-s*sin(dir), v=-s*cos(dir)"
+        },
+        "status": "ok",
+        "n_raw": 182442,
+        "files": [
+          "gdas.20180315.t18z.aircar.bufr_d.nr"
+        ],
+        "n_future_after_t": 89515,
+        "n_outside_window_before": 0,
+        "n_receipt_missing": 3,
+        "n_positioned_valid_range": 182432,
+        "n_strict_receipt_le_t30": 92433,
+        "n_after_dedup": 92433,
+        "n_dropped_height_unusable": 0,
+        "p_source_counts": {
+          "ialt_std_atm": 92433
+        },
+        "n_rejected_qmat": 1280,
+        "n_rejected_qmwn": 242,
+        "n_after_track_thinning": 42563,
+        "n_dropped_track_thinning": 48348,
+        "n_after_platform_cap": 33711,
+        "n_dropped_platform_cap": 8852,
+        "n_platforms": 2738,
+        "n_valid_T": 33711,
+        "n_valid_uv": 33577,
+        "n_tokens": 33711,
+        "n_tokens_with_T": 33711,
+        "n_tokens_with_uv": 33577,
+        "n_tokens_with_both": 33577,
+        "n_tokens_with_finite_bg": 33711,
+        "frac_cruise": 0.7462252974510193,
+        "p_hpa_p10_p50_p90": [
+          216.6,
+          435.2,
+          888.7
+        ],
+        "age_h_p50": 1.9666666984558105,
+        "latency_min_p50_p95": [
+          6.8,
+          17.0
+        ],
+        "platform_tokens_p50_p95_max": [
+          11,
+          24,
+          24
+        ]
+      }
+    },
+    {
+      "valid": "2018-04-05T18:00:00",
+      "status": "ok",
+      "n_raw": 184692,
+      "n_tokens": 33648,
+      "n_platforms": 2742,
+      "bytes": 4008409,
+      "sha256": "04387f612f0e944bf5e7f67f11c8dd8b73eb402f94b032005f9386681b5cf827",
+      "funnel": {
+        "source": "aircraft",
+        "valid": "2018-04-05T18:00:00",
+        "params": {
+          "thin": "track_10min",
+          "pband_hpa": 50,
+          "max_per_platform": 24,
+          "qm_max": 2,
+          "t_range_K": [
+            180.0,
+            340.0
+          ],
+          "wspd_max": 130.0,
+          "height_sources": [
+            "prlc_direct",
+            "ialt_std_atm"
+          ],
+          "stream": "aircar",
+          "cross_stream": "not applicable (aircar only; AMDAR excluded by design)",
+          "dedup": "platform, minute, 0.001 deg; earliest receipt",
+          "wind": "u=-s*sin(dir), v=-s*cos(dir)"
+        },
+        "status": "ok",
+        "n_raw": 184692,
+        "files": [
+          "gdas.20180405.t18z.aircar.bufr_d.nr"
+        ],
+        "n_future_after_t": 90297,
+        "n_outside_window_before": 0,
+        "n_receipt_missing": 3,
+        "n_positioned_valid_range": 184671,
+        "n_strict_receipt_le_t30": 94204,
+        "n_after_dedup": 94204,
+        "n_dropped_height_unusable": 0,
+        "p_source_counts": {
+          "ialt_std_atm": 94204
+        },
+        "n_rejected_qmat": 1412,
+        "n_rejected_qmwn": 269,
+        "n_after_track_thinning": 43189,
+        "n_dropped_track_thinning": 49334,
+        "n_after_platform_cap": 33648,
+        "n_dropped_platform_cap": 9541,
+        "n_platforms": 2742,
+        "n_valid_T": 33648,
+        "n_valid_uv": 33538,
+        "n_tokens": 33648,
+        "n_tokens_with_T": 33648,
+        "n_tokens_with_uv": 33538,
+        "n_tokens_with_both": 33538,
+        "n_tokens_with_finite_bg": 33648,
+        "frac_cruise": 0.742064893245697,
+        "p_hpa_p10_p50_p90": [
+          207.0,
+          433.6,
+          892.9
+        ],
+        "age_h_p50": 1.9833333492279053,
+        "latency_min_p50_p95": [
+          6.4,
+          17.0
+        ],
+        "platform_tokens_p50_p95_max": [
+          11,
+          24,
+          24
+        ]
+      }
+    },
+    {
+      "valid": "2018-05-25T12:00:00",
+      "status": "ok",
+      "n_raw": 136185,
+      "n_tokens": 19869,
+      "n_platforms": 1570,
+      "bytes": 2368729,
+      "sha256": "0059023f63c6d1a191abc6d8dac762e9accbf0f2b0628db82c4dc2901cfd88df",
+      "funnel": {
+        "source": "aircraft",
+        "valid": "2018-05-25T12:00:00",
+        "params": {
+          "thin": "track_10min",
+          "pband_hpa": 50,
+          "max_per_platform": 24,
+          "qm_max": 2,
+          "t_range_K": [
+            180.0,
+            340.0
+          ],
+          "wspd_max": 130.0,
+          "height_sources": [
+            "prlc_direct",
+            "ialt_std_atm"
+          ],
+          "stream": "aircar",
+          "cross_stream": "not applicable (aircar only; AMDAR excluded by design)",
+          "dedup": "platform, minute, 0.001 deg; earliest receipt",
+          "wind": "u=-s*sin(dir), v=-s*cos(dir)"
+        },
+        "status": "ok",
+        "n_raw": 136185,
+        "files": [
+          "gdas.20180525.t12z.aircar.bufr_d.nr"
+        ],
+        "n_future_after_t": 87234,
+        "n_outside_window_before": 0,
+        "n_receipt_missing": 3,
+        "n_positioned_valid_range": 136176,
+        "n_strict_receipt_le_t30": 48849,
+        "n_after_dedup": 48849,
+        "n_dropped_height_unusable": 0,
+        "p_source_counts": {
+          "ialt_std_atm": 48849
+        },
+        "n_rejected_qmat": 1079,
+        "n_rejected_qmwn": 504,
+        "n_after_track_thinning": 22340,
+        "n_dropped_track_thinning": 24926,
+        "n_after_platform_cap": 19869,
+        "n_dropped_platform_cap": 2471,
+        "n_platforms": 1570,
+        "n_valid_T": 19869,
+        "n_valid_uv": 19792,
+        "n_tokens": 19869,
+        "n_tokens_with_T": 19869,
+        "n_tokens_with_uv": 19792,
+        "n_tokens_with_both": 19792,
+        "n_tokens_with_finite_bg": 19869,
+        "frac_cruise": 0.7260053157806396,
+        "p_hpa_p10_p50_p90": [
+          216.6,
+          477.2,
+          899.3
+        ],
+        "age_h_p50": 1.4666666984558105,
+        "latency_min_p50_p95": [
+          6.0,
+          18.0
+        ],
+        "platform_tokens_p50_p95_max": [
+          13,
+          24,
+          24
+        ]
+      }
+    },
+    {
+      "valid": "2018-06-15T12:00:00",
+      "status": "ok",
+      "n_raw": 139877,
+      "n_tokens": 20325,
+      "n_platforms": 1606,
+      "bytes": 2422937,
+      "sha256": "7dbfb85f29ddc6f49890d4b8707a3199da8d5f78c021babf3646ee0ea0c52af9",
+      "funnel": {
+        "source": "aircraft",
+        "valid": "2018-06-15T12:00:00",
+        "params": {
+          "thin": "track_10min",
+          "pband_hpa": 50,
+          "max_per_platform": 24,
+          "qm_max": 2,
+          "t_range_K": [
+            180.0,
+            340.0
+          ],
+          "wspd_max": 130.0,
+          "height_sources": [
+            "prlc_direct",
+            "ialt_std_atm"
+          ],
+          "stream": "aircar",
+          "cross_stream": "not applicable (aircar only; AMDAR excluded by design)",
+          "dedup": "platform, minute, 0.001 deg; earliest receipt",
+          "wind": "u=-s*sin(dir), v=-s*cos(dir)"
+        },
+        "status": "ok",
+        "n_raw": 139877,
+        "files": [
+          "gdas.20180615.t12z.aircar.bufr_d.nr"
+        ],
+        "n_future_after_t": 88404,
+        "n_outside_window_before": 0,
+        "n_receipt_missing": 3,
+        "n_positioned_valid_range": 139870,
+        "n_strict_receipt_le_t30": 51270,
+        "n_after_dedup": 51270,
+        "n_dropped_height_unusable": 0,
+        "p_source_counts": {
+          "ialt_std_atm": 51270
+        },
+        "n_rejected_qmat": 1246,
+        "n_rejected_qmwn": 535,
+        "n_after_track_thinning": 23043,
+        "n_dropped_track_thinning": 26446,
+        "n_after_platform_cap": 20325,
+        "n_dropped_platform_cap": 2718,
+        "n_platforms": 1606,
+        "n_valid_T": 20325,
+        "n_valid_uv": 20244,
+        "n_tokens": 20325,
+        "n_tokens_with_T": 20325,
+        "n_tokens_with_uv": 20244,
+        "n_tokens_with_both": 20244,
+        "n_tokens_with_finite_bg": 20325,
+        "frac_cruise": 0.728364109992981,
+        "p_hpa_p10_p50_p90": [
+          216.6,
+          470.1,
+          899.4
+        ],
+        "age_h_p50": 1.4786111116409302,
+        "latency_min_p50_p95": [
+          6.0,
+          18.0
+        ],
+        "platform_tokens_p50_p95_max": [
+          13,
+          24,
+          24
+        ]
+      }
+    },
+    {
+      "valid": "2018-07-05T12:00:00",
+      "status": "ok",
+      "n_raw": 135940,
+      "n_tokens": 18354,
+      "n_platforms": 1431,
+      "bytes": 2188505,
+      "sha256": "ceef8bb99215adb7884301763e21c8279a0b239c29954df36264219504c3e179",
+      "funnel": {
+        "source": "aircraft",
+        "valid": "2018-07-05T12:00:00",
+        "params": {
+          "thin": "track_10min",
+          "pband_hpa": 50,
+          "max_per_platform": 24,
+          "qm_max": 2,
+          "t_range_K": [
+            180.0,
+            340.0
+          ],
+          "wspd_max": 130.0,
+          "height_sources": [
+            "prlc_direct",
+            "ialt_std_atm"
+          ],
+          "stream": "aircar",
+          "cross_stream": "not applicable (aircar only; AMDAR excluded by design)",
+          "dedup": "platform, minute, 0.001 deg; earliest receipt",
+          "wind": "u=-s*sin(dir), v=-s*cos(dir)"
+        },
+        "status": "ok",
+        "n_raw": 135940,
+        "files": [
+          "gdas.20180705.t12z.aircar.bufr_d.nr"
+        ],
+        "n_future_after_t": 90531,
+        "n_outside_window_before": 0,
+        "n_receipt_missing": 3,
+        "n_positioned_valid_range": 135934,
+        "n_strict_receipt_le_t30": 45261,
+        "n_after_dedup": 45261,
+        "n_dropped_height_unusable": 0,
+        "p_source_counts": {
+          "ialt_std_atm": 45261
+        },
+        "n_rejected_qmat": 909,
+        "n_rejected_qmwn": 527,
+        "n_after_track_thinning": 20654,
+        "n_dropped_track_thinning": 23171,
+        "n_after_platform_cap": 18354,
+        "n_dropped_platform_cap": 2300,
+        "n_platforms": 1431,
+        "n_valid_T": 18354,
+        "n_valid_uv": 18279,
+        "n_tokens": 18354,
+        "n_tokens_with_T": 18354,
+        "n_tokens_with_uv": 18279,
+        "n_tokens_with_both": 18279,
+        "n_tokens_with_finite_bg": 18354,
+        "frac_cruise": 0.7161926627159119,
+        "p_hpa_p10_p50_p90": [
+          207.8,
+          483.9,
+          909.9
+        ],
+        "age_h_p50": 1.3499999046325684,
+        "latency_min_p50_p95": [
+          6.1,
+          18.0
+        ],
+        "platform_tokens_p50_p95_max": [
+          14,
+          24,
+          24
+        ]
+      }
+    },
+    {
+      "valid": "2018-08-25T06:00:00",
+      "status": "ok",
+      "n_raw": 70935,
+      "n_tokens": 22659,
+      "n_platforms": 1803,
+      "bytes": 2700825,
+      "sha256": "848b57e01f8f44b1423076934553cdb52522c14ab20cbd23a073b4ead8ca3c08",
+      "funnel": {
+        "source": "aircraft",
+        "valid": "2018-08-25T06:00:00",
+        "params": {
+          "thin": "track_10min",
+          "pband_hpa": 50,
+          "max_per_platform": 24,
+          "qm_max": 2,
+          "t_range_K": [
+            180.0,
+            340.0
+          ],
+          "wspd_max": 130.0,
+          "height_sources": [
+            "prlc_direct",
+            "ialt_std_atm"
+          ],
+          "stream": "aircar",
+          "cross_stream": "not applicable (aircar only; AMDAR excluded by design)",
+          "dedup": "platform, minute, 0.001 deg; earliest receipt",
+          "wind": "u=-s*sin(dir), v=-s*cos(dir)"
+        },
+        "status": "ok",
+        "n_raw": 70935,
+        "files": [
+          "gdas.20180825.t06z.aircar.bufr_d.nr"
+        ],
+        "n_future_after_t": 14138,
+        "n_outside_window_before": 0,
+        "n_receipt_missing": 3,
+        "n_positioned_valid_range": 70927,
+        "n_strict_receipt_le_t30": 56569,
+        "n_after_dedup": 56569,
+        "n_dropped_height_unusable": 0,
+        "p_source_counts": {
+          "ialt_std_atm": 56569
+        },
+        "n_rejected_qmat": 1314,
+        "n_rejected_qmwn": 350,
+        "n_after_track_thinning": 27286,
+        "n_dropped_track_thinning": 27619,
+        "n_after_platform_cap": 22659,
+        "n_dropped_platform_cap": 4627,
+        "n_platforms": 1803,
+        "n_valid_T": 22659,
+        "n_valid_uv": 22620,
+        "n_tokens": 22659,
+        "n_tokens_with_T": 22659,
+        "n_tokens_with_uv": 22620,
+        "n_tokens_with_both": 22620,
+        "n_tokens_with_finite_bg": 22659,
+        "frac_cruise": 0.7577562928199768,
+        "p_hpa_p10_p50_p90": [
+          206.3,
+          420.3,
+          877.9
+        ],
+        "age_h_p50": 2.2833333015441895,
+        "latency_min_p50_p95": [
+          6.8,
+          16.0
+        ],
+        "platform_tokens_p50_p95_max": [
+          12,
+          24,
+          24
+        ]
+      }
+    },
+    {
+      "valid": "2018-09-15T06:00:00",
+      "status": "ok",
+      "n_raw": 67916,
+      "n_tokens": 21920,
+      "n_platforms": 1758,
+      "bytes": 2612761,
+      "sha256": "42ea45067f4362c36d71938bc3dce47f6ac8a7af066ea069665137ea50f4284a",
+      "funnel": {
+        "source": "aircraft",
+        "valid": "2018-09-15T06:00:00",
+        "params": {
+          "thin": "track_10min",
+          "pband_hpa": 50,
+          "max_per_platform": 24,
+          "qm_max": 2,
+          "t_range_K": [
+            180.0,
+            340.0
+          ],
+          "wspd_max": 130.0,
+          "height_sources": [
+            "prlc_direct",
+            "ialt_std_atm"
+          ],
+          "stream": "aircar",
+          "cross_stream": "not applicable (aircar only; AMDAR excluded by design)",
+          "dedup": "platform, minute, 0.001 deg; earliest receipt",
+          "wind": "u=-s*sin(dir), v=-s*cos(dir)"
+        },
+        "status": "ok",
+        "n_raw": 67916,
+        "files": [
+          "gdas.20180915.t06z.aircar.bufr_d.nr"
+        ],
+        "n_future_after_t": 13696,
+        "n_outside_window_before": 0,
+        "n_receipt_missing": 3,
+        "n_positioned_valid_range": 67905,
+        "n_strict_receipt_le_t30": 54150,
+        "n_after_dedup": 54150,
+        "n_dropped_height_unusable": 0,
+        "p_source_counts": {
+          "ialt_std_atm": 54150
+        },
+        "n_rejected_qmat": 1377,
+        "n_rejected_qmwn": 388,
+        "n_after_track_thinning": 26272,
+        "n_dropped_track_thinning": 26113,
+        "n_after_platform_cap": 21920,
+        "n_dropped_platform_cap": 4352,
+        "n_platforms": 1758,
+        "n_valid_T": 21920,
+        "n_valid_uv": 21876,
+        "n_tokens": 21920,
+        "n_tokens_with_T": 21920,
+        "n_tokens_with_uv": 21876,
+        "n_tokens_with_both": 21876,
+        "n_tokens_with_finite_bg": 21920,
+        "frac_cruise": 0.7575273513793945,
+        "p_hpa_p10_p50_p90": [
+          206.3,
+          428.1,
+          878.7
+        ],
+        "age_h_p50": 2.316666603088379,
+        "latency_min_p50_p95": [
+          6.2,
+          16.4
+        ],
+        "platform_tokens_p50_p95_max": [
+          11,
+          24,
+          24
+        ]
+      }
+    },
+    {
+      "valid": "2018-10-05T06:00:00",
+      "status": "ok",
+      "n_raw": 85608,
+      "n_tokens": 25437,
+      "n_platforms": 1934,
+      "bytes": 3031321,
+      "sha256": "0364830c4a10b81af24e93586ae98ad0479335de6ee9376a8d6307b7d24313f2",
+      "funnel": {
+        "source": "aircraft",
+        "valid": "2018-10-05T06:00:00",
+        "params": {
+          "thin": "track_10min",
+          "pband_hpa": 50,
+          "max_per_platform": 24,
+          "qm_max": 2,
+          "t_range_K": [
+            180.0,
+            340.0
+          ],
+          "wspd_max": 130.0,
+          "height_sources": [
+            "prlc_direct",
+            "ialt_std_atm"
+          ],
+          "stream": "aircar",
+          "cross_stream": "not applicable (aircar only; AMDAR excluded by design)",
+          "dedup": "platform, minute, 0.001 deg; earliest receipt",
+          "wind": "u=-s*sin(dir), v=-s*cos(dir)"
+        },
+        "status": "ok",
+        "n_raw": 85608,
+        "files": [
+          "gdas.20181005.t06z.aircar.bufr_d.nr"
+        ],
+        "n_future_after_t": 22030,
+        "n_outside_window_before": 0,
+        "n_receipt_missing": 3,
+        "n_positioned_valid_range": 85597,
+        "n_strict_receipt_le_t30": 63461,
+        "n_after_dedup": 63461,
+        "n_dropped_height_unusable": 0,
+        "p_source_counts": {
+          "ialt_std_atm": 63461
+        },
+        "n_rejected_qmat": 1459,
+        "n_rejected_qmwn": 610,
+        "n_after_track_thinning": 30552,
+        "n_dropped_track_thinning": 30840,
+        "n_after_platform_cap": 25437,
+        "n_dropped_platform_cap": 5115,
+        "n_platforms": 1934,
+        "n_valid_T": 25437,
+        "n_valid_uv": 25398,
+        "n_tokens": 25437,
+        "n_tokens_with_T": 25437,
+        "n_tokens_with_uv": 25398,
+        "n_tokens_with_both": 25398,
+        "n_tokens_with_finite_bg": 25437,
+        "frac_cruise": 0.7408106327056885,
+        "p_hpa_p10_p50_p90": [
+          216.5,
+          454.0,
+          887.1
+        ],
+        "age_h_p50": 2.3333334922790527,
+        "latency_min_p50_p95": [
+          6.3,
+          16.0
+        ],
+        "platform_tokens_p50_p95_max": [
+          13,
+          24,
+          24
+        ]
+      }
+    },
+    {
+      "valid": "2018-11-25T00:00:00",
+      "status": "ok",
+      "n_raw": 191973,
+      "n_tokens": 35573,
+      "n_platforms": 2889,
+      "bytes": 4237465,
+      "sha256": "a1a473eacc2c33f415502dbba9ddccd651886b9c56e02868aa56c021eb74691d",
+      "funnel": {
+        "source": "aircraft",
+        "valid": "2018-11-25T00:00:00",
+        "params": {
+          "thin": "track_10min",
+          "pband_hpa": 50,
+          "max_per_platform": 24,
+          "qm_max": 2,
+          "t_range_K": [
+            180.0,
+            340.0
+          ],
+          "wspd_max": 130.0,
+          "height_sources": [
+            "prlc_direct",
+            "ialt_std_atm"
+          ],
+          "stream": "aircar",
+          "cross_stream": "not applicable (aircar only; AMDAR excluded by design)",
+          "dedup": "platform, minute, 0.001 deg; earliest receipt",
+          "wind": "u=-s*sin(dir), v=-s*cos(dir)"
+        },
+        "status": "ok",
+        "n_raw": 191973,
+        "files": [
+          "gdas.20181125.t00z.aircar.bufr_d.nr"
+        ],
+        "n_future_after_t": 93541,
+        "n_outside_window_before": 0,
+        "n_receipt_missing": 3,
+        "n_positioned_valid_range": 191967,
+        "n_strict_receipt_le_t30": 98250,
+        "n_after_dedup": 98250,
+        "n_dropped_height_unusable": 0,
+        "p_source_counts": {
+          "ialt_std_atm": 98250
+        },
+        "n_rejected_qmat": 1161,
+        "n_rejected_qmwn": 389,
+        "n_after_track_thinning": 45311,
+        "n_dropped_track_thinning": 51389,
+        "n_after_platform_cap": 35573,
+        "n_dropped_platform_cap": 9738,
+        "n_platforms": 2889,
+        "n_valid_T": 35573,
+        "n_valid_uv": 35457,
+        "n_tokens": 35573,
+        "n_tokens_with_T": 35573,
+        "n_tokens_with_uv": 35457,
+        "n_tokens_with_both": 35457,
+        "n_tokens_with_finite_bg": 35573,
+        "frac_cruise": 0.7490231394767761,
+        "p_hpa_p10_p50_p90": [
+          216.6,
+          442.6,
+          886.4
+        ],
+        "age_h_p50": 1.9372222423553467,
+        "latency_min_p50_p95": [
+          6.4,
+          18.0
+        ],
+        "platform_tokens_p50_p95_max": [
+          10,
+          24,
+          24
+        ]
+      }
+    },
+    {
+      "valid": "2018-12-15T00:00:00",
+      "status": "ok",
+      "n_raw": 195304,
+      "n_tokens": 36065,
+      "n_platforms": 2859,
+      "bytes": 4296217,
+      "sha256": "edb012c429a012f230ef648583c4ec97b6e07a21d79428ccad9a787f4e431f39",
+      "funnel": {
+        "source": "aircraft",
+        "valid": "2018-12-15T00:00:00",
+        "params": {
+          "thin": "track_10min",
+          "pband_hpa": 50,
+          "max_per_platform": 24,
+          "qm_max": 2,
+          "t_range_K": [
+            180.0,
+            340.0
+          ],
+          "wspd_max": 130.0,
+          "height_sources": [
+            "prlc_direct",
+            "ialt_std_atm"
+          ],
+          "stream": "aircar",
+          "cross_stream": "not applicable (aircar only; AMDAR excluded by design)",
+          "dedup": "platform, minute, 0.001 deg; earliest receipt",
+          "wind": "u=-s*sin(dir), v=-s*cos(dir)"
+        },
+        "status": "ok",
+        "n_raw": 195304,
+        "files": [
+          "gdas.20181215.t00z.aircar.bufr_d.nr"
+        ],
+        "n_future_after_t": 93930,
+        "n_outside_window_before": 0,
+        "n_receipt_missing": 3,
+        "n_positioned_valid_range": 195295,
+        "n_strict_receipt_le_t30": 101258,
+        "n_after_dedup": 101258,
+        "n_dropped_height_unusable": 0,
+        "p_source_counts": {
+          "ialt_std_atm": 101258
+        },
+        "n_rejected_qmat": 1826,
+        "n_rejected_qmwn": 289,
+        "n_after_track_thinning": 46052,
+        "n_dropped_track_thinning": 53091,
+        "n_after_platform_cap": 36065,
+        "n_dropped_platform_cap": 9987,
+        "n_platforms": 2859,
+        "n_valid_T": 36065,
+        "n_valid_uv": 35958,
+        "n_tokens": 36065,
+        "n_tokens_with_T": 36065,
+        "n_tokens_with_uv": 35958,
+        "n_tokens_with_both": 35958,
+        "n_tokens_with_finite_bg": 36065,
+        "frac_cruise": 0.731096625328064,
+        "p_hpa_p10_p50_p90": [
+          216.6,
+          478.1,
+          895.5
+        ],
+        "age_h_p50": 1.9166667461395264,
+        "latency_min_p50_p95": [
+          6.3,
+          18.0
+        ],
+        "platform_tokens_p50_p95_max": [
+          11,
+          24,
+          24
+        ]
+      }
+    },
+    {
+      "valid": "2019-01-05T00:00:00",
+      "status": "ok",
+      "n_raw": 190758,
+      "n_tokens": 36028,
+      "n_platforms": 2866,
+      "bytes": 4291673,
+      "sha256": "5ee75ee960f56c63435b8b43659def12421b892fd0c2e07fda028c54e0803131",
+      "funnel": {
+        "source": "aircraft",
+        "valid": "2019-01-05T00:00:00",
+        "params": {
+          "thin": "track_10min",
+          "pband_hpa": 50,
+          "max_per_platform": 24,
+          "qm_max": 2,
+          "t_range_K": [
+            180.0,
+            340.0
+          ],
+          "wspd_max": 130.0,
+          "height_sources": [
+            "prlc_direct",
+            "ialt_std_atm"
+          ],
+          "stream": "aircar",
+          "cross_stream": "not applicable (aircar only; AMDAR excluded by design)",
+          "dedup": "platform, minute, 0.001 deg; earliest receipt",
+          "wind": "u=-s*sin(dir), v=-s*cos(dir)"
+        },
+        "status": "ok",
+        "n_raw": 190758,
+        "files": [
+          "gdas.20190105.t00z.aircar.bufr_d.nr"
+        ],
+        "n_future_after_t": 92422,
+        "n_outside_window_before": 0,
+        "n_receipt_missing": 3,
+        "n_positioned_valid_range": 190746,
+        "n_strict_receipt_le_t30": 98088,
+        "n_after_dedup": 98088,
+        "n_dropped_height_unusable": 0,
+        "p_source_counts": {
+          "ialt_std_atm": 98088
+        },
+        "n_rejected_qmat": 1355,
+        "n_rejected_qmwn": 456,
+        "n_after_track_thinning": 45644,
+        "n_dropped_track_thinning": 50633,
+        "n_after_platform_cap": 36028,
+        "n_dropped_platform_cap": 9616,
+        "n_platforms": 2866,
+        "n_valid_T": 36028,
+        "n_valid_uv": 35905,
+        "n_tokens": 36028,
+        "n_tokens_with_T": 36028,
+        "n_tokens_with_uv": 35905,
+        "n_tokens_with_both": 35905,
+        "n_tokens_with_finite_bg": 36028,
+        "frac_cruise": 0.7415065765380859,
+        "p_hpa_p10_p50_p90": [
+          216.6,
+          454.4,
+          890.5
+        ],
+        "age_h_p50": 1.9499999284744263,
+        "latency_min_p50_p95": [
+          6.1,
+          18.0
+        ],
+        "platform_tokens_p50_p95_max": [
+          11,
+          24,
+          24
+        ]
+      }
+    },
+    {
+      "valid": "2019-02-25T18:00:00",
+      "status": "ok",
+      "n_raw": 176384,
+      "n_tokens": 32674,
+      "n_platforms": 2647,
+      "bytes": 3892633,
+      "sha256": "70c6ae50f2d19f4a75f667128d91dbe06bb0b9013e305eaddf138eb4e38838c1",
+      "funnel": {
+        "source": "aircraft",
+        "valid": "2019-02-25T18:00:00",
+        "params": {
+          "thin": "track_10min",
+          "pband_hpa": 50,
+          "max_per_platform": 24,
+          "qm_max": 2,
+          "t_range_K": [
+            180.0,
+            340.0
+          ],
+          "wspd_max": 130.0,
+          "height_sources": [
+            "prlc_direct",
+            "ialt_std_atm"
+          ],
+          "stream": "aircar",
+          "cross_stream": "not applicable (aircar only; AMDAR excluded by design)",
+          "dedup": "platform, minute, 0.001 deg; earliest receipt",
+          "wind": "u=-s*sin(dir), v=-s*cos(dir)"
+        },
+        "status": "ok",
+        "n_raw": 176384,
+        "files": [
+          "gdas.20190225.t18z.aircar.bufr_d.nr"
+        ],
+        "n_future_after_t": 88198,
+        "n_outside_window_before": 0,
+        "n_receipt_missing": 3,
+        "n_positioned_valid_range": 176375,
+        "n_strict_receipt_le_t30": 88122,
+        "n_after_dedup": 88122,
+        "n_dropped_height_unusable": 0,
+        "p_source_counts": {
+          "ialt_std_atm": 88122
+        },
+        "n_rejected_qmat": 1383,
+        "n_rejected_qmwn": 447,
+        "n_after_track_thinning": 41487,
+        "n_dropped_track_thinning": 44805,
+        "n_after_platform_cap": 32674,
+        "n_dropped_platform_cap": 8813,
+        "n_platforms": 2647,
+        "n_valid_T": 32674,
+        "n_valid_uv": 32544,
+        "n_tokens": 32674,
+        "n_tokens_with_T": 32674,
+        "n_tokens_with_uv": 32544,
+        "n_tokens_with_both": 32544,
+        "n_tokens_with_finite_bg": 32674,
+        "frac_cruise": 0.7498928904533386,
+        "p_hpa_p10_p50_p90": [
+          216.5,
+          430.1,
+          892.4
+        ],
+        "age_h_p50": 1.9499999284744263,
+        "latency_min_p50_p95": [
+          6.8,
+          18.0
+        ],
+        "platform_tokens_p50_p95_max": [
+          10,
+          24,
+          24
+        ]
+      }
+    },
+    {
+      "valid": "2019-03-15T18:00:00",
+      "status": "ok",
+      "n_raw": 190758,
+      "n_tokens": 35947,
+      "n_platforms": 2907,
+      "bytes": 4282073,
+      "sha256": "64eb7cf8614ce3fb0414cc51e83baa43ec79fa21f158e1897b9dfc8d4401acee",
+      "funnel": {
+        "source": "aircraft",
+        "valid": "2019-03-15T18:00:00",
+        "params": {
+          "thin": "track_10min",
+          "pband_hpa": 50,
+          "max_per_platform": 24,
+          "qm_max": 2,
+          "t_range_K": [
+            180.0,
+            340.0
+          ],
+          "wspd_max": 130.0,
+          "height_sources": [
+            "prlc_direct",
+            "ialt_std_atm"
+          ],
+          "stream": "aircar",
+          "cross_stream": "not applicable (aircar only; AMDAR excluded by design)",
+          "dedup": "platform, minute, 0.001 deg; earliest receipt",
+          "wind": "u=-s*sin(dir), v=-s*cos(dir)"
+        },
+        "status": "ok",
+        "n_raw": 190758,
+        "files": [
+          "gdas.20190315.t18z.aircar.bufr_d.nr"
+        ],
+        "n_future_after_t": 93083,
+        "n_outside_window_before": 0,
+        "n_receipt_missing": 3,
+        "n_positioned_valid_range": 190746,
+        "n_strict_receipt_le_t30": 97584,
+        "n_after_dedup": 97584,
+        "n_dropped_height_unusable": 0,
+        "p_source_counts": {
+          "ialt_std_atm": 97584
+        },
+        "n_rejected_qmat": 1773,
+        "n_rejected_qmwn": 472,
+        "n_after_track_thinning": 45505,
+        "n_dropped_track_thinning": 49834,
+        "n_after_platform_cap": 35947,
+        "n_dropped_platform_cap": 9558,
+        "n_platforms": 2907,
+        "n_valid_T": 35947,
+        "n_valid_uv": 35834,
+        "n_tokens": 35947,
+        "n_tokens_with_T": 35947,
+        "n_tokens_with_uv": 35834,
+        "n_tokens_with_both": 35834,
+        "n_tokens_with_finite_bg": 35947,
+        "frac_cruise": 0.7550838589668274,
+        "p_hpa_p10_p50_p90": [
+          216.6,
+          424.3,
+          885.4
+        ],
+        "age_h_p50": 1.9666666984558105,
+        "latency_min_p50_p95": [
+          6.8,
+          17.0
+        ],
+        "platform_tokens_p50_p95_max": [
+          11,
+          24,
+          24
+        ]
+      }
+    },
+    {
+      "valid": "2019-04-05T18:00:00",
+      "status": "ok",
+      "n_raw": 195276,
+      "n_tokens": 35990,
+      "n_platforms": 2924,
+      "bytes": 4287129,
+      "sha256": "cc8c293f5337a63a848f48903e24069ebc5ff7c88d31d58a787f354a5e4aded7",
+      "funnel": {
+        "source": "aircraft",
+        "valid": "2019-04-05T18:00:00",
+        "params": {
+          "thin": "track_10min",
+          "pband_hpa": 50,
+          "max_per_platform": 24,
+          "qm_max": 2,
+          "t_range_K": [
+            180.0,
+            340.0
+          ],
+          "wspd_max": 130.0,
+          "height_sources": [
+            "prlc_direct",
+            "ialt_std_atm"
+          ],
+          "stream": "aircar",
+          "cross_stream": "not applicable (aircar only; AMDAR excluded by design)",
+          "dedup": "platform, minute, 0.001 deg; earliest receipt",
+          "wind": "u=-s*sin(dir), v=-s*cos(dir)"
+        },
+        "status": "ok",
+        "n_raw": 195276,
+        "files": [
+          "gdas.20190405.t18z.aircar.bufr_d.nr"
+        ],
+        "n_future_after_t": 96302,
+        "n_outside_window_before": 0,
+        "n_receipt_missing": 3,
+        "n_positioned_valid_range": 195262,
+        "n_strict_receipt_le_t30": 98941,
+        "n_after_dedup": 98941,
+        "n_dropped_height_unusable": 0,
+        "p_source_counts": {
+          "ialt_std_atm": 98941
+        },
+        "n_rejected_qmat": 1230,
+        "n_rejected_qmwn": 480,
+        "n_after_track_thinning": 45708,
+        "n_dropped_track_thinning": 51523,
+        "n_after_platform_cap": 35990,
+        "n_dropped_platform_cap": 9718,
+        "n_platforms": 2924,
+        "n_valid_T": 35990,
+        "n_valid_uv": 35873,
+        "n_tokens": 35990,
+        "n_tokens_with_T": 35990,
+        "n_tokens_with_uv": 35873,
+        "n_tokens_with_both": 35873,
+        "n_tokens_with_finite_bg": 35990,
+        "frac_cruise": 0.7510697245597839,
+        "p_hpa_p10_p50_p90": [
+          216.5,
+          441.1,
+          885.8
+        ],
+        "age_h_p50": 1.9833333492279053,
+        "latency_min_p50_p95": [
+          6.5,
+          17.4
+        ],
+        "platform_tokens_p50_p95_max": [
+          11,
+          24,
+          24
+        ]
+      }
+    },
+    {
+      "valid": "2019-05-25T12:00:00",
+      "status": "ok",
+      "n_raw": 120648,
+      "n_tokens": 15340,
+      "n_platforms": 1301,
+      "bytes": 1829785,
+      "sha256": "8821b3163271c55d7adaea81cad33d33db8960e479370b5f2d148552b70e7723",
+      "funnel": {
+        "source": "aircraft",
+        "valid": "2019-05-25T12:00:00",
+        "params": {
+          "thin": "track_10min",
+          "pband_hpa": 50,
+          "max_per_platform": 24,
+          "qm_max": 2,
+          "t_range_K": [
+            180.0,
+            340.0
+          ],
+          "wspd_max": 130.0,
+          "height_sources": [
+            "prlc_direct",
+            "ialt_std_atm"
+          ],
+          "stream": "aircar",
+          "cross_stream": "not applicable (aircar only; AMDAR excluded by design)",
+          "dedup": "platform, minute, 0.001 deg; earliest receipt",
+          "wind": "u=-s*sin(dir), v=-s*cos(dir)"
+        },
+        "status": "ok",
+        "n_raw": 120648,
+        "files": [
+          "gdas.20190525.t12z.aircar.bufr_d.nr"
+        ],
+        "n_future_after_t": 83977,
+        "n_outside_window_before": 0,
+        "n_receipt_missing": 3,
+        "n_positioned_valid_range": 120645,
+        "n_strict_receipt_le_t30": 36644,
+        "n_after_dedup": 36644,
+        "n_dropped_height_unusable": 0,
+        "p_source_counts": {
+          "ialt_std_atm": 36644
+        },
+        "n_rejected_qmat": 521,
+        "n_rejected_qmwn": 369,
+        "n_after_track_thinning": 16946,
+        "n_dropped_track_thinning": 18808,
+        "n_after_platform_cap": 15340,
+        "n_dropped_platform_cap": 1606,
+        "n_platforms": 1301,
+        "n_valid_T": 15340,
+        "n_valid_uv": 15257,
+        "n_tokens": 15340,
+        "n_tokens_with_T": 15340,
+        "n_tokens_with_uv": 15257,
+        "n_tokens_with_both": 15257,
+        "n_tokens_with_finite_bg": 15340,
+        "frac_cruise": 0.7353976368904114,
+        "p_hpa_p10_p50_p90": [
+          216.6,
+          465.2,
+          899.2
+        ],
+        "age_h_p50": 1.2468055486679077,
+        "latency_min_p50_p95": [
+          6.0,
+          18.0
+        ],
+        "platform_tokens_p50_p95_max": [
+          11,
+          24,
+          24
+        ]
+      }
+    },
+    {
+      "valid": "2019-06-15T12:00:00",
+      "status": "ok",
+      "n_raw": 130944,
+      "n_tokens": 17823,
+      "n_platforms": 1485,
+      "bytes": 2125145,
+      "sha256": "6be519e6b97e5a5ad466c0b5781a5e0de364e99f862e892bedd34876b58ec09a",
+      "funnel": {
+        "source": "aircraft",
+        "valid": "2019-06-15T12:00:00",
+        "params": {
+          "thin": "track_10min",
+          "pband_hpa": 50,
+          "max_per_platform": 24,
+          "qm_max": 2,
+          "t_range_K": [
+            180.0,
+            340.0
+          ],
+          "wspd_max": 130.0,
+          "height_sources": [
+            "prlc_direct",
+            "ialt_std_atm"
+          ],
+          "stream": "aircar",
+          "cross_stream": "not applicable (aircar only; AMDAR excluded by design)",
+          "dedup": "platform, minute, 0.001 deg; earliest receipt",
+          "wind": "u=-s*sin(dir), v=-s*cos(dir)"
+        },
+        "status": "ok",
+        "n_raw": 130944,
+        "files": [
+          "gdas.20190615.t12z.aircar.bufr_d.nr"
+        ],
+        "n_future_after_t": 87986,
+        "n_outside_window_before": 0,
+        "n_receipt_missing": 3,
+        "n_positioned_valid_range": 130940,
+        "n_strict_receipt_le_t30": 42908,
+        "n_after_dedup": 42908,
+        "n_dropped_height_unusable": 0,
+        "p_source_counts": {
+          "ialt_std_atm": 42908
+        },
+        "n_rejected_qmat": 957,
+        "n_rejected_qmwn": 400,
+        "n_after_track_thinning": 19777,
+        "n_dropped_track_thinning": 21774,
+        "n_after_platform_cap": 17823,
+        "n_dropped_platform_cap": 1954,
+        "n_platforms": 1485,
+        "n_valid_T": 17823,
+        "n_valid_uv": 17747,
+        "n_tokens": 17823,
+        "n_tokens_with_T": 17823,
+        "n_tokens_with_uv": 17747,
+        "n_tokens_with_both": 17747,
+        "n_tokens_with_finite_bg": 17823,
+        "frac_cruise": 0.7422431707382202,
+        "p_hpa_p10_p50_p90": [
+          215.6,
+          446.6,
+          893.2
+        ],
+        "age_h_p50": 1.25,
+        "latency_min_p50_p95": [
+          6.0,
+          18.0
+        ],
+        "platform_tokens_p50_p95_max": [
+          11,
+          24,
+          24
+        ]
+      }
+    },
+    {
+      "valid": "2019-07-05T12:00:00",
+      "status": "ok",
+      "n_raw": 115422,
+      "n_tokens": 15129,
+      "n_platforms": 1282,
+      "bytes": 1804697,
+      "sha256": "99da8f392d051483cf5a1f1d8f81848caecbacea64f20fbf6abaff31413d9d44",
+      "funnel": {
+        "source": "aircraft",
+        "valid": "2019-07-05T12:00:00",
+        "params": {
+          "thin": "track_10min",
+          "pband_hpa": 50,
+          "max_per_platform": 24,
+          "qm_max": 2,
+          "t_range_K": [
+            180.0,
+            340.0
+          ],
+          "wspd_max": 130.0,
+          "height_sources": [
+            "prlc_direct",
+            "ialt_std_atm"
+          ],
+          "stream": "aircar",
+          "cross_stream": "not applicable (aircar only; AMDAR excluded by design)",
+          "dedup": "platform, minute, 0.001 deg; earliest receipt",
+          "wind": "u=-s*sin(dir), v=-s*cos(dir)"
+        },
+        "status": "ok",
+        "n_raw": 115422,
+        "files": [
+          "gdas.20190705.t12z.aircar.bufr_d.nr"
+        ],
+        "n_future_after_t": 78768,
+        "n_outside_window_before": 0,
+        "n_receipt_missing": 3,
+        "n_positioned_valid_range": 115415,
+        "n_strict_receipt_le_t30": 36629,
+        "n_after_dedup": 36629,
+        "n_dropped_height_unusable": 0,
+        "p_source_counts": {
+          "ialt_std_atm": 36629
+        },
+        "n_rejected_qmat": 893,
+        "n_rejected_qmwn": 448,
+        "n_after_track_thinning": 16502,
+        "n_dropped_track_thinning": 18786,
+        "n_after_platform_cap": 15129,
+        "n_dropped_platform_cap": 1373,
+        "n_platforms": 1282,
+        "n_valid_T": 15129,
+        "n_valid_uv": 15067,
+        "n_tokens": 15129,
+        "n_tokens_with_T": 15129,
+        "n_tokens_with_uv": 15067,
+        "n_tokens_with_both": 15067,
+        "n_tokens_with_finite_bg": 15129,
+        "frac_cruise": 0.728071928024292,
+        "p_hpa_p10_p50_p90": [
+          216.6,
+          469.6,
+          899.1
+        ],
+        "age_h_p50": 1.316666603088379,
+        "latency_min_p50_p95": [
+          6.0,
+          18.4
+        ],
+        "platform_tokens_p50_p95_max": [
+          11,
+          24,
+          24
+        ]
+      }
+    },
+    {
+      "valid": "2019-08-25T06:00:00",
+      "status": "ok",
+      "n_raw": 39069,
+      "n_tokens": 12871,
+      "n_platforms": 1235,
+      "bytes": 1535897,
+      "sha256": "40843f60cb14951d6d4692363cc319c624238c89d16fbcf6e1e49029f8841bdd",
+      "funnel": {
+        "source": "aircraft",
+        "valid": "2019-08-25T06:00:00",
+        "params": {
+          "thin": "track_10min",
+          "pband_hpa": 50,
+          "max_per_platform": 24,
+          "qm_max": 2,
+          "t_range_K": [
+            180.0,
+            340.0
+          ],
+          "wspd_max": 130.0,
+          "height_sources": [
+            "prlc_direct",
+            "ialt_std_atm"
+          ],
+          "stream": "aircar",
+          "cross_stream": "not applicable (aircar only; AMDAR excluded by design)",
+          "dedup": "platform, minute, 0.001 deg; earliest receipt",
+          "wind": "u=-s*sin(dir), v=-s*cos(dir)"
+        },
+        "status": "ok",
+        "n_raw": 39069,
+        "files": [
+          "gdas.20190825.t06z.aircar.bufr_d.nr"
+        ],
+        "n_future_after_t": 11079,
+        "n_outside_window_before": 0,
+        "n_receipt_missing": 3,
+        "n_positioned_valid_range": 39062,
+        "n_strict_receipt_le_t30": 27980,
+        "n_after_dedup": 27980,
+        "n_dropped_height_unusable": 0,
+        "p_source_counts": {
+          "ialt_std_atm": 27980
+        },
+        "n_rejected_qmat": 441,
+        "n_rejected_qmwn": 403,
+        "n_after_track_thinning": 13725,
+        "n_dropped_track_thinning": 13411,
+        "n_after_platform_cap": 12871,
+        "n_dropped_platform_cap": 854,
+        "n_platforms": 1235,
+        "n_valid_T": 12871,
+        "n_valid_uv": 12850,
+        "n_tokens": 12871,
+        "n_tokens_with_T": 12871,
+        "n_tokens_with_uv": 12850,
+        "n_tokens_with_both": 12850,
+        "n_tokens_with_finite_bg": 12871,
+        "frac_cruise": 0.7593815326690674,
+        "p_hpa_p10_p50_p90": [
+          206.3,
+          369.4,
+          876.4
+        ],
+        "age_h_p50": 2.3333334922790527,
+        "latency_min_p50_p95": [
+          6.0,
+          15.4
+        ],
+        "platform_tokens_p50_p95_max": [
+          9,
+          24,
+          24
+        ]
+      }
+    },
+    {
+      "valid": "2019-09-15T06:00:00",
+      "status": "ok",
+      "n_raw": 36055,
+      "n_tokens": 12095,
+      "n_platforms": 1126,
+      "bytes": 1443481,
+      "sha256": "a5826bbfb5564bc893d9f72de504ad0cc8caf3b801391fd1f5a84648b53e6178",
+      "funnel": {
+        "source": "aircraft",
+        "valid": "2019-09-15T06:00:00",
+        "params": {
+          "thin": "track_10min",
+          "pband_hpa": 50,
+          "max_per_platform": 24,
+          "qm_max": 2,
+          "t_range_K": [
+            180.0,
+            340.0
+          ],
+          "wspd_max": 130.0,
+          "height_sources": [
+            "prlc_direct",
+            "ialt_std_atm"
+          ],
+          "stream": "aircar",
+          "cross_stream": "not applicable (aircar only; AMDAR excluded by design)",
+          "dedup": "platform, minute, 0.001 deg; earliest receipt",
+          "wind": "u=-s*sin(dir), v=-s*cos(dir)"
+        },
+        "status": "ok",
+        "n_raw": 36055,
+        "files": [
+          "gdas.20190915.t06z.aircar.bufr_d.nr"
+        ],
+        "n_future_after_t": 9807,
+        "n_outside_window_before": 0,
+        "n_receipt_missing": 3,
+        "n_positioned_valid_range": 36044,
+        "n_strict_receipt_le_t30": 26239,
+        "n_after_dedup": 26239,
+        "n_dropped_height_unusable": 0,
+        "p_source_counts": {
+          "ialt_std_atm": 26239
+        },
+        "n_rejected_qmat": 449,
+        "n_rejected_qmwn": 353,
+        "n_after_track_thinning": 12979,
+        "n_dropped_track_thinning": 12458,
+        "n_after_platform_cap": 12095,
+        "n_dropped_platform_cap": 884,
+        "n_platforms": 1126,
+        "n_valid_T": 12095,
+        "n_valid_uv": 12075,
+        "n_tokens": 12095,
+        "n_tokens_with_T": 12095,
+        "n_tokens_with_uv": 12075,
+        "n_tokens_with_both": 12075,
+        "n_tokens_with_finite_bg": 12095,
+        "frac_cruise": 0.774617612361908,
+        "p_hpa_p10_p50_p90": [
+          206.3,
+          343.6,
+          866.4
+        ],
+        "age_h_p50": 2.3550000190734863,
+        "latency_min_p50_p95": [
+          6.0,
+          16.0
+        ],
+        "platform_tokens_p50_p95_max": [
+          9,
+          24,
+          24
+        ]
+      }
+    },
+    {
+      "valid": "2019-10-05T06:00:00",
+      "status": "ok",
+      "n_raw": 75630,
+      "n_tokens": 24311,
+      "n_platforms": 1878,
+      "bytes": 2897241,
+      "sha256": "bb5a0eb1e9f0be4a283f69df84692cd7e460807bb08395a19c7990cce9e185a6",
+      "funnel": {
+        "source": "aircraft",
+        "valid": "2019-10-05T06:00:00",
+        "params": {
+          "thin": "track_10min",
+          "pband_hpa": 50,
+          "max_per_platform": 24,
+          "qm_max": 2,
+          "t_range_K": [
+            180.0,
+            340.0
+          ],
+          "wspd_max": 130.0,
+          "height_sources": [
+            "prlc_direct",
+            "ialt_std_atm"
+          ],
+          "stream": "aircar",
+          "cross_stream": "not applicable (aircar only; AMDAR excluded by design)",
+          "dedup": "platform, minute, 0.001 deg; earliest receipt",
+          "wind": "u=-s*sin(dir), v=-s*cos(dir)"
+        },
+        "status": "ok",
+        "n_raw": 75630,
+        "files": [
+          "gdas.20191005.t06z.aircar.bufr_d.nr"
+        ],
+        "n_future_after_t": 13903,
+        "n_outside_window_before": 0,
+        "n_receipt_missing": 3,
+        "n_positioned_valid_range": 75622,
+        "n_strict_receipt_le_t30": 61543,
+        "n_after_dedup": 61543,
+        "n_dropped_height_unusable": 0,
+        "p_source_counts": {
+          "ialt_std_atm": 61543
+        },
+        "n_rejected_qmat": 1160,
+        "n_rejected_qmwn": 351,
+        "n_after_track_thinning": 29325,
+        "n_dropped_track_thinning": 30707,
+        "n_after_platform_cap": 24311,
+        "n_dropped_platform_cap": 5014,
+        "n_platforms": 1878,
+        "n_valid_T": 24311,
+        "n_valid_uv": 24253,
+        "n_tokens": 24311,
+        "n_tokens_with_T": 24311,
+        "n_tokens_with_uv": 24253,
+        "n_tokens_with_both": 24253,
+        "n_tokens_with_finite_bg": 24311,
+        "frac_cruise": 0.7319320440292358,
+        "p_hpa_p10_p50_p90": [
+          206.3,
+          466.0,
+          892.8
+        ],
+        "age_h_p50": 2.2894444465637207,
+        "latency_min_p50_p95": [
+          6.0,
+          17.0
+        ],
+        "platform_tokens_p50_p95_max": [
+          13,
+          24,
+          24
+        ]
+      }
+    },
+    {
+      "valid": "2019-11-25T00:00:00",
+      "status": "ok",
+      "n_raw": 202357,
+      "n_tokens": 36901,
+      "n_platforms": 2841,
+      "bytes": 4395545,
+      "sha256": "949239740323fb6a0d7ba61c6368a0e668dafd1385528f07290caa0ed3d70cf3",
+      "funnel": {
+        "source": "aircraft",
+        "valid": "2019-11-25T00:00:00",
+        "params": {
+          "thin": "track_10min",
+          "pband_hpa": 50,
+          "max_per_platform": 24,
+          "qm_max": 2,
+          "t_range_K": [
+            180.0,
+            340.0
+          ],
+          "wspd_max": 130.0,
+          "height_sources": [
+            "prlc_direct",
+            "ialt_std_atm"
+          ],
+          "stream": "aircar",
+          "cross_stream": "not applicable (aircar only; AMDAR excluded by design)",
+          "dedup": "platform, minute, 0.001 deg; earliest receipt",
+          "wind": "u=-s*sin(dir), v=-s*cos(dir)"
+        },
+        "status": "ok",
+        "n_raw": 202357,
+        "files": [
+          "gdas.20191125.t00z.aircar.bufr_d.nr"
+        ],
+        "n_future_after_t": 99474,
+        "n_outside_window_before": 0,
+        "n_receipt_missing": 3,
+        "n_positioned_valid_range": 202346,
+        "n_strict_receipt_le_t30": 102862,
+        "n_after_dedup": 102862,
+        "n_dropped_height_unusable": 0,
+        "p_source_counts": {
+          "ialt_std_atm": 102862
+        },
+        "n_rejected_qmat": 1162,
+        "n_rejected_qmwn": 312,
+        "n_after_track_thinning": 46884,
+        "n_dropped_track_thinning": 54504,
+        "n_after_platform_cap": 36901,
+        "n_dropped_platform_cap": 9983,
+        "n_platforms": 2841,
+        "n_valid_T": 36901,
+        "n_valid_uv": 36768,
+        "n_tokens": 36901,
+        "n_tokens_with_T": 36901,
+        "n_tokens_with_uv": 36768,
+        "n_tokens_with_both": 36768,
+        "n_tokens_with_finite_bg": 36901,
+        "frac_cruise": 0.7273244857788086,
+        "p_hpa_p10_p50_p90": [
+          216.6,
+          483.8,
+          894.2
+        ],
+        "age_h_p50": 1.9499999284744263,
+        "latency_min_p50_p95": [
+          6.0,
+          17.2
+        ],
+        "platform_tokens_p50_p95_max": [
+          12,
+          24,
+          24
+        ]
+      }
+    },
+    {
+      "valid": "2019-12-15T00:00:00",
+      "status": "ok",
+      "n_raw": 167513,
+      "n_tokens": 34180,
+      "n_platforms": 2646,
+      "bytes": 4071769,
+      "sha256": "c0983a2270509fd9134a0abfee1713e2f47f79512df0c60d178ebe97818f6592",
+      "funnel": {
+        "source": "aircraft",
+        "valid": "2019-12-15T00:00:00",
+        "params": {
+          "thin": "track_10min",
+          "pband_hpa": 50,
+          "max_per_platform": 24,
+          "qm_max": 2,
+          "t_range_K": [
+            180.0,
+            340.0
+          ],
+          "wspd_max": 130.0,
+          "height_sources": [
+            "prlc_direct",
+            "ialt_std_atm"
+          ],
+          "stream": "aircar",
+          "cross_stream": "not applicable (aircar only; AMDAR excluded by design)",
+          "dedup": "platform, minute, 0.001 deg; earliest receipt",
+          "wind": "u=-s*sin(dir), v=-s*cos(dir)"
+        },
+        "status": "ok",
+        "n_raw": 167513,
+        "files": [
+          "gdas.20191215.t00z.aircar.bufr_d.nr"
+        ],
+        "n_future_after_t": 74981,
+        "n_outside_window_before": 0,
+        "n_receipt_missing": 3,
+        "n_positioned_valid_range": 167503,
+        "n_strict_receipt_le_t30": 92503,
+        "n_after_dedup": 92503,
+        "n_dropped_height_unusable": 0,
+        "p_source_counts": {
+          "ialt_std_atm": 92503
+        },
+        "n_rejected_qmat": 1214,
+        "n_rejected_qmwn": 274,
+        "n_after_track_thinning": 42180,
+        "n_dropped_track_thinning": 48835,
+        "n_after_platform_cap": 34180,
+        "n_dropped_platform_cap": 8000,
+        "n_platforms": 2646,
+        "n_valid_T": 34180,
+        "n_valid_uv": 34079,
+        "n_tokens": 34180,
+        "n_tokens_with_T": 34180,
+        "n_tokens_with_uv": 34079,
+        "n_tokens_with_both": 34079,
+        "n_tokens_with_finite_bg": 34180,
+        "frac_cruise": 0.7346986532211304,
+        "p_hpa_p10_p50_p90": [
+          216.6,
+          469.0,
+          891.1
+        ],
+        "age_h_p50": 1.933333396911621,
+        "latency_min_p50_p95": [
+          6.0,
+          17.0
+        ],
+        "platform_tokens_p50_p95_max": [
+          12,
+          24,
+          24
+        ]
+      }
+    },
+    {
+      "valid": "2020-01-05T00:00:00",
+      "status": "ok",
+      "n_raw": 177322,
+      "n_tokens": 35308,
+      "n_platforms": 2806,
+      "bytes": 4206041,
+      "sha256": "18c54d312a0c8802062d458c6b8c10c13471f7881be330737b1022bcec19c919",
+      "funnel": {
+        "source": "aircraft",
+        "valid": "2020-01-05T00:00:00",
+        "params": {
+          "thin": "track_10min",
+          "pband_hpa": 50,
+          "max_per_platform": 24,
+          "qm_max": 2,
+          "t_range_K": [
+            180.0,
+            340.0
+          ],
+          "wspd_max": 130.0,
+          "height_sources": [
+            "prlc_direct",
+            "ialt_std_atm"
+          ],
+          "stream": "aircar",
+          "cross_stream": "not applicable (aircar only; AMDAR excluded by design)",
+          "dedup": "platform, minute, 0.001 deg; earliest receipt",
+          "wind": "u=-s*sin(dir), v=-s*cos(dir)"
+        },
+        "status": "ok",
+        "n_raw": 177322,
+        "files": [
+          "gdas.20200105.t00z.aircar.bufr_d.nr"
+        ],
+        "n_future_after_t": 83721,
+        "n_outside_window_before": 0,
+        "n_receipt_missing": 3,
+        "n_positioned_valid_range": 177312,
+        "n_strict_receipt_le_t30": 93591,
+        "n_after_dedup": 93591,
+        "n_dropped_height_unusable": 0,
+        "p_source_counts": {
+          "ialt_std_atm": 93591
+        },
+        "n_rejected_qmat": 1171,
+        "n_rejected_qmwn": 286,
+        "n_after_track_thinning": 42502,
+        "n_dropped_track_thinning": 49632,
+        "n_after_platform_cap": 35308,
+        "n_dropped_platform_cap": 7194,
+        "n_platforms": 2806,
+        "n_valid_T": 35308,
+        "n_valid_uv": 35207,
+        "n_tokens": 35308,
+        "n_tokens_with_T": 35308,
+        "n_tokens_with_uv": 35207,
+        "n_tokens_with_both": 35207,
+        "n_tokens_with_finite_bg": 35308,
+        "frac_cruise": 0.7247082591056824,
+        "p_hpa_p10_p50_p90": [
+          216.6,
+          481.2,
+          896.9
+        ],
+        "age_h_p50": 1.933333396911621,
+        "latency_min_p50_p95": [
+          6.1,
+          17.0
+        ],
+        "platform_tokens_p50_p95_max": [
+          12,
+          24,
+          24
+        ]
+      }
+    },
+    {
+      "valid": "2020-01-15T06:00:00",
+      "status": "ok",
+      "n_raw": 93584,
+      "n_tokens": 27489,
+      "n_platforms": 2001,
+      "bytes": 3275609,
+      "sha256": "57bc07f64dc570334b4d6af02631d2770a501422febd4353275f0e31e18f208b",
+      "funnel": {
+        "source": "aircraft",
+        "valid": "2020-01-15T06:00:00",
+        "params": {
+          "thin": "track_10min",
+          "pband_hpa": 50,
+          "max_per_platform": 24,
+          "qm_max": 2,
+          "t_range_K": [
+            180.0,
+            340.0
+          ],
+          "wspd_max": 130.0,
+          "height_sources": [
+            "prlc_direct",
+            "ialt_std_atm"
+          ],
+          "stream": "aircar",
+          "cross_stream": "not applicable (aircar only; AMDAR excluded by design)",
+          "dedup": "platform, minute, 0.001 deg; earliest receipt",
+          "wind": "u=-s*sin(dir), v=-s*cos(dir)"
+        },
+        "status": "ok",
+        "n_raw": 93584,
+        "files": [
+          "gdas.20200115.t06z.aircar.bufr_d.nr"
+        ],
+        "n_future_after_t": 18796,
+        "n_outside_window_before": 0,
+        "n_receipt_missing": 3,
+        "n_positioned_valid_range": 93578,
+        "n_strict_receipt_le_t30": 74745,
+        "n_after_dedup": 74745,
+        "n_dropped_height_unusable": 0,
+        "p_source_counts": {
+          "ialt_std_atm": 74745
+        },
+        "n_rejected_qmat": 1796,
+        "n_rejected_qmwn": 334,
+        "n_after_track_thinning": 33902,
+        "n_dropped_track_thinning": 38713,
+        "n_after_platform_cap": 27489,
+        "n_dropped_platform_cap": 6413,
+        "n_platforms": 2001,
+        "n_valid_T": 27489,
+        "n_valid_uv": 27422,
+        "n_tokens": 27489,
+        "n_tokens_with_T": 27489,
+        "n_tokens_with_uv": 27422,
+        "n_tokens_with_both": 27422,
+        "n_tokens_with_finite_bg": 27489,
+        "frac_cruise": 0.7345847487449646,
+        "p_hpa_p10_p50_p90": [
+          206.5,
+          465.8,
+          891.1
+        ],
+        "age_h_p50": 2.200000047683716,
+        "latency_min_p50_p95": [
+          6.0,
+          16.8
+        ],
+        "platform_tokens_p50_p95_max": [
+          14,
+          24,
+          24
+        ]
+      }
+    },
+    {
+      "valid": "2020-01-25T12:00:00",
+      "status": "ok",
+      "n_raw": 82004,
+      "n_tokens": 8263,
+      "n_platforms": 790,
+      "bytes": 987545,
+      "sha256": "02fdfac70eeae17c13616ceb98f7d8d3b77a9e58636009d4aaeb735d089a96e8",
+      "funnel": {
+        "source": "aircraft",
+        "valid": "2020-01-25T12:00:00",
+        "params": {
+          "thin": "track_10min",
+          "pband_hpa": 50,
+          "max_per_platform": 24,
+          "qm_max": 2,
+          "t_range_K": [
+            180.0,
+            340.0
+          ],
+          "wspd_max": 130.0,
+          "height_sources": [
+            "prlc_direct",
+            "ialt_std_atm"
+          ],
+          "stream": "aircar",
+          "cross_stream": "not applicable (aircar only; AMDAR excluded by design)",
+          "dedup": "platform, minute, 0.001 deg; earliest receipt",
+          "wind": "u=-s*sin(dir), v=-s*cos(dir)"
+        },
+        "status": "ok",
+        "n_raw": 82004,
+        "files": [
+          "gdas.20200125.t12z.aircar.bufr_d.nr"
+        ],
+        "n_future_after_t": 62827,
+        "n_outside_window_before": 0,
+        "n_receipt_missing": 3,
+        "n_positioned_valid_range": 82001,
+        "n_strict_receipt_le_t30": 19082,
+        "n_after_dedup": 19082,
+        "n_dropped_height_unusable": 0,
+        "p_source_counts": {
+          "ialt_std_atm": 19082
+        },
+        "n_rejected_qmat": 381,
+        "n_rejected_qmwn": 362,
+        "n_after_track_thinning": 8708,
+        "n_dropped_track_thinning": 9631,
+        "n_after_platform_cap": 8263,
+        "n_dropped_platform_cap": 445,
+        "n_platforms": 790,
+        "n_valid_T": 8263,
+        "n_valid_uv": 8228,
+        "n_tokens": 8263,
+        "n_tokens_with_T": 8263,
+        "n_tokens_with_uv": 8228,
+        "n_tokens_with_both": 8228,
+        "n_tokens_with_finite_bg": 8263,
+        "frac_cruise": 0.7591673731803894,
+        "p_hpa_p10_p50_p90": [
+          216.6,
+          384.5,
+          891.6
+        ],
+        "age_h_p50": 1.100000023841858,
+        "latency_min_p50_p95": [
+          5.6,
+          17.0
+        ],
+        "platform_tokens_p50_p95_max": [
+          8,
+          24,
+          24
+        ]
+      }
+    },
+    {
+      "valid": "2020-02-05T06:00:00",
+      "status": "ok",
+      "n_raw": 91070,
+      "n_tokens": 26632,
+      "n_platforms": 1940,
+      "bytes": 3173529,
+      "sha256": "e04c7d3cc496273b96129e8db74608493b1be3737b1c6cf94937918fbebddea8",
+      "funnel": {
+        "source": "aircraft",
+        "valid": "2020-02-05T06:00:00",
+        "params": {
+          "thin": "track_10min",
+          "pband_hpa": 50,
+          "max_per_platform": 24,
+          "qm_max": 2,
+          "t_range_K": [
+            180.0,
+            340.0
+          ],
+          "wspd_max": 130.0,
+          "height_sources": [
+            "prlc_direct",
+            "ialt_std_atm"
+          ],
+          "stream": "aircar",
+          "cross_stream": "not applicable (aircar only; AMDAR excluded by design)",
+          "dedup": "platform, minute, 0.001 deg; earliest receipt",
+          "wind": "u=-s*sin(dir), v=-s*cos(dir)"
+        },
+        "status": "ok",
+        "n_raw": 91070,
+        "files": [
+          "gdas.20200205.t06z.aircar.bufr_d.nr"
+        ],
+        "n_future_after_t": 18904,
+        "n_outside_window_before": 0,
+        "n_receipt_missing": 3,
+        "n_positioned_valid_range": 91047,
+        "n_strict_receipt_le_t30": 71961,
+        "n_after_dedup": 71961,
+        "n_dropped_height_unusable": 0,
+        "p_source_counts": {
+          "ialt_std_atm": 71961
+        },
+        "n_rejected_qmat": 1299,
+        "n_rejected_qmwn": 247,
+        "n_after_track_thinning": 32573,
+        "n_dropped_track_thinning": 37842,
+        "n_after_platform_cap": 26632,
+        "n_dropped_platform_cap": 5941,
+        "n_platforms": 1940,
+        "n_valid_T": 26632,
+        "n_valid_uv": 26557,
+        "n_tokens": 26632,
+        "n_tokens_with_T": 26632,
+        "n_tokens_with_uv": 26557,
+        "n_tokens_with_both": 26557,
+        "n_tokens_with_finite_bg": 26632,
+        "frac_cruise": 0.7338164448738098,
+        "p_hpa_p10_p50_p90": [
+          206.3,
+          466.5,
+          888.5
+        ],
+        "age_h_p50": 2.183333396911621,
+        "latency_min_p50_p95": [
+          6.2,
+          16.1
+        ],
+        "platform_tokens_p50_p95_max": [
+          14,
+          24,
+          24
+        ]
+      }
+    },
+    {
+      "valid": "2020-02-15T12:00:00",
+      "status": "ok",
+      "n_raw": 83853,
+      "n_tokens": 8427,
+      "n_platforms": 793,
+      "bytes": 1007129,
+      "sha256": "70380c197549d743d8aa0a5b50dd2d339d8a5db454af4410f933b0100d880b58",
+      "funnel": {
+        "source": "aircraft",
+        "valid": "2020-02-15T12:00:00",
+        "params": {
+          "thin": "track_10min",
+          "pband_hpa": 50,
+          "max_per_platform": 24,
+          "qm_max": 2,
+          "t_range_K": [
+            180.0,
+            340.0
+          ],
+          "wspd_max": 130.0,
+          "height_sources": [
+            "prlc_direct",
+            "ialt_std_atm"
+          ],
+          "stream": "aircar",
+          "cross_stream": "not applicable (aircar only; AMDAR excluded by design)",
+          "dedup": "platform, minute, 0.001 deg; earliest receipt",
+          "wind": "u=-s*sin(dir), v=-s*cos(dir)"
+        },
+        "status": "ok",
+        "n_raw": 83853,
+        "files": [
+          "gdas.20200215.t12z.aircar.bufr_d.nr"
+        ],
+        "n_future_after_t": 64056,
+        "n_outside_window_before": 0,
+        "n_receipt_missing": 3,
+        "n_positioned_valid_range": 83849,
+        "n_strict_receipt_le_t30": 19768,
+        "n_after_dedup": 19768,
+        "n_dropped_height_unusable": 0,
+        "p_source_counts": {
+          "ialt_std_atm": 19768
+        },
+        "n_rejected_qmat": 551,
+        "n_rejected_qmwn": 371,
+        "n_after_track_thinning": 8887,
+        "n_dropped_track_thinning": 9959,
+        "n_after_platform_cap": 8427,
+        "n_dropped_platform_cap": 460,
+        "n_platforms": 793,
+        "n_valid_T": 8427,
+        "n_valid_uv": 8386,
+        "n_tokens": 8427,
+        "n_tokens_with_T": 8427,
+        "n_tokens_with_uv": 8386,
+        "n_tokens_with_both": 8386,
+        "n_tokens_with_finite_bg": 8427,
+        "frac_cruise": 0.7564969658851624,
+        "p_hpa_p10_p50_p90": [
+          216.6,
+          385.6,
+          893.6
+        ],
+        "age_h_p50": 1.085277795791626,
+        "latency_min_p50_p95": [
+          5.5,
+          17.7
+        ],
+        "platform_tokens_p50_p95_max": [
+          9,
+          24,
+          24
+        ]
+      }
+    },
+    {
+      "valid": "2020-02-25T18:00:00",
+      "status": "ok",
+      "n_raw": 203234,
+      "n_tokens": 37682,
+      "n_platforms": 2870,
+      "bytes": 4488537,
+      "sha256": "25243156d4cd034428cb0327337172ad17cd741ceae7f838ef21ac8e035c2731",
+      "funnel": {
+        "source": "aircraft",
+        "valid": "2020-02-25T18:00:00",
+        "params": {
+          "thin": "track_10min",
+          "pband_hpa": 50,
+          "max_per_platform": 24,
+          "qm_max": 2,
+          "t_range_K": [
+            180.0,
+            340.0
+          ],
+          "wspd_max": 130.0,
+          "height_sources": [
+            "prlc_direct",
+            "ialt_std_atm"
+          ],
+          "stream": "aircar",
+          "cross_stream": "not applicable (aircar only; AMDAR excluded by design)",
+          "dedup": "platform, minute, 0.001 deg; earliest receipt",
+          "wind": "u=-s*sin(dir), v=-s*cos(dir)"
+        },
+        "status": "ok",
+        "n_raw": 203234,
+        "files": [
+          "gdas.20200225.t18z.aircar.bufr_d.nr"
+        ],
+        "n_future_after_t": 100247,
+        "n_outside_window_before": 0,
+        "n_receipt_missing": 3,
+        "n_positioned_valid_range": 203222,
+        "n_strict_receipt_le_t30": 102980,
+        "n_after_dedup": 102980,
+        "n_dropped_height_unusable": 0,
+        "p_source_counts": {
+          "ialt_std_atm": 102980
+        },
+        "n_rejected_qmat": 1743,
+        "n_rejected_qmwn": 424,
+        "n_after_track_thinning": 47036,
+        "n_dropped_track_thinning": 53777,
+        "n_after_platform_cap": 37682,
+        "n_dropped_platform_cap": 9354,
+        "n_platforms": 2870,
+        "n_valid_T": 37682,
+        "n_valid_uv": 37534,
+        "n_tokens": 37682,
+        "n_tokens_with_T": 37682,
+        "n_tokens_with_uv": 37534,
+        "n_tokens_with_both": 37534,
+        "n_tokens_with_finite_bg": 37682,
+        "frac_cruise": 0.7372220158576965,
+        "p_hpa_p10_p50_p90": [
+          207.3,
+          464.1,
+          894.2
+        ],
+        "age_h_p50": 1.9499999284744263,
+        "latency_min_p50_p95": [
+          6.0,
+          16.7
+        ],
+        "platform_tokens_p50_p95_max": [
+          13,
+          24,
+          24
+        ]
+      }
+    },
+    {
+      "valid": "2020-03-05T12:00:00",
+      "status": "ok",
+      "n_raw": 109077,
+      "n_tokens": 11080,
+      "n_platforms": 957,
+      "bytes": 1322841,
+      "sha256": "ad9c904b628af5cebd0dbe3907d01fddd08315d05b7aa9aa398f33359130664a",
+      "funnel": {
+        "source": "aircraft",
+        "valid": "2020-03-05T12:00:00",
+        "params": {
+          "thin": "track_10min",
+          "pband_hpa": 50,
+          "max_per_platform": 24,
+          "qm_max": 2,
+          "t_range_K": [
+            180.0,
+            340.0
+          ],
+          "wspd_max": 130.0,
+          "height_sources": [
+            "prlc_direct",
+            "ialt_std_atm"
+          ],
+          "stream": "aircar",
+          "cross_stream": "not applicable (aircar only; AMDAR excluded by design)",
+          "dedup": "platform, minute, 0.001 deg; earliest receipt",
+          "wind": "u=-s*sin(dir), v=-s*cos(dir)"
+        },
+        "status": "ok",
+        "n_raw": 109077,
+        "files": [
+          "gdas.20200305.t12z.aircar.bufr_d.nr"
+        ],
+        "n_future_after_t": 79837,
+        "n_outside_window_before": 0,
+        "n_receipt_missing": 3,
+        "n_positioned_valid_range": 109073,
+        "n_strict_receipt_le_t30": 29235,
+        "n_after_dedup": 29235,
+        "n_dropped_height_unusable": 0,
+        "p_source_counts": {
+          "ialt_std_atm": 29235
+        },
+        "n_rejected_qmat": 1155,
+        "n_rejected_qmwn": 364,
+        "n_after_track_thinning": 12223,
+        "n_dropped_track_thinning": 15493,
+        "n_after_platform_cap": 11080,
+        "n_dropped_platform_cap": 1143,
+        "n_platforms": 957,
+        "n_valid_T": 11080,
+        "n_valid_uv": 11002,
+        "n_tokens": 11080,
+        "n_tokens_with_T": 11080,
+        "n_tokens_with_uv": 11002,
+        "n_tokens_with_both": 11002,
+        "n_tokens_with_finite_bg": 11080,
+        "frac_cruise": 0.7320396900177002,
+        "p_hpa_p10_p50_p90": [
+          216.6,
+          458.9,
+          900.9
+        ],
+        "age_h_p50": 1.4666666984558105,
+        "latency_min_p50_p95": [
+          6.0,
+          17.2
+        ],
+        "platform_tokens_p50_p95_max": [
+          11,
+          24,
+          24
+        ]
+      }
+    },
+    {
+      "valid": "2020-03-15T18:00:00",
+      "status": "ok",
+      "n_raw": 187943,
+      "n_tokens": 34822,
+      "n_platforms": 2792,
+      "bytes": 4148185,
+      "sha256": "d6c18f54da5785ac66758d926506bcea512689898b302480f95f7dda4c97ab67",
+      "funnel": {
+        "source": "aircraft",
+        "valid": "2020-03-15T18:00:00",
+        "params": {
+          "thin": "track_10min",
+          "pband_hpa": 50,
+          "max_per_platform": 24,
+          "qm_max": 2,
+          "t_range_K": [
+            180.0,
+            340.0
+          ],
+          "wspd_max": 130.0,
+          "height_sources": [
+            "prlc_direct",
+            "ialt_std_atm"
+          ],
+          "stream": "aircar",
+          "cross_stream": "not applicable (aircar only; AMDAR excluded by design)",
+          "dedup": "platform, minute, 0.001 deg; earliest receipt",
+          "wind": "u=-s*sin(dir), v=-s*cos(dir)"
+        },
+        "status": "ok",
+        "n_raw": 187943,
+        "files": [
+          "gdas.20200315.t18z.aircar.bufr_d.nr"
+        ],
+        "n_future_after_t": 95254,
+        "n_outside_window_before": 0,
+        "n_receipt_missing": 3,
+        "n_positioned_valid_range": 187925,
+        "n_strict_receipt_le_t30": 92562,
+        "n_after_dedup": 92562,
+        "n_dropped_height_unusable": 0,
+        "p_source_counts": {
+          "ialt_std_atm": 92562
+        },
+        "n_rejected_qmat": 1218,
+        "n_rejected_qmwn": 294,
+        "n_after_track_thinning": 43558,
+        "n_dropped_track_thinning": 47492,
+        "n_after_platform_cap": 34822,
+        "n_dropped_platform_cap": 8736,
+        "n_platforms": 2792,
+        "n_valid_T": 34822,
+        "n_valid_uv": 34705,
+        "n_tokens": 34822,
+        "n_tokens_with_T": 34822,
+        "n_tokens_with_uv": 34705,
+        "n_tokens_with_both": 34705,
+        "n_tokens_with_finite_bg": 34822,
+        "frac_cruise": 0.743782639503479,
+        "p_hpa_p10_p50_p90": [
+          197.4,
+          439.7,
+          895.0
+        ],
+        "age_h_p50": 1.933333396911621,
+        "latency_min_p50_p95": [
+          6.0,
+          16.7
+        ],
+        "platform_tokens_p50_p95_max": [
+          11,
+          24,
+          24
+        ]
+      }
+    },
+    {
+      "valid": "2020-03-25T00:00:00",
+      "status": "ok",
+      "n_raw": 143175,
+      "n_tokens": 24794,
+      "n_platforms": 1667,
+      "bytes": 2954841,
+      "sha256": "0fab59f41017e4071f4991005db333e32a703d8b7019ece90c56fe0c69087640",
+      "funnel": {
+        "source": "aircraft",
+        "valid": "2020-03-25T00:00:00",
+        "params": {
+          "thin": "track_10min",
+          "pband_hpa": 50,
+          "max_per_platform": 24,
+          "qm_max": 2,
+          "t_range_K": [
+            180.0,
+            340.0
+          ],
+          "wspd_max": 130.0,
+          "height_sources": [
+            "prlc_direct",
+            "ialt_std_atm"
+          ],
+          "stream": "aircar",
+          "cross_stream": "not applicable (aircar only; AMDAR excluded by design)",
+          "dedup": "platform, minute, 0.001 deg; earliest receipt",
+          "wind": "u=-s*sin(dir), v=-s*cos(dir)"
+        },
+        "status": "ok",
+        "n_raw": 143175,
+        "files": [
+          "gdas.20200325.t00z.aircar.bufr_d.nr"
+        ],
+        "n_future_after_t": 73178,
+        "n_outside_window_before": 0,
+        "n_receipt_missing": 3,
+        "n_positioned_valid_range": 143164,
+        "n_strict_receipt_le_t30": 69953,
+        "n_after_dedup": 69953,
+        "n_dropped_height_unusable": 0,
+        "p_source_counts": {
+          "ialt_std_atm": 69953
+        },
+        "n_rejected_qmat": 1196,
+        "n_rejected_qmwn": 99,
+        "n_after_track_thinning": 31757,
+        "n_dropped_track_thinning": 36901,
+        "n_after_platform_cap": 24794,
+        "n_dropped_platform_cap": 6963,
+        "n_platforms": 1667,
+        "n_valid_T": 24794,
+        "n_valid_uv": 24728,
+        "n_tokens": 24794,
+        "n_tokens_with_T": 24794,
+        "n_tokens_with_uv": 24728,
+        "n_tokens_with_both": 24728,
+        "n_tokens_with_finite_bg": 24794,
+        "frac_cruise": 0.7234411835670471,
+        "p_hpa_p10_p50_p90": [
+          187.3,
+          473.8,
+          897.7
+        ],
+        "age_h_p50": 1.9666666984558105,
+        "latency_min_p50_p95": [
+          6.0,
+          17.0
+        ],
+        "platform_tokens_p50_p95_max": [
+          16,
+          24,
+          24
+        ]
+      }
+    },
+    {
+      "valid": "2020-04-05T18:00:00",
+      "status": "ok",
+      "n_raw": 76224,
+      "n_tokens": 12474,
+      "n_platforms": 874,
+      "bytes": 1488729,
+      "sha256": "6408455c60294862405e6d134376d4ffea3b7a529f7776cc08401880bfe169ac",
+      "funnel": {
+        "source": "aircraft",
+        "valid": "2020-04-05T18:00:00",
+        "params": {
+          "thin": "track_10min",
+          "pband_hpa": 50,
+          "max_per_platform": 24,
+          "qm_max": 2,
+          "t_range_K": [
+            180.0,
+            340.0
+          ],
+          "wspd_max": 130.0,
+          "height_sources": [
+            "prlc_direct",
+            "ialt_std_atm"
+          ],
+          "stream": "aircar",
+          "cross_stream": "not applicable (aircar only; AMDAR excluded by design)",
+          "dedup": "platform, minute, 0.001 deg; earliest receipt",
+          "wind": "u=-s*sin(dir), v=-s*cos(dir)"
+        },
+        "status": "ok",
+        "n_raw": 76224,
+        "files": [
+          "gdas.20200405.t18z.aircar.bufr_d.nr"
+        ],
+        "n_future_after_t": 41728,
+        "n_outside_window_before": 0,
+        "n_receipt_missing": 3,
+        "n_positioned_valid_range": 76216,
+        "n_strict_receipt_le_t30": 34493,
+        "n_after_dedup": 34493,
+        "n_dropped_height_unusable": 0,
+        "p_source_counts": {
+          "ialt_std_atm": 34493
+        },
+        "n_rejected_qmat": 526,
+        "n_rejected_qmwn": 47,
+        "n_after_track_thinning": 15662,
+        "n_dropped_track_thinning": 18258,
+        "n_after_platform_cap": 12474,
+        "n_dropped_platform_cap": 3188,
+        "n_platforms": 874,
+        "n_valid_T": 12474,
+        "n_valid_uv": 12420,
+        "n_tokens": 12474,
+        "n_tokens_with_T": 12474,
+        "n_tokens_with_uv": 12420,
+        "n_tokens_with_both": 12420,
+        "n_tokens_with_finite_bg": 12474,
+        "frac_cruise": 0.7251883745193481,
+        "p_hpa_p10_p50_p90": [
+          186.9,
+          473.5,
+          898.7
+        ],
+        "age_h_p50": 1.899999976158142,
+        "latency_min_p50_p95": [
+          6.0,
+          16.0
+        ],
+        "platform_tokens_p50_p95_max": [
+          15,
+          24,
+          24
+        ]
+      }
+    },
+    {
+      "valid": "2020-04-15T00:00:00",
+      "status": "ok",
+      "n_raw": 60891,
+      "n_tokens": 11340,
+      "n_platforms": 785,
+      "bytes": 1353817,
+      "sha256": "a9eff14b5582ea398e64187ea16f143743de760a3534c5e848367ff3abfab8c6",
+      "funnel": {
+        "source": "aircraft",
+        "valid": "2020-04-15T00:00:00",
+        "params": {
+          "thin": "track_10min",
+          "pband_hpa": 50,
+          "max_per_platform": 24,
+          "qm_max": 2,
+          "t_range_K": [
+            180.0,
+            340.0
+          ],
+          "wspd_max": 130.0,
+          "height_sources": [
+            "prlc_direct",
+            "ialt_std_atm"
+          ],
+          "stream": "aircar",
+          "cross_stream": "not applicable (aircar only; AMDAR excluded by design)",
+          "dedup": "platform, minute, 0.001 deg; earliest receipt",
+          "wind": "u=-s*sin(dir), v=-s*cos(dir)"
+        },
+        "status": "ok",
+        "n_raw": 60891,
+        "files": [
+          "gdas.20200415.t00z.aircar.bufr_d.nr"
+        ],
+        "n_future_after_t": 30226,
+        "n_outside_window_before": 0,
+        "n_receipt_missing": 3,
+        "n_positioned_valid_range": 60883,
+        "n_strict_receipt_le_t30": 30639,
+        "n_after_dedup": 30639,
+        "n_dropped_height_unusable": 0,
+        "p_source_counts": {
+          "ialt_std_atm": 30639
+        },
+        "n_rejected_qmat": 910,
+        "n_rejected_qmwn": 96,
+        "n_after_track_thinning": 13844,
+        "n_dropped_track_thinning": 15789,
+        "n_after_platform_cap": 11340,
+        "n_dropped_platform_cap": 2504,
+        "n_platforms": 785,
+        "n_valid_T": 11340,
+        "n_valid_uv": 11297,
+        "n_tokens": 11340,
+        "n_tokens_with_T": 11340,
+        "n_tokens_with_uv": 11297,
+        "n_tokens_with_both": 11297,
+        "n_tokens_with_finite_bg": 11340,
+        "frac_cruise": 0.728483259677887,
+        "p_hpa_p10_p50_p90": [
+          195.4,
+          459.7,
+          899.3
+        ],
+        "age_h_p50": 1.9666666984558105,
+        "latency_min_p50_p95": [
+          6.0,
+          16.0
+        ],
+        "platform_tokens_p50_p95_max": [
+          16,
+          24,
+          24
+        ]
+      }
+    },
+    {
+      "valid": "2020-04-25T06:00:00",
+      "status": "ok",
+      "n_raw": 19004,
+      "n_tokens": 5577,
+      "n_platforms": 369,
+      "bytes": 668057,
+      "sha256": "febd9ad24d10060896cbd67e97a9dc9efeab31d802a1206192408d4a4e8c0654",
+      "funnel": {
+        "source": "aircraft",
+        "valid": "2020-04-25T06:00:00",
+        "params": {
+          "thin": "track_10min",
+          "pband_hpa": 50,
+          "max_per_platform": 24,
+          "qm_max": 2,
+          "t_range_K": [
+            180.0,
+            340.0
+          ],
+          "wspd_max": 130.0,
+          "height_sources": [
+            "prlc_direct",
+            "ialt_std_atm"
+          ],
+          "stream": "aircar",
+          "cross_stream": "not applicable (aircar only; AMDAR excluded by design)",
+          "dedup": "platform, minute, 0.001 deg; earliest receipt",
+          "wind": "u=-s*sin(dir), v=-s*cos(dir)"
+        },
+        "status": "ok",
+        "n_raw": 19004,
+        "files": [
+          "gdas.20200425.t06z.aircar.bufr_d.nr"
+        ],
+        "n_future_after_t": 3905,
+        "n_outside_window_before": 0,
+        "n_receipt_missing": 3,
+        "n_positioned_valid_range": 18998,
+        "n_strict_receipt_le_t30": 15094,
+        "n_after_dedup": 15094,
+        "n_dropped_height_unusable": 0,
+        "p_source_counts": {
+          "ialt_std_atm": 15094
+        },
+        "n_rejected_qmat": 605,
+        "n_rejected_qmwn": 102,
+        "n_after_track_thinning": 6546,
+        "n_dropped_track_thinning": 7841,
+        "n_after_platform_cap": 5577,
+        "n_dropped_platform_cap": 969,
+        "n_platforms": 369,
+        "n_valid_T": 5577,
+        "n_valid_uv": 5556,
+        "n_tokens": 5577,
+        "n_tokens_with_T": 5577,
+        "n_tokens_with_uv": 5556,
+        "n_tokens_with_both": 5556,
+        "n_tokens_with_finite_bg": 5577,
+        "frac_cruise": 0.7138246297836304,
+        "p_hpa_p10_p50_p90": [
+          196.4,
+          485.5,
+          900.5
+        ],
+        "age_h_p50": 2.3333334922790527,
+        "latency_min_p50_p95": [
+          6.0,
+          17.0
+        ],
+        "platform_tokens_p50_p95_max": [
+          17,
+          24,
+          24
+        ]
+      }
+    },
+    {
+      "valid": "2020-05-05T00:00:00",
+      "status": "ok",
+      "n_raw": 56558,
+      "n_tokens": 9493,
+      "n_platforms": 656,
+      "bytes": 1133913,
+      "sha256": "43b2e74cd67ba5686c403ebdaf9a28b013bfbbfc7f10c6871ec190732597e0dc",
+      "funnel": {
+        "source": "aircraft",
+        "valid": "2020-05-05T00:00:00",
+        "params": {
+          "thin": "track_10min",
+          "pband_hpa": 50,
+          "max_per_platform": 24,
+          "qm_max": 2,
+          "t_range_K": [
+            180.0,
+            340.0
+          ],
+          "wspd_max": 130.0,
+          "height_sources": [
+            "prlc_direct",
+            "ialt_std_atm"
+          ],
+          "stream": "aircar",
+          "cross_stream": "not applicable (aircar only; AMDAR excluded by design)",
+          "dedup": "platform, minute, 0.001 deg; earliest receipt",
+          "wind": "u=-s*sin(dir), v=-s*cos(dir)"
+        },
+        "status": "ok",
+        "n_raw": 56558,
+        "files": [
+          "gdas.20200505.t00z.aircar.bufr_d.nr"
+        ],
+        "n_future_after_t": 29872,
+        "n_outside_window_before": 0,
+        "n_receipt_missing": 3,
+        "n_positioned_valid_range": 56550,
+        "n_strict_receipt_le_t30": 26628,
+        "n_after_dedup": 26628,
+        "n_dropped_height_unusable": 0,
+        "p_source_counts": {
+          "ialt_std_atm": 26628
+        },
+        "n_rejected_qmat": 787,
+        "n_rejected_qmwn": 137,
+        "n_after_track_thinning": 11518,
+        "n_dropped_track_thinning": 14186,
+        "n_after_platform_cap": 9493,
+        "n_dropped_platform_cap": 2025,
+        "n_platforms": 656,
+        "n_valid_T": 9493,
+        "n_valid_uv": 9439,
+        "n_tokens": 9493,
+        "n_tokens_with_T": 9493,
+        "n_tokens_with_uv": 9439,
+        "n_tokens_with_both": 9439,
+        "n_tokens_with_finite_bg": 9493,
+        "frac_cruise": 0.7201095819473267,
+        "p_hpa_p10_p50_p90": [
+          196.4,
+          484.5,
+          896.9
+        ],
+        "age_h_p50": 1.9247221946716309,
+        "latency_min_p50_p95": [
+          6.0,
+          15.0
+        ],
+        "platform_tokens_p50_p95_max": [
+          16,
+          24,
+          24
+        ]
+      }
+    },
+    {
+      "valid": "2020-05-15T06:00:00",
+      "status": "ok",
+      "n_raw": 29473,
+      "n_tokens": 6654,
+      "n_platforms": 435,
+      "bytes": 796057,
+      "sha256": "a482bbd79957c6290a97960b9c6543b67fcc808456de31c96059f5285907297c",
+      "funnel": {
+        "source": "aircraft",
+        "valid": "2020-05-15T06:00:00",
+        "params": {
+          "thin": "track_10min",
+          "pband_hpa": 50,
+          "max_per_platform": 24,
+          "qm_max": 2,
+          "t_range_K": [
+            180.0,
+            340.0
+          ],
+          "wspd_max": 130.0,
+          "height_sources": [
+            "prlc_direct",
+            "ialt_std_atm"
+          ],
+          "stream": "aircar",
+          "cross_stream": "not applicable (aircar only; AMDAR excluded by design)",
+          "dedup": "platform, minute, 0.001 deg; earliest receipt",
+          "wind": "u=-s*sin(dir), v=-s*cos(dir)"
+        },
+        "status": "ok",
+        "n_raw": 29473,
+        "files": [
+          "gdas.20200515.t06z.aircar.bufr_d.nr"
+        ],
+        "n_future_after_t": 11153,
+        "n_outside_window_before": 0,
+        "n_receipt_missing": 3,
+        "n_positioned_valid_range": 29467,
+        "n_strict_receipt_le_t30": 18314,
+        "n_after_dedup": 18314,
+        "n_dropped_height_unusable": 0,
+        "p_source_counts": {
+          "ialt_std_atm": 18314
+        },
+        "n_rejected_qmat": 726,
+        "n_rejected_qmwn": 178,
+        "n_after_track_thinning": 7488,
+        "n_dropped_track_thinning": 9922,
+        "n_after_platform_cap": 6654,
+        "n_dropped_platform_cap": 834,
+        "n_platforms": 435,
+        "n_valid_T": 6654,
+        "n_valid_uv": 6632,
+        "n_tokens": 6654,
+        "n_tokens_with_T": 6654,
+        "n_tokens_with_uv": 6632,
+        "n_tokens_with_both": 6632,
+        "n_tokens_with_finite_bg": 6654,
+        "frac_cruise": 0.7054403424263,
+        "p_hpa_p10_p50_p90": [
+          206.3,
+          496.0,
+          902.3
+        ],
+        "age_h_p50": 2.3333334922790527,
+        "latency_min_p50_p95": [
+          6.0,
+          16.0
+        ],
+        "platform_tokens_p50_p95_max": [
+          17,
+          24,
+          24
+        ]
+      }
+    },
+    {
+      "valid": "2020-05-25T12:00:00",
+      "status": "ok",
+      "n_raw": 23932,
+      "n_tokens": 2440,
+      "n_platforms": 214,
+      "bytes": 294617,
+      "sha256": "9327940bdad4e54b4cadafbb948191dfbabaa4da3ae5810635791be39b4fbf70",
+      "funnel": {
+        "source": "aircraft",
+        "valid": "2020-05-25T12:00:00",
+        "params": {
+          "thin": "track_10min",
+          "pband_hpa": 50,
+          "max_per_platform": 24,
+          "qm_max": 2,
+          "t_range_K": [
+            180.0,
+            340.0
+          ],
+          "wspd_max": 130.0,
+          "height_sources": [
+            "prlc_direct",
+            "ialt_std_atm"
+          ],
+          "stream": "aircar",
+          "cross_stream": "not applicable (aircar only; AMDAR excluded by design)",
+          "dedup": "platform, minute, 0.001 deg; earliest receipt",
+          "wind": "u=-s*sin(dir), v=-s*cos(dir)"
+        },
+        "status": "ok",
+        "n_raw": 23932,
+        "files": [
+          "gdas.20200525.t12z.aircar.bufr_d.nr"
+        ],
+        "n_future_after_t": 18365,
+        "n_outside_window_before": 0,
+        "n_receipt_missing": 3,
+        "n_positioned_valid_range": 23929,
+        "n_strict_receipt_le_t30": 5564,
+        "n_after_dedup": 5564,
+        "n_dropped_height_unusable": 0,
+        "p_source_counts": {
+          "ialt_std_atm": 5564
+        },
+        "n_rejected_qmat": 230,
+        "n_rejected_qmwn": 159,
+        "n_after_track_thinning": 2600,
+        "n_dropped_track_thinning": 2575,
+        "n_after_platform_cap": 2440,
+        "n_dropped_platform_cap": 160,
+        "n_platforms": 214,
+        "n_valid_T": 2440,
+        "n_valid_uv": 2426,
+        "n_tokens": 2440,
+        "n_tokens_with_T": 2440,
+        "n_tokens_with_uv": 2426,
+        "n_tokens_with_both": 2426,
+        "n_tokens_with_finite_bg": 2440,
+        "frac_cruise": 0.7668032646179199,
+        "p_hpa_p10_p50_p90": [
+          196.4,
+          427.6,
+          883.7
+        ],
+        "age_h_p50": 0.964722216129303,
+        "latency_min_p50_p95": [
+          5.9,
+          18.4
+        ],
+        "platform_tokens_p50_p95_max": [
+          11,
+          24,
+          24
+        ]
+      }
+    },
+    {
+      "valid": "2020-06-05T06:00:00",
+      "status": "ok",
+      "n_raw": 31133,
+      "n_tokens": 7475,
+      "n_platforms": 499,
+      "bytes": 893785,
+      "sha256": "47ef3df327ec582b948ac518dcfbb7004f78b202b658f3aafc59f93a50110dcf",
+      "funnel": {
+        "source": "aircraft",
+        "valid": "2020-06-05T06:00:00",
+        "params": {
+          "thin": "track_10min",
+          "pband_hpa": 50,
+          "max_per_platform": 24,
+          "qm_max": 2,
+          "t_range_K": [
+            180.0,
+            340.0
+          ],
+          "wspd_max": 130.0,
+          "height_sources": [
+            "prlc_direct",
+            "ialt_std_atm"
+          ],
+          "stream": "aircar",
+          "cross_stream": "not applicable (aircar only; AMDAR excluded by design)",
+          "dedup": "platform, minute, 0.001 deg; earliest receipt",
+          "wind": "u=-s*sin(dir), v=-s*cos(dir)"
+        },
+        "status": "ok",
+        "n_raw": 31133,
+        "files": [
+          "gdas.20200605.t06z.aircar.bufr_d.nr"
+        ],
+        "n_future_after_t": 11131,
+        "n_outside_window_before": 0,
+        "n_receipt_missing": 3,
+        "n_positioned_valid_range": 31127,
+        "n_strict_receipt_le_t30": 19994,
+        "n_after_dedup": 19994,
+        "n_dropped_height_unusable": 0,
+        "p_source_counts": {
+          "ialt_std_atm": 19994
+        },
+        "n_rejected_qmat": 834,
+        "n_rejected_qmwn": 154,
+        "n_after_track_thinning": 8391,
+        "n_dropped_track_thinning": 10615,
+        "n_after_platform_cap": 7475,
+        "n_dropped_platform_cap": 916,
+        "n_platforms": 499,
+        "n_valid_T": 7475,
+        "n_valid_uv": 7454,
+        "n_tokens": 7475,
+        "n_tokens_with_T": 7475,
+        "n_tokens_with_uv": 7454,
+        "n_tokens_with_both": 7454,
+        "n_tokens_with_finite_bg": 7475,
+        "frac_cruise": 0.7151839733123779,
+        "p_hpa_p10_p50_p90": [
+          206.3,
+          491.7,
+          897.3
+        ],
+        "age_h_p50": 2.3333334922790527,
+        "latency_min_p50_p95": [
+          6.0,
+          17.1
+        ],
+        "platform_tokens_p50_p95_max": [
+          16,
+          24,
+          24
+        ]
+      }
+    },
+    {
+      "valid": "2020-06-15T12:00:00",
+      "status": "ok",
+      "n_raw": 35895,
+      "n_tokens": 3376,
+      "n_platforms": 283,
+      "bytes": 405913,
+      "sha256": "b60d53483a2e8fb4c7e1f38438ce65463df16e3a02ad1990c091146eabc932ba",
+      "funnel": {
+        "source": "aircraft",
+        "valid": "2020-06-15T12:00:00",
+        "params": {
+          "thin": "track_10min",
+          "pband_hpa": 50,
+          "max_per_platform": 24,
+          "qm_max": 2,
+          "t_range_K": [
+            180.0,
+            340.0
+          ],
+          "wspd_max": 130.0,
+          "height_sources": [
+            "prlc_direct",
+            "ialt_std_atm"
+          ],
+          "stream": "aircar",
+          "cross_stream": "not applicable (aircar only; AMDAR excluded by design)",
+          "dedup": "platform, minute, 0.001 deg; earliest receipt",
+          "wind": "u=-s*sin(dir), v=-s*cos(dir)"
+        },
+        "status": "ok",
+        "n_raw": 35895,
+        "files": [
+          "gdas.20200615.t12z.aircar.bufr_d.nr"
+        ],
+        "n_future_after_t": 28200,
+        "n_outside_window_before": 0,
+        "n_receipt_missing": 3,
+        "n_positioned_valid_range": 35892,
+        "n_strict_receipt_le_t30": 7692,
+        "n_after_dedup": 7692,
+        "n_dropped_height_unusable": 0,
+        "p_source_counts": {
+          "ialt_std_atm": 7692
+        },
+        "n_rejected_qmat": 135,
+        "n_rejected_qmwn": 260,
+        "n_after_track_thinning": 3567,
+        "n_dropped_track_thinning": 3730,
+        "n_after_platform_cap": 3376,
+        "n_dropped_platform_cap": 191,
+        "n_platforms": 283,
+        "n_valid_T": 3376,
+        "n_valid_uv": 3354,
+        "n_tokens": 3376,
+        "n_tokens_with_T": 3376,
+        "n_tokens_with_uv": 3354,
+        "n_tokens_with_both": 3354,
+        "n_tokens_with_finite_bg": 3376,
+        "frac_cruise": 0.7203791737556458,
+        "p_hpa_p10_p50_p90": [
+          197.4,
+          488.7,
+          913.8
+        ],
+        "age_h_p50": 0.8166666626930237,
+        "latency_min_p50_p95": [
+          6.0,
+          18.7
+        ],
+        "platform_tokens_p50_p95_max": [
+          13,
+          24,
+          24
+        ]
+      }
+    },
+    {
+      "valid": "2020-06-25T18:00:00",
+      "status": "ok",
+      "n_raw": 85201,
+      "n_tokens": 15752,
+      "n_platforms": 1103,
+      "bytes": 1878809,
+      "sha256": "d39518f7b168c8378f6da0bfca1d80076a16a69745df90a9698423d2edeabfa7",
+      "funnel": {
+        "source": "aircraft",
+        "valid": "2020-06-25T18:00:00",
+        "params": {
+          "thin": "track_10min",
+          "pband_hpa": 50,
+          "max_per_platform": 24,
+          "qm_max": 2,
+          "t_range_K": [
+            180.0,
+            340.0
+          ],
+          "wspd_max": 130.0,
+          "height_sources": [
+            "prlc_direct",
+            "ialt_std_atm"
+          ],
+          "stream": "aircar",
+          "cross_stream": "not applicable (aircar only; AMDAR excluded by design)",
+          "dedup": "platform, minute, 0.001 deg; earliest receipt",
+          "wind": "u=-s*sin(dir), v=-s*cos(dir)"
+        },
+        "status": "ok",
+        "n_raw": 85201,
+        "files": [
+          "gdas.20200625.t18z.aircar.bufr_d.nr"
+        ],
+        "n_future_after_t": 43856,
+        "n_outside_window_before": 0,
+        "n_receipt_missing": 3,
+        "n_positioned_valid_range": 85184,
+        "n_strict_receipt_le_t30": 41320,
+        "n_after_dedup": 41320,
+        "n_dropped_height_unusable": 0,
+        "p_source_counts": {
+          "ialt_std_atm": 41320
+        },
+        "n_rejected_qmat": 505,
+        "n_rejected_qmwn": 152,
+        "n_after_track_thinning": 18709,
+        "n_dropped_track_thinning": 21954,
+        "n_after_platform_cap": 15752,
+        "n_dropped_platform_cap": 2957,
+        "n_platforms": 1103,
+        "n_valid_T": 15752,
+        "n_valid_uv": 15689,
+        "n_tokens": 15752,
+        "n_tokens_with_T": 15752,
+        "n_tokens_with_uv": 15689,
+        "n_tokens_with_both": 15689,
+        "n_tokens_with_finite_bg": 15752,
+        "frac_cruise": 0.7254316806793213,
+        "p_hpa_p10_p50_p90": [
+          206.2,
+          485.8,
+          895.2
+        ],
+        "age_h_p50": 1.9166667461395264,
+        "latency_min_p50_p95": [
+          6.2,
+          17.7
+        ],
+        "platform_tokens_p50_p95_max": [
+          15,
+          24,
+          24
+        ]
+      }
+    },
+    {
+      "valid": "2020-07-05T12:00:00",
+      "status": "ok",
+      "n_raw": 40666,
+      "n_tokens": 4174,
+      "n_platforms": 358,
+      "bytes": 500953,
+      "sha256": "cda444399c7ac6b68ef9eb044d379f8c50356ddd99c0b5b2b96f5324a737343a",
+      "funnel": {
+        "source": "aircraft",
+        "valid": "2020-07-05T12:00:00",
+        "params": {
+          "thin": "track_10min",
+          "pband_hpa": 50,
+          "max_per_platform": 24,
+          "qm_max": 2,
+          "t_range_K": [
+            180.0,
+            340.0
+          ],
+          "wspd_max": 130.0,
+          "height_sources": [
+            "prlc_direct",
+            "ialt_std_atm"
+          ],
+          "stream": "aircar",
+          "cross_stream": "not applicable (aircar only; AMDAR excluded by design)",
+          "dedup": "platform, minute, 0.001 deg; earliest receipt",
+          "wind": "u=-s*sin(dir), v=-s*cos(dir)"
+        },
+        "status": "ok",
+        "n_raw": 40666,
+        "files": [
+          "gdas.20200705.t12z.aircar.bufr_d.nr"
+        ],
+        "n_future_after_t": 30912,
+        "n_outside_window_before": 0,
+        "n_receipt_missing": 3,
+        "n_positioned_valid_range": 40663,
+        "n_strict_receipt_le_t30": 9750,
+        "n_after_dedup": 9750,
+        "n_dropped_height_unusable": 0,
+        "p_source_counts": {
+          "ialt_std_atm": 9750
+        },
+        "n_rejected_qmat": 204,
+        "n_rejected_qmwn": 253,
+        "n_after_track_thinning": 4366,
+        "n_dropped_track_thinning": 4927,
+        "n_after_platform_cap": 4174,
+        "n_dropped_platform_cap": 192,
+        "n_platforms": 358,
+        "n_valid_T": 4174,
+        "n_valid_uv": 4148,
+        "n_tokens": 4174,
+        "n_tokens_with_T": 4174,
+        "n_tokens_with_uv": 4148,
+        "n_tokens_with_both": 4148,
+        "n_tokens_with_finite_bg": 4174,
+        "frac_cruise": 0.7453282475471497,
+        "p_hpa_p10_p50_p90": [
+          197.4,
+          448.4,
+          892.4
+        ],
+        "age_h_p50": 0.9295833110809326,
+        "latency_min_p50_p95": [
+          6.0,
+          18.7
+        ],
+        "platform_tokens_p50_p95_max": [
+          11,
+          24,
+          24
+        ]
+      }
+    },
+    {
+      "valid": "2020-07-15T18:00:00",
+      "status": "ok",
+      "n_raw": 96881,
+      "n_tokens": 17884,
+      "n_platforms": 1342,
+      "bytes": 2132505,
+      "sha256": "7ace25519e9d98d3a02132dd2ec4142f3ccf8bbd9c4f30cdd8f873f4d4c20f9b",
+      "funnel": {
+        "source": "aircraft",
+        "valid": "2020-07-15T18:00:00",
+        "params": {
+          "thin": "track_10min",
+          "pband_hpa": 50,
+          "max_per_platform": 24,
+          "qm_max": 2,
+          "t_range_K": [
+            180.0,
+            340.0
+          ],
+          "wspd_max": 130.0,
+          "height_sources": [
+            "prlc_direct",
+            "ialt_std_atm"
+          ],
+          "stream": "aircar",
+          "cross_stream": "not applicable (aircar only; AMDAR excluded by design)",
+          "dedup": "platform, minute, 0.001 deg; earliest receipt",
+          "wind": "u=-s*sin(dir), v=-s*cos(dir)"
+        },
+        "status": "ok",
+        "n_raw": 96881,
+        "files": [
+          "gdas.20200715.t18z.aircar.bufr_d.nr"
+        ],
+        "n_future_after_t": 49360,
+        "n_outside_window_before": 0,
+        "n_receipt_missing": 3,
+        "n_positioned_valid_range": 96864,
+        "n_strict_receipt_le_t30": 47513,
+        "n_after_dedup": 47513,
+        "n_dropped_height_unusable": 0,
+        "p_source_counts": {
+          "ialt_std_atm": 47513
+        },
+        "n_rejected_qmat": 522,
+        "n_rejected_qmwn": 211,
+        "n_after_track_thinning": 21219,
+        "n_dropped_track_thinning": 25561,
+        "n_after_platform_cap": 17884,
+        "n_dropped_platform_cap": 3335,
+        "n_platforms": 1342,
+        "n_valid_T": 17884,
+        "n_valid_uv": 17785,
+        "n_tokens": 17884,
+        "n_tokens_with_T": 17884,
+        "n_tokens_with_uv": 17785,
+        "n_tokens_with_both": 17785,
+        "n_tokens_with_finite_bg": 17884,
+        "frac_cruise": 0.737307071685791,
+        "p_hpa_p10_p50_p90": [
+          196.4,
+          466.0,
+          890.0
+        ],
+        "age_h_p50": 1.850000023841858,
+        "latency_min_p50_p95": [
+          6.0,
+          17.0
+        ],
+        "platform_tokens_p50_p95_max": [
+          13,
+          24,
+          24
+        ]
+      }
+    },
+    {
+      "valid": "2020-07-25T00:00:00",
+      "status": "ok",
+      "n_raw": 85141,
+      "n_tokens": 17987,
+      "n_platforms": 1408,
+      "bytes": 2144793,
+      "sha256": "a316822c304ea18242a6dd058f83cb7c77fcf016b6c85e6215e1bfc0a56d930a",
+      "funnel": {
+        "source": "aircraft",
+        "valid": "2020-07-25T00:00:00",
+        "params": {
+          "thin": "track_10min",
+          "pband_hpa": 50,
+          "max_per_platform": 24,
+          "qm_max": 2,
+          "t_range_K": [
+            180.0,
+            340.0
+          ],
+          "wspd_max": 130.0,
+          "height_sources": [
+            "prlc_direct",
+            "ialt_std_atm"
+          ],
+          "stream": "aircar",
+          "cross_stream": "not applicable (aircar only; AMDAR excluded by design)",
+          "dedup": "platform, minute, 0.001 deg; earliest receipt",
+          "wind": "u=-s*sin(dir), v=-s*cos(dir)"
+        },
+        "status": "ok",
+        "n_raw": 85141,
+        "files": [
+          "gdas.20200725.t00z.aircar.bufr_d.nr"
+        ],
+        "n_future_after_t": 37622,
+        "n_outside_window_before": 0,
+        "n_receipt_missing": 3,
+        "n_positioned_valid_range": 85129,
+        "n_strict_receipt_le_t30": 47445,
+        "n_after_dedup": 47445,
+        "n_dropped_height_unusable": 0,
+        "p_source_counts": {
+          "ialt_std_atm": 47445
+        },
+        "n_rejected_qmat": 416,
+        "n_rejected_qmwn": 155,
+        "n_after_track_thinning": 21342,
+        "n_dropped_track_thinning": 25532,
+        "n_after_platform_cap": 17987,
+        "n_dropped_platform_cap": 3355,
+        "n_platforms": 1408,
+        "n_valid_T": 17987,
+        "n_valid_uv": 17919,
+        "n_tokens": 17987,
+        "n_tokens_with_T": 17987,
+        "n_tokens_with_uv": 17919,
+        "n_tokens_with_both": 17919,
+        "n_tokens_with_finite_bg": 17987,
+        "frac_cruise": 0.7226330041885376,
+        "p_hpa_p10_p50_p90": [
+          196.4,
+          491.7,
+          894.8
+        ],
+        "age_h_p50": 1.873333215713501,
+        "latency_min_p50_p95": [
+          6.0,
+          18.0
+        ],
+        "platform_tokens_p50_p95_max": [
+          13,
+          24,
+          24
+        ]
+      }
+    },
+    {
+      "valid": "2020-08-05T18:00:00",
+      "status": "ok",
+      "n_raw": 97392,
+      "n_tokens": 17979,
+      "n_platforms": 1455,
+      "bytes": 2143833,
+      "sha256": "46d2dc15b04e7823954d52752a7a1a457b8215fdec65934ed12b391386ae9beb",
+      "funnel": {
+        "source": "aircraft",
+        "valid": "2020-08-05T18:00:00",
+        "params": {
+          "thin": "track_10min",
+          "pband_hpa": 50,
+          "max_per_platform": 24,
+          "qm_max": 2,
+          "t_range_K": [
+            180.0,
+            340.0
+          ],
+          "wspd_max": 130.0,
+          "height_sources": [
+            "prlc_direct",
+            "ialt_std_atm"
+          ],
+          "stream": "aircar",
+          "cross_stream": "not applicable (aircar only; AMDAR excluded by design)",
+          "dedup": "platform, minute, 0.001 deg; earliest receipt",
+          "wind": "u=-s*sin(dir), v=-s*cos(dir)"
+        },
+        "status": "ok",
+        "n_raw": 97392,
+        "files": [
+          "gdas.20200805.t18z.aircar.bufr_d.nr"
+        ],
+        "n_future_after_t": 50098,
+        "n_outside_window_before": 0,
+        "n_receipt_missing": 3,
+        "n_positioned_valid_range": 97379,
+        "n_strict_receipt_le_t30": 47272,
+        "n_after_dedup": 47272,
+        "n_dropped_height_unusable": 0,
+        "p_source_counts": {
+          "ialt_std_atm": 47272
+        },
+        "n_rejected_qmat": 680,
+        "n_rejected_qmwn": 298,
+        "n_after_track_thinning": 21237,
+        "n_dropped_track_thinning": 25057,
+        "n_after_platform_cap": 17979,
+        "n_dropped_platform_cap": 3258,
+        "n_platforms": 1455,
+        "n_valid_T": 17979,
+        "n_valid_uv": 17896,
+        "n_tokens": 17979,
+        "n_tokens_with_T": 17979,
+        "n_tokens_with_uv": 17896,
+        "n_tokens_with_both": 17896,
+        "n_tokens_with_finite_bg": 17979,
+        "frac_cruise": 0.7555481195449829,
+        "p_hpa_p10_p50_p90": [
+          196.4,
+          436.7,
+          881.3
+        ],
+        "age_h_p50": 1.850000023841858,
+        "latency_min_p50_p95": [
+          6.0,
+          17.0
+        ],
+        "platform_tokens_p50_p95_max": [
+          11,
+          24,
+          24
+        ]
+      }
+    },
+    {
+      "valid": "2020-08-15T00:00:00",
+      "status": "ok",
+      "n_raw": 87465,
+      "n_tokens": 17533,
+      "n_platforms": 1419,
+      "bytes": 2090713,
+      "sha256": "7db22e6dfc82f75cdb9878b83c787bff117f73487bb86c73a3097c464d07d550",
+      "funnel": {
+        "source": "aircraft",
+        "valid": "2020-08-15T00:00:00",
+        "params": {
+          "thin": "track_10min",
+          "pband_hpa": 50,
+          "max_per_platform": 24,
+          "qm_max": 2,
+          "t_range_K": [
+            180.0,
+            340.0
+          ],
+          "wspd_max": 130.0,
+          "height_sources": [
+            "prlc_direct",
+            "ialt_std_atm"
+          ],
+          "stream": "aircar",
+          "cross_stream": "not applicable (aircar only; AMDAR excluded by design)",
+          "dedup": "platform, minute, 0.001 deg; earliest receipt",
+          "wind": "u=-s*sin(dir), v=-s*cos(dir)"
+        },
+        "status": "ok",
+        "n_raw": 87465,
+        "files": [
+          "gdas.20200815.t00z.aircar.bufr_d.nr"
+        ],
+        "n_future_after_t": 40365,
+        "n_outside_window_before": 0,
+        "n_receipt_missing": 3,
+        "n_positioned_valid_range": 87438,
+        "n_strict_receipt_le_t30": 47072,
+        "n_after_dedup": 47072,
+        "n_dropped_height_unusable": 0,
+        "p_source_counts": {
+          "ialt_std_atm": 47072
+        },
+        "n_rejected_qmat": 545,
+        "n_rejected_qmwn": 207,
+        "n_after_track_thinning": 21318,
+        "n_dropped_track_thinning": 25002,
+        "n_after_platform_cap": 17533,
+        "n_dropped_platform_cap": 3785,
+        "n_platforms": 1419,
+        "n_valid_T": 17533,
+        "n_valid_uv": 17467,
+        "n_tokens": 17533,
+        "n_tokens_with_T": 17533,
+        "n_tokens_with_uv": 17467,
+        "n_tokens_with_both": 17467,
+        "n_tokens_with_finite_bg": 17533,
+        "frac_cruise": 0.7296526432037354,
+        "p_hpa_p10_p50_p90": [
+          196.4,
+          484.7,
+          892.1
+        ],
+        "age_h_p50": 1.9361110925674438,
+        "latency_min_p50_p95": [
+          6.0,
+          17.7
+        ],
+        "platform_tokens_p50_p95_max": [
+          11,
+          24,
+          24
+        ]
+      }
+    },
+    {
+      "valid": "2020-08-25T06:00:00",
+      "status": "ok",
+      "n_raw": 35948,
+      "n_tokens": 10159,
+      "n_platforms": 728,
+      "bytes": 1213081,
+      "sha256": "76800dfc152d02ac657eaa92626f23576887431a83f2b7f730b624a91befbcd1",
+      "funnel": {
+        "source": "aircraft",
+        "valid": "2020-08-25T06:00:00",
+        "params": {
+          "thin": "track_10min",
+          "pband_hpa": 50,
+          "max_per_platform": 24,
+          "qm_max": 2,
+          "t_range_K": [
+            180.0,
+            340.0
+          ],
+          "wspd_max": 130.0,
+          "height_sources": [
+            "prlc_direct",
+            "ialt_std_atm"
+          ],
+          "stream": "aircar",
+          "cross_stream": "not applicable (aircar only; AMDAR excluded by design)",
+          "dedup": "platform, minute, 0.001 deg; earliest receipt",
+          "wind": "u=-s*sin(dir), v=-s*cos(dir)"
+        },
+        "status": "ok",
+        "n_raw": 35948,
+        "files": [
+          "gdas.20200825.t06z.aircar.bufr_d.nr"
+        ],
+        "n_future_after_t": 10107,
+        "n_outside_window_before": 0,
+        "n_receipt_missing": 3,
+        "n_positioned_valid_range": 35942,
+        "n_strict_receipt_le_t30": 25836,
+        "n_after_dedup": 25836,
+        "n_dropped_height_unusable": 0,
+        "p_source_counts": {
+          "ialt_std_atm": 25836
+        },
+        "n_rejected_qmat": 664,
+        "n_rejected_qmwn": 236,
+        "n_after_track_thinning": 11634,
+        "n_dropped_track_thinning": 13302,
+        "n_after_platform_cap": 10159,
+        "n_dropped_platform_cap": 1475,
+        "n_platforms": 728,
+        "n_valid_T": 10159,
+        "n_valid_uv": 10135,
+        "n_tokens": 10159,
+        "n_tokens_with_T": 10159,
+        "n_tokens_with_uv": 10135,
+        "n_tokens_with_both": 10135,
+        "n_tokens_with_finite_bg": 10159,
+        "frac_cruise": 0.7278275489807129,
+        "p_hpa_p10_p50_p90": [
+          196.4,
+          466.6,
+          892.7
+        ],
+        "age_h_p50": 2.3249998092651367,
+        "latency_min_p50_p95": [
+          6.0,
+          16.8
+        ],
+        "platform_tokens_p50_p95_max": [
+          15,
+          24,
+          24
+        ]
+      }
+    },
+    {
+      "valid": "2020-09-05T00:00:00",
+      "status": "ok",
+      "n_raw": 88215,
+      "n_tokens": 17912,
+      "n_platforms": 1451,
+      "bytes": 2135769,
+      "sha256": "9c8451b91570a4b0ef77b76758ff4bae8eba5755963e6454d6b113a2ff929c35",
+      "funnel": {
+        "source": "aircraft",
+        "valid": "2020-09-05T00:00:00",
+        "params": {
+          "thin": "track_10min",
+          "pband_hpa": 50,
+          "max_per_platform": 24,
+          "qm_max": 2,
+          "t_range_K": [
+            180.0,
+            340.0
+          ],
+          "wspd_max": 130.0,
+          "height_sources": [
+            "prlc_direct",
+            "ialt_std_atm"
+          ],
+          "stream": "aircar",
+          "cross_stream": "not applicable (aircar only; AMDAR excluded by design)",
+          "dedup": "platform, minute, 0.001 deg; earliest receipt",
+          "wind": "u=-s*sin(dir), v=-s*cos(dir)"
+        },
+        "status": "ok",
+        "n_raw": 88215,
+        "files": [
+          "gdas.20200905.t00z.aircar.bufr_d.nr"
+        ],
+        "n_future_after_t": 40603,
+        "n_outside_window_before": 0,
+        "n_receipt_missing": 3,
+        "n_positioned_valid_range": 88200,
+        "n_strict_receipt_le_t30": 47599,
+        "n_after_dedup": 47599,
+        "n_dropped_height_unusable": 0,
+        "p_source_counts": {
+          "ialt_std_atm": 47599
+        },
+        "n_rejected_qmat": 573,
+        "n_rejected_qmwn": 185,
+        "n_after_track_thinning": 21615,
+        "n_dropped_track_thinning": 25226,
+        "n_after_platform_cap": 17912,
+        "n_dropped_platform_cap": 3703,
+        "n_platforms": 1451,
+        "n_valid_T": 17912,
+        "n_valid_uv": 17844,
+        "n_tokens": 17912,
+        "n_tokens_with_T": 17912,
+        "n_tokens_with_uv": 17844,
+        "n_tokens_with_both": 17844,
+        "n_tokens_with_finite_bg": 17912,
+        "frac_cruise": 0.7204108834266663,
+        "p_hpa_p10_p50_p90": [
+          206.2,
+          491.9,
+          897.3
+        ],
+        "age_h_p50": 1.952222228050232,
+        "latency_min_p50_p95": [
+          6.0,
+          17.0
+        ],
+        "platform_tokens_p50_p95_max": [
+          11,
+          24,
+          24
+        ]
+      }
+    },
+    {
+      "valid": "2020-09-15T06:00:00",
+      "status": "ok",
+      "n_raw": 32509,
+      "n_tokens": 8638,
+      "n_platforms": 655,
+      "bytes": 1032153,
+      "sha256": "916e4ba189babdb3cb316471d6c60500d70b528d4e46ab7bb33940871be0314e",
+      "funnel": {
+        "source": "aircraft",
+        "valid": "2020-09-15T06:00:00",
+        "params": {
+          "thin": "track_10min",
+          "pband_hpa": 50,
+          "max_per_platform": 24,
+          "qm_max": 2,
+          "t_range_K": [
+            180.0,
+            340.0
+          ],
+          "wspd_max": 130.0,
+          "height_sources": [
+            "prlc_direct",
+            "ialt_std_atm"
+          ],
+          "stream": "aircar",
+          "cross_stream": "not applicable (aircar only; AMDAR excluded by design)",
+          "dedup": "platform, minute, 0.001 deg; earliest receipt",
+          "wind": "u=-s*sin(dir), v=-s*cos(dir)"
+        },
+        "status": "ok",
+        "n_raw": 32509,
+        "files": [
+          "gdas.20200915.t06z.aircar.bufr_d.nr"
+        ],
+        "n_future_after_t": 10593,
+        "n_outside_window_before": 0,
+        "n_receipt_missing": 3,
+        "n_positioned_valid_range": 32505,
+        "n_strict_receipt_le_t30": 21894,
+        "n_after_dedup": 21894,
+        "n_dropped_height_unusable": 0,
+        "p_source_counts": {
+          "ialt_std_atm": 21894
+        },
+        "n_rejected_qmat": 846,
+        "n_rejected_qmwn": 306,
+        "n_after_track_thinning": 9653,
+        "n_dropped_track_thinning": 11089,
+        "n_after_platform_cap": 8638,
+        "n_dropped_platform_cap": 1015,
+        "n_platforms": 655,
+        "n_valid_T": 8638,
+        "n_valid_uv": 8610,
+        "n_tokens": 8638,
+        "n_tokens_with_T": 8638,
+        "n_tokens_with_uv": 8610,
+        "n_tokens_with_both": 8610,
+        "n_tokens_with_finite_bg": 8638,
+        "frac_cruise": 0.7204213738441467,
+        "p_hpa_p10_p50_p90": [
+          206.3,
+          466.8,
+          898.8
+        ],
+        "age_h_p50": 2.4000000953674316,
+        "latency_min_p50_p95": [
+          6.0,
+          15.4
+        ],
+        "platform_tokens_p50_p95_max": [
+          13,
+          24,
+          24
+        ]
+      }
+    },
+    {
+      "valid": "2020-09-25T12:00:00",
+      "status": "ok",
+      "n_raw": 54077,
+      "n_tokens": 7237,
+      "n_platforms": 569,
+      "bytes": 865497,
+      "sha256": "a91e913b1a03acf7bf89adf25846090ea332340515c49e1457e6f300da8eeb0b",
+      "funnel": {
+        "source": "aircraft",
+        "valid": "2020-09-25T12:00:00",
+        "params": {
+          "thin": "track_10min",
+          "pband_hpa": 50,
+          "max_per_platform": 24,
+          "qm_max": 2,
+          "t_range_K": [
+            180.0,
+            340.0
+          ],
+          "wspd_max": 130.0,
+          "height_sources": [
+            "prlc_direct",
+            "ialt_std_atm"
+          ],
+          "stream": "aircar",
+          "cross_stream": "not applicable (aircar only; AMDAR excluded by design)",
+          "dedup": "platform, minute, 0.001 deg; earliest receipt",
+          "wind": "u=-s*sin(dir), v=-s*cos(dir)"
+        },
+        "status": "ok",
+        "n_raw": 54077,
+        "files": [
+          "gdas.20200925.t12z.aircar.bufr_d.nr"
+        ],
+        "n_future_after_t": 33979,
+        "n_outside_window_before": 0,
+        "n_receipt_missing": 3,
+        "n_positioned_valid_range": 54074,
+        "n_strict_receipt_le_t30": 20082,
+        "n_after_dedup": 20082,
+        "n_dropped_height_unusable": 0,
+        "p_source_counts": {
+          "ialt_std_atm": 20082
+        },
+        "n_rejected_qmat": 1005,
+        "n_rejected_qmwn": 264,
+        "n_after_track_thinning": 8086,
+        "n_dropped_track_thinning": 10727,
+        "n_after_platform_cap": 7237,
+        "n_dropped_platform_cap": 849,
+        "n_platforms": 569,
+        "n_valid_T": 7237,
+        "n_valid_uv": 7195,
+        "n_tokens": 7237,
+        "n_tokens_with_T": 7237,
+        "n_tokens_with_uv": 7195,
+        "n_tokens_with_both": 7195,
+        "n_tokens_with_finite_bg": 7237,
+        "frac_cruise": 0.7011192440986633,
+        "p_hpa_p10_p50_p90": [
+          216.7,
+          515.2,
+          906.4
+        ],
+        "age_h_p50": 1.75,
+        "latency_min_p50_p95": [
+          6.0,
+          19.0
+        ],
+        "platform_tokens_p50_p95_max": [
+          13,
+          24,
+          24
+        ]
+      }
+    },
+    {
+      "valid": "2020-10-05T06:00:00",
+      "status": "ok",
+      "n_raw": 14806,
+      "n_tokens": 5460,
+      "n_platforms": 523,
+      "bytes": 654041,
+      "sha256": "80a0a02b1eea5de6cc4a31a75af8e3b4e7481a3a19b7f274be7762054bdd13bf",
+      "funnel": {
+        "source": "aircraft",
+        "valid": "2020-10-05T06:00:00",
+        "params": {
+          "thin": "track_10min",
+          "pband_hpa": 50,
+          "max_per_platform": 24,
+          "qm_max": 2,
+          "t_range_K": [
+            180.0,
+            340.0
+          ],
+          "wspd_max": 130.0,
+          "height_sources": [
+            "prlc_direct",
+            "ialt_std_atm"
+          ],
+          "stream": "aircar",
+          "cross_stream": "not applicable (aircar only; AMDAR excluded by design)",
+          "dedup": "platform, minute, 0.001 deg; earliest receipt",
+          "wind": "u=-s*sin(dir), v=-s*cos(dir)"
+        },
+        "status": "ok",
+        "n_raw": 14806,
+        "files": [
+          "gdas.20201005.t06z.aircar.bufr_d.nr"
+        ],
+        "n_future_after_t": 3484,
+        "n_outside_window_before": 0,
+        "n_receipt_missing": 3,
+        "n_positioned_valid_range": 14797,
+        "n_strict_receipt_le_t30": 11313,
+        "n_after_dedup": 11313,
+        "n_dropped_height_unusable": 0,
+        "p_source_counts": {
+          "ialt_std_atm": 11313
+        },
+        "n_rejected_qmat": 68,
+        "n_rejected_qmwn": 210,
+        "n_after_track_thinning": 5837,
+        "n_dropped_track_thinning": 5198,
+        "n_after_platform_cap": 5460,
+        "n_dropped_platform_cap": 377,
+        "n_platforms": 523,
+        "n_valid_T": 5460,
+        "n_valid_uv": 5452,
+        "n_tokens": 5460,
+        "n_tokens_with_T": 5460,
+        "n_tokens_with_uv": 5452,
+        "n_tokens_with_both": 5452,
+        "n_tokens_with_finite_bg": 5460,
+        "frac_cruise": 0.7514652013778687,
+        "p_hpa_p10_p50_p90": [
+          196.4,
+          413.8,
+          879.1
+        ],
+        "age_h_p50": 2.366666555404663,
+        "latency_min_p50_p95": [
+          6.0,
+          16.0
+        ],
+        "platform_tokens_p50_p95_max": [
+          8,
+          24,
+          24
+        ]
+      }
+    },
+    {
+      "valid": "2020-10-15T12:00:00",
+      "status": "ok",
+      "n_raw": 62734,
+      "n_tokens": 8169,
+      "n_platforms": 620,
+      "bytes": 976473,
+      "sha256": "cbd409c98fd8432892c80463d008b3366287b87079021fda78eea42018e0205b",
+      "funnel": {
+        "source": "aircraft",
+        "valid": "2020-10-15T12:00:00",
+        "params": {
+          "thin": "track_10min",
+          "pband_hpa": 50,
+          "max_per_platform": 24,
+          "qm_max": 2,
+          "t_range_K": [
+            180.0,
+            340.0
+          ],
+          "wspd_max": 130.0,
+          "height_sources": [
+            "prlc_direct",
+            "ialt_std_atm"
+          ],
+          "stream": "aircar",
+          "cross_stream": "not applicable (aircar only; AMDAR excluded by design)",
+          "dedup": "platform, minute, 0.001 deg; earliest receipt",
+          "wind": "u=-s*sin(dir), v=-s*cos(dir)"
+        },
+        "status": "ok",
+        "n_raw": 62734,
+        "files": [
+          "gdas.20201015.t12z.aircar.bufr_d.nr"
+        ],
+        "n_future_after_t": 40538,
+        "n_outside_window_before": 0,
+        "n_receipt_missing": 3,
+        "n_positioned_valid_range": 62731,
+        "n_strict_receipt_le_t30": 22193,
+        "n_after_dedup": 22193,
+        "n_dropped_height_unusable": 0,
+        "p_source_counts": {
+          "ialt_std_atm": 22193
+        },
+        "n_rejected_qmat": 882,
+        "n_rejected_qmwn": 235,
+        "n_after_track_thinning": 8981,
+        "n_dropped_track_thinning": 12095,
+        "n_after_platform_cap": 8169,
+        "n_dropped_platform_cap": 812,
+        "n_platforms": 620,
+        "n_valid_T": 8169,
+        "n_valid_uv": 8114,
+        "n_tokens": 8169,
+        "n_tokens_with_T": 8169,
+        "n_tokens_with_uv": 8114,
+        "n_tokens_with_both": 8114,
+        "n_tokens_with_finite_bg": 8169,
+        "frac_cruise": 0.7153874635696411,
+        "p_hpa_p10_p50_p90": [
+          216.7,
+          499.8,
+          903.2
+        ],
+        "age_h_p50": 1.7227778434753418,
+        "latency_min_p50_p95": [
+          6.0,
+          18.6
+        ],
+        "platform_tokens_p50_p95_max": [
+          14,
+          24,
+          24
+        ]
+      }
+    },
+    {
+      "valid": "2020-10-25T18:00:00",
+      "status": "ok",
+      "n_raw": 88658,
+      "n_tokens": 17069,
+      "n_platforms": 1489,
+      "bytes": 2035481,
+      "sha256": "ab59fb219addce44e9167058c142aab423c1d1e1fa7a2181092812003a37fd32",
+      "funnel": {
+        "source": "aircraft",
+        "valid": "2020-10-25T18:00:00",
+        "params": {
+          "thin": "track_10min",
+          "pband_hpa": 50,
+          "max_per_platform": 24,
+          "qm_max": 2,
+          "t_range_K": [
+            180.0,
+            340.0
+          ],
+          "wspd_max": 130.0,
+          "height_sources": [
+            "prlc_direct",
+            "ialt_std_atm"
+          ],
+          "stream": "aircar",
+          "cross_stream": "not applicable (aircar only; AMDAR excluded by design)",
+          "dedup": "platform, minute, 0.001 deg; earliest receipt",
+          "wind": "u=-s*sin(dir), v=-s*cos(dir)"
+        },
+        "status": "ok",
+        "n_raw": 88658,
+        "files": [
+          "gdas.20201025.t18z.aircar.bufr_d.nr"
+        ],
+        "n_future_after_t": 46225,
+        "n_outside_window_before": 0,
+        "n_receipt_missing": 3,
+        "n_positioned_valid_range": 88647,
+        "n_strict_receipt_le_t30": 42427,
+        "n_after_dedup": 42427,
+        "n_dropped_height_unusable": 0,
+        "p_source_counts": {
+          "ialt_std_atm": 42427
+        },
+        "n_rejected_qmat": 263,
+        "n_rejected_qmwn": 300,
+        "n_after_track_thinning": 19694,
+        "n_dropped_track_thinning": 22170,
+        "n_after_platform_cap": 17069,
+        "n_dropped_platform_cap": 2625,
+        "n_platforms": 1489,
+        "n_valid_T": 17069,
+        "n_valid_uv": 16996,
+        "n_tokens": 17069,
+        "n_tokens_with_T": 17069,
+        "n_tokens_with_uv": 16996,
+        "n_tokens_with_both": 16996,
+        "n_tokens_with_finite_bg": 17069,
+        "frac_cruise": 0.7565762400627136,
+        "p_hpa_p10_p50_p90": [
+          206.3,
+          430.1,
+          885.0
+        ],
+        "age_h_p50": 1.798888921737671,
+        "latency_min_p50_p95": [
+          6.0,
+          16.0
+        ],
+        "platform_tokens_p50_p95_max": [
+          10,
+          24,
+          24
+        ]
+      }
+    },
+    {
+      "valid": "2020-11-05T12:00:00",
+      "status": "ok",
+      "n_raw": 56592,
+      "n_tokens": 7058,
+      "n_platforms": 469,
+      "bytes": 844249,
+      "sha256": "5776f36deb8c57130707f6ce26c698d62b9bf4bcc2d65fd65346278e1510b102",
+      "funnel": {
+        "source": "aircraft",
+        "valid": "2020-11-05T12:00:00",
+        "params": {
+          "thin": "track_10min",
+          "pband_hpa": 50,
+          "max_per_platform": 24,
+          "qm_max": 2,
+          "t_range_K": [
+            180.0,
+            340.0
+          ],
+          "wspd_max": 130.0,
+          "height_sources": [
+            "prlc_direct",
+            "ialt_std_atm"
+          ],
+          "stream": "aircar",
+          "cross_stream": "not applicable (aircar only; AMDAR excluded by design)",
+          "dedup": "platform, minute, 0.001 deg; earliest receipt",
+          "wind": "u=-s*sin(dir), v=-s*cos(dir)"
+        },
+        "status": "ok",
+        "n_raw": 56592,
+        "files": [
+          "gdas.20201105.t12z.aircar.bufr_d.nr"
+        ],
+        "n_future_after_t": 35617,
+        "n_outside_window_before": 0,
+        "n_receipt_missing": 3,
+        "n_positioned_valid_range": 56589,
+        "n_strict_receipt_le_t30": 20967,
+        "n_after_dedup": 20967,
+        "n_dropped_height_unusable": 0,
+        "p_source_counts": {
+          "ialt_std_atm": 20967
+        },
+        "n_rejected_qmat": 996,
+        "n_rejected_qmwn": 141,
+        "n_after_track_thinning": 8232,
+        "n_dropped_track_thinning": 11598,
+        "n_after_platform_cap": 7058,
+        "n_dropped_platform_cap": 1174,
+        "n_platforms": 469,
+        "n_valid_T": 7058,
+        "n_valid_uv": 7000,
+        "n_tokens": 7058,
+        "n_tokens_with_T": 7058,
+        "n_tokens_with_uv": 7000,
+        "n_tokens_with_both": 7000,
+        "n_tokens_with_finite_bg": 7058,
+        "frac_cruise": 0.720742404460907,
+        "p_hpa_p10_p50_p90": [
+          216.6,
+          473.5,
+          904.1
+        ],
+        "age_h_p50": 1.7666666507720947,
+        "latency_min_p50_p95": [
+          6.0,
+          18.4
+        ],
+        "platform_tokens_p50_p95_max": [
+          18,
+          24,
+          24
+        ]
+      }
+    },
+    {
+      "valid": "2020-11-15T18:00:00",
+      "status": "ok",
+      "n_raw": 94149,
+      "n_tokens": 17672,
+      "n_platforms": 1575,
+      "bytes": 2107289,
+      "sha256": "2fff2887c9cdfd85ebd3245535a47e55b124249901e9d4d11b3ce00ecc6e6e14",
+      "funnel": {
+        "source": "aircraft",
+        "valid": "2020-11-15T18:00:00",
+        "params": {
+          "thin": "track_10min",
+          "pband_hpa": 50,
+          "max_per_platform": 24,
+          "qm_max": 2,
+          "t_range_K": [
+            180.0,
+            340.0
+          ],
+          "wspd_max": 130.0,
+          "height_sources": [
+            "prlc_direct",
+            "ialt_std_atm"
+          ],
+          "stream": "aircar",
+          "cross_stream": "not applicable (aircar only; AMDAR excluded by design)",
+          "dedup": "platform, minute, 0.001 deg; earliest receipt",
+          "wind": "u=-s*sin(dir), v=-s*cos(dir)"
+        },
+        "status": "ok",
+        "n_raw": 94149,
+        "files": [
+          "gdas.20201115.t18z.aircar.bufr_d.nr"
+        ],
+        "n_future_after_t": 48576,
+        "n_outside_window_before": 0,
+        "n_receipt_missing": 3,
+        "n_positioned_valid_range": 94136,
+        "n_strict_receipt_le_t30": 45566,
+        "n_after_dedup": 45566,
+        "n_dropped_height_unusable": 0,
+        "p_source_counts": {
+          "ialt_std_atm": 45566
+        },
+        "n_rejected_qmat": 376,
+        "n_rejected_qmwn": 440,
+        "n_after_track_thinning": 21294,
+        "n_dropped_track_thinning": 23456,
+        "n_after_platform_cap": 17672,
+        "n_dropped_platform_cap": 3622,
+        "n_platforms": 1575,
+        "n_valid_T": 17672,
+        "n_valid_uv": 17587,
+        "n_tokens": 17672,
+        "n_tokens_with_T": 17672,
+        "n_tokens_with_uv": 17587,
+        "n_tokens_with_both": 17587,
+        "n_tokens_with_finite_bg": 17672,
+        "frac_cruise": 0.755771815776825,
+        "p_hpa_p10_p50_p90": [
+          198.7,
+          422.5,
+          891.1
+        ],
+        "age_h_p50": 1.7833333015441895,
+        "latency_min_p50_p95": [
+          6.0,
+          17.0
+        ],
+        "platform_tokens_p50_p95_max": [
+          9,
+          24,
+          24
+        ]
+      }
+    },
+    {
+      "valid": "2020-11-25T00:00:00",
+      "status": "ok",
+      "n_raw": 111901,
+      "n_tokens": 21771,
+      "n_platforms": 1787,
+      "bytes": 2595161,
+      "sha256": "177fd47436940a4822987b20fa2f32fcc8314a90b7b107219c682722f797ba26",
+      "funnel": {
+        "source": "aircraft",
+        "valid": "2020-11-25T00:00:00",
+        "params": {
+          "thin": "track_10min",
+          "pband_hpa": 50,
+          "max_per_platform": 24,
+          "qm_max": 2,
+          "t_range_K": [
+            180.0,
+            340.0
+          ],
+          "wspd_max": 130.0,
+          "height_sources": [
+            "prlc_direct",
+            "ialt_std_atm"
+          ],
+          "stream": "aircar",
+          "cross_stream": "not applicable (aircar only; AMDAR excluded by design)",
+          "dedup": "platform, minute, 0.001 deg; earliest receipt",
+          "wind": "u=-s*sin(dir), v=-s*cos(dir)"
+        },
+        "status": "ok",
+        "n_raw": 111901,
+        "files": [
+          "gdas.20201125.t00z.aircar.bufr_d.nr"
+        ],
+        "n_future_after_t": 52752,
+        "n_outside_window_before": 0,
+        "n_receipt_missing": 3,
+        "n_positioned_valid_range": 111888,
+        "n_strict_receipt_le_t30": 59129,
+        "n_after_dedup": 59129,
+        "n_dropped_height_unusable": 0,
+        "p_source_counts": {
+          "ialt_std_atm": 59129
+        },
+        "n_rejected_qmat": 778,
+        "n_rejected_qmwn": 173,
+        "n_after_track_thinning": 26594,
+        "n_dropped_track_thinning": 31584,
+        "n_after_platform_cap": 21771,
+        "n_dropped_platform_cap": 4823,
+        "n_platforms": 1787,
+        "n_valid_T": 21771,
+        "n_valid_uv": 21676,
+        "n_tokens": 21771,
+        "n_tokens_with_T": 21771,
+        "n_tokens_with_uv": 21676,
+        "n_tokens_with_both": 21676,
+        "n_tokens_with_finite_bg": 21771,
+        "frac_cruise": 0.7487942576408386,
+        "p_hpa_p10_p50_p90": [
+          197.4,
+          436.7,
+          889.0
+        ],
+        "age_h_p50": 1.8955554962158203,
+        "latency_min_p50_p95": [
+          5.7,
+          17.0
+        ],
+        "platform_tokens_p50_p95_max": [
+          11,
+          24,
+          24
+        ]
+      }
+    },
+    {
+      "valid": "2020-12-05T18:00:00",
+      "status": "ok",
+      "n_raw": 86032,
+      "n_tokens": 17236,
+      "n_platforms": 1553,
+      "bytes": 2055385,
+      "sha256": "76866387b8e993a420a6f2be1f97eccf9577846ed0ee369588bfd01247c35c70",
+      "funnel": {
+        "source": "aircraft",
+        "valid": "2020-12-05T18:00:00",
+        "params": {
+          "thin": "track_10min",
+          "pband_hpa": 50,
+          "max_per_platform": 24,
+          "qm_max": 2,
+          "t_range_K": [
+            180.0,
+            340.0
+          ],
+          "wspd_max": 130.0,
+          "height_sources": [
+            "prlc_direct",
+            "ialt_std_atm"
+          ],
+          "stream": "aircar",
+          "cross_stream": "not applicable (aircar only; AMDAR excluded by design)",
+          "dedup": "platform, minute, 0.001 deg; earliest receipt",
+          "wind": "u=-s*sin(dir), v=-s*cos(dir)"
+        },
+        "status": "ok",
+        "n_raw": 86032,
+        "files": [
+          "gdas.20201205.t18z.aircar.bufr_d.nr"
+        ],
+        "n_future_after_t": 42813,
+        "n_outside_window_before": 0,
+        "n_receipt_missing": 3,
+        "n_positioned_valid_range": 86028,
+        "n_strict_receipt_le_t30": 43211,
+        "n_after_dedup": 43211,
+        "n_dropped_height_unusable": 0,
+        "p_source_counts": {
+          "ialt_std_atm": 43211
+        },
+        "n_rejected_qmat": 387,
+        "n_rejected_qmwn": 406,
+        "n_after_track_thinning": 20298,
+        "n_dropped_track_thinning": 22120,
+        "n_after_platform_cap": 17236,
+        "n_dropped_platform_cap": 3062,
+        "n_platforms": 1553,
+        "n_valid_T": 17236,
+        "n_valid_uv": 17170,
+        "n_tokens": 17236,
+        "n_tokens_with_T": 17236,
+        "n_tokens_with_uv": 17170,
+        "n_tokens_with_both": 17170,
+        "n_tokens_with_finite_bg": 17236,
+        "frac_cruise": 0.7728591561317444,
+        "p_hpa_p10_p50_p90": [
+          196.4,
+          369.9,
+          880.8
+        ],
+        "age_h_p50": 1.7266666889190674,
+        "latency_min_p50_p95": [
+          6.0,
+          17.0
+        ],
+        "platform_tokens_p50_p95_max": [
+          8,
+          24,
+          24
+        ]
+      }
+    },
+    {
+      "valid": "2020-12-15T00:00:00",
+      "status": "ok",
+      "n_raw": 96447,
+      "n_tokens": 20373,
+      "n_platforms": 1711,
+      "bytes": 2428633,
+      "sha256": "24757a288aa47f09a9226d2566250cd855993c830abb5d5521eb2842e1214d1b",
+      "funnel": {
+        "source": "aircraft",
+        "valid": "2020-12-15T00:00:00",
+        "params": {
+          "thin": "track_10min",
+          "pband_hpa": 50,
+          "max_per_platform": 24,
+          "qm_max": 2,
+          "t_range_K": [
+            180.0,
+            340.0
+          ],
+          "wspd_max": 130.0,
+          "height_sources": [
+            "prlc_direct",
+            "ialt_std_atm"
+          ],
+          "stream": "aircar",
+          "cross_stream": "not applicable (aircar only; AMDAR excluded by design)",
+          "dedup": "platform, minute, 0.001 deg; earliest receipt",
+          "wind": "u=-s*sin(dir), v=-s*cos(dir)"
+        },
+        "status": "ok",
+        "n_raw": 96447,
+        "files": [
+          "gdas.20201215.t00z.aircar.bufr_d.nr"
+        ],
+        "n_future_after_t": 43686,
+        "n_outside_window_before": 0,
+        "n_receipt_missing": 3,
+        "n_positioned_valid_range": 96439,
+        "n_strict_receipt_le_t30": 52751,
+        "n_after_dedup": 52751,
+        "n_dropped_height_unusable": 0,
+        "p_source_counts": {
+          "ialt_std_atm": 52751
+        },
+        "n_rejected_qmat": 908,
+        "n_rejected_qmwn": 227,
+        "n_after_track_thinning": 23999,
+        "n_dropped_track_thinning": 27617,
+        "n_after_platform_cap": 20373,
+        "n_dropped_platform_cap": 3626,
+        "n_platforms": 1711,
+        "n_valid_T": 20373,
+        "n_valid_uv": 20288,
+        "n_tokens": 20373,
+        "n_tokens_with_T": 20373,
+        "n_tokens_with_uv": 20288,
+        "n_tokens_with_both": 20288,
+        "n_tokens_with_finite_bg": 20373,
+        "frac_cruise": 0.7428459525108337,
+        "p_hpa_p10_p50_p90": [
+          206.1,
+          448.5,
+          891.5
+        ],
+        "age_h_p50": 1.8666667938232422,
+        "latency_min_p50_p95": [
+          5.9,
+          15.8
+        ],
+        "platform_tokens_p50_p95_max": [
+          10,
+          24,
+          24
+        ]
+      }
+    },
+    {
+      "valid": "2020-12-25T06:00:00",
+      "status": "ok",
+      "n_raw": 29062,
+      "n_tokens": 9080,
+      "n_platforms": 650,
+      "bytes": 1084761,
+      "sha256": "665de8405c63004c754d3b03196af3adf6db6a2ca1e3b0e092d1f631c7e58408",
+      "funnel": {
+        "source": "aircraft",
+        "valid": "2020-12-25T06:00:00",
+        "params": {
+          "thin": "track_10min",
+          "pband_hpa": 50,
+          "max_per_platform": 24,
+          "qm_max": 2,
+          "t_range_K": [
+            180.0,
+            340.0
+          ],
+          "wspd_max": 130.0,
+          "height_sources": [
+            "prlc_direct",
+            "ialt_std_atm"
+          ],
+          "stream": "aircar",
+          "cross_stream": "not applicable (aircar only; AMDAR excluded by design)",
+          "dedup": "platform, minute, 0.001 deg; earliest receipt",
+          "wind": "u=-s*sin(dir), v=-s*cos(dir)"
+        },
+        "status": "ok",
+        "n_raw": 29062,
+        "files": [
+          "gdas.20201225.t06z.aircar.bufr_d.nr"
+        ],
+        "n_future_after_t": 5246,
+        "n_outside_window_before": 0,
+        "n_receipt_missing": 3,
+        "n_positioned_valid_range": 29058,
+        "n_strict_receipt_le_t30": 23810,
+        "n_after_dedup": 23810,
+        "n_dropped_height_unusable": 0,
+        "p_source_counts": {
+          "ialt_std_atm": 23810
+        },
+        "n_rejected_qmat": 288,
+        "n_rejected_qmwn": 262,
+        "n_after_track_thinning": 10526,
+        "n_dropped_track_thinning": 12734,
+        "n_after_platform_cap": 9080,
+        "n_dropped_platform_cap": 1446,
+        "n_platforms": 650,
+        "n_valid_T": 9080,
+        "n_valid_uv": 9045,
+        "n_tokens": 9080,
+        "n_tokens_with_T": 9080,
+        "n_tokens_with_uv": 9045,
+        "n_tokens_with_both": 9045,
+        "n_tokens_with_finite_bg": 9080,
+        "frac_cruise": 0.7323788404464722,
+        "p_hpa_p10_p50_p90": [
+          206.3,
+          461.6,
+          889.5
+        ],
+        "age_h_p50": 2.287777900695801,
+        "latency_min_p50_p95": [
+          6.0,
+          18.0
+        ],
+        "platform_tokens_p50_p95_max": [
+          15,
+          24,
+          24
+        ]
+      }
+    },
+    {
+      "valid": "2021-01-15T00:00:00",
+      "status": "ok",
+      "n_raw": 199640,
+      "n_tokens": 21201,
+      "n_platforms": 1820,
+      "bytes": 2527321,
+      "sha256": "2287d4629bbc75a0000f9181f8464fab103934df76f8642651b3298369e49908",
+      "funnel": {
+        "source": "aircraft",
+        "valid": "2021-01-15T00:00:00",
+        "params": {
+          "thin": "track_10min",
+          "pband_hpa": 50,
+          "max_per_platform": 24,
+          "qm_max": 2,
+          "t_range_K": [
+            180.0,
+            340.0
+          ],
+          "wspd_max": 130.0,
+          "height_sources": [
+            "prlc_direct",
+            "ialt_std_atm"
+          ],
+          "stream": "aircar",
+          "cross_stream": "not applicable (aircar only; AMDAR excluded by design)",
+          "dedup": "platform, minute, 0.001 deg; earliest receipt",
+          "wind": "u=-s*sin(dir), v=-s*cos(dir)"
+        },
+        "status": "ok",
+        "n_raw": 199640,
+        "files": [
+          "gdas.20210115.t00z.aircar.bufr_d.nr"
+        ],
+        "n_future_after_t": 88770,
+        "n_outside_window_before": 0,
+        "n_receipt_missing": 2,
+        "n_positioned_valid_range": 199636,
+        "n_strict_receipt_le_t30": 110600,
+        "n_after_dedup": 55300,
+        "n_dropped_height_unusable": 0,
+        "p_source_counts": {
+          "ialt_std_atm": 55300
+        },
+        "n_rejected_qmat": 965,
+        "n_rejected_qmwn": 248,
+        "n_after_track_thinning": 24758,
+        "n_dropped_track_thinning": 29329,
+        "n_after_platform_cap": 21201,
+        "n_dropped_platform_cap": 3557,
+        "n_platforms": 1820,
+        "n_valid_T": 21201,
+        "n_valid_uv": 21164,
+        "n_tokens": 21201,
+        "n_tokens_with_T": 21201,
+        "n_tokens_with_uv": 21164,
+        "n_tokens_with_both": 21164,
+        "n_tokens_with_finite_bg": 21201,
+        "frac_cruise": 0.760341465473175,
+        "p_hpa_p10_p50_p90": [
+          206.3,
+          412.7,
+          873.2
+        ],
+        "age_h_p50": 1.8652777671813965,
+        "latency_min_p50_p95": [
+          5.7,
+          16.0
+        ],
+        "platform_tokens_p50_p95_max": [
+          10,
+          24,
+          24
+        ]
+      }
+    },
+    {
+      "valid": "2021-01-15T06:00:00",
+      "status": "ok",
+      "n_raw": 84144,
+      "n_tokens": 12246,
+      "n_platforms": 940,
+      "bytes": 1461593,
+      "sha256": "be789680bda9b90e32e4dd75125682f32c3c79b4aa6c82683088bc229ccd5c81",
+      "funnel": {
+        "source": "aircraft",
+        "valid": "2021-01-15T06:00:00",
+        "params": {
+          "thin": "track_10min",
+          "pband_hpa": 50,
+          "max_per_platform": 24,
+          "qm_max": 2,
+          "t_range_K": [
+            180.0,
+            340.0
+          ],
+          "wspd_max": 130.0,
+          "height_sources": [
+            "prlc_direct",
+            "ialt_std_atm"
+          ],
+          "stream": "aircar",
+          "cross_stream": "not applicable (aircar only; AMDAR excluded by design)",
+          "dedup": "platform, minute, 0.001 deg; earliest receipt",
+          "wind": "u=-s*sin(dir), v=-s*cos(dir)"
+        },
+        "status": "ok",
+        "n_raw": 84144,
+        "files": [
+          "gdas.20210115.t06z.aircar.bufr_d.nr"
+        ],
+        "n_future_after_t": 18984,
+        "n_outside_window_before": 0,
+        "n_receipt_missing": 2,
+        "n_positioned_valid_range": 84138,
+        "n_strict_receipt_le_t30": 65096,
+        "n_after_dedup": 32548,
+        "n_dropped_height_unusable": 0,
+        "p_source_counts": {
+          "ialt_std_atm": 32548
+        },
+        "n_rejected_qmat": 902,
+        "n_rejected_qmwn": 322,
+        "n_after_track_thinning": 14037,
+        "n_dropped_track_thinning": 17287,
+        "n_after_platform_cap": 12246,
+        "n_dropped_platform_cap": 1791,
+        "n_platforms": 940,
+        "n_valid_T": 12246,
+        "n_valid_uv": 12207,
+        "n_tokens": 12246,
+        "n_tokens_with_T": 12246,
+        "n_tokens_with_uv": 12207,
+        "n_tokens_with_both": 12207,
+        "n_tokens_with_finite_bg": 12246,
+        "frac_cruise": 0.7362403869628906,
+        "p_hpa_p10_p50_p90": [
+          207.3,
+          464.1,
+          886.7
+        ],
+        "age_h_p50": 2.197499990463257,
+        "latency_min_p50_p95": [
+          6.0,
+          16.0
+        ],
+        "platform_tokens_p50_p95_max": [
+          13,
+          24,
+          24
+        ]
+      }
+    },
+    {
+      "valid": "2021-01-15T12:00:00",
+      "status": "ok",
+      "n_raw": 100304,
+      "n_tokens": 6767,
+      "n_platforms": 486,
+      "bytes": 809433,
+      "sha256": "f9414e32d8f5b40cbf99db67c80fcda270eeebd256c75dfb31bf53e41c99a544",
+      "funnel": {
+        "source": "aircraft",
+        "valid": "2021-01-15T12:00:00",
+        "params": {
+          "thin": "track_10min",
+          "pband_hpa": 50,
+          "max_per_platform": 24,
+          "qm_max": 2,
+          "t_range_K": [
+            180.0,
+            340.0
+          ],
+          "wspd_max": 130.0,
+          "height_sources": [
+            "prlc_direct",
+            "ialt_std_atm"
+          ],
+          "stream": "aircar",
+          "cross_stream": "not applicable (aircar only; AMDAR excluded by design)",
+          "dedup": "platform, minute, 0.001 deg; earliest receipt",
+          "wind": "u=-s*sin(dir), v=-s*cos(dir)"
+        },
+        "status": "ok",
+        "n_raw": 100304,
+        "files": [
+          "gdas.20210115.t12z.aircar.bufr_d.nr"
+        ],
+        "n_future_after_t": 60916,
+        "n_outside_window_before": 0,
+        "n_receipt_missing": 2,
+        "n_positioned_valid_range": 100302,
+        "n_strict_receipt_le_t30": 39344,
+        "n_after_dedup": 19672,
+        "n_dropped_height_unusable": 0,
+        "p_source_counts": {
+          "ialt_std_atm": 19672
+        },
+        "n_rejected_qmat": 1078,
+        "n_rejected_qmwn": 220,
+        "n_after_track_thinning": 7733,
+        "n_dropped_track_thinning": 10641,
+        "n_after_platform_cap": 6767,
+        "n_dropped_platform_cap": 966,
+        "n_platforms": 486,
+        "n_valid_T": 6767,
+        "n_valid_uv": 6723,
+        "n_tokens": 6767,
+        "n_tokens_with_T": 6767,
+        "n_tokens_with_uv": 6723,
+        "n_tokens_with_both": 6723,
+        "n_tokens_with_finite_bg": 6767,
+        "frac_cruise": 0.7481897473335266,
+        "p_hpa_p10_p50_p90": [
+          206.7,
+          448.4,
+          886.5
+        ],
+        "age_h_p50": 1.7000000476837158,
+        "latency_min_p50_p95": [
+          5.8,
+          18.0
+        ],
+        "platform_tokens_p50_p95_max": [
+          15,
+          24,
+          24
+        ]
+      }
+    },
+    {
+      "valid": "2021-01-15T18:00:00",
+      "status": "ok",
+      "n_raw": 192380,
+      "n_tokens": 19037,
+      "n_platforms": 1701,
+      "bytes": 2269721,
+      "sha256": "42f96d47f86a668516a3f35c196ebb2f8531bde92e02c8bae12d11ed99c9ec4f",
+      "funnel": {
+        "source": "aircraft",
+        "valid": "2021-01-15T18:00:00",
+        "params": {
+          "thin": "track_10min",
+          "pband_hpa": 50,
+          "max_per_platform": 24,
+          "qm_max": 2,
+          "t_range_K": [
+            180.0,
+            340.0
+          ],
+          "wspd_max": 130.0,
+          "height_sources": [
+            "prlc_direct",
+            "ialt_std_atm"
+          ],
+          "stream": "aircar",
+          "cross_stream": "not applicable (aircar only; AMDAR excluded by design)",
+          "dedup": "platform, minute, 0.001 deg; earliest receipt",
+          "wind": "u=-s*sin(dir), v=-s*cos(dir)"
+        },
+        "status": "ok",
+        "n_raw": 192380,
+        "files": [
+          "gdas.20210115.t18z.aircar.bufr_d.nr"
+        ],
+        "n_future_after_t": 98664,
+        "n_outside_window_before": 0,
+        "n_receipt_missing": 2,
+        "n_positioned_valid_range": 192316,
+        "n_strict_receipt_le_t30": 93534,
+        "n_after_dedup": 46767,
+        "n_dropped_height_unusable": 0,
+        "p_source_counts": {
+          "ialt_std_atm": 46767
+        },
+        "n_rejected_qmat": 319,
+        "n_rejected_qmwn": 299,
+        "n_after_track_thinning": 21599,
+        "n_dropped_track_thinning": 24550,
+        "n_after_platform_cap": 19037,
+        "n_dropped_platform_cap": 2562,
+        "n_platforms": 1701,
+        "n_valid_T": 19037,
+        "n_valid_uv": 18975,
+        "n_tokens": 19037,
+        "n_tokens_with_T": 19037,
+        "n_tokens_with_uv": 18975,
+        "n_tokens_with_both": 18975,
+        "n_tokens_with_finite_bg": 19037,
+        "frac_cruise": 0.7701318264007568,
+        "p_hpa_p10_p50_p90": [
+          206.3,
+          398.1,
+          870.3
+        ],
+        "age_h_p50": 1.616666555404663,
+        "latency_min_p50_p95": [
+          5.7,
+          16.0
+        ],
+        "platform_tokens_p50_p95_max": [
+          9,
+          24,
+          24
+        ]
+      }
+    }
+  ]
+}

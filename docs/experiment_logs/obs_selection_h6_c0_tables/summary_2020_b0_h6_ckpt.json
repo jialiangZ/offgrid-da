@@ -1,0 +1,33 @@
+{
+  "generated": "2026-12-17T13:12:06",
+  "group": "b0_h6_ckpt",
+  "modes": {
+    "aircraft": "off",
+    "drifter": "off"
+  },
+  "cycles": 36,
+  "score_mean": 0.7923570644768463,
+  "baseline0_score_mean": 0.8835307952229089,
+  "t2m_K_mean": 0.3528706538010113,
+  "wind10_ms_mean": 0.4713975338886977,
+  "mslp_Pa_mean": 22.22199283947881,
+  "global_uv250_ms_mean": 0.6485383316014879,
+  "global_uv250_bg_ms_mean": 0.6589037059862691,
+  "global_uv500_ms_mean": 0.48660101585060456,
+  "global_uv850_ms_mean": 0.3764019564987619,
+  "global_t250_K_mean": 0.22631541351448595,
+  "global_t250_bg_K_mean": 0.23073506507688168,
+  "oceanproxy_uv10_ms_mean": 0.2184905363636107,
+  "oceanproxy_uv10_bg_ms_mean": 0.2500736732476634,
+  "oceanproxy_frac_area_mean": 0.651907222766046,
+  "acars_cov_uv250_ms_mean": 0.6753151628024345,
+  "acars_cov_uv250_bg_ms_mean": 0.6871276571401841,
+  "acars_cov_frac_area_mean": 0.14700478716742876,
+  "src_tokens_mean": {
+    "aircraft": 14790.805555555555,
+    "drifter": 1951.0833333333333
+  },
+  "inference_seconds_p50": 0.10722362995147705,
+  "score_improved_dates_vs_bg": 36,
+  "ocean_proxy_definition": "PROVISIONAL: 1.5-deg cells with no METAR token within 300 km and |lat| < 70 (no land-sea mask in the local archive; the formal mask must be frozen in the C1 pre-registration)"
+}

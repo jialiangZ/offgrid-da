@@ -1,0 +1,229 @@
+{
+ "name": "obs_selection_h6_c0_ad_full_s42",
+ "experiment_id": "obs_selection_h6",
+ "phase": "C0",
+ "arm": "ad_full",
+ "arm_label": "H6 + ACARS + drifting buoys",
+ "scale": "tiny",
+ "seed": 42,
+ "model": {
+  "dim": 128,
+  "heads": 8,
+  "depth": 4,
+  "injection": "layered",
+  "radius_km": 1000.0,
+  "max_neighbors": 80,
+  "query_chunk": 1024,
+  "temporal": true,
+  "radiosonde": false,
+  "max_steps": 6,
+  "branches": {
+   "aircraft": {
+    "in_features": 18,
+    "numeric_dims": [
+     12,
+     13,
+     14,
+     15,
+     16,
+     17
+    ],
+    "wind_mask_dims": [
+     12,
+     13
+    ],
+    "radius_km": 1000.0,
+    "max_tokens": 12
+   },
+   "drifter": {
+    "in_features": 16,
+    "numeric_dims": [
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15
+    ],
+    "wind_mask_dims": [
+     8,
+     9,
+     14,
+     15
+    ],
+    "radius_km": 1000.0,
+    "max_tokens": 12
+   }
+  },
+  "note": "base identical to H6 (dim/depth/heads/METAR 80 neighbours/temporal); one SourceBranch per additional source with its own radius and neighbour budget"
+ },
+ "sources": {
+  "aircraft": "full",
+  "drifter": "full"
+ },
+ "source_configs": {
+  "aircraft": {
+   "stream": "NNJA conv/convbufr/aircar",
+   "cache_signature": "16c0230ed7c1e25bf5c9e5cef7f711ef1bc7d955c8d6332e192d42edd203dd09",
+   "layout": [
+    "logp",
+    "x",
+    "y",
+    "z",
+    "age_h",
+    "p_direct",
+    "band_ge850",
+    "band_500_850",
+    "band_lt500",
+    "cruise",
+    "has_T",
+    "has_uv",
+    "T_n",
+    "innov_T_n",
+    "u_n",
+    "v_n",
+    "innov_u_n",
+    "innov_v_n"
+   ],
+   "numeric_dims": [
+    12,
+    13,
+    14,
+    15,
+    16,
+    17
+   ],
+   "wind_mask_dims": [
+    12,
+    13
+   ],
+   "mode": "full",
+   "params": {
+    "thin": "track_10min",
+    "pband_hpa": 50,
+    "max_per_platform": 24,
+    "qm_max": 2,
+    "t_range_K": [
+     180.0,
+     340.0
+    ],
+    "wspd_max": 130.0,
+    "height_sources": [
+     "prlc_direct",
+     "ialt_std_atm"
+    ],
+    "stream": "aircar",
+    "cross_stream": "not applicable (aircar only; AMDAR excluded by design)",
+    "dedup": "platform, minute, 0.001 deg; earliest receipt",
+    "wind": "u=-s*sin(dir), v=-s*cos(dir)"
+   },
+   "cycles_cached": 64,
+   "status_counts": {
+    "ok": 64
+   }
+  },
+  "drifter": {
+   "stream": "NNJA conv/convbufr/sfcshp",
+   "cache_signature": "a78a988a2a69fc0df05157461d80ad2d0a583050a2eed9e55a0e29c51d9c3fb2",
+   "layout": [
+    "x",
+    "y",
+    "z",
+    "age_h",
+    "has_T",
+    "has_uv",
+    "has_MSLP",
+    "tiwm_undocumented",
+    "T_n",
+    "innov_T_n",
+    "u_n",
+    "v_n",
+    "innov_u_n",
+    "innov_v_n",
+    "MSLP_n",
+    "innov_MSLP_n"
+   ],
+   "numeric_dims": [
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15
+   ],
+   "wind_mask_dims": [
+    8,
+    9,
+    14,
+    15
+   ],
+   "mode": "full",
+   "params": {
+    "wind_policy": "masked",
+    "classes": [
+     "drifting_buoy"
+    ],
+    "qm_max": 2,
+    "t_range_K": [
+     230.0,
+     330.0
+    ],
+    "pmsl_range_Pa": [
+     88000.0,
+     108000.0
+    ],
+    "dedup": "platform, minute; earliest receipt",
+    "stream": "sfcshp",
+    "wind_note": "TIWM values 8/12 undocumented (WMO 0-02-002 defines bits 1-3 only); anemometer height and platform-motion correction unknown -> masked by default"
+   },
+   "cycles_cached": 61,
+   "status_counts": {
+    "ok": 61
+   }
+  }
+ },
+ "batch_size": 1,
+ "optimizer": {
+  "lr": 0.0003,
+  "weight_decay": 0.01
+ },
+ "epochs": 30,
+ "warmup_steps": 200,
+ "gradient_clip": 1.0,
+ "save_every_steps": 1000,
+ "log_every_steps": 20,
+ "patience_epochs": 31,
+ "loader_workers": 4,
+ "trial_steps": 256,
+ "trial_validate_every": 64,
+ "trial_validation_cycles": 32,
+ "selection_metric": "dimensionless training-error-balanced RMSE (da_09 frozen loss weights)",
+ "loss_statistics_sha256": "bb22d6060334db7a03d5c5bdc12c82fcf5df3a19968bbc4b7955b86eb0143657",
+ "input_normalization": "/home/user/ssd/jialiang/Projects/offgrid-da/outputs/single_da_12_aifs_background/normalization.json (train-only 2018-2020 82ch moments; source values/innovations use the same moments)",
+ "background_source": "aifs-single-1.1 6h, N320->0.25->7x7 boxavg->1.5deg; see backgrounds/manifest.json",
+ "reference": "ERA5 1.5deg (era5_240)",
+ "metar": {
+  "cache_signature": "befdbf8672f8fc87c071010a37ec5487253540744bd85b7ca530a8140cb612f8",
+  "window_h": 6,
+  "visibility": "timeObs in (t-W, t], timeReceived <= t+30 min; alias-excluded",
+  "alias_excluded_from_input": [
+   "CVRA",
+   "CWZT",
+   "CYGH",
+   "CYIO",
+   "CYVT",
+   "CZCY",
+   "PTPN"
+  ],
+  "radius_km": 1000.0,
+  "max_neighbors": 80,
+  "history_visible": "all 6 hourly slots (H6)"
+ },
+ "visibility_rule": "every source: obs in (t-6h, t], receipt <= t+30 min, verifiable receipt; no future observations; no METAR station shared with the new sources (no held-out leakage)",
+ "budget": "30 epochs x 4384 updates = 131520 steps, batch 1, full 2021 validation each epoch, no early stop (C0 smoke uses restricted indices)",
+ "static_features": "unchanged (location xyz + elevation in ObservationEncoder); no new geographic static fields"
+}

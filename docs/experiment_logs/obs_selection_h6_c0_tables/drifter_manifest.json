@@ -1,0 +1,5798 @@
+{
+  "generated": "2026-12-17T12:19:44",
+  "git_head": "2b027a68e5dab6c6bfea59db9ac3c89f447d92b9",
+  "source": "drifter",
+  "signature": "a78a988a2a69fc0df05157461d80ad2d0a583050a2eed9e55a0e29c51d9c3fb2",
+  "params": {
+    "wind_policy": "masked",
+    "classes": [
+      "drifting_buoy"
+    ],
+    "qm_max": 2,
+    "t_range_K": [
+      230.0,
+      330.0
+    ],
+    "pmsl_range_Pa": [
+      88000.0,
+      108000.0
+    ],
+    "dedup": "platform, minute; earliest receipt",
+    "stream": "sfcshp",
+    "wind_note": "TIWM values 8/12 undocumented (WMO 0-02-002 defines bits 1-3 only); anemometer height and platform-motion correction unknown -> masked by default"
+  },
+  "layout": [
+    "x",
+    "y",
+    "z",
+    "age_h",
+    "has_T",
+    "has_uv",
+    "has_MSLP",
+    "tiwm_undocumented",
+    "T_n",
+    "innov_T_n",
+    "u_n",
+    "v_n",
+    "innov_u_n",
+    "innov_v_n",
+    "MSLP_n",
+    "innov_MSLP_n"
+  ],
+  "numeric_dims": [
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15
+  ],
+  "wind_mask_dims": [
+    8,
+    9,
+    14,
+    15
+  ],
+  "decoded_inputs": [
+    "/home/user/ssd/jialiang/Projects/offgrid-da/outputs/obs_selection_h6/b2/decoded/sfcshp_b2_reports.parquet",
+    "/home/user/ssd/jialiang/Projects/offgrid-da/outputs/obs_selection_h6/b2/decoded/S1_sfcshp_d15_reports.parquet"
+  ],
+  "cycles": 61,
+  "built": 61,
+  "status_counts": {
+    "ok": 61
+  },
+  "bytes": 12897961,
+  "elapsed_seconds": 15.1,
+  "cycles_detail": [
+    {
+      "valid": "2018-01-05T00:00:00",
+      "status": "ok",
+      "n_raw": 18289,
+      "n_tokens": 2220,
+      "n_platforms": 880,
+      "bytes": 230685,
+      "sha256": "1ffa6d4e991f2aab7b7f5498a558d8241fa45b1cef555c4c9b6d2727b0cf0f33",
+      "funnel": {
+        "source": "drifter",
+        "valid": "2018-01-05T00:00:00",
+        "params": {
+          "wind_policy": "masked",
+          "classes": [
+            "drifting_buoy"
+          ],
+          "qm_max": 2,
+          "t_range_K": [
+            230.0,
+            330.0
+          ],
+          "pmsl_range_Pa": [
+            88000.0,
+            108000.0
+          ],
+          "dedup": "platform, minute; earliest receipt",
+          "stream": "sfcshp",
+          "wind_note": "TIWM values 8/12 undocumented (WMO 0-02-002 defines bits 1-3 only); anemometer height and platform-motion correction unknown -> masked by default"
+        },
+        "status": "ok",
+        "n_raw": 18289,
+        "files": [
+          "gdas.20180105.t00z.sfcshp.bufr_d.nr"
+        ],
+        "n_without_position": 0,
+        "n_by_class_before_time": {
+          "drifting_buoy": 8315,
+          "ndbc_fixed_buoy": 5521,
+          "us_marine_fixed_station": 4199,
+          "masked_ship_or_platform": 254
+        },
+        "n_excluded_other_classes": 9974,
+        "n_future_after_t": 3189,
+        "n_outside_window_before": 0,
+        "n_receipt_missing": 0,
+        "n_strict_receipt_le_t30": 4157,
+        "n_rejected_qmat": 0,
+        "n_rejected_qmwn": 0,
+        "n_rejected_qmpr": 0,
+        "n_after_dedup": 3502,
+        "n_platforms": 880,
+        "n_reports_with_air_T": 1488,
+        "n_reports_with_SST": 2572,
+        "n_reports_with_PMSL": 1970,
+        "n_reports_with_station_PRES_only": 12,
+        "n_reports_with_wind": 1429,
+        "n_air_T_out_of_range": 0,
+        "n_pmsl_out_of_range": 4,
+        "tiwm_value_counts": {
+          "8.0": 1705,
+          "nan": 1486,
+          "12.0": 308,
+          "4.0": 3
+        },
+        "wind_effective_rate_if_tiwm_8_or_12": 0.9825052484254724,
+        "hsaws_present": 0,
+        "wind_policy": "masked",
+        "wind_tokens_kept": false,
+        "n_tokens": 2220,
+        "n_tokens_with_T": 1488,
+        "n_tokens_with_MSLP": 1966,
+        "n_tokens_with_uv": 0,
+        "age_h_p50_p95": [
+          2.0,
+          3.0
+        ],
+        "latency_min_p50_p95": [
+          22.0,
+          84.0
+        ],
+        "lat_p5_p50_p95": [
+          -39.9,
+          31.9,
+          60.8
+        ],
+        "platform_tokens_p50_p95_max": [
+          3,
+          19,
+          19
+        ]
+      }
+    },
+    {
+      "valid": "2018-02-25T18:00:00",
+      "status": "ok",
+      "n_raw": 18690,
+      "n_tokens": 2206,
+      "n_platforms": 867,
+      "bytes": 229213,
+      "sha256": "7307ef5a8bd13dfd30557bdf143ddede00dbc68dd3afaead1842cf3811e50dad",
+      "funnel": {
+        "source": "drifter",
+        "valid": "2018-02-25T18:00:00",
+        "params": {
+          "wind_policy": "masked",
+          "classes": [
+            "drifting_buoy"
+          ],
+          "qm_max": 2,
+          "t_range_K": [
+            230.0,
+            330.0
+          ],
+          "pmsl_range_Pa": [
+            88000.0,
+            108000.0
+          ],
+          "dedup": "platform, minute; earliest receipt",
+          "stream": "sfcshp",
+          "wind_note": "TIWM values 8/12 undocumented (WMO 0-02-002 defines bits 1-3 only); anemometer height and platform-motion correction unknown -> masked by default"
+        },
+        "status": "ok",
+        "n_raw": 18690,
+        "files": [
+          "gdas.20180225.t18z.sfcshp.bufr_d.nr"
+        ],
+        "n_without_position": 0,
+        "n_by_class_before_time": {
+          "drifting_buoy": 8234,
+          "ndbc_fixed_buoy": 5981,
+          "us_marine_fixed_station": 4203,
+          "masked_ship_or_platform": 272
+        },
+        "n_excluded_other_classes": 10456,
+        "n_future_after_t": 3182,
+        "n_outside_window_before": 0,
+        "n_receipt_missing": 0,
+        "n_strict_receipt_le_t30": 4184,
+        "n_rejected_qmat": 0,
+        "n_rejected_qmwn": 0,
+        "n_rejected_qmpr": 0,
+        "n_after_dedup": 3619,
+        "n_platforms": 867,
+        "n_reports_with_air_T": 1339,
+        "n_reports_with_SST": 2711,
+        "n_reports_with_PMSL": 1978,
+        "n_reports_with_station_PRES_only": 32,
+        "n_reports_with_wind": 1320,
+        "n_air_T_out_of_range": 3,
+        "n_pmsl_out_of_range": 6,
+        "tiwm_value_counts": {
+          "8.0": 1676,
+          "nan": 1634,
+          "12.0": 307,
+          "4.0": 2
+        },
+        "wind_effective_rate_if_tiwm_8_or_12": 0.9840909090909091,
+        "hsaws_present": 0,
+        "wind_policy": "masked",
+        "wind_tokens_kept": false,
+        "n_tokens": 2206,
+        "n_tokens_with_T": 1336,
+        "n_tokens_with_MSLP": 1972,
+        "n_tokens_with_uv": 0,
+        "age_h_p50_p95": [
+          2.0,
+          3.0
+        ],
+        "latency_min_p50_p95": [
+          22.0,
+          73.8
+        ],
+        "lat_p5_p50_p95": [
+          -39.2,
+          31.3,
+          61.2
+        ],
+        "platform_tokens_p50_p95_max": [
+          3,
+          19,
+          19
+        ]
+      }
+    },
+    {
+      "valid": "2018-03-15T18:00:00",
+      "status": "ok",
+      "n_raw": 18103,
+      "n_tokens": 2217,
+      "n_platforms": 863,
+      "bytes": 230365,
+      "sha256": "9cf72f3c3dd9eae02c120b388f0b0a161f905dedc20da48e3749ffdc8ca63a99",
+      "funnel": {
+        "source": "drifter",
+        "valid": "2018-03-15T18:00:00",
+        "params": {
+          "wind_policy": "masked",
+          "classes": [
+            "drifting_buoy"
+          ],
+          "qm_max": 2,
+          "t_range_K": [
+            230.0,
+            330.0
+          ],
+          "pmsl_range_Pa": [
+            88000.0,
+            108000.0
+          ],
+          "dedup": "platform, minute; earliest receipt",
+          "stream": "sfcshp",
+          "wind_note": "TIWM values 8/12 undocumented (WMO 0-02-002 defines bits 1-3 only); anemometer height and platform-motion correction unknown -> masked by default"
+        },
+        "status": "ok",
+        "n_raw": 18103,
+        "files": [
+          "gdas.20180315.t18z.sfcshp.bufr_d.nr"
+        ],
+        "n_without_position": 0,
+        "n_by_class_before_time": {
+          "drifting_buoy": 8288,
+          "ndbc_fixed_buoy": 5556,
+          "us_marine_fixed_station": 4035,
+          "masked_ship_or_platform": 222,
+          "ship": 2
+        },
+        "n_excluded_other_classes": 9815,
+        "n_future_after_t": 3192,
+        "n_outside_window_before": 0,
+        "n_receipt_missing": 0,
+        "n_strict_receipt_le_t30": 4330,
+        "n_rejected_qmat": 0,
+        "n_rejected_qmwn": 0,
+        "n_rejected_qmpr": 0,
+        "n_after_dedup": 3679,
+        "n_platforms": 863,
+        "n_reports_with_air_T": 1362,
+        "n_reports_with_SST": 2822,
+        "n_reports_with_PMSL": 1991,
+        "n_reports_with_station_PRES_only": 20,
+        "n_reports_with_wind": 1362,
+        "n_air_T_out_of_range": 4,
+        "n_pmsl_out_of_range": 0,
+        "tiwm_value_counts": {
+          "8.0": 1707,
+          "nan": 1656,
+          "12.0": 313,
+          "4.0": 3
+        },
+        "wind_effective_rate_if_tiwm_8_or_12": 0.9831130690161527,
+        "hsaws_present": 0,
+        "wind_policy": "masked",
+        "wind_tokens_kept": false,
+        "n_tokens": 2217,
+        "n_tokens_with_T": 1358,
+        "n_tokens_with_MSLP": 1991,
+        "n_tokens_with_uv": 0,
+        "age_h_p50_p95": [
+          1.93,
+          3.0
+        ],
+        "latency_min_p50_p95": [
+          22.0,
+          89.0
+        ],
+        "lat_p5_p50_p95": [
+          -38.6,
+          29.2,
+          61.2
+        ],
+        "platform_tokens_p50_p95_max": [
+          3,
+          19,
+          19
+        ]
+      }
+    },
+    {
+      "valid": "2018-04-05T18:00:00",
+      "status": "ok",
+      "n_raw": 18160,
+      "n_tokens": 2162,
+      "n_platforms": 835,
+      "bytes": 224733,
+      "sha256": "a8318274b469bb6f5e27447ccff90af5b3132de7b0ed504588a4928edb0e7a61",
+      "funnel": {
+        "source": "drifter",
+        "valid": "2018-04-05T18:00:00",
+        "params": {
+          "wind_policy": "masked",
+          "classes": [
+            "drifting_buoy"
+          ],
+          "qm_max": 2,
+          "t_range_K": [
+            230.0,
+            330.0
+          ],
+          "pmsl_range_Pa": [
+            88000.0,
+            108000.0
+          ],
+          "dedup": "platform, minute; earliest receipt",
+          "stream": "sfcshp",
+          "wind_note": "TIWM values 8/12 undocumented (WMO 0-02-002 defines bits 1-3 only); anemometer height and platform-motion correction unknown -> masked by default"
+        },
+        "status": "ok",
+        "n_raw": 18160,
+        "files": [
+          "gdas.20180405.t18z.sfcshp.bufr_d.nr"
+        ],
+        "n_without_position": 0,
+        "n_by_class_before_time": {
+          "drifting_buoy": 8201,
+          "ndbc_fixed_buoy": 5577,
+          "us_marine_fixed_station": 4175,
+          "masked_ship_or_platform": 205,
+          "ship": 2
+        },
+        "n_excluded_other_classes": 9959,
+        "n_future_after_t": 3127,
+        "n_outside_window_before": 0,
+        "n_receipt_missing": 0,
+        "n_strict_receipt_le_t30": 4157,
+        "n_rejected_qmat": 0,
+        "n_rejected_qmwn": 0,
+        "n_rejected_qmpr": 0,
+        "n_after_dedup": 3525,
+        "n_platforms": 835,
+        "n_reports_with_air_T": 1396,
+        "n_reports_with_SST": 2648,
+        "n_reports_with_PMSL": 1978,
+        "n_reports_with_station_PRES_only": 31,
+        "n_reports_with_wind": 1399,
+        "n_air_T_out_of_range": 4,
+        "n_pmsl_out_of_range": 0,
+        "tiwm_value_counts": {
+          "8.0": 1746,
+          "nan": 1467,
+          "12.0": 309,
+          "4.0": 3
+        },
+        "wind_effective_rate_if_tiwm_8_or_12": 0.9835596854896355,
+        "hsaws_present": 0,
+        "wind_policy": "masked",
+        "wind_tokens_kept": false,
+        "n_tokens": 2162,
+        "n_tokens_with_T": 1392,
+        "n_tokens_with_MSLP": 1978,
+        "n_tokens_with_uv": 0,
+        "age_h_p50_p95": [
+          2.0,
+          3.0
+        ],
+        "latency_min_p50_p95": [
+          22.0,
+          89.9
+        ],
+        "lat_p5_p50_p95": [
+          -38.2,
+          30.2,
+          61.1
+        ],
+        "platform_tokens_p50_p95_max": [
+          3,
+          19,
+          19
+        ]
+      }
+    },
+    {
+      "valid": "2018-05-25T12:00:00",
+      "status": "ok",
+      "n_raw": 19305,
+      "n_tokens": 2712,
+      "n_platforms": 788,
+      "bytes": 280925,
+      "sha256": "277902e408e9c8e4efb10850af8be07fb09608321bdf54cbb2a647e235a07cf7",
+      "funnel": {
+        "source": "drifter",
+        "valid": "2018-05-25T12:00:00",
+        "params": {
+          "wind_policy": "masked",
+          "classes": [
+            "drifting_buoy"
+          ],
+          "qm_max": 2,
+          "t_range_K": [
+            230.0,
+            330.0
+          ],
+          "pmsl_range_Pa": [
+            88000.0,
+            108000.0
+          ],
+          "dedup": "platform, minute; earliest receipt",
+          "stream": "sfcshp",
+          "wind_note": "TIWM values 8/12 undocumented (WMO 0-02-002 defines bits 1-3 only); anemometer height and platform-motion correction unknown -> masked by default"
+        },
+        "status": "ok",
+        "n_raw": 19305,
+        "files": [
+          "gdas.20180525.t12z.sfcshp.bufr_d.nr"
+        ],
+        "n_without_position": 0,
+        "n_by_class_before_time": {
+          "drifting_buoy": 8919,
+          "ndbc_fixed_buoy": 5870,
+          "us_marine_fixed_station": 4279,
+          "masked_ship_or_platform": 223,
+          "other_marine": 12,
+          "ship": 2
+        },
+        "n_excluded_other_classes": 10386,
+        "n_future_after_t": 3563,
+        "n_outside_window_before": 0,
+        "n_receipt_missing": 0,
+        "n_strict_receipt_le_t30": 4558,
+        "n_rejected_qmat": 0,
+        "n_rejected_qmwn": 0,
+        "n_rejected_qmpr": 0,
+        "n_after_dedup": 3857,
+        "n_platforms": 788,
+        "n_reports_with_air_T": 1946,
+        "n_reports_with_SST": 2945,
+        "n_reports_with_PMSL": 2310,
+        "n_reports_with_station_PRES_only": 24,
+        "n_reports_with_wind": 2025,
+        "n_air_T_out_of_range": 0,
+        "n_pmsl_out_of_range": 0,
+        "tiwm_value_counts": {
+          "8.0": 2326,
+          "nan": 1221,
+          "12.0": 306,
+          "4.0": 4
+        },
+        "wind_effective_rate_if_tiwm_8_or_12": 0.9861728395061728,
+        "hsaws_present": 0,
+        "wind_policy": "masked",
+        "wind_tokens_kept": false,
+        "n_tokens": 2712,
+        "n_tokens_with_T": 1946,
+        "n_tokens_with_MSLP": 2310,
+        "n_tokens_with_uv": 0,
+        "age_h_p50_p95": [
+          1.67,
+          3.0
+        ],
+        "latency_min_p50_p95": [
+          22.0,
+          80.0
+        ],
+        "lat_p5_p50_p95": [
+          -33.7,
+          35.7,
+          59.7
+        ],
+        "platform_tokens_p50_p95_max": [
+          3,
+          19,
+          19
+        ]
+      }
+    },
+    {
+      "valid": "2018-06-15T12:00:00",
+      "status": "ok",
+      "n_raw": 19080,
+      "n_tokens": 2610,
+      "n_platforms": 772,
+      "bytes": 270493,
+      "sha256": "e69e6d52ec2bcf213a9a5e73242675b64786d29f175b7470a56806df7e538669",
+      "funnel": {
+        "source": "drifter",
+        "valid": "2018-06-15T12:00:00",
+        "params": {
+          "wind_policy": "masked",
+          "classes": [
+            "drifting_buoy"
+          ],
+          "qm_max": 2,
+          "t_range_K": [
+            230.0,
+            330.0
+          ],
+          "pmsl_range_Pa": [
+            88000.0,
+            108000.0
+          ],
+          "dedup": "platform, minute; earliest receipt",
+          "stream": "sfcshp",
+          "wind_note": "TIWM values 8/12 undocumented (WMO 0-02-002 defines bits 1-3 only); anemometer height and platform-motion correction unknown -> masked by default"
+        },
+        "status": "ok",
+        "n_raw": 19080,
+        "files": [
+          "gdas.20180615.t12z.sfcshp.bufr_d.nr"
+        ],
+        "n_without_position": 0,
+        "n_by_class_before_time": {
+          "drifting_buoy": 8700,
+          "ndbc_fixed_buoy": 5666,
+          "us_marine_fixed_station": 4448,
+          "masked_ship_or_platform": 251,
+          "other_marine": 12,
+          "ship": 3
+        },
+        "n_excluded_other_classes": 10380,
+        "n_future_after_t": 3405,
+        "n_outside_window_before": 0,
+        "n_receipt_missing": 0,
+        "n_strict_receipt_le_t30": 4527,
+        "n_rejected_qmat": 0,
+        "n_rejected_qmwn": 0,
+        "n_rejected_qmpr": 0,
+        "n_after_dedup": 3808,
+        "n_platforms": 772,
+        "n_reports_with_air_T": 1911,
+        "n_reports_with_SST": 2939,
+        "n_reports_with_PMSL": 2216,
+        "n_reports_with_station_PRES_only": 19,
+        "n_reports_with_wind": 1963,
+        "n_air_T_out_of_range": 0,
+        "n_pmsl_out_of_range": 0,
+        "tiwm_value_counts": {
+          "8.0": 2301,
+          "nan": 1200,
+          "12.0": 304,
+          "4.0": 3
+        },
+        "wind_effective_rate_if_tiwm_8_or_12": 0.9877738155883852,
+        "hsaws_present": 0,
+        "wind_policy": "masked",
+        "wind_tokens_kept": false,
+        "n_tokens": 2610,
+        "n_tokens_with_T": 1911,
+        "n_tokens_with_MSLP": 2216,
+        "n_tokens_with_uv": 0,
+        "age_h_p50_p95": [
+          1.83,
+          3.0
+        ],
+        "latency_min_p50_p95": [
+          22.0,
+          83.6
+        ],
+        "lat_p5_p50_p95": [
+          -34.1,
+          37.2,
+          60.5
+        ],
+        "platform_tokens_p50_p95_max": [
+          3,
+          19,
+          19
+        ]
+      }
+    },
+    {
+      "valid": "2018-07-05T12:00:00",
+      "status": "ok",
+      "n_raw": 19033,
+      "n_tokens": 2508,
+      "n_platforms": 773,
+      "bytes": 260061,
+      "sha256": "6313710f4428e7985f171a8ad699b3b881c60c98d3426feb6094c73df4f325e2",
+      "funnel": {
+        "source": "drifter",
+        "valid": "2018-07-05T12:00:00",
+        "params": {
+          "wind_policy": "masked",
+          "classes": [
+            "drifting_buoy"
+          ],
+          "qm_max": 2,
+          "t_range_K": [
+            230.0,
+            330.0
+          ],
+          "pmsl_range_Pa": [
+            88000.0,
+            108000.0
+          ],
+          "dedup": "platform, minute; earliest receipt",
+          "stream": "sfcshp",
+          "wind_note": "TIWM values 8/12 undocumented (WMO 0-02-002 defines bits 1-3 only); anemometer height and platform-motion correction unknown -> masked by default"
+        },
+        "status": "ok",
+        "n_raw": 19033,
+        "files": [
+          "gdas.20180705.t12z.sfcshp.bufr_d.nr"
+        ],
+        "n_without_position": 0,
+        "n_by_class_before_time": {
+          "drifting_buoy": 8612,
+          "ndbc_fixed_buoy": 5631,
+          "us_marine_fixed_station": 4542,
+          "masked_ship_or_platform": 232,
+          "other_marine": 12,
+          "ship": 4
+        },
+        "n_excluded_other_classes": 10421,
+        "n_future_after_t": 3375,
+        "n_outside_window_before": 0,
+        "n_receipt_missing": 0,
+        "n_strict_receipt_le_t30": 4439,
+        "n_rejected_qmat": 0,
+        "n_rejected_qmwn": 0,
+        "n_rejected_qmpr": 0,
+        "n_after_dedup": 3724,
+        "n_platforms": 773,
+        "n_reports_with_air_T": 1943,
+        "n_reports_with_SST": 2827,
+        "n_reports_with_PMSL": 2129,
+        "n_reports_with_station_PRES_only": 33,
+        "n_reports_with_wind": 1977,
+        "n_air_T_out_of_range": 0,
+        "n_pmsl_out_of_range": 0,
+        "tiwm_value_counts": {
+          "8.0": 2299,
+          "nan": 1102,
+          "12.0": 321,
+          "4.0": 2
+        },
+        "wind_effective_rate_if_tiwm_8_or_12": 0.9848254931714719,
+        "hsaws_present": 0,
+        "wind_policy": "masked",
+        "wind_tokens_kept": false,
+        "n_tokens": 2508,
+        "n_tokens_with_T": 1943,
+        "n_tokens_with_MSLP": 2129,
+        "n_tokens_with_uv": 0,
+        "age_h_p50_p95": [
+          1.83,
+          3.0
+        ],
+        "latency_min_p50_p95": [
+          22.0,
+          81.0
+        ],
+        "lat_p5_p50_p95": [
+          -32.0,
+          37.8,
+          59.6
+        ],
+        "platform_tokens_p50_p95_max": [
+          3,
+          19,
+          19
+        ]
+      }
+    },
+    {
+      "valid": "2018-08-25T06:00:00",
+      "status": "ok",
+      "n_raw": 18785,
+      "n_tokens": 2731,
+      "n_platforms": 782,
+      "bytes": 282781,
+      "sha256": "99d8ecac44d6125ab55749f224a2c879b64b3b28d8415cd8a392c0bac0672793",
+      "funnel": {
+        "source": "drifter",
+        "valid": "2018-08-25T06:00:00",
+        "params": {
+          "wind_policy": "masked",
+          "classes": [
+            "drifting_buoy"
+          ],
+          "qm_max": 2,
+          "t_range_K": [
+            230.0,
+            330.0
+          ],
+          "pmsl_range_Pa": [
+            88000.0,
+            108000.0
+          ],
+          "dedup": "platform, minute; earliest receipt",
+          "stream": "sfcshp",
+          "wind_note": "TIWM values 8/12 undocumented (WMO 0-02-002 defines bits 1-3 only); anemometer height and platform-motion correction unknown -> masked by default"
+        },
+        "status": "ok",
+        "n_raw": 18785,
+        "files": [
+          "gdas.20180825.t06z.sfcshp.bufr_d.nr"
+        ],
+        "n_without_position": 0,
+        "n_by_class_before_time": {
+          "drifting_buoy": 8477,
+          "ndbc_fixed_buoy": 5703,
+          "us_marine_fixed_station": 4376,
+          "masked_ship_or_platform": 217,
+          "other_marine": 12
+        },
+        "n_excluded_other_classes": 10308,
+        "n_future_after_t": 3300,
+        "n_outside_window_before": 0,
+        "n_receipt_missing": 0,
+        "n_strict_receipt_le_t30": 4627,
+        "n_rejected_qmat": 5,
+        "n_rejected_qmwn": 0,
+        "n_rejected_qmpr": 0,
+        "n_after_dedup": 3789,
+        "n_platforms": 782,
+        "n_reports_with_air_T": 2077,
+        "n_reports_with_SST": 2803,
+        "n_reports_with_PMSL": 2299,
+        "n_reports_with_station_PRES_only": 28,
+        "n_reports_with_wind": 2150,
+        "n_air_T_out_of_range": 0,
+        "n_pmsl_out_of_range": 0,
+        "tiwm_value_counts": {
+          "8.0": 2292,
+          "nan": 1180,
+          "12.0": 315,
+          "4.0": 2
+        },
+        "wind_effective_rate_if_tiwm_8_or_12": 0.9865116279069768,
+        "hsaws_present": 0,
+        "wind_policy": "masked",
+        "wind_tokens_kept": false,
+        "n_tokens": 2731,
+        "n_tokens_with_T": 2077,
+        "n_tokens_with_MSLP": 2299,
+        "n_tokens_with_uv": 0,
+        "age_h_p50_p95": [
+          1.67,
+          3.0
+        ],
+        "latency_min_p50_p95": [
+          22.0,
+          52.0
+        ],
+        "lat_p5_p50_p95": [
+          -29.7,
+          38.0,
+          59.5
+        ],
+        "platform_tokens_p50_p95_max": [
+          3,
+          19,
+          19
+        ]
+      }
+    },
+    {
+      "valid": "2018-09-15T06:00:00",
+      "status": "ok",
+      "n_raw": 18882,
+      "n_tokens": 2611,
+      "n_platforms": 754,
+      "bytes": 270557,
+      "sha256": "ba9e39e80d66a9beb2d601cb19438966d35b3021b4931c91606a77c6a63074e9",
+      "funnel": {
+        "source": "drifter",
+        "valid": "2018-09-15T06:00:00",
+        "params": {
+          "wind_policy": "masked",
+          "classes": [
+            "drifting_buoy"
+          ],
+          "qm_max": 2,
+          "t_range_K": [
+            230.0,
+            330.0
+          ],
+          "pmsl_range_Pa": [
+            88000.0,
+            108000.0
+          ],
+          "dedup": "platform, minute; earliest receipt",
+          "stream": "sfcshp",
+          "wind_note": "TIWM values 8/12 undocumented (WMO 0-02-002 defines bits 1-3 only); anemometer height and platform-motion correction unknown -> masked by default"
+        },
+        "status": "ok",
+        "n_raw": 18882,
+        "files": [
+          "gdas.20180915.t06z.sfcshp.bufr_d.nr"
+        ],
+        "n_without_position": 0,
+        "n_by_class_before_time": {
+          "drifting_buoy": 8711,
+          "ndbc_fixed_buoy": 5436,
+          "us_marine_fixed_station": 4474,
+          "masked_ship_or_platform": 247,
+          "other_marine": 12,
+          "ship": 2
+        },
+        "n_excluded_other_classes": 10171,
+        "n_future_after_t": 3362,
+        "n_outside_window_before": 0,
+        "n_receipt_missing": 0,
+        "n_strict_receipt_le_t30": 4738,
+        "n_rejected_qmat": 0,
+        "n_rejected_qmwn": 0,
+        "n_rejected_qmpr": 0,
+        "n_after_dedup": 3813,
+        "n_platforms": 754,
+        "n_reports_with_air_T": 2031,
+        "n_reports_with_SST": 2948,
+        "n_reports_with_PMSL": 2196,
+        "n_reports_with_station_PRES_only": 13,
+        "n_reports_with_wind": 2117,
+        "n_air_T_out_of_range": 0,
+        "n_pmsl_out_of_range": 0,
+        "tiwm_value_counts": {
+          "8.0": 2458,
+          "nan": 1038,
+          "12.0": 315,
+          "4.0": 2
+        },
+        "wind_effective_rate_if_tiwm_8_or_12": 0.9867737364194615,
+        "hsaws_present": 0,
+        "wind_policy": "masked",
+        "wind_tokens_kept": false,
+        "n_tokens": 2611,
+        "n_tokens_with_T": 2031,
+        "n_tokens_with_MSLP": 2196,
+        "n_tokens_with_uv": 0,
+        "age_h_p50_p95": [
+          1.67,
+          3.0
+        ],
+        "latency_min_p50_p95": [
+          22.0,
+          57.0
+        ],
+        "lat_p5_p50_p95": [
+          -26.9,
+          38.2,
+          59.7
+        ],
+        "platform_tokens_p50_p95_max": [
+          3,
+          19,
+          19
+        ]
+      }
+    },
+    {
+      "valid": "2018-10-05T06:00:00",
+      "status": "ok",
+      "n_raw": 18694,
+      "n_tokens": 2493,
+      "n_platforms": 728,
+      "bytes": 258525,
+      "sha256": "fb3bffbc6b2491a264a109d257469e4e099c13a72b4cdc7c3705d1a16d06a76e",
+      "funnel": {
+        "source": "drifter",
+        "valid": "2018-10-05T06:00:00",
+        "params": {
+          "wind_policy": "masked",
+          "classes": [
+            "drifting_buoy"
+          ],
+          "qm_max": 2,
+          "t_range_K": [
+            230.0,
+            330.0
+          ],
+          "pmsl_range_Pa": [
+            88000.0,
+            108000.0
+          ],
+          "dedup": "platform, minute; earliest receipt",
+          "stream": "sfcshp",
+          "wind_note": "TIWM values 8/12 undocumented (WMO 0-02-002 defines bits 1-3 only); anemometer height and platform-motion correction unknown -> masked by default"
+        },
+        "status": "ok",
+        "n_raw": 18694,
+        "files": [
+          "gdas.20181005.t06z.sfcshp.bufr_d.nr"
+        ],
+        "n_without_position": 0,
+        "n_by_class_before_time": {
+          "drifting_buoy": 8481,
+          "ndbc_fixed_buoy": 5710,
+          "us_marine_fixed_station": 4231,
+          "masked_ship_or_platform": 260,
+          "other_marine": 10,
+          "ship": 2
+        },
+        "n_excluded_other_classes": 10213,
+        "n_future_after_t": 3273,
+        "n_outside_window_before": 0,
+        "n_receipt_missing": 0,
+        "n_strict_receipt_le_t30": 4576,
+        "n_rejected_qmat": 0,
+        "n_rejected_qmwn": 0,
+        "n_rejected_qmpr": 0,
+        "n_after_dedup": 3700,
+        "n_platforms": 728,
+        "n_reports_with_air_T": 1947,
+        "n_reports_with_SST": 2811,
+        "n_reports_with_PMSL": 2128,
+        "n_reports_with_station_PRES_only": 13,
+        "n_reports_with_wind": 2026,
+        "n_air_T_out_of_range": 3,
+        "n_pmsl_out_of_range": 0,
+        "tiwm_value_counts": {
+          "8.0": 2347,
+          "nan": 1036,
+          "12.0": 314,
+          "4.0": 3
+        },
+        "wind_effective_rate_if_tiwm_8_or_12": 0.9851924975320829,
+        "hsaws_present": 0,
+        "wind_policy": "masked",
+        "wind_tokens_kept": false,
+        "n_tokens": 2493,
+        "n_tokens_with_T": 1944,
+        "n_tokens_with_MSLP": 2128,
+        "n_tokens_with_uv": 0,
+        "age_h_p50_p95": [
+          1.67,
+          3.0
+        ],
+        "latency_min_p50_p95": [
+          22.0,
+          56.0
+        ],
+        "lat_p5_p50_p95": [
+          -26.2,
+          38.0,
+          59.7
+        ],
+        "platform_tokens_p50_p95_max": [
+          3,
+          19,
+          28
+        ]
+      }
+    },
+    {
+      "valid": "2018-11-25T00:00:00",
+      "status": "ok",
+      "n_raw": 17755,
+      "n_tokens": 2032,
+      "n_platforms": 640,
+      "bytes": 211485,
+      "sha256": "c54bb41329a759e17aa60e1f0b9dad0b3ea47254f8be782ffcc79d63776d2911",
+      "funnel": {
+        "source": "drifter",
+        "valid": "2018-11-25T00:00:00",
+        "params": {
+          "wind_policy": "masked",
+          "classes": [
+            "drifting_buoy"
+          ],
+          "qm_max": 2,
+          "t_range_K": [
+            230.0,
+            330.0
+          ],
+          "pmsl_range_Pa": [
+            88000.0,
+            108000.0
+          ],
+          "dedup": "platform, minute; earliest receipt",
+          "stream": "sfcshp",
+          "wind_note": "TIWM values 8/12 undocumented (WMO 0-02-002 defines bits 1-3 only); anemometer height and platform-motion correction unknown -> masked by default"
+        },
+        "status": "ok",
+        "n_raw": 17755,
+        "files": [
+          "gdas.20181125.t00z.sfcshp.bufr_d.nr"
+        ],
+        "n_without_position": 0,
+        "n_by_class_before_time": {
+          "drifting_buoy": 7370,
+          "ndbc_fixed_buoy": 5696,
+          "us_marine_fixed_station": 4422,
+          "masked_ship_or_platform": 250,
+          "other_marine": 12,
+          "ship": 5
+        },
+        "n_excluded_other_classes": 10385,
+        "n_future_after_t": 2825,
+        "n_outside_window_before": 0,
+        "n_receipt_missing": 0,
+        "n_strict_receipt_le_t30": 3850,
+        "n_rejected_qmat": 0,
+        "n_rejected_qmwn": 0,
+        "n_rejected_qmpr": 0,
+        "n_after_dedup": 3075,
+        "n_platforms": 640,
+        "n_reports_with_air_T": 1531,
+        "n_reports_with_SST": 2249,
+        "n_reports_with_PMSL": 1800,
+        "n_reports_with_station_PRES_only": 18,
+        "n_reports_with_wind": 1647,
+        "n_air_T_out_of_range": 3,
+        "n_pmsl_out_of_range": 0,
+        "tiwm_value_counts": {
+          "8.0": 1940,
+          "nan": 822,
+          "12.0": 311,
+          "4.0": 2
+        },
+        "wind_effective_rate_if_tiwm_8_or_12": 0.9502125075895568,
+        "hsaws_present": 0,
+        "wind_policy": "masked",
+        "wind_tokens_kept": false,
+        "n_tokens": 2032,
+        "n_tokens_with_T": 1528,
+        "n_tokens_with_MSLP": 1800,
+        "n_tokens_with_uv": 0,
+        "age_h_p50_p95": [
+          1.83,
+          3.0
+        ],
+        "latency_min_p50_p95": [
+          22.0,
+          72.0
+        ],
+        "lat_p5_p50_p95": [
+          -27.0,
+          35.0,
+          59.6
+        ],
+        "platform_tokens_p50_p95_max": [
+          3,
+          19,
+          19
+        ]
+      }
+    },
+    {
+      "valid": "2018-12-15T00:00:00",
+      "status": "ok",
+      "n_raw": 17671,
+      "n_tokens": 1814,
+      "n_platforms": 598,
+      "bytes": 189277,
+      "sha256": "898b10da5cec665ab1a60fac619e7d1be2d2bf7e1fda8a063a9019f8ee62c325",
+      "funnel": {
+        "source": "drifter",
+        "valid": "2018-12-15T00:00:00",
+        "params": {
+          "wind_policy": "masked",
+          "classes": [
+            "drifting_buoy"
+          ],
+          "qm_max": 2,
+          "t_range_K": [
+            230.0,
+            330.0
+          ],
+          "pmsl_range_Pa": [
+            88000.0,
+            108000.0
+          ],
+          "dedup": "platform, minute; earliest receipt",
+          "stream": "sfcshp",
+          "wind_note": "TIWM values 8/12 undocumented (WMO 0-02-002 defines bits 1-3 only); anemometer height and platform-motion correction unknown -> masked by default"
+        },
+        "status": "ok",
+        "n_raw": 17671,
+        "files": [
+          "gdas.20181215.t00z.sfcshp.bufr_d.nr"
+        ],
+        "n_without_position": 0,
+        "n_by_class_before_time": {
+          "drifting_buoy": 6949,
+          "ndbc_fixed_buoy": 5748,
+          "us_marine_fixed_station": 4683,
+          "masked_ship_or_platform": 275,
+          "other_marine": 12,
+          "ship": 4
+        },
+        "n_excluded_other_classes": 10722,
+        "n_future_after_t": 2662,
+        "n_outside_window_before": 0,
+        "n_receipt_missing": 0,
+        "n_strict_receipt_le_t30": 3514,
+        "n_rejected_qmat": 4,
+        "n_rejected_qmwn": 0,
+        "n_rejected_qmpr": 0,
+        "n_after_dedup": 2778,
+        "n_platforms": 598,
+        "n_reports_with_air_T": 1300,
+        "n_reports_with_SST": 2006,
+        "n_reports_with_PMSL": 1671,
+        "n_reports_with_station_PRES_only": 22,
+        "n_reports_with_wind": 1380,
+        "n_air_T_out_of_range": 3,
+        "n_pmsl_out_of_range": 0,
+        "tiwm_value_counts": {
+          "8.0": 1721,
+          "nan": 738,
+          "12.0": 315,
+          "4.0": 4
+        },
+        "wind_effective_rate_if_tiwm_8_or_12": 0.9753623188405797,
+        "hsaws_present": 0,
+        "wind_policy": "masked",
+        "wind_tokens_kept": false,
+        "n_tokens": 1814,
+        "n_tokens_with_T": 1297,
+        "n_tokens_with_MSLP": 1671,
+        "n_tokens_with_uv": 0,
+        "age_h_p50_p95": [
+          1.83,
+          3.0
+        ],
+        "latency_min_p50_p95": [
+          22.0,
+          75.0
+        ],
+        "lat_p5_p50_p95": [
+          -28.2,
+          34.3,
+          60.5
+        ],
+        "platform_tokens_p50_p95_max": [
+          3,
+          19,
+          19
+        ]
+      }
+    },
+    {
+      "valid": "2019-01-05T00:00:00",
+      "status": "ok",
+      "n_raw": 17985,
+      "n_tokens": 1814,
+      "n_platforms": 578,
+      "bytes": 189341,
+      "sha256": "0f205873747cb475e00829fdce08c44c965b83ce3ff568e5ec658dd6c513a26c",
+      "funnel": {
+        "source": "drifter",
+        "valid": "2019-01-05T00:00:00",
+        "params": {
+          "wind_policy": "masked",
+          "classes": [
+            "drifting_buoy"
+          ],
+          "qm_max": 2,
+          "t_range_K": [
+            230.0,
+            330.0
+          ],
+          "pmsl_range_Pa": [
+            88000.0,
+            108000.0
+          ],
+          "dedup": "platform, minute; earliest receipt",
+          "stream": "sfcshp",
+          "wind_note": "TIWM values 8/12 undocumented (WMO 0-02-002 defines bits 1-3 only); anemometer height and platform-motion correction unknown -> masked by default"
+        },
+        "status": "ok",
+        "n_raw": 17985,
+        "files": [
+          "gdas.20190105.t00z.sfcshp.bufr_d.nr"
+        ],
+        "n_without_position": 0,
+        "n_by_class_before_time": {
+          "drifting_buoy": 6710,
+          "ndbc_fixed_buoy": 5775,
+          "us_marine_fixed_station": 5201,
+          "masked_ship_or_platform": 282,
+          "other_marine": 12,
+          "ship": 5
+        },
+        "n_excluded_other_classes": 11275,
+        "n_future_after_t": 2582,
+        "n_outside_window_before": 0,
+        "n_receipt_missing": 0,
+        "n_strict_receipt_le_t30": 3476,
+        "n_rejected_qmat": 5,
+        "n_rejected_qmwn": 0,
+        "n_rejected_qmpr": 0,
+        "n_after_dedup": 2769,
+        "n_platforms": 578,
+        "n_reports_with_air_T": 1390,
+        "n_reports_with_SST": 1930,
+        "n_reports_with_PMSL": 1621,
+        "n_reports_with_station_PRES_only": 13,
+        "n_reports_with_wind": 1432,
+        "n_air_T_out_of_range": 3,
+        "n_pmsl_out_of_range": 0,
+        "tiwm_value_counts": {
+          "8.0": 1763,
+          "nan": 690,
+          "12.0": 312,
+          "4.0": 4
+        },
+        "wind_effective_rate_if_tiwm_8_or_12": 0.9762569832402235,
+        "hsaws_present": 0,
+        "wind_policy": "masked",
+        "wind_tokens_kept": false,
+        "n_tokens": 1814,
+        "n_tokens_with_T": 1387,
+        "n_tokens_with_MSLP": 1621,
+        "n_tokens_with_uv": 0,
+        "age_h_p50_p95": [
+          1.83,
+          3.0
+        ],
+        "latency_min_p50_p95": [
+          22.0,
+          67.0
+        ],
+        "lat_p5_p50_p95": [
+          -25.9,
+          33.7,
+          59.7
+        ],
+        "platform_tokens_p50_p95_max": [
+          3,
+          19,
+          19
+        ]
+      }
+    },
+    {
+      "valid": "2019-02-25T18:00:00",
+      "status": "ok",
+      "n_raw": 18053,
+      "n_tokens": 1740,
+      "n_platforms": 531,
+      "bytes": 181789,
+      "sha256": "000808d34400d16c03c26612a79c06396bd97999a53db5d3604c7b70f2777f38",
+      "funnel": {
+        "source": "drifter",
+        "valid": "2019-02-25T18:00:00",
+        "params": {
+          "wind_policy": "masked",
+          "classes": [
+            "drifting_buoy"
+          ],
+          "qm_max": 2,
+          "t_range_K": [
+            230.0,
+            330.0
+          ],
+          "pmsl_range_Pa": [
+            88000.0,
+            108000.0
+          ],
+          "dedup": "platform, minute; earliest receipt",
+          "stream": "sfcshp",
+          "wind_note": "TIWM values 8/12 undocumented (WMO 0-02-002 defines bits 1-3 only); anemometer height and platform-motion correction unknown -> masked by default"
+        },
+        "status": "ok",
+        "n_raw": 18053,
+        "files": [
+          "gdas.20190225.t18z.sfcshp.bufr_d.nr"
+        ],
+        "n_without_position": 0,
+        "n_by_class_before_time": {
+          "drifting_buoy": 6458,
+          "ndbc_fixed_buoy": 5716,
+          "us_marine_fixed_station": 5552,
+          "masked_ship_or_platform": 311,
+          "other_marine": 13,
+          "ship": 3
+        },
+        "n_excluded_other_classes": 11595,
+        "n_future_after_t": 2510,
+        "n_outside_window_before": 0,
+        "n_receipt_missing": 0,
+        "n_strict_receipt_le_t30": 3397,
+        "n_rejected_qmat": 0,
+        "n_rejected_qmwn": 0,
+        "n_rejected_qmpr": 0,
+        "n_after_dedup": 2718,
+        "n_platforms": 531,
+        "n_reports_with_air_T": 1313,
+        "n_reports_with_SST": 1918,
+        "n_reports_with_PMSL": 1564,
+        "n_reports_with_station_PRES_only": 4,
+        "n_reports_with_wind": 1341,
+        "n_air_T_out_of_range": 4,
+        "n_pmsl_out_of_range": 0,
+        "tiwm_value_counts": {
+          "8.0": 1714,
+          "nan": 682,
+          "12.0": 320,
+          "4.0": 2
+        },
+        "wind_effective_rate_if_tiwm_8_or_12": 0.9806114839671887,
+        "hsaws_present": 0,
+        "wind_policy": "masked",
+        "wind_tokens_kept": false,
+        "n_tokens": 1740,
+        "n_tokens_with_T": 1309,
+        "n_tokens_with_MSLP": 1564,
+        "n_tokens_with_uv": 0,
+        "age_h_p50_p95": [
+          1.67,
+          3.0
+        ],
+        "latency_min_p50_p95": [
+          22.0,
+          42.0
+        ],
+        "lat_p5_p50_p95": [
+          -21.5,
+          34.3,
+          60.5
+        ],
+        "platform_tokens_p50_p95_max": [
+          3,
+          19,
+          31
+        ]
+      }
+    },
+    {
+      "valid": "2019-03-15T18:00:00",
+      "status": "ok",
+      "n_raw": 14698,
+      "n_tokens": 761,
+      "n_platforms": 356,
+      "bytes": 81885,
+      "sha256": "1239df71b378c28b704116e46a0032536d342592a5bb4eb546c43a6f86078223",
+      "funnel": {
+        "source": "drifter",
+        "valid": "2019-03-15T18:00:00",
+        "params": {
+          "wind_policy": "masked",
+          "classes": [
+            "drifting_buoy"
+          ],
+          "qm_max": 2,
+          "t_range_K": [
+            230.0,
+            330.0
+          ],
+          "pmsl_range_Pa": [
+            88000.0,
+            108000.0
+          ],
+          "dedup": "platform, minute; earliest receipt",
+          "stream": "sfcshp",
+          "wind_note": "TIWM values 8/12 undocumented (WMO 0-02-002 defines bits 1-3 only); anemometer height and platform-motion correction unknown -> masked by default"
+        },
+        "status": "ok",
+        "n_raw": 14698,
+        "files": [
+          "gdas.20190315.t18z.sfcshp.bufr_d.nr"
+        ],
+        "n_without_position": 0,
+        "n_by_class_before_time": {
+          "ndbc_fixed_buoy": 5762,
+          "us_marine_fixed_station": 4785,
+          "drifting_buoy": 3872,
+          "masked_ship_or_platform": 264,
+          "other_marine": 11,
+          "ship": 4
+        },
+        "n_excluded_other_classes": 10826,
+        "n_future_after_t": 1330,
+        "n_outside_window_before": 0,
+        "n_receipt_missing": 0,
+        "n_strict_receipt_le_t30": 1954,
+        "n_rejected_qmat": 0,
+        "n_rejected_qmwn": 0,
+        "n_rejected_qmpr": 0,
+        "n_after_dedup": 1245,
+        "n_platforms": 356,
+        "n_reports_with_air_T": 552,
+        "n_reports_with_SST": 745,
+        "n_reports_with_PMSL": 726,
+        "n_reports_with_station_PRES_only": 3,
+        "n_reports_with_wind": 460,
+        "n_air_T_out_of_range": 3,
+        "n_pmsl_out_of_range": 0,
+        "tiwm_value_counts": {
+          "nan": 635,
+          "12.0": 318,
+          "8.0": 289,
+          "4.0": 3
+        },
+        "wind_effective_rate_if_tiwm_8_or_12": 0.9369565217391305,
+        "hsaws_present": 0,
+        "wind_policy": "masked",
+        "wind_tokens_kept": false,
+        "n_tokens": 761,
+        "n_tokens_with_T": 549,
+        "n_tokens_with_MSLP": 726,
+        "n_tokens_with_uv": 0,
+        "age_h_p50_p95": [
+          2.0,
+          3.0
+        ],
+        "latency_min_p50_p95": [
+          31.0,
+          72.0
+        ],
+        "lat_p5_p50_p95": [
+          -35.8,
+          47.8,
+          61.2
+        ],
+        "platform_tokens_p50_p95_max": [
+          3,
+          6,
+          19
+        ]
+      }
+    },
+    {
+      "valid": "2019-04-05T18:00:00",
+      "status": "ok",
+      "n_raw": 17406,
+      "n_tokens": 1683,
+      "n_platforms": 547,
+      "bytes": 175965,
+      "sha256": "4582506c57060a8c8cb9e72e11625da3b6a0988f3c4b7dc1e018b7a24d80507b",
+      "funnel": {
+        "source": "drifter",
+        "valid": "2019-04-05T18:00:00",
+        "params": {
+          "wind_policy": "masked",
+          "classes": [
+            "drifting_buoy"
+          ],
+          "qm_max": 2,
+          "t_range_K": [
+            230.0,
+            330.0
+          ],
+          "pmsl_range_Pa": [
+            88000.0,
+            108000.0
+          ],
+          "dedup": "platform, minute; earliest receipt",
+          "stream": "sfcshp",
+          "wind_note": "TIWM values 8/12 undocumented (WMO 0-02-002 defines bits 1-3 only); anemometer height and platform-motion correction unknown -> masked by default"
+        },
+        "status": "ok",
+        "n_raw": 17406,
+        "files": [
+          "gdas.20190405.t18z.sfcshp.bufr_d.nr"
+        ],
+        "n_without_position": 0,
+        "n_by_class_before_time": {
+          "drifting_buoy": 6452,
+          "ndbc_fixed_buoy": 5562,
+          "us_marine_fixed_station": 5080,
+          "masked_ship_or_platform": 285,
+          "other_marine": 25,
+          "ship": 2
+        },
+        "n_excluded_other_classes": 10954,
+        "n_future_after_t": 2470,
+        "n_outside_window_before": 0,
+        "n_receipt_missing": 0,
+        "n_strict_receipt_le_t30": 3433,
+        "n_rejected_qmat": 0,
+        "n_rejected_qmwn": 0,
+        "n_rejected_qmpr": 0,
+        "n_after_dedup": 2681,
+        "n_platforms": 547,
+        "n_reports_with_air_T": 1170,
+        "n_reports_with_SST": 1860,
+        "n_reports_with_PMSL": 1522,
+        "n_reports_with_station_PRES_only": 3,
+        "n_reports_with_wind": 1272,
+        "n_air_T_out_of_range": 0,
+        "n_pmsl_out_of_range": 0,
+        "tiwm_value_counts": {
+          "8.0": 1708,
+          "nan": 658,
+          "12.0": 311,
+          "4.0": 4
+        },
+        "wind_effective_rate_if_tiwm_8_or_12": 0.97562893081761,
+        "hsaws_present": 0,
+        "wind_policy": "masked",
+        "wind_tokens_kept": false,
+        "n_tokens": 1683,
+        "n_tokens_with_T": 1170,
+        "n_tokens_with_MSLP": 1522,
+        "n_tokens_with_uv": 0,
+        "age_h_p50_p95": [
+          1.83,
+          3.0
+        ],
+        "latency_min_p50_p95": [
+          22.0,
+          67.0
+        ],
+        "lat_p5_p50_p95": [
+          -16.4,
+          33.4,
+          59.7
+        ],
+        "platform_tokens_p50_p95_max": [
+          3,
+          19,
+          19
+        ]
+      }
+    },
+    {
+      "valid": "2019-05-25T12:00:00",
+      "status": "ok",
+      "n_raw": 19045,
+      "n_tokens": 2292,
+      "n_platforms": 545,
+      "bytes": 237981,
+      "sha256": "c1fa995edfa608a30146ba21b40a87262a98a1395e9118d2c14c6d14b1eb1ebe",
+      "funnel": {
+        "source": "drifter",
+        "valid": "2019-05-25T12:00:00",
+        "params": {
+          "wind_policy": "masked",
+          "classes": [
+            "drifting_buoy"
+          ],
+          "qm_max": 2,
+          "t_range_K": [
+            230.0,
+            330.0
+          ],
+          "pmsl_range_Pa": [
+            88000.0,
+            108000.0
+          ],
+          "dedup": "platform, minute; earliest receipt",
+          "stream": "sfcshp",
+          "wind_note": "TIWM values 8/12 undocumented (WMO 0-02-002 defines bits 1-3 only); anemometer height and platform-motion correction unknown -> masked by default"
+        },
+        "status": "ok",
+        "n_raw": 19045,
+        "files": [
+          "gdas.20190525.t12z.sfcshp.bufr_d.nr"
+        ],
+        "n_without_position": 0,
+        "n_by_class_before_time": {
+          "drifting_buoy": 7475,
+          "ndbc_fixed_buoy": 6517,
+          "us_marine_fixed_station": 4692,
+          "masked_ship_or_platform": 283,
+          "other_marine": 65,
+          "ship": 13
+        },
+        "n_excluded_other_classes": 11570,
+        "n_future_after_t": 3025,
+        "n_outside_window_before": 0,
+        "n_receipt_missing": 0,
+        "n_strict_receipt_le_t30": 3847,
+        "n_rejected_qmat": 5,
+        "n_rejected_qmwn": 0,
+        "n_rejected_qmpr": 0,
+        "n_after_dedup": 3169,
+        "n_platforms": 545,
+        "n_reports_with_air_T": 1909,
+        "n_reports_with_SST": 2394,
+        "n_reports_with_PMSL": 2029,
+        "n_reports_with_station_PRES_only": 17,
+        "n_reports_with_wind": 1934,
+        "n_air_T_out_of_range": 0,
+        "n_pmsl_out_of_range": 0,
+        "tiwm_value_counts": {
+          "8.0": 2360,
+          "nan": 487,
+          "12.0": 320,
+          "4.0": 2
+        },
+        "wind_effective_rate_if_tiwm_8_or_12": 0.9860392967942089,
+        "hsaws_present": 0,
+        "wind_policy": "masked",
+        "wind_tokens_kept": false,
+        "n_tokens": 2292,
+        "n_tokens_with_T": 1909,
+        "n_tokens_with_MSLP": 2029,
+        "n_tokens_with_uv": 0,
+        "age_h_p50_p95": [
+          1.67,
+          3.0
+        ],
+        "latency_min_p50_p95": [
+          22.0,
+          50.0
+        ],
+        "lat_p5_p50_p95": [
+          -5.0,
+          39.6,
+          58.4
+        ],
+        "platform_tokens_p50_p95_max": [
+          4,
+          19,
+          19
+        ]
+      }
+    },
+    {
+      "valid": "2019-06-15T12:00:00",
+      "status": "ok",
+      "n_raw": 18605,
+      "n_tokens": 2355,
+      "n_platforms": 548,
+      "bytes": 244381,
+      "sha256": "10fe12289d99bf87396d84cc57d4feda1e806df2210f53a5105f5a866eba8bb7",
+      "funnel": {
+        "source": "drifter",
+        "valid": "2019-06-15T12:00:00",
+        "params": {
+          "wind_policy": "masked",
+          "classes": [
+            "drifting_buoy"
+          ],
+          "qm_max": 2,
+          "t_range_K": [
+            230.0,
+            330.0
+          ],
+          "pmsl_range_Pa": [
+            88000.0,
+            108000.0
+          ],
+          "dedup": "platform, minute; earliest receipt",
+          "stream": "sfcshp",
+          "wind_note": "TIWM values 8/12 undocumented (WMO 0-02-002 defines bits 1-3 only); anemometer height and platform-motion correction unknown -> masked by default"
+        },
+        "status": "ok",
+        "n_raw": 18605,
+        "files": [
+          "gdas.20190615.t12z.sfcshp.bufr_d.nr"
+        ],
+        "n_without_position": 0,
+        "n_by_class_before_time": {
+          "drifting_buoy": 7608,
+          "ndbc_fixed_buoy": 6014,
+          "us_marine_fixed_station": 4648,
+          "masked_ship_or_platform": 268,
+          "other_marine": 57,
+          "ship": 10
+        },
+        "n_excluded_other_classes": 10997,
+        "n_future_after_t": 3064,
+        "n_outside_window_before": 0,
+        "n_receipt_missing": 0,
+        "n_strict_receipt_le_t30": 3894,
+        "n_rejected_qmat": 0,
+        "n_rejected_qmwn": 0,
+        "n_rejected_qmpr": 0,
+        "n_after_dedup": 3236,
+        "n_platforms": 548,
+        "n_reports_with_air_T": 2030,
+        "n_reports_with_SST": 2512,
+        "n_reports_with_PMSL": 2092,
+        "n_reports_with_station_PRES_only": 40,
+        "n_reports_with_wind": 1981,
+        "n_air_T_out_of_range": 0,
+        "n_pmsl_out_of_range": 0,
+        "tiwm_value_counts": {
+          "8.0": 2406,
+          "nan": 499,
+          "12.0": 328,
+          "4.0": 3
+        },
+        "wind_effective_rate_if_tiwm_8_or_12": 0.9838465421504291,
+        "hsaws_present": 0,
+        "wind_policy": "masked",
+        "wind_tokens_kept": false,
+        "n_tokens": 2355,
+        "n_tokens_with_T": 2030,
+        "n_tokens_with_MSLP": 2092,
+        "n_tokens_with_uv": 0,
+        "age_h_p50_p95": [
+          1.67,
+          3.0
+        ],
+        "latency_min_p50_p95": [
+          22.0,
+          50.0
+        ],
+        "lat_p5_p50_p95": [
+          -4.4,
+          40.4,
+          58.3
+        ],
+        "platform_tokens_p50_p95_max": [
+          3,
+          19,
+          31
+        ]
+      }
+    },
+    {
+      "valid": "2019-07-05T12:00:00",
+      "status": "ok",
+      "n_raw": 19055,
+      "n_tokens": 2472,
+      "n_platforms": 545,
+      "bytes": 256413,
+      "sha256": "06cfe08d29cdf992a2d419438e5d7d6624aeb7ecf3943f2c3c60d0ee4059feb1",
+      "funnel": {
+        "source": "drifter",
+        "valid": "2019-07-05T12:00:00",
+        "params": {
+          "wind_policy": "masked",
+          "classes": [
+            "drifting_buoy"
+          ],
+          "qm_max": 2,
+          "t_range_K": [
+            230.0,
+            330.0
+          ],
+          "pmsl_range_Pa": [
+            88000.0,
+            108000.0
+          ],
+          "dedup": "platform, minute; earliest receipt",
+          "stream": "sfcshp",
+          "wind_note": "TIWM values 8/12 undocumented (WMO 0-02-002 defines bits 1-3 only); anemometer height and platform-motion correction unknown -> masked by default"
+        },
+        "status": "ok",
+        "n_raw": 19055,
+        "files": [
+          "gdas.20190705.t12z.sfcshp.bufr_d.nr"
+        ],
+        "n_without_position": 0,
+        "n_by_class_before_time": {
+          "drifting_buoy": 7702,
+          "ndbc_fixed_buoy": 6250,
+          "us_marine_fixed_station": 4780,
+          "masked_ship_or_platform": 262,
+          "other_marine": 53,
+          "ship": 8
+        },
+        "n_excluded_other_classes": 11353,
+        "n_future_after_t": 3087,
+        "n_outside_window_before": 0,
+        "n_receipt_missing": 0,
+        "n_strict_receipt_le_t30": 3977,
+        "n_rejected_qmat": 0,
+        "n_rejected_qmwn": 0,
+        "n_rejected_qmpr": 0,
+        "n_after_dedup": 3291,
+        "n_platforms": 545,
+        "n_reports_with_air_T": 2148,
+        "n_reports_with_SST": 2648,
+        "n_reports_with_PMSL": 2175,
+        "n_reports_with_station_PRES_only": 48,
+        "n_reports_with_wind": 2113,
+        "n_air_T_out_of_range": 0,
+        "n_pmsl_out_of_range": 0,
+        "tiwm_value_counts": {
+          "8.0": 2524,
+          "nan": 446,
+          "12.0": 319,
+          "4.0": 2
+        },
+        "wind_effective_rate_if_tiwm_8_or_12": 0.9862754377662092,
+        "hsaws_present": 0,
+        "wind_policy": "masked",
+        "wind_tokens_kept": false,
+        "n_tokens": 2472,
+        "n_tokens_with_T": 2148,
+        "n_tokens_with_MSLP": 2175,
+        "n_tokens_with_uv": 0,
+        "age_h_p50_p95": [
+          1.67,
+          3.0
+        ],
+        "latency_min_p50_p95": [
+          22.0,
+          44.0
+        ],
+        "lat_p5_p50_p95": [
+          -4.9,
+          39.0,
+          58.2
+        ],
+        "platform_tokens_p50_p95_max": [
+          3,
+          19,
+          31
+        ]
+      }
+    },
+    {
+      "valid": "2019-08-25T06:00:00",
+      "status": "ok",
+      "n_raw": 19395,
+      "n_tokens": 2473,
+      "n_platforms": 539,
+      "bytes": 256477,
+      "sha256": "5445311d35698c08f4f91217a4dcfd55347882b4144e06d73b723de47feae3be",
+      "funnel": {
+        "source": "drifter",
+        "valid": "2019-08-25T06:00:00",
+        "params": {
+          "wind_policy": "masked",
+          "classes": [
+            "drifting_buoy"
+          ],
+          "qm_max": 2,
+          "t_range_K": [
+            230.0,
+            330.0
+          ],
+          "pmsl_range_Pa": [
+            88000.0,
+            108000.0
+          ],
+          "dedup": "platform, minute; earliest receipt",
+          "stream": "sfcshp",
+          "wind_note": "TIWM values 8/12 undocumented (WMO 0-02-002 defines bits 1-3 only); anemometer height and platform-motion correction unknown -> masked by default"
+        },
+        "status": "ok",
+        "n_raw": 19395,
+        "files": [
+          "gdas.20190825.t06z.sfcshp.bufr_d.nr"
+        ],
+        "n_without_position": 0,
+        "n_by_class_before_time": {
+          "drifting_buoy": 7631,
+          "ndbc_fixed_buoy": 6430,
+          "us_marine_fixed_station": 5014,
+          "masked_ship_or_platform": 251,
+          "other_marine": 51,
+          "ship": 18
+        },
+        "n_excluded_other_classes": 11764,
+        "n_future_after_t": 3041,
+        "n_outside_window_before": 0,
+        "n_receipt_missing": 0,
+        "n_strict_receipt_le_t30": 4030,
+        "n_rejected_qmat": 0,
+        "n_rejected_qmwn": 0,
+        "n_rejected_qmpr": 0,
+        "n_after_dedup": 3295,
+        "n_platforms": 539,
+        "n_reports_with_air_T": 2162,
+        "n_reports_with_SST": 2493,
+        "n_reports_with_PMSL": 2177,
+        "n_reports_with_station_PRES_only": 8,
+        "n_reports_with_wind": 2116,
+        "n_air_T_out_of_range": 0,
+        "n_pmsl_out_of_range": 0,
+        "tiwm_value_counts": {
+          "8.0": 2558,
+          "nan": 410,
+          "12.0": 325,
+          "4.0": 2
+        },
+        "wind_effective_rate_if_tiwm_8_or_12": 0.9881852551984878,
+        "hsaws_present": 0,
+        "wind_policy": "masked",
+        "wind_tokens_kept": false,
+        "n_tokens": 2473,
+        "n_tokens_with_T": 2162,
+        "n_tokens_with_MSLP": 2177,
+        "n_tokens_with_uv": 0,
+        "age_h_p50_p95": [
+          1.67,
+          3.0
+        ],
+        "latency_min_p50_p95": [
+          22.0,
+          48.0
+        ],
+        "lat_p5_p50_p95": [
+          -1.5,
+          40.4,
+          58.3
+        ],
+        "platform_tokens_p50_p95_max": [
+          4,
+          19,
+          31
+        ]
+      }
+    },
+    {
+      "valid": "2019-09-15T06:00:00",
+      "status": "ok",
+      "n_raw": 18771,
+      "n_tokens": 2496,
+      "n_platforms": 533,
+      "bytes": 258781,
+      "sha256": "6fca3a2e2246e950d37f99bce07fc9666465c2dd4a2b38261edaeade821ddc09",
+      "funnel": {
+        "source": "drifter",
+        "valid": "2019-09-15T06:00:00",
+        "params": {
+          "wind_policy": "masked",
+          "classes": [
+            "drifting_buoy"
+          ],
+          "qm_max": 2,
+          "t_range_K": [
+            230.0,
+            330.0
+          ],
+          "pmsl_range_Pa": [
+            88000.0,
+            108000.0
+          ],
+          "dedup": "platform, minute; earliest receipt",
+          "stream": "sfcshp",
+          "wind_note": "TIWM values 8/12 undocumented (WMO 0-02-002 defines bits 1-3 only); anemometer height and platform-motion correction unknown -> masked by default"
+        },
+        "status": "ok",
+        "n_raw": 18771,
+        "files": [
+          "gdas.20190915.t06z.sfcshp.bufr_d.nr"
+        ],
+        "n_without_position": 0,
+        "n_by_class_before_time": {
+          "drifting_buoy": 7725,
+          "ndbc_fixed_buoy": 5744,
+          "us_marine_fixed_station": 4949,
+          "masked_ship_or_platform": 292,
+          "other_marine": 54,
+          "ship": 7
+        },
+        "n_excluded_other_classes": 11046,
+        "n_future_after_t": 3075,
+        "n_outside_window_before": 0,
+        "n_receipt_missing": 0,
+        "n_strict_receipt_le_t30": 4103,
+        "n_rejected_qmat": 0,
+        "n_rejected_qmwn": 0,
+        "n_rejected_qmpr": 0,
+        "n_after_dedup": 3322,
+        "n_platforms": 533,
+        "n_reports_with_air_T": 2150,
+        "n_reports_with_SST": 2511,
+        "n_reports_with_PMSL": 2219,
+        "n_reports_with_station_PRES_only": 22,
+        "n_reports_with_wind": 2090,
+        "n_air_T_out_of_range": 0,
+        "n_pmsl_out_of_range": 0,
+        "tiwm_value_counts": {
+          "8.0": 2590,
+          "nan": 407,
+          "12.0": 321,
+          "4.0": 4
+        },
+        "wind_effective_rate_if_tiwm_8_or_12": 0.9870813397129187,
+        "hsaws_present": 0,
+        "wind_policy": "masked",
+        "wind_tokens_kept": false,
+        "n_tokens": 2496,
+        "n_tokens_with_T": 2150,
+        "n_tokens_with_MSLP": 2219,
+        "n_tokens_with_uv": 0,
+        "age_h_p50_p95": [
+          1.67,
+          3.0
+        ],
+        "latency_min_p50_p95": [
+          21.0,
+          49.0
+        ],
+        "lat_p5_p50_p95": [
+          0.0,
+          39.2,
+          58.3
+        ],
+        "platform_tokens_p50_p95_max": [
+          4,
+          19,
+          31
+        ]
+      }
+    },
+    {
+      "valid": "2019-10-05T06:00:00",
+      "status": "ok",
+      "n_raw": 18847,
+      "n_tokens": 2467,
+      "n_platforms": 525,
+      "bytes": 255837,
+      "sha256": "d43b92369afb0af2d92cc6cdbcc52847975dfbef1f081bc03179bc715daebac6",
+      "funnel": {
+        "source": "drifter",
+        "valid": "2019-10-05T06:00:00",
+        "params": {
+          "wind_policy": "masked",
+          "classes": [
+            "drifting_buoy"
+          ],
+          "qm_max": 2,
+          "t_range_K": [
+            230.0,
+            330.0
+          ],
+          "pmsl_range_Pa": [
+            88000.0,
+            108000.0
+          ],
+          "dedup": "platform, minute; earliest receipt",
+          "stream": "sfcshp",
+          "wind_note": "TIWM values 8/12 undocumented (WMO 0-02-002 defines bits 1-3 only); anemometer height and platform-motion correction unknown -> masked by default"
+        },
+        "status": "ok",
+        "n_raw": 18847,
+        "files": [
+          "gdas.20191005.t06z.sfcshp.bufr_d.nr"
+        ],
+        "n_without_position": 0,
+        "n_by_class_before_time": {
+          "drifting_buoy": 7520,
+          "ndbc_fixed_buoy": 5955,
+          "us_marine_fixed_station": 5007,
+          "masked_ship_or_platform": 267,
+          "other_marine": 96,
+          "ship": 2
+        },
+        "n_excluded_other_classes": 11327,
+        "n_future_after_t": 3032,
+        "n_outside_window_before": 0,
+        "n_receipt_missing": 0,
+        "n_strict_receipt_le_t30": 3976,
+        "n_rejected_qmat": 0,
+        "n_rejected_qmwn": 0,
+        "n_rejected_qmpr": 0,
+        "n_after_dedup": 3304,
+        "n_platforms": 525,
+        "n_reports_with_air_T": 2054,
+        "n_reports_with_SST": 2388,
+        "n_reports_with_PMSL": 2166,
+        "n_reports_with_station_PRES_only": 68,
+        "n_reports_with_wind": 2111,
+        "n_air_T_out_of_range": 0,
+        "n_pmsl_out_of_range": 0,
+        "tiwm_value_counts": {
+          "8.0": 2603,
+          "nan": 385,
+          "12.0": 313,
+          "4.0": 3
+        },
+        "wind_effective_rate_if_tiwm_8_or_12": 0.9876835622927522,
+        "hsaws_present": 0,
+        "wind_policy": "masked",
+        "wind_tokens_kept": false,
+        "n_tokens": 2467,
+        "n_tokens_with_T": 2054,
+        "n_tokens_with_MSLP": 2166,
+        "n_tokens_with_uv": 0,
+        "age_h_p50_p95": [
+          1.67,
+          3.0
+        ],
+        "latency_min_p50_p95": [
+          22.0,
+          47.7
+        ],
+        "lat_p5_p50_p95": [
+          0.0,
+          39.0,
+          58.6
+        ],
+        "platform_tokens_p50_p95_max": [
+          4,
+          19,
+          31
+        ]
+      }
+    },
+    {
+      "valid": "2019-11-25T00:00:00",
+      "status": "ok",
+      "n_raw": 18372,
+      "n_tokens": 2129,
+      "n_platforms": 465,
+      "bytes": 221469,
+      "sha256": "2f2a44c92cf63bfc2409b8f812c51a80a5db5e6f4027691ebec92dc91d82d51d",
+      "funnel": {
+        "source": "drifter",
+        "valid": "2019-11-25T00:00:00",
+        "params": {
+          "wind_policy": "masked",
+          "classes": [
+            "drifting_buoy"
+          ],
+          "qm_max": 2,
+          "t_range_K": [
+            230.0,
+            330.0
+          ],
+          "pmsl_range_Pa": [
+            88000.0,
+            108000.0
+          ],
+          "dedup": "platform, minute; earliest receipt",
+          "stream": "sfcshp",
+          "wind_note": "TIWM values 8/12 undocumented (WMO 0-02-002 defines bits 1-3 only); anemometer height and platform-motion correction unknown -> masked by default"
+        },
+        "status": "ok",
+        "n_raw": 18372,
+        "files": [
+          "gdas.20191125.t00z.sfcshp.bufr_d.nr"
+        ],
+        "n_without_position": 0,
+        "n_by_class_before_time": {
+          "drifting_buoy": 6749,
+          "ndbc_fixed_buoy": 6190,
+          "us_marine_fixed_station": 5030,
+          "masked_ship_or_platform": 298,
+          "other_marine": 96,
+          "ship": 9
+        },
+        "n_excluded_other_classes": 11623,
+        "n_future_after_t": 2688,
+        "n_outside_window_before": 0,
+        "n_receipt_missing": 0,
+        "n_strict_receipt_le_t30": 3481,
+        "n_rejected_qmat": 0,
+        "n_rejected_qmwn": 0,
+        "n_rejected_qmpr": 0,
+        "n_after_dedup": 2834,
+        "n_platforms": 465,
+        "n_reports_with_air_T": 1797,
+        "n_reports_with_SST": 1946,
+        "n_reports_with_PMSL": 1861,
+        "n_reports_with_station_PRES_only": 44,
+        "n_reports_with_wind": 1869,
+        "n_air_T_out_of_range": 0,
+        "n_pmsl_out_of_range": 0,
+        "tiwm_value_counts": {
+          "8.0": 2233,
+          "12.0": 313,
+          "nan": 282,
+          "4.0": 6
+        },
+        "wind_effective_rate_if_tiwm_8_or_12": 0.9876939539860888,
+        "hsaws_present": 0,
+        "wind_policy": "masked",
+        "wind_tokens_kept": false,
+        "n_tokens": 2129,
+        "n_tokens_with_T": 1797,
+        "n_tokens_with_MSLP": 1861,
+        "n_tokens_with_uv": 0,
+        "age_h_p50_p95": [
+          1.67,
+          3.0
+        ],
+        "latency_min_p50_p95": [
+          22.0,
+          54.0
+        ],
+        "lat_p5_p50_p95": [
+          -2.0,
+          34.3,
+          58.3
+        ],
+        "platform_tokens_p50_p95_max": [
+          3,
+          19,
+          31
+        ]
+      }
+    },
+    {
+      "valid": "2019-12-15T00:00:00",
+      "status": "ok",
+      "n_raw": 17715,
+      "n_tokens": 2145,
+      "n_platforms": 462,
+      "bytes": 223069,
+      "sha256": "caeffff36713918e757a902444043c47f6b69b5e1f4ef1fc287d59ac8480e9d8",
+      "funnel": {
+        "source": "drifter",
+        "valid": "2019-12-15T00:00:00",
+        "params": {
+          "wind_policy": "masked",
+          "classes": [
+            "drifting_buoy"
+          ],
+          "qm_max": 2,
+          "t_range_K": [
+            230.0,
+            330.0
+          ],
+          "pmsl_range_Pa": [
+            88000.0,
+            108000.0
+          ],
+          "dedup": "platform, minute; earliest receipt",
+          "stream": "sfcshp",
+          "wind_note": "TIWM values 8/12 undocumented (WMO 0-02-002 defines bits 1-3 only); anemometer height and platform-motion correction unknown -> masked by default"
+        },
+        "status": "ok",
+        "n_raw": 17715,
+        "files": [
+          "gdas.20191215.t00z.sfcshp.bufr_d.nr"
+        ],
+        "n_without_position": 0,
+        "n_by_class_before_time": {
+          "drifting_buoy": 6622,
+          "ndbc_fixed_buoy": 5791,
+          "us_marine_fixed_station": 4877,
+          "masked_ship_or_platform": 310,
+          "other_marine": 107,
+          "ship": 8
+        },
+        "n_excluded_other_classes": 11093,
+        "n_future_after_t": 2649,
+        "n_outside_window_before": 0,
+        "n_receipt_missing": 0,
+        "n_strict_receipt_le_t30": 3438,
+        "n_rejected_qmat": 0,
+        "n_rejected_qmwn": 0,
+        "n_rejected_qmpr": 0,
+        "n_after_dedup": 2821,
+        "n_platforms": 462,
+        "n_reports_with_air_T": 1805,
+        "n_reports_with_SST": 1952,
+        "n_reports_with_PMSL": 1880,
+        "n_reports_with_station_PRES_only": 36,
+        "n_reports_with_wind": 1842,
+        "n_air_T_out_of_range": 0,
+        "n_pmsl_out_of_range": 0,
+        "tiwm_value_counts": {
+          "8.0": 2230,
+          "12.0": 312,
+          "nan": 275,
+          "4.0": 4
+        },
+        "wind_effective_rate_if_tiwm_8_or_12": 0.9869706840390879,
+        "hsaws_present": 0,
+        "wind_policy": "masked",
+        "wind_tokens_kept": false,
+        "n_tokens": 2145,
+        "n_tokens_with_T": 1805,
+        "n_tokens_with_MSLP": 1880,
+        "n_tokens_with_uv": 0,
+        "age_h_p50_p95": [
+          1.67,
+          3.0
+        ],
+        "latency_min_p50_p95": [
+          22.0,
+          57.0
+        ],
+        "lat_p5_p50_p95": [
+          -2.1,
+          34.3,
+          58.3
+        ],
+        "platform_tokens_p50_p95_max": [
+          3,
+          19,
+          31
+        ]
+      }
+    },
+    {
+      "valid": "2020-01-05T00:00:00",
+      "status": "ok",
+      "n_raw": 17233,
+      "n_tokens": 2067,
+      "n_platforms": 451,
+      "bytes": 215069,
+      "sha256": "8eb9e0c2440b90efb486b1acb5799ec942757e4e6bad1fa5152168f45fe6fb9a",
+      "funnel": {
+        "source": "drifter",
+        "valid": "2020-01-05T00:00:00",
+        "params": {
+          "wind_policy": "masked",
+          "classes": [
+            "drifting_buoy"
+          ],
+          "qm_max": 2,
+          "t_range_K": [
+            230.0,
+            330.0
+          ],
+          "pmsl_range_Pa": [
+            88000.0,
+            108000.0
+          ],
+          "dedup": "platform, minute; earliest receipt",
+          "stream": "sfcshp",
+          "wind_note": "TIWM values 8/12 undocumented (WMO 0-02-002 defines bits 1-3 only); anemometer height and platform-motion correction unknown -> masked by default"
+        },
+        "status": "ok",
+        "n_raw": 17233,
+        "files": [
+          "gdas.20200105.t00z.sfcshp.bufr_d.nr"
+        ],
+        "n_without_position": 0,
+        "n_by_class_before_time": {
+          "drifting_buoy": 6485,
+          "ndbc_fixed_buoy": 5673,
+          "us_marine_fixed_station": 4711,
+          "masked_ship_or_platform": 260,
+          "other_marine": 95,
+          "ship": 9
+        },
+        "n_excluded_other_classes": 10748,
+        "n_future_after_t": 2605,
+        "n_outside_window_before": 0,
+        "n_receipt_missing": 0,
+        "n_strict_receipt_le_t30": 3331,
+        "n_rejected_qmat": 0,
+        "n_rejected_qmwn": 0,
+        "n_rejected_qmpr": 0,
+        "n_after_dedup": 2726,
+        "n_platforms": 451,
+        "n_reports_with_air_T": 1712,
+        "n_reports_with_SST": 1811,
+        "n_reports_with_PMSL": 1818,
+        "n_reports_with_station_PRES_only": 22,
+        "n_reports_with_wind": 1763,
+        "n_air_T_out_of_range": 0,
+        "n_pmsl_out_of_range": 0,
+        "tiwm_value_counts": {
+          "8.0": 2146,
+          "12.0": 316,
+          "nan": 258,
+          "4.0": 6
+        },
+        "wind_effective_rate_if_tiwm_8_or_12": 0.9829835507657402,
+        "hsaws_present": 0,
+        "wind_policy": "masked",
+        "wind_tokens_kept": false,
+        "n_tokens": 2067,
+        "n_tokens_with_T": 1712,
+        "n_tokens_with_MSLP": 1818,
+        "n_tokens_with_uv": 0,
+        "age_h_p50_p95": [
+          1.67,
+          3.0
+        ],
+        "latency_min_p50_p95": [
+          22.0,
+          60.0
+        ],
+        "lat_p5_p50_p95": [
+          -2.1,
+          33.8,
+          58.4
+        ],
+        "platform_tokens_p50_p95_max": [
+          3,
+          19,
+          31
+        ]
+      }
+    },
+    {
+      "valid": "2020-01-15T06:00:00",
+      "status": "ok",
+      "n_raw": 16736,
+      "n_tokens": 2083,
+      "n_platforms": 455,
+      "bytes": 216669,
+      "sha256": "2828508e8fc46ae19a7a6e3f66fd38e45875c4391b141cb03e004714208ad150",
+      "funnel": {
+        "source": "drifter",
+        "valid": "2020-01-15T06:00:00",
+        "params": {
+          "wind_policy": "masked",
+          "classes": [
+            "drifting_buoy"
+          ],
+          "qm_max": 2,
+          "t_range_K": [
+            230.0,
+            330.0
+          ],
+          "pmsl_range_Pa": [
+            88000.0,
+            108000.0
+          ],
+          "dedup": "platform, minute; earliest receipt",
+          "stream": "sfcshp",
+          "wind_note": "TIWM values 8/12 undocumented (WMO 0-02-002 defines bits 1-3 only); anemometer height and platform-motion correction unknown -> masked by default"
+        },
+        "status": "ok",
+        "n_raw": 16736,
+        "files": [
+          "gdas.20200115.t06z.sfcshp.bufr_d.nr"
+        ],
+        "n_without_position": 0,
+        "n_by_class_before_time": {
+          "drifting_buoy": 6031,
+          "ndbc_fixed_buoy": 5534,
+          "us_marine_fixed_station": 4857,
+          "masked_ship_or_platform": 232,
+          "other_marine": 74,
+          "ship": 8
+        },
+        "n_excluded_other_classes": 10705,
+        "n_future_after_t": 2429,
+        "n_outside_window_before": 0,
+        "n_receipt_missing": 0,
+        "n_strict_receipt_le_t30": 3253,
+        "n_rejected_qmat": 0,
+        "n_rejected_qmwn": 0,
+        "n_rejected_qmpr": 0,
+        "n_after_dedup": 2765,
+        "n_platforms": 455,
+        "n_reports_with_air_T": 1713,
+        "n_reports_with_SST": 1922,
+        "n_reports_with_PMSL": 1829,
+        "n_reports_with_station_PRES_only": 22,
+        "n_reports_with_wind": 1777,
+        "n_air_T_out_of_range": 0,
+        "n_pmsl_out_of_range": 0,
+        "tiwm_value_counts": {
+          "8.0": 2156,
+          "12.0": 315,
+          "nan": 291,
+          "4.0": 3
+        },
+        "wind_effective_rate_if_tiwm_8_or_12": 0.9814293753517164,
+        "hsaws_present": 0,
+        "wind_policy": "masked",
+        "wind_tokens_kept": false,
+        "n_tokens": 2083,
+        "n_tokens_with_T": 1713,
+        "n_tokens_with_MSLP": 1829,
+        "n_tokens_with_uv": 0,
+        "age_h_p50_p95": [
+          1.67,
+          3.0
+        ],
+        "latency_min_p50_p95": [
+          22.0,
+          60.0
+        ],
+        "lat_p5_p50_p95": [
+          -2.0,
+          33.7,
+          58.4
+        ],
+        "platform_tokens_p50_p95_max": [
+          4,
+          19,
+          31
+        ]
+      }
+    },
+    {
+      "valid": "2020-01-25T12:00:00",
+      "status": "ok",
+      "n_raw": 16138,
+      "n_tokens": 1990,
+      "n_platforms": 434,
+      "bytes": 207261,
+      "sha256": "5d81b865909241408fb0a24989b362ad40ea6f6511f8c974f4fb7bd2afd3c871",
+      "funnel": {
+        "source": "drifter",
+        "valid": "2020-01-25T12:00:00",
+        "params": {
+          "wind_policy": "masked",
+          "classes": [
+            "drifting_buoy"
+          ],
+          "qm_max": 2,
+          "t_range_K": [
+            230.0,
+            330.0
+          ],
+          "pmsl_range_Pa": [
+            88000.0,
+            108000.0
+          ],
+          "dedup": "platform, minute; earliest receipt",
+          "stream": "sfcshp",
+          "wind_note": "TIWM values 8/12 undocumented (WMO 0-02-002 defines bits 1-3 only); anemometer height and platform-motion correction unknown -> masked by default"
+        },
+        "status": "ok",
+        "n_raw": 16138,
+        "files": [
+          "gdas.20200125.t12z.sfcshp.bufr_d.nr"
+        ],
+        "n_without_position": 0,
+        "n_by_class_before_time": {
+          "drifting_buoy": 5866,
+          "ndbc_fixed_buoy": 5428,
+          "us_marine_fixed_station": 4579,
+          "masked_ship_or_platform": 188,
+          "other_marine": 70,
+          "ship": 7
+        },
+        "n_excluded_other_classes": 10272,
+        "n_future_after_t": 2333,
+        "n_outside_window_before": 0,
+        "n_receipt_missing": 0,
+        "n_strict_receipt_le_t30": 3051,
+        "n_rejected_qmat": 0,
+        "n_rejected_qmwn": 0,
+        "n_rejected_qmpr": 0,
+        "n_after_dedup": 2619,
+        "n_platforms": 434,
+        "n_reports_with_air_T": 1695,
+        "n_reports_with_SST": 1807,
+        "n_reports_with_PMSL": 1747,
+        "n_reports_with_station_PRES_only": 22,
+        "n_reports_with_wind": 1680,
+        "n_air_T_out_of_range": 0,
+        "n_pmsl_out_of_range": 0,
+        "tiwm_value_counts": {
+          "8.0": 2065,
+          "12.0": 312,
+          "nan": 239,
+          "4.0": 3
+        },
+        "wind_effective_rate_if_tiwm_8_or_12": 0.9845238095238096,
+        "hsaws_present": 0,
+        "wind_policy": "masked",
+        "wind_tokens_kept": false,
+        "n_tokens": 1990,
+        "n_tokens_with_T": 1695,
+        "n_tokens_with_MSLP": 1747,
+        "n_tokens_with_uv": 0,
+        "age_h_p50_p95": [
+          1.67,
+          3.0
+        ],
+        "latency_min_p50_p95": [
+          22.0,
+          52.5
+        ],
+        "lat_p5_p50_p95": [
+          -2.0,
+          33.8,
+          58.4
+        ],
+        "platform_tokens_p50_p95_max": [
+          3,
+          19,
+          31
+        ]
+      }
+    },
+    {
+      "valid": "2020-02-05T06:00:00",
+      "status": "ok",
+      "n_raw": 16438,
+      "n_tokens": 2028,
+      "n_platforms": 445,
+      "bytes": 211101,
+      "sha256": "3980f1fd2de0681a1a61bbe028fb84eaeae53ce7537de4ed99a4859419ee1e51",
+      "funnel": {
+        "source": "drifter",
+        "valid": "2020-02-05T06:00:00",
+        "params": {
+          "wind_policy": "masked",
+          "classes": [
+            "drifting_buoy"
+          ],
+          "qm_max": 2,
+          "t_range_K": [
+            230.0,
+            330.0
+          ],
+          "pmsl_range_Pa": [
+            88000.0,
+            108000.0
+          ],
+          "dedup": "platform, minute; earliest receipt",
+          "stream": "sfcshp",
+          "wind_note": "TIWM values 8/12 undocumented (WMO 0-02-002 defines bits 1-3 only); anemometer height and platform-motion correction unknown -> masked by default"
+        },
+        "status": "ok",
+        "n_raw": 16438,
+        "files": [
+          "gdas.20200205.t06z.sfcshp.bufr_d.nr"
+        ],
+        "n_without_position": 0,
+        "n_by_class_before_time": {
+          "drifting_buoy": 5916,
+          "ndbc_fixed_buoy": 5444,
+          "us_marine_fixed_station": 4775,
+          "masked_ship_or_platform": 229,
+          "other_marine": 66,
+          "ship": 8
+        },
+        "n_excluded_other_classes": 10522,
+        "n_future_after_t": 2387,
+        "n_outside_window_before": 0,
+        "n_receipt_missing": 0,
+        "n_strict_receipt_le_t30": 3079,
+        "n_rejected_qmat": 0,
+        "n_rejected_qmwn": 0,
+        "n_rejected_qmpr": 0,
+        "n_after_dedup": 2644,
+        "n_platforms": 445,
+        "n_reports_with_air_T": 1739,
+        "n_reports_with_SST": 1760,
+        "n_reports_with_PMSL": 1748,
+        "n_reports_with_station_PRES_only": 36,
+        "n_reports_with_wind": 1667,
+        "n_air_T_out_of_range": 0,
+        "n_pmsl_out_of_range": 0,
+        "tiwm_value_counts": {
+          "8.0": 2101,
+          "12.0": 312,
+          "nan": 228,
+          "4.0": 3
+        },
+        "wind_effective_rate_if_tiwm_8_or_12": 0.9808038392321535,
+        "hsaws_present": 0,
+        "wind_policy": "masked",
+        "wind_tokens_kept": false,
+        "n_tokens": 2028,
+        "n_tokens_with_T": 1739,
+        "n_tokens_with_MSLP": 1748,
+        "n_tokens_with_uv": 0,
+        "age_h_p50_p95": [
+          1.67,
+          3.0
+        ],
+        "latency_min_p50_p95": [
+          22.0,
+          52.0
+        ],
+        "lat_p5_p50_p95": [
+          -2.0,
+          33.8,
+          58.4
+        ],
+        "platform_tokens_p50_p95_max": [
+          3,
+          19,
+          29
+        ]
+      }
+    },
+    {
+      "valid": "2020-02-15T12:00:00",
+      "status": "ok",
+      "n_raw": 16838,
+      "n_tokens": 2048,
+      "n_platforms": 441,
+      "bytes": 213085,
+      "sha256": "d6116c7d35451f5a8c5a22ee34b6b1738b1cb185ad06020a64f3f289317e13d3",
+      "funnel": {
+        "source": "drifter",
+        "valid": "2020-02-15T12:00:00",
+        "params": {
+          "wind_policy": "masked",
+          "classes": [
+            "drifting_buoy"
+          ],
+          "qm_max": 2,
+          "t_range_K": [
+            230.0,
+            330.0
+          ],
+          "pmsl_range_Pa": [
+            88000.0,
+            108000.0
+          ],
+          "dedup": "platform, minute; earliest receipt",
+          "stream": "sfcshp",
+          "wind_note": "TIWM values 8/12 undocumented (WMO 0-02-002 defines bits 1-3 only); anemometer height and platform-motion correction unknown -> masked by default"
+        },
+        "status": "ok",
+        "n_raw": 16838,
+        "files": [
+          "gdas.20200215.t12z.sfcshp.bufr_d.nr"
+        ],
+        "n_without_position": 0,
+        "n_by_class_before_time": {
+          "drifting_buoy": 5991,
+          "ndbc_fixed_buoy": 5776,
+          "us_marine_fixed_station": 4780,
+          "masked_ship_or_platform": 212,
+          "other_marine": 72,
+          "ship": 7
+        },
+        "n_excluded_other_classes": 10847,
+        "n_future_after_t": 2408,
+        "n_outside_window_before": 0,
+        "n_receipt_missing": 0,
+        "n_strict_receipt_le_t30": 3164,
+        "n_rejected_qmat": 0,
+        "n_rejected_qmwn": 0,
+        "n_rejected_qmpr": 0,
+        "n_after_dedup": 2666,
+        "n_platforms": 441,
+        "n_reports_with_air_T": 1691,
+        "n_reports_with_SST": 1697,
+        "n_reports_with_PMSL": 1783,
+        "n_reports_with_station_PRES_only": 26,
+        "n_reports_with_wind": 1674,
+        "n_air_T_out_of_range": 0,
+        "n_pmsl_out_of_range": 0,
+        "tiwm_value_counts": {
+          "8.0": 2115,
+          "12.0": 305,
+          "nan": 240,
+          "4.0": 6
+        },
+        "wind_effective_rate_if_tiwm_8_or_12": 0.980884109916368,
+        "hsaws_present": 0,
+        "wind_policy": "masked",
+        "wind_tokens_kept": false,
+        "n_tokens": 2048,
+        "n_tokens_with_T": 1691,
+        "n_tokens_with_MSLP": 1783,
+        "n_tokens_with_uv": 0,
+        "age_h_p50_p95": [
+          1.67,
+          3.0
+        ],
+        "latency_min_p50_p95": [
+          22.0,
+          58.0
+        ],
+        "lat_p5_p50_p95": [
+          -2.0,
+          33.8,
+          58.4
+        ],
+        "platform_tokens_p50_p95_max": [
+          3,
+          19,
+          31
+        ]
+      }
+    },
+    {
+      "valid": "2020-02-25T18:00:00",
+      "status": "ok",
+      "n_raw": 16718,
+      "n_tokens": 1970,
+      "n_platforms": 434,
+      "bytes": 205149,
+      "sha256": "f0470858fa45db7e7938bf55937a877b413ba4da07be1d1694cf4cf34d586e88",
+      "funnel": {
+        "source": "drifter",
+        "valid": "2020-02-25T18:00:00",
+        "params": {
+          "wind_policy": "masked",
+          "classes": [
+            "drifting_buoy"
+          ],
+          "qm_max": 2,
+          "t_range_K": [
+            230.0,
+            330.0
+          ],
+          "pmsl_range_Pa": [
+            88000.0,
+            108000.0
+          ],
+          "dedup": "platform, minute; earliest receipt",
+          "stream": "sfcshp",
+          "wind_note": "TIWM values 8/12 undocumented (WMO 0-02-002 defines bits 1-3 only); anemometer height and platform-motion correction unknown -> masked by default"
+        },
+        "status": "ok",
+        "n_raw": 16718,
+        "files": [
+          "gdas.20200225.t18z.sfcshp.bufr_d.nr"
+        ],
+        "n_without_position": 0,
+        "n_by_class_before_time": {
+          "drifting_buoy": 5889,
+          "ndbc_fixed_buoy": 5720,
+          "us_marine_fixed_station": 4801,
+          "masked_ship_or_platform": 235,
+          "other_marine": 66,
+          "ship": 7
+        },
+        "n_excluded_other_classes": 10829,
+        "n_future_after_t": 2378,
+        "n_outside_window_before": 0,
+        "n_receipt_missing": 0,
+        "n_strict_receipt_le_t30": 3016,
+        "n_rejected_qmat": 0,
+        "n_rejected_qmwn": 0,
+        "n_rejected_qmpr": 0,
+        "n_after_dedup": 2611,
+        "n_platforms": 434,
+        "n_reports_with_air_T": 1622,
+        "n_reports_with_SST": 1718,
+        "n_reports_with_PMSL": 1720,
+        "n_reports_with_station_PRES_only": 47,
+        "n_reports_with_wind": 1656,
+        "n_air_T_out_of_range": 0,
+        "n_pmsl_out_of_range": 0,
+        "tiwm_value_counts": {
+          "8.0": 2099,
+          "12.0": 307,
+          "nan": 202,
+          "4.0": 3
+        },
+        "wind_effective_rate_if_tiwm_8_or_12": 0.9830917874396136,
+        "hsaws_present": 0,
+        "wind_policy": "masked",
+        "wind_tokens_kept": false,
+        "n_tokens": 1970,
+        "n_tokens_with_T": 1622,
+        "n_tokens_with_MSLP": 1720,
+        "n_tokens_with_uv": 0,
+        "age_h_p50_p95": [
+          1.67,
+          3.0
+        ],
+        "latency_min_p50_p95": [
+          22.0,
+          58.0
+        ],
+        "lat_p5_p50_p95": [
+          -2.0,
+          33.7,
+          58.5
+        ],
+        "platform_tokens_p50_p95_max": [
+          3,
+          19,
+          31
+        ]
+      }
+    },
+    {
+      "valid": "2020-03-05T12:00:00",
+      "status": "ok",
+      "n_raw": 16661,
+      "n_tokens": 1941,
+      "n_platforms": 432,
+      "bytes": 202205,
+      "sha256": "0182ac83101d0459b35d546abb8b4e0d5661c489bc2aa8a9fd5428e26c0a4efe",
+      "funnel": {
+        "source": "drifter",
+        "valid": "2020-03-05T12:00:00",
+        "params": {
+          "wind_policy": "masked",
+          "classes": [
+            "drifting_buoy"
+          ],
+          "qm_max": 2,
+          "t_range_K": [
+            230.0,
+            330.0
+          ],
+          "pmsl_range_Pa": [
+            88000.0,
+            108000.0
+          ],
+          "dedup": "platform, minute; earliest receipt",
+          "stream": "sfcshp",
+          "wind_note": "TIWM values 8/12 undocumented (WMO 0-02-002 defines bits 1-3 only); anemometer height and platform-motion correction unknown -> masked by default"
+        },
+        "status": "ok",
+        "n_raw": 16661,
+        "files": [
+          "gdas.20200305.t12z.sfcshp.bufr_d.nr"
+        ],
+        "n_without_position": 0,
+        "n_by_class_before_time": {
+          "drifting_buoy": 5941,
+          "ndbc_fixed_buoy": 5583,
+          "us_marine_fixed_station": 4857,
+          "masked_ship_or_platform": 211,
+          "other_marine": 61,
+          "ship": 8
+        },
+        "n_excluded_other_classes": 10720,
+        "n_future_after_t": 2379,
+        "n_outside_window_before": 0,
+        "n_receipt_missing": 0,
+        "n_strict_receipt_le_t30": 3054,
+        "n_rejected_qmat": 0,
+        "n_rejected_qmwn": 0,
+        "n_rejected_qmpr": 0,
+        "n_after_dedup": 2594,
+        "n_platforms": 432,
+        "n_reports_with_air_T": 1580,
+        "n_reports_with_SST": 1715,
+        "n_reports_with_PMSL": 1696,
+        "n_reports_with_station_PRES_only": 41,
+        "n_reports_with_wind": 1662,
+        "n_air_T_out_of_range": 0,
+        "n_pmsl_out_of_range": 0,
+        "tiwm_value_counts": {
+          "8.0": 2076,
+          "12.0": 303,
+          "nan": 212,
+          "4.0": 3
+        },
+        "wind_effective_rate_if_tiwm_8_or_12": 0.9843561973525873,
+        "hsaws_present": 0,
+        "wind_policy": "masked",
+        "wind_tokens_kept": false,
+        "n_tokens": 1941,
+        "n_tokens_with_T": 1580,
+        "n_tokens_with_MSLP": 1696,
+        "n_tokens_with_uv": 0,
+        "age_h_p50_p95": [
+          1.67,
+          3.0
+        ],
+        "latency_min_p50_p95": [
+          22.0,
+          57.0
+        ],
+        "lat_p5_p50_p95": [
+          -2.0,
+          33.8,
+          58.6
+        ],
+        "platform_tokens_p50_p95_max": [
+          3,
+          19,
+          31
+        ]
+      }
+    },
+    {
+      "valid": "2020-03-15T18:00:00",
+      "status": "ok",
+      "n_raw": 16798,
+      "n_tokens": 1992,
+      "n_platforms": 438,
+      "bytes": 207453,
+      "sha256": "d9e6536bbfbe92134dc2020746013d1a0e758d04751827435590fb62bd8f366c",
+      "funnel": {
+        "source": "drifter",
+        "valid": "2020-03-15T18:00:00",
+        "params": {
+          "wind_policy": "masked",
+          "classes": [
+            "drifting_buoy"
+          ],
+          "qm_max": 2,
+          "t_range_K": [
+            230.0,
+            330.0
+          ],
+          "pmsl_range_Pa": [
+            88000.0,
+            108000.0
+          ],
+          "dedup": "platform, minute; earliest receipt",
+          "stream": "sfcshp",
+          "wind_note": "TIWM values 8/12 undocumented (WMO 0-02-002 defines bits 1-3 only); anemometer height and platform-motion correction unknown -> masked by default"
+        },
+        "status": "ok",
+        "n_raw": 16798,
+        "files": [
+          "gdas.20200315.t18z.sfcshp.bufr_d.nr"
+        ],
+        "n_without_position": 0,
+        "n_by_class_before_time": {
+          "drifting_buoy": 5939,
+          "ndbc_fixed_buoy": 5588,
+          "us_marine_fixed_station": 4977,
+          "masked_ship_or_platform": 226,
+          "other_marine": 60,
+          "ship": 8
+        },
+        "n_excluded_other_classes": 10859,
+        "n_future_after_t": 2425,
+        "n_outside_window_before": 0,
+        "n_receipt_missing": 0,
+        "n_strict_receipt_le_t30": 3100,
+        "n_rejected_qmat": 0,
+        "n_rejected_qmwn": 0,
+        "n_rejected_qmpr": 0,
+        "n_after_dedup": 2631,
+        "n_platforms": 438,
+        "n_reports_with_air_T": 1642,
+        "n_reports_with_SST": 1647,
+        "n_reports_with_PMSL": 1724,
+        "n_reports_with_station_PRES_only": 41,
+        "n_reports_with_wind": 1673,
+        "n_air_T_out_of_range": 0,
+        "n_pmsl_out_of_range": 0,
+        "tiwm_value_counts": {
+          "8.0": 2086,
+          "12.0": 301,
+          "nan": 239,
+          "4.0": 5
+        },
+        "wind_effective_rate_if_tiwm_8_or_12": 0.9796772265391512,
+        "hsaws_present": 0,
+        "wind_policy": "masked",
+        "wind_tokens_kept": false,
+        "n_tokens": 1992,
+        "n_tokens_with_T": 1642,
+        "n_tokens_with_MSLP": 1724,
+        "n_tokens_with_uv": 0,
+        "age_h_p50_p95": [
+          1.67,
+          3.0
+        ],
+        "latency_min_p50_p95": [
+          22.0,
+          58.4
+        ],
+        "lat_p5_p50_p95": [
+          -2.0,
+          34.0,
+          58.4
+        ],
+        "platform_tokens_p50_p95_max": [
+          3,
+          19,
+          31
+        ]
+      }
+    },
+    {
+      "valid": "2020-03-25T00:00:00",
+      "status": "ok",
+      "n_raw": 14138,
+      "n_tokens": 793,
+      "n_platforms": 361,
+      "bytes": 85149,
+      "sha256": "c03dc111e4d8ecb590b1c81e1d36fd67fb8b0ee6113f2c4266bf95e20e44caaf",
+      "funnel": {
+        "source": "drifter",
+        "valid": "2020-03-25T00:00:00",
+        "params": {
+          "wind_policy": "masked",
+          "classes": [
+            "drifting_buoy"
+          ],
+          "qm_max": 2,
+          "t_range_K": [
+            230.0,
+            330.0
+          ],
+          "pmsl_range_Pa": [
+            88000.0,
+            108000.0
+          ],
+          "dedup": "platform, minute; earliest receipt",
+          "stream": "sfcshp",
+          "wind_note": "TIWM values 8/12 undocumented (WMO 0-02-002 defines bits 1-3 only); anemometer height and platform-motion correction unknown -> masked by default"
+        },
+        "status": "ok",
+        "n_raw": 14138,
+        "files": [
+          "gdas.20200325.t00z.sfcshp.bufr_d.nr"
+        ],
+        "n_without_position": 0,
+        "n_by_class_before_time": {
+          "ndbc_fixed_buoy": 5406,
+          "drifting_buoy": 4370,
+          "us_marine_fixed_station": 4062,
+          "masked_ship_or_platform": 234,
+          "other_marine": 59,
+          "ship": 7
+        },
+        "n_excluded_other_classes": 9768,
+        "n_future_after_t": 1802,
+        "n_outside_window_before": 0,
+        "n_receipt_missing": 0,
+        "n_strict_receipt_le_t30": 1803,
+        "n_rejected_qmat": 0,
+        "n_rejected_qmwn": 0,
+        "n_rejected_qmpr": 0,
+        "n_after_dedup": 1397,
+        "n_platforms": 361,
+        "n_reports_with_air_T": 610,
+        "n_reports_with_SST": 847,
+        "n_reports_with_PMSL": 705,
+        "n_reports_with_station_PRES_only": 31,
+        "n_reports_with_wind": 544,
+        "n_air_T_out_of_range": 0,
+        "n_pmsl_out_of_range": 0,
+        "tiwm_value_counts": {
+          "8.0": 858,
+          "12.0": 304,
+          "nan": 230,
+          "4.0": 5
+        },
+        "wind_effective_rate_if_tiwm_8_or_12": 0.9466911764705882,
+        "hsaws_present": 0,
+        "wind_policy": "masked",
+        "wind_tokens_kept": false,
+        "n_tokens": 793,
+        "n_tokens_with_T": 610,
+        "n_tokens_with_MSLP": 705,
+        "n_tokens_with_uv": 0,
+        "age_h_p50_p95": [
+          2.0,
+          3.0
+        ],
+        "latency_min_p50_p95": [
+          32.0,
+          171.0
+        ],
+        "lat_p5_p50_p95": [
+          -30.6,
+          44.1,
+          60.8
+        ],
+        "platform_tokens_p50_p95_max": [
+          3,
+          6,
+          18
+        ]
+      }
+    },
+    {
+      "valid": "2020-04-05T18:00:00",
+      "status": "ok",
+      "n_raw": 16878,
+      "n_tokens": 2138,
+      "n_platforms": 446,
+      "bytes": 222301,
+      "sha256": "114fc3798ae7ee88ffe4663f1c2fbde86bb247137ed1e78b0142a494a67254d8",
+      "funnel": {
+        "source": "drifter",
+        "valid": "2020-04-05T18:00:00",
+        "params": {
+          "wind_policy": "masked",
+          "classes": [
+            "drifting_buoy"
+          ],
+          "qm_max": 2,
+          "t_range_K": [
+            230.0,
+            330.0
+          ],
+          "pmsl_range_Pa": [
+            88000.0,
+            108000.0
+          ],
+          "dedup": "platform, minute; earliest receipt",
+          "stream": "sfcshp",
+          "wind_note": "TIWM values 8/12 undocumented (WMO 0-02-002 defines bits 1-3 only); anemometer height and platform-motion correction unknown -> masked by default"
+        },
+        "status": "ok",
+        "n_raw": 16878,
+        "files": [
+          "gdas.20200405.t18z.sfcshp.bufr_d.nr"
+        ],
+        "n_without_position": 0,
+        "n_by_class_before_time": {
+          "drifting_buoy": 6130,
+          "ndbc_fixed_buoy": 5546,
+          "us_marine_fixed_station": 4921,
+          "masked_ship_or_platform": 212,
+          "other_marine": 60,
+          "ship": 9
+        },
+        "n_excluded_other_classes": 10748,
+        "n_future_after_t": 2484,
+        "n_outside_window_before": 0,
+        "n_receipt_missing": 0,
+        "n_strict_receipt_le_t30": 3291,
+        "n_rejected_qmat": 0,
+        "n_rejected_qmwn": 0,
+        "n_rejected_qmpr": 0,
+        "n_after_dedup": 2762,
+        "n_platforms": 446,
+        "n_reports_with_air_T": 1755,
+        "n_reports_with_SST": 1827,
+        "n_reports_with_PMSL": 1840,
+        "n_reports_with_station_PRES_only": 51,
+        "n_reports_with_wind": 1791,
+        "n_air_T_out_of_range": 0,
+        "n_pmsl_out_of_range": 0,
+        "tiwm_value_counts": {
+          "8.0": 2207,
+          "12.0": 309,
+          "nan": 243,
+          "4.0": 3
+        },
+        "wind_effective_rate_if_tiwm_8_or_12": 0.9821328866554997,
+        "hsaws_present": 0,
+        "wind_policy": "masked",
+        "wind_tokens_kept": false,
+        "n_tokens": 2138,
+        "n_tokens_with_T": 1755,
+        "n_tokens_with_MSLP": 1840,
+        "n_tokens_with_uv": 0,
+        "age_h_p50_p95": [
+          1.67,
+          3.0
+        ],
+        "latency_min_p50_p95": [
+          22.0,
+          57.0
+        ],
+        "lat_p5_p50_p95": [
+          -1.6,
+          34.3,
+          58.3
+        ],
+        "platform_tokens_p50_p95_max": [
+          3,
+          19,
+          31
+        ]
+      }
+    },
+    {
+      "valid": "2020-04-15T00:00:00",
+      "status": "ok",
+      "n_raw": 16659,
+      "n_tokens": 2093,
+      "n_platforms": 426,
+      "bytes": 217693,
+      "sha256": "b64d6f78369854d7a95f242d9b73536347403eb499674edae939337260c7c796",
+      "funnel": {
+        "source": "drifter",
+        "valid": "2020-04-15T00:00:00",
+        "params": {
+          "wind_policy": "masked",
+          "classes": [
+            "drifting_buoy"
+          ],
+          "qm_max": 2,
+          "t_range_K": [
+            230.0,
+            330.0
+          ],
+          "pmsl_range_Pa": [
+            88000.0,
+            108000.0
+          ],
+          "dedup": "platform, minute; earliest receipt",
+          "stream": "sfcshp",
+          "wind_note": "TIWM values 8/12 undocumented (WMO 0-02-002 defines bits 1-3 only); anemometer height and platform-motion correction unknown -> masked by default"
+        },
+        "status": "ok",
+        "n_raw": 16659,
+        "files": [
+          "gdas.20200415.t00z.sfcshp.bufr_d.nr"
+        ],
+        "n_without_position": 0,
+        "n_by_class_before_time": {
+          "drifting_buoy": 6179,
+          "ndbc_fixed_buoy": 5421,
+          "us_marine_fixed_station": 4765,
+          "masked_ship_or_platform": 229,
+          "other_marine": 54,
+          "ship": 11
+        },
+        "n_excluded_other_classes": 10480,
+        "n_future_after_t": 2489,
+        "n_outside_window_before": 0,
+        "n_receipt_missing": 0,
+        "n_strict_receipt_le_t30": 3226,
+        "n_rejected_qmat": 0,
+        "n_rejected_qmwn": 0,
+        "n_rejected_qmpr": 0,
+        "n_after_dedup": 2696,
+        "n_platforms": 426,
+        "n_reports_with_air_T": 1666,
+        "n_reports_with_SST": 1656,
+        "n_reports_with_PMSL": 1790,
+        "n_reports_with_station_PRES_only": 50,
+        "n_reports_with_wind": 1723,
+        "n_air_T_out_of_range": 0,
+        "n_pmsl_out_of_range": 0,
+        "tiwm_value_counts": {
+          "8.0": 2208,
+          "12.0": 303,
+          "nan": 182,
+          "4.0": 3
+        },
+        "wind_effective_rate_if_tiwm_8_or_12": 0.9849100406268136,
+        "hsaws_present": 0,
+        "wind_policy": "masked",
+        "wind_tokens_kept": false,
+        "n_tokens": 2093,
+        "n_tokens_with_T": 1666,
+        "n_tokens_with_MSLP": 1790,
+        "n_tokens_with_uv": 0,
+        "age_h_p50_p95": [
+          1.67,
+          3.0
+        ],
+        "latency_min_p50_p95": [
+          22.0,
+          55.0
+        ],
+        "lat_p5_p50_p95": [
+          -0.2,
+          34.3,
+          58.0
+        ],
+        "platform_tokens_p50_p95_max": [
+          3,
+          19,
+          31
+        ]
+      }
+    },
+    {
+      "valid": "2020-04-25T06:00:00",
+      "status": "ok",
+      "n_raw": 17174,
+      "n_tokens": 2134,
+      "n_platforms": 449,
+      "bytes": 221917,
+      "sha256": "5ed5e67492b324fe4929e40b58f1e1a5aaa2488416c4e95f30608a921d1ac893",
+      "funnel": {
+        "source": "drifter",
+        "valid": "2020-04-25T06:00:00",
+        "params": {
+          "wind_policy": "masked",
+          "classes": [
+            "drifting_buoy"
+          ],
+          "qm_max": 2,
+          "t_range_K": [
+            230.0,
+            330.0
+          ],
+          "pmsl_range_Pa": [
+            88000.0,
+            108000.0
+          ],
+          "dedup": "platform, minute; earliest receipt",
+          "stream": "sfcshp",
+          "wind_note": "TIWM values 8/12 undocumented (WMO 0-02-002 defines bits 1-3 only); anemometer height and platform-motion correction unknown -> masked by default"
+        },
+        "status": "ok",
+        "n_raw": 17174,
+        "files": [
+          "gdas.20200425.t06z.sfcshp.bufr_d.nr"
+        ],
+        "n_without_position": 0,
+        "n_by_class_before_time": {
+          "drifting_buoy": 6229,
+          "ndbc_fixed_buoy": 5774,
+          "us_marine_fixed_station": 4917,
+          "masked_ship_or_platform": 191,
+          "other_marine": 55,
+          "ship": 8
+        },
+        "n_excluded_other_classes": 10945,
+        "n_future_after_t": 2538,
+        "n_outside_window_before": 0,
+        "n_receipt_missing": 0,
+        "n_strict_receipt_le_t30": 3234,
+        "n_rejected_qmat": 0,
+        "n_rejected_qmwn": 0,
+        "n_rejected_qmpr": 0,
+        "n_after_dedup": 2765,
+        "n_platforms": 449,
+        "n_reports_with_air_T": 1701,
+        "n_reports_with_SST": 1812,
+        "n_reports_with_PMSL": 1860,
+        "n_reports_with_station_PRES_only": 41,
+        "n_reports_with_wind": 1721,
+        "n_air_T_out_of_range": 0,
+        "n_pmsl_out_of_range": 0,
+        "tiwm_value_counts": {
+          "8.0": 2220,
+          "12.0": 310,
+          "nan": 232,
+          "4.0": 3
+        },
+        "wind_effective_rate_if_tiwm_8_or_12": 0.9843114468332365,
+        "hsaws_present": 0,
+        "wind_policy": "masked",
+        "wind_tokens_kept": false,
+        "n_tokens": 2134,
+        "n_tokens_with_T": 1701,
+        "n_tokens_with_MSLP": 1860,
+        "n_tokens_with_uv": 0,
+        "age_h_p50_p95": [
+          1.67,
+          3.0
+        ],
+        "latency_min_p50_p95": [
+          22.0,
+          52.0
+        ],
+        "lat_p5_p50_p95": [
+          -0.2,
+          34.3,
+          58.3
+        ],
+        "platform_tokens_p50_p95_max": [
+          3,
+          19,
+          31
+        ]
+      }
+    },
+    {
+      "valid": "2020-05-05T00:00:00",
+      "status": "ok",
+      "n_raw": 17298,
+      "n_tokens": 2165,
+      "n_platforms": 438,
+      "bytes": 224989,
+      "sha256": "36305948724d83360cb6c6cc90739fcdf8ca8e91217bd9aaf72326c658d0efba",
+      "funnel": {
+        "source": "drifter",
+        "valid": "2020-05-05T00:00:00",
+        "params": {
+          "wind_policy": "masked",
+          "classes": [
+            "drifting_buoy"
+          ],
+          "qm_max": 2,
+          "t_range_K": [
+            230.0,
+            330.0
+          ],
+          "pmsl_range_Pa": [
+            88000.0,
+            108000.0
+          ],
+          "dedup": "platform, minute; earliest receipt",
+          "stream": "sfcshp",
+          "wind_note": "TIWM values 8/12 undocumented (WMO 0-02-002 defines bits 1-3 only); anemometer height and platform-motion correction unknown -> masked by default"
+        },
+        "status": "ok",
+        "n_raw": 17298,
+        "files": [
+          "gdas.20200505.t00z.sfcshp.bufr_d.nr"
+        ],
+        "n_without_position": 0,
+        "n_by_class_before_time": {
+          "drifting_buoy": 6355,
+          "ndbc_fixed_buoy": 5715,
+          "us_marine_fixed_station": 4934,
+          "masked_ship_or_platform": 233,
+          "other_marine": 54,
+          "ship": 7
+        },
+        "n_excluded_other_classes": 10943,
+        "n_future_after_t": 2610,
+        "n_outside_window_before": 0,
+        "n_receipt_missing": 0,
+        "n_strict_receipt_le_t30": 3289,
+        "n_rejected_qmat": 0,
+        "n_rejected_qmwn": 0,
+        "n_rejected_qmpr": 0,
+        "n_after_dedup": 2766,
+        "n_platforms": 438,
+        "n_reports_with_air_T": 1721,
+        "n_reports_with_SST": 1716,
+        "n_reports_with_PMSL": 1875,
+        "n_reports_with_station_PRES_only": 46,
+        "n_reports_with_wind": 1801,
+        "n_air_T_out_of_range": 0,
+        "n_pmsl_out_of_range": 0,
+        "tiwm_value_counts": {
+          "8.0": 2254,
+          "12.0": 303,
+          "nan": 206,
+          "4.0": 3
+        },
+        "wind_effective_rate_if_tiwm_8_or_12": 0.9872293170460855,
+        "hsaws_present": 0,
+        "wind_policy": "masked",
+        "wind_tokens_kept": false,
+        "n_tokens": 2165,
+        "n_tokens_with_T": 1721,
+        "n_tokens_with_MSLP": 1875,
+        "n_tokens_with_uv": 0,
+        "age_h_p50_p95": [
+          1.67,
+          3.0
+        ],
+        "latency_min_p50_p95": [
+          22.0,
+          52.0
+        ],
+        "lat_p5_p50_p95": [
+          0.0,
+          35.0,
+          58.3
+        ],
+        "platform_tokens_p50_p95_max": [
+          4,
+          19,
+          31
+        ]
+      }
+    },
+    {
+      "valid": "2020-05-15T06:00:00",
+      "status": "ok",
+      "n_raw": 17149,
+      "n_tokens": 2244,
+      "n_platforms": 440,
+      "bytes": 233117,
+      "sha256": "caedd7410332188c1b7d97b2bc2d06e1d6aa30975f2a5715db199969c9ba2c57",
+      "funnel": {
+        "source": "drifter",
+        "valid": "2020-05-15T06:00:00",
+        "params": {
+          "wind_policy": "masked",
+          "classes": [
+            "drifting_buoy"
+          ],
+          "qm_max": 2,
+          "t_range_K": [
+            230.0,
+            330.0
+          ],
+          "pmsl_range_Pa": [
+            88000.0,
+            108000.0
+          ],
+          "dedup": "platform, minute; earliest receipt",
+          "stream": "sfcshp",
+          "wind_note": "TIWM values 8/12 undocumented (WMO 0-02-002 defines bits 1-3 only); anemometer height and platform-motion correction unknown -> masked by default"
+        },
+        "status": "ok",
+        "n_raw": 17149,
+        "files": [
+          "gdas.20200515.t06z.sfcshp.bufr_d.nr"
+        ],
+        "n_without_position": 0,
+        "n_by_class_before_time": {
+          "drifting_buoy": 6372,
+          "ndbc_fixed_buoy": 5601,
+          "us_marine_fixed_station": 4868,
+          "masked_ship_or_platform": 246,
+          "other_marine": 54,
+          "ship": 8
+        },
+        "n_excluded_other_classes": 10777,
+        "n_future_after_t": 2593,
+        "n_outside_window_before": 0,
+        "n_receipt_missing": 0,
+        "n_strict_receipt_le_t30": 3416,
+        "n_rejected_qmat": 0,
+        "n_rejected_qmwn": 0,
+        "n_rejected_qmpr": 0,
+        "n_after_dedup": 2865,
+        "n_platforms": 440,
+        "n_reports_with_air_T": 1883,
+        "n_reports_with_SST": 1748,
+        "n_reports_with_PMSL": 1957,
+        "n_reports_with_station_PRES_only": 38,
+        "n_reports_with_wind": 1875,
+        "n_air_T_out_of_range": 0,
+        "n_pmsl_out_of_range": 0,
+        "tiwm_value_counts": {
+          "8.0": 2331,
+          "12.0": 305,
+          "nan": 225,
+          "4.0": 4
+        },
+        "wind_effective_rate_if_tiwm_8_or_12": 0.9813333333333333,
+        "hsaws_present": 0,
+        "wind_policy": "masked",
+        "wind_tokens_kept": false,
+        "n_tokens": 2244,
+        "n_tokens_with_T": 1883,
+        "n_tokens_with_MSLP": 1957,
+        "n_tokens_with_uv": 0,
+        "age_h_p50_p95": [
+          1.67,
+          3.0
+        ],
+        "latency_min_p50_p95": [
+          22.0,
+          56.2
+        ],
+        "lat_p5_p50_p95": [
+          0.1,
+          35.0,
+          58.1
+        ],
+        "platform_tokens_p50_p95_max": [
+          4,
+          19,
+          31
+        ]
+      }
+    },
+    {
+      "valid": "2020-05-25T12:00:00",
+      "status": "ok",
+      "n_raw": 16904,
+      "n_tokens": 2273,
+      "n_platforms": 444,
+      "bytes": 236125,
+      "sha256": "0dc886ebb765f02c424963ae09eca3924a4a8ba76fa28b2a22567b16e5086d10",
+      "funnel": {
+        "source": "drifter",
+        "valid": "2020-05-25T12:00:00",
+        "params": {
+          "wind_policy": "masked",
+          "classes": [
+            "drifting_buoy"
+          ],
+          "qm_max": 2,
+          "t_range_K": [
+            230.0,
+            330.0
+          ],
+          "pmsl_range_Pa": [
+            88000.0,
+            108000.0
+          ],
+          "dedup": "platform, minute; earliest receipt",
+          "stream": "sfcshp",
+          "wind_note": "TIWM values 8/12 undocumented (WMO 0-02-002 defines bits 1-3 only); anemometer height and platform-motion correction unknown -> masked by default"
+        },
+        "status": "ok",
+        "n_raw": 16904,
+        "files": [
+          "gdas.20200525.t12z.sfcshp.bufr_d.nr"
+        ],
+        "n_without_position": 0,
+        "n_by_class_before_time": {
+          "drifting_buoy": 6471,
+          "ndbc_fixed_buoy": 5349,
+          "us_marine_fixed_station": 4799,
+          "masked_ship_or_platform": 222,
+          "other_marine": 54,
+          "ship": 9
+        },
+        "n_excluded_other_classes": 10433,
+        "n_future_after_t": 2633,
+        "n_outside_window_before": 0,
+        "n_receipt_missing": 0,
+        "n_strict_receipt_le_t30": 3320,
+        "n_rejected_qmat": 0,
+        "n_rejected_qmwn": 0,
+        "n_rejected_qmpr": 0,
+        "n_after_dedup": 2862,
+        "n_platforms": 444,
+        "n_reports_with_air_T": 1884,
+        "n_reports_with_SST": 2029,
+        "n_reports_with_PMSL": 2039,
+        "n_reports_with_station_PRES_only": 26,
+        "n_reports_with_wind": 1887,
+        "n_air_T_out_of_range": 0,
+        "n_pmsl_out_of_range": 0,
+        "tiwm_value_counts": {
+          "8.0": 2361,
+          "12.0": 311,
+          "nan": 185,
+          "4.0": 5
+        },
+        "wind_effective_rate_if_tiwm_8_or_12": 0.9846316905140434,
+        "hsaws_present": 0,
+        "wind_policy": "masked",
+        "wind_tokens_kept": false,
+        "n_tokens": 2273,
+        "n_tokens_with_T": 1884,
+        "n_tokens_with_MSLP": 2039,
+        "n_tokens_with_uv": 0,
+        "age_h_p50_p95": [
+          1.67,
+          3.0
+        ],
+        "latency_min_p50_p95": [
+          22.0,
+          49.4
+        ],
+        "lat_p5_p50_p95": [
+          2.0,
+          37.0,
+          58.1
+        ],
+        "platform_tokens_p50_p95_max": [
+          3,
+          19,
+          31
+        ]
+      }
+    },
+    {
+      "valid": "2020-06-05T06:00:00",
+      "status": "ok",
+      "n_raw": 17427,
+      "n_tokens": 2342,
+      "n_platforms": 452,
+      "bytes": 243165,
+      "sha256": "2a96fb7d214e96542243e3d81b1e17a292bc0bd9baa0b2c3c9b5948e1e20d69f",
+      "funnel": {
+        "source": "drifter",
+        "valid": "2020-06-05T06:00:00",
+        "params": {
+          "wind_policy": "masked",
+          "classes": [
+            "drifting_buoy"
+          ],
+          "qm_max": 2,
+          "t_range_K": [
+            230.0,
+            330.0
+          ],
+          "pmsl_range_Pa": [
+            88000.0,
+            108000.0
+          ],
+          "dedup": "platform, minute; earliest receipt",
+          "stream": "sfcshp",
+          "wind_note": "TIWM values 8/12 undocumented (WMO 0-02-002 defines bits 1-3 only); anemometer height and platform-motion correction unknown -> masked by default"
+        },
+        "status": "ok",
+        "n_raw": 17427,
+        "files": [
+          "gdas.20200605.t06z.sfcshp.bufr_d.nr"
+        ],
+        "n_without_position": 0,
+        "n_by_class_before_time": {
+          "drifting_buoy": 6588,
+          "ndbc_fixed_buoy": 5527,
+          "us_marine_fixed_station": 4999,
+          "masked_ship_or_platform": 249,
+          "other_marine": 54,
+          "ship": 10
+        },
+        "n_excluded_other_classes": 10839,
+        "n_future_after_t": 2714,
+        "n_outside_window_before": 0,
+        "n_receipt_missing": 0,
+        "n_strict_receipt_le_t30": 3411,
+        "n_rejected_qmat": 0,
+        "n_rejected_qmwn": 0,
+        "n_rejected_qmpr": 0,
+        "n_after_dedup": 2949,
+        "n_platforms": 452,
+        "n_reports_with_air_T": 1968,
+        "n_reports_with_SST": 1983,
+        "n_reports_with_PMSL": 2089,
+        "n_reports_with_station_PRES_only": 25,
+        "n_reports_with_wind": 1968,
+        "n_air_T_out_of_range": 0,
+        "n_pmsl_out_of_range": 0,
+        "tiwm_value_counts": {
+          "8.0": 2442,
+          "12.0": 294,
+          "nan": 209,
+          "4.0": 3,
+          "0.0": 1
+        },
+        "wind_effective_rate_if_tiwm_8_or_12": 0.9852642276422764,
+        "hsaws_present": 0,
+        "wind_policy": "masked",
+        "wind_tokens_kept": false,
+        "n_tokens": 2342,
+        "n_tokens_with_T": 1968,
+        "n_tokens_with_MSLP": 2089,
+        "n_tokens_with_uv": 0,
+        "age_h_p50_p95": [
+          1.67,
+          3.0
+        ],
+        "latency_min_p50_p95": [
+          22.0,
+          56.8
+        ],
+        "lat_p5_p50_p95": [
+          2.0,
+          37.0,
+          57.9
+        ],
+        "platform_tokens_p50_p95_max": [
+          3,
+          19,
+          31
+        ]
+      }
+    },
+    {
+      "valid": "2020-06-15T12:00:00",
+      "status": "ok",
+      "n_raw": 17532,
+      "n_tokens": 2399,
+      "n_platforms": 458,
+      "bytes": 248861,
+      "sha256": "1627b1db472a4995a13c7551784f756efc026ae9d1c582e0f45a3fc1224841f3",
+      "funnel": {
+        "source": "drifter",
+        "valid": "2020-06-15T12:00:00",
+        "params": {
+          "wind_policy": "masked",
+          "classes": [
+            "drifting_buoy"
+          ],
+          "qm_max": 2,
+          "t_range_K": [
+            230.0,
+            330.0
+          ],
+          "pmsl_range_Pa": [
+            88000.0,
+            108000.0
+          ],
+          "dedup": "platform, minute; earliest receipt",
+          "stream": "sfcshp",
+          "wind_note": "TIWM values 8/12 undocumented (WMO 0-02-002 defines bits 1-3 only); anemometer height and platform-motion correction unknown -> masked by default"
+        },
+        "status": "ok",
+        "n_raw": 17532,
+        "files": [
+          "gdas.20200615.t12z.sfcshp.bufr_d.nr"
+        ],
+        "n_without_position": 0,
+        "n_by_class_before_time": {
+          "drifting_buoy": 6795,
+          "ndbc_fixed_buoy": 5456,
+          "us_marine_fixed_station": 5044,
+          "masked_ship_or_platform": 175,
+          "other_marine": 54,
+          "ship": 8
+        },
+        "n_excluded_other_classes": 10737,
+        "n_future_after_t": 2850,
+        "n_outside_window_before": 0,
+        "n_receipt_missing": 0,
+        "n_strict_receipt_le_t30": 3406,
+        "n_rejected_qmat": 0,
+        "n_rejected_qmwn": 0,
+        "n_rejected_qmpr": 0,
+        "n_after_dedup": 2949,
+        "n_platforms": 458,
+        "n_reports_with_air_T": 2018,
+        "n_reports_with_SST": 2195,
+        "n_reports_with_PMSL": 2166,
+        "n_reports_with_station_PRES_only": 18,
+        "n_reports_with_wind": 2013,
+        "n_air_T_out_of_range": 0,
+        "n_pmsl_out_of_range": 0,
+        "tiwm_value_counts": {
+          "8.0": 2467,
+          "12.0": 304,
+          "nan": 172,
+          "4.0": 6
+        },
+        "wind_effective_rate_if_tiwm_8_or_12": 0.9885742672627919,
+        "hsaws_present": 0,
+        "wind_policy": "masked",
+        "wind_tokens_kept": false,
+        "n_tokens": 2399,
+        "n_tokens_with_T": 2018,
+        "n_tokens_with_MSLP": 2166,
+        "n_tokens_with_uv": 0,
+        "age_h_p50_p95": [
+          1.67,
+          3.0
+        ],
+        "latency_min_p50_p95": [
+          21.0,
+          49.1
+        ],
+        "lat_p5_p50_p95": [
+          4.7,
+          37.0,
+          57.9
+        ],
+        "platform_tokens_p50_p95_max": [
+          3,
+          19,
+          31
+        ]
+      }
+    },
+    {
+      "valid": "2020-06-25T18:00:00",
+      "status": "ok",
+      "n_raw": 17725,
+      "n_tokens": 2438,
+      "n_platforms": 464,
+      "bytes": 252957,
+      "sha256": "9c3fa6b78a3dc29a9a9c8cc526ac684c5074c23100c76bc6cef88143be1786d8",
+      "funnel": {
+        "source": "drifter",
+        "valid": "2020-06-25T18:00:00",
+        "params": {
+          "wind_policy": "masked",
+          "classes": [
+            "drifting_buoy"
+          ],
+          "qm_max": 2,
+          "t_range_K": [
+            230.0,
+            330.0
+          ],
+          "pmsl_range_Pa": [
+            88000.0,
+            108000.0
+          ],
+          "dedup": "platform, minute; earliest receipt",
+          "stream": "sfcshp",
+          "wind_note": "TIWM values 8/12 undocumented (WMO 0-02-002 defines bits 1-3 only); anemometer height and platform-motion correction unknown -> masked by default"
+        },
+        "status": "ok",
+        "n_raw": 17725,
+        "files": [
+          "gdas.20200625.t18z.sfcshp.bufr_d.nr"
+        ],
+        "n_without_position": 0,
+        "n_by_class_before_time": {
+          "drifting_buoy": 6955,
+          "ndbc_fixed_buoy": 5546,
+          "us_marine_fixed_station": 5004,
+          "masked_ship_or_platform": 164,
+          "other_marine": 48,
+          "ship": 8
+        },
+        "n_excluded_other_classes": 10770,
+        "n_future_after_t": 2928,
+        "n_outside_window_before": 0,
+        "n_receipt_missing": 0,
+        "n_strict_receipt_le_t30": 3509,
+        "n_rejected_qmat": 3,
+        "n_rejected_qmwn": 0,
+        "n_rejected_qmpr": 0,
+        "n_after_dedup": 3027,
+        "n_platforms": 464,
+        "n_reports_with_air_T": 2009,
+        "n_reports_with_SST": 2218,
+        "n_reports_with_PMSL": 2213,
+        "n_reports_with_station_PRES_only": 19,
+        "n_reports_with_wind": 2075,
+        "n_air_T_out_of_range": 0,
+        "n_pmsl_out_of_range": 0,
+        "tiwm_value_counts": {
+          "8.0": 2518,
+          "12.0": 302,
+          "nan": 204,
+          "4.0": 3
+        },
+        "wind_effective_rate_if_tiwm_8_or_12": 0.9860240963855421,
+        "hsaws_present": 0,
+        "wind_policy": "masked",
+        "wind_tokens_kept": false,
+        "n_tokens": 2438,
+        "n_tokens_with_T": 2009,
+        "n_tokens_with_MSLP": 2213,
+        "n_tokens_with_uv": 0,
+        "age_h_p50_p95": [
+          1.67,
+          3.0
+        ],
+        "latency_min_p50_p95": [
+          27.0,
+          92.0
+        ],
+        "lat_p5_p50_p95": [
+          5.0,
+          37.6,
+          57.9
+        ],
+        "platform_tokens_p50_p95_max": [
+          3,
+          19,
+          31
+        ]
+      }
+    },
+    {
+      "valid": "2020-07-05T12:00:00",
+      "status": "ok",
+      "n_raw": 17823,
+      "n_tokens": 2549,
+      "n_platforms": 464,
+      "bytes": 264157,
+      "sha256": "d425ba44a93006e97f647544075bfde0c96c702acb450c9a9e4159a2defa02a1",
+      "funnel": {
+        "source": "drifter",
+        "valid": "2020-07-05T12:00:00",
+        "params": {
+          "wind_policy": "masked",
+          "classes": [
+            "drifting_buoy"
+          ],
+          "qm_max": 2,
+          "t_range_K": [
+            230.0,
+            330.0
+          ],
+          "pmsl_range_Pa": [
+            88000.0,
+            108000.0
+          ],
+          "dedup": "platform, minute; earliest receipt",
+          "stream": "sfcshp",
+          "wind_note": "TIWM values 8/12 undocumented (WMO 0-02-002 defines bits 1-3 only); anemometer height and platform-motion correction unknown -> masked by default"
+        },
+        "status": "ok",
+        "n_raw": 17823,
+        "files": [
+          "gdas.20200705.t12z.sfcshp.bufr_d.nr"
+        ],
+        "n_without_position": 0,
+        "n_by_class_before_time": {
+          "drifting_buoy": 7064,
+          "ndbc_fixed_buoy": 5549,
+          "us_marine_fixed_station": 4950,
+          "masked_ship_or_platform": 204,
+          "other_marine": 48,
+          "ship": 8
+        },
+        "n_excluded_other_classes": 10759,
+        "n_future_after_t": 2962,
+        "n_outside_window_before": 0,
+        "n_receipt_missing": 0,
+        "n_strict_receipt_le_t30": 3590,
+        "n_rejected_qmat": 4,
+        "n_rejected_qmwn": 0,
+        "n_rejected_qmpr": 0,
+        "n_after_dedup": 3119,
+        "n_platforms": 464,
+        "n_reports_with_air_T": 2200,
+        "n_reports_with_SST": 2097,
+        "n_reports_with_PMSL": 2254,
+        "n_reports_with_station_PRES_only": 15,
+        "n_reports_with_wind": 2211,
+        "n_air_T_out_of_range": 0,
+        "n_pmsl_out_of_range": 0,
+        "tiwm_value_counts": {
+          "8.0": 2643,
+          "12.0": 304,
+          "nan": 169,
+          "4.0": 3
+        },
+        "wind_effective_rate_if_tiwm_8_or_12": 0.9909543193125283,
+        "hsaws_present": 0,
+        "wind_policy": "masked",
+        "wind_tokens_kept": false,
+        "n_tokens": 2549,
+        "n_tokens_with_T": 2200,
+        "n_tokens_with_MSLP": 2254,
+        "n_tokens_with_uv": 0,
+        "age_h_p50_p95": [
+          1.67,
+          3.0
+        ],
+        "latency_min_p50_p95": [
+          22.0,
+          52.0
+        ],
+        "lat_p5_p50_p95": [
+          2.0,
+          37.8,
+          57.9
+        ],
+        "platform_tokens_p50_p95_max": [
+          4,
+          19,
+          24
+        ]
+      }
+    },
+    {
+      "valid": "2020-07-15T18:00:00",
+      "status": "ok",
+      "n_raw": 17243,
+      "n_tokens": 2561,
+      "n_platforms": 467,
+      "bytes": 265501,
+      "sha256": "821fd8fcb0864f46aa3b9c0c6d93da2662dba1f3b6883d6c551803c76941141a",
+      "funnel": {
+        "source": "drifter",
+        "valid": "2020-07-15T18:00:00",
+        "params": {
+          "wind_policy": "masked",
+          "classes": [
+            "drifting_buoy"
+          ],
+          "qm_max": 2,
+          "t_range_K": [
+            230.0,
+            330.0
+          ],
+          "pmsl_range_Pa": [
+            88000.0,
+            108000.0
+          ],
+          "dedup": "platform, minute; earliest receipt",
+          "stream": "sfcshp",
+          "wind_note": "TIWM values 8/12 undocumented (WMO 0-02-002 defines bits 1-3 only); anemometer height and platform-motion correction unknown -> masked by default"
+        },
+        "status": "ok",
+        "n_raw": 17243,
+        "files": [
+          "gdas.20200715.t18z.sfcshp.bufr_d.nr"
+        ],
+        "n_without_position": 0,
+        "n_by_class_before_time": {
+          "drifting_buoy": 7063,
+          "ndbc_fixed_buoy": 5504,
+          "us_marine_fixed_station": 4469,
+          "masked_ship_or_platform": 148,
+          "other_marine": 48,
+          "ship": 11
+        },
+        "n_excluded_other_classes": 10180,
+        "n_future_after_t": 3002,
+        "n_outside_window_before": 0,
+        "n_receipt_missing": 0,
+        "n_strict_receipt_le_t30": 3571,
+        "n_rejected_qmat": 5,
+        "n_rejected_qmwn": 0,
+        "n_rejected_qmpr": 0,
+        "n_after_dedup": 3123,
+        "n_platforms": 467,
+        "n_reports_with_air_T": 2173,
+        "n_reports_with_SST": 2039,
+        "n_reports_with_PMSL": 2244,
+        "n_reports_with_station_PRES_only": 11,
+        "n_reports_with_wind": 2197,
+        "n_air_T_out_of_range": 0,
+        "n_pmsl_out_of_range": 0,
+        "tiwm_value_counts": {
+          "8.0": 2630,
+          "12.0": 304,
+          "nan": 187,
+          "4.0": 2
+        },
+        "wind_effective_rate_if_tiwm_8_or_12": 0.9872553482020938,
+        "hsaws_present": 0,
+        "wind_policy": "masked",
+        "wind_tokens_kept": false,
+        "n_tokens": 2561,
+        "n_tokens_with_T": 2173,
+        "n_tokens_with_MSLP": 2244,
+        "n_tokens_with_uv": 0,
+        "age_h_p50_p95": [
+          1.67,
+          3.0
+        ],
+        "latency_min_p50_p95": [
+          22.0,
+          52.0
+        ],
+        "lat_p5_p50_p95": [
+          2.0,
+          37.8,
+          57.9
+        ],
+        "platform_tokens_p50_p95_max": [
+          4,
+          19,
+          31
+        ]
+      }
+    },
+    {
+      "valid": "2020-07-25T00:00:00",
+      "status": "ok",
+      "n_raw": 18188,
+      "n_tokens": 2669,
+      "n_platforms": 479,
+      "bytes": 276509,
+      "sha256": "6ce738e53e502cdb612017c879e9d4da93ab3937ab906e1bc12120b755057776",
+      "funnel": {
+        "source": "drifter",
+        "valid": "2020-07-25T00:00:00",
+        "params": {
+          "wind_policy": "masked",
+          "classes": [
+            "drifting_buoy"
+          ],
+          "qm_max": 2,
+          "t_range_K": [
+            230.0,
+            330.0
+          ],
+          "pmsl_range_Pa": [
+            88000.0,
+            108000.0
+          ],
+          "dedup": "platform, minute; earliest receipt",
+          "stream": "sfcshp",
+          "wind_note": "TIWM values 8/12 undocumented (WMO 0-02-002 defines bits 1-3 only); anemometer height and platform-motion correction unknown -> masked by default"
+        },
+        "status": "ok",
+        "n_raw": 18188,
+        "files": [
+          "gdas.20200725.t00z.sfcshp.bufr_d.nr"
+        ],
+        "n_without_position": 0,
+        "n_by_class_before_time": {
+          "drifting_buoy": 7347,
+          "ndbc_fixed_buoy": 5582,
+          "us_marine_fixed_station": 4989,
+          "masked_ship_or_platform": 190,
+          "other_marine": 72,
+          "ship": 8
+        },
+        "n_excluded_other_classes": 10841,
+        "n_future_after_t": 3106,
+        "n_outside_window_before": 0,
+        "n_receipt_missing": 0,
+        "n_strict_receipt_le_t30": 3669,
+        "n_rejected_qmat": 4,
+        "n_rejected_qmwn": 0,
+        "n_rejected_qmpr": 0,
+        "n_after_dedup": 3236,
+        "n_platforms": 479,
+        "n_reports_with_air_T": 2301,
+        "n_reports_with_SST": 2072,
+        "n_reports_with_PMSL": 2331,
+        "n_reports_with_station_PRES_only": 19,
+        "n_reports_with_wind": 2322,
+        "n_air_T_out_of_range": 0,
+        "n_pmsl_out_of_range": 0,
+        "tiwm_value_counts": {
+          "8.0": 2743,
+          "12.0": 309,
+          "nan": 182,
+          "4.0": 2
+        },
+        "wind_effective_rate_if_tiwm_8_or_12": 0.9909560723514211,
+        "hsaws_present": 0,
+        "wind_policy": "masked",
+        "wind_tokens_kept": false,
+        "n_tokens": 2669,
+        "n_tokens_with_T": 2301,
+        "n_tokens_with_MSLP": 2331,
+        "n_tokens_with_uv": 0,
+        "age_h_p50_p95": [
+          1.67,
+          3.0
+        ],
+        "latency_min_p50_p95": [
+          22.0,
+          59.6
+        ],
+        "lat_p5_p50_p95": [
+          2.0,
+          38.2,
+          57.9
+        ],
+        "platform_tokens_p50_p95_max": [
+          4,
+          19,
+          31
+        ]
+      }
+    },
+    {
+      "valid": "2020-08-05T18:00:00",
+      "status": "ok",
+      "n_raw": 18321,
+      "n_tokens": 2760,
+      "n_platforms": 491,
+      "bytes": 285789,
+      "sha256": "8d5d90e60fef91da203275f8a712df384c3c04c00b6c425b3ca9b2b7449d5759",
+      "funnel": {
+        "source": "drifter",
+        "valid": "2020-08-05T18:00:00",
+        "params": {
+          "wind_policy": "masked",
+          "classes": [
+            "drifting_buoy"
+          ],
+          "qm_max": 2,
+          "t_range_K": [
+            230.0,
+            330.0
+          ],
+          "pmsl_range_Pa": [
+            88000.0,
+            108000.0
+          ],
+          "dedup": "platform, minute; earliest receipt",
+          "stream": "sfcshp",
+          "wind_note": "TIWM values 8/12 undocumented (WMO 0-02-002 defines bits 1-3 only); anemometer height and platform-motion correction unknown -> masked by default"
+        },
+        "status": "ok",
+        "n_raw": 18321,
+        "files": [
+          "gdas.20200805.t18z.sfcshp.bufr_d.nr"
+        ],
+        "n_without_position": 0,
+        "n_by_class_before_time": {
+          "drifting_buoy": 7565,
+          "ndbc_fixed_buoy": 5533,
+          "us_marine_fixed_station": 5008,
+          "masked_ship_or_platform": 150,
+          "other_marine": 56,
+          "ship": 9
+        },
+        "n_excluded_other_classes": 10756,
+        "n_future_after_t": 3223,
+        "n_outside_window_before": 0,
+        "n_receipt_missing": 0,
+        "n_strict_receipt_le_t30": 3794,
+        "n_rejected_qmat": 5,
+        "n_rejected_qmwn": 0,
+        "n_rejected_qmpr": 0,
+        "n_after_dedup": 3332,
+        "n_platforms": 491,
+        "n_reports_with_air_T": 2376,
+        "n_reports_with_SST": 2524,
+        "n_reports_with_PMSL": 2424,
+        "n_reports_with_station_PRES_only": 16,
+        "n_reports_with_wind": 2394,
+        "n_air_T_out_of_range": 0,
+        "n_pmsl_out_of_range": 0,
+        "tiwm_value_counts": {
+          "8.0": 2845,
+          "12.0": 306,
+          "nan": 177,
+          "4.0": 4
+        },
+        "wind_effective_rate_if_tiwm_8_or_12": 0.9878863826232247,
+        "hsaws_present": 0,
+        "wind_policy": "masked",
+        "wind_tokens_kept": false,
+        "n_tokens": 2760,
+        "n_tokens_with_T": 2376,
+        "n_tokens_with_MSLP": 2424,
+        "n_tokens_with_uv": 0,
+        "age_h_p50_p95": [
+          1.67,
+          3.0
+        ],
+        "latency_min_p50_p95": [
+          22.0,
+          58.0
+        ],
+        "lat_p5_p50_p95": [
+          2.0,
+          40.3,
+          57.9
+        ],
+        "platform_tokens_p50_p95_max": [
+          4,
+          19,
+          23
+        ]
+      }
+    },
+    {
+      "valid": "2020-08-15T00:00:00",
+      "status": "ok",
+      "n_raw": 17683,
+      "n_tokens": 2702,
+      "n_platforms": 484,
+      "bytes": 279837,
+      "sha256": "8c7404d7771065b5c71beafa2c0297d4f5e815841c9cb5604d1ec6a79bb60c2b",
+      "funnel": {
+        "source": "drifter",
+        "valid": "2020-08-15T00:00:00",
+        "params": {
+          "wind_policy": "masked",
+          "classes": [
+            "drifting_buoy"
+          ],
+          "qm_max": 2,
+          "t_range_K": [
+            230.0,
+            330.0
+          ],
+          "pmsl_range_Pa": [
+            88000.0,
+            108000.0
+          ],
+          "dedup": "platform, minute; earliest receipt",
+          "stream": "sfcshp",
+          "wind_note": "TIWM values 8/12 undocumented (WMO 0-02-002 defines bits 1-3 only); anemometer height and platform-motion correction unknown -> masked by default"
+        },
+        "status": "ok",
+        "n_raw": 17683,
+        "files": [
+          "gdas.20200815.t00z.sfcshp.bufr_d.nr"
+        ],
+        "n_without_position": 0,
+        "n_by_class_before_time": {
+          "drifting_buoy": 7422,
+          "ndbc_fixed_buoy": 5588,
+          "us_marine_fixed_station": 4398,
+          "masked_ship_or_platform": 199,
+          "other_marine": 66,
+          "ship": 10
+        },
+        "n_excluded_other_classes": 10261,
+        "n_future_after_t": 3160,
+        "n_outside_window_before": 0,
+        "n_receipt_missing": 0,
+        "n_strict_receipt_le_t30": 3716,
+        "n_rejected_qmat": 4,
+        "n_rejected_qmwn": 0,
+        "n_rejected_qmpr": 0,
+        "n_after_dedup": 3280,
+        "n_platforms": 484,
+        "n_reports_with_air_T": 2328,
+        "n_reports_with_SST": 2233,
+        "n_reports_with_PMSL": 2366,
+        "n_reports_with_station_PRES_only": 15,
+        "n_reports_with_wind": 2348,
+        "n_air_T_out_of_range": 0,
+        "n_pmsl_out_of_range": 0,
+        "tiwm_value_counts": {
+          "8.0": 2821,
+          "12.0": 301,
+          "nan": 155,
+          "4.0": 3
+        },
+        "wind_effective_rate_if_tiwm_8_or_12": 0.9936115843270868,
+        "hsaws_present": 0,
+        "wind_policy": "masked",
+        "wind_tokens_kept": false,
+        "n_tokens": 2702,
+        "n_tokens_with_T": 2328,
+        "n_tokens_with_MSLP": 2366,
+        "n_tokens_with_uv": 0,
+        "age_h_p50_p95": [
+          1.67,
+          3.0
+        ],
+        "latency_min_p50_p95": [
+          22.0,
+          52.0
+        ],
+        "lat_p5_p50_p95": [
+          2.0,
+          39.6,
+          57.9
+        ],
+        "platform_tokens_p50_p95_max": [
+          4,
+          19,
+          19
+        ]
+      }
+    },
+    {
+      "valid": "2020-08-25T06:00:00",
+      "status": "ok",
+      "n_raw": 18783,
+      "n_tokens": 2763,
+      "n_platforms": 489,
+      "bytes": 286109,
+      "sha256": "b428aa536b3f264ee706b90257fbd5196905ff69be5e3c0440d2266e4ad729d0",
+      "funnel": {
+        "source": "drifter",
+        "valid": "2020-08-25T06:00:00",
+        "params": {
+          "wind_policy": "masked",
+          "classes": [
+            "drifting_buoy"
+          ],
+          "qm_max": 2,
+          "t_range_K": [
+            230.0,
+            330.0
+          ],
+          "pmsl_range_Pa": [
+            88000.0,
+            108000.0
+          ],
+          "dedup": "platform, minute; earliest receipt",
+          "stream": "sfcshp",
+          "wind_note": "TIWM values 8/12 undocumented (WMO 0-02-002 defines bits 1-3 only); anemometer height and platform-motion correction unknown -> masked by default"
+        },
+        "status": "ok",
+        "n_raw": 18783,
+        "files": [
+          "gdas.20200825.t06z.sfcshp.bufr_d.nr"
+        ],
+        "n_without_position": 0,
+        "n_by_class_before_time": {
+          "drifting_buoy": 7490,
+          "ndbc_fixed_buoy": 5608,
+          "us_marine_fixed_station": 5451,
+          "masked_ship_or_platform": 189,
+          "other_marine": 30,
+          "ship": 15
+        },
+        "n_excluded_other_classes": 11293,
+        "n_future_after_t": 3184,
+        "n_outside_window_before": 0,
+        "n_receipt_missing": 0,
+        "n_strict_receipt_le_t30": 3813,
+        "n_rejected_qmat": 5,
+        "n_rejected_qmwn": 0,
+        "n_rejected_qmpr": 0,
+        "n_after_dedup": 3363,
+        "n_platforms": 489,
+        "n_reports_with_air_T": 2400,
+        "n_reports_with_SST": 2508,
+        "n_reports_with_PMSL": 2417,
+        "n_reports_with_station_PRES_only": 27,
+        "n_reports_with_wind": 2410,
+        "n_air_T_out_of_range": 0,
+        "n_pmsl_out_of_range": 0,
+        "tiwm_value_counts": {
+          "8.0": 2869,
+          "12.0": 300,
+          "nan": 191,
+          "4.0": 3
+        },
+        "wind_effective_rate_if_tiwm_8_or_12": 0.9879668049792532,
+        "hsaws_present": 0,
+        "wind_policy": "masked",
+        "wind_tokens_kept": false,
+        "n_tokens": 2763,
+        "n_tokens_with_T": 2400,
+        "n_tokens_with_MSLP": 2417,
+        "n_tokens_with_uv": 0,
+        "age_h_p50_p95": [
+          1.67,
+          3.0
+        ],
+        "latency_min_p50_p95": [
+          22.0,
+          53.8
+        ],
+        "lat_p5_p50_p95": [
+          2.0,
+          39.6,
+          57.9
+        ],
+        "platform_tokens_p50_p95_max": [
+          4,
+          19,
+          21
+        ]
+      }
+    },
+    {
+      "valid": "2020-09-05T00:00:00",
+      "status": "ok",
+      "n_raw": 18815,
+      "n_tokens": 2751,
+      "n_platforms": 478,
+      "bytes": 284765,
+      "sha256": "75a43ccd90664f35b062530cb11a5a876358e904605666cc47fc1abbe50e52d8",
+      "funnel": {
+        "source": "drifter",
+        "valid": "2020-09-05T00:00:00",
+        "params": {
+          "wind_policy": "masked",
+          "classes": [
+            "drifting_buoy"
+          ],
+          "qm_max": 2,
+          "t_range_K": [
+            230.0,
+            330.0
+          ],
+          "pmsl_range_Pa": [
+            88000.0,
+            108000.0
+          ],
+          "dedup": "platform, minute; earliest receipt",
+          "stream": "sfcshp",
+          "wind_note": "TIWM values 8/12 undocumented (WMO 0-02-002 defines bits 1-3 only); anemometer height and platform-motion correction unknown -> masked by default"
+        },
+        "status": "ok",
+        "n_raw": 18815,
+        "files": [
+          "gdas.20200905.t00z.sfcshp.bufr_d.nr"
+        ],
+        "n_without_position": 0,
+        "n_by_class_before_time": {
+          "drifting_buoy": 7586,
+          "ndbc_fixed_buoy": 5549,
+          "us_marine_fixed_station": 5436,
+          "masked_ship_or_platform": 203,
+          "other_marine": 30,
+          "ship": 11
+        },
+        "n_excluded_other_classes": 11229,
+        "n_future_after_t": 3234,
+        "n_outside_window_before": 0,
+        "n_receipt_missing": 0,
+        "n_strict_receipt_le_t30": 3838,
+        "n_rejected_qmat": 4,
+        "n_rejected_qmwn": 0,
+        "n_rejected_qmpr": 0,
+        "n_after_dedup": 3373,
+        "n_platforms": 478,
+        "n_reports_with_air_T": 2367,
+        "n_reports_with_SST": 2510,
+        "n_reports_with_PMSL": 2426,
+        "n_reports_with_station_PRES_only": 32,
+        "n_reports_with_wind": 2418,
+        "n_air_T_out_of_range": 0,
+        "n_pmsl_out_of_range": 0,
+        "tiwm_value_counts": {
+          "8.0": 2906,
+          "12.0": 301,
+          "nan": 164,
+          "4.0": 2
+        },
+        "wind_effective_rate_if_tiwm_8_or_12": 0.9917287014061208,
+        "hsaws_present": 0,
+        "wind_policy": "masked",
+        "wind_tokens_kept": false,
+        "n_tokens": 2751,
+        "n_tokens_with_T": 2367,
+        "n_tokens_with_MSLP": 2426,
+        "n_tokens_with_uv": 0,
+        "age_h_p50_p95": [
+          1.67,
+          3.0
+        ],
+        "latency_min_p50_p95": [
+          22.0,
+          52.0
+        ],
+        "lat_p5_p50_p95": [
+          2.0,
+          39.6,
+          57.9
+        ],
+        "platform_tokens_p50_p95_max": [
+          4,
+          19,
+          19
+        ]
+      }
+    },
+    {
+      "valid": "2020-09-15T06:00:00",
+      "status": "ok",
+      "n_raw": 18699,
+      "n_tokens": 2704,
+      "n_platforms": 438,
+      "bytes": 280093,
+      "sha256": "42e5d815982cb80364c719e06a438b91d5cb14c9aa4ed53c941a8e40906c5999",
+      "funnel": {
+        "source": "drifter",
+        "valid": "2020-09-15T06:00:00",
+        "params": {
+          "wind_policy": "masked",
+          "classes": [
+            "drifting_buoy"
+          ],
+          "qm_max": 2,
+          "t_range_K": [
+            230.0,
+            330.0
+          ],
+          "pmsl_range_Pa": [
+            88000.0,
+            108000.0
+          ],
+          "dedup": "platform, minute; earliest receipt",
+          "stream": "sfcshp",
+          "wind_note": "TIWM values 8/12 undocumented (WMO 0-02-002 defines bits 1-3 only); anemometer height and platform-motion correction unknown -> masked by default"
+        },
+        "status": "ok",
+        "n_raw": 18699,
+        "files": [
+          "gdas.20200915.t06z.sfcshp.bufr_d.nr"
+        ],
+        "n_without_position": 0,
+        "n_by_class_before_time": {
+          "drifting_buoy": 7459,
+          "ndbc_fixed_buoy": 5558,
+          "us_marine_fixed_station": 5460,
+          "masked_ship_or_platform": 209,
+          "ship": 13
+        },
+        "n_excluded_other_classes": 11240,
+        "n_future_after_t": 3165,
+        "n_outside_window_before": 0,
+        "n_receipt_missing": 0,
+        "n_strict_receipt_le_t30": 3791,
+        "n_rejected_qmat": 5,
+        "n_rejected_qmwn": 0,
+        "n_rejected_qmpr": 0,
+        "n_after_dedup": 3276,
+        "n_platforms": 438,
+        "n_reports_with_air_T": 2317,
+        "n_reports_with_SST": 2446,
+        "n_reports_with_PMSL": 2349,
+        "n_reports_with_station_PRES_only": 58,
+        "n_reports_with_wind": 2406,
+        "n_air_T_out_of_range": 0,
+        "n_pmsl_out_of_range": 0,
+        "tiwm_value_counts": {
+          "8.0": 2927,
+          "12.0": 290,
+          "nan": 57,
+          "4.0": 2
+        },
+        "wind_effective_rate_if_tiwm_8_or_12": 0.999168744804655,
+        "hsaws_present": 0,
+        "wind_policy": "masked",
+        "wind_tokens_kept": false,
+        "n_tokens": 2704,
+        "n_tokens_with_T": 2317,
+        "n_tokens_with_MSLP": 2349,
+        "n_tokens_with_uv": 0,
+        "age_h_p50_p95": [
+          1.67,
+          3.0
+        ],
+        "latency_min_p50_p95": [
+          22.0,
+          61.0
+        ],
+        "lat_p5_p50_p95": [
+          5.1,
+          40.3,
+          57.9
+        ],
+        "platform_tokens_p50_p95_max": [
+          4,
+          19,
+          19
+        ]
+      }
+    },
+    {
+      "valid": "2020-09-25T12:00:00",
+      "status": "ok",
+      "n_raw": 18622,
+      "n_tokens": 2681,
+      "n_platforms": 463,
+      "bytes": 277725,
+      "sha256": "8a529826cac9e1b96f9d9e494d73aed7b105204697df01490d26af0fa718cb64",
+      "funnel": {
+        "source": "drifter",
+        "valid": "2020-09-25T12:00:00",
+        "params": {
+          "wind_policy": "masked",
+          "classes": [
+            "drifting_buoy"
+          ],
+          "qm_max": 2,
+          "t_range_K": [
+            230.0,
+            330.0
+          ],
+          "pmsl_range_Pa": [
+            88000.0,
+            108000.0
+          ],
+          "dedup": "platform, minute; earliest receipt",
+          "stream": "sfcshp",
+          "wind_note": "TIWM values 8/12 undocumented (WMO 0-02-002 defines bits 1-3 only); anemometer height and platform-motion correction unknown -> masked by default"
+        },
+        "status": "ok",
+        "n_raw": 18622,
+        "files": [
+          "gdas.20200925.t12z.sfcshp.bufr_d.nr"
+        ],
+        "n_without_position": 0,
+        "n_by_class_before_time": {
+          "drifting_buoy": 7426,
+          "ndbc_fixed_buoy": 5564,
+          "us_marine_fixed_station": 5407,
+          "masked_ship_or_platform": 185,
+          "other_marine": 30,
+          "ship": 10
+        },
+        "n_excluded_other_classes": 11196,
+        "n_future_after_t": 3188,
+        "n_outside_window_before": 0,
+        "n_receipt_missing": 0,
+        "n_strict_receipt_le_t30": 3744,
+        "n_rejected_qmat": 5,
+        "n_rejected_qmwn": 0,
+        "n_rejected_qmpr": 0,
+        "n_after_dedup": 3263,
+        "n_platforms": 463,
+        "n_reports_with_air_T": 2300,
+        "n_reports_with_SST": 2455,
+        "n_reports_with_PMSL": 2325,
+        "n_reports_with_station_PRES_only": 36,
+        "n_reports_with_wind": 2382,
+        "n_air_T_out_of_range": 0,
+        "n_pmsl_out_of_range": 0,
+        "tiwm_value_counts": {
+          "8.0": 2837,
+          "12.0": 293,
+          "nan": 129,
+          "4.0": 4
+        },
+        "wind_effective_rate_if_tiwm_8_or_12": 0.9907640638119227,
+        "hsaws_present": 0,
+        "wind_policy": "masked",
+        "wind_tokens_kept": false,
+        "n_tokens": 2681,
+        "n_tokens_with_T": 2300,
+        "n_tokens_with_MSLP": 2325,
+        "n_tokens_with_uv": 0,
+        "age_h_p50_p95": [
+          1.67,
+          3.0
+        ],
+        "latency_min_p50_p95": [
+          22.0,
+          61.0
+        ],
+        "lat_p5_p50_p95": [
+          2.0,
+          39.6,
+          57.9
+        ],
+        "platform_tokens_p50_p95_max": [
+          4,
+          19,
+          19
+        ]
+      }
+    },
+    {
+      "valid": "2020-10-05T06:00:00",
+      "status": "ok",
+      "n_raw": 19026,
+      "n_tokens": 2681,
+      "n_platforms": 468,
+      "bytes": 277725,
+      "sha256": "6f8514224fd86ca4a876e64b703fa7bb07c4622f9bc0af52131e16e9c863763f",
+      "funnel": {
+        "source": "drifter",
+        "valid": "2020-10-05T06:00:00",
+        "params": {
+          "wind_policy": "masked",
+          "classes": [
+            "drifting_buoy"
+          ],
+          "qm_max": 2,
+          "t_range_K": [
+            230.0,
+            330.0
+          ],
+          "pmsl_range_Pa": [
+            88000.0,
+            108000.0
+          ],
+          "dedup": "platform, minute; earliest receipt",
+          "stream": "sfcshp",
+          "wind_note": "TIWM values 8/12 undocumented (WMO 0-02-002 defines bits 1-3 only); anemometer height and platform-motion correction unknown -> masked by default"
+        },
+        "status": "ok",
+        "n_raw": 19026,
+        "files": [
+          "gdas.20201005.t06z.sfcshp.bufr_d.nr"
+        ],
+        "n_without_position": 0,
+        "n_by_class_before_time": {
+          "drifting_buoy": 7477,
+          "ndbc_fixed_buoy": 5970,
+          "us_marine_fixed_station": 5353,
+          "masked_ship_or_platform": 183,
+          "other_marine": 30,
+          "ship": 13
+        },
+        "n_excluded_other_classes": 11549,
+        "n_future_after_t": 3168,
+        "n_outside_window_before": 0,
+        "n_receipt_missing": 0,
+        "n_strict_receipt_le_t30": 3835,
+        "n_rejected_qmat": 11,
+        "n_rejected_qmwn": 0,
+        "n_rejected_qmpr": 0,
+        "n_after_dedup": 3293,
+        "n_platforms": 468,
+        "n_reports_with_air_T": 2289,
+        "n_reports_with_SST": 2197,
+        "n_reports_with_PMSL": 2325,
+        "n_reports_with_station_PRES_only": 48,
+        "n_reports_with_wind": 2408,
+        "n_air_T_out_of_range": 0,
+        "n_pmsl_out_of_range": 0,
+        "tiwm_value_counts": {
+          "8.0": 2849,
+          "12.0": 292,
+          "nan": 149,
+          "4.0": 3
+        },
+        "wind_effective_rate_if_tiwm_8_or_12": 0.9908637873754153,
+        "hsaws_present": 0,
+        "wind_policy": "masked",
+        "wind_tokens_kept": false,
+        "n_tokens": 2681,
+        "n_tokens_with_T": 2289,
+        "n_tokens_with_MSLP": 2325,
+        "n_tokens_with_uv": 0,
+        "age_h_p50_p95": [
+          1.67,
+          3.0
+        ],
+        "latency_min_p50_p95": [
+          22.0,
+          52.0
+        ],
+        "lat_p5_p50_p95": [
+          2.0,
+          39.6,
+          57.9
+        ],
+        "platform_tokens_p50_p95_max": [
+          4,
+          19,
+          19
+        ]
+      }
+    },
+    {
+      "valid": "2020-10-15T12:00:00",
+      "status": "ok",
+      "n_raw": 18277,
+      "n_tokens": 2566,
+      "n_platforms": 461,
+      "bytes": 266013,
+      "sha256": "687517a85415921fd115f039c88e78024d2605a36dbbeacc0dc775be4f549248",
+      "funnel": {
+        "source": "drifter",
+        "valid": "2020-10-15T12:00:00",
+        "params": {
+          "wind_policy": "masked",
+          "classes": [
+            "drifting_buoy"
+          ],
+          "qm_max": 2,
+          "t_range_K": [
+            230.0,
+            330.0
+          ],
+          "pmsl_range_Pa": [
+            88000.0,
+            108000.0
+          ],
+          "dedup": "platform, minute; earliest receipt",
+          "stream": "sfcshp",
+          "wind_note": "TIWM values 8/12 undocumented (WMO 0-02-002 defines bits 1-3 only); anemometer height and platform-motion correction unknown -> masked by default"
+        },
+        "status": "ok",
+        "n_raw": 18277,
+        "files": [
+          "gdas.20201015.t12z.sfcshp.bufr_d.nr"
+        ],
+        "n_without_position": 0,
+        "n_by_class_before_time": {
+          "drifting_buoy": 7054,
+          "ndbc_fixed_buoy": 5544,
+          "us_marine_fixed_station": 5389,
+          "masked_ship_or_platform": 210,
+          "other_marine": 72,
+          "ship": 8
+        },
+        "n_excluded_other_classes": 11223,
+        "n_future_after_t": 3045,
+        "n_outside_window_before": 0,
+        "n_receipt_missing": 0,
+        "n_strict_receipt_le_t30": 3511,
+        "n_rejected_qmat": 11,
+        "n_rejected_qmwn": 0,
+        "n_rejected_qmpr": 0,
+        "n_after_dedup": 3151,
+        "n_platforms": 461,
+        "n_reports_with_air_T": 2155,
+        "n_reports_with_SST": 2315,
+        "n_reports_with_PMSL": 2248,
+        "n_reports_with_station_PRES_only": 39,
+        "n_reports_with_wind": 2236,
+        "n_air_T_out_of_range": 0,
+        "n_pmsl_out_of_range": 0,
+        "tiwm_value_counts": {
+          "8.0": 2711,
+          "12.0": 288,
+          "nan": 149,
+          "4.0": 3
+        },
+        "wind_effective_rate_if_tiwm_8_or_12": 0.9910554561717353,
+        "hsaws_present": 0,
+        "wind_policy": "masked",
+        "wind_tokens_kept": false,
+        "n_tokens": 2566,
+        "n_tokens_with_T": 2155,
+        "n_tokens_with_MSLP": 2248,
+        "n_tokens_with_uv": 0,
+        "age_h_p50_p95": [
+          1.67,
+          3.0
+        ],
+        "latency_min_p50_p95": [
+          22.0,
+          52.0
+        ],
+        "lat_p5_p50_p95": [
+          2.0,
+          38.9,
+          57.9
+        ],
+        "platform_tokens_p50_p95_max": [
+          3,
+          19,
+          21
+        ]
+      }
+    },
+    {
+      "valid": "2020-10-25T18:00:00",
+      "status": "ok",
+      "n_raw": 29945,
+      "n_tokens": 583,
+      "n_platforms": 230,
+      "bytes": 63709,
+      "sha256": "dc2d394383adf8f484e33473979287057ca2ab3ba90afc6e84e6d112a696099c",
+      "funnel": {
+        "source": "drifter",
+        "valid": "2020-10-25T18:00:00",
+        "params": {
+          "wind_policy": "masked",
+          "classes": [
+            "drifting_buoy"
+          ],
+          "qm_max": 2,
+          "t_range_K": [
+            230.0,
+            330.0
+          ],
+          "pmsl_range_Pa": [
+            88000.0,
+            108000.0
+          ],
+          "dedup": "platform, minute; earliest receipt",
+          "stream": "sfcshp",
+          "wind_note": "TIWM values 8/12 undocumented (WMO 0-02-002 defines bits 1-3 only); anemometer height and platform-motion correction unknown -> masked by default"
+        },
+        "status": "ok",
+        "n_raw": 29945,
+        "files": [
+          "gdas.20201025.t18z.sfcshp.bufr_d.nr"
+        ],
+        "n_without_position": 16474,
+        "n_by_class_before_time": {
+          "ndbc_fixed_buoy": 5610,
+          "us_marine_fixed_station": 5374,
+          "drifting_buoy": 2226,
+          "masked_ship_or_platform": 181,
+          "other_marine": 72,
+          "ship": 8
+        },
+        "n_excluded_other_classes": 11245,
+        "n_future_after_t": 752,
+        "n_outside_window_before": 0,
+        "n_receipt_missing": 0,
+        "n_strict_receipt_le_t30": 1150,
+        "n_rejected_qmat": 0,
+        "n_rejected_qmwn": 0,
+        "n_rejected_qmpr": 0,
+        "n_after_dedup": 692,
+        "n_platforms": 230,
+        "n_reports_with_air_T": 550,
+        "n_reports_with_SST": 307,
+        "n_reports_with_PMSL": 416,
+        "n_reports_with_station_PRES_only": 6,
+        "n_reports_with_wind": 504,
+        "n_air_T_out_of_range": 0,
+        "n_pmsl_out_of_range": 0,
+        "tiwm_value_counts": {
+          "8.0": 368,
+          "12.0": 293,
+          "nan": 28,
+          "4.0": 3
+        },
+        "wind_effective_rate_if_tiwm_8_or_12": 0.9543650793650794,
+        "hsaws_present": 0,
+        "wind_policy": "masked",
+        "wind_tokens_kept": false,
+        "n_tokens": 583,
+        "n_tokens_with_T": 550,
+        "n_tokens_with_MSLP": 416,
+        "n_tokens_with_uv": 0,
+        "age_h_p50_p95": [
+          2.0,
+          3.0
+        ],
+        "latency_min_p50_p95": [
+          31.0,
+          48.9
+        ],
+        "lat_p5_p50_p95": [
+          -5.0,
+          51.4,
+          61.0
+        ],
+        "platform_tokens_p50_p95_max": [
+          3,
+          4,
+          16
+        ]
+      }
+    },
+    {
+      "valid": "2020-11-05T12:00:00",
+      "status": "ok",
+      "n_raw": 18917,
+      "n_tokens": 362,
+      "n_platforms": 159,
+      "bytes": 41181,
+      "sha256": "1bc6f979ad5b492e3d31eb4929cc86e70f91983e9aee4f290a3de855100c7c3f",
+      "funnel": {
+        "source": "drifter",
+        "valid": "2020-11-05T12:00:00",
+        "params": {
+          "wind_policy": "masked",
+          "classes": [
+            "drifting_buoy"
+          ],
+          "qm_max": 2,
+          "t_range_K": [
+            230.0,
+            330.0
+          ],
+          "pmsl_range_Pa": [
+            88000.0,
+            108000.0
+          ],
+          "dedup": "platform, minute; earliest receipt",
+          "stream": "sfcshp",
+          "wind_note": "TIWM values 8/12 undocumented (WMO 0-02-002 defines bits 1-3 only); anemometer height and platform-motion correction unknown -> masked by default"
+        },
+        "status": "ok",
+        "n_raw": 18917,
+        "files": [
+          "gdas.20201105.t12z.sfcshp.bufr_d.nr"
+        ],
+        "n_without_position": 11403,
+        "n_by_class_before_time": {
+          "ndbc_fixed_buoy": 5572,
+          "drifting_buoy": 1670,
+          "masked_ship_or_platform": 152,
+          "other_marine": 72,
+          "us_marine_fixed_station": 37,
+          "ship": 11
+        },
+        "n_excluded_other_classes": 5844,
+        "n_future_after_t": 523,
+        "n_outside_window_before": 0,
+        "n_receipt_missing": 0,
+        "n_strict_receipt_le_t30": 849,
+        "n_rejected_qmat": 0,
+        "n_rejected_qmwn": 0,
+        "n_rejected_qmpr": 0,
+        "n_after_dedup": 443,
+        "n_platforms": 159,
+        "n_reports_with_air_T": 332,
+        "n_reports_with_SST": 125,
+        "n_reports_with_PMSL": 337,
+        "n_reports_with_station_PRES_only": 10,
+        "n_reports_with_wind": 294,
+        "n_air_T_out_of_range": 0,
+        "n_pmsl_out_of_range": 0,
+        "tiwm_value_counts": {
+          "12.0": 296,
+          "8.0": 118,
+          "nan": 26,
+          "4.0": 3
+        },
+        "wind_effective_rate_if_tiwm_8_or_12": 0.9217687074829932,
+        "hsaws_present": 0,
+        "wind_policy": "masked",
+        "wind_tokens_kept": false,
+        "n_tokens": 362,
+        "n_tokens_with_T": 332,
+        "n_tokens_with_MSLP": 337,
+        "n_tokens_with_uv": 0,
+        "age_h_p50_p95": [
+          2.0,
+          3.0
+        ],
+        "latency_min_p50_p95": [
+          32.0,
+          54.0
+        ],
+        "lat_p5_p50_p95": [
+          4.4,
+          54.0,
+          61.1
+        ],
+        "platform_tokens_p50_p95_max": [
+          3,
+          4,
+          8
+        ]
+      }
+    },
+    {
+      "valid": "2020-11-15T18:00:00",
+      "status": "ok",
+      "n_raw": 29390,
+      "n_tokens": 539,
+      "n_platforms": 221,
+      "bytes": 59293,
+      "sha256": "b58ac9a0c73ac8d0e2dc78be505561d729436e1ef5b6b90b0a2b93a103fd6297",
+      "funnel": {
+        "source": "drifter",
+        "valid": "2020-11-15T18:00:00",
+        "params": {
+          "wind_policy": "masked",
+          "classes": [
+            "drifting_buoy"
+          ],
+          "qm_max": 2,
+          "t_range_K": [
+            230.0,
+            330.0
+          ],
+          "pmsl_range_Pa": [
+            88000.0,
+            108000.0
+          ],
+          "dedup": "platform, minute; earliest receipt",
+          "stream": "sfcshp",
+          "wind_note": "TIWM values 8/12 undocumented (WMO 0-02-002 defines bits 1-3 only); anemometer height and platform-motion correction unknown -> masked by default"
+        },
+        "status": "ok",
+        "n_raw": 29390,
+        "files": [
+          "gdas.20201115.t18z.sfcshp.bufr_d.nr"
+        ],
+        "n_without_position": 16098,
+        "n_by_class_before_time": {
+          "ndbc_fixed_buoy": 5723,
+          "us_marine_fixed_station": 5251,
+          "drifting_buoy": 2096,
+          "masked_ship_or_platform": 153,
+          "other_marine": 60,
+          "ship": 9
+        },
+        "n_excluded_other_classes": 11196,
+        "n_future_after_t": 720,
+        "n_outside_window_before": 0,
+        "n_receipt_missing": 0,
+        "n_strict_receipt_le_t30": 1058,
+        "n_rejected_qmat": 0,
+        "n_rejected_qmwn": 0,
+        "n_rejected_qmpr": 0,
+        "n_after_dedup": 660,
+        "n_platforms": 221,
+        "n_reports_with_air_T": 510,
+        "n_reports_with_SST": 275,
+        "n_reports_with_PMSL": 377,
+        "n_reports_with_station_PRES_only": 9,
+        "n_reports_with_wind": 475,
+        "n_air_T_out_of_range": 0,
+        "n_pmsl_out_of_range": 0,
+        "tiwm_value_counts": {
+          "8.0": 330,
+          "12.0": 296,
+          "nan": 32,
+          "4.0": 2
+        },
+        "wind_effective_rate_if_tiwm_8_or_12": 0.9452631578947368,
+        "hsaws_present": 0,
+        "wind_policy": "masked",
+        "wind_tokens_kept": false,
+        "n_tokens": 539,
+        "n_tokens_with_T": 510,
+        "n_tokens_with_MSLP": 377,
+        "n_tokens_with_uv": 0,
+        "age_h_p50_p95": [
+          2.0,
+          3.0
+        ],
+        "latency_min_p50_p95": [
+          31.0,
+          59.2
+        ],
+        "lat_p5_p50_p95": [
+          -5.0,
+          51.2,
+          60.6
+        ],
+        "platform_tokens_p50_p95_max": [
+          3,
+          4,
+          17
+        ]
+      }
+    },
+    {
+      "valid": "2020-11-25T00:00:00",
+      "status": "ok",
+      "n_raw": 28744,
+      "n_tokens": 530,
+      "n_platforms": 246,
+      "bytes": 58397,
+      "sha256": "897fc9fff7b4f1408056d2072b8ccfa469f1d01b0ec265e7ad51eb1e7e04e338",
+      "funnel": {
+        "source": "drifter",
+        "valid": "2020-11-25T00:00:00",
+        "params": {
+          "wind_policy": "masked",
+          "classes": [
+            "drifting_buoy"
+          ],
+          "qm_max": 2,
+          "t_range_K": [
+            230.0,
+            330.0
+          ],
+          "pmsl_range_Pa": [
+            88000.0,
+            108000.0
+          ],
+          "dedup": "platform, minute; earliest receipt",
+          "stream": "sfcshp",
+          "wind_note": "TIWM values 8/12 undocumented (WMO 0-02-002 defines bits 1-3 only); anemometer height and platform-motion correction unknown -> masked by default"
+        },
+        "status": "ok",
+        "n_raw": 28744,
+        "files": [
+          "gdas.20201125.t00z.sfcshp.bufr_d.nr"
+        ],
+        "n_without_position": 15494,
+        "n_by_class_before_time": {
+          "ndbc_fixed_buoy": 5600,
+          "us_marine_fixed_station": 5268,
+          "drifting_buoy": 2138,
+          "masked_ship_or_platform": 180,
+          "other_marine": 48,
+          "ship": 16
+        },
+        "n_excluded_other_classes": 11112,
+        "n_future_after_t": 693,
+        "n_outside_window_before": 0,
+        "n_receipt_missing": 0,
+        "n_strict_receipt_le_t30": 1115,
+        "n_rejected_qmat": 0,
+        "n_rejected_qmwn": 0,
+        "n_rejected_qmpr": 0,
+        "n_after_dedup": 672,
+        "n_platforms": 246,
+        "n_reports_with_air_T": 496,
+        "n_reports_with_SST": 278,
+        "n_reports_with_PMSL": 375,
+        "n_reports_with_station_PRES_only": 9,
+        "n_reports_with_wind": 453,
+        "n_air_T_out_of_range": 0,
+        "n_pmsl_out_of_range": 0,
+        "tiwm_value_counts": {
+          "8.0": 356,
+          "12.0": 292,
+          "nan": 19,
+          "4.0": 5
+        },
+        "wind_effective_rate_if_tiwm_8_or_12": 0.9558498896247241,
+        "hsaws_present": 0,
+        "wind_policy": "masked",
+        "wind_tokens_kept": false,
+        "n_tokens": 530,
+        "n_tokens_with_T": 496,
+        "n_tokens_with_MSLP": 375,
+        "n_tokens_with_uv": 0,
+        "age_h_p50_p95": [
+          2.0,
+          3.0
+        ],
+        "latency_min_p50_p95": [
+          31.0,
+          43.5
+        ],
+        "lat_p5_p50_p95": [
+          -5.0,
+          51.4,
+          60.6
+        ],
+        "platform_tokens_p50_p95_max": [
+          3,
+          4,
+          17
+        ]
+      }
+    },
+    {
+      "valid": "2020-12-05T18:00:00",
+      "status": "ok",
+      "n_raw": 28971,
+      "n_tokens": 581,
+      "n_platforms": 217,
+      "bytes": 63517,
+      "sha256": "8e7b994f9a950f07a28435aeaa89d20222bf3f185d5f3c0ea7ee252f34b631b9",
+      "funnel": {
+        "source": "drifter",
+        "valid": "2020-12-05T18:00:00",
+        "params": {
+          "wind_policy": "masked",
+          "classes": [
+            "drifting_buoy"
+          ],
+          "qm_max": 2,
+          "t_range_K": [
+            230.0,
+            330.0
+          ],
+          "pmsl_range_Pa": [
+            88000.0,
+            108000.0
+          ],
+          "dedup": "platform, minute; earliest receipt",
+          "stream": "sfcshp",
+          "wind_note": "TIWM values 8/12 undocumented (WMO 0-02-002 defines bits 1-3 only); anemometer height and platform-motion correction unknown -> masked by default"
+        },
+        "status": "ok",
+        "n_raw": 28971,
+        "files": [
+          "gdas.20201205.t18z.sfcshp.bufr_d.nr"
+        ],
+        "n_without_position": 15684,
+        "n_by_class_before_time": {
+          "ndbc_fixed_buoy": 5684,
+          "us_marine_fixed_station": 5271,
+          "drifting_buoy": 2109,
+          "masked_ship_or_platform": 178,
+          "other_marine": 36,
+          "ship": 9
+        },
+        "n_excluded_other_classes": 11178,
+        "n_future_after_t": 717,
+        "n_outside_window_before": 0,
+        "n_receipt_missing": 0,
+        "n_strict_receipt_le_t30": 1118,
+        "n_rejected_qmat": 0,
+        "n_rejected_qmwn": 0,
+        "n_rejected_qmpr": 0,
+        "n_after_dedup": 706,
+        "n_platforms": 217,
+        "n_reports_with_air_T": 552,
+        "n_reports_with_SST": 303,
+        "n_reports_with_PMSL": 387,
+        "n_reports_with_station_PRES_only": 9,
+        "n_reports_with_wind": 502,
+        "n_air_T_out_of_range": 0,
+        "n_pmsl_out_of_range": 0,
+        "tiwm_value_counts": {
+          "8.0": 387,
+          "12.0": 291,
+          "nan": 26,
+          "4.0": 2
+        },
+        "wind_effective_rate_if_tiwm_8_or_12": 0.9561752988047809,
+        "hsaws_present": 0,
+        "wind_policy": "masked",
+        "wind_tokens_kept": false,
+        "n_tokens": 581,
+        "n_tokens_with_T": 552,
+        "n_tokens_with_MSLP": 387,
+        "n_tokens_with_uv": 0,
+        "age_h_p50_p95": [
+          2.0,
+          3.0
+        ],
+        "latency_min_p50_p95": [
+          30.0,
+          44.0
+        ],
+        "lat_p5_p50_p95": [
+          -5.0,
+          49.9,
+          60.8
+        ],
+        "platform_tokens_p50_p95_max": [
+          3,
+          4,
+          16
+        ]
+      }
+    },
+    {
+      "valid": "2020-12-15T00:00:00",
+      "status": "ok",
+      "n_raw": 28613,
+      "n_tokens": 584,
+      "n_platforms": 220,
+      "bytes": 63901,
+      "sha256": "c8d27a2295421a4626a79f4c1c964ac3dadd2bd889b4026acd372280c1b8aa78",
+      "funnel": {
+        "source": "drifter",
+        "valid": "2020-12-15T00:00:00",
+        "params": {
+          "wind_policy": "masked",
+          "classes": [
+            "drifting_buoy"
+          ],
+          "qm_max": 2,
+          "t_range_K": [
+            230.0,
+            330.0
+          ],
+          "pmsl_range_Pa": [
+            88000.0,
+            108000.0
+          ],
+          "dedup": "platform, minute; earliest receipt",
+          "stream": "sfcshp",
+          "wind_note": "TIWM values 8/12 undocumented (WMO 0-02-002 defines bits 1-3 only); anemometer height and platform-motion correction unknown -> masked by default"
+        },
+        "status": "ok",
+        "n_raw": 28613,
+        "files": [
+          "gdas.20201215.t00z.sfcshp.bufr_d.nr"
+        ],
+        "n_without_position": 15493,
+        "n_by_class_before_time": {
+          "ndbc_fixed_buoy": 5483,
+          "us_marine_fixed_station": 5241,
+          "drifting_buoy": 2131,
+          "masked_ship_or_platform": 216,
+          "other_marine": 30,
+          "ship": 19
+        },
+        "n_excluded_other_classes": 10989,
+        "n_future_after_t": 718,
+        "n_outside_window_before": 0,
+        "n_receipt_missing": 0,
+        "n_strict_receipt_le_t30": 1185,
+        "n_rejected_qmat": 0,
+        "n_rejected_qmwn": 0,
+        "n_rejected_qmpr": 0,
+        "n_after_dedup": 716,
+        "n_platforms": 220,
+        "n_reports_with_air_T": 554,
+        "n_reports_with_SST": 297,
+        "n_reports_with_PMSL": 408,
+        "n_reports_with_station_PRES_only": 6,
+        "n_reports_with_wind": 514,
+        "n_air_T_out_of_range": 0,
+        "n_pmsl_out_of_range": 0,
+        "tiwm_value_counts": {
+          "8.0": 399,
+          "12.0": 291,
+          "nan": 23,
+          "4.0": 3
+        },
+        "wind_effective_rate_if_tiwm_8_or_12": 0.9552529182879378,
+        "hsaws_present": 0,
+        "wind_policy": "masked",
+        "wind_tokens_kept": false,
+        "n_tokens": 584,
+        "n_tokens_with_T": 554,
+        "n_tokens_with_MSLP": 408,
+        "n_tokens_with_uv": 0,
+        "age_h_p50_p95": [
+          2.0,
+          3.0
+        ],
+        "latency_min_p50_p95": [
+          30.0,
+          40.0
+        ],
+        "lat_p5_p50_p95": [
+          -7.5,
+          49.9,
+          60.8
+        ],
+        "platform_tokens_p50_p95_max": [
+          3,
+          4,
+          9
+        ]
+      }
+    },
+    {
+      "valid": "2020-12-25T06:00:00",
+      "status": "ok",
+      "n_raw": 28841,
+      "n_tokens": 535,
+      "n_platforms": 213,
+      "bytes": 58845,
+      "sha256": "a68db3a4f40e7163cdabdf78f5a851a4cef2a550c8e82d23088f67baa4329fc1",
+      "funnel": {
+        "source": "drifter",
+        "valid": "2020-12-25T06:00:00",
+        "params": {
+          "wind_policy": "masked",
+          "classes": [
+            "drifting_buoy"
+          ],
+          "qm_max": 2,
+          "t_range_K": [
+            230.0,
+            330.0
+          ],
+          "pmsl_range_Pa": [
+            88000.0,
+            108000.0
+          ],
+          "dedup": "platform, minute; earliest receipt",
+          "stream": "sfcshp",
+          "wind_note": "TIWM values 8/12 undocumented (WMO 0-02-002 defines bits 1-3 only); anemometer height and platform-motion correction unknown -> masked by default"
+        },
+        "status": "ok",
+        "n_raw": 28841,
+        "files": [
+          "gdas.20201225.t06z.sfcshp.bufr_d.nr"
+        ],
+        "n_without_position": 15313,
+        "n_by_class_before_time": {
+          "us_marine_fixed_station": 5663,
+          "ndbc_fixed_buoy": 5538,
+          "drifting_buoy": 2083,
+          "masked_ship_or_platform": 198,
+          "other_marine": 30,
+          "ship": 16
+        },
+        "n_excluded_other_classes": 11445,
+        "n_future_after_t": 702,
+        "n_outside_window_before": 0,
+        "n_receipt_missing": 0,
+        "n_strict_receipt_le_t30": 1076,
+        "n_rejected_qmat": 0,
+        "n_rejected_qmwn": 0,
+        "n_rejected_qmpr": 0,
+        "n_after_dedup": 656,
+        "n_platforms": 213,
+        "n_reports_with_air_T": 503,
+        "n_reports_with_SST": 253,
+        "n_reports_with_PMSL": 379,
+        "n_reports_with_station_PRES_only": 6,
+        "n_reports_with_wind": 460,
+        "n_air_T_out_of_range": 0,
+        "n_pmsl_out_of_range": 0,
+        "tiwm_value_counts": {
+          "8.0": 334,
+          "12.0": 291,
+          "nan": 28,
+          "4.0": 3
+        },
+        "wind_effective_rate_if_tiwm_8_or_12": 0.9478260869565217,
+        "hsaws_present": 0,
+        "wind_policy": "masked",
+        "wind_tokens_kept": false,
+        "n_tokens": 535,
+        "n_tokens_with_T": 503,
+        "n_tokens_with_MSLP": 379,
+        "n_tokens_with_uv": 0,
+        "age_h_p50_p95": [
+          2.0,
+          3.0
+        ],
+        "latency_min_p50_p95": [
+          31.0,
+          41.3
+        ],
+        "lat_p5_p50_p95": [
+          -5.0,
+          51.2,
+          60.8
+        ],
+        "platform_tokens_p50_p95_max": [
+          3,
+          4,
+          14
+        ]
+      }
+    },
+    {
+      "valid": "2021-01-15T00:00:00",
+      "status": "ok",
+      "n_raw": 57430,
+      "n_tokens": 528,
+      "n_platforms": 212,
+      "bytes": 58141,
+      "sha256": "ae1cfcb8383299c90554656252659159e19f951116ce00015461ba3d9967d8c7",
+      "funnel": {
+        "source": "drifter",
+        "valid": "2021-01-15T00:00:00",
+        "params": {
+          "wind_policy": "masked",
+          "classes": [
+            "drifting_buoy"
+          ],
+          "qm_max": 2,
+          "t_range_K": [
+            230.0,
+            330.0
+          ],
+          "pmsl_range_Pa": [
+            88000.0,
+            108000.0
+          ],
+          "dedup": "platform, minute; earliest receipt",
+          "stream": "sfcshp",
+          "wind_note": "TIWM values 8/12 undocumented (WMO 0-02-002 defines bits 1-3 only); anemometer height and platform-motion correction unknown -> masked by default"
+        },
+        "status": "ok",
+        "n_raw": 57430,
+        "files": [
+          "gdas.20210115.t00z.sfcshp.bufr_d.nr"
+        ],
+        "n_without_position": 30088,
+        "n_by_class_before_time": {
+          "us_marine_fixed_station": 11342,
+          "ndbc_fixed_buoy": 11222,
+          "drifting_buoy": 4286,
+          "masked_ship_or_platform": 410,
+          "other_marine": 48,
+          "ship": 34
+        },
+        "n_excluded_other_classes": 23056,
+        "n_future_after_t": 1420,
+        "n_outside_window_before": 0,
+        "n_receipt_missing": 0,
+        "n_strict_receipt_le_t30": 2148,
+        "n_rejected_qmat": 0,
+        "n_rejected_qmwn": 0,
+        "n_rejected_qmpr": 0,
+        "n_after_dedup": 646,
+        "n_platforms": 212,
+        "n_reports_with_air_T": 493,
+        "n_reports_with_SST": 234,
+        "n_reports_with_PMSL": 392,
+        "n_reports_with_station_PRES_only": 6,
+        "n_reports_with_wind": 440,
+        "n_air_T_out_of_range": 0,
+        "n_pmsl_out_of_range": 0,
+        "tiwm_value_counts": {
+          "8.0": 332,
+          "12.0": 292,
+          "nan": 20,
+          "4.0": 2
+        },
+        "wind_effective_rate_if_tiwm_8_or_12": 0.9590909090909091,
+        "hsaws_present": 0,
+        "wind_policy": "masked",
+        "wind_tokens_kept": false,
+        "n_tokens": 528,
+        "n_tokens_with_T": 493,
+        "n_tokens_with_MSLP": 392,
+        "n_tokens_with_uv": 0,
+        "age_h_p50_p95": [
+          2.0,
+          3.0
+        ],
+        "latency_min_p50_p95": [
+          32.0,
+          58.0
+        ],
+        "lat_p5_p50_p95": [
+          -5.0,
+          52.5,
+          60.8
+        ],
+        "platform_tokens_p50_p95_max": [
+          3,
+          4,
+          10
+        ]
+      }
+    }
+  ]
+}

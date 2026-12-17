@@ -1,0 +1,21 @@
+{
+ "note": "ad_full trial 256 steps, same config/data/seed; GPU kernels are not run-to-run deterministic (H6 recipe does not enable deterministic algorithms); step-1 train loss bitwise identical in all runs",
+ "uninterrupted_run1_vs_rerun_max_abs_w": 4.4852495193481445e-06,
+ "uninterrupted_run1_vs_run3_max_abs_w": 4.403293132781982e-06,
+ "resumed_vs_uninterrupted_run1_max_abs_w": 1.1175870895385742e-06,
+ "resumed_run2_vs_uninterrupted_run3_max_abs_w": 2.5406479835510254e-06,
+ "validation_scores": {
+  "run1": 0.8699232358228812,
+  "rerun": 0.8699232362173543,
+  "resumed_run1": 0.8699232358749228,
+  "run3": 0.8699232363845296,
+  "resumed_run2": 0.8699232359124364
+ },
+ "first_logged_train_loss": [
+  0.9679767489433289,
+  0.9679767489433289,
+  0.9679767489433289,
+  0.9679767489433289,
+  0.9679767489433289
+ ]
+}
