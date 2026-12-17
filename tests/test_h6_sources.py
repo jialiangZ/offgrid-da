@@ -276,3 +276,95 @@ def test_real_cycle_forward_backward_gpu():
     model.load_base_state_dict(ck["model"], strict=True)
     with torch.inference_mode():
         assert torch.equal(hlib.forward(model, x, obs, hist, sources, {"aircraft": "off", "drifter": "off"}), h6(x, obs, hist)["analysis"])
+
+
+def test_archive_missing_and_decode_failed_load_as_flagged_empty_blocks(monkeypatch):
+    """Loading path for the two non-ok cache statuses: ``archive_missing`` / ``decode_failed`` cycles come back as EMPTY source blocks
+    with a warning flag (counted separately from real emptiness); with ``strict_sources`` they raise.  Uses a fake cache signature so
+    the real caches are never touched."""
+    import sys, shutil
+    sys.path[:0] = [str(ROOT / "scripts"), str(ROOT / "src")]
+    import h6_sources_lib as hlib, obs_time_lib as olib
+    if not (C.BACKGROUNDS / "background_20210115T00.npz").exists() or not olib.CACHE_SIG:
+        pytest.skip("base data required")
+    fake = {"aircraft": "f" * 64, "drifter": "e" * 64}
+    dirs = {s: C.CACHE_ROOT / s / fake[s] for s in C.SOURCES}
+    for s in C.SOURCES:
+        dirs[s].mkdir(parents=True, exist_ok=True)
+    monkeypatch.setattr(hlib, "cache_signatures", lambda: dict(fake))
+    try:
+        for s, status in (("aircraft", "archive_missing"), ("drifter", "decode_failed")):
+            block = C.empty_token_block(s)
+            torch.save({**block, "valid_time": PILOT, "source": s, "signature": fake[s], "funnel": {"status": status, "n_raw": 0}, "layout": C.LAYOUTS[s],
+                        "numeric_dims": C.NUMERIC_DIMS[s], "wind_mask_dims": C.WIND_MASK_DIMS[s]}, dirs[s] / "20210115T00.pt")
+        hlib.SourceExpData.sources = {"aircraft": "full", "drifter": "full"}; hlib.SourceExpData.strict_sources = False
+        ds = hlib.SourceExpData(ROOT, "val")
+        idx = [i for i in range(len(ds)) if pd.Timestamp(ds.valid_time(i)) == PILOT][0]
+        smp = ds[idx]
+        assert smp["src_aircraft_archive_missing"] is True and smp["src_drifter_archive_missing"] is True
+        assert smp["src_aircraft_n"] == 0 and smp["src_drifter_n"] == 0 and smp["src_aircraft_features"].shape == (0, 18) and smp["src_drifter_features"].shape == (0, 16)
+        assert smp["src_aircraft_status"] == "archive_missing" and smp["src_drifter_status"] == "decode_failed"
+        batch = hlib.collate([smp])
+        assert batch["src_archive_missing"].tolist() == [[True, True]] and batch["src_counts"].tolist() == [[0, 0]] and not batch["src_aircraft_mask"].any()
+        # real emptiness (status ok, 0 tokens) is NOT flagged
+        torch.save({**C.empty_token_block("aircraft"), "signature": fake["aircraft"], "funnel": {"status": "ok", "n_raw": 5}}, dirs["aircraft"] / "20210115T00.pt")
+        smp2 = ds[idx]
+        assert smp2.get("src_aircraft_archive_missing", False) is False and smp2["src_aircraft_n"] == 0 and smp2["src_drifter_archive_missing"] is True
+        # strict mode refuses to continue on archive gaps (per-instance flag, copied from the class attribute at construction)
+        ds.strict_sources = True
+        with pytest.raises(RuntimeError, match="decode_failed"):
+            ds[idx]
+        # a missing cache file is a pipeline error, not data
+        ds.strict_sources = False
+        (dirs["drifter"] / "20210115T00.pt").unlink()
+        with pytest.raises(FileNotFoundError):
+            ds[idx]
+    finally:
+        hlib.SourceExpData.strict_sources = False
+        for s in C.SOURCES:
+            shutil.rmtree(dirs[s], ignore_errors=True)
+
+
+def test_non_finite_tokens_are_masked_not_propagated():
+    """A token with NaN/Inf features or location is treated as invalid (no NaN in the analysis, contributes nothing) — the model-level
+    guard behind the cache-level 'no NaN' invariant."""
+    br = {"aircraft": {"in_features": 18, "numeric_dims": (12, 13, 14, 15, 16, 17), "wind_mask_dims": (12, 13)}, "drifter": {"in_features": 16, "numeric_dims": (8, 9, 10, 11, 12, 13, 14, 15), "wind_mask_dims": (8, 9, 14, 15)}}
+    new = _tiny_model(br).eval(); bg, obs, hist, src = _fake_batch()
+    full = {"aircraft": "full", "drifter": "full"}
+    bad = {**src, "aircraft": {**src["aircraft"], "features": src["aircraft"]["features"].clone(), "locations": src["aircraft"]["locations"].clone()}}
+    bad["aircraft"]["features"][0, 1, 12] = float("nan"); bad["aircraft"]["locations"][0, 2, 1] = float("inf")       # valid tokens 0, 1, 2 (3 is masked)
+    with torch.inference_mode():
+        out_bad = new(bg, obs, hist, sources=bad, source_modes=full)["analysis"]
+        assert torch.isfinite(out_bad).all()
+        r = new(bg, obs, hist, sources=bad, source_modes=full); assert r["source_aircraft_tokens"] == 2                       # NaN-feature token dropped at encode; the Inf-location token is dropped inside the attention (below)
+        dropped = {**src, "aircraft": {**src["aircraft"], "mask": torch.tensor([[True, False, False, False]])}}
+        assert torch.equal(new(bg, obs, hist, sources=dropped, source_modes=full)["analysis"], out_bad)                      # non-finite token == masked-out token
+        sb = new.source_branches["aircraft"]; f = torch.randn(1, 3, 18); f[0, 1] = float("nan"); m = torch.ones(1, 3, dtype=torch.bool)
+        enc, em = sb.encode(f, m, "full"); assert em.tolist() == [[True, False, True]] and (enc[~em] == 0).all() and torch.isfinite(enc).all()
+
+
+@pytest.mark.skipif(not torch.cuda.is_available() or not (C.BACKGROUNDS / "background_20210115T00.npz").exists(), reason="CUDA / data required")
+@pytest.mark.parametrize("seed", [42, 43])
+def test_real_h6_checkpoints_reproduce_bitwise_gpu(seed):
+    """Both H6 seeds: best.pt strict-loads into the base of the extended model and the all-off output is bitwise the H6 output."""
+    import sys
+    sys.path[:0] = [str(ROOT / "scripts"), str(ROOT / "src")]
+    import h6_sources_lib as hlib, obs_time_lib as olib
+    ck_path = ROOT / f"outputs/obs_time_pilot/runs/h6/seed{seed}/best.pt"
+    man = next((C.CACHE_ROOT / "aircraft").glob("*/manifest.json"), None)
+    if man is None or not ck_path.exists():
+        pytest.skip("source cache or H6 checkpoint missing")
+    hlib.SourceExpData.sources = {"aircraft": "full", "drifter": "full"}
+    val = hlib.SourceExpData(ROOT, "val")
+    idx = [i for i in range(len(val)) if pd.Timestamp(val.valid_time(i)) == PILOT][0]
+    batch = hlib.collate([val[idx]])
+    cfg = hlib.build_config("ad_full", seed); model = hlib.make_model(cfg, seed).cuda().eval()
+    ck = torch.load(ck_path, map_location="cpu", weights_only=False)
+    h6 = olib.make_model("h6", seed).cuda(); h6.load_state_dict(ck["model"], strict=True); h6.eval()
+    info = model.load_base_state_dict(ck["model"], strict=True); assert info["loaded_base_keys"] == 80 and info["missing_new_module_keys"] == 24
+    x, obs, hist, y, sources = hlib.pack(batch, "cuda:0")
+    with torch.inference_mode():
+        h6_out = h6(x, obs, hist)["analysis"]
+        ext = model(x, obs, hist, sources=sources, source_modes={"aircraft": "off", "drifter": "off"})["analysis"]
+        assert torch.equal(ext, h6_out) and torch.equal(ext, model(x, obs, hist)["analysis"])
+        assert int(sources["aircraft"]["mask"].sum()) > 0 and int(sources["drifter"]["mask"].sum()) > 0
