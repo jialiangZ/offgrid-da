@@ -1,0 +1,4105 @@
+{
+  "generated": "2026-12-18T15:49:23",
+  "git_head": "882ebf13d10603cdbe297e5a02ce58a868153949",
+  "seed": 20261218,
+  "n": 256,
+  "samples": [
+    {
+      "valid": "2018-01-01T00:00:00",
+      "sample_id": "v1:20180101T00",
+      "split": "train",
+      "sha256": "2717e23fedf08edce42403b6633e155a0599c340975e876beb5c08d41833067d",
+      "n": {
+        "metar": 17291,
+        "aircraft": 149534,
+        "drifter": 4549
+      },
+      "status": {
+        "metar": "ok",
+        "aircraft": "ok",
+        "drifter": "ok"
+      }
+    },
+    {
+      "valid": "2018-01-06T12:00:00",
+      "sample_id": "v1:20180106T12",
+      "split": "train",
+      "sha256": "c3c45be5e117d8f6fa11b09ebe73119008387218db4e3c9c2e44c1c530c7963b",
+      "n": {
+        "metar": 17619,
+        "aircraft": 38190,
+        "drifter": 4598
+      },
+      "status": {
+        "metar": "ok",
+        "aircraft": "ok",
+        "drifter": "ok"
+      }
+    },
+    {
+      "valid": "2018-01-07T18:00:00",
+      "sample_id": "v1:20180107T18",
+      "split": "train",
+      "sha256": "c77b57dfef7479075b8edbf3dacbc7ee41aba41ca880f772e52b3e8295a94525",
+      "n": {
+        "metar": 17746,
+        "aircraft": 129521,
+        "drifter": 4754
+      },
+      "status": {
+        "metar": "ok",
+        "aircraft": "ok",
+        "drifter": "ok"
+      }
+    },
+    {
+      "valid": "2018-01-24T06:00:00",
+      "sample_id": "v1:20180124T06",
+      "split": "train",
+      "sha256": "92c67f28bf73726b46357c529eea98a2726fd5ad6f1af53a23534dc2855c5350",
+      "n": {
+        "metar": 17367,
+        "aircraft": 137678,
+        "drifter": 4592
+      },
+      "status": {
+        "metar": "ok",
+        "aircraft": "ok",
+        "drifter": "ok"
+      }
+    },
+    {
+      "valid": "2018-01-27T00:00:00",
+      "sample_id": "v1:20180127T00",
+      "split": "train",
+      "sha256": "99beafc558ea334b5ae151493aea9ae0da6623cad4301a78ea91154b104eb36b",
+      "n": {
+        "metar": 17704,
+        "aircraft": 159475,
+        "drifter": 4602
+      },
+      "status": {
+        "metar": "ok",
+        "aircraft": "ok",
+        "drifter": "ok"
+      }
+    },
+    {
+      "valid": "2018-02-03T18:00:00",
+      "sample_id": "v1:20180203T18",
+      "split": "train",
+      "sha256": "ba555796f95bc7ccdec80861e0132fb0706d984837d8e108044b8768e8b3b19e",
+      "n": {
+        "metar": 17792,
+        "aircraft": 126234,
+        "drifter": 4548
+      },
+      "status": {
+        "metar": "ok",
+        "aircraft": "ok",
+        "drifter": "ok"
+      }
+    },
+    {
+      "valid": "2018-02-06T00:00:00",
+      "sample_id": "v1:20180206T00",
+      "split": "train",
+      "sha256": "8b99ad678c28d691e4413d79e43ed22a13d0ee33fdd27d2ab15fa1b99634ffaf",
+      "n": {
+        "metar": 17743,
+        "aircraft": 154292,
+        "drifter": 4462
+      },
+      "status": {
+        "metar": "ok",
+        "aircraft": "ok",
+        "drifter": "ok"
+      }
+    },
+    {
+      "valid": "2018-02-07T12:00:00",
+      "sample_id": "v1:20180207T12",
+      "split": "train",
+      "sha256": "24db9a03912068270c56a6a6c9ba4908cf69c103d1f76de244c894ffb4b73c52",
+      "n": {
+        "metar": 17844,
+        "aircraft": 42540,
+        "drifter": 4397
+      },
+      "status": {
+        "metar": "ok",
+        "aircraft": "ok",
+        "drifter": "ok"
+      }
+    },
+    {
+      "valid": "2018-02-21T00:00:00",
+      "sample_id": "v1:20180221T00",
+      "split": "train",
+      "sha256": "defd543a336906e0667b268881967b1d8da40f01518c2968cc4f4ab337992ba0",
+      "n": {
+        "metar": 0,
+        "aircraft": 157720,
+        "drifter": 4412
+      },
+      "status": {
+        "metar": "ok",
+        "aircraft": "ok",
+        "drifter": "ok"
+      }
+    },
+    {
+      "valid": "2018-02-23T06:00:00",
+      "sample_id": "v1:20180223T06",
+      "split": "train",
+      "sha256": "e78fb81f9c67a4c896b978570995d3d7fe571cb2b287abcba466c59df484084a",
+      "n": {
+        "metar": 17289,
+        "aircraft": 149176,
+        "drifter": 4721
+      },
+      "status": {
+        "metar": "ok",
+        "aircraft": "ok",
+        "drifter": "ok"
+      }
+    },
+    {
+      "valid": "2018-03-09T06:00:00",
+      "sample_id": "v1:20180309T06",
+      "split": "train",
+      "sha256": "bdfec79b1e277c4bd14553359b2e8d684e82c46df58814ca109ec44601d1a11f",
+      "n": {
+        "metar": 17446,
+        "aircraft": 155801,
+        "drifter": 4601
+      },
+      "status": {
+        "metar": "ok",
+        "aircraft": "ok",
+        "drifter": "ok"
+      }
+    },
+    {
+      "valid": "2018-03-10T00:00:00",
+      "sample_id": "v1:20180310T00",
+      "split": "train",
+      "sha256": "7f17bd884ac629f903229da8a6e5990981465d62f527888f1e890357fd78adc4",
+      "n": {
+        "metar": 17665,
+        "aircraft": 161153,
+        "drifter": 4642
+      },
+      "status": {
+        "metar": "ok",
+        "aircraft": "ok",
+        "drifter": "ok"
+      }
+    },
+    {
+      "valid": "2018-03-15T18:00:00",
+      "sample_id": "v1:20180315T18",
+      "split": "train",
+      "sha256": "0dfa30b1d9b7615a586d3632bb82e9bd7f1c4228c6b0c5ad6e1df697dd6c4595",
+      "n": {
+        "metar": 18056,
+        "aircraft": 159991,
+        "drifter": 4636
+      },
+      "status": {
+        "metar": "ok",
+        "aircraft": "ok",
+        "drifter": "ok"
+      }
+    },
+    {
+      "valid": "2018-03-29T12:00:00",
+      "sample_id": "v1:20180329T12",
+      "split": "train",
+      "sha256": "528022b979cd0fe264a0e765057752348317d5a003716546b5718808654f2782",
+      "n": {
+        "metar": 17893,
+        "aircraft": 67185,
+        "drifter": 4613
+      },
+      "status": {
+        "metar": "ok",
+        "aircraft": "ok",
+        "drifter": "ok"
+      }
+    },
+    {
+      "valid": "2018-04-07T18:00:00",
+      "sample_id": "v1:20180407T18",
+      "split": "train",
+      "sha256": "8934563c7508e98c96ab58fa5c11f6fd9cc1bb33d4c4b1eedb63ec600f720680",
+      "n": {
+        "metar": 17740,
+        "aircraft": 152081,
+        "drifter": 3269
+      },
+      "status": {
+        "metar": "ok",
+        "aircraft": "ok",
+        "drifter": "ok"
+      }
+    },
+    {
+      "valid": "2018-04-15T00:00:00",
+      "sample_id": "v1:20180415T00",
+      "split": "train",
+      "sha256": "bdf21641282606be73fb372e14da1f8cc3ce56bbe67a28c9c81b2a07f95789b4",
+      "n": {
+        "metar": 17487,
+        "aircraft": 150576,
+        "drifter": 4861
+      },
+      "status": {
+        "metar": "ok",
+        "aircraft": "ok",
+        "drifter": "ok"
+      }
+    },
+    {
+      "valid": "2018-04-20T12:00:00",
+      "sample_id": "v1:20180420T12",
+      "split": "train",
+      "sha256": "4168b5624eaa6ebe27415131e6bf2dc12c3ed062a70471335e43cad8ad3b8d9f",
+      "n": {
+        "metar": 18015,
+        "aircraft": 64362,
+        "drifter": 4724
+      },
+      "status": {
+        "metar": "ok",
+        "aircraft": "ok",
+        "drifter": "ok"
+      }
+    },
+    {
+      "valid": "2018-04-25T06:00:00",
+      "sample_id": "v1:20180425T06",
+      "split": "train",
+      "sha256": "2727ba24f434ec13d6408c529b005b60be5f9f686283b1ae136ea6fb844b94df",
+      "n": {
+        "metar": 17422,
+        "aircraft": 139200,
+        "drifter": 4930
+      },
+      "status": {
+        "metar": "ok",
+        "aircraft": "ok",
+        "drifter": "ok"
+      }
+    },
+    {
+      "valid": "2018-05-09T12:00:00",
+      "sample_id": "v1:20180509T12",
+      "split": "train",
+      "sha256": "4fb67ca585e712df7c493491886dbf496a692fe01d02897cdc30647a95425b11",
+      "n": {
+        "metar": 18076,
+        "aircraft": 62753,
+        "drifter": 5006
+      },
+      "status": {
+        "metar": "ok",
+        "aircraft": "ok",
+        "drifter": "ok"
+      }
+    },
+    {
+      "valid": "2018-05-21T18:00:00",
+      "sample_id": "v1:20180521T18",
+      "split": "train",
+      "sha256": "a6a7bfa84136bd034a7f750df70942f6e1b1694b32cadcb6a9737da74032a3ac",
+      "n": {
+        "metar": 17974,
+        "aircraft": 148828,
+        "drifter": 5576
+      },
+      "status": {
+        "metar": "ok",
+        "aircraft": "ok",
+        "drifter": "ok"
+      }
+    },
+    {
+      "valid": "2018-05-30T00:00:00",
+      "sample_id": "v1:20180530T00",
+      "split": "train",
+      "sha256": "aae2f1cea30b599183cee0d436412117ba853974dc735f162ebc540288680ac6",
+      "n": {
+        "metar": 17671,
+        "aircraft": 161367,
+        "drifter": 5723
+      },
+      "status": {
+        "metar": "ok",
+        "aircraft": "ok",
+        "drifter": "ok"
+      }
+    },
+    {
+      "valid": "2018-05-31T06:00:00",
+      "sample_id": "v1:20180531T06",
+      "split": "train",
+      "sha256": "d0b6ea0049f91b0e1e337070f0347857ca714ae911cf08387c228b61429e19b0",
+      "n": {
+        "metar": 17369,
+        "aircraft": 150061,
+        "drifter": 5822
+      },
+      "status": {
+        "metar": "ok",
+        "aircraft": "ok",
+        "drifter": "ok"
+      }
+    },
+    {
+      "valid": "2018-06-02T06:00:00",
+      "sample_id": "v1:20180602T06",
+      "split": "train",
+      "sha256": "1a39c1fb5a125574693318222a659d5cb5ecf72b1f5a94bf529ce383f0910556",
+      "n": {
+        "metar": 17191,
+        "aircraft": 133280,
+        "drifter": 5601
+      },
+      "status": {
+        "metar": "ok",
+        "aircraft": "ok",
+        "drifter": "ok"
+      }
+    },
+    {
+      "valid": "2018-06-11T00:00:00",
+      "sample_id": "v1:20180611T00",
+      "split": "train",
+      "sha256": "f4328decbf98d731d7a3f81da10316bae69f3016e2d48d706284fd2e79371f30",
+      "n": {
+        "metar": 17410,
+        "aircraft": 160580,
+        "drifter": 5505
+      },
+      "status": {
+        "metar": "ok",
+        "aircraft": "ok",
+        "drifter": "ok"
+      }
+    },
+    {
+      "valid": "2018-06-17T12:00:00",
+      "sample_id": "v1:20180617T12",
+      "split": "train",
+      "sha256": "b27a07a6ab166435fba8ee458f7b5069f1ecf425858805b2738510bfa5f7baf5",
+      "n": {
+        "metar": 17513,
+        "aircraft": 40871,
+        "drifter": 5490
+      },
+      "status": {
+        "metar": "ok",
+        "aircraft": "ok",
+        "drifter": "ok"
+      }
+    },
+    {
+      "valid": "2018-06-26T18:00:00",
+      "sample_id": "v1:20180626T18",
+      "split": "train",
+      "sha256": "9f83319b92079c79755927f4147a968a7fb27c165067c20846116f9376d30d1f",
+      "n": {
+        "metar": 18006,
+        "aircraft": 167972,
+        "drifter": 5571
+      },
+      "status": {
+        "metar": "ok",
+        "aircraft": "ok",
+        "drifter": "ok"
+      }
+    },
+    {
+      "valid": "2018-07-07T06:00:00",
+      "sample_id": "v1:20180707T06",
+      "split": "train",
+      "sha256": "2e4d493bf202b2211c6e7dfd03dd13e54b9c3f5e0ced8c36a0fac37f1e2ecb27",
+      "n": {
+        "metar": 17241,
+        "aircraft": 145990,
+        "drifter": 5521
+      },
+      "status": {
+        "metar": "ok",
+        "aircraft": "ok",
+        "drifter": "ok"
+      }
+    },
+    {
+      "valid": "2018-07-07T12:00:00",
+      "sample_id": "v1:20180707T12",
+      "split": "train",
+      "sha256": "bc3e82241ceb6fdfe8c236c849d86209579ec8e168c5c95f988901843d45c729",
+      "n": {
+        "metar": 17658,
+        "aircraft": 58150,
+        "drifter": 5397
+      },
+      "status": {
+        "metar": "ok",
+        "aircraft": "ok",
+        "drifter": "ok"
+      }
+    },
+    {
+      "valid": "2018-07-17T18:00:00",
+      "sample_id": "v1:20180717T18",
+      "split": "train",
+      "sha256": "ee849a0a59c1cb2c44518c99f164c00face2c8e7b000c07fe6535aab346aab53",
+      "n": {
+        "metar": 17905,
+        "aircraft": 166704,
+        "drifter": 5621
+      },
+      "status": {
+        "metar": "ok",
+        "aircraft": "ok",
+        "drifter": "ok"
+      }
+    },
+    {
+      "valid": "2018-07-18T00:00:00",
+      "sample_id": "v1:20180718T00",
+      "split": "train",
+      "sha256": "a1b350ff579db8a82c47f6577a2570e48052bf411e88d6d983d820bff937def7",
+      "n": {
+        "metar": 17553,
+        "aircraft": 145877,
+        "drifter": 5640
+      },
+      "status": {
+        "metar": "ok",
+        "aircraft": "ok",
+        "drifter": "ok"
+      }
+    },
+    {
+      "valid": "2018-08-02T06:00:00",
+      "sample_id": "v1:20180802T06",
+      "split": "train",
+      "sha256": "d6b8e9b10b1d09cd250b325cca93338a9e0e71f2f5392671c703044b95070c91",
+      "n": {
+        "metar": 17389,
+        "aircraft": 158784,
+        "drifter": 5631
+      },
+      "status": {
+        "metar": "ok",
+        "aircraft": "ok",
+        "drifter": "ok"
+      }
+    },
+    {
+      "valid": "2018-08-03T12:00:00",
+      "sample_id": "v1:20180803T12",
+      "split": "train",
+      "sha256": "21e337c518c3fc646308da6a341bdf95deda011bc642068fa9b539d51bac0ee0",
+      "n": {
+        "metar": 17973,
+        "aircraft": 76122,
+        "drifter": 5448
+      },
+      "status": {
+        "metar": "ok",
+        "aircraft": "ok",
+        "drifter": "ok"
+      }
+    },
+    {
+      "valid": "2018-08-19T00:00:00",
+      "sample_id": "v1:20180819T00",
+      "split": "train",
+      "sha256": "43769a37be12466ed2332103f7879e9edffe4e7d7e6cd21f25516061720b297a",
+      "n": {
+        "metar": 17369,
+        "aircraft": 153043,
+        "drifter": 5713
+      },
+      "status": {
+        "metar": "ok",
+        "aircraft": "ok",
+        "drifter": "ok"
+      }
+    },
+    {
+      "valid": "2018-08-21T12:00:00",
+      "sample_id": "v1:20180821T12",
+      "split": "train",
+      "sha256": "000fd542262d789216804f4d11e8e1eca42368c98b24075e1b436535f425f8cc",
+      "n": {
+        "metar": 0,
+        "aircraft": 49386,
+        "drifter": 5196
+      },
+      "status": {
+        "metar": "ok",
+        "aircraft": "ok",
+        "drifter": "ok"
+      }
+    },
+    {
+      "valid": "2018-08-26T18:00:00",
+      "sample_id": "v1:20180826T18",
+      "split": "train",
+      "sha256": "b2dabcca0de3f6901be64b23558386194678b48d7f72b5337ff8240b93adc1a5",
+      "n": {
+        "metar": 17692,
+        "aircraft": 148277,
+        "drifter": 5743
+      },
+      "status": {
+        "metar": "ok",
+        "aircraft": "ok",
+        "drifter": "ok"
+      }
+    },
+    {
+      "valid": "2018-09-02T06:00:00",
+      "sample_id": "v1:20180902T06",
+      "split": "train",
+      "sha256": "bfa684ddf961d9a5649c2fc437e127dcd5d0548da184ad7b5d40a5114c67d903",
+      "n": {
+        "metar": 17025,
+        "aircraft": 65385,
+        "drifter": 5478
+      },
+      "status": {
+        "metar": "ok",
+        "aircraft": "ok",
+        "drifter": "ok"
+      }
+    },
+    {
+      "valid": "2018-09-09T18:00:00",
+      "sample_id": "v1:20180909T18",
+      "split": "train",
+      "sha256": "0d44a937258cc1125eccaa68da7e851f5a0d07cc6c39b35afb7fe3cf14e19759",
+      "n": {
+        "metar": 17760,
+        "aircraft": 148387,
+        "drifter": 5653
+      },
+      "status": {
+        "metar": "ok",
+        "aircraft": "ok",
+        "drifter": "ok"
+      }
+    },
+    {
+      "valid": "2018-09-19T12:00:00",
+      "sample_id": "v1:20180919T12",
+      "split": "train",
+      "sha256": "81e2ef5a3e14ad1d81500ca50b0a24fbcf516cba72b690cc6ba9c85d3656c85e",
+      "n": {
+        "metar": 17747,
+        "aircraft": 58753,
+        "drifter": 5609
+      },
+      "status": {
+        "metar": "ok",
+        "aircraft": "ok",
+        "drifter": "ok"
+      }
+    },
+    {
+      "valid": "2018-09-27T00:00:00",
+      "sample_id": "v1:20180927T00",
+      "split": "train",
+      "sha256": "f6c9052ebe8e84064ca1868250b2c0745caacd49186d1629f42783a153425521",
+      "n": {
+        "metar": 17638,
+        "aircraft": 172515,
+        "drifter": 5730
+      },
+      "status": {
+        "metar": "ok",
+        "aircraft": "ok",
+        "drifter": "ok"
+      }
+    },
+    {
+      "valid": "2018-10-06T12:00:00",
+      "sample_id": "v1:20181006T12",
+      "split": "train",
+      "sha256": "7dec7e5ac2ad9ff1e312d6a6b961a7f16a2d3fc291fc35d81d9f7dbfddb02ad2",
+      "n": {
+        "metar": 17648,
+        "aircraft": 40588,
+        "drifter": 5435
+      },
+      "status": {
+        "metar": "ok",
+        "aircraft": "ok",
+        "drifter": "ok"
+      }
+    },
+    {
+      "valid": "2018-10-16T18:00:00",
+      "sample_id": "v1:20181016T18",
+      "split": "train",
+      "sha256": "22f38b2d575d8900b6a46746efee56b098d00bc7e85411a0a5d0c04ac55bbaba",
+      "n": {
+        "metar": 18012,
+        "aircraft": 173132,
+        "drifter": 5358
+      },
+      "status": {
+        "metar": "ok",
+        "aircraft": "ok",
+        "drifter": "ok"
+      }
+    },
+    {
+      "valid": "2018-10-18T00:00:00",
+      "sample_id": "v1:20181018T00",
+      "split": "train",
+      "sha256": "56ae90c3f8f3145184af9556ae510f4e511451b3b5f637a3f1e9e92ad9fdca0b",
+      "n": {
+        "metar": 17671,
+        "aircraft": 183177,
+        "drifter": 5305
+      },
+      "status": {
+        "metar": "ok",
+        "aircraft": "ok",
+        "drifter": "ok"
+      }
+    },
+    {
+      "valid": "2018-10-31T06:00:00",
+      "sample_id": "v1:20181031T06",
+      "split": "train",
+      "sha256": "f853e060b91b56b22c69f3161f1a4edfd97dda4f3b58dfaac106bb6742cc1572",
+      "n": {
+        "metar": 17282,
+        "aircraft": 133957,
+        "drifter": 5056
+      },
+      "status": {
+        "metar": "ok",
+        "aircraft": "ok",
+        "drifter": "ok"
+      }
+    },
+    {
+      "valid": "2018-11-03T06:00:00",
+      "sample_id": "v1:20181103T06",
+      "split": "train",
+      "sha256": "a71524863eb89d4a2cf70bb7415ac4cc6e02bbdda87c0d583169571f02a8763c",
+      "n": {
+        "metar": 17204,
+        "aircraft": 132809,
+        "drifter": 5069
+      },
+      "status": {
+        "metar": "ok",
+        "aircraft": "ok",
+        "drifter": "ok"
+      }
+    },
+    {
+      "valid": "2018-11-15T06:00:00",
+      "sample_id": "v1:20181115T06",
+      "split": "train",
+      "sha256": "7cee3ee47534299363e3f237af9d56d804a141666af23713561fe064cb04aa14",
+      "n": {
+        "metar": 0,
+        "aircraft": 166056,
+        "drifter": 4810
+      },
+      "status": {
+        "metar": "ok",
+        "aircraft": "ok",
+        "drifter": "ok"
+      }
+    },
+    {
+      "valid": "2018-11-15T18:00:00",
+      "sample_id": "v1:20181115T18",
+      "split": "train",
+      "sha256": "584674d92205366f809a8718bbbbe0210d220cfc22869b10830063b87a29a8f8",
+      "n": {
+        "metar": 17537,
+        "aircraft": 159215,
+        "drifter": 4670
+      },
+      "status": {
+        "metar": "ok",
+        "aircraft": "ok",
+        "drifter": "ok"
+      }
+    },
+    {
+      "valid": "2018-11-17T00:00:00",
+      "sample_id": "v1:20181117T00",
+      "split": "train",
+      "sha256": "ef7655660e8a72f4926852ca0d89eb13b727c42c62ee1ed0deebbfe9d524a82e",
+      "n": {
+        "metar": 17249,
+        "aircraft": 174675,
+        "drifter": 4577
+      },
+      "status": {
+        "metar": "ok",
+        "aircraft": "ok",
+        "drifter": "ok"
+      }
+    },
+    {
+      "valid": "2018-11-22T12:00:00",
+      "sample_id": "v1:20181122T12",
+      "split": "train",
+      "sha256": "c7a2fedadd942fb98a55eff8abbda1d0ce1cd78c780e6809a3f629ef8dc1b3a9",
+      "n": {
+        "metar": 17926,
+        "aircraft": 46821,
+        "drifter": 4640
+      },
+      "status": {
+        "metar": "ok",
+        "aircraft": "ok",
+        "drifter": "ok"
+      }
+    },
+    {
+      "valid": "2018-12-01T06:00:00",
+      "sample_id": "v1:20181201T06",
+      "split": "train",
+      "sha256": "1ddbc7cf89c63af3d8c6f9e2f71111edd8c7426ae34aaeb9213de41b02976b68",
+      "n": {
+        "metar": 17175,
+        "aircraft": 148157,
+        "drifter": 4408
+      },
+      "status": {
+        "metar": "ok",
+        "aircraft": "ok",
+        "drifter": "ok"
+      }
+    },
+    {
+      "valid": "2018-12-10T12:00:00",
+      "sample_id": "v1:20181210T12",
+      "split": "train",
+      "sha256": "e384bfd260084b4968ce2112e862d8a7ff3569c67acfc4440a4d77487df0be19",
+      "n": {
+        "metar": 17671,
+        "aircraft": 27454,
+        "drifter": 4409
+      },
+      "status": {
+        "metar": "ok",
+        "aircraft": "ok",
+        "drifter": "ok"
+      }
+    },
+    {
+      "valid": "2018-12-18T18:00:00",
+      "sample_id": "v1:20181218T18",
+      "split": "train",
+      "sha256": "b41eb1441b92bcb38b0c37cc28ea857ff4badddc9074fd935322f10cddcb86f5",
+      "n": {
+        "metar": 17953,
+        "aircraft": 168807,
+        "drifter": 4089
+      },
+      "status": {
+        "metar": "ok",
+        "aircraft": "ok",
+        "drifter": "ok"
+      }
+    },
+    {
+      "valid": "2018-12-31T00:00:00",
+      "sample_id": "v1:20181231T00",
+      "split": "train",
+      "sha256": "259db57045176dd50d5bc7c80ff73c155331a92cd97cd25f5eae95a1c8eae2e8",
+      "n": {
+        "metar": 17404,
+        "aircraft": 174051,
+        "drifter": 4001
+      },
+      "status": {
+        "metar": "ok",
+        "aircraft": "ok",
+        "drifter": "ok"
+      }
+    },
+    {
+      "valid": "2019-01-04T00:00:00",
+      "sample_id": "v1:20190104T00",
+      "split": "train",
+      "sha256": "b0f78990995a11481ac94cb4a269540e1721de87bcb8b668a58b1639bb98ce90",
+      "n": {
+        "metar": 17557,
+        "aircraft": 184051,
+        "drifter": 4095
+      },
+      "status": {
+        "metar": "ok",
+        "aircraft": "ok",
+        "drifter": "ok"
+      }
+    },
+    {
+      "valid": "2019-01-10T12:00:00",
+      "sample_id": "v1:20190110T12",
+      "split": "train",
+      "sha256": "2ab768496b333ca362d418915c34906382a7c544049add831c43579402f04d5b",
+      "n": {
+        "metar": 17791,
+        "aircraft": 48367,
+        "drifter": 4064
+      },
+      "status": {
+        "metar": "ok",
+        "aircraft": "ok",
+        "drifter": "ok"
+      }
+    },
+    {
+      "valid": "2019-01-23T18:00:00",
+      "sample_id": "v1:20190123T18",
+      "split": "train",
+      "sha256": "530a36cf86f1201ca2286f36e48ec82e4f0d5989bf9b5f7670a7e285b91909c4",
+      "n": {
+        "metar": 18079,
+        "aircraft": 154088,
+        "drifter": 4015
+      },
+      "status": {
+        "metar": "ok",
+        "aircraft": "ok",
+        "drifter": "ok"
+      }
+    },
+    {
+      "valid": "2019-01-25T06:00:00",
+      "sample_id": "v1:20190125T06",
+      "split": "train",
+      "sha256": "852371c6bdf5ee8186441382bd46b71ee0d3fc8a6a38fc95a7b4f344c999236d",
+      "n": {
+        "metar": 17408,
+        "aircraft": 162340,
+        "drifter": 4096
+      },
+      "status": {
+        "metar": "ok",
+        "aircraft": "ok",
+        "drifter": "ok"
+      }
+    },
+    {
+      "valid": "2019-02-03T00:00:00",
+      "sample_id": "v1:20190203T00",
+      "split": "train",
+      "sha256": "477885ab3e06c4656937823cf55e3b3c33b90e79317e7e101e5aa06e63a471d8",
+      "n": {
+        "metar": 17489,
+        "aircraft": 151916,
+        "drifter": 4048
+      },
+      "status": {
+        "metar": "ok",
+        "aircraft": "ok",
+        "drifter": "ok"
+      }
+    },
+    {
+      "valid": "2019-02-04T18:00:00",
+      "sample_id": "v1:20190204T18",
+      "split": "train",
+      "sha256": "57c334583202e224d6c3ac7acd8d2221c47bac72c741521b394bc328448a3592",
+      "n": {
+        "metar": 18091,
+        "aircraft": 137504,
+        "drifter": 3964
+      },
+      "status": {
+        "metar": "ok",
+        "aircraft": "ok",
+        "drifter": "ok"
+      }
+    },
+    {
+      "valid": "2019-02-09T12:00:00",
+      "sample_id": "v1:20190209T12",
+      "split": "train",
+      "sha256": "9892071e28f9d78601c54d418112eb8bbe9c595e8de20a8dbb9ecf5fb21a0efd",
+      "n": {
+        "metar": 17538,
+        "aircraft": 34256,
+        "drifter": 3898
+      },
+      "status": {
+        "metar": "ok",
+        "aircraft": "ok",
+        "drifter": "ok"
+      }
+    },
+    {
+      "valid": "2019-02-27T06:00:00",
+      "sample_id": "v1:20190227T06",
+      "split": "train",
+      "sha256": "7f9651ec50ebe82d69dd10d479c50583eae18a82448debd2a8eb101a9dc8a444",
+      "n": {
+        "metar": 17230,
+        "aircraft": 154190,
+        "drifter": 3952
+      },
+      "status": {
+        "metar": "ok",
+        "aircraft": "ok",
+        "drifter": "ok"
+      }
+    },
+    {
+      "valid": "2019-03-04T00:00:00",
+      "sample_id": "v1:20190304T00",
+      "split": "train",
+      "sha256": "608b918c3bf1bf4bca42dc5cdce8d701efa3c79288d7de64b1bcf4f1df07e6fc",
+      "n": {
+        "metar": 17523,
+        "aircraft": 161053,
+        "drifter": 4066
+      },
+      "status": {
+        "metar": "ok",
+        "aircraft": "ok",
+        "drifter": "ok"
+      }
+    },
+    {
+      "valid": "2019-03-19T06:00:00",
+      "sample_id": "v1:20190319T06",
+      "split": "train",
+      "sha256": "6b0895222d3863a6b930e6873a8fd535cd351b597676e168df3da44d5bcc1488",
+      "n": {
+        "metar": 17294,
+        "aircraft": 145761,
+        "drifter": 4172
+      },
+      "status": {
+        "metar": "ok",
+        "aircraft": "ok",
+        "drifter": "ok"
+      }
+    },
+    {
+      "valid": "2019-03-19T12:00:00",
+      "sample_id": "v1:20190319T12",
+      "split": "train",
+      "sha256": "2c446a3f2847f6eddf5ff763dfff5a100e13199d08d6356ada07504b4ba5e43d",
+      "n": {
+        "metar": 17937,
+        "aircraft": 64095,
+        "drifter": 4143
+      },
+      "status": {
+        "metar": "ok",
+        "aircraft": "ok",
+        "drifter": "ok"
+      }
+    },
+    {
+      "valid": "2019-03-29T18:00:00",
+      "sample_id": "v1:20190329T18",
+      "split": "train",
+      "sha256": "c7b10afe1c0c9dd9d16b4fae022a96788b7c3d924dcc590c0c033da0299d73a9",
+      "n": {
+        "metar": 18046,
+        "aircraft": 169859,
+        "drifter": 4113
+      },
+      "status": {
+        "metar": "ok",
+        "aircraft": "ok",
+        "drifter": "ok"
+      }
+    },
+    {
+      "valid": "2019-04-05T18:00:00",
+      "sample_id": "v1:20190405T18",
+      "split": "train",
+      "sha256": "79429a7437bc7d83fdb0fbbde307cc0c1f80b6ebb26492e0d5f195c8b2d10306",
+      "n": {
+        "metar": 18072,
+        "aircraft": 171639,
+        "drifter": 3928
+      },
+      "status": {
+        "metar": "ok",
+        "aircraft": "ok",
+        "drifter": "ok"
+      }
+    },
+    {
+      "valid": "2019-04-07T12:00:00",
+      "sample_id": "v1:20190407T12",
+      "split": "train",
+      "sha256": "159953cb362de449c6f459c317bd583502552c6b357a07a8a9d47ea34d322c1a",
+      "n": {
+        "metar": 17734,
+        "aircraft": 39930,
+        "drifter": 3903
+      },
+      "status": {
+        "metar": "ok",
+        "aircraft": "ok",
+        "drifter": "ok"
+      }
+    },
+    {
+      "valid": "2019-04-12T06:00:00",
+      "sample_id": "v1:20190412T06",
+      "split": "train",
+      "sha256": "c987c440d6bf55fba74cbb899228d4d6fd2046545fcdc46a44fe588f50bb4fe0",
+      "n": {
+        "metar": 17540,
+        "aircraft": 154579,
+        "drifter": 4083
+      },
+      "status": {
+        "metar": "ok",
+        "aircraft": "ok",
+        "drifter": "ok"
+      }
+    },
+    {
+      "valid": "2019-04-19T00:00:00",
+      "sample_id": "v1:20190419T00",
+      "split": "train",
+      "sha256": "8ebd3ef99d5dbcdcdc3a784ab277e7a0d8b3de258d98650cc867fc515cac8cc8",
+      "n": {
+        "metar": 17721,
+        "aircraft": 189114,
+        "drifter": 4124
+      },
+      "status": {
+        "metar": "ok",
+        "aircraft": "ok",
+        "drifter": "ok"
+      }
+    },
+    {
+      "valid": "2019-05-09T06:00:00",
+      "sample_id": "v1:20190509T06",
+      "split": "train",
+      "sha256": "5b6ce9c3b23bbf78f086e33d420ebf2bbb985b07d59bc2b159a0600ea7a8c4a9",
+      "n": {
+        "metar": 17447,
+        "aircraft": 166446,
+        "drifter": 4738
+      },
+      "status": {
+        "metar": "ok",
+        "aircraft": "ok",
+        "drifter": "ok"
+      }
+    },
+    {
+      "valid": "2019-05-17T00:00:00",
+      "sample_id": "v1:20190517T00",
+      "split": "train",
+      "sha256": "4917b20170427045ea985a507f8051e06660b70abcd7e4139230c9d583cd6084",
+      "n": {
+        "metar": 17728,
+        "aircraft": 187281,
+        "drifter": 4728
+      },
+      "status": {
+        "metar": "ok",
+        "aircraft": "ok",
+        "drifter": "ok"
+      }
+    },
+    {
+      "valid": "2019-05-28T12:00:00",
+      "sample_id": "v1:20190528T12",
+      "split": "train",
+      "sha256": "ac830bb4488fb4aadb40e7b18a54ccd5ff1e035c829769fd416af314a5d36f17",
+      "n": {
+        "metar": 17847,
+        "aircraft": 55572,
+        "drifter": 5095
+      },
+      "status": {
+        "metar": "ok",
+        "aircraft": "ok",
+        "drifter": "ok"
+      }
+    },
+    {
+      "valid": "2019-05-31T18:00:00",
+      "sample_id": "v1:20190531T18",
+      "split": "train",
+      "sha256": "004fada9c9f14afdea6059a8a4eab166e7d0a523f0c6ef8cf69cf9e8bf7daa0d",
+      "n": {
+        "metar": 18044,
+        "aircraft": 176590,
+        "drifter": 5131
+      },
+      "status": {
+        "metar": "ok",
+        "aircraft": "ok",
+        "drifter": "ok"
+      }
+    },
+    {
+      "valid": "2019-06-15T18:00:00",
+      "sample_id": "v1:20190615T18",
+      "split": "train",
+      "sha256": "ba5e15ba48e4c4904fd5611cdb14879191ea3d7658643cbae7094dc47524abd7",
+      "n": {
+        "metar": 17793,
+        "aircraft": 165857,
+        "drifter": 5214
+      },
+      "status": {
+        "metar": "ok",
+        "aircraft": "ok",
+        "drifter": "ok"
+      }
+    },
+    {
+      "valid": "2019-06-22T12:00:00",
+      "sample_id": "v1:20190622T12",
+      "split": "train",
+      "sha256": "8c092346ced2dc2aa69264aac7eecd384d9d5dad88ad90fd0cbb3fb054dec5e2",
+      "n": {
+        "metar": 17566,
+        "aircraft": 58988,
+        "drifter": 4951
+      },
+      "status": {
+        "metar": "ok",
+        "aircraft": "ok",
+        "drifter": "ok"
+      }
+    },
+    {
+      "valid": "2019-06-25T00:00:00",
+      "sample_id": "v1:20190625T00",
+      "split": "train",
+      "sha256": "7ad1a9fd1d98b193ac8ec8fb466045b03826178f1bf8ba93a64126d3cf4f6456",
+      "n": {
+        "metar": 17685,
+        "aircraft": 178306,
+        "drifter": 5376
+      },
+      "status": {
+        "metar": "ok",
+        "aircraft": "ok",
+        "drifter": "ok"
+      }
+    },
+    {
+      "valid": "2019-06-29T06:00:00",
+      "sample_id": "v1:20190629T06",
+      "split": "train",
+      "sha256": "6f60a414f215f515b8e64f73306bb0489c058cbb141bec3fee4b3a9c0367fb6d",
+      "n": {
+        "metar": 17240,
+        "aircraft": 155779,
+        "drifter": 5482
+      },
+      "status": {
+        "metar": "ok",
+        "aircraft": "ok",
+        "drifter": "ok"
+      }
+    },
+    {
+      "valid": "2019-06-30T18:00:00",
+      "sample_id": "v1:20190630T18",
+      "split": "train",
+      "sha256": "b62a0eada34125b9259414f636727f95e72d09deddc591fd80018545cc42a553",
+      "n": {
+        "metar": 17705,
+        "aircraft": 164708,
+        "drifter": 5389
+      },
+      "status": {
+        "metar": "ok",
+        "aircraft": "ok",
+        "drifter": "ok"
+      }
+    },
+    {
+      "valid": "2019-07-06T00:00:00",
+      "sample_id": "v1:20190706T00",
+      "split": "train",
+      "sha256": "61bb5f222ce35dadc0c9506a99f95d1634e778ab9cded6d7a38bab05dd768ed4",
+      "n": {
+        "metar": 17550,
+        "aircraft": 169816,
+        "drifter": 5309
+      },
+      "status": {
+        "metar": "ok",
+        "aircraft": "ok",
+        "drifter": "ok"
+      }
+    },
+    {
+      "valid": "2019-07-12T18:00:00",
+      "sample_id": "v1:20190712T18",
+      "split": "train",
+      "sha256": "125d8e5a1ba6f712408abfe17da199358a64fca65b0cc4ceafe853e504168223",
+      "n": {
+        "metar": 17945,
+        "aircraft": 175981,
+        "drifter": 5570
+      },
+      "status": {
+        "metar": "ok",
+        "aircraft": "ok",
+        "drifter": "ok"
+      }
+    },
+    {
+      "valid": "2019-07-16T12:00:00",
+      "sample_id": "v1:20190716T12",
+      "split": "train",
+      "sha256": "d627eed7d9a4dea73589a3c3ca04af7e1a3ccf5133bb5d10807ed81addef95d9",
+      "n": {
+        "metar": 17881,
+        "aircraft": 70721,
+        "drifter": 5424
+      },
+      "status": {
+        "metar": "ok",
+        "aircraft": "ok",
+        "drifter": "ok"
+      }
+    },
+    {
+      "valid": "2019-07-19T06:00:00",
+      "sample_id": "v1:20190719T06",
+      "split": "train",
+      "sha256": "480b4557fa78cd4b8a311120c040078cab7450a3a74a55b606bcefde20735eb6",
+      "n": {
+        "metar": 17425,
+        "aircraft": 170624,
+        "drifter": 5297
+      },
+      "status": {
+        "metar": "ok",
+        "aircraft": "ok",
+        "drifter": "ok"
+      }
+    },
+    {
+      "valid": "2019-08-14T00:00:00",
+      "sample_id": "v1:20190814T00",
+      "split": "train",
+      "sha256": "0c7d96cb7fb4e2dc49f6ead95e4d952da194df4dcbe20eb9f8a2ad5ec3c29df7",
+      "n": {
+        "metar": 17614,
+        "aircraft": 183248,
+        "drifter": 5534
+      },
+      "status": {
+        "metar": "ok",
+        "aircraft": "ok",
+        "drifter": "ok"
+      }
+    },
+    {
+      "valid": "2019-08-16T18:00:00",
+      "sample_id": "v1:20190816T18",
+      "split": "train",
+      "sha256": "21290f54c7148ed627460221a46b60cbd0530fd4741d3dbc22074978ed87172f",
+      "n": {
+        "metar": 17991,
+        "aircraft": 179097,
+        "drifter": 5546
+      },
+      "status": {
+        "metar": "ok",
+        "aircraft": "ok",
+        "drifter": "ok"
+      }
+    },
+    {
+      "valid": "2019-08-19T06:00:00",
+      "sample_id": "v1:20190819T06",
+      "split": "train",
+      "sha256": "6e64ecd0dfa6d70c5155a603ff2524beed83dd13ea28540b8d84fc3ee4b1a2d5",
+      "n": {
+        "metar": 17429,
+        "aircraft": 140350,
+        "drifter": 5357
+      },
+      "status": {
+        "metar": "ok",
+        "aircraft": "ok",
+        "drifter": "ok"
+      }
+    },
+    {
+      "valid": "2019-08-25T12:00:00",
+      "sample_id": "v1:20190825T12",
+      "split": "train",
+      "sha256": "a91328e03be1b488d419fc76912d354320c86789894c8140a94f6224bd4aec71",
+      "n": {
+        "metar": 17617,
+        "aircraft": 35769,
+        "drifter": 5413
+      },
+      "status": {
+        "metar": "ok",
+        "aircraft": "ok",
+        "drifter": "ok"
+      }
+    },
+    {
+      "valid": "2019-09-01T06:00:00",
+      "sample_id": "v1:20190901T06",
+      "split": "train",
+      "sha256": "c93acda9a6caf3e558812f26aac9eac15691cb5d02a3d7b59995bafd3f5602bd",
+      "n": {
+        "metar": 17112,
+        "aircraft": 69507,
+        "drifter": 5563
+      },
+      "status": {
+        "metar": "ok",
+        "aircraft": "ok",
+        "drifter": "ok"
+      }
+    },
+    {
+      "valid": "2019-09-20T18:00:00",
+      "sample_id": "v1:20190920T18",
+      "split": "train",
+      "sha256": "25d18b8492f5cf06762afcae8cb67a1102dddde4119db7d31ff0bcc085b9382f",
+      "n": {
+        "metar": 18109,
+        "aircraft": 174537,
+        "drifter": 5315
+      },
+      "status": {
+        "metar": "ok",
+        "aircraft": "ok",
+        "drifter": "ok"
+      }
+    },
+    {
+      "valid": "2019-09-25T00:00:00",
+      "sample_id": "v1:20190925T00",
+      "split": "train",
+      "sha256": "ac9f9c6a0e2aa7bdfc154976cb11071b9409e32a969cab09b75d727c5d09ed60",
+      "n": {
+        "metar": 17730,
+        "aircraft": 188705,
+        "drifter": 5427
+      },
+      "status": {
+        "metar": "ok",
+        "aircraft": "ok",
+        "drifter": "ok"
+      }
+    },
+    {
+      "valid": "2019-09-25T12:00:00",
+      "sample_id": "v1:20190925T12",
+      "split": "train",
+      "sha256": "50a5a724396ff9478384ea8d15c22f8a8ceb8e51818d5a79bf908c395321098d",
+      "n": {
+        "metar": 17952,
+        "aircraft": 56464,
+        "drifter": 5546
+      },
+      "status": {
+        "metar": "ok",
+        "aircraft": "ok",
+        "drifter": "ok"
+      }
+    },
+    {
+      "valid": "2019-10-05T18:00:00",
+      "sample_id": "v1:20191005T18",
+      "split": "train",
+      "sha256": "c8ba5e45c881531b5b7d1474645d6f14d563ffc36ae6604bdb66a99f34683d50",
+      "n": {
+        "metar": 17733,
+        "aircraft": 161766,
+        "drifter": 5304
+      },
+      "status": {
+        "metar": "ok",
+        "aircraft": "ok",
+        "drifter": "ok"
+      }
+    },
+    {
+      "valid": "2019-10-07T06:00:00",
+      "sample_id": "v1:20191007T06",
+      "split": "train",
+      "sha256": "f7344294a7414bcfc4f05ae1ada5435e20605006ef6b9a9a16c7a7741d18d673",
+      "n": {
+        "metar": 17438,
+        "aircraft": 139876,
+        "drifter": 5449
+      },
+      "status": {
+        "metar": "ok",
+        "aircraft": "ok",
+        "drifter": "ok"
+      }
+    },
+    {
+      "valid": "2019-10-19T12:00:00",
+      "sample_id": "v1:20191019T12",
+      "split": "train",
+      "sha256": "07d266e4f8bbee5045d750490b3df0f471247738480cd73d62d3a8c853987980",
+      "n": {
+        "metar": 17822,
+        "aircraft": 43470,
+        "drifter": 5340
+      },
+      "status": {
+        "metar": "ok",
+        "aircraft": "ok",
+        "drifter": "ok"
+      }
+    },
+    {
+      "valid": "2019-10-20T00:00:00",
+      "sample_id": "v1:20191020T00",
+      "split": "train",
+      "sha256": "4ecf33df54de41d8cb0841ed911a1dfdb25bdf9b26fbfa3049d3d92b261319a9",
+      "n": {
+        "metar": 17484,
+        "aircraft": 168109,
+        "drifter": 5497
+      },
+      "status": {
+        "metar": "ok",
+        "aircraft": "ok",
+        "drifter": "ok"
+      }
+    },
+    {
+      "valid": "2019-11-01T18:00:00",
+      "sample_id": "v1:20191101T18",
+      "split": "train",
+      "sha256": "b3dd6579a64ceaeb10aa023e260d5f796387793dbfae97c8a76842ed28d30ce4",
+      "n": {
+        "metar": 18036,
+        "aircraft": 173792,
+        "drifter": 5141
+      },
+      "status": {
+        "metar": "ok",
+        "aircraft": "ok",
+        "drifter": "ok"
+      }
+    },
+    {
+      "valid": "2019-11-12T00:00:00",
+      "sample_id": "v1:20191112T00",
+      "split": "train",
+      "sha256": "25d9f573cf9407174e10b25bc8dd4d1fa55442b53307e9aa9aee3ed57d4df231",
+      "n": {
+        "metar": 17755,
+        "aircraft": 175979,
+        "drifter": 5161
+      },
+      "status": {
+        "metar": "ok",
+        "aircraft": "ok",
+        "drifter": "ok"
+      }
+    },
+    {
+      "valid": "2019-11-13T06:00:00",
+      "sample_id": "v1:20191113T06",
+      "split": "train",
+      "sha256": "85979710d79f64bf95ad5bc9d3cdde52d895dbbdb97e78e7b944817af91c3e52",
+      "n": {
+        "metar": 17471,
+        "aircraft": 175421,
+        "drifter": 4963
+      },
+      "status": {
+        "metar": "ok",
+        "aircraft": "ok",
+        "drifter": "ok"
+      }
+    },
+    {
+      "valid": "2019-11-14T12:00:00",
+      "sample_id": "v1:20191114T12",
+      "split": "train",
+      "sha256": "ebb770730d7e2e78d580490aa649ddce74dc324cc9834f89950032aaec493eac",
+      "n": {
+        "metar": 17914,
+        "aircraft": 53160,
+        "drifter": 5186
+      },
+      "status": {
+        "metar": "ok",
+        "aircraft": "ok",
+        "drifter": "ok"
+      }
+    },
+    {
+      "valid": "2019-12-04T06:00:00",
+      "sample_id": "v1:20191204T06",
+      "split": "train",
+      "sha256": "3be9d5faaa12d9287efa03b083bfd19a8e2f269537d106f4a5b91dc9de7a8c0d",
+      "n": {
+        "metar": 17384,
+        "aircraft": 176014,
+        "drifter": 4756
+      },
+      "status": {
+        "metar": "ok",
+        "aircraft": "ok",
+        "drifter": "ok"
+      }
+    },
+    {
+      "valid": "2019-12-13T12:00:00",
+      "sample_id": "v1:20191213T12",
+      "split": "train",
+      "sha256": "6b620e5707bd1564a2f562e9322040d04c90d89d320509277c3d61cd413894ef",
+      "n": {
+        "metar": 17980,
+        "aircraft": 58335,
+        "drifter": 4614
+      },
+      "status": {
+        "metar": "ok",
+        "aircraft": "ok",
+        "drifter": "ok"
+      }
+    },
+    {
+      "valid": "2019-12-15T18:00:00",
+      "sample_id": "v1:20191215T18",
+      "split": "train",
+      "sha256": "9a6116874f8a51dd6dd8512f1b1ca33dc5c224d81d7f4fc4fad05c4c7bcbf208",
+      "n": {
+        "metar": 17827,
+        "aircraft": 149374,
+        "drifter": 4439
+      },
+      "status": {
+        "metar": "ok",
+        "aircraft": "ok",
+        "drifter": "ok"
+      }
+    },
+    {
+      "valid": "2019-12-21T00:00:00",
+      "sample_id": "v1:20191221T00",
+      "split": "train",
+      "sha256": "6bbf4a6533769b36dd36d8d8782a0b7ed1fd1c6db1cda38e4a66bbbbdc6d5840",
+      "n": {
+        "metar": 17799,
+        "aircraft": 197055,
+        "drifter": 4552
+      },
+      "status": {
+        "metar": "ok",
+        "aircraft": "ok",
+        "drifter": "ok"
+      }
+    },
+    {
+      "valid": "2020-01-04T12:00:00",
+      "sample_id": "v1:20200104T12",
+      "split": "train",
+      "sha256": "c6ca07d3a003b969ad93e21a3a2f7ca2b30027ec481c8dd97af8bab89baa13dc",
+      "n": {
+        "metar": 17523,
+        "aircraft": 44407,
+        "drifter": 4506
+      },
+      "status": {
+        "metar": "ok",
+        "aircraft": "ok",
+        "drifter": "ok"
+      }
+    },
+    {
+      "valid": "2020-01-05T00:00:00",
+      "sample_id": "v1:20200105T00",
+      "split": "train",
+      "sha256": "0f983b8216d7cae0cf65bfdcca4f4a06a1553ab796123b125a2e8c93a4cd2255",
+      "n": {
+        "metar": 17379,
+        "aircraft": 170600,
+        "drifter": 4497
+      },
+      "status": {
+        "metar": "ok",
+        "aircraft": "ok",
+        "drifter": "ok"
+      }
+    },
+    {
+      "valid": "2020-01-07T06:00:00",
+      "sample_id": "v1:20200107T06",
+      "split": "train",
+      "sha256": "94928a92de679cae1fcdfc15e5234333da58cf35feac3e797fe8c7319aa135a3",
+      "n": {
+        "metar": 17341,
+        "aircraft": 161964,
+        "drifter": 4593
+      },
+      "status": {
+        "metar": "ok",
+        "aircraft": "ok",
+        "drifter": "ok"
+      }
+    },
+    {
+      "valid": "2020-01-17T00:00:00",
+      "sample_id": "v1:20200117T00",
+      "split": "train",
+      "sha256": "7cf9400a33bc545fe8cd7d6666e5a5ebe1ead56f55f64c5c6303d73905589d5b",
+      "n": {
+        "metar": 17721,
+        "aircraft": 184526,
+        "drifter": 4141
+      },
+      "status": {
+        "metar": "ok",
+        "aircraft": "ok",
+        "drifter": "ok"
+      }
+    },
+    {
+      "valid": "2020-01-25T12:00:00",
+      "sample_id": "v1:20200125T12",
+      "split": "train",
+      "sha256": "db0f3c2fd8995752405920e3d33a56a2c44069ff3666e9fc4525e14ec198a64a",
+      "n": {
+        "metar": 17591,
+        "aircraft": 32554,
+        "drifter": 4077
+      },
+      "status": {
+        "metar": "ok",
+        "aircraft": "ok",
+        "drifter": "ok"
+      }
+    },
+    {
+      "valid": "2020-01-28T18:00:00",
+      "sample_id": "v1:20200128T18",
+      "split": "train",
+      "sha256": "9cb19dd4914f8a66b0619360eeac92f4d1afe2c1d87a198657e3781954c8f5fa",
+      "n": {
+        "metar": 18039,
+        "aircraft": 152926,
+        "drifter": 3719
+      },
+      "status": {
+        "metar": "ok",
+        "aircraft": "ok",
+        "drifter": "ok"
+      }
+    },
+    {
+      "valid": "2020-02-11T06:00:00",
+      "sample_id": "v1:20200211T06",
+      "split": "train",
+      "sha256": "521cf2fdd1941cdd58168587fc288320d12992b87a7b017d9be658ee151a98d3",
+      "n": {
+        "metar": 17332,
+        "aircraft": 158894,
+        "drifter": 4214
+      },
+      "status": {
+        "metar": "ok",
+        "aircraft": "ok",
+        "drifter": "ok"
+      }
+    },
+    {
+      "valid": "2020-02-13T00:00:00",
+      "sample_id": "v1:20200213T00",
+      "split": "train",
+      "sha256": "72a504049c5fc58c3769aae611e812e477ebbcc792e509a83e1416ffe1b66006",
+      "n": {
+        "metar": 17926,
+        "aircraft": 183562,
+        "drifter": 4134
+      },
+      "status": {
+        "metar": "ok",
+        "aircraft": "ok",
+        "drifter": "ok"
+      }
+    },
+    {
+      "valid": "2020-02-14T12:00:00",
+      "sample_id": "v1:20200214T12",
+      "split": "train",
+      "sha256": "d8643493b9877c7b68b6e70d151ade11203a6e4036c261f7db66c293d7303038",
+      "n": {
+        "metar": 17809,
+        "aircraft": 46730,
+        "drifter": 4157
+      },
+      "status": {
+        "metar": "ok",
+        "aircraft": "ok",
+        "drifter": "ok"
+      }
+    },
+    {
+      "valid": "2020-02-18T18:00:00",
+      "sample_id": "v1:20200218T18",
+      "split": "train",
+      "sha256": "fa295bcb0743f1f7f3d0d967953aaa5a4cd9d47a11a091cae5027b13da9a785d",
+      "n": {
+        "metar": 18132,
+        "aircraft": 157431,
+        "drifter": 4096
+      },
+      "status": {
+        "metar": "ok",
+        "aircraft": "ok",
+        "drifter": "ok"
+      }
+    },
+    {
+      "valid": "2020-02-29T12:00:00",
+      "sample_id": "v1:20200229T12",
+      "split": "train",
+      "sha256": "cb1fd43749ff6d1dbc8da002c799d29aa85470091068e4f94f3f4d6036b8b58b",
+      "n": {
+        "metar": 17669,
+        "aircraft": 32796,
+        "drifter": 4058
+      },
+      "status": {
+        "metar": "ok",
+        "aircraft": "ok",
+        "drifter": "ok"
+      }
+    },
+    {
+      "valid": "2020-03-07T06:00:00",
+      "sample_id": "v1:20200307T06",
+      "split": "train",
+      "sha256": "e3ccb0400b91334c147a6a89b61fc3ccc53f63f5ab562cb59869a75614e53d2d",
+      "n": {
+        "metar": 17364,
+        "aircraft": 0,
+        "drifter": 3502
+      },
+      "status": {
+        "metar": "ok",
+        "aircraft": "archive_missing",
+        "drifter": "ok"
+      }
+    },
+    {
+      "valid": "2020-03-10T12:00:00",
+      "sample_id": "v1:20200310T12",
+      "split": "train",
+      "sha256": "863ad6fffc7865cf9f3bbf801b830722d1f3990f4e625a8fa84c16686e3827c7",
+      "n": {
+        "metar": 18000,
+        "aircraft": 61434,
+        "drifter": 4126
+      },
+      "status": {
+        "metar": "ok",
+        "aircraft": "ok",
+        "drifter": "ok"
+      }
+    },
+    {
+      "valid": "2020-03-15T18:00:00",
+      "sample_id": "v1:20200315T18",
+      "split": "train",
+      "sha256": "ddf8acf127aeca6c58adc5a3d29f6ff7f5ab751d1de3adfdf836a22fbcbb2b41",
+      "n": {
+        "metar": 17791,
+        "aircraft": 157055,
+        "drifter": 4186
+      },
+      "status": {
+        "metar": "ok",
+        "aircraft": "ok",
+        "drifter": "ok"
+      }
+    },
+    {
+      "valid": "2020-03-16T00:00:00",
+      "sample_id": "v1:20200316T00",
+      "split": "train",
+      "sha256": "e488cc389b948b54ce0dc4e1b65a1eeb87aa094b2c6779df4fbd175090d4e122",
+      "n": {
+        "metar": 17529,
+        "aircraft": 175214,
+        "drifter": 4163
+      },
+      "status": {
+        "metar": "ok",
+        "aircraft": "ok",
+        "drifter": "ok"
+      }
+    },
+    {
+      "valid": "2020-04-11T12:00:00",
+      "sample_id": "v1:20200411T12",
+      "split": "train",
+      "sha256": "758653532e8ba4519b44da6b2bbf1c5717de9c51c8bc619588ddf789b0c291b3",
+      "n": {
+        "metar": 17242,
+        "aircraft": 15963,
+        "drifter": 4256
+      },
+      "status": {
+        "metar": "ok",
+        "aircraft": "ok",
+        "drifter": "ok"
+      }
+    },
+    {
+      "valid": "2020-04-12T06:00:00",
+      "sample_id": "v1:20200412T06",
+      "split": "train",
+      "sha256": "beb663276c9d7643bff2728cf7d7c401cd397329a86a5654519900707804cdd4",
+      "n": {
+        "metar": 16781,
+        "aircraft": 26548,
+        "drifter": 4278
+      },
+      "status": {
+        "metar": "ok",
+        "aircraft": "ok",
+        "drifter": "ok"
+      }
+    },
+    {
+      "valid": "2020-04-17T00:00:00",
+      "sample_id": "v1:20200417T00",
+      "split": "train",
+      "sha256": "38da05ca7127d2adef8fe9ae3d3fcd2a563767d41b3dbd439ca9712fe053d5b6",
+      "n": {
+        "metar": 17324,
+        "aircraft": 49368,
+        "drifter": 4386
+      },
+      "status": {
+        "metar": "ok",
+        "aircraft": "ok",
+        "drifter": "ok"
+      }
+    },
+    {
+      "valid": "2020-04-29T18:00:00",
+      "sample_id": "v1:20200429T18",
+      "split": "train",
+      "sha256": "6abfe1ea7b56597f9da516dc0032b72cc711d381e50ebc5dfb2b28f33b58e419",
+      "n": {
+        "metar": 17670,
+        "aircraft": 44834,
+        "drifter": 4428
+      },
+      "status": {
+        "metar": "ok",
+        "aircraft": "ok",
+        "drifter": "ok"
+      }
+    },
+    {
+      "valid": "2020-05-02T06:00:00",
+      "sample_id": "v1:20200502T06",
+      "split": "train",
+      "sha256": "cf5ab210db1bf72bdf95addda7896dcb520b1c67f0312648c62ffd65f0e4c3e8",
+      "n": {
+        "metar": 16782,
+        "aircraft": 32799,
+        "drifter": 4535
+      },
+      "status": {
+        "metar": "ok",
+        "aircraft": "ok",
+        "drifter": "ok"
+      }
+    },
+    {
+      "valid": "2020-05-11T00:00:00",
+      "sample_id": "v1:20200511T00",
+      "split": "train",
+      "sha256": "4ec415894fbaa8e7b824fdffbdd1e17d9c8588d8cca0c08d17c2dd19bd601128",
+      "n": {
+        "metar": 17108,
+        "aircraft": 43353,
+        "drifter": 4573
+      },
+      "status": {
+        "metar": "ok",
+        "aircraft": "ok",
+        "drifter": "ok"
+      }
+    },
+    {
+      "valid": "2020-05-14T18:00:00",
+      "sample_id": "v1:20200514T18",
+      "split": "train",
+      "sha256": "41f6526589749f82a60a5f7d3a23f0736c1722f38c47f49a6603da8f2fab4c8c",
+      "n": {
+        "metar": 17688,
+        "aircraft": 48200,
+        "drifter": 4550
+      },
+      "status": {
+        "metar": "ok",
+        "aircraft": "ok",
+        "drifter": "ok"
+      }
+    },
+    {
+      "valid": "2020-05-15T06:00:00",
+      "sample_id": "v1:20200515T06",
+      "split": "train",
+      "sha256": "83624654e4c7a0611b52a0fed073e802a9ea7263593fcaaa3a1bb7e6297337a2",
+      "n": {
+        "metar": 17077,
+        "aircraft": 40686,
+        "drifter": 4719
+      },
+      "status": {
+        "metar": "ok",
+        "aircraft": "ok",
+        "drifter": "ok"
+      }
+    },
+    {
+      "valid": "2020-05-15T12:00:00",
+      "sample_id": "v1:20200515T12",
+      "split": "train",
+      "sha256": "d4705d7a8bb654213c17b8b04404f732537db7c3e00d1acfa0ab0e4bb8990728",
+      "n": {
+        "metar": 17534,
+        "aircraft": 24265,
+        "drifter": 4564
+      },
+      "status": {
+        "metar": "ok",
+        "aircraft": "ok",
+        "drifter": "ok"
+      }
+    },
+    {
+      "valid": "2020-06-02T18:00:00",
+      "sample_id": "v1:20200602T18",
+      "split": "train",
+      "sha256": "467ada5b61dc663d2534f971db01793133bb4862896df412ae0616b81689a1b3",
+      "n": {
+        "metar": 17691,
+        "aircraft": 49022,
+        "drifter": 4922
+      },
+      "status": {
+        "metar": "ok",
+        "aircraft": "ok",
+        "drifter": "ok"
+      }
+    },
+    {
+      "valid": "2020-06-03T06:00:00",
+      "sample_id": "v1:20200603T06",
+      "split": "train",
+      "sha256": "9a732e192379b1e072d78517ee86350cfd3079a31b327033e880cb096d37258e",
+      "n": {
+        "metar": 16991,
+        "aircraft": 41378,
+        "drifter": 4956
+      },
+      "status": {
+        "metar": "ok",
+        "aircraft": "ok",
+        "drifter": "ok"
+      }
+    },
+    {
+      "valid": "2020-06-04T00:00:00",
+      "sample_id": "v1:20200604T00",
+      "split": "train",
+      "sha256": "c6d0c86e1de59e63218ce041d3598e90c320217526e28fdefdcfcdb63ef50397",
+      "n": {
+        "metar": 17410,
+        "aircraft": 58985,
+        "drifter": 4684
+      },
+      "status": {
+        "metar": "ok",
+        "aircraft": "ok",
+        "drifter": "ok"
+      }
+    },
+    {
+      "valid": "2020-06-23T12:00:00",
+      "sample_id": "v1:20200623T12",
+      "split": "train",
+      "sha256": "adf354865b1d30fab9d284c8b7453c742923c503f37d001f30a727d88f5039d3",
+      "n": {
+        "metar": 17453,
+        "aircraft": 26774,
+        "drifter": 5071
+      },
+      "status": {
+        "metar": "ok",
+        "aircraft": "ok",
+        "drifter": "ok"
+      }
+    },
+    {
+      "valid": "2020-07-16T06:00:00",
+      "sample_id": "v1:20200716T06",
+      "split": "train",
+      "sha256": "8de58739bf809f997e7400f878a6252a625c283466eb70af445247006e0f44ed",
+      "n": {
+        "metar": 17018,
+        "aircraft": 58672,
+        "drifter": 5143
+      },
+      "status": {
+        "metar": "ok",
+        "aircraft": "ok",
+        "drifter": "ok"
+      }
+    },
+    {
+      "valid": "2020-07-17T00:00:00",
+      "sample_id": "v1:20200717T00",
+      "split": "train",
+      "sha256": "89c0fe8c99227c1142c828f683924be38f1d549dbc614dd8b6c9d0a63d686667",
+      "n": {
+        "metar": 17473,
+        "aircraft": 95354,
+        "drifter": 5199
+      },
+      "status": {
+        "metar": "ok",
+        "aircraft": "ok",
+        "drifter": "ok"
+      }
+    },
+    {
+      "valid": "2020-07-19T18:00:00",
+      "sample_id": "v1:20200719T18",
+      "split": "train",
+      "sha256": "0aec82560fad4c29186ebcc4cff5110a3df9c8e7329e764fc3c4ad0428e78db9",
+      "n": {
+        "metar": 17473,
+        "aircraft": 72346,
+        "drifter": 5299
+      },
+      "status": {
+        "metar": "ok",
+        "aircraft": "ok",
+        "drifter": "ok"
+      }
+    },
+    {
+      "valid": "2020-07-26T12:00:00",
+      "sample_id": "v1:20200726T12",
+      "split": "train",
+      "sha256": "498f763a5764744356070b45ed8035d747805436018a640c916469e0717196df",
+      "n": {
+        "metar": 17375,
+        "aircraft": 13718,
+        "drifter": 5433
+      },
+      "status": {
+        "metar": "ok",
+        "aircraft": "ok",
+        "drifter": "ok"
+      }
+    },
+    {
+      "valid": "2020-08-11T18:00:00",
+      "sample_id": "v1:20200811T18",
+      "split": "train",
+      "sha256": "36d4d196d627516f54f582142f92ebf62a30020b037f135886148a01250c7092",
+      "n": {
+        "metar": 17722,
+        "aircraft": 81630,
+        "drifter": 5636
+      },
+      "status": {
+        "metar": "ok",
+        "aircraft": "ok",
+        "drifter": "ok"
+      }
+    },
+    {
+      "valid": "2020-08-21T12:00:00",
+      "sample_id": "v1:20200821T12",
+      "split": "train",
+      "sha256": "a04bd85c02817cd33e8bcad238b1499d3c95ce9664066fbbd78a4dae040852a7",
+      "n": {
+        "metar": 17664,
+        "aircraft": 32857,
+        "drifter": 5679
+      },
+      "status": {
+        "metar": "ok",
+        "aircraft": "ok",
+        "drifter": "ok"
+      }
+    },
+    {
+      "valid": "2020-08-23T06:00:00",
+      "sample_id": "v1:20200823T06",
+      "split": "train",
+      "sha256": "4f75a26b9357c26fecb321beef5e810fea143d7f67f57dca66af64a633829b1d",
+      "n": {
+        "metar": 16899,
+        "aircraft": 40064,
+        "drifter": 5714
+      },
+      "status": {
+        "metar": "ok",
+        "aircraft": "ok",
+        "drifter": "ok"
+      }
+    },
+    {
+      "valid": "2020-08-28T00:00:00",
+      "sample_id": "v1:20200828T00",
+      "split": "train",
+      "sha256": "a6031c602350084e74f4f367efc8b8858a7c3c585d008392bbe911a0908edf56",
+      "n": {
+        "metar": 17443,
+        "aircraft": 93511,
+        "drifter": 5697
+      },
+      "status": {
+        "metar": "ok",
+        "aircraft": "ok",
+        "drifter": "ok"
+      }
+    },
+    {
+      "valid": "2020-09-09T18:00:00",
+      "sample_id": "v1:20200909T18",
+      "split": "train",
+      "sha256": "512100f2d44588be18757b04b8e084570aac5d0de28d64fae2693864aad0340a",
+      "n": {
+        "metar": 17760,
+        "aircraft": 67613,
+        "drifter": 5652
+      },
+      "status": {
+        "metar": "ok",
+        "aircraft": "ok",
+        "drifter": "ok"
+      }
+    },
+    {
+      "valid": "2020-09-14T00:00:00",
+      "sample_id": "v1:20200914T00",
+      "split": "train",
+      "sha256": "6239fb5336eae15101adb4b8faf168d12be31b4af2fe4503e5b064258b56acb3",
+      "n": {
+        "metar": 17284,
+        "aircraft": 75335,
+        "drifter": 5750
+      },
+      "status": {
+        "metar": "ok",
+        "aircraft": "ok",
+        "drifter": "ok"
+      }
+    },
+    {
+      "valid": "2020-09-22T12:00:00",
+      "sample_id": "v1:20200922T12",
+      "split": "train",
+      "sha256": "e42eb3a4cd98b68abe20c63d19f4d4310d35943684e107e5d0d69e87f1359adb",
+      "n": {
+        "metar": 17598,
+        "aircraft": 27069,
+        "drifter": 5615
+      },
+      "status": {
+        "metar": "ok",
+        "aircraft": "ok",
+        "drifter": "ok"
+      }
+    },
+    {
+      "valid": "2020-09-29T06:00:00",
+      "sample_id": "v1:20200929T06",
+      "split": "train",
+      "sha256": "a9fe1ac3d63477778fb640b3dd6835810d94d6337479c94f68bae909095ca965",
+      "n": {
+        "metar": 17162,
+        "aircraft": 55924,
+        "drifter": 5641
+      },
+      "status": {
+        "metar": "ok",
+        "aircraft": "ok",
+        "drifter": "ok"
+      }
+    },
+    {
+      "valid": "2020-10-02T06:00:00",
+      "sample_id": "v1:20201002T06",
+      "split": "train",
+      "sha256": "ae63b46244f327cfe753049bf4559fec69f6af8711e686c45ae81465e8a8a1fa",
+      "n": {
+        "metar": 17106,
+        "aircraft": 58263,
+        "drifter": 5678
+      },
+      "status": {
+        "metar": "ok",
+        "aircraft": "ok",
+        "drifter": "ok"
+      }
+    },
+    {
+      "valid": "2020-10-13T12:00:00",
+      "sample_id": "v1:20201013T12",
+      "split": "train",
+      "sha256": "ab521f0f081faf3617b45986186dc1afe268f320f2e96b8ba04d2d522e22d160",
+      "n": {
+        "metar": 17475,
+        "aircraft": 27409,
+        "drifter": 5452
+      },
+      "status": {
+        "metar": "ok",
+        "aircraft": "ok",
+        "drifter": "ok"
+      }
+    },
+    {
+      "valid": "2020-10-15T00:00:00",
+      "sample_id": "v1:20201015T00",
+      "split": "train",
+      "sha256": "859e149b4a09deea9cdd8ecc413d398314a7ac86a64b583df51051e95f80c5c3",
+      "n": {
+        "metar": 17359,
+        "aircraft": 85201,
+        "drifter": 5490
+      },
+      "status": {
+        "metar": "ok",
+        "aircraft": "ok",
+        "drifter": "ok"
+      }
+    },
+    {
+      "valid": "2020-10-24T00:00:00",
+      "sample_id": "v1:20201024T00",
+      "split": "train",
+      "sha256": "e0ca2c12c37cfdbce02310097e79aca1817ac33f7adb5257a20f788fb70c969a",
+      "n": {
+        "metar": 17370,
+        "aircraft": 87581,
+        "drifter": 1601
+      },
+      "status": {
+        "metar": "ok",
+        "aircraft": "ok",
+        "drifter": "ok"
+      }
+    },
+    {
+      "valid": "2020-10-26T18:00:00",
+      "sample_id": "v1:20201026T18",
+      "split": "train",
+      "sha256": "130f29a5ca44495e1b2632378db560e02c8e9d4584efccfc61b5a4b29d3de560",
+      "n": {
+        "metar": 17609,
+        "aircraft": 64281,
+        "drifter": 1547
+      },
+      "status": {
+        "metar": "ok",
+        "aircraft": "ok",
+        "drifter": "ok"
+      }
+    },
+    {
+      "valid": "2020-11-05T18:00:00",
+      "sample_id": "v1:20201105T18",
+      "split": "train",
+      "sha256": "9ff3b013b3ebe77649a30f5462e29f37f9d57ffc7f9cac6318a8ba14f0d0f411",
+      "n": {
+        "metar": 17761,
+        "aircraft": 76689,
+        "drifter": 916
+      },
+      "status": {
+        "metar": "ok",
+        "aircraft": "ok",
+        "drifter": "ok"
+      }
+    },
+    {
+      "valid": "2020-11-06T12:00:00",
+      "sample_id": "v1:20201106T12",
+      "split": "train",
+      "sha256": "4e52862a1f24e841a5c9185e9f95e24865f516dfe862957fb462d7bc43e81ae4",
+      "n": {
+        "metar": 17469,
+        "aircraft": 26694,
+        "drifter": 1486
+      },
+      "status": {
+        "metar": "ok",
+        "aircraft": "ok",
+        "drifter": "ok"
+      }
+    },
+    {
+      "valid": "2020-11-15T00:00:00",
+      "sample_id": "v1:20201115T00",
+      "split": "train",
+      "sha256": "ff17f89b42e50cc21092959179e97b56b232d8f18e8a2e655abdfd248d6ceefc",
+      "n": {
+        "metar": 17326,
+        "aircraft": 79839,
+        "drifter": 1436
+      },
+      "status": {
+        "metar": "ok",
+        "aircraft": "ok",
+        "drifter": "ok"
+      }
+    },
+    {
+      "valid": "2020-11-18T00:00:00",
+      "sample_id": "v1:20201118T00",
+      "split": "train",
+      "sha256": "8fdba0b44dd6b1b1e6cb5905698c6cfa156b02a9c30cf6d76f7df570bfd030fd",
+      "n": {
+        "metar": 17527,
+        "aircraft": 80320,
+        "drifter": 1503
+      },
+      "status": {
+        "metar": "ok",
+        "aircraft": "ok",
+        "drifter": "ok"
+      }
+    },
+    {
+      "valid": "2020-11-23T06:00:00",
+      "sample_id": "v1:20201123T06",
+      "split": "train",
+      "sha256": "aaba0311be01c55d820bc917ecf5d5810932a693d76e71e6c88beaa7db63fe32",
+      "n": {
+        "metar": 17104,
+        "aircraft": 59999,
+        "drifter": 1444
+      },
+      "status": {
+        "metar": "ok",
+        "aircraft": "ok",
+        "drifter": "ok"
+      }
+    },
+    {
+      "valid": "2020-12-09T18:00:00",
+      "sample_id": "v1:20201209T18",
+      "split": "train",
+      "sha256": "90290de69745829c289e9dc62d7db5d1495f0a640ab54aaf4af5630b3cd5255e",
+      "n": {
+        "metar": 17783,
+        "aircraft": 73096,
+        "drifter": 1441
+      },
+      "status": {
+        "metar": "ok",
+        "aircraft": "ok",
+        "drifter": "ok"
+      }
+    },
+    {
+      "valid": "2020-12-19T12:00:00",
+      "sample_id": "v1:20201219T12",
+      "split": "train",
+      "sha256": "57c32fcad37a81cfbdac64dec139bce00c42e9d40e6f405a4a962e9444dc731c",
+      "n": {
+        "metar": 17330,
+        "aircraft": 30555,
+        "drifter": 1388
+      },
+      "status": {
+        "metar": "ok",
+        "aircraft": "ok",
+        "drifter": "ok"
+      }
+    },
+    {
+      "valid": "2020-12-23T06:00:00",
+      "sample_id": "v1:20201223T06",
+      "split": "train",
+      "sha256": "4740b1e740f6620847b3a6d5e08d3bb714af3137d9f11becf1d7811512c78aca",
+      "n": {
+        "metar": 17055,
+        "aircraft": 85809,
+        "drifter": 1447
+      },
+      "status": {
+        "metar": "ok",
+        "aircraft": "ok",
+        "drifter": "ok"
+      }
+    },
+    {
+      "valid": "2020-12-27T00:00:00",
+      "sample_id": "v1:20201227T00",
+      "split": "train",
+      "sha256": "fe5ffbd78adcd19227243a59c31942080066c80bbdb1a2f56de11d7294ee69f5",
+      "n": {
+        "metar": 17079,
+        "aircraft": 91761,
+        "drifter": 1414
+      },
+      "status": {
+        "metar": "ok",
+        "aircraft": "ok",
+        "drifter": "ok"
+      }
+    },
+    {
+      "valid": "2021-01-06T06:00:00",
+      "sample_id": "v1:20210106T06",
+      "split": "val",
+      "sha256": "e7fdda185b58fd351fb267f898820ed1972e77191b2a988e2a50734cb13a152d",
+      "n": {
+        "metar": 17053,
+        "aircraft": 71099,
+        "drifter": 1445
+      },
+      "status": {
+        "metar": "ok",
+        "aircraft": "ok",
+        "drifter": "ok"
+      }
+    },
+    {
+      "valid": "2021-01-07T12:00:00",
+      "sample_id": "v1:20210107T12",
+      "split": "val",
+      "sha256": "1af93412227e23efb97d651fb8b76b3822d524090a0b97cf6a461559e9f68654",
+      "n": {
+        "metar": 17429,
+        "aircraft": 26105,
+        "drifter": 1375
+      },
+      "status": {
+        "metar": "ok",
+        "aircraft": "ok",
+        "drifter": "ok"
+      }
+    },
+    {
+      "valid": "2021-01-11T18:00:00",
+      "sample_id": "v1:20210111T18",
+      "split": "val",
+      "sha256": "ea4ad4db3872580dd511d9f64757b15f91fca785c387d186af0ae9becbcd452b",
+      "n": {
+        "metar": 17618,
+        "aircraft": 53168,
+        "drifter": 1448
+      },
+      "status": {
+        "metar": "ok",
+        "aircraft": "ok",
+        "drifter": "ok"
+      }
+    },
+    {
+      "valid": "2021-01-15T00:00:00",
+      "sample_id": "v1:20210115T00",
+      "split": "val",
+      "sha256": "968938a17e3533eaf718e90163f42f6d5aeab67797e63728ced0289b639de5e7",
+      "n": {
+        "metar": 17396,
+        "aircraft": 95105,
+        "drifter": 1462
+      },
+      "status": {
+        "metar": "ok",
+        "aircraft": "ok",
+        "drifter": "ok"
+      }
+    },
+    {
+      "valid": "2021-01-30T00:00:00",
+      "sample_id": "v1:20210130T00",
+      "split": "val",
+      "sha256": "268f5bba987f9b0d7f03279ec7930b10e564497874b7f2696bc8e2dc3a8b506f",
+      "n": {
+        "metar": 17430,
+        "aircraft": 91387,
+        "drifter": 1387
+      },
+      "status": {
+        "metar": "ok",
+        "aircraft": "ok",
+        "drifter": "ok"
+      }
+    },
+    {
+      "valid": "2021-02-16T12:00:00",
+      "sample_id": "v1:20210216T12",
+      "split": "val",
+      "sha256": "65a6883b0de370ebb8e93833faeb5f8e41918939fe686d39564399f7257e48d0",
+      "n": {
+        "metar": 17164,
+        "aircraft": 15363,
+        "drifter": 1206
+      },
+      "status": {
+        "metar": "ok",
+        "aircraft": "ok",
+        "drifter": "ok"
+      }
+    },
+    {
+      "valid": "2021-02-19T00:00:00",
+      "sample_id": "v1:20210219T00",
+      "split": "val",
+      "sha256": "ddba626f4bfd13e35e46acdee95bafa85580f0d87066eac3151ba32ac264a67d",
+      "n": {
+        "metar": 17407,
+        "aircraft": 81182,
+        "drifter": 1321
+      },
+      "status": {
+        "metar": "ok",
+        "aircraft": "ok",
+        "drifter": "ok"
+      }
+    },
+    {
+      "valid": "2021-02-20T06:00:00",
+      "sample_id": "v1:20210220T06",
+      "split": "val",
+      "sha256": "e51e3bb4f709f1d050ed389a3754b0473c22d96b39522a6c1c3a98f867743a3c",
+      "n": {
+        "metar": 16072,
+        "aircraft": 64604,
+        "drifter": 1342
+      },
+      "status": {
+        "metar": "ok",
+        "aircraft": "ok",
+        "drifter": "ok"
+      }
+    },
+    {
+      "valid": "2021-02-27T18:00:00",
+      "sample_id": "v1:20210227T18",
+      "split": "val",
+      "sha256": "2209182362baea3930e9b67c708f26309c140050946afef7d974d2b2f1fdda7b",
+      "n": {
+        "metar": 17553,
+        "aircraft": 69673,
+        "drifter": 1249
+      },
+      "status": {
+        "metar": "ok",
+        "aircraft": "ok",
+        "drifter": "ok"
+      }
+    },
+    {
+      "valid": "2021-03-05T18:00:00",
+      "sample_id": "v1:20210305T18",
+      "split": "val",
+      "sha256": "29f08fe9401f71e5ad296b476f222d2b0f68c97d3eee68617da7044bb2987c3e",
+      "n": {
+        "metar": 17873,
+        "aircraft": 74821,
+        "drifter": 1272
+      },
+      "status": {
+        "metar": "ok",
+        "aircraft": "ok",
+        "drifter": "ok"
+      }
+    },
+    {
+      "valid": "2021-03-08T06:00:00",
+      "sample_id": "v1:20210308T06",
+      "split": "val",
+      "sha256": "0f9d070ee6facb0633bdf67adf7aad50baecd44b8649f517a220e42ca321eac8",
+      "n": {
+        "metar": 17154,
+        "aircraft": 64704,
+        "drifter": 1297
+      },
+      "status": {
+        "metar": "ok",
+        "aircraft": "ok",
+        "drifter": "ok"
+      }
+    },
+    {
+      "valid": "2021-03-09T12:00:00",
+      "sample_id": "v1:20210309T12",
+      "split": "val",
+      "sha256": "03a15e67a7c86d9f3371f41da8a5dc8d3a25031f5b3355bc16108bece602dc81",
+      "n": {
+        "metar": 17611,
+        "aircraft": 26816,
+        "drifter": 1303
+      },
+      "status": {
+        "metar": "ok",
+        "aircraft": "ok",
+        "drifter": "ok"
+      }
+    },
+    {
+      "valid": "2021-03-15T00:00:00",
+      "sample_id": "v1:20210315T00",
+      "split": "val",
+      "sha256": "c51d1864aaa4299fe8ae7360e3f9fb0c970c7e11370aa87e6e79efb1c265e705",
+      "n": {
+        "metar": 17296,
+        "aircraft": 92683,
+        "drifter": 1002
+      },
+      "status": {
+        "metar": "ok",
+        "aircraft": "ok",
+        "drifter": "ok"
+      }
+    },
+    {
+      "valid": "2021-04-01T12:00:00",
+      "sample_id": "v1:20210401T12",
+      "split": "val",
+      "sha256": "205938d5707df4e8ab876eba654012e562578ba30f0245e19dc7cd97e33f5569",
+      "n": {
+        "metar": 17565,
+        "aircraft": 35231,
+        "drifter": 1345
+      },
+      "status": {
+        "metar": "ok",
+        "aircraft": "ok",
+        "drifter": "ok"
+      }
+    },
+    {
+      "valid": "2021-04-13T00:00:00",
+      "sample_id": "v1:20210413T00",
+      "split": "val",
+      "sha256": "8730314f5b676e135cc926dbaead9381d8b228293e8f3ad7ebcb50fd75764524",
+      "n": {
+        "metar": 17409,
+        "aircraft": 105241,
+        "drifter": 1522
+      },
+      "status": {
+        "metar": "ok",
+        "aircraft": "ok",
+        "drifter": "ok"
+      }
+    },
+    {
+      "valid": "2021-04-13T06:00:00",
+      "sample_id": "v1:20210413T06",
+      "split": "val",
+      "sha256": "97f23576bebe376ea774055792de7d24f9491bf4479b4ec2ea626ac61ba846d1",
+      "n": {
+        "metar": 17232,
+        "aircraft": 77028,
+        "drifter": 1340
+      },
+      "status": {
+        "metar": "ok",
+        "aircraft": "ok",
+        "drifter": "ok"
+      }
+    },
+    {
+      "valid": "2021-04-30T18:00:00",
+      "sample_id": "v1:20210430T18",
+      "split": "val",
+      "sha256": "b55c47a09c4b8235638505986e4fbd8042582df8151418817266f200168e0174",
+      "n": {
+        "metar": 17819,
+        "aircraft": 93792,
+        "drifter": 1321
+      },
+      "status": {
+        "metar": "ok",
+        "aircraft": "ok",
+        "drifter": "ok"
+      }
+    },
+    {
+      "valid": "2021-05-07T12:00:00",
+      "sample_id": "v1:20210507T12",
+      "split": "val",
+      "sha256": "32868c323b128b00c36562eb2e3724da1158655d97268a31d711bc05eaf73dcd",
+      "n": {
+        "metar": 17815,
+        "aircraft": 37794,
+        "drifter": 1262
+      },
+      "status": {
+        "metar": "ok",
+        "aircraft": "ok",
+        "drifter": "ok"
+      }
+    },
+    {
+      "valid": "2021-05-16T18:00:00",
+      "sample_id": "v1:20210516T18",
+      "split": "val",
+      "sha256": "00a41945151429b6227a9683f22afc5a358de518d4800f1cacf7a14e8bffc3b0",
+      "n": {
+        "metar": 17671,
+        "aircraft": 87355,
+        "drifter": 1316
+      },
+      "status": {
+        "metar": "ok",
+        "aircraft": "ok",
+        "drifter": "ok"
+      }
+    },
+    {
+      "valid": "2021-05-23T00:00:00",
+      "sample_id": "v1:20210523T00",
+      "split": "val",
+      "sha256": "e8ee9919c03336e35e391bd5d3e861ead64b4a3b5f6614729eec304a393d2a9c",
+      "n": {
+        "metar": 17379,
+        "aircraft": 98324,
+        "drifter": 967
+      },
+      "status": {
+        "metar": "ok",
+        "aircraft": "ok",
+        "drifter": "ok"
+      }
+    },
+    {
+      "valid": "2021-05-29T06:00:00",
+      "sample_id": "v1:20210529T06",
+      "split": "val",
+      "sha256": "f66912520e4547f58dcef8244f10a612c44e347d7bebe53519e0f9d261647694",
+      "n": {
+        "metar": 17099,
+        "aircraft": 80281,
+        "drifter": 1304
+      },
+      "status": {
+        "metar": "ok",
+        "aircraft": "ok",
+        "drifter": "ok"
+      }
+    },
+    {
+      "valid": "2021-06-13T06:00:00",
+      "sample_id": "v1:20210613T06",
+      "split": "val",
+      "sha256": "ad59718744060a95ae8b70cf79aaaedd29ce964b626d9dc41d987d68f4d14718",
+      "n": {
+        "metar": 17062,
+        "aircraft": 72271,
+        "drifter": 1167
+      },
+      "status": {
+        "metar": "ok",
+        "aircraft": "ok",
+        "drifter": "ok"
+      }
+    },
+    {
+      "valid": "2021-06-16T18:00:00",
+      "sample_id": "v1:20210616T18",
+      "split": "val",
+      "sha256": "e1435f643ba9e56df977a8bb29f0467e889cb53e3be70d23a2e4e08861dbd7ae",
+      "n": {
+        "metar": 17724,
+        "aircraft": 96304,
+        "drifter": 1295
+      },
+      "status": {
+        "metar": "ok",
+        "aircraft": "ok",
+        "drifter": "ok"
+      }
+    },
+    {
+      "valid": "2021-06-22T00:00:00",
+      "sample_id": "v1:20210622T00",
+      "split": "val",
+      "sha256": "83823f92d2b4afaaffcc9c589e40d8a9fd642d6ec5f955839f3825469c0648b3",
+      "n": {
+        "metar": 17324,
+        "aircraft": 102912,
+        "drifter": 1088
+      },
+      "status": {
+        "metar": "ok",
+        "aircraft": "ok",
+        "drifter": "ok"
+      }
+    },
+    {
+      "valid": "2021-06-23T12:00:00",
+      "sample_id": "v1:20210623T12",
+      "split": "val",
+      "sha256": "8820d2ab10105b6439576424e99899c5ec9c2eb6879c8beee1e48ae3743e4556",
+      "n": {
+        "metar": 17568,
+        "aircraft": 42650,
+        "drifter": 1068
+      },
+      "status": {
+        "metar": "ok",
+        "aircraft": "ok",
+        "drifter": "ok"
+      }
+    },
+    {
+      "valid": "2021-07-01T06:00:00",
+      "sample_id": "v1:20210701T06",
+      "split": "val",
+      "sha256": "214dee50417041ecdfec4d8666af6c039b1a12d1db06a0d578023cc64356169c",
+      "n": {
+        "metar": 17172,
+        "aircraft": 97486,
+        "drifter": 1288
+      },
+      "status": {
+        "metar": "ok",
+        "aircraft": "ok",
+        "drifter": "ok"
+      }
+    },
+    {
+      "valid": "2021-07-07T12:00:00",
+      "sample_id": "v1:20210707T12",
+      "split": "val",
+      "sha256": "77fe56258532ef1d927efcbe8dafa3af86b396afb573b0ee70bf89e7b66b66d9",
+      "n": {
+        "metar": 17657,
+        "aircraft": 40380,
+        "drifter": 1261
+      },
+      "status": {
+        "metar": "ok",
+        "aircraft": "ok",
+        "drifter": "ok"
+      }
+    },
+    {
+      "valid": "2021-07-11T00:00:00",
+      "sample_id": "v1:20210711T00",
+      "split": "val",
+      "sha256": "cb4fa0ed52d0828db258bed233d1a7521f009aec344aeca7a1d388342c476b34",
+      "n": {
+        "metar": 17237,
+        "aircraft": 103705,
+        "drifter": 1217
+      },
+      "status": {
+        "metar": "ok",
+        "aircraft": "ok",
+        "drifter": "ok"
+      }
+    },
+    {
+      "valid": "2021-07-20T18:00:00",
+      "sample_id": "v1:20210720T18",
+      "split": "val",
+      "sha256": "8763d007fd87395d3cf050674e7cbc8fa919a2b16337fc8121b933ba30c8872a",
+      "n": {
+        "metar": 17713,
+        "aircraft": 106660,
+        "drifter": 1374
+      },
+      "status": {
+        "metar": "ok",
+        "aircraft": "ok",
+        "drifter": "ok"
+      }
+    },
+    {
+      "valid": "2021-07-25T00:00:00",
+      "sample_id": "v1:20210725T00",
+      "split": "val",
+      "sha256": "4b56fb6437b9c39bbd46eeb59e71597041aa27aca6edb790ce4e23386bd6f9c6",
+      "n": {
+        "metar": 17122,
+        "aircraft": 59634,
+        "drifter": 1275
+      },
+      "status": {
+        "metar": "ok",
+        "aircraft": "partial_archive",
+        "drifter": "ok"
+      }
+    },
+    {
+      "valid": "2021-08-04T00:00:00",
+      "sample_id": "v1:20210804T00",
+      "split": "val",
+      "sha256": "374a18abe460a900b5d543d293c3e48cd13523fad99179c8ddb8f3fedcc42b78",
+      "n": {
+        "metar": 17461,
+        "aircraft": 118981,
+        "drifter": 1310
+      },
+      "status": {
+        "metar": "ok",
+        "aircraft": "ok",
+        "drifter": "ok"
+      }
+    },
+    {
+      "valid": "2021-08-12T18:00:00",
+      "sample_id": "v1:20210812T18",
+      "split": "val",
+      "sha256": "ae1e0fb4da0eb544aa28536b45066246b3f0ae27f82753ad1e36a86e9c68dde6",
+      "n": {
+        "metar": 17729,
+        "aircraft": 116664,
+        "drifter": 1354
+      },
+      "status": {
+        "metar": "ok",
+        "aircraft": "ok",
+        "drifter": "ok"
+      }
+    },
+    {
+      "valid": "2021-08-22T12:00:00",
+      "sample_id": "v1:20210822T12",
+      "split": "val",
+      "sha256": "038e5975803792bddafe5bccf66e3e0330c32411549a3968fb20d6ae92e99d0c",
+      "n": {
+        "metar": 17350,
+        "aircraft": 26624,
+        "drifter": 1102
+      },
+      "status": {
+        "metar": "ok",
+        "aircraft": "ok",
+        "drifter": "ok"
+      }
+    },
+    {
+      "valid": "2021-08-25T06:00:00",
+      "sample_id": "v1:20210825T06",
+      "split": "val",
+      "sha256": "ccddcda2a78a4ced2730254073207a363125b712c4f15cccfba4a2c542f9cb68",
+      "n": {
+        "metar": 17137,
+        "aircraft": 0,
+        "drifter": 1122
+      },
+      "status": {
+        "metar": "ok",
+        "aircraft": "archive_missing",
+        "drifter": "ok"
+      }
+    },
+    {
+      "valid": "2021-09-07T18:00:00",
+      "sample_id": "v1:20210907T18",
+      "split": "val",
+      "sha256": "8a622ece1b5bb85b0b71e58bb3eeeb096be9fb800c8ba79a0427263b47b1a927",
+      "n": {
+        "metar": 17577,
+        "aircraft": 98555,
+        "drifter": 1095
+      },
+      "status": {
+        "metar": "ok",
+        "aircraft": "ok",
+        "drifter": "ok"
+      }
+    },
+    {
+      "valid": "2021-09-08T06:00:00",
+      "sample_id": "v1:20210908T06",
+      "split": "val",
+      "sha256": "3a82304101c1658808024f3f9634326cee9ae7de59785048f99be31f88c346d7",
+      "n": {
+        "metar": 17023,
+        "aircraft": 87781,
+        "drifter": 1111
+      },
+      "status": {
+        "metar": "ok",
+        "aircraft": "ok",
+        "drifter": "ok"
+      }
+    },
+    {
+      "valid": "2021-09-10T12:00:00",
+      "sample_id": "v1:20210910T12",
+      "split": "val",
+      "sha256": "78e1191767f5a3dc3b897a51caf0e5e0e9bee02bd72a4e7ecc0c050b54802b0b",
+      "n": {
+        "metar": 17520,
+        "aircraft": 43025,
+        "drifter": 1088
+      },
+      "status": {
+        "metar": "ok",
+        "aircraft": "ok",
+        "drifter": "ok"
+      }
+    },
+    {
+      "valid": "2021-09-12T00:00:00",
+      "sample_id": "v1:20210912T00",
+      "split": "val",
+      "sha256": "62593163def1d9cbb75bc5417dff81e1b270db4eaee96a7830509e482938813f",
+      "n": {
+        "metar": 17096,
+        "aircraft": 111734,
+        "drifter": 1121
+      },
+      "status": {
+        "metar": "ok",
+        "aircraft": "ok",
+        "drifter": "ok"
+      }
+    },
+    {
+      "valid": "2021-10-05T06:00:00",
+      "sample_id": "v1:20211005T06",
+      "split": "val",
+      "sha256": "27e1057b74bca2412d2a6e047ab6601b4da365d2f411952855f27ddd8f0940dd",
+      "n": {
+        "metar": 17166,
+        "aircraft": 92930,
+        "drifter": 1099
+      },
+      "status": {
+        "metar": "ok",
+        "aircraft": "ok",
+        "drifter": "ok"
+      }
+    },
+    {
+      "valid": "2021-10-16T00:00:00",
+      "sample_id": "v1:20211016T00",
+      "split": "val",
+      "sha256": "32f96bede52165c4c0555fe6879521c285c189f692fd45a9b9e758dfe79c3ea0",
+      "n": {
+        "metar": 17467,
+        "aircraft": 123183,
+        "drifter": 1100
+      },
+      "status": {
+        "metar": "ok",
+        "aircraft": "ok",
+        "drifter": "ok"
+      }
+    },
+    {
+      "valid": "2021-10-28T12:00:00",
+      "sample_id": "v1:20211028T12",
+      "split": "val",
+      "sha256": "65f0560cf688a38d9e931338d85f148a7f40b3450346aca426d913877586cc6d",
+      "n": {
+        "metar": 17586,
+        "aircraft": 43108,
+        "drifter": 1004
+      },
+      "status": {
+        "metar": "ok",
+        "aircraft": "ok",
+        "drifter": "ok"
+      }
+    },
+    {
+      "valid": "2021-10-30T18:00:00",
+      "sample_id": "v1:20211030T18",
+      "split": "val",
+      "sha256": "89f8c53dc90e3146f8467a34882eb67501c80d17fce1387c08760975064043f2",
+      "n": {
+        "metar": 17430,
+        "aircraft": 96432,
+        "drifter": 972
+      },
+      "status": {
+        "metar": "ok",
+        "aircraft": "ok",
+        "drifter": "ok"
+      }
+    },
+    {
+      "valid": "2021-11-02T18:00:00",
+      "sample_id": "v1:20211102T18",
+      "split": "val",
+      "sha256": "840ca50fcc0d83fe34477884c6b077fc83f2f883eeb0ececb824be7c0e2eee04",
+      "n": {
+        "metar": 17602,
+        "aircraft": 106073,
+        "drifter": 1062
+      },
+      "status": {
+        "metar": "ok",
+        "aircraft": "ok",
+        "drifter": "ok"
+      }
+    },
+    {
+      "valid": "2021-11-10T00:00:00",
+      "sample_id": "v1:20211110T00",
+      "split": "val",
+      "sha256": "84235908562d25b51aea3e9bab6eade42363ddda8a8fe543d9cc6d338efe5e00",
+      "n": {
+        "metar": 17468,
+        "aircraft": 124784,
+        "drifter": 1028
+      },
+      "status": {
+        "metar": "ok",
+        "aircraft": "ok",
+        "drifter": "ok"
+      }
+    },
+    {
+      "valid": "2021-11-20T06:00:00",
+      "sample_id": "v1:20211120T06",
+      "split": "val",
+      "sha256": "ab48b7111fe4e55e3e6501790c95b4f5092cfebee39b14c9ab35710bce1e39dd",
+      "n": {
+        "metar": 17151,
+        "aircraft": 108926,
+        "drifter": 987
+      },
+      "status": {
+        "metar": "ok",
+        "aircraft": "ok",
+        "drifter": "ok"
+      }
+    },
+    {
+      "valid": "2021-11-22T12:00:00",
+      "sample_id": "v1:20211122T12",
+      "split": "val",
+      "sha256": "9014cab7ae16d44301a074a4201b98bcf3446bd9168409efc3cd90fe7b1b254d",
+      "n": {
+        "metar": 17561,
+        "aircraft": 26354,
+        "drifter": 995
+      },
+      "status": {
+        "metar": "ok",
+        "aircraft": "ok",
+        "drifter": "ok"
+      }
+    },
+    {
+      "valid": "2021-12-13T06:00:00",
+      "sample_id": "v1:20211213T06",
+      "split": "val",
+      "sha256": "c291797c9c1e1f26d4bf4a7f5f9ad9f1e6b55a6337be83073c1686a097adb952",
+      "n": {
+        "metar": 17157,
+        "aircraft": 101021,
+        "drifter": 940
+      },
+      "status": {
+        "metar": "ok",
+        "aircraft": "ok",
+        "drifter": "ok"
+      }
+    },
+    {
+      "valid": "2021-12-13T18:00:00",
+      "sample_id": "v1:20211213T18",
+      "split": "val",
+      "sha256": "3729fffbc479a66285f86966e223285d48d159755814315e588568bff397a3dd",
+      "n": {
+        "metar": 17691,
+        "aircraft": 96305,
+        "drifter": 911
+      },
+      "status": {
+        "metar": "ok",
+        "aircraft": "ok",
+        "drifter": "ok"
+      }
+    },
+    {
+      "valid": "2021-12-30T00:00:00",
+      "sample_id": "v1:20211230T00",
+      "split": "val",
+      "sha256": "831822f561ab908cb8169e14ad28f694736e4520e8bc712a795e214509690cab",
+      "n": {
+        "metar": 17501,
+        "aircraft": 130312,
+        "drifter": 898
+      },
+      "status": {
+        "metar": "ok",
+        "aircraft": "ok",
+        "drifter": "ok"
+      }
+    },
+    {
+      "valid": "2021-12-31T12:00:00",
+      "sample_id": "v1:20211231T12",
+      "split": "val",
+      "sha256": "17d8eb43ab7c1a283a405c916965b509bd6c52350ffdf514cd8738383f3cc8c0",
+      "n": {
+        "metar": 17347,
+        "aircraft": 45123,
+        "drifter": 917
+      },
+      "status": {
+        "metar": "ok",
+        "aircraft": "ok",
+        "drifter": "ok"
+      }
+    },
+    {
+      "valid": "2022-01-02T12:00:00",
+      "sample_id": "v1:20220102T12",
+      "split": "test",
+      "sha256": "e727df61692f19a24dd604e719f52e0e37b87aed107595acbd0fa1c1a44b4f19",
+      "n": {
+        "metar": 17194,
+        "aircraft": 22725,
+        "drifter": 914
+      },
+      "status": {
+        "metar": "ok",
+        "aircraft": "ok",
+        "drifter": "ok"
+      }
+    },
+    {
+      "valid": "2022-01-22T06:00:00",
+      "sample_id": "v1:20220122T06",
+      "split": "test",
+      "sha256": "96ef6938ba54916fff2de6981a56b8798df679b6d5dcc294214cb3d1c7c606ac",
+      "n": {
+        "metar": 16973,
+        "aircraft": 99357,
+        "drifter": 923
+      },
+      "status": {
+        "metar": "ok",
+        "aircraft": "ok",
+        "drifter": "ok"
+      }
+    },
+    {
+      "valid": "2022-01-28T18:00:00",
+      "sample_id": "v1:20220128T18",
+      "split": "test",
+      "sha256": "5eb00cf179af1917bb79a6b10d357ffdfd997709fe382064564387909ef9cc21",
+      "n": {
+        "metar": 17840,
+        "aircraft": 101946,
+        "drifter": 913
+      },
+      "status": {
+        "metar": "ok",
+        "aircraft": "ok",
+        "drifter": "ok"
+      }
+    },
+    {
+      "valid": "2022-01-30T00:00:00",
+      "sample_id": "v1:20220130T00",
+      "split": "test",
+      "sha256": "9a693bc6db3e592d073b9d665cf133f74d291f641f207a2a5c5bfafb3e3c1d1c",
+      "n": {
+        "metar": 17296,
+        "aircraft": 96662,
+        "drifter": 913
+      },
+      "status": {
+        "metar": "ok",
+        "aircraft": "ok",
+        "drifter": "ok"
+      }
+    },
+    {
+      "valid": "2022-02-01T06:00:00",
+      "sample_id": "v1:20220201T06",
+      "split": "test",
+      "sha256": "4817baa3bb109461507f4a3ea3963e1418d46e4b733aba0413d930a2684d3280",
+      "n": {
+        "metar": 17240,
+        "aircraft": 107005,
+        "drifter": 922
+      },
+      "status": {
+        "metar": "ok",
+        "aircraft": "ok",
+        "drifter": "ok"
+      }
+    },
+    {
+      "valid": "2022-02-12T18:00:00",
+      "sample_id": "v1:20220212T18",
+      "split": "test",
+      "sha256": "2432b279be41029fa69fda5cff5554623a2569f91f457bf7ea3a93dcd4694073",
+      "n": {
+        "metar": 17522,
+        "aircraft": 90802,
+        "drifter": 949
+      },
+      "status": {
+        "metar": "ok",
+        "aircraft": "ok",
+        "drifter": "ok"
+      }
+    },
+    {
+      "valid": "2022-02-14T00:00:00",
+      "sample_id": "v1:20220214T00",
+      "split": "test",
+      "sha256": "cc22afc2a8e7f41101aa049e3656075bdab25cbe1ccdb46f2f6ce2ee5c0e6b7b",
+      "n": {
+        "metar": 17387,
+        "aircraft": 116939,
+        "drifter": 980
+      },
+      "status": {
+        "metar": "ok",
+        "aircraft": "ok",
+        "drifter": "ok"
+      }
+    },
+    {
+      "valid": "2022-02-24T12:00:00",
+      "sample_id": "v1:20220224T12",
+      "split": "test",
+      "sha256": "bfd24204692f299df701302c162414889b2656b7e86ec1f51defbca835c9bd6d",
+      "n": {
+        "metar": 17554,
+        "aircraft": 36024,
+        "drifter": 901
+      },
+      "status": {
+        "metar": "ok",
+        "aircraft": "ok",
+        "drifter": "ok"
+      }
+    },
+    {
+      "valid": "2022-03-05T18:00:00",
+      "sample_id": "v1:20220305T18",
+      "split": "test",
+      "sha256": "8d8c8bdf5a77895b6716cf93896273419b80179c3e0bdcac8d687123dcffbf02",
+      "n": {
+        "metar": 17589,
+        "aircraft": 90579,
+        "drifter": 882
+      },
+      "status": {
+        "metar": "ok",
+        "aircraft": "ok",
+        "drifter": "ok"
+      }
+    },
+    {
+      "valid": "2022-03-08T12:00:00",
+      "sample_id": "v1:20220308T12",
+      "split": "test",
+      "sha256": "342a8434fd26713dea46ffa8576fa16268855b314e92c7b1929df5aa5ee07479",
+      "n": {
+        "metar": 17633,
+        "aircraft": 36581,
+        "drifter": 908
+      },
+      "status": {
+        "metar": "ok",
+        "aircraft": "ok",
+        "drifter": "ok"
+      }
+    },
+    {
+      "valid": "2022-03-16T06:00:00",
+      "sample_id": "v1:20220316T06",
+      "split": "test",
+      "sha256": "2c4c948b989678dc0fc9e7da5a5961bc06baa97789197dd136a6a4587383e76b",
+      "n": {
+        "metar": 16830,
+        "aircraft": 98339,
+        "drifter": 1028
+      },
+      "status": {
+        "metar": "ok",
+        "aircraft": "ok",
+        "drifter": "ok"
+      }
+    },
+    {
+      "valid": "2022-03-22T00:00:00",
+      "sample_id": "v1:20220322T00",
+      "split": "test",
+      "sha256": "7e106e5eb3728742825aabef74507a1711b601d6ee3617f6de5bcefb6a4890c8",
+      "n": {
+        "metar": 17609,
+        "aircraft": 0,
+        "drifter": 920
+      },
+      "status": {
+        "metar": "ok",
+        "aircraft": "partial_archive",
+        "drifter": "ok"
+      }
+    },
+    {
+      "valid": "2022-03-29T00:00:00",
+      "sample_id": "v1:20220329T00",
+      "split": "test",
+      "sha256": "b2cc5529d092ad7d5b82f0d56282336ec8a31981d81a05b7cede3ad3bb31d9ef",
+      "n": {
+        "metar": 17476,
+        "aircraft": 123907,
+        "drifter": 1047
+      },
+      "status": {
+        "metar": "ok",
+        "aircraft": "ok",
+        "drifter": "ok"
+      }
+    },
+    {
+      "valid": "2022-04-01T06:00:00",
+      "sample_id": "v1:20220401T06",
+      "split": "test",
+      "sha256": "3f9d90623653af904a1d0cc9304ef13d60d4b0a1cd54ea77285f9be8b101d021",
+      "n": {
+        "metar": 17295,
+        "aircraft": 0,
+        "drifter": 937
+      },
+      "status": {
+        "metar": "ok",
+        "aircraft": "archive_missing",
+        "drifter": "ok"
+      }
+    },
+    {
+      "valid": "2022-04-05T18:00:00",
+      "sample_id": "v1:20220405T18",
+      "split": "test",
+      "sha256": "c3a13a287bf973b704f8ca703e9830fe4f0f946cc3b59f7f9a2cc26fa59baabf",
+      "n": {
+        "metar": 17774,
+        "aircraft": 0,
+        "drifter": 916
+      },
+      "status": {
+        "metar": "ok",
+        "aircraft": "archive_missing",
+        "drifter": "ok"
+      }
+    },
+    {
+      "valid": "2022-04-09T06:00:00",
+      "sample_id": "v1:20220409T06",
+      "split": "test",
+      "sha256": "afe916398b239a5c660eab6276bebbc11d81ba045b343a3fd4e8584e34de1883",
+      "n": {
+        "metar": 17125,
+        "aircraft": 0,
+        "drifter": 943
+      },
+      "status": {
+        "metar": "ok",
+        "aircraft": "archive_missing",
+        "drifter": "ok"
+      }
+    },
+    {
+      "valid": "2022-04-10T00:00:00",
+      "sample_id": "v1:20220410T00",
+      "split": "test",
+      "sha256": "886abfcee027da20704b60cf82960a1c7ba9b973bb3ae3361d430d5f35d40958",
+      "n": {
+        "metar": 17350,
+        "aircraft": 0,
+        "drifter": 939
+      },
+      "status": {
+        "metar": "ok",
+        "aircraft": "archive_missing",
+        "drifter": "ok"
+      }
+    },
+    {
+      "valid": "2022-04-16T12:00:00",
+      "sample_id": "v1:20220416T12",
+      "split": "test",
+      "sha256": "9d5fc9ac296a30dff9d36873f516c3cdeff7e25da6efa177123c76d049784b39",
+      "n": {
+        "metar": 17492,
+        "aircraft": 0,
+        "drifter": 923
+      },
+      "status": {
+        "metar": "ok",
+        "aircraft": "archive_missing",
+        "drifter": "ok"
+      }
+    },
+    {
+      "valid": "2022-05-02T00:00:00",
+      "sample_id": "v1:20220502T00",
+      "split": "test",
+      "sha256": "63f6425f07328fe47be8ee455fd7f2737d3c396134519876677dd3d9cc185539",
+      "n": {
+        "metar": 17441,
+        "aircraft": 120668,
+        "drifter": 968
+      },
+      "status": {
+        "metar": "ok",
+        "aircraft": "ok",
+        "drifter": "ok"
+      }
+    },
+    {
+      "valid": "2022-05-09T06:00:00",
+      "sample_id": "v1:20220509T06",
+      "split": "test",
+      "sha256": "2790709758986e6cef3c02709f0d9624f93f27778f4f2acb3171df9da39e4104",
+      "n": {
+        "metar": 17183,
+        "aircraft": 85089,
+        "drifter": 985
+      },
+      "status": {
+        "metar": "ok",
+        "aircraft": "ok",
+        "drifter": "ok"
+      }
+    },
+    {
+      "valid": "2022-05-22T12:00:00",
+      "sample_id": "v1:20220522T12",
+      "split": "test",
+      "sha256": "c0a5bdc85fd70742d394385caf39e6cef59497b0b4ea06636faea6b592064584",
+      "n": {
+        "metar": 17393,
+        "aircraft": 28955,
+        "drifter": 1088
+      },
+      "status": {
+        "metar": "ok",
+        "aircraft": "ok",
+        "drifter": "ok"
+      }
+    },
+    {
+      "valid": "2022-05-27T18:00:00",
+      "sample_id": "v1:20220527T18",
+      "split": "test",
+      "sha256": "0cc26b113a0b4aefca4aecf459492745b734e214b96d82c5d30ecbda23fa3b52",
+      "n": {
+        "metar": 17732,
+        "aircraft": 113141,
+        "drifter": 1083
+      },
+      "status": {
+        "metar": "ok",
+        "aircraft": "ok",
+        "drifter": "ok"
+      }
+    },
+    {
+      "valid": "2022-06-10T00:00:00",
+      "sample_id": "v1:20220610T00",
+      "split": "test",
+      "sha256": "7a6837e2a84a206e20f8685d1df94f91bdf0fdc79e2e7790f1314a1ca1fc843d",
+      "n": {
+        "metar": 17413,
+        "aircraft": 130371,
+        "drifter": 1116
+      },
+      "status": {
+        "metar": "ok",
+        "aircraft": "ok",
+        "drifter": "ok"
+      }
+    },
+    {
+      "valid": "2022-06-11T06:00:00",
+      "sample_id": "v1:20220611T06",
+      "split": "test",
+      "sha256": "a32844f8a3f071922ddf40ae54d1d1ca5a602c81498e3cc086727f9b59f7d4e2",
+      "n": {
+        "metar": 16929,
+        "aircraft": 107838,
+        "drifter": 1078
+      },
+      "status": {
+        "metar": "ok",
+        "aircraft": "ok",
+        "drifter": "ok"
+      }
+    },
+    {
+      "valid": "2022-06-11T18:00:00",
+      "sample_id": "v1:20220611T18",
+      "split": "test",
+      "sha256": "42eb02ca1b7b203dc29d91c8658d4082e35771e6a840fcbae7198acb43ec3db1",
+      "n": {
+        "metar": 17455,
+        "aircraft": 108532,
+        "drifter": 1085
+      },
+      "status": {
+        "metar": "ok",
+        "aircraft": "ok",
+        "drifter": "ok"
+      }
+    },
+    {
+      "valid": "2022-06-12T12:00:00",
+      "sample_id": "v1:20220612T12",
+      "split": "test",
+      "sha256": "b6b062f4dd4383590090af64c4338a183a6f31ae571481dc0dddc54dc420c76e",
+      "n": {
+        "metar": 17272,
+        "aircraft": 36097,
+        "drifter": 1074
+      },
+      "status": {
+        "metar": "ok",
+        "aircraft": "ok",
+        "drifter": "ok"
+      }
+    },
+    {
+      "valid": "2022-07-13T18:00:00",
+      "sample_id": "v1:20220713T18",
+      "split": "test",
+      "sha256": "4e72193395400a9e9a3d26d519137d54d62c8baf17c13ae22fe1431e7776d65a",
+      "n": {
+        "metar": 17587,
+        "aircraft": 120984,
+        "drifter": 1243
+      },
+      "status": {
+        "metar": "ok",
+        "aircraft": "ok",
+        "drifter": "ok"
+      }
+    },
+    {
+      "valid": "2022-07-20T12:00:00",
+      "sample_id": "v1:20220720T12",
+      "split": "test",
+      "sha256": "800e2593d0a2d3b2bce627a06a179647eb4a90345192c10330137afb765d23a3",
+      "n": {
+        "metar": 17446,
+        "aircraft": 53702,
+        "drifter": 1288
+      },
+      "status": {
+        "metar": "ok",
+        "aircraft": "ok",
+        "drifter": "ok"
+      }
+    },
+    {
+      "valid": "2022-07-21T06:00:00",
+      "sample_id": "v1:20220721T06",
+      "split": "test",
+      "sha256": "f6042b211bdae5c10096da2de8cda7263bdd2dc19173704b551a1851a8725d21",
+      "n": {
+        "metar": 16148,
+        "aircraft": 109907,
+        "drifter": 1387
+      },
+      "status": {
+        "metar": "ok",
+        "aircraft": "ok",
+        "drifter": "ok"
+      }
+    },
+    {
+      "valid": "2022-07-22T00:00:00",
+      "sample_id": "v1:20220722T00",
+      "split": "test",
+      "sha256": "d1ff55e5a8adfb465107c49f7e07669171bbea128642cdfcf8a623dcd0f26b1c",
+      "n": {
+        "metar": 17411,
+        "aircraft": 130264,
+        "drifter": 1403
+      },
+      "status": {
+        "metar": "ok",
+        "aircraft": "ok",
+        "drifter": "ok"
+      }
+    },
+    {
+      "valid": "2022-08-17T12:00:00",
+      "sample_id": "v1:20220817T12",
+      "split": "test",
+      "sha256": "09398d2c5a8fb95f31ed162915b4cbe3d9f63da5c2ac992d4906f1c70ebcacab",
+      "n": {
+        "metar": 17613,
+        "aircraft": 53792,
+        "drifter": 1519
+      },
+      "status": {
+        "metar": "ok",
+        "aircraft": "ok",
+        "drifter": "ok"
+      }
+    },
+    {
+      "valid": "2022-08-18T00:00:00",
+      "sample_id": "v1:20220818T00",
+      "split": "test",
+      "sha256": "c6f84d01f950c7b62e46023360c11073d8df05092b984200b07e84bbb6823719",
+      "n": {
+        "metar": 17446,
+        "aircraft": 128735,
+        "drifter": 1456
+      },
+      "status": {
+        "metar": "ok",
+        "aircraft": "ok",
+        "drifter": "ok"
+      }
+    },
+    {
+      "valid": "2022-08-19T18:00:00",
+      "sample_id": "v1:20220819T18",
+      "split": "test",
+      "sha256": "750f09df76b3e53207b8d6794f6e201d0d8117a900ae7625b2a3fad02a6dab8b",
+      "n": {
+        "metar": 17647,
+        "aircraft": 119601,
+        "drifter": 1416
+      },
+      "status": {
+        "metar": "ok",
+        "aircraft": "ok",
+        "drifter": "ok"
+      }
+    },
+    {
+      "valid": "2022-08-20T06:00:00",
+      "sample_id": "v1:20220820T06",
+      "split": "test",
+      "sha256": "b2616cfa87018e087e519392e161065a74bebe3aa2d240648c08bb0964dff0ad",
+      "n": {
+        "metar": 17035,
+        "aircraft": 104052,
+        "drifter": 1446
+      },
+      "status": {
+        "metar": "ok",
+        "aircraft": "ok",
+        "drifter": "ok"
+      }
+    },
+    {
+      "valid": "2022-09-02T00:00:00",
+      "sample_id": "v1:20220902T00",
+      "split": "test",
+      "sha256": "a15449e8e7eaefc9aaeec49aaa3bddd1e6c27e545467dbc6d162a273e0af7129",
+      "n": {
+        "metar": 17188,
+        "aircraft": 130575,
+        "drifter": 1491
+      },
+      "status": {
+        "metar": "ok",
+        "aircraft": "ok",
+        "drifter": "ok"
+      }
+    },
+    {
+      "valid": "2022-09-15T12:00:00",
+      "sample_id": "v1:20220915T12",
+      "split": "test",
+      "sha256": "fe86787d52b3ff1c86f2e6a0e7060024bdaa9f33acbdd16c2f718091cb57677a",
+      "n": {
+        "metar": 17658,
+        "aircraft": 46672,
+        "drifter": 1556
+      },
+      "status": {
+        "metar": "ok",
+        "aircraft": "ok",
+        "drifter": "ok"
+      }
+    },
+    {
+      "valid": "2022-09-20T06:00:00",
+      "sample_id": "v1:20220920T06",
+      "split": "test",
+      "sha256": "0e31eabf827384392cdc6bbda63b6e7220df266cb394c62c8c33720ba5d59db0",
+      "n": {
+        "metar": 16973,
+        "aircraft": 107461,
+        "drifter": 1431
+      },
+      "status": {
+        "metar": "ok",
+        "aircraft": "ok",
+        "drifter": "ok"
+      }
+    },
+    {
+      "valid": "2022-09-24T18:00:00",
+      "sample_id": "v1:20220924T18",
+      "split": "test",
+      "sha256": "3a942b92a0bc48b9988b57ad568c512889b68855a072513ae07890bba779f253",
+      "n": {
+        "metar": 17306,
+        "aircraft": 109858,
+        "drifter": 1752
+      },
+      "status": {
+        "metar": "ok",
+        "aircraft": "ok",
+        "drifter": "ok"
+      }
+    },
+    {
+      "valid": "2022-10-07T12:00:00",
+      "sample_id": "v1:20221007T12",
+      "split": "test",
+      "sha256": "7289a4182c823f2170e98edc0861b8fcdac053430f3b07e355bc6934c39eeee1",
+      "n": {
+        "metar": 17694,
+        "aircraft": 47551,
+        "drifter": 1438
+      },
+      "status": {
+        "metar": "ok",
+        "aircraft": "ok",
+        "drifter": "ok"
+      }
+    },
+    {
+      "valid": "2022-10-16T00:00:00",
+      "sample_id": "v1:20221016T00",
+      "split": "test",
+      "sha256": "02f27a137746474e2e9e174be3f7b82e5d5da15c33a3e49c2e0bf95235ad0b5a",
+      "n": {
+        "metar": 17169,
+        "aircraft": 120352,
+        "drifter": 1463
+      },
+      "status": {
+        "metar": "ok",
+        "aircraft": "ok",
+        "drifter": "ok"
+      }
+    },
+    {
+      "valid": "2022-10-28T18:00:00",
+      "sample_id": "v1:20221028T18",
+      "split": "test",
+      "sha256": "3741dc8221189c4285512d61064059eb2cf0ab4e57ad4f23d47e97c69bce952b",
+      "n": {
+        "metar": 17646,
+        "aircraft": 117967,
+        "drifter": 1443
+      },
+      "status": {
+        "metar": "ok",
+        "aircraft": "ok",
+        "drifter": "ok"
+      }
+    },
+    {
+      "valid": "2022-10-31T06:00:00",
+      "sample_id": "v1:20221031T06",
+      "split": "test",
+      "sha256": "53cbe8d2b2658ccbb13948d2bade7e9bca9fe7c7342c878b0b422844fd555c9e",
+      "n": {
+        "metar": 16988,
+        "aircraft": 88491,
+        "drifter": 1374
+      },
+      "status": {
+        "metar": "ok",
+        "aircraft": "ok",
+        "drifter": "ok"
+      }
+    },
+    {
+      "valid": "2022-11-01T12:00:00",
+      "sample_id": "v1:20221101T12",
+      "split": "test",
+      "sha256": "d3b1e16f76f1b8ce97bd19282015e44077b0cb64891b8828913edcbb52a9e136",
+      "n": {
+        "metar": 17455,
+        "aircraft": 45990,
+        "drifter": 1407
+      },
+      "status": {
+        "metar": "ok",
+        "aircraft": "ok",
+        "drifter": "ok"
+      }
+    },
+    {
+      "valid": "2022-11-03T06:00:00",
+      "sample_id": "v1:20221103T06",
+      "split": "test",
+      "sha256": "42de469d338ac9c81e52c8ea8df0586e61cd94bb901277c893858cd45e7fc0fa",
+      "n": {
+        "metar": 16914,
+        "aircraft": 100318,
+        "drifter": 1409
+      },
+      "status": {
+        "metar": "ok",
+        "aircraft": "ok",
+        "drifter": "ok"
+      }
+    },
+    {
+      "valid": "2022-11-04T00:00:00",
+      "sample_id": "v1:20221104T00",
+      "split": "test",
+      "sha256": "5cdbf4dd0dcacd002711784aefa431b11cef882f0f3d916ab32a22ffed58f88b",
+      "n": {
+        "metar": 17384,
+        "aircraft": 139558,
+        "drifter": 1503
+      },
+      "status": {
+        "metar": "ok",
+        "aircraft": "ok",
+        "drifter": "ok"
+      }
+    },
+    {
+      "valid": "2022-11-24T18:00:00",
+      "sample_id": "v1:20221124T18",
+      "split": "test",
+      "sha256": "95fa765bec4df5493993dedefbe90d2d170b45688d35cd2f3d6781e5bc7cc0ca",
+      "n": {
+        "metar": 17682,
+        "aircraft": 99922,
+        "drifter": 1275
+      },
+      "status": {
+        "metar": "ok",
+        "aircraft": "ok",
+        "drifter": "ok"
+      }
+    },
+    {
+      "valid": "2022-12-03T06:00:00",
+      "sample_id": "v1:20221203T06",
+      "split": "test",
+      "sha256": "095d0ff8784cfe6dd354f238830b27c6025e667f4d0d106c17b17b544ef1ec21",
+      "n": {
+        "metar": 16972,
+        "aircraft": 109261,
+        "drifter": 1239
+      },
+      "status": {
+        "metar": "ok",
+        "aircraft": "ok",
+        "drifter": "ok"
+      }
+    },
+    {
+      "valid": "2022-12-03T18:00:00",
+      "sample_id": "v1:20221203T18",
+      "split": "test",
+      "sha256": "c201fcb02eab674b6a3ce0d331cc2e020201a7586b230c71f974a04b34855c17",
+      "n": {
+        "metar": 17415,
+        "aircraft": 106098,
+        "drifter": 1249
+      },
+      "status": {
+        "metar": "ok",
+        "aircraft": "ok",
+        "drifter": "ok"
+      }
+    },
+    {
+      "valid": "2022-12-13T12:00:00",
+      "sample_id": "v1:20221213T12",
+      "split": "test",
+      "sha256": "c914fd3e708230705de8a22f53b78e5f568dc7f9a1b0de0c2e3d9a601254edcf",
+      "n": {
+        "metar": 17526,
+        "aircraft": 43765,
+        "drifter": 1195
+      },
+      "status": {
+        "metar": "ok",
+        "aircraft": "ok",
+        "drifter": "ok"
+      }
+    },
+    {
+      "valid": "2022-12-18T00:00:00",
+      "sample_id": "v1:20221218T00",
+      "split": "test",
+      "sha256": "d0c46a02be821bbb55f406e1c3dbb26184ac82e36e6425c0769db216df7705e8",
+      "n": {
+        "metar": 17172,
+        "aircraft": 135733,
+        "drifter": 1207
+      },
+      "status": {
+        "metar": "ok",
+        "aircraft": "ok",
+        "drifter": "ok"
+      }
+    },
+    {
+      "valid": "2022-12-31T18:00:00",
+      "sample_id": "v1:20221231T18",
+      "split": "test",
+      "sha256": "5823c3470b6b0df1fa8f014d83367fa4b03f03af75fa4890bc42433258ae876c",
+      "n": {
+        "metar": 17146,
+        "aircraft": 109789,
+        "drifter": 1154
+      },
+      "status": {
+        "metar": "ok",
+        "aircraft": "ok",
+        "drifter": "ok"
+      }
+    }
+  ],
+  "aggregate_sha256": "85b56ef0914d7e9c9d07d094164eed9705e916c8b550bd3adf72ecca5702aa3c"
+}

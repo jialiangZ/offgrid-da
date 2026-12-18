@@ -1,0 +1,46 @@
+{
+  "generated": "2026-12-18T22:17:30",
+  "v1_0": {
+    "manifest_git_heads": {
+      "raw/inventory.json": "03c1ccd7a5ccddc9641835c37523306ba2c1858a",
+      "canonical/summary.json": null,
+      "cycles/metar/manifest.json": "03c1ccd7a5ccddc9641835c37523306ba2c1858a",
+      "cycles/aircraft/manifest.json": "9cf4a0188ac9e0e810dc90b895920b0bc4f5fa2a",
+      "cycles/drifter/manifest.json": "9cf4a0188ac9e0e810dc90b895920b0bc4f5fa2a",
+      "static/manifest.json": "03c1ccd7a5ccddc9641835c37523306ba2c1858a",
+      "freeze/v1.0/dataset_v1.json": "03c1ccd7a5ccddc9641835c37523306ba2c1858a"
+    },
+    "manifest_generated": {
+      "raw/inventory.json": "2026-12-18T04:17:22",
+      "canonical/summary.json": "2026-12-18T22:06:37",
+      "cycles/metar/manifest.json": "2026-12-18T09:53:46",
+      "cycles/aircraft/manifest.json": "2026-12-18T22:07:10",
+      "cycles/drifter/manifest.json": "2026-12-18T22:07:12",
+      "static/manifest.json": "2026-12-18T04:32:49",
+      "freeze/v1.0/dataset_v1.json": "2026-12-18T12:32:14"
+    },
+    "commits": {
+      "03c1ccd7a5ccddc9641835c37523306ba2c1858a": {
+        "committed": "2026-12-18T04:08:27+08:00",
+        "subject": "docs: hand off Dataset V1 preparation and freeze, cancel C1 selection training"
+      },
+      "9cf4a0188ac9e0e810dc90b895920b0bc4f5fa2a": {
+        "committed": "2026-12-18T16:01:18+08:00",
+        "subject": "dataset_v1 v1.0.1 fixes (P1–P3): derived-cache isolation, sfcshp decoder position/classification fix, interpolation flags, storage migration tooling"
+      }
+    },
+    "implementation_commit_5084c66_committed": "2026-12-18T12:36:19+08:00",
+    "assessment": "every v1.0 manifest records HEAD 03c1ccd (the plan commit) while the implementation was uncommitted in the worktree during the run and committed afterwards as 5084c66; the run-time worktree content therefore cannot be proven identical to 5084c66 → run-time code identity = UNKNOWN (recorded as such); the manifest signatures (view / stats / static) pin the data products themselves"
+  },
+  "v1_0_1": {
+    "head": "9cf4a0188ac9e0e810dc90b895920b0bc4f5fa2a",
+    "dirty": true,
+    "dirty_diff_sha256": "4ee0dc8736ee38d97335d774f50a310baac3ecaacc61449dee1613a9a1c0dc41",
+    "python": "3.12.16",
+    "platform": "Linux-6.8.0-149-generic-x86_64-with-glibc2.35",
+    "numpy": "2.5.5",
+    "pandas": "3.1.2",
+    "note": "fixes are committed before the acceptance runs; acceptance outputs record HEAD and the dirty state at run time",
+    "torch": "2.13.0+cu130"
+  }
+}

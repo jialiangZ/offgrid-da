@@ -26,16 +26,16 @@ import pandas as pd
 from .common import ROOT, CANON, CYCLES, AUDIT, atomic_json, timestamp, git_head, read_json, canonical_path, stamp_of, all_cycles
 from .views import view_path
 
-BREAK = pd.Timestamp("2020-10-22T06:00:00Z")
+BREAK = pd.Timestamp("2020-10-22T06:00:00")     # naive UTC (funnel valid times are compared naive)
 WINDOW = ("2020-09-01", "2020-12-31")
 
 
 def _funnel(version_dir: Path | None = None) -> pd.DataFrame:
     p = (version_dir or CYCLES) / "drifter" / "funnel.csv"
-    f = pd.read_csv(p); f["valid"] = pd.to_datetime(f.valid); return f
+    f = pd.read_csv(p); f["valid"] = pd.to_datetime(f.valid, utc=True).dt.tz_convert(None).astype("datetime64[ns]"); return f
 
 
-def breakpoint_table(version_dir: Path | None = None) -> pd.DataFrame:
+def breakpoint_table(version_dir: Path | None = None, tag: str = "") -> pd.DataFrame:
     f = _funnel(version_dir)
     for y in (2019, 2020, 2021):
         g = f[(f.valid.dt.year == y) & (f.valid.dt.month.between(9, 12))]
@@ -51,32 +51,50 @@ def breakpoint_table(version_dir: Path | None = None) -> pd.DataFrame:
     for (y, m), g in f.groupby([f.valid.dt.year, f.valid.dt.month]):
         med = g.groupby(g.valid.dt.hour).n_tokens.median()
         rows.append({"year": y, "month": m, "phase_medians_mean": float(med.mean()), **{f"median_{h:02d}Z": float(med.get(h, np.nan)) for h in (0, 6, 12, 18)}, "platforms_median": float(g.n_platforms.median()), "masked_platforms_median": float(g.n_platforms_masked.median())})
-    mon = pd.DataFrame(rows); mon.to_csv(AUDIT / "buoy_monthly_phase_medians.csv", index=False)
-    out.to_csv(AUDIT / "buoy_breakpoint.csv", index=False)
+    mon = pd.DataFrame(rows); mon.to_csv(AUDIT / f"buoy_monthly_phase_medians{tag}.csv", index=False)
+    out.to_csv(AUDIT / f"buoy_breakpoint{tag}.csv", index=False)
     return out
 
 
-def object_table(valid_from="2020-10-19T00", valid_to="2020-10-26T18", extra=("2020-09-15T12", "2020-11-15T12", "2020-12-15T12", "2019-10-15T12", "2019-11-15T12", "2021-10-15T12", "2021-11-15T12")) -> pd.DataFrame:
-    """Per NNJA sfcshp object: bytes, messages, subsets, bulletin families (rows / positioned / with platform id / T / MSLP), classes, decode stats."""
-    stamps = sorted({stamp_of(v) for v in all_cycles((2020,)) if pd.Timestamp(valid_from) <= v <= pd.Timestamp(valid_to)} | {stamp_of(pd.Timestamp(e)) for e in extra})
+V1_ARCHIVE = CYCLES.parent / "_versions/v1.0/canonical/sfcshp"
+
+
+def _canon_path(version: str, valid) -> Path:
+    """Canonical parquet of a version: 'current' (the authoritative tree) or 'v1_0' (the archived v1.0 shard)."""
+    if version == "v1_0" and V1_ARCHIVE.exists():
+        v = pd.Timestamp(valid); return V1_ARCHIVE / f"{v.year}/{v.month:02d}/gdas.{v:%Y%m%d}.t{v.hour:02d}z.sfcshp.bufr_d.nr.parquet"
+    return canonical_path("sfcshp", valid)
+
+def object_table(valid_from="2020-10-19T00", valid_to="2020-10-26T18",
+                 extra=("2020-09-15T12", "2020-11-15T12", "2020-12-15T12", "2019-10-15T12", "2019-11-15T12", "2021-10-15T12", "2021-11-15T12"),
+                 versions=("current", "v1_0")) -> pd.DataFrame:
+    """Per NNJA sfcshp object: bytes, messages, subsets, bulletin families (rows / positioned / with platform id / T / MSLP), classes.
+
+    ``versions`` compares the authoritative (v1.0.1) canonical with the archived v1.0 shard, so the effect of the decoder fix is visible
+    per object and per bulletin family."""
+    stamps = sorted({stamp_of(v) for v in all_cycles((2020,)) if pd.Timestamp(valid_from) <= v <= pd.Timestamp(valid_to)}
+                    | {stamp_of(pd.Timestamp(e)) for e in extra})
     rows = []
-    for s in stamps:
-        p = canonical_path("sfcshp", pd.Timestamp(s[:4] + s[4:6] + s[6:8] + "T" + s[9:11]))
-        if not p.exists():
-            rows.append({"object": s, "status": "missing"}); continue
-        df = pd.read_parquet(p, columns=["buhd", "lat", "lon", "bpid", "shpc", "platform_id", "platform_masked", "s1_class", "T_k", "pmsl_pa", "wspd_ms", "qc_flags", "obs_time", "received", "rcts", "var_ok", "n_elements"])
-        man = read_json(p.parent / "manifest.json"); o = next((x for x in man["objects"] if x["raw_file"] == p.name.replace(".parquet", "")), {})
-        fam = df.buhd.astype(str).str[:3]
-        r = {"object": s, "valid": s, "raw_bytes": o.get("raw_bytes"), "data_messages": o.get("data_messages"), "rows": len(df), "decode_s": o.get("decode_seconds"), "n_distinct_sequences": o.get("n_distinct_sequences") if "n_distinct_sequences" in o else None,
-             "positioned": int(df.lat.notna().sum()), "with_T": int(df.T_k.notna().sum()), "with_MSLP": int(df.pmsl_pa.notna().sum()), "with_wind": int(df.wspd_ms.notna().sum()),
-             "drifting_buoy_rows": int((df.s1_class == "drifting_buoy").sum()), "other_marine_rows": int((df.s1_class == "other_marine").sum()), "bad_position": int(((df.qc_flags & 2) > 0).sum()),
-             "class_excluded": int(((df.qc_flags & 128) > 0).sum()), "platform_ids": int(df.loc[df.s1_class == "drifting_buoy", "platform_id"].nunique()), "with_bpid": int(df.bpid.notna().sum()),
-             "distinct_bulletins": int(df.buhd.nunique()), "obs_min": str(df.obs_time.min()), "obs_max": str(df.obs_time.max()), "receipt_min": str(df.received.min()), "receipt_max": str(df.received.max())}
-        for f_ in ("SNV", "SIV", "SMV", "SSV", "IOB", "IOW", "KSA", "SXU"):
-            m = fam == f_
-            r[f"{f_}_rows"] = int(m.sum()); r[f"{f_}_positioned"] = int((m & df.lat.notna()).sum()); r[f"{f_}_drifting_class"] = int((m & (df.s1_class == "drifting_buoy")).sum())
-        r["other_families_rows"] = int((~fam.isin(["SNV", "SIV", "SMV", "SSV", "IOB", "IOW", "KSA", "SXU"])).sum())
-        rows.append(r)
+    for version in versions:
+        for s in stamps:
+            v = pd.Timestamp(f"{s[:4]}-{s[4:6]}-{s[6:8]}T{s[9:11]}:00")
+            p = _canon_path(version, v)
+            if not p.exists():
+                rows.append({"object": s, "version": version, "status": "missing"}); continue
+            df = pd.read_parquet(p, columns=["buhd", "lat", "lon", "bpid", "shpc", "platform_id", "platform_masked", "s1_class", "T_k", "pmsl_pa", "wspd_ms", "qc_flags", "obs_time", "received", "rcts", "var_ok", "n_elements"])
+            man = read_json(p.parent / "manifest.json") if (p.parent / "manifest.json").exists() else {"objects": []}
+            o = next((x for x in man["objects"] if x["raw_file"] == p.name.replace(".parquet", "")), {})
+            fam = df.buhd.astype(str).str[:3]
+            r = {"object": s, "version": version, "valid": s, "raw_bytes": o.get("raw_bytes"), "data_messages": o.get("data_messages"), "rows": len(df), "decode_s": o.get("decode_seconds"),
+                 "positioned": int(df.lat.notna().sum()), "with_T": int(df.T_k.notna().sum()), "with_MSLP": int(df.pmsl_pa.notna().sum()), "with_wind": int(df.wspd_ms.notna().sum()),
+                 "drifting_buoy_rows": int((df.s1_class == "drifting_buoy").sum()), "other_marine_rows": int((df.s1_class == "other_marine").sum()), "bad_position": int(((df.qc_flags & 2) > 0).sum()),
+                 "class_excluded": int(((df.qc_flags & 128) > 0).sum()), "platform_ids": int(df.loc[df.s1_class == "drifting_buoy", "platform_id"].nunique()), "with_bpid": int(df.bpid.notna().sum()),
+                 "distinct_bulletins": int(df.buhd.nunique()), "obs_min": str(df.obs_time.min()), "obs_max": str(df.obs_time.max()), "receipt_min": str(df.received.min()), "receipt_max": str(df.received.max())}
+            for f_ in ("SNV", "SIV", "SMV", "SSV", "IOB", "IOW", "KSA", "SXU"):
+                m = fam == f_
+                r[f"{f_}_rows"] = int(m.sum()); r[f"{f_}_positioned"] = int((m & df.lat.notna()).sum()); r[f"{f_}_drifting_class"] = int((m & (df.s1_class == "drifting_buoy")).sum())
+            r["other_families_rows"] = int((~fam.isin(["SNV", "SIV", "SMV", "SSV", "IOB", "IOW", "KSA", "SXU"])).sum())
+            rows.append(r)
     out = pd.DataFrame(rows); out.to_csv(AUDIT / "buoy_object_table.csv", index=False)
     return out
 
@@ -99,9 +117,9 @@ def bulletin_family_table(dates) -> pd.DataFrame:
 
 
 def stage_funnel(cycles) -> pd.DataFrame:
-    """v1.0 drifter views: per stage counts for the two objects of each cycle (raw rows → QC pass → in window → receipt → strict → dedup → tokens), with
-    canonical-level counts of the drifting-buoy rows in the same two objects."""
-    f = _funnel(); rows = []
+    """v1.0 (archived) drifter views and canonical: per stage counts for the two objects of each cycle (raw rows → QC pass → in window
+    → receipt → strict → dedup → tokens) — the pre-fix funnel that shows where the reports were lost."""
+    f = _funnel(CYCLES.parent / "_versions/v1.0/cycles" if (CYCLES.parent / "_versions/v1.0/cycles/drifter/funnel.csv").exists() else None); rows = []
     for c in cycles:
         c = pd.Timestamp(c); r = f.loc[f.valid == c]
         if not len(r):
@@ -110,7 +128,7 @@ def stage_funnel(cycles) -> pd.DataFrame:
         row = {"valid": c.isoformat(), "view_raw_rows": int(r.n_raw_rows), "view_qc_pass": int(r.n_report_qc_pass), "view_in_window": int(r.n_in_window), "view_receipt_excluded": int(r.n_receipt_after_cutoff_excluded),
                "view_strict_before_dedup": int(r.n_strict_before_dedup), "view_duplicates_dropped": int(r.n_duplicates_dropped), "view_tokens": int(r.n_tokens), "view_platforms": int(r.n_platforms), "view_masked_platforms": int(r.n_platforms_masked)}
         for dh in (-6, 0):
-            p = canonical_path("sfcshp", c + pd.Timedelta(hours=dh))
+            p = _canon_path("v1_0", c + pd.Timedelta(hours=dh))
             if p.exists():
                 df = pd.read_parquet(p, columns=["lat", "s1_class", "qc_flags", "T_k", "pmsl_pa", "platform_masked"])
                 row[f"canon_t{dh:+d}_rows"] = len(df); row[f"canon_t{dh:+d}_drifting_class"] = int((df.s1_class == "drifting_buoy").sum()); row[f"canon_t{dh:+d}_drifting_positioned"] = int(((df.s1_class == "drifting_buoy") & df.lat.notna()).sum())
@@ -118,7 +136,7 @@ def stage_funnel(cycles) -> pd.DataFrame:
                 row[f"canon_t{dh:+d}_drifting_with_T"] = int(((df.s1_class == "drifting_buoy") & df.T_k.notna()).sum()); row[f"canon_t{dh:+d}_drifting_with_MSLP"] = int(((df.s1_class == "drifting_buoy") & df.pmsl_pa.notna()).sum())
                 row[f"canon_t{dh:+d}_drifting_masked"] = int(((df.s1_class == "drifting_buoy") & df.platform_masked).sum())
         rows.append(row)
-    out = pd.DataFrame(rows); out.to_csv(AUDIT / "buoy_stage_funnel.csv", index=False)
+    out = pd.DataFrame(rows); out.insert(0, "version", "v1_0"); out.to_csv(AUDIT / "buoy_stage_funnel_v1_0.csv", index=False)
     return out
 
 
@@ -192,21 +210,26 @@ def v1_vs_v101(month_from=(2020, 1), version_dir_v1: Path | None = None) -> pd.D
 
 def run() -> dict:
     br = breakpoint_table()
+    v1_arch = CYCLES.parent / "_versions/v1.0/cycles"
+    if (v1_arch / "drifter/funnel.csv").exists():
+        breakpoint_table(v1_arch, tag="_v1_0")
     obj = object_table()
     fam = bulletin_family_table([d.isoformat() for d in pd.date_range("2020-09-01T12", "2020-12-31T12", freq="D")])
     st = stage_funnel(["2020-10-20T00", "2020-10-21T00", "2020-10-21T12", "2020-10-22T00", "2020-10-22T06", "2020-10-22T12", "2020-10-22T18", "2020-10-23T00", "2020-10-29T12", "2020-11-15T12"])
     pc = platform_continuity()
     daily = br.loc[(br.year == 2020) & (br.month.isin([9, 10, 11, 12]))]
-    before = daily.loc[pd.to_datetime(daily.year.astype(str) + "-" + daily.month.astype(str) + "-" + daily.day.astype(str)) < BREAK]
-    after = daily.loc[pd.to_datetime(daily.year.astype(str) + "-" + daily.month.astype(str) + "-" + daily.day.astype(str)) >= BREAK]
+    day = pd.to_datetime(daily.year.astype(str) + "-" + daily.month.astype(str) + "-" + daily.day.astype(str)).astype("datetime64[ns]")
+    before = daily.loc[day < BREAK]; after = daily.loc[day >= BREAK]
     summary = {"generated": timestamp(), "git_head": git_head(), "breakpoint": BREAK.isoformat(),
                "daily_tokens_mean_before": float(before.daily_sum.mean()) / 4, "daily_tokens_mean_after": float(after.daily_sum.mean()) / 4, "ratio": float(after.daily_sum.mean() / before.daily_sum.mean()),
                "first_affected_cycle": None, "object_table_rows": len(obj), "platform_continuity": {k: v for k, v in pc.items() if k in ("identifiable_platform_overlap", "after_unpositioned_with_id")},
                "root_cause": "upstream bulletin-family change (GDP families → IOB*) + decoder limitation (positions read only from 005002/006002; drifting-buoy class by BPID / call sign / S[NMI]V pattern): IOB subsets carry only 005001/006001 and no SHPC → rows decoded without position and classed other_marine → excluded",
                "raw_probe": "audit/buoy_raw_probe.json (run `probe` in venv-bufr)", "post_fix": "audit/buoy_v1_vs_v101.csv after the v1.0.1 rebuild"}
-    f = _funnel(); g = f.loc[(f.valid >= pd.Timestamp("2020-10-21T18")) & (f.valid <= pd.Timestamp("2020-10-22T12"))]
+    f = _funnel(); g = f.loc[(f.valid >= pd.Timestamp("2020-10-21T18")) & (f.valid <= pd.Timestamp("2020-10-22T12"))].copy()
+    g["n_tokens"] = g.n_tokens.astype(float)
     summary["first_affected_cycle"] = g.loc[g.n_tokens < 0.5 * g.n_tokens.shift(1), "valid"].min()
     summary["first_affected_cycle"] = summary["first_affected_cycle"].isoformat() if pd.notna(summary["first_affected_cycle"]) else None
+    summary["v1_vs_v101"] = v1_vs_v101().to_dict("records")
     atomic_json(AUDIT / "buoy_drop_summary.json", summary)
     return summary
 

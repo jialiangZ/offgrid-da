@@ -8,7 +8,20 @@
 
 Dataset V1 把 **METAR H6、ACARS（NNJA aircar）、漂流浮标（NNJA sfcshp）** 三类观测与 **AIFS-single-1.1 +6 h 背景 / ERA5 参考** 按 UTC 有效时刻配对，分成 `raw → canonical → derived` 三层：底层只有物理量、显式掩码与 QC 状态，不含归一化、邻居数、模型维度或任何 checkpoint 相关量；归一化、新息、抽稀、选邻都在派生层按签名计算。2018–2020 训练（4,384 周期）、2021 验证（1,460）、2022 锁定（1,460；其中 00Z 365 周期为原开发复评子集）、2023 封存（只做了完整性检查）。
 
-## 2. 目录与分层
+## 2. 存储布局（v1.0.1 起：HDD 为权威副本，NVMe 只留被实测证明有收益的热集）
+
+| 逻辑路径 | 实际位置 | 说明 |
+|---|---|---|
+| `outputs/dataset_v1` | `/home/user/hdd/jialiang/offgrid-da/data/dataset_v1/`（符号链接） | V1 全部产物（canonical、三源周期视图、静态场、统计、审计、冻结清单、账本） |
+| `outputs/cache` | `/home/user/hdd/jialiang/offgrid-da/data/outputs_cold/cache/` | WB2/MADIS METAR 小时分区（43,848 文件） |
+| `outputs/metar_multivar_cache`、`outputs/da_sample_cache`、`outputs/obs_time_pilot/*`、`outputs/obs_selection_h6/*` | `/home/user/hdd/jialiang/offgrid-da/data/outputs_cold/<原相对路径>` | 历史观测缓存与原始下载（冷缓存） |
+| NNJA raw、AIFS 背景、ERA5 | 原 HDD 路径（未移动） | `/home/user/hdd/jialiang/offgrid-da/data/{nnja,aifs,arches}` |
+
+- 切换方式：逐项把 NVMe 原目录改名到 `outputs/_rollback_<stamp>/`，再在原路径建立指向 HDD 副本的符号链接——**逻辑入口不变**，历史脚本（`outputs/cache`、`obs_time_lib.CACHE_DIR`、`MultivarMetarDataset`）无需修改即可继续工作。
+- 运行时守卫：`outputs/dataset_v1/.storage_device` 记录权威副本所在设备；所有 V1 入口在启动时解析根目录并核对设备，**HDD 未挂载时立即报错**（不会把数据写回系统盘）。可用 `OFFGRID_DA_DATASET_V1_ROOT` 临时改根（测试与布局对比用）。
+- 迁移账本（逐文件 SHA256、复制、校验、发布、切换、回收）在 `/home/user/hdd/jialiang/offgrid-da/data/{dataset_v1,outputs_cold}/_migration/`；路径映射见 `audit/storage_paths.csv`。
+
+## 2b. 目录与分层
 
 ```
 HDD  /home/user/hdd/jialiang/offgrid-da/data/nnja/{aircar,sfcshp}/YYYY/MM/gdas.YYYYMMDD.tHHz.<stream>.bufr_d.nr   raw（116.5 GiB，逐对象 sha256）
@@ -96,6 +109,12 @@ ds2 = OffgridDataset(split="test_00z", state_layout="split")   # background = (s
 
 见冻结清单 `limitations` 与实验记录 §8：aircar 档案缺档（2021 年 7–10 月各 25/26 日、2022-03-22 00Z、2022 年 4 月整月；窗口级缺档 191/7,304 周期，显式空块或部分窗口，分母不变）；浮标风屏蔽；METAR 约 1.8 % 记录到报早于观测（时钟偏差）；2023 封存（ERA5 齐、AIFS 背景未备、aircar 清单 1100/1460）。
 
-## 9. 不做的事
+## 9. v1.0.1 修订（2026-12-18）
+
+- **P1 派生缓存隔离**：签名加入规范化来源集合、严格模式、是否含留出记录与缓存格式版本；旧缓存（无这些字段）永不命中；命中路径与新建路径执行同一套严格模式检查；非法来源直接拒绝；来源顺序等价的集合共享签名。
+- **P2 漂流浮标（2020-10-22 ≈ 06Z 起骤减 3.6 倍）**：NNJA 把大部分漂流浮标报文迁到 `IOB*` 报文族，其子集只带高精度位置描述符（005001/006001）且无 SHPC；历史解码器只读粗位置（005002/006002）、分类只认 BPID/呼号/`S[NMI]V` 模式 → 报文被解码成"无位置 + other_marine"而剔除。v1.0.1：解码器回退到高精度描述符（10-22 之前的行逐位不变），`IOB`/`IOW` 报文带平台标识时归为漂流浮标；canonical 模式升至 `/2`，浮标周期视图与统计随之重建（v1.0 分片归档在 `_versions/v1.0/`）。
+- **P3 复核**：新增逐记录插值标志（log-p / 恰在层面 / 钳制到最低层 1000 hPa / 无效）与"低于模式地形"标志（IALT 高度 < 1.5° ERA5 地形）；METAR 负到报延迟按年/站/幅度分桶复核（不改时间戳，单独给出排除敏感性）；v1.0 运行期代码一致性标为"未知"（清单记录 HEAD 03c1ccd 而实现是运行后才提交的 5084c66）。
+
+## 10. 不做的事
 
 本轮不训练、不做 AIFS 预报、不扩充其他观测来源、不删除任何原始数据/缓存/权重。下一代网络结构的任务另立实验；派生层签名机制已为"按 NC 哈希缓存新息"留出位置。

@@ -1,0 +1,43 @@
+{
+  "stamp": "20261218T165310",
+  "generated": "2026-12-18T22:26:10",
+  "items": [
+    {
+      "item": "dataset_v1",
+      "status": "reclaimed",
+      "files": 43871,
+      "bytes": 44924682628,
+      "GiB": 41.839,
+      "hdd_verified_files": 43846,
+      "not_migrated_by_design": [
+        "audit/storage_perf/A_original_nvme.json",
+        "audit/storage_perf/A_original_nvme_components.csv",
+        "audit/storage_perf/A_original_nvme_dataloader.csv",
+        "audit/storage_perf/smoke.json",
+        "audit/storage_perf/smoke_components.csv",
+        "audit/storage_perf/smoke_dataloader.csv",
+        "logs/assets.log",
+        "logs/audit.log",
+        "logs/availability.log",
+        "logs/checks_legacy.log",
+        "logs/checks_order.log",
+        "logs/checks_tests.log",
+        "logs/decode.log",
+        "logs/decode_retry.log",
+        "logs/download.log",
+        "logs/metar_view.log",
+        "logs/migration_stage1.log",
+        "logs/perf_A_original.log",
+        "logs/perf_baseline_hashes.log",
+        "logs/pytest_regression_dataset_v1.log",
+        "logs/pytest_slow_gpu2.log",
+        "logs/stats.log",
+        "logs/views.log",
+        "logs/views_2022.log",
+        "logs/views_upgrade.log"
+      ],
+      "rollback": "copy back from /home/user/hdd/jialiang/offgrid-da/data/dataset_v1/dataset_v1 (verify_dataset_v1.json) or re-run copy/verify/publish"
+    }
+  ],
+  "freed_bytes": 44924682628
+}

@@ -1,0 +1,262 @@
+{
+  "generated": "2026-12-18T21:23:51",
+  "git_head": "9cf4a0188ac9e0e810dc90b895920b0bc4f5fa2a",
+  "rule": "all-HDD default; keep only items with top read time in all-HDD, ≥2/3 repeats same direction, 4-worker throughput median +≥10 % or end-to-end P95 −≥15 %; ties → smaller footprint; unmeasured/unstable → not kept",
+  "baseline": "A_original_nvme",
+  "all_hdd": true,
+  "candidates": [
+    {
+      "item": "metar_view",
+      "layout": "C_hdd_plus_metar_nvme",
+      "read_time_rank_all_hdd": 4,
+      "read_time_p50_cold_all_hdd_s": 0.018490238580852747,
+      "read_time_p50_cold_candidate_s": 0.000498606008477509,
+      "throughput_4w_cold_median_all_hdd": 3.3457450415752024,
+      "throughput_4w_cold_median_candidate": 3.473361983703519,
+      "throughput_ratio": 1.0381430564919056,
+      "p95_4w_cold_median_all_hdd_s": 1.1542020372871775,
+      "p95_4w_cold_median_candidate_s": 1.1375714652240276,
+      "p95_ratio": 0.985591281659632,
+      "repeats_improved_throughput": 3,
+      "repeats_improved_p95": 1,
+      "repeats": 3,
+      "cond1_top_read_time": false,
+      "cond2_two_thirds_same_direction": true,
+      "cond3_10pct_or_15pct": false,
+      "keep_on_nvme": false
+    },
+    {
+      "item": "aircraft_view",
+      "layout": "C_hdd_plus_aircraft_nvme",
+      "read_time_rank_all_hdd": 3,
+      "read_time_p50_cold_all_hdd_s": 0.019592991564422846,
+      "read_time_p50_cold_candidate_s": 0.00047291204100474715,
+      "throughput_4w_cold_median_all_hdd": 3.3457450415752024,
+      "throughput_4w_cold_median_candidate": 3.7131946354704177,
+      "throughput_ratio": 1.1098259399114934,
+      "p95_4w_cold_median_all_hdd_s": 1.1542020372871775,
+      "p95_4w_cold_median_candidate_s": 1.0044019494671375,
+      "p95_ratio": 0.8702132876388536,
+      "repeats_improved_throughput": 3,
+      "repeats_improved_p95": 3,
+      "repeats": 3,
+      "cond1_top_read_time": false,
+      "cond2_two_thirds_same_direction": true,
+      "cond3_10pct_or_15pct": true,
+      "keep_on_nvme": false
+    },
+    {
+      "item": "drifter_view",
+      "layout": "C_hdd_plus_drifter_nvme",
+      "status": "not measured"
+    }
+  ],
+  "kept_on_nvme": [],
+  "layouts": {
+    "A_original_nvme": {
+      "device": {
+        "root": "/dev/nvme0n1",
+        "metar_views": "/dev/nvme0n1",
+        "aircraft_views": "/dev/nvme0n1",
+        "drifter_views": "/dev/nvme0n1"
+      },
+      "components_cold": {
+        "background_s": 0.0913,
+        "era5_s": 0.2764,
+        "metar_view_load_s": 0.0005,
+        "aircraft_view_load_s": 0.0004,
+        "drifter_view_load_s": 0.0004,
+        "io_s": 0.3696,
+        "cpu_s": 0.2026,
+        "total_s": 0.5641
+      },
+      "components_hot": {
+        "background_s": 0.0319,
+        "era5_s": 0.244,
+        "metar_view_load_s": 0.0003,
+        "aircraft_view_load_s": 0.0002,
+        "drifter_view_load_s": 0.0002,
+        "io_s": 0.2766,
+        "cpu_s": 0.2025,
+        "total_s": 0.4636
+      },
+      "dataloader": {
+        "w1_hot": {
+          "samples_per_s_median": 2.295,
+          "p95_s_median": 0.598,
+          "repeats": 3
+        },
+        "w1_cold": {
+          "samples_per_s_median": 1.612,
+          "p95_s_median": 0.772,
+          "repeats": 3
+        },
+        "w4_hot": {
+          "samples_per_s_median": 8.316,
+          "p95_s_median": 0.525,
+          "repeats": 3
+        },
+        "w4_cold": {
+          "samples_per_s_median": 4.088,
+          "p95_s_median": 1.028,
+          "repeats": 3
+        }
+      },
+      "max_rss_MiB": 1440.6
+    },
+    "B_all_hdd": {
+      "device": {
+        "root": "/dev/sda",
+        "metar_views": "/dev/sda",
+        "aircraft_views": "/dev/sda",
+        "drifter_views": "/dev/sda"
+      },
+      "components_cold": {
+        "background_s": 0.0913,
+        "era5_s": 0.2707,
+        "metar_view_load_s": 0.0185,
+        "aircraft_view_load_s": 0.0196,
+        "drifter_view_load_s": 0.0116,
+        "io_s": 0.4124,
+        "cpu_s": 0.2101,
+        "total_s": 0.6297
+      },
+      "components_hot": {
+        "background_s": 0.0319,
+        "era5_s": 0.2617,
+        "metar_view_load_s": 0.0003,
+        "aircraft_view_load_s": 0.0002,
+        "drifter_view_load_s": 0.0002,
+        "io_s": 0.2943,
+        "cpu_s": 0.2108,
+        "total_s": 0.4833
+      },
+      "dataloader": {
+        "w1_hot": {
+          "samples_per_s_median": 2.287,
+          "p95_s_median": 0.574,
+          "repeats": 3
+        },
+        "w1_cold": {
+          "samples_per_s_median": 1.431,
+          "p95_s_median": 0.848,
+          "repeats": 3
+        },
+        "w4_hot": {
+          "samples_per_s_median": 8.311,
+          "p95_s_median": 0.526,
+          "repeats": 3
+        },
+        "w4_cold": {
+          "samples_per_s_median": 3.346,
+          "p95_s_median": 1.154,
+          "repeats": 3
+        }
+      },
+      "max_rss_MiB": 1393.4
+    },
+    "C_hdd_plus_metar_nvme": {
+      "device": {
+        "root": "/dev/sda",
+        "metar_views": "/dev/nvme0n1",
+        "aircraft_views": "/dev/sda",
+        "drifter_views": "/dev/sda"
+      },
+      "components_cold": {
+        "background_s": 0.0921,
+        "era5_s": 0.2769,
+        "metar_view_load_s": 0.0005,
+        "aircraft_view_load_s": 0.0206,
+        "drifter_view_load_s": 0.0115,
+        "io_s": 0.4008,
+        "cpu_s": 0.2146,
+        "total_s": 0.6263
+      },
+      "components_hot": {
+        "background_s": 0.0319,
+        "era5_s": 0.2614,
+        "metar_view_load_s": 0.0003,
+        "aircraft_view_load_s": 0.0002,
+        "drifter_view_load_s": 0.0002,
+        "io_s": 0.2936,
+        "cpu_s": 0.211,
+        "total_s": 0.4832
+      },
+      "dataloader": {
+        "w1_hot": {
+          "samples_per_s_median": 2.301,
+          "p95_s_median": 0.568,
+          "repeats": 3
+        },
+        "w1_cold": {
+          "samples_per_s_median": 1.474,
+          "p95_s_median": 0.844,
+          "repeats": 3
+        },
+        "w4_hot": {
+          "samples_per_s_median": 8.088,
+          "p95_s_median": 0.489,
+          "repeats": 3
+        },
+        "w4_cold": {
+          "samples_per_s_median": 3.473,
+          "p95_s_median": 1.138,
+          "repeats": 3
+        }
+      },
+      "max_rss_MiB": 1476.2
+    },
+    "C_hdd_plus_aircraft_nvme": {
+      "device": {
+        "root": "/dev/sda",
+        "metar_views": "/dev/sda",
+        "aircraft_views": "/dev/nvme0n1",
+        "drifter_views": "/dev/sda"
+      },
+      "components_cold": {
+        "background_s": 0.0921,
+        "era5_s": 0.2764,
+        "metar_view_load_s": 0.0182,
+        "aircraft_view_load_s": 0.0005,
+        "drifter_view_load_s": 0.0098,
+        "io_s": 0.3999,
+        "cpu_s": 0.2111,
+        "total_s": 0.6106
+      },
+      "components_hot": {
+        "background_s": 0.0319,
+        "era5_s": 0.2504,
+        "metar_view_load_s": 0.0003,
+        "aircraft_view_load_s": 0.0002,
+        "drifter_view_load_s": 0.0002,
+        "io_s": 0.2833,
+        "cpu_s": 0.2114,
+        "total_s": 0.4721
+      },
+      "dataloader": {
+        "w1_hot": {
+          "samples_per_s_median": 2.308,
+          "p95_s_median": 0.575,
+          "repeats": 3
+        },
+        "w1_cold": {
+          "samples_per_s_median": 1.499,
+          "p95_s_median": 0.819,
+          "repeats": 3
+        },
+        "w4_hot": {
+          "samples_per_s_median": 8.242,
+          "p95_s_median": 0.518,
+          "repeats": 3
+        },
+        "w4_cold": {
+          "samples_per_s_median": 3.713,
+          "p95_s_median": 1.004,
+          "repeats": 3
+        }
+      },
+      "max_rss_MiB": 1384.2
+    }
+  },
+  "note": "cold = posix_fadvise(DONTNEED) on the sample files before each pass (approximate cold read; the shared page cache is never emptied); v1.0 4-worker ≈ 9.4 samples/s is a reference only (different sample list / includes no held-out)"
+}

@@ -597,3 +597,20 @@
 **产物**：`outputs/dataset_v1/`（`raw/`、`canonical/`、`cycles/`、`static/`、`stats/`、`audit/`、`freeze/v1.0/`、`logs/`）；代码 `src/offgrid_da/dataset_v1/`（common / raw / canonical / decode / metar_view / views / static / operator / io / features / stats / dataset / legacy_h6 / legacy_sources / availability / assets / audit / freeze）、`scripts/dataset_v1{,_raw,_views,_checks}.py`；测试 `tests/test_dataset_v1.py`（19 项）；文档 `docs/DATASET_V1.md`、`experiment_logs/2026-12-18_dataset_v1_数据整理与冻结报告.md`；小表 `experiment_logs/dataset_v1_tables/`。
 
 **待决 / 下一步**：交付后停止，等待下一代网络结构任务（另立实验）；研究端可考虑：是否把 >1000 hPa 的 ACARS 报告（每周期 850–1,430 条，V1 在 1050 hPa 钳制）纳入、浮标 2021 年后数量骤减对 D 源的影响、2023 背景准备（另立任务）。
+
+## 阶段 10：Dataset V1.0.1 修订、复核与 HDD 迁移（dataset_v1，2026-12-18，P0–P5）
+
+**动机**：研究端在 v1.0 交付后要求：修复派生缓存跨配置复用、查明 2020 年 11 月漂流浮标报告骤减、复核异常到报时间 / 气压插值边界 / 版本溯源，并把项目数据真正迁到 HDD（只有实测证明有收益的读取瓶颈才留 NVMe），保留 v1.0 冻结版与历史实验兼容。
+
+**做法**：先盘点 19 项 / 102.9 GiB 并固定 256 样本的哈希与性能基线；修补代码先提交（`9cf4a01`）再运行验收；sfcshp 全量重解码（7,304 对象，pybufrkit ≈ 4 h）；逐文件 SHA256 的 plan → copy → 冷读校验 → 发布 → 切换 → 回收流水线；四种布局（原 / 全 HDD / 全 HDD + 单项 NVMe）各 256 周期 × 1/4 worker × 冷/热 × 3 次。
+
+**结论**：
+- P1：v1.0 的派生缓存签名不含来源集合与严格模式，单源缓存可被三源读取命中、热缓存可让严格模式放行缺档周期；v1.0.1 签名加入规范化来源集合 / 严格模式 / 留出开关 / 格式版本，命中与新建路径同一套严格检查；11 项测试。
+- P2：2020-10-22 06Z 起 NNJA 把漂流浮标报文移入 `IOB*` 报文族（只带 005001/006001 高精度位置、无 SHPC），旧解码器只读 005002/006002 且分类不认该族 → 报文被判"无位置 + other_marine"剔除（2020-10-22 12Z 文件 30,071 行中 16,518 行无位置）。修复后浮标严格记录 2021–2022 年 ×9（每周期中位 1,183 → 10,621 / 1,188 → 10,963），2020-10 之前逐位不变；IOW 报文只有位置无变量，不产生 token。
+- P3：METAR 负到报延迟 1.92 %，主因名义时刻编码（88 % 观测编为整点、实发在前 55/50 分），越界 0，排除会丢 3.3 % token，不改时间戳；ACARS 1000–1050 hPa 钳制 1.1 %/年，新息暖偏 +0.6…+1.0 K 且逐年增大，2.9 % 报告低于模式地形——以显式标志交由下游处理；v1.0 运行期代码一致性无法证明（清单记录计划 HEAD），如实标为未知。
+- P4：102.9 GiB 逐文件校验迁入 HDD，19 个逻辑入口改为符号链接（历史脚本无需修改），运行时设备守卫；布局实测：热读四种布局相同（4w ≈ 8.3 样本/s），全 HDD 冷读 4w −18 %；单项放回 NVMe 只有 ACARS 视图达冷读 +11 % 但读耗时排第 3、热读无收益 → 按预设规则**全部留 HDD**；修复了切换后 `load_config` 解析符号链接导致历史数据集签名变化的问题（改为只解析父目录）。
+- P5：回归 250 过 / 0 败 / 6 跳过（CPU）+ GPU 2 上 5 项 H6 兼容测试通过（前向差 0.0）；纯迁移零差异（256 固定样本在两种布局下哈希一致）；NVMe 回退副本回收后净释放约 100 GiB；一次未钉卡的测试跑到 GPU 0 并 OOM（已记录，无残留）。
+
+**产物**：`outputs/dataset_v1/`（HDD；`freeze/v1.0.1/dataset_v1_0_1.json`、`audit/{buoy_*,metar_negative_latency_*,aircraft_interp_boundary_*,provenance_v101,storage_*,fixed_sample_hashes_*,storage_perf/}`、`_versions/v1.0/`）、`data/{dataset_v1,outputs_cold}/_migration/`；代码 `src/offgrid_da/dataset_v1/{storage,perf,buoy_audit,checks_v101,freeze_v101}.py`、`scripts/dataset_v1_{storage,perf}.py`、`src/offgrid_da/utils/config.py`（签名路径）、`src/offgrid_da/obs_selection/decode.py`（位置回退）；测试 `tests/test_dataset_v1_cache.py`；文档 `experiment_logs/2026-12-18_dataset_v1_修订与存储迁移复核报告.md`、`DATASET_V1.md` §2/§9。
+
+**待决 / 下一步**：交付后停止；研究端可考虑：钳制/低于地形的 ACARS 记录是否降权或剔除（标志已提供）、ACARS 视图是否单独镜像到 NVMe 以缩短冷启动、2023 背景准备（另立任务）。

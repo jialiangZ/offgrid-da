@@ -1,0 +1,3076 @@
+{
+  "dataset": "offgrid-da Dataset V1",
+  "version": "v1.0.1",
+  "patch_of": "v1.0",
+  "status": "FROZEN",
+  "generated": "2026-12-18T22:28:59",
+  "git_head": "9cf4a0188ac9e0e810dc90b895920b0bc4f5fa2a",
+  "plan": "docs/OBSERVATION_SELECTION_PLAN.md @ 882ebf1 §P0–P5",
+  "fix_commit": "9cf4a01",
+  "v1_0_manifest": {
+    "path": "outputs/dataset_v1/freeze/v1.0/dataset_v1.json",
+    "sha256": "c6617b08c753d575b066e9cb7a5dfc6512b5aa1f4d27cbd72705b021271353e6",
+    "git_head": "03c1ccd7a5ccddc9641835c37523306ba2c1858a",
+    "status": "FROZEN"
+  },
+  "changes": {
+    "data_values": [
+      "canonical/sfcshp rebuilt with decode_surface reading 005001/006001 positions and IOB/IOW drifting-buoy classification (schema canonical/2); aircar canonical unchanged; rows before 2020-10-22 ≈ 06Z bit-identical",
+      "cycles/drifter rebuilt from the new canonical (records after 2020-10-22 ≈ 06Z increase ≈ ×4.5; monthly table in audit/buoy_v1_vs_v101.csv)",
+      "stats refitted (drifter keys changed; new signature; v1.0 stats preserved under _versions/v1.0/stats)",
+      "derived records: new explicit flags interp_code / below_orography / p_gt_1000 for ACARS (no numeric value changed)",
+      "METAR views, aircraft views, static fields, raw ledger/inventory, AIFS/ERA5: unchanged"
+    ],
+    "code": {
+      "fixes": "9cf4a01 (P1 cache isolation, P2 decoder/classification, P3 flags, storage tooling)",
+      "acceptance_run_head": "9cf4a0188ac9e0e810dc90b895920b0bc4f5fa2a",
+      "provenance": "audit/provenance_v101.json"
+    },
+    "physical_location": "see storage (HDD authoritative copy, NVMe links; audit/storage_paths.csv)"
+  },
+  "signatures": {
+    "metar_view": "52f9c8347528604b9394db58215ac79df23ef3edabbc9710a2d429f7160cf196",
+    "aircraft_view": "7c9ddd2304e5d6734f46ca8c851f0ad4338d28be6c74ad79d4a177bf6d297b9b",
+    "drifter_view": "7c9ddd2304e5d6734f46ca8c851f0ad4338d28be6c74ad79d4a177bf6d297b9b",
+    "canonical_schema_sfcshp": "dataset_v1.canonical/2",
+    "static_sha256": "42db637869a95a0624867f30b077a5bb8a69ea5d9fbf7489da80a689a43922c9",
+    "stats": "751b74641d13ff68672da1078afed854113f6da839a56e44ce768b5f91d55b58"
+  },
+  "splits": {
+    "train": {
+      "years": [
+        2018,
+        2019,
+        2020
+      ],
+      "cycles": 4384,
+      "sample_ids_sha256": "19d3426333b0bf278726dfff7eb350f243440c591d015dab8dfca18d8fe27496",
+      "first": "2018-01-01T00:00:00",
+      "last": "2020-12-31T18:00:00",
+      "aircraft_archive_missing": 10,
+      "aircraft_partial": 22
+    },
+    "val": {
+      "years": [
+        2021
+      ],
+      "cycles": 1460,
+      "sample_ids_sha256": "bc7d361f8b16a2a5357397eebfebe09c1abaada68c4eeecd1e40ff34f8c99744",
+      "first": "2021-01-01T00:00:00",
+      "last": "2021-12-31T18:00:00",
+      "aircraft_archive_missing": 28,
+      "aircraft_partial": 8
+    },
+    "test": {
+      "years": [
+        2022
+      ],
+      "cycles": 1460,
+      "sample_ids_sha256": "f57ef77887d3c225e3ffb1d835d5587bf4c52b4216869b351bb0a58517cf9b2b",
+      "first": "2022-01-01T00:00:00",
+      "last": "2022-12-31T18:00:00",
+      "aircraft_archive_missing": 119,
+      "aircraft_partial": 4
+    },
+    "test_00z": {
+      "years": [
+        2022
+      ],
+      "cycles": 365,
+      "sample_ids_sha256": "17be96e03864749d96fb209804428aed897e5b5c1b2b987664f4f697ad96f741",
+      "first": "2022-01-01T00:00:00",
+      "last": "2022-12-31T00:00:00",
+      "aircraft_archive_missing": 29,
+      "aircraft_partial": 3
+    },
+    "note": "test_00z is the 365-cycle 00Z development re-evaluation subset of test (not counted twice); 2023 is sealed (no split)"
+  },
+  "checklist": {
+    "regression_tests": {
+      "pass": true,
+      "evidence": {
+        "generated": "2026-12-18T21:57:49",
+        "git_head": "9cf4a0188ac9e0e810dc90b895920b0bc4f5fa2a",
+        "command": "tests -m not slow and not requires_gcs -q -p no:cacheprovider",
+        "returncode": 0,
+        "passed": 250,
+        "failed": 0,
+        "skipped": 6,
+        "errors": 0,
+        "deselected": 42,
+        "elapsed_seconds": 250.4,
+        "log": "outputs/dataset_v1/logs/pytest_regression_dataset_v1.log"
+      }
+    },
+    "buoy_root_cause_and_rebuild": {
+      "pass": true,
+      "evidence": {
+        "summary": "upstream bulletin-family change (GDP families → IOB*) + decoder limitation (positions read only from 005002/006002; drifting-buoy class by BPID / call sign / S[",
+        "breakpoint": "2020-10-22T06:00:00",
+        "first_affected_cycle": null,
+        "v1_vs_v101_table": true
+      }
+    },
+    "negative_latency_audit": {
+      "pass": true,
+      "evidence": {
+        "negative_fraction_context": 0.019242916781910417,
+        "buckets_negative_records": {
+          "< -60": 744,
+          "-60..-30": 86706,
+          "-30..-15": 188593,
+          "-15..-5": 5099726,
+          "-5..0": 11479553
+        },
+        "cross_day_fraction": 0.026409700152865666
+      }
+    },
+    "interp_boundary_audit": {
+      "pass": true,
+      "evidence": {
+        "cycles": 1791
+      }
+    },
+    "provenance": {
+      "pass": true,
+      "evidence": {
+        "v1_0_assessment": "every v1.0 manifest records HEAD 03c1ccd (the plan commit) while the implementation was uncommitted in the worktree duri",
+        "v1_0_1_head": "9cf4a0188ac9e0e810dc90b895920b0bc4f5fa2a"
+      }
+    },
+    "migration": {
+      "pass": true,
+      "evidence": {
+        "copy_all_ok": true,
+        "verify_all_ok": true,
+        "publish_all_ok": true,
+        "switch_verified": true,
+        "reclaim_ledgers": [
+          "reclaim_20261218T165310"
+        ]
+      }
+    },
+    "layout_measurements": {
+      "pass": true,
+      "evidence": {
+        "rule": "all-HDD default; keep only items with top read time in all-HDD, ≥2/3 repeats same direction, 4-worker throughput median +≥10 % or end-to-end P95 −≥15 %; ties → smaller footprint; unmeasured/unstable → not kept",
+        "kept_on_nvme": [],
+        "all_hdd": true
+      }
+    },
+    "h6_compatibility_after_switch": {
+      "pass": true,
+      "evidence": {
+        "tokens_equal": true,
+        "forward_max_abs_diff": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "pure_migration_zero_diff": {
+      "pass": true,
+      "evidence": {
+        "pass": true,
+        "scope": "256 fixed samples, same v1.0.1 code, METAR + ACARS views read from the NVMe originals vs the HDD copies (unchanged shards); the drifter views are a declared v1.0.1 rebuild whose migration copy was verified per file (SHA256) before the rebuild",
+        "nvme": {
+          "n": 256,
+          "aggregate_sha256": "593487396dd02e3a400a5e5cdf6044756866b0c9b96d94caf3596d15e2ecda03"
+        },
+        "hdd": {
+          "n": 256,
+          "aggregate_sha256": "593487396dd02e3a400a5e5cdf6044756866b0c9b96d94caf3596d15e2ecda03"
+        }
+      }
+    },
+    "v1_0_shards_unchanged_except_declared": {
+      "pass": true,
+      "evidence": {
+        "unexpected_changes": [],
+        "n_changed_declared": 32
+      }
+    }
+  },
+  "missing_items": [],
+  "reconciliation": {
+    "drifter_records_by_month_v1_vs_v101": [
+      {
+        "year": 2018,
+        "month": 1,
+        "v1_tokens_median": 4665.5,
+        "v101_tokens_median": 4665.5,
+        "v1_platforms_median": 947.5,
+        "v101_platforms_median": 947.5,
+        "v1_masked_platforms_median": 391.5,
+        "v101_masked_platforms_median": 391.5,
+        "ratio": 1.0,
+        "v1_with_T_median": 3194.0,
+        "v101_with_T_median": 3194.0,
+        "v1_with_pmsl_median": 4153.0,
+        "v101_with_pmsl_median": 4153.0
+      },
+      {
+        "year": 2018,
+        "month": 2,
+        "v1_tokens_median": 4528.0,
+        "v101_tokens_median": 4528.0,
+        "v1_platforms_median": 929.5,
+        "v101_platforms_median": 929.5,
+        "v1_masked_platforms_median": 397.0,
+        "v101_masked_platforms_median": 397.0,
+        "ratio": 1.0,
+        "v1_with_T_median": 3073.5,
+        "v101_with_T_median": 3073.5,
+        "v1_with_pmsl_median": 4058.5,
+        "v101_with_pmsl_median": 4058.5
+      },
+      {
+        "year": 2018,
+        "month": 3,
+        "v1_tokens_median": 4671.5,
+        "v101_tokens_median": 4671.5,
+        "v1_platforms_median": 937.5,
+        "v101_platforms_median": 937.5,
+        "v1_masked_platforms_median": 419.0,
+        "v101_masked_platforms_median": 419.0,
+        "ratio": 1.0,
+        "v1_with_T_median": 3139.0,
+        "v101_with_T_median": 3139.0,
+        "v1_with_pmsl_median": 4175.5,
+        "v101_with_pmsl_median": 4175.5
+      },
+      {
+        "year": 2018,
+        "month": 4,
+        "v1_tokens_median": 4827.0,
+        "v101_tokens_median": 4827.0,
+        "v1_platforms_median": 986.5,
+        "v101_platforms_median": 986.5,
+        "v1_masked_platforms_median": 476.0,
+        "v101_masked_platforms_median": 476.0,
+        "ratio": 1.0,
+        "v1_with_T_median": 3323.0,
+        "v101_with_T_median": 3323.0,
+        "v1_with_pmsl_median": 4322.0,
+        "v101_with_pmsl_median": 4322.0
+      },
+      {
+        "year": 2018,
+        "month": 5,
+        "v1_tokens_median": 5393.5,
+        "v101_tokens_median": 5393.5,
+        "v1_platforms_median": 1020.5,
+        "v101_platforms_median": 1020.5,
+        "v1_masked_platforms_median": 497.0,
+        "v101_masked_platforms_median": 497.0,
+        "ratio": 1.0,
+        "v1_with_T_median": 3818.5,
+        "v101_with_T_median": 3818.5,
+        "v1_with_pmsl_median": 4698.0,
+        "v101_with_pmsl_median": 4698.0
+      },
+      {
+        "year": 2018,
+        "month": 6,
+        "v1_tokens_median": 5581.0,
+        "v101_tokens_median": 5581.0,
+        "v1_platforms_median": 1049.5,
+        "v101_platforms_median": 1049.5,
+        "v1_masked_platforms_median": 532.5,
+        "v101_masked_platforms_median": 532.5,
+        "ratio": 1.0,
+        "v1_with_T_median": 4193.0,
+        "v101_with_T_median": 4193.0,
+        "v1_with_pmsl_median": 4822.5,
+        "v101_with_pmsl_median": 4822.5
+      },
+      {
+        "year": 2018,
+        "month": 7,
+        "v1_tokens_median": 5538.0,
+        "v101_tokens_median": 5538.0,
+        "v1_platforms_median": 1076.5,
+        "v101_platforms_median": 1076.5,
+        "v1_masked_platforms_median": 566.5,
+        "v101_masked_platforms_median": 566.5,
+        "ratio": 1.0,
+        "v1_with_T_median": 4374.0,
+        "v101_with_T_median": 4374.0,
+        "v1_with_pmsl_median": 4738.5,
+        "v101_with_pmsl_median": 4738.5
+      },
+      {
+        "year": 2018,
+        "month": 8,
+        "v1_tokens_median": 5593.5,
+        "v101_tokens_median": 5593.5,
+        "v1_platforms_median": 1082.0,
+        "v101_platforms_median": 1082.0,
+        "v1_masked_platforms_median": 575.5,
+        "v101_masked_platforms_median": 575.5,
+        "ratio": 1.0,
+        "v1_with_T_median": 4424.5,
+        "v101_with_T_median": 4424.5,
+        "v1_with_pmsl_median": 4739.5,
+        "v101_with_pmsl_median": 4739.5
+      },
+      {
+        "year": 2018,
+        "month": 9,
+        "v1_tokens_median": 5615.0,
+        "v101_tokens_median": 5615.0,
+        "v1_platforms_median": 1123.5,
+        "v101_platforms_median": 1123.5,
+        "v1_masked_platforms_median": 623.5,
+        "v101_masked_platforms_median": 623.5,
+        "ratio": 1.0,
+        "v1_with_T_median": 4489.0,
+        "v101_with_T_median": 4489.0,
+        "v1_with_pmsl_median": 4771.5,
+        "v101_with_pmsl_median": 4771.5
+      },
+      {
+        "year": 2018,
+        "month": 10,
+        "v1_tokens_median": 5293.5,
+        "v101_tokens_median": 5293.5,
+        "v1_platforms_median": 1087.5,
+        "v101_platforms_median": 1087.5,
+        "v1_masked_platforms_median": 624.0,
+        "v101_masked_platforms_median": 624.0,
+        "ratio": 1.0,
+        "v1_with_T_median": 4279.0,
+        "v101_with_T_median": 4279.0,
+        "v1_with_pmsl_median": 4635.0,
+        "v101_with_pmsl_median": 4635.0
+      },
+      {
+        "year": 2018,
+        "month": 11,
+        "v1_tokens_median": 4664.5,
+        "v101_tokens_median": 4664.5,
+        "v1_platforms_median": 999.0,
+        "v101_platforms_median": 999.0,
+        "v1_masked_platforms_median": 568.0,
+        "v101_masked_platforms_median": 568.0,
+        "ratio": 1.0,
+        "v1_with_T_median": 3686.0,
+        "v101_with_T_median": 3686.0,
+        "v1_with_pmsl_median": 4137.0,
+        "v101_with_pmsl_median": 4137.0
+      },
+      {
+        "year": 2018,
+        "month": 12,
+        "v1_tokens_median": 4266.5,
+        "v101_tokens_median": 4266.5,
+        "v1_platforms_median": 930.5,
+        "v101_platforms_median": 930.5,
+        "v1_masked_platforms_median": 541.5,
+        "v101_masked_platforms_median": 541.5,
+        "ratio": 1.0,
+        "v1_with_T_median": 3268.5,
+        "v101_with_T_median": 3268.5,
+        "v1_with_pmsl_median": 3827.5,
+        "v101_with_pmsl_median": 3827.5
+      },
+      {
+        "year": 2019,
+        "month": 1,
+        "v1_tokens_median": 4041.0,
+        "v101_tokens_median": 4041.0,
+        "v1_platforms_median": 877.0,
+        "v101_platforms_median": 877.0,
+        "v1_masked_platforms_median": 519.0,
+        "v101_masked_platforms_median": 519.0,
+        "ratio": 1.0,
+        "v1_with_T_median": 3148.0,
+        "v101_with_T_median": 3148.0,
+        "v1_with_pmsl_median": 3630.5,
+        "v101_with_pmsl_median": 3630.5
+      },
+      {
+        "year": 2019,
+        "month": 2,
+        "v1_tokens_median": 3897.0,
+        "v101_tokens_median": 3897.0,
+        "v1_platforms_median": 837.0,
+        "v101_platforms_median": 837.0,
+        "v1_masked_platforms_median": 498.0,
+        "v101_masked_platforms_median": 498.0,
+        "ratio": 1.0,
+        "v1_with_T_median": 3065.5,
+        "v101_with_T_median": 3065.5,
+        "v1_with_pmsl_median": 3544.5,
+        "v101_with_pmsl_median": 3544.5
+      },
+      {
+        "year": 2019,
+        "month": 3,
+        "v1_tokens_median": 4039.0,
+        "v101_tokens_median": 4039.0,
+        "v1_platforms_median": 891.5,
+        "v101_platforms_median": 891.5,
+        "v1_masked_platforms_median": 555.0,
+        "v101_masked_platforms_median": 555.0,
+        "ratio": 1.0,
+        "v1_with_T_median": 3159.5,
+        "v101_with_T_median": 3159.5,
+        "v1_with_pmsl_median": 3689.0,
+        "v101_with_pmsl_median": 3689.0
+      },
+      {
+        "year": 2019,
+        "month": 4,
+        "v1_tokens_median": 4005.0,
+        "v101_tokens_median": 4005.0,
+        "v1_platforms_median": 950.5,
+        "v101_platforms_median": 950.5,
+        "v1_masked_platforms_median": 618.0,
+        "v101_masked_platforms_median": 618.0,
+        "ratio": 1.0,
+        "v1_with_T_median": 3128.0,
+        "v101_with_T_median": 3128.0,
+        "v1_with_pmsl_median": 3670.5,
+        "v101_with_pmsl_median": 3670.5
+      },
+      {
+        "year": 2019,
+        "month": 5,
+        "v1_tokens_median": 4779.0,
+        "v101_tokens_median": 4779.0,
+        "v1_platforms_median": 967.5,
+        "v101_platforms_median": 967.5,
+        "v1_masked_platforms_median": 606.0,
+        "v101_masked_platforms_median": 606.0,
+        "ratio": 1.0,
+        "v1_with_T_median": 4059.0,
+        "v101_with_T_median": 4059.0,
+        "v1_with_pmsl_median": 4313.0,
+        "v101_with_pmsl_median": 4313.0
+      },
+      {
+        "year": 2019,
+        "month": 6,
+        "v1_tokens_median": 5095.5,
+        "v101_tokens_median": 5095.5,
+        "v1_platforms_median": 993.5,
+        "v101_platforms_median": 993.5,
+        "v1_masked_platforms_median": 627.0,
+        "v101_masked_platforms_median": 627.0,
+        "ratio": 1.0,
+        "v1_with_T_median": 4443.5,
+        "v101_with_T_median": 4443.5,
+        "v1_with_pmsl_median": 4603.5,
+        "v101_with_pmsl_median": 4603.5
+      },
+      {
+        "year": 2019,
+        "month": 7,
+        "v1_tokens_median": 5432.5,
+        "v101_tokens_median": 5432.5,
+        "v1_platforms_median": 984.5,
+        "v101_platforms_median": 984.5,
+        "v1_masked_platforms_median": 601.0,
+        "v101_masked_platforms_median": 601.0,
+        "ratio": 1.0,
+        "v1_with_T_median": 4797.5,
+        "v101_with_T_median": 4797.5,
+        "v1_with_pmsl_median": 4839.5,
+        "v101_with_pmsl_median": 4839.5
+      },
+      {
+        "year": 2019,
+        "month": 8,
+        "v1_tokens_median": 5460.0,
+        "v101_tokens_median": 5460.0,
+        "v1_platforms_median": 1000.0,
+        "v101_platforms_median": 1000.0,
+        "v1_masked_platforms_median": 620.5,
+        "v101_masked_platforms_median": 620.5,
+        "ratio": 1.0,
+        "v1_with_T_median": 4825.5,
+        "v101_with_T_median": 4825.5,
+        "v1_with_pmsl_median": 4859.5,
+        "v101_with_pmsl_median": 4859.5
+      },
+      {
+        "year": 2019,
+        "month": 9,
+        "v1_tokens_median": 5423.0,
+        "v101_tokens_median": 5423.0,
+        "v1_platforms_median": 989.5,
+        "v101_platforms_median": 989.5,
+        "v1_masked_platforms_median": 621.0,
+        "v101_masked_platforms_median": 621.0,
+        "ratio": 1.0,
+        "v1_with_T_median": 4738.0,
+        "v101_with_T_median": 4738.0,
+        "v1_with_pmsl_median": 4906.0,
+        "v101_with_pmsl_median": 4906.0
+      },
+      {
+        "year": 2019,
+        "month": 10,
+        "v1_tokens_median": 5355.5,
+        "v101_tokens_median": 5355.5,
+        "v1_platforms_median": 934.0,
+        "v101_platforms_median": 934.0,
+        "v1_masked_platforms_median": 567.5,
+        "v101_masked_platforms_median": 567.5,
+        "ratio": 1.0,
+        "v1_with_T_median": 4528.0,
+        "v101_with_T_median": 4528.0,
+        "v1_with_pmsl_median": 4735.0,
+        "v101_with_pmsl_median": 4735.0
+      },
+      {
+        "year": 2019,
+        "month": 11,
+        "v1_tokens_median": 5041.0,
+        "v101_tokens_median": 5041.0,
+        "v1_platforms_median": 916.0,
+        "v101_platforms_median": 916.0,
+        "v1_masked_platforms_median": 572.0,
+        "v101_masked_platforms_median": 572.0,
+        "ratio": 1.0,
+        "v1_with_T_median": 4275.5,
+        "v101_with_T_median": 4275.5,
+        "v1_with_pmsl_median": 4517.5,
+        "v101_with_pmsl_median": 4517.5
+      },
+      {
+        "year": 2019,
+        "month": 12,
+        "v1_tokens_median": 4578.5,
+        "v101_tokens_median": 4578.5,
+        "v1_platforms_median": 852.5,
+        "v101_platforms_median": 852.5,
+        "v1_masked_platforms_median": 525.0,
+        "v101_masked_platforms_median": 525.0,
+        "ratio": 1.0,
+        "v1_with_T_median": 3914.0,
+        "v101_with_T_median": 3914.0,
+        "v1_with_pmsl_median": 4089.0,
+        "v101_with_pmsl_median": 4089.0
+      },
+      {
+        "year": 2020,
+        "month": 1,
+        "v1_tokens_median": 4193.0,
+        "v101_tokens_median": 4193.0,
+        "v1_platforms_median": 657.0,
+        "v101_platforms_median": 657.0,
+        "v1_masked_platforms_median": 340.5,
+        "v101_masked_platforms_median": 340.5,
+        "ratio": 1.0,
+        "v1_with_T_median": 3559.0,
+        "v101_with_T_median": 3559.0,
+        "v1_with_pmsl_median": 3733.5,
+        "v101_with_pmsl_median": 3733.5
+      },
+      {
+        "year": 2020,
+        "month": 2,
+        "v1_tokens_median": 4127.0,
+        "v101_tokens_median": 4127.0,
+        "v1_platforms_median": 647.0,
+        "v101_platforms_median": 647.0,
+        "v1_masked_platforms_median": 335.0,
+        "v101_masked_platforms_median": 335.0,
+        "ratio": 1.0,
+        "v1_with_T_median": 3507.0,
+        "v101_with_T_median": 3507.0,
+        "v1_with_pmsl_median": 3657.5,
+        "v101_with_pmsl_median": 3657.5
+      },
+      {
+        "year": 2020,
+        "month": 3,
+        "v1_tokens_median": 4105.0,
+        "v101_tokens_median": 4105.0,
+        "v1_platforms_median": 621.5,
+        "v101_platforms_median": 621.5,
+        "v1_masked_platforms_median": 310.5,
+        "v101_masked_platforms_median": 310.5,
+        "ratio": 1.0,
+        "v1_with_T_median": 3422.5,
+        "v101_with_T_median": 3422.5,
+        "v1_with_pmsl_median": 3622.5,
+        "v101_with_pmsl_median": 3622.5
+      },
+      {
+        "year": 2020,
+        "month": 4,
+        "v1_tokens_median": 4333.0,
+        "v101_tokens_median": 4333.0,
+        "v1_platforms_median": 657.0,
+        "v101_platforms_median": 657.0,
+        "v1_masked_platforms_median": 334.0,
+        "v101_masked_platforms_median": 334.0,
+        "ratio": 1.0,
+        "v1_with_T_median": 3548.5,
+        "v101_with_T_median": 3548.5,
+        "v1_with_pmsl_median": 3803.5,
+        "v101_with_pmsl_median": 3803.5
+      },
+      {
+        "year": 2020,
+        "month": 5,
+        "v1_tokens_median": 4609.0,
+        "v101_tokens_median": 4609.0,
+        "v1_platforms_median": 670.5,
+        "v101_platforms_median": 670.5,
+        "v1_masked_platforms_median": 343.5,
+        "v101_masked_platforms_median": 343.5,
+        "ratio": 1.0,
+        "v1_with_T_median": 3824.5,
+        "v101_with_T_median": 3824.5,
+        "v1_with_pmsl_median": 4066.5,
+        "v101_with_pmsl_median": 4066.5
+      },
+      {
+        "year": 2020,
+        "month": 6,
+        "v1_tokens_median": 4963.5,
+        "v101_tokens_median": 4963.5,
+        "v1_platforms_median": 670.0,
+        "v101_platforms_median": 670.0,
+        "v1_masked_platforms_median": 332.0,
+        "v101_masked_platforms_median": 332.0,
+        "ratio": 1.0,
+        "v1_with_T_median": 4201.5,
+        "v101_with_T_median": 4201.5,
+        "v1_with_pmsl_median": 4467.0,
+        "v101_with_pmsl_median": 4467.0
+      },
+      {
+        "year": 2020,
+        "month": 7,
+        "v1_tokens_median": 5202.0,
+        "v101_tokens_median": 5202.0,
+        "v1_platforms_median": 645.5,
+        "v101_platforms_median": 645.5,
+        "v1_masked_platforms_median": 297.5,
+        "v101_masked_platforms_median": 297.5,
+        "ratio": 1.0,
+        "v1_with_T_median": 4480.5,
+        "v101_with_T_median": 4480.5,
+        "v1_with_pmsl_median": 4613.5,
+        "v101_with_pmsl_median": 4613.5
+      },
+      {
+        "year": 2020,
+        "month": 8,
+        "v1_tokens_median": 5664.0,
+        "v101_tokens_median": 5664.0,
+        "v1_platforms_median": 664.0,
+        "v101_platforms_median": 664.0,
+        "v1_masked_platforms_median": 292.0,
+        "v101_masked_platforms_median": 292.0,
+        "ratio": 1.0,
+        "v1_with_T_median": 4905.5,
+        "v101_with_T_median": 4905.5,
+        "v1_with_pmsl_median": 4972.5,
+        "v101_with_pmsl_median": 4972.5
+      },
+      {
+        "year": 2020,
+        "month": 9,
+        "v1_tokens_median": 5716.0,
+        "v101_tokens_median": 5716.0,
+        "v1_platforms_median": 669.5,
+        "v101_platforms_median": 669.5,
+        "v1_masked_platforms_median": 309.0,
+        "v101_masked_platforms_median": 309.0,
+        "ratio": 1.0,
+        "v1_with_T_median": 4862.5,
+        "v101_with_T_median": 4862.5,
+        "v1_with_pmsl_median": 4905.5,
+        "v101_with_pmsl_median": 4905.5
+      },
+      {
+        "year": 2020,
+        "month": 10,
+        "v1_tokens_median": 5448.0,
+        "v101_tokens_median": 5598.5,
+        "v1_platforms_median": 645.0,
+        "v101_platforms_median": 674.5,
+        "v1_masked_platforms_median": 306.5,
+        "v101_masked_platforms_median": 306.5,
+        "ratio": 1.0276248164464024,
+        "v1_with_T_median": 4586.0,
+        "v101_with_T_median": 4699.0,
+        "v1_with_pmsl_median": 4663.0,
+        "v101_with_pmsl_median": 4804.0
+      },
+      {
+        "year": 2020,
+        "month": 11,
+        "v1_tokens_median": 1446.0,
+        "v101_tokens_median": 10996.0,
+        "v1_platforms_median": 490.0,
+        "v101_platforms_median": 1681.0,
+        "v1_masked_platforms_median": 300.0,
+        "v101_masked_platforms_median": 300.0,
+        "ratio": 7.604426002766251,
+        "v1_with_T_median": 1328.0,
+        "v101_with_T_median": 4844.5,
+        "v1_with_pmsl_median": 1060.0,
+        "v101_with_pmsl_median": 9992.5
+      },
+      {
+        "year": 2020,
+        "month": 12,
+        "v1_tokens_median": 1416.0,
+        "v101_tokens_median": 10660.5,
+        "v1_platforms_median": 456.0,
+        "v101_platforms_median": 1639.5,
+        "v1_masked_platforms_median": 270.0,
+        "v101_masked_platforms_median": 270.0,
+        "ratio": 7.528601694915254,
+        "v1_with_T_median": 1278.5,
+        "v101_with_T_median": 4389.5,
+        "v1_with_pmsl_median": 1007.5,
+        "v101_with_pmsl_median": 9549.5
+      },
+      {
+        "year": 2021,
+        "month": 1,
+        "v1_tokens_median": 1410.0,
+        "v101_tokens_median": 10326.0,
+        "v1_platforms_median": 443.5,
+        "v101_platforms_median": 1608.5,
+        "v1_masked_platforms_median": 253.0,
+        "v101_masked_platforms_median": 253.0,
+        "ratio": 7.323404255319149,
+        "v1_with_T_median": 1262.5,
+        "v101_with_T_median": 4053.5,
+        "v1_with_pmsl_median": 1012.5,
+        "v101_with_pmsl_median": 9239.0
+      },
+      {
+        "year": 2021,
+        "month": 2,
+        "v1_tokens_median": 1295.5,
+        "v101_tokens_median": 10131.5,
+        "v1_platforms_median": 441.0,
+        "v101_platforms_median": 1599.5,
+        "v1_masked_platforms_median": 258.0,
+        "v101_masked_platforms_median": 258.0,
+        "ratio": 7.8205326128907755,
+        "v1_with_T_median": 1206.5,
+        "v101_with_T_median": 3937.0,
+        "v1_with_pmsl_median": 1008.0,
+        "v101_with_pmsl_median": 9123.5
+      },
+      {
+        "year": 2021,
+        "month": 3,
+        "v1_tokens_median": 1289.5,
+        "v101_tokens_median": 9811.5,
+        "v1_platforms_median": 441.0,
+        "v101_platforms_median": 1590.5,
+        "v1_masked_platforms_median": 260.5,
+        "v101_masked_platforms_median": 260.5,
+        "ratio": 7.608763086467623,
+        "v1_with_T_median": 1199.0,
+        "v101_with_T_median": 3584.5,
+        "v1_with_pmsl_median": 995.0,
+        "v101_with_pmsl_median": 8856.5
+      },
+      {
+        "year": 2021,
+        "month": 4,
+        "v1_tokens_median": 1438.0,
+        "v101_tokens_median": 11287.5,
+        "v1_platforms_median": 496.5,
+        "v101_platforms_median": 1693.0,
+        "v1_masked_platforms_median": 294.0,
+        "v101_masked_platforms_median": 294.0,
+        "ratio": 7.849443671766342,
+        "v1_with_T_median": 1319.0,
+        "v101_with_T_median": 3962.0,
+        "v1_with_pmsl_median": 1112.0,
+        "v101_with_pmsl_median": 10243.5
+      },
+      {
+        "year": 2021,
+        "month": 5,
+        "v1_tokens_median": 1305.0,
+        "v101_tokens_median": 10405.0,
+        "v1_platforms_median": 371.5,
+        "v101_platforms_median": 1551.0,
+        "v1_masked_platforms_median": 168.0,
+        "v101_masked_platforms_median": 168.0,
+        "ratio": 7.973180076628353,
+        "v1_with_T_median": 1176.5,
+        "v101_with_T_median": 4221.0,
+        "v1_with_pmsl_median": 975.0,
+        "v101_with_pmsl_median": 9396.0
+      },
+      {
+        "year": 2021,
+        "month": 6,
+        "v1_tokens_median": 1129.5,
+        "v101_tokens_median": 10971.0,
+        "v1_platforms_median": 347.0,
+        "v101_platforms_median": 1541.5,
+        "v1_masked_platforms_median": 146.0,
+        "v101_masked_platforms_median": 146.0,
+        "ratio": 9.713147410358566,
+        "v1_with_T_median": 1045.5,
+        "v101_with_T_median": 5012.5,
+        "v1_with_pmsl_median": 855.0,
+        "v101_with_pmsl_median": 9957.0
+      },
+      {
+        "year": 2021,
+        "month": 7,
+        "v1_tokens_median": 1300.5,
+        "v101_tokens_median": 11605.0,
+        "v1_platforms_median": 386.0,
+        "v101_platforms_median": 1592.0,
+        "v1_masked_platforms_median": 180.0,
+        "v101_masked_platforms_median": 180.0,
+        "ratio": 8.923490965013457,
+        "v1_with_T_median": 1208.5,
+        "v101_with_T_median": 5736.5,
+        "v1_with_pmsl_median": 1018.0,
+        "v101_with_pmsl_median": 10510.0
+      },
+      {
+        "year": 2021,
+        "month": 8,
+        "v1_tokens_median": 1283.5,
+        "v101_tokens_median": 11567.5,
+        "v1_platforms_median": 355.5,
+        "v101_platforms_median": 1560.5,
+        "v1_masked_platforms_median": 157.5,
+        "v101_masked_platforms_median": 157.5,
+        "ratio": 9.012465913517724,
+        "v1_with_T_median": 1183.0,
+        "v101_with_T_median": 5696.5,
+        "v1_with_pmsl_median": 990.0,
+        "v101_with_pmsl_median": 10407.5
+      },
+      {
+        "year": 2021,
+        "month": 9,
+        "v1_tokens_median": 1108.5,
+        "v101_tokens_median": 11860.0,
+        "v1_platforms_median": 248.0,
+        "v101_platforms_median": 1538.0,
+        "v1_masked_platforms_median": 21.0,
+        "v101_masked_platforms_median": 21.0,
+        "ratio": 10.69914298601714,
+        "v1_with_T_median": 1032.0,
+        "v101_with_T_median": 5555.5,
+        "v1_with_pmsl_median": 814.0,
+        "v101_with_pmsl_median": 10589.5
+      },
+      {
+        "year": 2021,
+        "month": 10,
+        "v1_tokens_median": 1059.5,
+        "v101_tokens_median": 11400.0,
+        "v1_platforms_median": 238.5,
+        "v101_platforms_median": 1517.5,
+        "v1_masked_platforms_median": 18.0,
+        "v101_masked_platforms_median": 18.0,
+        "ratio": 10.759792354884379,
+        "v1_with_T_median": 985.5,
+        "v101_with_T_median": 5291.5,
+        "v1_with_pmsl_median": 782.0,
+        "v101_with_pmsl_median": 10294.0
+      },
+      {
+        "year": 2021,
+        "month": 11,
+        "v1_tokens_median": 980.0,
+        "v101_tokens_median": 10555.5,
+        "v1_platforms_median": 223.0,
+        "v101_platforms_median": 1433.0,
+        "v1_masked_platforms_median": 16.0,
+        "v101_masked_platforms_median": 16.0,
+        "ratio": 10.770918367346939,
+        "v1_with_T_median": 906.0,
+        "v101_with_T_median": 4579.5,
+        "v1_with_pmsl_median": 731.0,
+        "v101_with_pmsl_median": 9552.0
+      },
+      {
+        "year": 2021,
+        "month": 12,
+        "v1_tokens_median": 940.0,
+        "v101_tokens_median": 10518.0,
+        "v1_platforms_median": 219.0,
+        "v101_platforms_median": 1451.0,
+        "v1_masked_platforms_median": 19.0,
+        "v101_masked_platforms_median": 19.0,
+        "ratio": 11.189361702127659,
+        "v1_with_T_median": 867.0,
+        "v101_with_T_median": 4324.5,
+        "v1_with_pmsl_median": 695.0,
+        "v101_with_pmsl_median": 9537.5
+      },
+      {
+        "year": 2022,
+        "month": 1,
+        "v1_tokens_median": 917.0,
+        "v101_tokens_median": 10264.5,
+        "v1_platforms_median": 216.0,
+        "v101_platforms_median": 1415.0,
+        "v1_masked_platforms_median": 19.5,
+        "v101_masked_platforms_median": 19.5,
+        "ratio": 11.193565976008724,
+        "v1_with_T_median": 834.0,
+        "v101_with_T_median": 4209.0,
+        "v1_with_pmsl_median": 676.0,
+        "v101_with_pmsl_median": 9272.5
+      },
+      {
+        "year": 2022,
+        "month": 2,
+        "v1_tokens_median": 927.0,
+        "v101_tokens_median": 10152.0,
+        "v1_platforms_median": 225.5,
+        "v101_platforms_median": 1412.0,
+        "v1_masked_platforms_median": 21.0,
+        "v101_masked_platforms_median": 21.0,
+        "ratio": 10.951456310679612,
+        "v1_with_T_median": 840.0,
+        "v101_with_T_median": 4074.5,
+        "v1_with_pmsl_median": 677.5,
+        "v101_with_pmsl_median": 9231.0
+      },
+      {
+        "year": 2022,
+        "month": 3,
+        "v1_tokens_median": 906.0,
+        "v101_tokens_median": 10166.0,
+        "v1_platforms_median": 220.0,
+        "v101_platforms_median": 1392.0,
+        "v1_masked_platforms_median": 16.0,
+        "v101_masked_platforms_median": 16.0,
+        "ratio": 11.22075055187638,
+        "v1_with_T_median": 834.0,
+        "v101_with_T_median": 4120.0,
+        "v1_with_pmsl_median": 664.0,
+        "v101_with_pmsl_median": 9161.0
+      },
+      {
+        "year": 2022,
+        "month": 4,
+        "v1_tokens_median": 937.0,
+        "v101_tokens_median": 10324.0,
+        "v1_platforms_median": 237.5,
+        "v101_platforms_median": 1406.5,
+        "v1_masked_platforms_median": 19.5,
+        "v101_masked_platforms_median": 19.5,
+        "ratio": 11.018143009605122,
+        "v1_with_T_median": 878.5,
+        "v101_with_T_median": 4339.5,
+        "v1_with_pmsl_median": 676.5,
+        "v101_with_pmsl_median": 9312.0
+      },
+      {
+        "year": 2022,
+        "month": 5,
+        "v1_tokens_median": 1032.0,
+        "v101_tokens_median": 10777.5,
+        "v1_platforms_median": 256.0,
+        "v101_platforms_median": 1451.0,
+        "v1_masked_platforms_median": 21.5,
+        "v101_masked_platforms_median": 21.5,
+        "ratio": 10.443313953488373,
+        "v1_with_T_median": 978.0,
+        "v101_with_T_median": 4834.5,
+        "v1_with_pmsl_median": 766.0,
+        "v101_with_pmsl_median": 9565.5
+      },
+      {
+        "year": 2022,
+        "month": 6,
+        "v1_tokens_median": 1128.0,
+        "v101_tokens_median": 11574.0,
+        "v1_platforms_median": 280.0,
+        "v101_platforms_median": 1487.0,
+        "v1_masked_platforms_median": 27.5,
+        "v101_masked_platforms_median": 27.5,
+        "ratio": 10.26063829787234,
+        "v1_with_T_median": 1085.5,
+        "v101_with_T_median": 5596.5,
+        "v1_with_pmsl_median": 831.0,
+        "v101_with_pmsl_median": 10296.5
+      },
+      {
+        "year": 2022,
+        "month": 7,
+        "v1_tokens_median": 1278.5,
+        "v101_tokens_median": 12072.0,
+        "v1_platforms_median": 309.0,
+        "v101_platforms_median": 1520.0,
+        "v1_masked_platforms_median": 31.5,
+        "v101_masked_platforms_median": 31.5,
+        "ratio": 9.442315213140398,
+        "v1_with_T_median": 1237.5,
+        "v101_with_T_median": 5982.0,
+        "v1_with_pmsl_median": 987.5,
+        "v101_with_pmsl_median": 10714.5
+      },
+      {
+        "year": 2022,
+        "month": 8,
+        "v1_tokens_median": 1441.0,
+        "v101_tokens_median": 12701.5,
+        "v1_platforms_median": 346.0,
+        "v101_platforms_median": 1622.0,
+        "v1_masked_platforms_median": 40.0,
+        "v101_masked_platforms_median": 40.0,
+        "ratio": 8.814365024288689,
+        "v1_with_T_median": 1382.5,
+        "v101_with_T_median": 6207.5,
+        "v1_with_pmsl_median": 1165.0,
+        "v101_with_pmsl_median": 11222.5
+      },
+      {
+        "year": 2022,
+        "month": 9,
+        "v1_tokens_median": 1521.5,
+        "v101_tokens_median": 12823.0,
+        "v1_platforms_median": 380.5,
+        "v101_platforms_median": 1660.0,
+        "v1_masked_platforms_median": 41.0,
+        "v101_masked_platforms_median": 41.0,
+        "ratio": 8.427867236279987,
+        "v1_with_T_median": 1430.0,
+        "v101_with_T_median": 6543.5,
+        "v1_with_pmsl_median": 1211.0,
+        "v101_with_pmsl_median": 11253.5
+      },
+      {
+        "year": 2022,
+        "month": 10,
+        "v1_tokens_median": 1441.5,
+        "v101_tokens_median": 12448.0,
+        "v1_platforms_median": 373.5,
+        "v101_platforms_median": 1644.0,
+        "v1_masked_platforms_median": 34.5,
+        "v101_masked_platforms_median": 34.5,
+        "ratio": 8.635449184876864,
+        "v1_with_T_median": 1349.5,
+        "v101_with_T_median": 6481.0,
+        "v1_with_pmsl_median": 1121.5,
+        "v101_with_pmsl_median": 10771.0
+      },
+      {
+        "year": 2022,
+        "month": 11,
+        "v1_tokens_median": 1343.0,
+        "v101_tokens_median": 11303.5,
+        "v1_platforms_median": 345.5,
+        "v101_platforms_median": 1538.5,
+        "v1_masked_platforms_median": 30.0,
+        "v101_masked_platforms_median": 30.0,
+        "ratio": 8.416604616530156,
+        "v1_with_T_median": 1248.0,
+        "v101_with_T_median": 5364.5,
+        "v1_with_pmsl_median": 1030.5,
+        "v101_with_pmsl_median": 9919.0
+      },
+      {
+        "year": 2022,
+        "month": 12,
+        "v1_tokens_median": 1214.0,
+        "v101_tokens_median": 10838.0,
+        "v1_platforms_median": 319.0,
+        "v101_platforms_median": 1476.5,
+        "v1_masked_platforms_median": 24.0,
+        "v101_masked_platforms_median": 24.0,
+        "ratio": 8.927512355848435,
+        "v1_with_T_median": 1113.0,
+        "v101_with_T_median": 4939.0,
+        "v1_with_pmsl_median": 915.0,
+        "v101_with_pmsl_median": 9556.5
+      }
+    ],
+    "drifter_summary": {
+      "months": 60,
+      "ratio_min": 1.0,
+      "ratio_max": 11.22075055187638,
+      "months_changed": 27
+    },
+    "fixed_sample_hashes": {
+      "fixed_sample_hashes_v1_0_nvme.json": {
+        "n": 256,
+        "aggregate_sha256": "85b56ef0914d7e9c9d07d094164eed9705e916c8b550bd3adf72ecca5702aa3c"
+      },
+      "fixed_sample_hashes_v101_nvme_views.json": {
+        "n": 256,
+        "aggregate_sha256": "a8a0ade8a52e9261b893f4ef3a903ebabd8828daaf76d31fc3cc36e2741f00bc"
+      },
+      "fixed_sample_hashes_v101_hdd.json": {
+        "n": 256,
+        "aggregate_sha256": "6d5d1c0b3dac8809a71fc188954856a732581b79e097980702284879e54d4803"
+      },
+      "fixed_sample_hashes_v101_nvme_views_metar_aircraft.json": {
+        "n": 256,
+        "aggregate_sha256": "593487396dd02e3a400a5e5cdf6044756866b0c9b96d94caf3596d15e2ecda03"
+      },
+      "fixed_sample_hashes_v101_hdd_metar_aircraft.json": {
+        "n": 256,
+        "aggregate_sha256": "593487396dd02e3a400a5e5cdf6044756866b0c9b96d94caf3596d15e2ecda03"
+      }
+    },
+    "pure_migration_zero_diff": {
+      "pass": true,
+      "scope": "256 fixed samples, same v1.0.1 code, METAR + ACARS views read from the NVMe originals vs the HDD copies (unchanged shards); the drifter views are a declared v1.0.1 rebuild whose migration copy was verified per file (SHA256) before the rebuild",
+      "nvme": {
+        "n": 256,
+        "aggregate_sha256": "593487396dd02e3a400a5e5cdf6044756866b0c9b96d94caf3596d15e2ecda03"
+      },
+      "hdd": {
+        "n": 256,
+        "aggregate_sha256": "593487396dd02e3a400a5e5cdf6044756866b0c9b96d94caf3596d15e2ecda03"
+      }
+    },
+    "samples_compared": 256,
+    "samples_identical_all_sources": 0,
+    "note": "v1.0 vs v1.0.1 sample hashes differ for every sample that carries ACARS records (new flag tensors) and for drifter records after 2020-10-22 (rebuild); METAR tokens and all v1.0 numeric values are unchanged",
+    "statistics": {
+      "v1_0_1_signature": "751b74641d13ff68672da1078afed854113f6da839a56e44ce768b5f91d55b58",
+      "v1_0_signatures_preserved": [
+        "61e36277ebc14094de21e8a514aa5f1d9a1d3d8ede4f8ab072c38de6338a0223",
+        "986bc32497e72470f6e8a81fc2bb268042f49562af7ac6d8dd5ff845d3109499",
+        "current.json"
+      ]
+    }
+  },
+  "v1_0_shards": {
+    "outputs/dataset_v1/canonical/summary.json": {
+      "v1_0_sha256": "0317c886a1fb8691b3f22224b25909684e3a205bad5f89ec5e8895590fdf4b79",
+      "current_sha256": "5768f57e2955fe73fb282202837b5143b3a0e5847780c76c96ad9f72aaf9384c",
+      "status": "changed"
+    },
+    "outputs/dataset_v1/stats/986bc32497e72470f6e8a81fc2bb268042f49562af7ac6d8dd5ff845d3109499/loss_weights.json": {
+      "v1_0_sha256": "1013365db74efc367915914cbd6b99ef41c16ed8b5102de80ed83b2bfa2802fc",
+      "current_sha256": null,
+      "status": "changed (v1.0 copy kept)",
+      "v1_0_copy_at": "/home/user/ssd/jialiang/Projects/offgrid-da/outputs/dataset_v1/_versions/v1.0/stats/986bc32497e72470f6e8a81fc2bb268042f49562af7ac6d8dd5ff845d3109499/loss_weights.json",
+      "v1_0_copy_sha256": "1013365db74efc367915914cbd6b99ef41c16ed8b5102de80ed83b2bfa2802fc"
+    },
+    "outputs/dataset_v1/audit/tests_summary.json": {
+      "v1_0_sha256": "12ee26b937fc0a2bbc97a4ac90e4b464b6c34eab011e253df57f5655b598f60e",
+      "current_sha256": "4601d58fd5a2671128dbb5afb26a6a25717c6debc19e8af909b69bb52442b5f2",
+      "status": "changed (v1.0 copy kept)",
+      "v1_0_copy_at": "/home/user/ssd/jialiang/Projects/offgrid-da/outputs/dataset_v1/_versions/v1.0/audit/tests_summary.json",
+      "v1_0_copy_sha256": "12ee26b937fc0a2bbc97a4ac90e4b464b6c34eab011e253df57f5655b598f60e"
+    },
+    "outputs/dataset_v1/canonical/manifest.csv": {
+      "v1_0_sha256": "1d916015eb53243cfb1ec1265909957c60052ed205da675238007e5fd547e796",
+      "current_sha256": "94b7f21e90d44e17e37e47dac56aa5e01706a849480c7099846efbac7fe2ee24",
+      "status": "changed"
+    },
+    "outputs/dataset_v1/audit/load_performance.json": {
+      "v1_0_sha256": "22cbd2fad15f66bbca5a0adab954bb1e9979faa4879ccbe929593fc20ac85a5c",
+      "current_sha256": "956b685d6f0a8672a48752ce5fda89b57ced3ad1f55152d12120f05babd419ad",
+      "status": "changed (v1.0 copy kept)",
+      "v1_0_copy_at": "/home/user/ssd/jialiang/Projects/offgrid-da/outputs/dataset_v1/_versions/v1.0/audit/load_performance.json",
+      "v1_0_copy_sha256": "22cbd2fad15f66bbca5a0adab954bb1e9979faa4879ccbe929593fc20ac85a5c"
+    },
+    "outputs/dataset_v1/audit/minimal_pipeline_profile.json": {
+      "v1_0_sha256": "2792c039ace82463ff037eb0cc5636ff7a5f7582c11d6d8f372ab85a194658a6",
+      "current_sha256": "2792c039ace82463ff037eb0cc5636ff7a5f7582c11d6d8f372ab85a194658a6",
+      "status": "unchanged"
+    },
+    "outputs/dataset_v1/audit/availability_summary.json": {
+      "v1_0_sha256": "28b1187031a838bd7b4b70a614a4816043bfa6bb428390cadac2929a5fd479fe",
+      "current_sha256": "05acf1f2582612e87ed71e173b6cb4faf93331a20c2823dbbca5bc05e42911e5",
+      "status": "changed (v1.0 copy kept)",
+      "v1_0_copy_at": "/home/user/ssd/jialiang/Projects/offgrid-da/outputs/dataset_v1/_versions/v1.0/audit/availability_summary.json",
+      "v1_0_copy_sha256": "28b1187031a838bd7b4b70a614a4816043bfa6bb428390cadac2929a5fd479fe"
+    },
+    "outputs/dataset_v1/stats/61e36277ebc14094de21e8a514aa5f1d9a1d3d8ede4f8ab072c38de6338a0223/state_stats.json": {
+      "v1_0_sha256": "2dc4ca0ba6b705f691bf0d3fd4a0822d274790fd7775c60bac8a094a58bcd22b",
+      "current_sha256": null,
+      "status": "changed (v1.0 copy kept)",
+      "v1_0_copy_at": "/home/user/ssd/jialiang/Projects/offgrid-da/outputs/dataset_v1/_versions/v1.0/stats/61e36277ebc14094de21e8a514aa5f1d9a1d3d8ede4f8ab072c38de6338a0223/state_stats.json",
+      "v1_0_copy_sha256": "2dc4ca0ba6b705f691bf0d3fd4a0822d274790fd7775c60bac8a094a58bcd22b"
+    },
+    "outputs/dataset_v1/audit/acars_pressure_bands_by_year.csv": {
+      "v1_0_sha256": "2ed16bcf9499b0889c0fad1484301ca0176f182b5072d8f6a62300e40080affa",
+      "current_sha256": "2ed16bcf9499b0889c0fad1484301ca0176f182b5072d8f6a62300e40080affa",
+      "status": "unchanged"
+    },
+    "outputs/dataset_v1/audit/figures/coverage_monthly.png": {
+      "v1_0_sha256": "352a5fa79f7459e80b27e4bf97548aaa628da782f21f0a3590e22d03e9c7ad43",
+      "current_sha256": "8d2e003f22bbd7a5eee3046b35fe6a5d0223954af0f29259f41a3c4cbcca8f04",
+      "status": "changed (v1.0 copy kept)",
+      "v1_0_copy_at": "/home/user/ssd/jialiang/Projects/offgrid-da/outputs/dataset_v1/_versions/v1.0/audit/figures/coverage_monthly.png",
+      "v1_0_copy_sha256": "352a5fa79f7459e80b27e4bf97548aaa628da782f21f0a3590e22d03e9c7ad43"
+    },
+    "outputs/dataset_v1/audit/figures/archive_monthly_rate.png": {
+      "v1_0_sha256": "36f46272c5a6cb6113dffeb311a50de1fd5e7ef8aa08f744f0cc00cf7237c93a",
+      "current_sha256": "36f46272c5a6cb6113dffeb311a50de1fd5e7ef8aa08f744f0cc00cf7237c93a",
+      "status": "unchanged"
+    },
+    "outputs/dataset_v1/audit/figures/state_bg_minus_target_rmse_channels.png": {
+      "v1_0_sha256": "383f8562535e00398019442058f477609a6343c1212a2a8d1cf9521f09c58a31",
+      "current_sha256": "383f8562535e00398019442058f477609a6343c1212a2a8d1cf9521f09c58a31",
+      "status": "unchanged"
+    },
+    "outputs/dataset_v1/audit/figures/acars_pressure_bands.png": {
+      "v1_0_sha256": "3abfd70cbdf78e404b34fd78878dd5d8c1806746be82a0ada04f5c32692dfb80",
+      "current_sha256": "3abfd70cbdf78e404b34fd78878dd5d8c1806746be82a0ada04f5c32692dfb80",
+      "status": "unchanged"
+    },
+    "outputs/dataset_v1/audit/validation_summary.json": {
+      "v1_0_sha256": "3cfbfba99a9fa2bcd4c1fa9b472cbc5ae809b69535633725086263d9a394d482",
+      "current_sha256": "fc1312588826d6602e9983ce8ddff92220fc3d8331023ff204fb00bdea951599",
+      "status": "changed (v1.0 copy kept)",
+      "v1_0_copy_at": "/home/user/ssd/jialiang/Projects/offgrid-da/outputs/dataset_v1/_versions/v1.0/audit/validation_summary.json",
+      "v1_0_copy_sha256": "3cfbfba99a9fa2bcd4c1fa9b472cbc5ae809b69535633725086263d9a394d482"
+    },
+    "outputs/dataset_v1/audit/innovation_and_orography_by_year_subset.csv": {
+      "v1_0_sha256": "4283089ecfa2e390294535b2c02e906c69e6ce6f19eff014e9b4d72bdd16ffb4",
+      "current_sha256": "8858eef469df7541411565750a8ccbe60de20569191e47dad70ef7b7730aec2b",
+      "status": "changed (v1.0 copy kept)",
+      "v1_0_copy_at": "/home/user/ssd/jialiang/Projects/offgrid-da/outputs/dataset_v1/_versions/v1.0/audit/innovation_and_orography_by_year_subset.csv",
+      "v1_0_copy_sha256": "4283089ecfa2e390294535b2c02e906c69e6ce6f19eff014e9b4d72bdd16ffb4"
+    },
+    "outputs/dataset_v1/static/static_1p5.npz": {
+      "v1_0_sha256": "42db637869a95a0624867f30b077a5bb8a69ea5d9fbf7489da80a689a43922c9",
+      "current_sha256": "42db637869a95a0624867f30b077a5bb8a69ea5d9fbf7489da80a689a43922c9",
+      "status": "unchanged"
+    },
+    "outputs/dataset_v1/stats/61e36277ebc14094de21e8a514aa5f1d9a1d3d8ede4f8ab072c38de6338a0223/loss_weights.json": {
+      "v1_0_sha256": "4ade086dc4ccd1172865f56b684e614d7ac9ace5d02123ef1dac06266e59aac7",
+      "current_sha256": null,
+      "status": "changed (v1.0 copy kept)",
+      "v1_0_copy_at": "/home/user/ssd/jialiang/Projects/offgrid-da/outputs/dataset_v1/_versions/v1.0/stats/61e36277ebc14094de21e8a514aa5f1d9a1d3d8ede4f8ab072c38de6338a0223/loss_weights.json",
+      "v1_0_copy_sha256": "4ade086dc4ccd1172865f56b684e614d7ac9ace5d02123ef1dac06266e59aac7"
+    },
+    "outputs/dataset_v1/stats/current.json": {
+      "v1_0_sha256": "50a0829e1789b40f05816624da9575fd0071a19652e0c5cb420c913929d3aad4",
+      "current_sha256": "6349880b38520b13e61ece6d8f2b4f43b879d2d591c50deb7ac8ac65321eb112",
+      "status": "changed (v1.0 copy kept)",
+      "v1_0_copy_at": "/home/user/ssd/jialiang/Projects/offgrid-da/outputs/dataset_v1/_versions/v1.0/stats/current.json",
+      "v1_0_copy_sha256": "50a0829e1789b40f05816624da9575fd0071a19652e0c5cb420c913929d3aad4"
+    },
+    "outputs/dataset_v1/audit/legacy_h6_check.json": {
+      "v1_0_sha256": "51e627826b5458316dec61949a63323a220aa5483ac08d8e365f291e1b328661",
+      "current_sha256": "3084ab506980f5a518b0e85f21a2a52bd16c54c7e5791ce1d86fac406984bc82",
+      "status": "changed (v1.0 copy kept)",
+      "v1_0_copy_at": "/home/user/ssd/jialiang/Projects/offgrid-da/outputs/dataset_v1/_versions/v1.0/audit/legacy_h6_check.json",
+      "v1_0_copy_sha256": "51e627826b5458316dec61949a63323a220aa5483ac08d8e365f291e1b328661"
+    },
+    "outputs/dataset_v1/audit/audit_summary.json": {
+      "v1_0_sha256": "55a56ec74b73d8825dfb292578d80d057f40b6fb72e658a5e0f15841b41b5d1b",
+      "current_sha256": "7d493da3bf740c050bfbf21428c5e14d9220779754e6bdeca547ff4b7685c0f8",
+      "status": "changed (v1.0 copy kept)",
+      "v1_0_copy_at": "/home/user/ssd/jialiang/Projects/offgrid-da/outputs/dataset_v1/_versions/v1.0/audit/audit_summary.json",
+      "v1_0_copy_sha256": "55a56ec74b73d8825dfb292578d80d057f40b6fb72e658a5e0f15841b41b5d1b"
+    },
+    "outputs/dataset_v1/audit/state_bg_minus_target_rmse_by_year_subset.csv": {
+      "v1_0_sha256": "59507ac30dc1091a1507e6610cf92d2a3564e645fff86034e30159c194e8f88c",
+      "current_sha256": "b9e99a27b8a5457cf341a6e430822f89fd5b5ddb509f09f0ede1c5fbcb9789bb",
+      "status": "changed (v1.0 copy kept)",
+      "v1_0_copy_at": "/home/user/ssd/jialiang/Projects/offgrid-da/outputs/dataset_v1/_versions/v1.0/audit/state_bg_minus_target_rmse_by_year_subset.csv",
+      "v1_0_copy_sha256": "59507ac30dc1091a1507e6610cf92d2a3564e645fff86034e30159c194e8f88c"
+    },
+    "outputs/dataset_v1/audit/archive_monthly_rates.csv": {
+      "v1_0_sha256": "5ce16193ab6dbee7f0471440f75c9322336b220404384599f4ee02c709cbd518",
+      "current_sha256": "5ce16193ab6dbee7f0471440f75c9322336b220404384599f4ee02c709cbd518",
+      "status": "unchanged"
+    },
+    "outputs/dataset_v1/audit/figures/archive_calendar_aircar.png": {
+      "v1_0_sha256": "5e6e7c43bf84110897afa355662214c46d58002e4b4e4c4983c363424ba43a02",
+      "current_sha256": "5e6e7c43bf84110897afa355662214c46d58002e4b4e4c4983c363424ba43a02",
+      "status": "unchanged"
+    },
+    "outputs/dataset_v1/cycles/metar/manifest.json": {
+      "v1_0_sha256": "6931d90020fc5f2f659bf2940932a0747300e1c6478334f865b30a41619c716e",
+      "current_sha256": "6931d90020fc5f2f659bf2940932a0747300e1c6478334f865b30a41619c716e",
+      "status": "unchanged"
+    },
+    "outputs/dataset_v1/cycles/drifter/manifest.json": {
+      "v1_0_sha256": "7318e99f0ff68e23477d52af9d8c32e97da44b684140030fd2ec4fd087144d11",
+      "current_sha256": "ff469cf545d892c525478b498cd7382ed7315119e3e3c738c1e6b03704ed59a1",
+      "status": "changed (v1.0 copy kept)",
+      "v1_0_copy_at": "/home/user/ssd/jialiang/Projects/offgrid-da/outputs/dataset_v1/_versions/v1.0/cycles/drifter/manifest.json",
+      "v1_0_copy_sha256": "7318e99f0ff68e23477d52af9d8c32e97da44b684140030fd2ec4fd087144d11"
+    },
+    "outputs/dataset_v1/cycles/metar/stations.csv": {
+      "v1_0_sha256": "74ae9963d276e49bab4a24bba73f7d01191a6b933e239c5e1f80bbcc5825cc87",
+      "current_sha256": "74ae9963d276e49bab4a24bba73f7d01191a6b933e239c5e1f80bbcc5825cc87",
+      "status": "unchanged"
+    },
+    "outputs/dataset_v1/cycles/aircraft/manifest.json": {
+      "v1_0_sha256": "7ad52d7b12082ea7ed8a75da13a93f328a629c2b71b0a0367f4ecde3f312a222",
+      "current_sha256": "616edddbce2f2087b520d499dcc0016084b5da3fae76855e97b8c96fa62de9d4",
+      "status": "changed"
+    },
+    "outputs/dataset_v1/audit/order_check.json": {
+      "v1_0_sha256": "7c185f7300bdba9ee0fe5367d0a84fe4081de64ad5258dc67284c328a645b161",
+      "current_sha256": "8d3b91f7b5b59b6b835bad480451af06e1f6bfab6a6a0262df721f9dae156647",
+      "status": "changed (v1.0 copy kept)",
+      "v1_0_copy_at": "/home/user/ssd/jialiang/Projects/offgrid-da/outputs/dataset_v1/_versions/v1.0/audit/order_check.json",
+      "v1_0_copy_sha256": "7c185f7300bdba9ee0fe5367d0a84fe4081de64ad5258dc67284c328a645b161"
+    },
+    "outputs/dataset_v1/audit/assets.csv": {
+      "v1_0_sha256": "89677ccc1ea3cbef232213689cc6273e6dcdc8777e48498a5eb8b9e2be9bf557",
+      "current_sha256": "c9b129f3c4a3c89329c608b3d33ab2c211f829f6e7d2ae28bfc322e5c0c9a04c",
+      "status": "changed (v1.0 copy kept)",
+      "v1_0_copy_at": "/home/user/ssd/jialiang/Projects/offgrid-da/outputs/dataset_v1/_versions/v1.0/audit/assets.csv",
+      "v1_0_copy_sha256": "89677ccc1ea3cbef232213689cc6273e6dcdc8777e48498a5eb8b9e2be9bf557"
+    },
+    "outputs/dataset_v1/audit/acars_pressure_bands_by_year_phase.csv": {
+      "v1_0_sha256": "8ceb4e4c8ea35d3c46d7fd24a5bc80a6ff77000af35d042e4a8d4bb10cce023f",
+      "current_sha256": "8ceb4e4c8ea35d3c46d7fd24a5bc80a6ff77000af35d042e4a8d4bb10cce023f",
+      "status": "unchanged"
+    },
+    "outputs/dataset_v1/audit/coverage_by_year.csv": {
+      "v1_0_sha256": "ac37a8e0a47f771ca4ecee7dac14d3a910df68ef3575e3d990e517c7978a653a",
+      "current_sha256": "9699795bfd465a0dbc374a05fd1d055480cfd9f0ab9d5b3330fcbd209720bc0a",
+      "status": "changed (v1.0 copy kept)",
+      "v1_0_copy_at": "/home/user/ssd/jialiang/Projects/offgrid-da/outputs/dataset_v1/_versions/v1.0/audit/coverage_by_year.csv",
+      "v1_0_copy_sha256": "ac37a8e0a47f771ca4ecee7dac14d3a910df68ef3575e3d990e517c7978a653a"
+    },
+    "outputs/dataset_v1/audit/archive_calendar_aircar.csv": {
+      "v1_0_sha256": "acbf09d3a9a2fdae17ff232140716d7f0599ff3bfbf7c8fd884978ef99d61d69",
+      "current_sha256": "acbf09d3a9a2fdae17ff232140716d7f0599ff3bfbf7c8fd884978ef99d61d69",
+      "status": "unchanged"
+    },
+    "outputs/dataset_v1/stats/61e36277ebc14094de21e8a514aa5f1d9a1d3d8ede4f8ab072c38de6338a0223/obs_stats.json": {
+      "v1_0_sha256": "ad8a551fd2c84033a56384658268ab976cdd305a26d04e1a0a7f0e56378d35fb",
+      "current_sha256": null,
+      "status": "changed (v1.0 copy kept)",
+      "v1_0_copy_at": "/home/user/ssd/jialiang/Projects/offgrid-da/outputs/dataset_v1/_versions/v1.0/stats/61e36277ebc14094de21e8a514aa5f1d9a1d3d8ede4f8ab072c38de6338a0223/obs_stats.json",
+      "v1_0_copy_sha256": "ad8a551fd2c84033a56384658268ab976cdd305a26d04e1a0a7f0e56378d35fb"
+    },
+    "outputs/dataset_v1/audit/state_channels_subset.csv": {
+      "v1_0_sha256": "b2e2c59d854645641404af268e8bc1f1227f82e1dc81a6cf4e53a5081d405424",
+      "current_sha256": "7b1261eaafbcc6b85aedcd6f6f0c551211b1092eb47b412c64a99cd9380d2973",
+      "status": "changed (v1.0 copy kept)",
+      "v1_0_copy_at": "/home/user/ssd/jialiang/Projects/offgrid-da/outputs/dataset_v1/_versions/v1.0/audit/state_channels_subset.csv",
+      "v1_0_copy_sha256": "b2e2c59d854645641404af268e8bc1f1227f82e1dc81a6cf4e53a5081d405424"
+    },
+    "outputs/dataset_v1/audit/legacy_source_adapter_vs_c0plus.csv": {
+      "v1_0_sha256": "b63c56d879451369f3335ee70d37dae5e4b1026da09f5995e3c83792da6578cf",
+      "current_sha256": "c1dcd52b43d74e4cde5898b9a258f6a5ffdb73339d3c13a3b07a769b4618f7fc",
+      "status": "changed (v1.0 copy kept)",
+      "v1_0_copy_at": "/home/user/ssd/jialiang/Projects/offgrid-da/outputs/dataset_v1/_versions/v1.0/audit/legacy_source_adapter_vs_c0plus.csv",
+      "v1_0_copy_sha256": "b63c56d879451369f3335ee70d37dae5e4b1026da09f5995e3c83792da6578cf"
+    },
+    "outputs/dataset_v1/audit/availability.csv": {
+      "v1_0_sha256": "b85529c05e9759318b74cb7157e54ae9b282bb8fb137a1be1575cb1dd9f4f315",
+      "current_sha256": "6f0652f715cb6afd18a30a29a2244f9d3ddbb47a54a598fbe40717a3e3cf9785",
+      "status": "changed (v1.0 copy kept)",
+      "v1_0_copy_at": "/home/user/ssd/jialiang/Projects/offgrid-da/outputs/dataset_v1/_versions/v1.0/audit/availability.csv",
+      "v1_0_copy_sha256": "b85529c05e9759318b74cb7157e54ae9b282bb8fb137a1be1575cb1dd9f4f315"
+    },
+    "outputs/dataset_v1/audit/figures/age_latency_by_year.png": {
+      "v1_0_sha256": "bd8dfead43461ee4536b14b27b357d6ae1685c387bbc90a47ec2537882dc8993",
+      "current_sha256": "83740d084dd824330359e5879b40cfa23c96365ed7408d99521257f7f6156955",
+      "status": "changed (v1.0 copy kept)",
+      "v1_0_copy_at": "/home/user/ssd/jialiang/Projects/offgrid-da/outputs/dataset_v1/_versions/v1.0/audit/figures/age_latency_by_year.png",
+      "v1_0_copy_sha256": "bd8dfead43461ee4536b14b27b357d6ae1685c387bbc90a47ec2537882dc8993"
+    },
+    "outputs/dataset_v1/raw/inventory.json": {
+      "v1_0_sha256": "cdfc2ab4726e63ddd63c485577c1673af99100935e4679a9169f85d3457384dc",
+      "current_sha256": "cdfc2ab4726e63ddd63c485577c1673af99100935e4679a9169f85d3457384dc",
+      "status": "unchanged"
+    },
+    "outputs/dataset_v1/audit/age_latency_by_year.csv": {
+      "v1_0_sha256": "da54f0e81954e8e774b0b6b640b0e17eb464998c5f1d93985beaf5d3f6a232cb",
+      "current_sha256": "0511f45fd1a963ac4c73dcfd52fcc5ac9a77b32c5135d9e0288685e3de7626d0",
+      "status": "changed (v1.0 copy kept)",
+      "v1_0_copy_at": "/home/user/ssd/jialiang/Projects/offgrid-da/outputs/dataset_v1/_versions/v1.0/audit/age_latency_by_year.csv",
+      "v1_0_copy_sha256": "da54f0e81954e8e774b0b6b640b0e17eb464998c5f1d93985beaf5d3f6a232cb"
+    },
+    "outputs/dataset_v1/audit/assets.json": {
+      "v1_0_sha256": "e04413e11a0f43e44850097a17c5aee82a75b6fed2dc95ff9b752918f1e22c35",
+      "current_sha256": "b7be42709a19ce02e4fb9eeecab812fd8003de73ad6cd5cc2369e4f6c7938eeb",
+      "status": "changed (v1.0 copy kept)",
+      "v1_0_copy_at": "/home/user/ssd/jialiang/Projects/offgrid-da/outputs/dataset_v1/_versions/v1.0/audit/assets.json",
+      "v1_0_copy_sha256": "e04413e11a0f43e44850097a17c5aee82a75b6fed2dc95ff9b752918f1e22c35"
+    },
+    "outputs/dataset_v1/audit/coverage_by_year_month_phase.csv": {
+      "v1_0_sha256": "e1b80dda64a39c6b0d46b5b034627a7cbd3936ddff0e32fdf1dad470a8df10c4",
+      "current_sha256": "85d699544c1cf98ab6120523b3cf8080529e95a352e927527bc193c1331e3fb8",
+      "status": "changed (v1.0 copy kept)",
+      "v1_0_copy_at": "/home/user/ssd/jialiang/Projects/offgrid-da/outputs/dataset_v1/_versions/v1.0/audit/coverage_by_year_month_phase.csv",
+      "v1_0_copy_sha256": "e1b80dda64a39c6b0d46b5b034627a7cbd3936ddff0e32fdf1dad470a8df10c4"
+    },
+    "outputs/dataset_v1/raw/ledger_summary.json": {
+      "v1_0_sha256": "e486a47abd5e0237a7990172c862f2754c8f1b7a3f38de2bf3722fd88ed22960",
+      "current_sha256": "e486a47abd5e0237a7990172c862f2754c8f1b7a3f38de2bf3722fd88ed22960",
+      "status": "unchanged"
+    },
+    "outputs/dataset_v1/stats/986bc32497e72470f6e8a81fc2bb268042f49562af7ac6d8dd5ff845d3109499/obs_stats.json": {
+      "v1_0_sha256": "e7f9a1764426df09ac16902287a8d4329267a2d15178fa0dc392a11e334e47a7",
+      "current_sha256": null,
+      "status": "changed (v1.0 copy kept)",
+      "v1_0_copy_at": "/home/user/ssd/jialiang/Projects/offgrid-da/outputs/dataset_v1/_versions/v1.0/stats/986bc32497e72470f6e8a81fc2bb268042f49562af7ac6d8dd5ff845d3109499/obs_stats.json",
+      "v1_0_copy_sha256": "e7f9a1764426df09ac16902287a8d4329267a2d15178fa0dc392a11e334e47a7"
+    },
+    "outputs/dataset_v1/static/manifest.json": {
+      "v1_0_sha256": "e899f932a08e00fceb5318e87bdb5e480dd3695ce2f58fd2ac7a47c3535acb43",
+      "current_sha256": "e899f932a08e00fceb5318e87bdb5e480dd3695ce2f58fd2ac7a47c3535acb43",
+      "status": "unchanged"
+    },
+    "outputs/dataset_v1/audit/coverage_by_phase.csv": {
+      "v1_0_sha256": "f6401ccda30bb37e0277c3e92322e7007b604a96c4741514c453002add3d52c3",
+      "current_sha256": "43d95bac60186a4865b32900b9126910a27e6051247eb21b54cd5573720e2ecd",
+      "status": "changed (v1.0 copy kept)",
+      "v1_0_copy_at": "/home/user/ssd/jialiang/Projects/offgrid-da/outputs/dataset_v1/_versions/v1.0/audit/coverage_by_phase.csv",
+      "v1_0_copy_sha256": "f6401ccda30bb37e0277c3e92322e7007b604a96c4741514c453002add3d52c3"
+    },
+    "outputs/dataset_v1/audit/validation_cycles.csv": {
+      "v1_0_sha256": "f7e6df0aca114981ebb256c4021bbec2abae57636109dc11a0df3141427fabc1",
+      "current_sha256": "5d1bb04d7a213b2d285bf8dc01abb657a04877abc7aa3011e7d13600c693c5f3",
+      "status": "changed (v1.0 copy kept)",
+      "v1_0_copy_at": "/home/user/ssd/jialiang/Projects/offgrid-da/outputs/dataset_v1/_versions/v1.0/audit/validation_cycles.csv",
+      "v1_0_copy_sha256": "f7e6df0aca114981ebb256c4021bbec2abae57636109dc11a0df3141427fabc1"
+    },
+    "outputs/dataset_v1/stats/986bc32497e72470f6e8a81fc2bb268042f49562af7ac6d8dd5ff845d3109499/state_stats.json": {
+      "v1_0_sha256": "f972c3da8979cce4a152162269e08faac0fc6eb147501e568bfba2505d2d805c",
+      "current_sha256": null,
+      "status": "changed (v1.0 copy kept)",
+      "v1_0_copy_at": "/home/user/ssd/jialiang/Projects/offgrid-da/outputs/dataset_v1/_versions/v1.0/stats/986bc32497e72470f6e8a81fc2bb268042f49562af7ac6d8dd5ff845d3109499/state_stats.json",
+      "v1_0_copy_sha256": "f972c3da8979cce4a152162269e08faac0fc6eb147501e568bfba2505d2d805c"
+    }
+  },
+  "storage": {
+    "plan_copy_verify_publish": {
+      "archive_v1.0_canonical__sfcshp": {
+        "generated": "2026-12-18T19:03:04",
+        "git_head": "9cf4a0188ac9e0e810dc90b895920b0bc4f5fa2a",
+        "from": "/home/user/hdd/jialiang/offgrid-da/data/dataset_v1/dataset_v1/canonical/sfcshp",
+        "to": "/home/user/hdd/jialiang/offgrid-da/data/dataset_v1/dataset_v1/_versions/v1.0/canonical/sfcshp",
+        "files": 7366,
+        "bytes": 3584731795,
+        "sha256": {
+          "n_files": 7366,
+          "ledger_file": "/home/user/hdd/jialiang/offgrid-da/data/dataset_v1/_migration/archive_v1.0_canonical__sfcshp.json",
+          "ledger_sha256": "0d6ebb665754a28a24709551daeb3947e52a920feb22e8d15d179ae20cbba846"
+        }
+      },
+      "archive_v1.0_cycles__drifter": {
+        "generated": "2026-12-18T19:03:07",
+        "git_head": "9cf4a0188ac9e0e810dc90b895920b0bc4f5fa2a",
+        "from": "/home/user/hdd/jialiang/offgrid-da/data/dataset_v1/dataset_v1/cycles/drifter",
+        "to": "/home/user/hdd/jialiang/offgrid-da/data/dataset_v1/dataset_v1/_versions/v1.0/cycles/drifter",
+        "files": 7306,
+        "bytes": 488094316,
+        "sha256": {
+          "n_files": 7306,
+          "ledger_file": "/home/user/hdd/jialiang/offgrid-da/data/dataset_v1/_migration/archive_v1.0_cycles__drifter.json",
+          "ledger_sha256": "27991ede55ff1f27edc3aacb488c35874901e0faf02a5ba6be256ed8d58e396b"
+        }
+      },
+      "archive_v1.0_dataset_v1__audit": {
+        "generated": "2026-12-18T21:51:01",
+        "git_head": "9cf4a0188ac9e0e810dc90b895920b0bc4f5fa2a",
+        "source": "/home/user/ssd/jialiang/offgrid-da/outputs/_rollback_20261218T165310/dataset_v1/audit",
+        "archive": "/home/user/hdd/jialiang/offgrid-da/data/dataset_v1/dataset_v1/_versions/v1.0/audit",
+        "files": 36,
+        "bytes": 9037177,
+        "elapsed_seconds": 0.1,
+        "device": {
+          "exists": true,
+          "resolved": "/home/user/hdd/jialiang/offgrid-da/data/dataset_v1/dataset_v1/_versions/v1.0/audit",
+          "st_dev": 2048,
+          "mount": "/home/user/hdd",
+          "source": "/dev/sda",
+          "fstype": "ext4"
+        }
+      },
+      "archive_v1.0_stats": {
+        "generated": "2026-12-18T19:03:07",
+        "git_head": "9cf4a0188ac9e0e810dc90b895920b0bc4f5fa2a",
+        "from": "/home/user/hdd/jialiang/offgrid-da/data/dataset_v1/dataset_v1/stats",
+        "to": "/home/user/hdd/jialiang/offgrid-da/data/dataset_v1/dataset_v1/_versions/v1.0/stats",
+        "files": 7,
+        "bytes": 100614,
+        "sha256": {
+          "n_files": 7,
+          "ledger_file": "/home/user/hdd/jialiang/offgrid-da/data/dataset_v1/_migration/archive_v1.0_stats.json",
+          "ledger_sha256": "4b54e60b568f8c71d23bb3f3224d31935b33f7adac72325fa3a489e50bc95d5a"
+        }
+      },
+      "copy_dataset_v1": {
+        "item": "dataset_v1",
+        "generated": "2026-12-18T16:36:40",
+        "files": 43846,
+        "copied": 0,
+        "skipped_identical": 43846,
+        "problems": [],
+        "bytes_copied": 0,
+        "elapsed_seconds": 14.4,
+        "staging": "/home/user/hdd/jialiang/offgrid-da/data/dataset_v1/_staging/dataset_v1"
+      },
+      "import_canonical__sfcshp": {
+        "generated": "2026-12-18T19:03:58",
+        "git_head": "9cf4a0188ac9e0e810dc90b895920b0bc4f5fa2a",
+        "source": "/home/user/ssd/jialiang/offgrid-da/outputs/_dataset_v101_rebuild_root/canonical/sfcshp",
+        "published": "/home/user/hdd/jialiang/offgrid-da/data/dataset_v1/dataset_v1/canonical/sfcshp",
+        "files": 7364,
+        "bytes": 4017891451,
+        "sha256": {
+          "n_files": 7364,
+          "ledger_file": "/home/user/hdd/jialiang/offgrid-da/data/dataset_v1/_migration/import_canonical__sfcshp.json",
+          "ledger_sha256": "db4cc316b9ba5f51f8acd694f16ec1022dfbe5c2508eab6d024fda88005e808d"
+        },
+        "elapsed_seconds": 50.5,
+        "device": {
+          "exists": true,
+          "resolved": "/home/user/hdd/jialiang/offgrid-da/data/dataset_v1/dataset_v1/canonical/sfcshp",
+          "st_dev": 2048,
+          "mount": "/home/user/hdd",
+          "source": "/dev/sda",
+          "fstype": "ext4"
+        }
+      },
+      "plan_dataset_v1.summary": {
+        "item": "dataset_v1",
+        "generated": "2026-12-18T16:36:25",
+        "git_head": "9cf4a0188ac9e0e810dc90b895920b0bc4f5fa2a",
+        "source": "/home/user/ssd/jialiang/offgrid-da/outputs/dataset_v1",
+        "target": "/home/user/hdd/jialiang/offgrid-da/data/dataset_v1/dataset_v1",
+        "files": 43846,
+        "bytes": 44924367674,
+        "hashed_this_run": 0,
+        "elapsed_seconds": 0.0,
+        "plan_file": "/home/user/hdd/jialiang/offgrid-da/data/dataset_v1/_migration/plan_dataset_v1.jsonl",
+        "newest_mtime_ns": 1797580850171013921
+      },
+      "publish_dataset_v1": {
+        "item": "dataset_v1",
+        "generated": "2026-12-18T16:39:37",
+        "published": "/home/user/hdd/jialiang/offgrid-da/data/dataset_v1/dataset_v1",
+        "files": 43846,
+        "bytes": 44924367674,
+        "device": {
+          "exists": true,
+          "resolved": "/home/user/hdd/jialiang/offgrid-da/data/dataset_v1/dataset_v1",
+          "st_dev": 2048,
+          "mount": "/home/user/hdd",
+          "source": "/dev/sda",
+          "fstype": "ext4"
+        }
+      },
+      "verify_dataset_v1": {
+        "item": "dataset_v1",
+        "generated": "2026-12-18T16:39:37",
+        "files_expected": 43846,
+        "files_verified": 43846,
+        "bytes_verified": 44924367674,
+        "extra_files_in_staging": [],
+        "n_extra": 0,
+        "missing_files": [],
+        "n_missing": 0,
+        "bad": [],
+        "n_bad": 0,
+        "pruned_staging_extras": [
+          "audit/storage_perf/A_original_nvme.json",
+          "audit/storage_perf/A_original_nvme_components.csv",
+          "audit/storage_perf/A_original_nvme_dataloader.csv",
+          "audit/storage_perf/smoke.json",
+          "audit/storage_perf/smoke_components.csv",
+          "audit/storage_perf/smoke_dataloader.csv",
+          "logs/assets.log",
+          "logs/audit.log",
+          "logs/availability.log",
+          "logs/checks_legacy.log",
+          "logs/checks_order.log",
+          "logs/checks_tests.log",
+          "logs/decode.log",
+          "logs/decode_retry.log",
+          "logs/download.log",
+          "logs/metar_view.log",
+          "logs/perf_A_original.log",
+          "logs/perf_baseline_hashes.log",
+          "logs/pytest_regression_dataset_v1.log",
+          "logs/pytest_slow_gpu2.log",
+          "logs/stats.log",
+          "logs/views.log",
+          "logs/views_2022.log",
+          "logs/views_upgrade.log"
+        ],
+        "ok": true,
+        "elapsed_seconds": 176.7
+      },
+      "copy_cache": {
+        "item": "cache",
+        "generated": "2026-12-18T16:40:47",
+        "files": 43848,
+        "copied": 17231,
+        "skipped_identical": 26617,
+        "problems": [],
+        "bytes_copied": 5098755573,
+        "elapsed_seconds": 69.2,
+        "staging": "/home/user/hdd/jialiang/offgrid-da/data/outputs_cold/_staging/cache"
+      },
+      "copy_da_sample_cache": {
+        "item": "da_sample_cache",
+        "generated": "2026-12-18T16:47:56",
+        "files": 5846,
+        "copied": 5846,
+        "skipped_identical": 0,
+        "problems": [],
+        "bytes_copied": 5128811952,
+        "elapsed_seconds": 27.6,
+        "staging": "/home/user/hdd/jialiang/offgrid-da/data/outputs_cold/_staging/da_sample_cache"
+      },
+      "copy_metar_multivar_cache": {
+        "item": "metar_multivar_cache",
+        "generated": "2026-12-18T16:46:28",
+        "files": 7304,
+        "copied": 7304,
+        "skipped_identical": 0,
+        "problems": [],
+        "bytes_copied": 12478015064,
+        "elapsed_seconds": 55.2,
+        "staging": "/home/user/hdd/jialiang/offgrid-da/data/outputs_cold/_staging/metar_multivar_cache"
+      },
+      "copy_obs_selection_h6__b2__decoded": {
+        "item": "obs_selection_h6/b2/decoded",
+        "generated": "2026-12-18T16:48:49",
+        "files": 22,
+        "copied": 22,
+        "skipped_identical": 0,
+        "problems": [],
+        "bytes_copied": 473629275,
+        "elapsed_seconds": 0.4,
+        "staging": "/home/user/hdd/jialiang/offgrid-da/data/outputs_cold/_staging/obs_selection_h6/b2/decoded"
+      },
+      "copy_obs_selection_h6__b2__raw": {
+        "item": "obs_selection_h6/b2/raw",
+        "generated": "2026-12-18T16:48:35",
+        "files": 343,
+        "copied": 343,
+        "skipped_identical": 0,
+        "problems": [],
+        "bytes_copied": 3014561691,
+        "elapsed_seconds": 5.5,
+        "staging": "/home/user/hdd/jialiang/offgrid-da/data/outputs_cold/_staging/obs_selection_h6/b2/raw"
+      },
+      "copy_obs_selection_h6__c0__cache": {
+        "item": "obs_selection_h6/c0/cache",
+        "generated": "2026-12-18T16:48:55",
+        "files": 438,
+        "copied": 438,
+        "skipped_identical": 0,
+        "problems": [],
+        "bytes_copied": 721103764,
+        "elapsed_seconds": 0.3,
+        "staging": "/home/user/hdd/jialiang/offgrid-da/data/outputs_cold/_staging/obs_selection_h6/c0/cache"
+      },
+      "copy_obs_selection_h6__c0plus__decoded": {
+        "item": "obs_selection_h6/c0plus/decoded",
+        "generated": "2026-12-18T16:49:01",
+        "files": 24,
+        "copied": 24,
+        "skipped_identical": 0,
+        "problems": [],
+        "bytes_copied": 97319011,
+        "elapsed_seconds": 0.1,
+        "staging": "/home/user/hdd/jialiang/offgrid-da/data/outputs_cold/_staging/obs_selection_h6/c0plus/decoded"
+      },
+      "copy_obs_selection_h6__c0plus__mask": {
+        "item": "obs_selection_h6/c0plus/mask",
+        "generated": "2026-12-18T16:49:01",
+        "files": 11,
+        "copied": 11,
+        "skipped_identical": 0,
+        "problems": [],
+        "bytes_copied": 5096663,
+        "elapsed_seconds": 0.0,
+        "staging": "/home/user/hdd/jialiang/offgrid-da/data/outputs_cold/_staging/obs_selection_h6/c0plus/mask"
+      },
+      "copy_obs_selection_h6__c0plus__raw": {
+        "item": "obs_selection_h6/c0plus/raw",
+        "generated": "2026-12-18T16:48:58",
+        "files": 87,
+        "copied": 87,
+        "skipped_identical": 0,
+        "problems": [],
+        "bytes_copied": 577400712,
+        "elapsed_seconds": 0.6,
+        "staging": "/home/user/hdd/jialiang/offgrid-da/data/outputs_cold/_staging/obs_selection_h6/c0plus/raw"
+      },
+      "copy_obs_selection_h6__decoded": {
+        "item": "obs_selection_h6/decoded",
+        "generated": "2026-12-18T16:48:51",
+        "files": 16,
+        "copied": 16,
+        "skipped_identical": 0,
+        "problems": [],
+        "bytes_copied": 165367616,
+        "elapsed_seconds": 0.2,
+        "staging": "/home/user/hdd/jialiang/offgrid-da/data/outputs_cold/_staging/obs_selection_h6/decoded"
+      },
+      "copy_obs_selection_h6__decoded_proxy": {
+        "item": "obs_selection_h6/decoded_proxy",
+        "generated": "2026-12-18T16:48:54",
+        "files": 6,
+        "copied": 6,
+        "skipped_identical": 0,
+        "problems": [],
+        "bytes_copied": 225512643,
+        "elapsed_seconds": 0.7,
+        "staging": "/home/user/hdd/jialiang/offgrid-da/data/outputs_cold/_staging/obs_selection_h6/decoded_proxy"
+      },
+      "copy_obs_selection_h6__decoded_s3q": {
+        "item": "obs_selection_h6/decoded_s3q",
+        "generated": "2026-12-18T16:48:55",
+        "files": 4,
+        "copied": 4,
+        "skipped_identical": 0,
+        "problems": [],
+        "bytes_copied": 22576690,
+        "elapsed_seconds": 0.0,
+        "staging": "/home/user/hdd/jialiang/offgrid-da/data/outputs_cold/_staging/obs_selection_h6/decoded_s3q"
+      },
+      "copy_obs_selection_h6__raw": {
+        "item": "obs_selection_h6/raw",
+        "generated": "2026-12-18T16:48:20",
+        "files": 170,
+        "copied": 170,
+        "skipped_identical": 0,
+        "problems": [],
+        "bytes_copied": 2142040704,
+        "elapsed_seconds": 3.0,
+        "staging": "/home/user/hdd/jialiang/offgrid-da/data/outputs_cold/_staging/obs_selection_h6/raw"
+      },
+      "copy_obs_time_pilot__metar_cache": {
+        "item": "obs_time_pilot/metar_cache",
+        "generated": "2026-12-18T16:43:32",
+        "files": 9680,
+        "copied": 9680,
+        "skipped_identical": 0,
+        "problems": [],
+        "bytes_copied": 26560424834,
+        "elapsed_seconds": 92.2,
+        "staging": "/home/user/hdd/jialiang/offgrid-da/data/outputs_cold/_staging/obs_time_pilot/metar_cache"
+      },
+      "copy_obs_time_pilot__metar_fetch": {
+        "item": "obs_time_pilot/metar_fetch",
+        "generated": "2026-12-18T16:45:30",
+        "files": 4,
+        "copied": 4,
+        "skipped_identical": 0,
+        "problems": [],
+        "bytes_copied": 24107742,
+        "elapsed_seconds": 0.1,
+        "staging": "/home/user/hdd/jialiang/offgrid-da/data/outputs_cold/_staging/obs_time_pilot/metar_fetch"
+      },
+      "copy_obs_time_pilot__metar_history": {
+        "item": "obs_time_pilot/metar_history",
+        "generated": "2026-12-18T16:45:31",
+        "files": 4,
+        "copied": 4,
+        "skipped_identical": 0,
+        "problems": [],
+        "bytes_copied": 1061301,
+        "elapsed_seconds": 0.0,
+        "staging": "/home/user/hdd/jialiang/offgrid-da/data/outputs_cold/_staging/obs_time_pilot/metar_history"
+      },
+      "copy_obs_time_pilot__radiosonde": {
+        "item": "obs_time_pilot/radiosonde",
+        "generated": "2026-12-18T16:45:30",
+        "files": 73,
+        "copied": 73,
+        "skipped_identical": 0,
+        "problems": [],
+        "bytes_copied": 231596275,
+        "elapsed_seconds": 0.3,
+        "staging": "/home/user/hdd/jialiang/offgrid-da/data/outputs_cold/_staging/obs_time_pilot/radiosonde"
+      },
+      "copy_obs_time_pilot__samples": {
+        "item": "obs_time_pilot/samples",
+        "generated": "2026-12-18T16:45:26",
+        "files": 34,
+        "copied": 34,
+        "skipped_identical": 0,
+        "problems": [],
+        "bytes_copied": 745187777,
+        "elapsed_seconds": 0.6,
+        "staging": "/home/user/hdd/jialiang/offgrid-da/data/outputs_cold/_staging/obs_time_pilot/samples"
+      },
+      "plan_cache.summary": {
+        "item": "cache",
+        "generated": "2026-12-18T16:39:38",
+        "git_head": "9cf4a0188ac9e0e810dc90b895920b0bc4f5fa2a",
+        "source": "/home/user/ssd/jialiang/offgrid-da/outputs/cache",
+        "target": "/home/user/hdd/jialiang/offgrid-da/data/outputs_cold/cache",
+        "files": 43848,
+        "bytes": 12978317061,
+        "hashed_this_run": 0,
+        "elapsed_seconds": 0.0,
+        "plan_file": "/home/user/hdd/jialiang/offgrid-da/data/outputs_cold/_migration/plan_cache.jsonl",
+        "newest_mtime_ns": 1797162027916920480
+      },
+      "plan_da_sample_cache.summary": {
+        "item": "da_sample_cache",
+        "generated": "2026-12-18T16:47:28",
+        "git_head": "9cf4a0188ac9e0e810dc90b895920b0bc4f5fa2a",
+        "source": "/home/user/ssd/jialiang/offgrid-da/outputs/da_sample_cache",
+        "target": "/home/user/hdd/jialiang/offgrid-da/data/outputs_cold/da_sample_cache",
+        "files": 5846,
+        "bytes": 5128811952,
+        "hashed_this_run": 5846,
+        "elapsed_seconds": 1.0,
+        "plan_file": "/home/user/hdd/jialiang/offgrid-da/data/outputs_cold/_migration/plan_da_sample_cache.jsonl",
+        "newest_mtime_ns": 1796955862068594736
+      },
+      "plan_metar_multivar_cache.summary": {
+        "item": "metar_multivar_cache",
+        "generated": "2026-12-18T16:45:33",
+        "git_head": "9cf4a0188ac9e0e810dc90b895920b0bc4f5fa2a",
+        "source": "/home/user/ssd/jialiang/offgrid-da/outputs/metar_multivar_cache",
+        "target": "/home/user/hdd/jialiang/offgrid-da/data/outputs_cold/metar_multivar_cache",
+        "files": 7304,
+        "bytes": 12478015064,
+        "hashed_this_run": 7304,
+        "elapsed_seconds": 2.0,
+        "plan_file": "/home/user/hdd/jialiang/offgrid-da/data/outputs_cold/_migration/plan_metar_multivar_cache.jsonl",
+        "newest_mtime_ns": 1797080625602022660
+      },
+      "plan_obs_selection_h6__b2__decoded.summary": {
+        "item": "obs_selection_h6/b2/decoded",
+        "generated": "2026-12-18T16:48:49",
+        "git_head": "9cf4a0188ac9e0e810dc90b895920b0bc4f5fa2a",
+        "source": "/home/user/ssd/jialiang/offgrid-da/outputs/obs_selection_h6/b2/decoded",
+        "target": "/home/user/hdd/jialiang/offgrid-da/data/outputs_cold/obs_selection_h6/b2/decoded",
+        "files": 22,
+        "bytes": 473629275,
+        "hashed_this_run": 22,
+        "elapsed_seconds": 0.2,
+        "plan_file": "/home/user/hdd/jialiang/offgrid-da/data/outputs_cold/_migration/plan_obs_selection_h6__b2__decoded.jsonl",
+        "newest_mtime_ns": 1797440758741528300
+      },
+      "plan_obs_selection_h6__b2__raw.summary": {
+        "item": "obs_selection_h6/b2/raw",
+        "generated": "2026-12-18T16:48:29",
+        "git_head": "9cf4a0188ac9e0e810dc90b895920b0bc4f5fa2a",
+        "source": "/home/user/ssd/jialiang/offgrid-da/outputs/obs_selection_h6/b2/raw",
+        "target": "/home/user/hdd/jialiang/offgrid-da/data/outputs_cold/obs_selection_h6/b2/raw",
+        "files": 343,
+        "bytes": 3014561691,
+        "hashed_this_run": 343,
+        "elapsed_seconds": 0.5,
+        "plan_file": "/home/user/hdd/jialiang/offgrid-da/data/outputs_cold/_migration/plan_obs_selection_h6__b2__raw.jsonl",
+        "newest_mtime_ns": 1797436852154767872
+      },
+      "plan_obs_selection_h6__c0__cache.summary": {
+        "item": "obs_selection_h6/c0/cache",
+        "generated": "2026-12-18T16:48:55",
+        "git_head": "9cf4a0188ac9e0e810dc90b895920b0bc4f5fa2a",
+        "source": "/home/user/ssd/jialiang/offgrid-da/outputs/obs_selection_h6/c0/cache",
+        "target": "/home/user/hdd/jialiang/offgrid-da/data/outputs_cold/obs_selection_h6/c0/cache",
+        "files": 438,
+        "bytes": 721103764,
+        "hashed_this_run": 438,
+        "elapsed_seconds": 0.2,
+        "plan_file": "/home/user/hdd/jialiang/offgrid-da/data/outputs_cold/_migration/plan_obs_selection_h6__c0__cache.jsonl",
+        "newest_mtime_ns": 1797533731389249775
+      },
+      "plan_obs_selection_h6__c0plus__decoded.summary": {
+        "item": "obs_selection_h6/c0plus/decoded",
+        "generated": "2026-12-18T16:49:01",
+        "git_head": "9cf4a0188ac9e0e810dc90b895920b0bc4f5fa2a",
+        "source": "/home/user/ssd/jialiang/offgrid-da/outputs/obs_selection_h6/c0plus/decoded",
+        "target": "/home/user/hdd/jialiang/offgrid-da/data/outputs_cold/obs_selection_h6/c0plus/decoded",
+        "files": 24,
+        "bytes": 97319011,
+        "hashed_this_run": 24,
+        "elapsed_seconds": 0.0,
+        "plan_file": "/home/user/hdd/jialiang/offgrid-da/data/outputs_cold/_migration/plan_obs_selection_h6__c0plus__decoded.jsonl",
+        "newest_mtime_ns": 1797533537641418401
+      },
+      "plan_obs_selection_h6__c0plus__mask.summary": {
+        "item": "obs_selection_h6/c0plus/mask",
+        "generated": "2026-12-18T16:49:01",
+        "git_head": "9cf4a0188ac9e0e810dc90b895920b0bc4f5fa2a",
+        "source": "/home/user/ssd/jialiang/offgrid-da/outputs/obs_selection_h6/c0plus/mask",
+        "target": "/home/user/hdd/jialiang/offgrid-da/data/outputs_cold/obs_selection_h6/c0plus/mask",
+        "files": 11,
+        "bytes": 5096663,
+        "hashed_this_run": 11,
+        "elapsed_seconds": 0.0,
+        "plan_file": "/home/user/hdd/jialiang/offgrid-da/data/outputs_cold/_migration/plan_obs_selection_h6__c0plus__mask.jsonl",
+        "newest_mtime_ns": 1797530559496098470
+      },
+      "plan_obs_selection_h6__c0plus__raw.summary": {
+        "item": "obs_selection_h6/c0plus/raw",
+        "generated": "2026-12-18T16:48:58",
+        "git_head": "9cf4a0188ac9e0e810dc90b895920b0bc4f5fa2a",
+        "source": "/home/user/ssd/jialiang/offgrid-da/outputs/obs_selection_h6/c0plus/raw",
+        "target": "/home/user/hdd/jialiang/offgrid-da/data/outputs_cold/obs_selection_h6/c0plus/raw",
+        "files": 87,
+        "bytes": 577400712,
+        "hashed_this_run": 87,
+        "elapsed_seconds": 0.1,
+        "plan_file": "/home/user/hdd/jialiang/offgrid-da/data/outputs_cold/_migration/plan_obs_selection_h6__c0plus__raw.jsonl",
+        "newest_mtime_ns": 1797531863773811866
+      },
+      "plan_obs_selection_h6__decoded.summary": {
+        "item": "obs_selection_h6/decoded",
+        "generated": "2026-12-18T16:48:51",
+        "git_head": "9cf4a0188ac9e0e810dc90b895920b0bc4f5fa2a",
+        "source": "/home/user/ssd/jialiang/offgrid-da/outputs/obs_selection_h6/decoded",
+        "target": "/home/user/hdd/jialiang/offgrid-da/data/outputs_cold/obs_selection_h6/decoded",
+        "files": 16,
+        "bytes": 165367616,
+        "hashed_this_run": 16,
+        "elapsed_seconds": 0.1,
+        "plan_file": "/home/user/hdd/jialiang/offgrid-da/data/outputs_cold/_migration/plan_obs_selection_h6__decoded.jsonl",
+        "newest_mtime_ns": 1797427648576361609
+      },
+      "plan_obs_selection_h6__decoded_proxy.summary": {
+        "item": "obs_selection_h6/decoded_proxy",
+        "generated": "2026-12-18T16:48:53",
+        "git_head": "9cf4a0188ac9e0e810dc90b895920b0bc4f5fa2a",
+        "source": "/home/user/ssd/jialiang/offgrid-da/outputs/obs_selection_h6/decoded_proxy",
+        "target": "/home/user/hdd/jialiang/offgrid-da/data/outputs_cold/obs_selection_h6/decoded_proxy",
+        "files": 6,
+        "bytes": 225512643,
+        "hashed_this_run": 6,
+        "elapsed_seconds": 0.2,
+        "plan_file": "/home/user/hdd/jialiang/offgrid-da/data/outputs_cold/_migration/plan_obs_selection_h6__decoded_proxy.jsonl",
+        "newest_mtime_ns": 1797428226060856513
+      },
+      "plan_obs_selection_h6__decoded_s3q.summary": {
+        "item": "obs_selection_h6/decoded_s3q",
+        "generated": "2026-12-18T16:48:54",
+        "git_head": "9cf4a0188ac9e0e810dc90b895920b0bc4f5fa2a",
+        "source": "/home/user/ssd/jialiang/offgrid-da/outputs/obs_selection_h6/decoded_s3q",
+        "target": "/home/user/hdd/jialiang/offgrid-da/data/outputs_cold/obs_selection_h6/decoded_s3q",
+        "files": 4,
+        "bytes": 22576690,
+        "hashed_this_run": 4,
+        "elapsed_seconds": 0.0,
+        "plan_file": "/home/user/hdd/jialiang/offgrid-da/data/outputs_cold/_migration/plan_obs_selection_h6__decoded_s3q.jsonl",
+        "newest_mtime_ns": 1797428477998381903
+      },
+      "plan_obs_selection_h6__raw.summary": {
+        "item": "obs_selection_h6/raw",
+        "generated": "2026-12-18T16:48:17",
+        "git_head": "9cf4a0188ac9e0e810dc90b895920b0bc4f5fa2a",
+        "source": "/home/user/ssd/jialiang/offgrid-da/outputs/obs_selection_h6/raw",
+        "target": "/home/user/hdd/jialiang/offgrid-da/data/outputs_cold/obs_selection_h6/raw",
+        "files": 170,
+        "bytes": 2142040704,
+        "hashed_this_run": 170,
+        "elapsed_seconds": 0.4,
+        "plan_file": "/home/user/hdd/jialiang/offgrid-da/data/outputs_cold/_migration/plan_obs_selection_h6__raw.jsonl",
+        "newest_mtime_ns": 1797425633031601996
+      },
+      "plan_obs_time_pilot__metar_cache.summary": {
+        "item": "obs_time_pilot/metar_cache",
+        "generated": "2026-12-18T16:42:00",
+        "git_head": "9cf4a0188ac9e0e810dc90b895920b0bc4f5fa2a",
+        "source": "/home/user/ssd/jialiang/offgrid-da/outputs/obs_time_pilot/metar_cache",
+        "target": "/home/user/hdd/jialiang/offgrid-da/data/outputs_cold/obs_time_pilot/metar_cache",
+        "files": 9680,
+        "bytes": 26560424834,
+        "hashed_this_run": 9680,
+        "elapsed_seconds": 4.4,
+        "plan_file": "/home/user/hdd/jialiang/offgrid-da/data/outputs_cold/_migration/plan_obs_time_pilot__metar_cache.jsonl",
+        "newest_mtime_ns": 1797162436032332168
+      },
+      "plan_obs_time_pilot__metar_fetch.summary": {
+        "item": "obs_time_pilot/metar_fetch",
+        "generated": "2026-12-18T16:45:30",
+        "git_head": "9cf4a0188ac9e0e810dc90b895920b0bc4f5fa2a",
+        "source": "/home/user/ssd/jialiang/offgrid-da/outputs/obs_time_pilot/metar_fetch",
+        "target": "/home/user/hdd/jialiang/offgrid-da/data/outputs_cold/obs_time_pilot/metar_fetch",
+        "files": 4,
+        "bytes": 24107742,
+        "hashed_this_run": 4,
+        "elapsed_seconds": 0.0,
+        "plan_file": "/home/user/hdd/jialiang/offgrid-da/data/outputs_cold/_migration/plan_obs_time_pilot__metar_fetch.jsonl",
+        "newest_mtime_ns": 1797162028312950785
+      },
+      "plan_obs_time_pilot__metar_history.summary": {
+        "item": "obs_time_pilot/metar_history",
+        "generated": "2026-12-18T16:45:31",
+        "git_head": "9cf4a0188ac9e0e810dc90b895920b0bc4f5fa2a",
+        "source": "/home/user/ssd/jialiang/offgrid-da/outputs/obs_time_pilot/metar_history",
+        "target": "/home/user/hdd/jialiang/offgrid-da/data/outputs_cold/obs_time_pilot/metar_history",
+        "files": 4,
+        "bytes": 1061301,
+        "hashed_this_run": 4,
+        "elapsed_seconds": 0.0,
+        "plan_file": "/home/user/hdd/jialiang/offgrid-da/data/outputs_cold/_migration/plan_obs_time_pilot__metar_history.jsonl",
+        "newest_mtime_ns": 1797154926523522948
+      },
+      "plan_obs_time_pilot__radiosonde.summary": {
+        "item": "obs_time_pilot/radiosonde",
+        "generated": "2026-12-18T16:45:29",
+        "git_head": "9cf4a0188ac9e0e810dc90b895920b0bc4f5fa2a",
+        "source": "/home/user/ssd/jialiang/offgrid-da/outputs/obs_time_pilot/radiosonde",
+        "target": "/home/user/hdd/jialiang/offgrid-da/data/outputs_cold/obs_time_pilot/radiosonde",
+        "files": 73,
+        "bytes": 231596275,
+        "hashed_this_run": 73,
+        "elapsed_seconds": 0.1,
+        "plan_file": "/home/user/hdd/jialiang/offgrid-da/data/outputs_cold/_migration/plan_obs_time_pilot__radiosonde.jsonl",
+        "newest_mtime_ns": 1797158563881254723
+      },
+      "plan_obs_time_pilot__samples.summary": {
+        "item": "obs_time_pilot/samples",
+        "generated": "2026-12-18T16:45:26",
+        "git_head": "9cf4a0188ac9e0e810dc90b895920b0bc4f5fa2a",
+        "source": "/home/user/ssd/jialiang/offgrid-da/outputs/obs_time_pilot/samples",
+        "target": "/home/user/hdd/jialiang/offgrid-da/data/outputs_cold/obs_time_pilot/samples",
+        "files": 34,
+        "bytes": 745187777,
+        "hashed_this_run": 34,
+        "elapsed_seconds": 0.1,
+        "plan_file": "/home/user/hdd/jialiang/offgrid-da/data/outputs_cold/_migration/plan_obs_time_pilot__samples.jsonl",
+        "newest_mtime_ns": 1797153913562145705
+      },
+      "publish_cache": {
+        "item": "cache",
+        "generated": "2026-12-18T16:41:56",
+        "published": "/home/user/hdd/jialiang/offgrid-da/data/outputs_cold/cache",
+        "files": 43848,
+        "bytes": 12978317061,
+        "device": {
+          "exists": true,
+          "resolved": "/home/user/hdd/jialiang/offgrid-da/data/outputs_cold/cache",
+          "st_dev": 2048,
+          "mount": "/home/user/hdd",
+          "source": "/dev/sda",
+          "fstype": "ext4"
+        }
+      },
+      "publish_da_sample_cache": {
+        "item": "da_sample_cache",
+        "generated": "2026-12-18T16:48:16",
+        "published": "/home/user/hdd/jialiang/offgrid-da/data/outputs_cold/da_sample_cache",
+        "files": 5846,
+        "bytes": 5128811952,
+        "device": {
+          "exists": true,
+          "resolved": "/home/user/hdd/jialiang/offgrid-da/data/outputs_cold/da_sample_cache",
+          "st_dev": 2048,
+          "mount": "/home/user/hdd",
+          "source": "/dev/sda",
+          "fstype": "ext4"
+        }
+      },
+      "publish_metar_multivar_cache": {
+        "item": "metar_multivar_cache",
+        "generated": "2026-12-18T16:47:27",
+        "published": "/home/user/hdd/jialiang/offgrid-da/data/outputs_cold/metar_multivar_cache",
+        "files": 7304,
+        "bytes": 12478015064,
+        "device": {
+          "exists": true,
+          "resolved": "/home/user/hdd/jialiang/offgrid-da/data/outputs_cold/metar_multivar_cache",
+          "st_dev": 2048,
+          "mount": "/home/user/hdd",
+          "source": "/dev/sda",
+          "fstype": "ext4"
+        }
+      },
+      "publish_obs_selection_h6__b2__decoded": {
+        "item": "obs_selection_h6/b2/decoded",
+        "generated": "2026-12-18T16:48:51",
+        "published": "/home/user/hdd/jialiang/offgrid-da/data/outputs_cold/obs_selection_h6/b2/decoded",
+        "files": 22,
+        "bytes": 473629275,
+        "device": {
+          "exists": true,
+          "resolved": "/home/user/hdd/jialiang/offgrid-da/data/outputs_cold/obs_selection_h6/b2/decoded",
+          "st_dev": 2048,
+          "mount": "/home/user/hdd",
+          "source": "/dev/sda",
+          "fstype": "ext4"
+        }
+      },
+      "publish_obs_selection_h6__b2__raw": {
+        "item": "obs_selection_h6/b2/raw",
+        "generated": "2026-12-18T16:48:48",
+        "published": "/home/user/hdd/jialiang/offgrid-da/data/outputs_cold/obs_selection_h6/b2/raw",
+        "files": 343,
+        "bytes": 3014561691,
+        "device": {
+          "exists": true,
+          "resolved": "/home/user/hdd/jialiang/offgrid-da/data/outputs_cold/obs_selection_h6/b2/raw",
+          "st_dev": 2048,
+          "mount": "/home/user/hdd",
+          "source": "/dev/sda",
+          "fstype": "ext4"
+        }
+      },
+      "publish_obs_selection_h6__c0__cache": {
+        "item": "obs_selection_h6/c0/cache",
+        "generated": "2026-12-18T16:48:57",
+        "published": "/home/user/hdd/jialiang/offgrid-da/data/outputs_cold/obs_selection_h6/c0/cache",
+        "files": 438,
+        "bytes": 721103764,
+        "device": {
+          "exists": true,
+          "resolved": "/home/user/hdd/jialiang/offgrid-da/data/outputs_cold/obs_selection_h6/c0/cache",
+          "st_dev": 2048,
+          "mount": "/home/user/hdd",
+          "source": "/dev/sda",
+          "fstype": "ext4"
+        }
+      },
+      "publish_obs_selection_h6__c0plus__decoded": {
+        "item": "obs_selection_h6/c0plus/decoded",
+        "generated": "2026-12-18T16:49:01",
+        "published": "/home/user/hdd/jialiang/offgrid-da/data/outputs_cold/obs_selection_h6/c0plus/decoded",
+        "files": 24,
+        "bytes": 97319011,
+        "device": {
+          "exists": true,
+          "resolved": "/home/user/hdd/jialiang/offgrid-da/data/outputs_cold/obs_selection_h6/c0plus/decoded",
+          "st_dev": 2048,
+          "mount": "/home/user/hdd",
+          "source": "/dev/sda",
+          "fstype": "ext4"
+        }
+      },
+      "publish_obs_selection_h6__c0plus__mask": {
+        "item": "obs_selection_h6/c0plus/mask",
+        "generated": "2026-12-18T16:49:02",
+        "published": "/home/user/hdd/jialiang/offgrid-da/data/outputs_cold/obs_selection_h6/c0plus/mask",
+        "files": 11,
+        "bytes": 5096663,
+        "device": {
+          "exists": true,
+          "resolved": "/home/user/hdd/jialiang/offgrid-da/data/outputs_cold/obs_selection_h6/c0plus/mask",
+          "st_dev": 2048,
+          "mount": "/home/user/hdd",
+          "source": "/dev/sda",
+          "fstype": "ext4"
+        }
+      },
+      "publish_obs_selection_h6__c0plus__raw": {
+        "item": "obs_selection_h6/c0plus/raw",
+        "generated": "2026-12-18T16:49:01",
+        "published": "/home/user/hdd/jialiang/offgrid-da/data/outputs_cold/obs_selection_h6/c0plus/raw",
+        "files": 87,
+        "bytes": 577400712,
+        "device": {
+          "exists": true,
+          "resolved": "/home/user/hdd/jialiang/offgrid-da/data/outputs_cold/obs_selection_h6/c0plus/raw",
+          "st_dev": 2048,
+          "mount": "/home/user/hdd",
+          "source": "/dev/sda",
+          "fstype": "ext4"
+        }
+      },
+      "publish_obs_selection_h6__decoded": {
+        "item": "obs_selection_h6/decoded",
+        "generated": "2026-12-18T16:48:53",
+        "published": "/home/user/hdd/jialiang/offgrid-da/data/outputs_cold/obs_selection_h6/decoded",
+        "files": 16,
+        "bytes": 165367616,
+        "device": {
+          "exists": true,
+          "resolved": "/home/user/hdd/jialiang/offgrid-da/data/outputs_cold/obs_selection_h6/decoded",
+          "st_dev": 2048,
+          "mount": "/home/user/hdd",
+          "source": "/dev/sda",
+          "fstype": "ext4"
+        }
+      },
+      "publish_obs_selection_h6__decoded_proxy": {
+        "item": "obs_selection_h6/decoded_proxy",
+        "generated": "2026-12-18T16:48:54",
+        "published": "/home/user/hdd/jialiang/offgrid-da/data/outputs_cold/obs_selection_h6/decoded_proxy",
+        "files": 6,
+        "bytes": 225512643,
+        "device": {
+          "exists": true,
+          "resolved": "/home/user/hdd/jialiang/offgrid-da/data/outputs_cold/obs_selection_h6/decoded_proxy",
+          "st_dev": 2048,
+          "mount": "/home/user/hdd",
+          "source": "/dev/sda",
+          "fstype": "ext4"
+        }
+      },
+      "publish_obs_selection_h6__decoded_s3q": {
+        "item": "obs_selection_h6/decoded_s3q",
+        "generated": "2026-12-18T16:48:55",
+        "published": "/home/user/hdd/jialiang/offgrid-da/data/outputs_cold/obs_selection_h6/decoded_s3q",
+        "files": 4,
+        "bytes": 22576690,
+        "device": {
+          "exists": true,
+          "resolved": "/home/user/hdd/jialiang/offgrid-da/data/outputs_cold/obs_selection_h6/decoded_s3q",
+          "st_dev": 2048,
+          "mount": "/home/user/hdd",
+          "source": "/dev/sda",
+          "fstype": "ext4"
+        }
+      },
+      "publish_obs_selection_h6__raw": {
+        "item": "obs_selection_h6/raw",
+        "generated": "2026-12-18T16:48:29",
+        "published": "/home/user/hdd/jialiang/offgrid-da/data/outputs_cold/obs_selection_h6/raw",
+        "files": 170,
+        "bytes": 2142040704,
+        "device": {
+          "exists": true,
+          "resolved": "/home/user/hdd/jialiang/offgrid-da/data/outputs_cold/obs_selection_h6/raw",
+          "st_dev": 2048,
+          "mount": "/home/user/hdd",
+          "source": "/dev/sda",
+          "fstype": "ext4"
+        }
+      },
+      "publish_obs_time_pilot__metar_cache": {
+        "item": "obs_time_pilot/metar_cache",
+        "generated": "2026-12-18T16:45:25",
+        "published": "/home/user/hdd/jialiang/offgrid-da/data/outputs_cold/obs_time_pilot/metar_cache",
+        "files": 9680,
+        "bytes": 26560424834,
+        "device": {
+          "exists": true,
+          "resolved": "/home/user/hdd/jialiang/offgrid-da/data/outputs_cold/obs_time_pilot/metar_cache",
+          "st_dev": 2048,
+          "mount": "/home/user/hdd",
+          "source": "/dev/sda",
+          "fstype": "ext4"
+        }
+      },
+      "publish_obs_time_pilot__metar_fetch": {
+        "item": "obs_time_pilot/metar_fetch",
+        "generated": "2026-12-18T16:45:30",
+        "published": "/home/user/hdd/jialiang/offgrid-da/data/outputs_cold/obs_time_pilot/metar_fetch",
+        "files": 4,
+        "bytes": 24107742,
+        "device": {
+          "exists": true,
+          "resolved": "/home/user/hdd/jialiang/offgrid-da/data/outputs_cold/obs_time_pilot/metar_fetch",
+          "st_dev": 2048,
+          "mount": "/home/user/hdd",
+          "source": "/dev/sda",
+          "fstype": "ext4"
+        }
+      },
+      "publish_obs_time_pilot__metar_history": {
+        "item": "obs_time_pilot/metar_history",
+        "generated": "2026-12-18T16:45:31",
+        "published": "/home/user/hdd/jialiang/offgrid-da/data/outputs_cold/obs_time_pilot/metar_history",
+        "files": 4,
+        "bytes": 1061301,
+        "device": {
+          "exists": true,
+          "resolved": "/home/user/hdd/jialiang/offgrid-da/data/outputs_cold/obs_time_pilot/metar_history",
+          "st_dev": 2048,
+          "mount": "/home/user/hdd",
+          "source": "/dev/sda",
+          "fstype": "ext4"
+        }
+      },
+      "publish_obs_time_pilot__radiosonde": {
+        "item": "obs_time_pilot/radiosonde",
+        "generated": "2026-12-18T16:45:30",
+        "published": "/home/user/hdd/jialiang/offgrid-da/data/outputs_cold/obs_time_pilot/radiosonde",
+        "files": 73,
+        "bytes": 231596275,
+        "device": {
+          "exists": true,
+          "resolved": "/home/user/hdd/jialiang/offgrid-da/data/outputs_cold/obs_time_pilot/radiosonde",
+          "st_dev": 2048,
+          "mount": "/home/user/hdd",
+          "source": "/dev/sda",
+          "fstype": "ext4"
+        }
+      },
+      "publish_obs_time_pilot__samples": {
+        "item": "obs_time_pilot/samples",
+        "generated": "2026-12-18T16:45:29",
+        "published": "/home/user/hdd/jialiang/offgrid-da/data/outputs_cold/obs_time_pilot/samples",
+        "files": 34,
+        "bytes": 745187777,
+        "device": {
+          "exists": true,
+          "resolved": "/home/user/hdd/jialiang/offgrid-da/data/outputs_cold/obs_time_pilot/samples",
+          "st_dev": 2048,
+          "mount": "/home/user/hdd",
+          "source": "/dev/sda",
+          "fstype": "ext4"
+        }
+      },
+      "verify_cache": {
+        "item": "cache",
+        "generated": "2026-12-18T16:41:55",
+        "files_expected": 43848,
+        "files_verified": 43848,
+        "bytes_verified": 12978317061,
+        "extra_files_in_staging": [],
+        "n_extra": 0,
+        "missing_files": [],
+        "n_missing": 0,
+        "bad": [],
+        "n_bad": 0,
+        "pruned_staging_extras": [],
+        "ok": true,
+        "elapsed_seconds": 67.9
+      },
+      "verify_da_sample_cache": {
+        "item": "da_sample_cache",
+        "generated": "2026-12-18T16:48:16",
+        "files_expected": 5846,
+        "files_verified": 5846,
+        "bytes_verified": 5128811952,
+        "extra_files_in_staging": [],
+        "n_extra": 0,
+        "missing_files": [],
+        "n_missing": 0,
+        "bad": [],
+        "n_bad": 0,
+        "pruned_staging_extras": [],
+        "ok": true,
+        "elapsed_seconds": 20.5
+      },
+      "verify_metar_multivar_cache": {
+        "item": "metar_multivar_cache",
+        "generated": "2026-12-18T16:47:27",
+        "files_expected": 7304,
+        "files_verified": 7304,
+        "bytes_verified": 12478015064,
+        "extra_files_in_staging": [],
+        "n_extra": 0,
+        "missing_files": [],
+        "n_missing": 0,
+        "bad": [],
+        "n_bad": 0,
+        "pruned_staging_extras": [],
+        "ok": true,
+        "elapsed_seconds": 58.7
+      },
+      "verify_obs_selection_h6__b2__decoded": {
+        "item": "obs_selection_h6/b2/decoded",
+        "generated": "2026-12-18T16:48:51",
+        "files_expected": 22,
+        "files_verified": 22,
+        "bytes_verified": 473629275,
+        "extra_files_in_staging": [],
+        "n_extra": 0,
+        "missing_files": [],
+        "n_missing": 0,
+        "bad": [],
+        "n_bad": 0,
+        "pruned_staging_extras": [],
+        "ok": true,
+        "elapsed_seconds": 1.7
+      },
+      "verify_obs_selection_h6__b2__raw": {
+        "item": "obs_selection_h6/b2/raw",
+        "generated": "2026-12-18T16:48:48",
+        "files_expected": 343,
+        "files_verified": 343,
+        "bytes_verified": 3014561691,
+        "extra_files_in_staging": [],
+        "n_extra": 0,
+        "missing_files": [],
+        "n_missing": 0,
+        "bad": [],
+        "n_bad": 0,
+        "pruned_staging_extras": [],
+        "ok": true,
+        "elapsed_seconds": 13.3
+      },
+      "verify_obs_selection_h6__c0__cache": {
+        "item": "obs_selection_h6/c0/cache",
+        "generated": "2026-12-18T16:48:57",
+        "files_expected": 438,
+        "files_verified": 438,
+        "bytes_verified": 721103764,
+        "extra_files_in_staging": [],
+        "n_extra": 0,
+        "missing_files": [],
+        "n_missing": 0,
+        "bad": [],
+        "n_bad": 0,
+        "pruned_staging_extras": [],
+        "ok": true,
+        "elapsed_seconds": 2.1
+      },
+      "verify_obs_selection_h6__c0plus__decoded": {
+        "item": "obs_selection_h6/c0plus/decoded",
+        "generated": "2026-12-18T16:49:01",
+        "files_expected": 24,
+        "files_verified": 24,
+        "bytes_verified": 97319011,
+        "extra_files_in_staging": [],
+        "n_extra": 0,
+        "missing_files": [],
+        "n_missing": 0,
+        "bad": [],
+        "n_bad": 0,
+        "pruned_staging_extras": [],
+        "ok": true,
+        "elapsed_seconds": 0.4
+      },
+      "verify_obs_selection_h6__c0plus__mask": {
+        "item": "obs_selection_h6/c0plus/mask",
+        "generated": "2026-12-18T16:49:02",
+        "files_expected": 11,
+        "files_verified": 11,
+        "bytes_verified": 5096663,
+        "extra_files_in_staging": [],
+        "n_extra": 0,
+        "missing_files": [],
+        "n_missing": 0,
+        "bad": [],
+        "n_bad": 0,
+        "pruned_staging_extras": [],
+        "ok": true,
+        "elapsed_seconds": 0.0
+      },
+      "verify_obs_selection_h6__c0plus__raw": {
+        "item": "obs_selection_h6/c0plus/raw",
+        "generated": "2026-12-18T16:49:00",
+        "files_expected": 87,
+        "files_verified": 87,
+        "bytes_verified": 577400712,
+        "extra_files_in_staging": [],
+        "n_extra": 0,
+        "missing_files": [],
+        "n_missing": 0,
+        "bad": [],
+        "n_bad": 0,
+        "pruned_staging_extras": [],
+        "ok": true,
+        "elapsed_seconds": 2.1
+      },
+      "verify_obs_selection_h6__decoded": {
+        "item": "obs_selection_h6/decoded",
+        "generated": "2026-12-18T16:48:53",
+        "files_expected": 16,
+        "files_verified": 16,
+        "bytes_verified": 165367616,
+        "extra_files_in_staging": [],
+        "n_extra": 0,
+        "missing_files": [],
+        "n_missing": 0,
+        "bad": [],
+        "n_bad": 0,
+        "pruned_staging_extras": [],
+        "ok": true,
+        "elapsed_seconds": 1.3
+      },
+      "verify_obs_selection_h6__decoded_proxy": {
+        "item": "obs_selection_h6/decoded_proxy",
+        "generated": "2026-12-18T16:48:54",
+        "files_expected": 6,
+        "files_verified": 6,
+        "bytes_verified": 225512643,
+        "extra_files_in_staging": [],
+        "n_extra": 0,
+        "missing_files": [],
+        "n_missing": 0,
+        "bad": [],
+        "n_bad": 0,
+        "pruned_staging_extras": [],
+        "ok": true,
+        "elapsed_seconds": 0.7
+      },
+      "verify_obs_selection_h6__decoded_s3q": {
+        "item": "obs_selection_h6/decoded_s3q",
+        "generated": "2026-12-18T16:48:55",
+        "files_expected": 4,
+        "files_verified": 4,
+        "bytes_verified": 22576690,
+        "extra_files_in_staging": [],
+        "n_extra": 0,
+        "missing_files": [],
+        "n_missing": 0,
+        "bad": [],
+        "n_bad": 0,
+        "pruned_staging_extras": [],
+        "ok": true,
+        "elapsed_seconds": 0.1
+      },
+      "verify_obs_selection_h6__raw": {
+        "item": "obs_selection_h6/raw",
+        "generated": "2026-12-18T16:48:29",
+        "files_expected": 170,
+        "files_verified": 170,
+        "bytes_verified": 2142040704,
+        "extra_files_in_staging": [],
+        "n_extra": 0,
+        "missing_files": [],
+        "n_missing": 0,
+        "bad": [],
+        "n_bad": 0,
+        "pruned_staging_extras": [],
+        "ok": true,
+        "elapsed_seconds": 8.9
+      },
+      "verify_obs_time_pilot__metar_cache": {
+        "item": "obs_time_pilot/metar_cache",
+        "generated": "2026-12-18T16:45:25",
+        "files_expected": 9680,
+        "files_verified": 9680,
+        "bytes_verified": 26560424834,
+        "extra_files_in_staging": [],
+        "n_extra": 0,
+        "missing_files": [],
+        "n_missing": 0,
+        "bad": [],
+        "n_bad": 0,
+        "pruned_staging_extras": [],
+        "ok": true,
+        "elapsed_seconds": 112.8
+      },
+      "verify_obs_time_pilot__metar_fetch": {
+        "item": "obs_time_pilot/metar_fetch",
+        "generated": "2026-12-18T16:45:30",
+        "files_expected": 4,
+        "files_verified": 4,
+        "bytes_verified": 24107742,
+        "extra_files_in_staging": [],
+        "n_extra": 0,
+        "missing_files": [],
+        "n_missing": 0,
+        "bad": [],
+        "n_bad": 0,
+        "pruned_staging_extras": [],
+        "ok": true,
+        "elapsed_seconds": 0.1
+      },
+      "verify_obs_time_pilot__metar_history": {
+        "item": "obs_time_pilot/metar_history",
+        "generated": "2026-12-18T16:45:31",
+        "files_expected": 4,
+        "files_verified": 4,
+        "bytes_verified": 1061301,
+        "extra_files_in_staging": [],
+        "n_extra": 0,
+        "missing_files": [],
+        "n_missing": 0,
+        "bad": [],
+        "n_bad": 0,
+        "pruned_staging_extras": [],
+        "ok": true,
+        "elapsed_seconds": 0.0
+      },
+      "verify_obs_time_pilot__radiosonde": {
+        "item": "obs_time_pilot/radiosonde",
+        "generated": "2026-12-18T16:45:30",
+        "files_expected": 73,
+        "files_verified": 73,
+        "bytes_verified": 231596275,
+        "extra_files_in_staging": [],
+        "n_extra": 0,
+        "missing_files": [],
+        "n_missing": 0,
+        "bad": [],
+        "n_bad": 0,
+        "pruned_staging_extras": [],
+        "ok": true,
+        "elapsed_seconds": 0.6
+      },
+      "verify_obs_time_pilot__samples": {
+        "item": "obs_time_pilot/samples",
+        "generated": "2026-12-18T16:45:29",
+        "files_expected": 34,
+        "files_verified": 34,
+        "bytes_verified": 745187777,
+        "extra_files_in_staging": [],
+        "n_extra": 0,
+        "missing_files": [],
+        "n_missing": 0,
+        "bad": [],
+        "n_bad": 0,
+        "pruned_staging_extras": [],
+        "ok": true,
+        "elapsed_seconds": 2.9
+      }
+    },
+    "switches": [
+      {
+        "item": "dataset_v1",
+        "stamp": "20261218T165310",
+        "original_now_at": "/home/user/ssd/jialiang/offgrid-da/outputs/_rollback_20261218T165310/dataset_v1",
+        "link": "/home/user/ssd/jialiang/offgrid-da/outputs/dataset_v1",
+        "target": "/home/user/hdd/jialiang/offgrid-da/data/dataset_v1/dataset_v1",
+        "at": "2026-12-18T16:53:10",
+        "git_head": "9cf4a0188ac9e0e810dc90b895920b0bc4f5fa2a"
+      },
+      {
+        "item": "cache",
+        "stamp": "20261218T165310",
+        "original_now_at": "/home/user/ssd/jialiang/offgrid-da/outputs/_rollback_20261218T165310/cache",
+        "link": "/home/user/ssd/jialiang/offgrid-da/outputs/cache",
+        "target": "/home/user/hdd/jialiang/offgrid-da/data/outputs_cold/cache",
+        "at": "2026-12-18T16:53:10",
+        "git_head": "9cf4a0188ac9e0e810dc90b895920b0bc4f5fa2a"
+      },
+      {
+        "item": "obs_time_pilot/metar_cache",
+        "stamp": "20261218T165310",
+        "original_now_at": "/home/user/ssd/jialiang/offgrid-da/outputs/_rollback_20261218T165310/obs_time_pilot/metar_cache",
+        "link": "/home/user/ssd/jialiang/offgrid-da/outputs/obs_time_pilot/metar_cache",
+        "target": "/home/user/hdd/jialiang/offgrid-da/data/outputs_cold/obs_time_pilot/metar_cache",
+        "at": "2026-12-18T16:53:10",
+        "git_head": "9cf4a0188ac9e0e810dc90b895920b0bc4f5fa2a"
+      },
+      {
+        "item": "obs_time_pilot/samples",
+        "stamp": "20261218T165310",
+        "original_now_at": "/home/user/ssd/jialiang/offgrid-da/outputs/_rollback_20261218T165310/obs_time_pilot/samples",
+        "link": "/home/user/ssd/jialiang/offgrid-da/outputs/obs_time_pilot/samples",
+        "target": "/home/user/hdd/jialiang/offgrid-da/data/outputs_cold/obs_time_pilot/samples",
+        "at": "2026-12-18T16:53:11",
+        "git_head": "9cf4a0188ac9e0e810dc90b895920b0bc4f5fa2a"
+      },
+      {
+        "item": "obs_time_pilot/radiosonde",
+        "stamp": "20261218T165310",
+        "original_now_at": "/home/user/ssd/jialiang/offgrid-da/outputs/_rollback_20261218T165310/obs_time_pilot/radiosonde",
+        "link": "/home/user/ssd/jialiang/offgrid-da/outputs/obs_time_pilot/radiosonde",
+        "target": "/home/user/hdd/jialiang/offgrid-da/data/outputs_cold/obs_time_pilot/radiosonde",
+        "at": "2026-12-18T16:53:11",
+        "git_head": "9cf4a0188ac9e0e810dc90b895920b0bc4f5fa2a"
+      },
+      {
+        "item": "obs_time_pilot/metar_fetch",
+        "stamp": "20261218T165310",
+        "original_now_at": "/home/user/ssd/jialiang/offgrid-da/outputs/_rollback_20261218T165310/obs_time_pilot/metar_fetch",
+        "link": "/home/user/ssd/jialiang/offgrid-da/outputs/obs_time_pilot/metar_fetch",
+        "target": "/home/user/hdd/jialiang/offgrid-da/data/outputs_cold/obs_time_pilot/metar_fetch",
+        "at": "2026-12-18T16:53:11",
+        "git_head": "9cf4a0188ac9e0e810dc90b895920b0bc4f5fa2a"
+      },
+      {
+        "item": "obs_time_pilot/metar_history",
+        "stamp": "20261218T165310",
+        "original_now_at": "/home/user/ssd/jialiang/offgrid-da/outputs/_rollback_20261218T165310/obs_time_pilot/metar_history",
+        "link": "/home/user/ssd/jialiang/offgrid-da/outputs/obs_time_pilot/metar_history",
+        "target": "/home/user/hdd/jialiang/offgrid-da/data/outputs_cold/obs_time_pilot/metar_history",
+        "at": "2026-12-18T16:53:11",
+        "git_head": "9cf4a0188ac9e0e810dc90b895920b0bc4f5fa2a"
+      },
+      {
+        "item": "metar_multivar_cache",
+        "stamp": "20261218T165310",
+        "original_now_at": "/home/user/ssd/jialiang/offgrid-da/outputs/_rollback_20261218T165310/metar_multivar_cache",
+        "link": "/home/user/ssd/jialiang/offgrid-da/outputs/metar_multivar_cache",
+        "target": "/home/user/hdd/jialiang/offgrid-da/data/outputs_cold/metar_multivar_cache",
+        "at": "2026-12-18T16:53:11",
+        "git_head": "9cf4a0188ac9e0e810dc90b895920b0bc4f5fa2a"
+      },
+      {
+        "item": "da_sample_cache",
+        "stamp": "20261218T165310",
+        "original_now_at": "/home/user/ssd/jialiang/offgrid-da/outputs/_rollback_20261218T165310/da_sample_cache",
+        "link": "/home/user/ssd/jialiang/offgrid-da/outputs/da_sample_cache",
+        "target": "/home/user/hdd/jialiang/offgrid-da/data/outputs_cold/da_sample_cache",
+        "at": "2026-12-18T16:53:11",
+        "git_head": "9cf4a0188ac9e0e810dc90b895920b0bc4f5fa2a"
+      },
+      {
+        "item": "obs_selection_h6/raw",
+        "stamp": "20261218T165310",
+        "original_now_at": "/home/user/ssd/jialiang/offgrid-da/outputs/_rollback_20261218T165310/obs_selection_h6/raw",
+        "link": "/home/user/ssd/jialiang/offgrid-da/outputs/obs_selection_h6/raw",
+        "target": "/home/user/hdd/jialiang/offgrid-da/data/outputs_cold/obs_selection_h6/raw",
+        "at": "2026-12-18T16:53:11",
+        "git_head": "9cf4a0188ac9e0e810dc90b895920b0bc4f5fa2a"
+      },
+      {
+        "item": "obs_selection_h6/b2/raw",
+        "stamp": "20261218T165310",
+        "original_now_at": "/home/user/ssd/jialiang/offgrid-da/outputs/_rollback_20261218T165310/obs_selection_h6/b2/raw",
+        "link": "/home/user/ssd/jialiang/offgrid-da/outputs/obs_selection_h6/b2/raw",
+        "target": "/home/user/hdd/jialiang/offgrid-da/data/outputs_cold/obs_selection_h6/b2/raw",
+        "at": "2026-12-18T16:53:11",
+        "git_head": "9cf4a0188ac9e0e810dc90b895920b0bc4f5fa2a"
+      },
+      {
+        "item": "obs_selection_h6/b2/decoded",
+        "stamp": "20261218T165310",
+        "original_now_at": "/home/user/ssd/jialiang/offgrid-da/outputs/_rollback_20261218T165310/obs_selection_h6/b2/decoded",
+        "link": "/home/user/ssd/jialiang/offgrid-da/outputs/obs_selection_h6/b2/decoded",
+        "target": "/home/user/hdd/jialiang/offgrid-da/data/outputs_cold/obs_selection_h6/b2/decoded",
+        "at": "2026-12-18T16:53:11",
+        "git_head": "9cf4a0188ac9e0e810dc90b895920b0bc4f5fa2a"
+      },
+      {
+        "item": "obs_selection_h6/decoded",
+        "stamp": "20261218T165310",
+        "original_now_at": "/home/user/ssd/jialiang/offgrid-da/outputs/_rollback_20261218T165310/obs_selection_h6/decoded",
+        "link": "/home/user/ssd/jialiang/offgrid-da/outputs/obs_selection_h6/decoded",
+        "target": "/home/user/hdd/jialiang/offgrid-da/data/outputs_cold/obs_selection_h6/decoded",
+        "at": "2026-12-18T16:53:11",
+        "git_head": "9cf4a0188ac9e0e810dc90b895920b0bc4f5fa2a"
+      },
+      {
+        "item": "obs_selection_h6/decoded_proxy",
+        "stamp": "20261218T165310",
+        "original_now_at": "/home/user/ssd/jialiang/offgrid-da/outputs/_rollback_20261218T165310/obs_selection_h6/decoded_proxy",
+        "link": "/home/user/ssd/jialiang/offgrid-da/outputs/obs_selection_h6/decoded_proxy",
+        "target": "/home/user/hdd/jialiang/offgrid-da/data/outputs_cold/obs_selection_h6/decoded_proxy",
+        "at": "2026-12-18T16:53:11",
+        "git_head": "9cf4a0188ac9e0e810dc90b895920b0bc4f5fa2a"
+      },
+      {
+        "item": "obs_selection_h6/decoded_s3q",
+        "stamp": "20261218T165310",
+        "original_now_at": "/home/user/ssd/jialiang/offgrid-da/outputs/_rollback_20261218T165310/obs_selection_h6/decoded_s3q",
+        "link": "/home/user/ssd/jialiang/offgrid-da/outputs/obs_selection_h6/decoded_s3q",
+        "target": "/home/user/hdd/jialiang/offgrid-da/data/outputs_cold/obs_selection_h6/decoded_s3q",
+        "at": "2026-12-18T16:53:11",
+        "git_head": "9cf4a0188ac9e0e810dc90b895920b0bc4f5fa2a"
+      },
+      {
+        "item": "obs_selection_h6/c0/cache",
+        "stamp": "20261218T165310",
+        "original_now_at": "/home/user/ssd/jialiang/offgrid-da/outputs/_rollback_20261218T165310/obs_selection_h6/c0/cache",
+        "link": "/home/user/ssd/jialiang/offgrid-da/outputs/obs_selection_h6/c0/cache",
+        "target": "/home/user/hdd/jialiang/offgrid-da/data/outputs_cold/obs_selection_h6/c0/cache",
+        "at": "2026-12-18T16:53:11",
+        "git_head": "9cf4a0188ac9e0e810dc90b895920b0bc4f5fa2a"
+      },
+      {
+        "item": "obs_selection_h6/c0plus/raw",
+        "stamp": "20261218T165310",
+        "original_now_at": "/home/user/ssd/jialiang/offgrid-da/outputs/_rollback_20261218T165310/obs_selection_h6/c0plus/raw",
+        "link": "/home/user/ssd/jialiang/offgrid-da/outputs/obs_selection_h6/c0plus/raw",
+        "target": "/home/user/hdd/jialiang/offgrid-da/data/outputs_cold/obs_selection_h6/c0plus/raw",
+        "at": "2026-12-18T16:53:11",
+        "git_head": "9cf4a0188ac9e0e810dc90b895920b0bc4f5fa2a"
+      },
+      {
+        "item": "obs_selection_h6/c0plus/decoded",
+        "stamp": "20261218T165310",
+        "original_now_at": "/home/user/ssd/jialiang/offgrid-da/outputs/_rollback_20261218T165310/obs_selection_h6/c0plus/decoded",
+        "link": "/home/user/ssd/jialiang/offgrid-da/outputs/obs_selection_h6/c0plus/decoded",
+        "target": "/home/user/hdd/jialiang/offgrid-da/data/outputs_cold/obs_selection_h6/c0plus/decoded",
+        "at": "2026-12-18T16:53:11",
+        "git_head": "9cf4a0188ac9e0e810dc90b895920b0bc4f5fa2a"
+      },
+      {
+        "item": "obs_selection_h6/c0plus/mask",
+        "stamp": "20261218T165310",
+        "original_now_at": "/home/user/ssd/jialiang/offgrid-da/outputs/_rollback_20261218T165310/obs_selection_h6/c0plus/mask",
+        "link": "/home/user/ssd/jialiang/offgrid-da/outputs/obs_selection_h6/c0plus/mask",
+        "target": "/home/user/hdd/jialiang/offgrid-da/data/outputs_cold/obs_selection_h6/c0plus/mask",
+        "at": "2026-12-18T16:53:11",
+        "git_head": "9cf4a0188ac9e0e810dc90b895920b0bc4f5fa2a"
+      }
+    ],
+    "path_mapping": [
+      {
+        "item": "dataset_v1",
+        "logical_path": "/home/user/ssd/jialiang/Projects/offgrid-da/outputs/dataset_v1",
+        "is_symlink": true,
+        "real_path": "/home/user/hdd/jialiang/offgrid-da/data/dataset_v1/dataset_v1",
+        "device_source": "/dev/sda",
+        "hdd_target": "/home/user/hdd/jialiang/offgrid-da/data/dataset_v1/dataset_v1"
+      },
+      {
+        "item": "cache",
+        "logical_path": "/home/user/ssd/jialiang/Projects/offgrid-da/outputs/cache",
+        "is_symlink": true,
+        "real_path": "/home/user/hdd/jialiang/offgrid-da/data/outputs_cold/cache",
+        "device_source": "/dev/sda",
+        "hdd_target": "/home/user/hdd/jialiang/offgrid-da/data/outputs_cold/cache"
+      },
+      {
+        "item": "obs_time_pilot/metar_cache",
+        "logical_path": "/home/user/ssd/jialiang/Projects/offgrid-da/outputs/obs_time_pilot/metar_cache",
+        "is_symlink": true,
+        "real_path": "/home/user/hdd/jialiang/offgrid-da/data/outputs_cold/obs_time_pilot/metar_cache",
+        "device_source": "/dev/sda",
+        "hdd_target": "/home/user/hdd/jialiang/offgrid-da/data/outputs_cold/obs_time_pilot/metar_cache"
+      },
+      {
+        "item": "obs_time_pilot/samples",
+        "logical_path": "/home/user/ssd/jialiang/Projects/offgrid-da/outputs/obs_time_pilot/samples",
+        "is_symlink": true,
+        "real_path": "/home/user/hdd/jialiang/offgrid-da/data/outputs_cold/obs_time_pilot/samples",
+        "device_source": "/dev/sda",
+        "hdd_target": "/home/user/hdd/jialiang/offgrid-da/data/outputs_cold/obs_time_pilot/samples"
+      },
+      {
+        "item": "obs_time_pilot/radiosonde",
+        "logical_path": "/home/user/ssd/jialiang/Projects/offgrid-da/outputs/obs_time_pilot/radiosonde",
+        "is_symlink": true,
+        "real_path": "/home/user/hdd/jialiang/offgrid-da/data/outputs_cold/obs_time_pilot/radiosonde",
+        "device_source": "/dev/sda",
+        "hdd_target": "/home/user/hdd/jialiang/offgrid-da/data/outputs_cold/obs_time_pilot/radiosonde"
+      },
+      {
+        "item": "obs_time_pilot/metar_fetch",
+        "logical_path": "/home/user/ssd/jialiang/Projects/offgrid-da/outputs/obs_time_pilot/metar_fetch",
+        "is_symlink": true,
+        "real_path": "/home/user/hdd/jialiang/offgrid-da/data/outputs_cold/obs_time_pilot/metar_fetch",
+        "device_source": "/dev/sda",
+        "hdd_target": "/home/user/hdd/jialiang/offgrid-da/data/outputs_cold/obs_time_pilot/metar_fetch"
+      },
+      {
+        "item": "obs_time_pilot/metar_history",
+        "logical_path": "/home/user/ssd/jialiang/Projects/offgrid-da/outputs/obs_time_pilot/metar_history",
+        "is_symlink": true,
+        "real_path": "/home/user/hdd/jialiang/offgrid-da/data/outputs_cold/obs_time_pilot/metar_history",
+        "device_source": "/dev/sda",
+        "hdd_target": "/home/user/hdd/jialiang/offgrid-da/data/outputs_cold/obs_time_pilot/metar_history"
+      },
+      {
+        "item": "metar_multivar_cache",
+        "logical_path": "/home/user/ssd/jialiang/Projects/offgrid-da/outputs/metar_multivar_cache",
+        "is_symlink": true,
+        "real_path": "/home/user/hdd/jialiang/offgrid-da/data/outputs_cold/metar_multivar_cache",
+        "device_source": "/dev/sda",
+        "hdd_target": "/home/user/hdd/jialiang/offgrid-da/data/outputs_cold/metar_multivar_cache"
+      },
+      {
+        "item": "da_sample_cache",
+        "logical_path": "/home/user/ssd/jialiang/Projects/offgrid-da/outputs/da_sample_cache",
+        "is_symlink": true,
+        "real_path": "/home/user/hdd/jialiang/offgrid-da/data/outputs_cold/da_sample_cache",
+        "device_source": "/dev/sda",
+        "hdd_target": "/home/user/hdd/jialiang/offgrid-da/data/outputs_cold/da_sample_cache"
+      },
+      {
+        "item": "obs_selection_h6/raw",
+        "logical_path": "/home/user/ssd/jialiang/Projects/offgrid-da/outputs/obs_selection_h6/raw",
+        "is_symlink": true,
+        "real_path": "/home/user/hdd/jialiang/offgrid-da/data/outputs_cold/obs_selection_h6/raw",
+        "device_source": "/dev/sda",
+        "hdd_target": "/home/user/hdd/jialiang/offgrid-da/data/outputs_cold/obs_selection_h6/raw"
+      },
+      {
+        "item": "obs_selection_h6/b2/raw",
+        "logical_path": "/home/user/ssd/jialiang/Projects/offgrid-da/outputs/obs_selection_h6/b2/raw",
+        "is_symlink": true,
+        "real_path": "/home/user/hdd/jialiang/offgrid-da/data/outputs_cold/obs_selection_h6/b2/raw",
+        "device_source": "/dev/sda",
+        "hdd_target": "/home/user/hdd/jialiang/offgrid-da/data/outputs_cold/obs_selection_h6/b2/raw"
+      },
+      {
+        "item": "obs_selection_h6/b2/decoded",
+        "logical_path": "/home/user/ssd/jialiang/Projects/offgrid-da/outputs/obs_selection_h6/b2/decoded",
+        "is_symlink": true,
+        "real_path": "/home/user/hdd/jialiang/offgrid-da/data/outputs_cold/obs_selection_h6/b2/decoded",
+        "device_source": "/dev/sda",
+        "hdd_target": "/home/user/hdd/jialiang/offgrid-da/data/outputs_cold/obs_selection_h6/b2/decoded"
+      },
+      {
+        "item": "obs_selection_h6/decoded",
+        "logical_path": "/home/user/ssd/jialiang/Projects/offgrid-da/outputs/obs_selection_h6/decoded",
+        "is_symlink": true,
+        "real_path": "/home/user/hdd/jialiang/offgrid-da/data/outputs_cold/obs_selection_h6/decoded",
+        "device_source": "/dev/sda",
+        "hdd_target": "/home/user/hdd/jialiang/offgrid-da/data/outputs_cold/obs_selection_h6/decoded"
+      },
+      {
+        "item": "obs_selection_h6/decoded_proxy",
+        "logical_path": "/home/user/ssd/jialiang/Projects/offgrid-da/outputs/obs_selection_h6/decoded_proxy",
+        "is_symlink": true,
+        "real_path": "/home/user/hdd/jialiang/offgrid-da/data/outputs_cold/obs_selection_h6/decoded_proxy",
+        "device_source": "/dev/sda",
+        "hdd_target": "/home/user/hdd/jialiang/offgrid-da/data/outputs_cold/obs_selection_h6/decoded_proxy"
+      },
+      {
+        "item": "obs_selection_h6/decoded_s3q",
+        "logical_path": "/home/user/ssd/jialiang/Projects/offgrid-da/outputs/obs_selection_h6/decoded_s3q",
+        "is_symlink": true,
+        "real_path": "/home/user/hdd/jialiang/offgrid-da/data/outputs_cold/obs_selection_h6/decoded_s3q",
+        "device_source": "/dev/sda",
+        "hdd_target": "/home/user/hdd/jialiang/offgrid-da/data/outputs_cold/obs_selection_h6/decoded_s3q"
+      },
+      {
+        "item": "obs_selection_h6/c0/cache",
+        "logical_path": "/home/user/ssd/jialiang/Projects/offgrid-da/outputs/obs_selection_h6/c0/cache",
+        "is_symlink": true,
+        "real_path": "/home/user/hdd/jialiang/offgrid-da/data/outputs_cold/obs_selection_h6/c0/cache",
+        "device_source": "/dev/sda",
+        "hdd_target": "/home/user/hdd/jialiang/offgrid-da/data/outputs_cold/obs_selection_h6/c0/cache"
+      },
+      {
+        "item": "obs_selection_h6/c0plus/raw",
+        "logical_path": "/home/user/ssd/jialiang/Projects/offgrid-da/outputs/obs_selection_h6/c0plus/raw",
+        "is_symlink": true,
+        "real_path": "/home/user/hdd/jialiang/offgrid-da/data/outputs_cold/obs_selection_h6/c0plus/raw",
+        "device_source": "/dev/sda",
+        "hdd_target": "/home/user/hdd/jialiang/offgrid-da/data/outputs_cold/obs_selection_h6/c0plus/raw"
+      },
+      {
+        "item": "obs_selection_h6/c0plus/decoded",
+        "logical_path": "/home/user/ssd/jialiang/Projects/offgrid-da/outputs/obs_selection_h6/c0plus/decoded",
+        "is_symlink": true,
+        "real_path": "/home/user/hdd/jialiang/offgrid-da/data/outputs_cold/obs_selection_h6/c0plus/decoded",
+        "device_source": "/dev/sda",
+        "hdd_target": "/home/user/hdd/jialiang/offgrid-da/data/outputs_cold/obs_selection_h6/c0plus/decoded"
+      },
+      {
+        "item": "obs_selection_h6/c0plus/mask",
+        "logical_path": "/home/user/ssd/jialiang/Projects/offgrid-da/outputs/obs_selection_h6/c0plus/mask",
+        "is_symlink": true,
+        "real_path": "/home/user/hdd/jialiang/offgrid-da/data/outputs_cold/obs_selection_h6/c0plus/mask",
+        "device_source": "/dev/sda",
+        "hdd_target": "/home/user/hdd/jialiang/offgrid-da/data/outputs_cold/obs_selection_h6/c0plus/mask"
+      }
+    ],
+    "reclaim": {
+      "reclaim_20261218T165310": {
+        "stamp": "20261218T165310",
+        "generated": "2026-12-18T22:26:10",
+        "items": [
+          {
+            "item": "dataset_v1",
+            "status": "reclaimed",
+            "files": 43871,
+            "bytes": 44924682628,
+            "GiB": 41.839,
+            "hdd_verified_files": 43846,
+            "not_migrated_by_design": [
+              "audit/storage_perf/A_original_nvme.json",
+              "audit/storage_perf/A_original_nvme_components.csv",
+              "audit/storage_perf/A_original_nvme_dataloader.csv",
+              "audit/storage_perf/smoke.json",
+              "audit/storage_perf/smoke_components.csv",
+              "audit/storage_perf/smoke_dataloader.csv",
+              "logs/assets.log",
+              "logs/audit.log",
+              "logs/availability.log",
+              "logs/checks_legacy.log",
+              "logs/checks_order.log",
+              "logs/checks_tests.log",
+              "logs/decode.log",
+              "logs/decode_retry.log",
+              "logs/download.log",
+              "logs/metar_view.log",
+              "logs/migration_stage1.log",
+              "logs/perf_A_original.log",
+              "logs/perf_baseline_hashes.log",
+              "logs/pytest_regression_dataset_v1.log",
+              "logs/pytest_slow_gpu2.log",
+              "logs/stats.log",
+              "logs/views.log",
+              "logs/views_2022.log",
+              "logs/views_upgrade.log"
+            ],
+            "rollback": "copy back from /home/user/hdd/jialiang/offgrid-da/data/dataset_v1/dataset_v1 (verify_dataset_v1.json) or re-run copy/verify/publish"
+          }
+        ],
+        "freed_bytes": 44924682628
+      }
+    },
+    "free_now": {
+      "nvme_free_GiB": 2726.1,
+      "hdd_free_GiB": 22899.2
+    }
+  },
+  "limitations": [
+    {
+      "item": "aircar archive gaps (NNJA source side)",
+      "split": "train",
+      "cycles_archive_missing": 10,
+      "cycles_partial": 22,
+      "handling": "explicit empty block (archive_missing) or partial window (partial_archive); never counted as 'no observation'; denominator unchanged",
+      "months_over_5pct": "see audit/archive_monthly_rates.csv"
+    },
+    {
+      "item": "aircar archive gaps (NNJA source side)",
+      "split": "val",
+      "cycles_archive_missing": 28,
+      "cycles_partial": 8,
+      "handling": "explicit empty block (archive_missing) or partial window (partial_archive); never counted as 'no observation'; denominator unchanged",
+      "months_over_5pct": "see audit/archive_monthly_rates.csv"
+    },
+    {
+      "item": "aircar archive gaps (NNJA source side)",
+      "split": "test",
+      "cycles_archive_missing": 119,
+      "cycles_partial": 4,
+      "handling": "explicit empty block (archive_missing) or partial window (partial_archive); never counted as 'no observation'; denominator unchanged",
+      "months_over_5pct": "see audit/archive_monthly_rates.csv"
+    },
+    {
+      "item": "months with > 5 % aircar missing/partial cycles",
+      "months": [
+        "2020-05",
+        "2021-07",
+        "2021-08",
+        "2021-09",
+        "2021-10",
+        "2022-04"
+      ],
+      "rates": [
+        0.097,
+        0.073,
+        0.073,
+        0.075,
+        0.073,
+        1.0
+      ],
+      "explanation": "NNJA upper-air family gaps (aircar / aircft / adpupa all absent): 2021-07-25→10-26 on days 25–26 of each month, 2022-03-22 00Z, 2022-04 whole month; the t−6h object recovers part of the first cycle after each gap (partial_archive)"
+    },
+    {
+      "item": "drifter wind masked",
+      "detail": "TIWM values 8/12 undocumented; anemometer height and platform-motion correction unknown → wind not an input (kept in the canonical layer for traceability)"
+    },
+    {
+      "item": "METAR negative receipt latencies",
+      "detail": "≈1.8 % of WB2 records have timeReceived < timeObs (clock skew, min ≈ −56 min); visibility rule applied as-is; counted in the funnel"
+    },
+    {
+      "item": "masked drifting-buoy identifiers (MASKSTID)",
+      "detail": "≈16 % of drifting-buoy reports hide the platform id; V1 keys them by content (0.01° position + minute) so they are never merged into one station — this raises the drifter token count relative to C0/C0+ (itemised in audit/legacy_source_adapter_vs_c0plus.csv)"
+    },
+    {
+      "item": "tie-break of equal receipts",
+      "detail": "when two transmissions of the same report carry the same receipt minute, V1 keeps the one from the t−6h object first (file_idx, msg, subset order); the C0/C0+ caches depended on their parquet concatenation order"
+    },
+    {
+      "item": "2023 readiness",
+      "detail": "sealed; see sealed_2023 in the manifest (ERA5 complete, AIFS backgrounds not prepared, aircar listing 1100/1460, METAR not fetched)"
+    },
+    {
+      "item": "v1.0 run-time code identity",
+      "detail": "unknown (manifests record HEAD 03c1ccd while the implementation was uncommitted; implementation committed as 5084c66 after the run)"
+    },
+    {
+      "item": "drifter records 2021–2022",
+      "detail": "v1.0 undercounted drifting-buoy reports by ≈ ×4.5 from 2020-10-22 (decoder position/classification); corrected in v1.0.1 — C0/C0+ caches and v1.0 drifter views carry the undercount and are kept only as frozen history"
+    }
+  ],
+  "sealed_2023": {
+    "status": "sealed — integrity / availability only; nothing decoded, read numerically, fitted or evaluated",
+    "era5_cycles_present": 1460,
+    "backgrounds_present": 1,
+    "backgrounds_note": "AIFS inputs for 2023 were never prepared (only the trailing 2023-01-01T00 state exists); preparing them is a separate task",
+    "aircar_listing": {
+      "cycles_present": 1100,
+      "cycles_expected": 1460,
+      "GiB": 13.977,
+      "name_patterns": [
+        "gdas.YYYYMMDD.tHHz.aircar.bufr_d.nr"
+      ]
+    },
+    "aircar_missing_cycles": 360,
+    "sfcshp_listing": {
+      "cycles_present": 1460,
+      "cycles_expected": 1460,
+      "GiB": 13.591,
+      "name_patterns": [
+        "gdas.YYYYMMDD.tHHz.sfcshp.bufr_d.nr"
+      ]
+    },
+    "metar": "not fetched / not built (sealed)",
+    "ready_for_use": false
+  },
+  "rollback": {
+    "storage": "scripts/dataset_v1_storage.py rollback <stamp> [--items …] restores the NVMe copies kept under outputs/_rollback_<stamp>/ until reclaim; after reclaim, copy back from the verified HDD copy (copy/verify/publish ledgers)",
+    "data": "v1.0 shards under outputs/dataset_v1/_versions/v1.0/ (canonical/sfcshp, cycles/drifter, stats); the v1.0 manifest and checksums are untouched"
+  }
+}

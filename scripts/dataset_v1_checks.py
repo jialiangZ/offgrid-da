@@ -103,7 +103,9 @@ def order_check():
 
 
 def tests(mark: str = "not slow and not requires_gcs"):
+    """Regression suite on CPU by default (GPU tests are skipped here and run explicitly on physical GPU 2 / 3)."""
     t0 = time.time()
+    os.environ.setdefault("CUDA_VISIBLE_DEVICES", "")
     cmd = [str(ROOT / ".venv/bin/python"), "-m", "pytest", "tests", "-m", mark, "-q", "-p", "no:cacheprovider"]
     log = OUT / "logs" / "pytest_regression_dataset_v1.log"
     log.parent.mkdir(parents=True, exist_ok=True)

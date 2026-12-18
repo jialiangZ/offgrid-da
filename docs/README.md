@@ -10,6 +10,7 @@
 | 想知道… | 看这里 |
 |---|---|
 | **某天/某个实验做了什么、状态如何、证据在哪** | `experiment_logs/README.md`（按日期倒序的唯一入口）|
+| **Dataset V1.0.1 修订、复核与 HDD 迁移**（缓存隔离、浮标解码修复、负延迟/插值边界复核、迁移账本、布局实测与保留决定） | [修订与存储迁移复核报告](experiment_logs/2026-12-18_dataset_v1_修订与存储迁移复核报告.md)（小表 `experiment_logs/dataset_v1_tables/v1.0.1/`；清单 `outputs/dataset_v1/freeze/v1.0.1/dataset_v1_0_1.json`） |
 | **Dataset V1 怎么用**（三层 raw → canonical → derived、记录模式、窗口/到报/去重约定、`OffgridDataset` 与 collate、旧 H6 兼容视图、C0+ 参考适配器、统计与限制） | [DATASET_V1.md](DATASET_V1.md) → 冻结报告 `experiment_logs/2026-12-18_dataset_v1_数据整理与冻结报告.md`（小表 `experiment_logs/dataset_v1_tables/`；服务器产物 `outputs/dataset_v1/`，清单 `freeze/v1.0/dataset_v1.json`） |
 | H6 新增观测选择：A–B 首轮与 B2 补充筛选；Phase C0 双源接入工程验证；Phase C0+ 补充审计（邻居选型、缺档/时间窗、海陆掩码、Meta/Wind 冒烟）与 C1 预注册 | [OBSERVATION_SELECTION_PLAN.md](OBSERVATION_SELECTION_PLAN.md)（研究端计划，e888f20 → B2 @ e2ef36b → C0 @ 2b027a6 → C0+ @ c8f69b1）→ 首轮 `experiment_logs/2026-12-16_obs_selection_h6_PhaseAB_审计与筛选报告.md`、B2 `…_B2_复核报告.md`、C0 `…_C0_工程验证报告.md`（含勘误）、C0+ `…_C0+_补充审计报告.md`、C1 预注册 `…_PhaseC1_预注册协议.md`（小表 `obs_selection_h6_tables/`、`…_b2_tables/`、`…_c0_tables/`、`…_c0plus_tables/`） |
 | 时间窗口 / 历史 METAR（M1/L6/H6）的正式结果与下一步 | `experiment_logs/2026-12-16_obs_time_pilot_PhaseD-METAR_结果报告.md`（预注册 `2026-12-13_obs_time_pilot_M1L6H6_预注册协议.md`） |

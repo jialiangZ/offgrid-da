@@ -52,8 +52,8 @@ def verify_switch() -> dict:
     try:
         from offgrid_da.obs_time import metar_timeline as mt
         p = mt.partition_path(pd.Timestamp("2021-01-15T00")); hist["metar_partition"] = {"path": str(p), "exists": p.exists(), "device": S.device_of(p).get("source")}
-        from offgrid_da.obs_time_lib import CACHE_DIR as H6
-        h6 = H6 / "20210115T00.pt"; hist["h6_cache"] = {"path": str(h6), "exists": h6.exists(), "device": S.device_of(h6).get("source")}
+        h6 = ROOT / "outputs/obs_time_pilot/metar_cache/befdbf8672f8fc87c071010a37ec5487253540744bd85b7ca530a8140cb612f8/20210115T00.pt"
+        hist["h6_cache"] = {"path": str(h6), "exists": h6.exists(), "device": S.device_of(h6).get("source")}
     except Exception as e:  # noqa: BLE001
         hist["metar_partition_error"] = str(e)[:200]
     out["historical_entry_points"] = hist

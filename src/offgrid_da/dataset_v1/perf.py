@@ -241,3 +241,59 @@ def measure_layout(name: str, cycles, repeats: int = 3, workers=(1, 4), out_dir:
     res["io_per_sample"] = io_bytes_per_sample(cycles)
     atomic_json(out_dir / f"{name}.json", res)
     return res
+
+
+# ---------------------------------------------------------------------------------------------- retention decision (plan §P4.4)
+def compare_layouts(baseline: str = "A_original_nvme", all_hdd: str = "B_all_hdd", candidates: dict | None = None, out_dir: Path | None = None) -> dict:
+    """Apply the pre-registered retention rule.  ``candidates`` = {item: layout_name} where the layout is all-HDD plus that single item on NVMe.
+    Rule: keep an item on NVMe only if (1) its cold read time ranks among the top I/O components in the all-HDD layout, (2) in the
+    repeated 4-worker runs ≥ 2/3 of the repeats improve in the same direction (throughput ↑ or end-to-end P95 ↓), and (3) the median
+    4-worker throughput improves by ≥ 10 % or the end-to-end P95 drops by ≥ 15 % versus all-HDD.  Ties → smaller footprint.
+    No candidate measured / unstable → nothing is kept on NVMe."""
+    out_dir = out_dir or AUDIT / "storage_perf"
+    base = read_json(out_dir / f"{baseline}.json"); hdd = read_json(out_dir / f"{all_hdd}.json")
+    hdf = pd.read_csv(out_dir / f"{all_hdd}_dataloader.csv")
+    rows = []; kept = []
+    comp_cols = ("background_s", "era5_s", "metar_view_load_s", "aircraft_view_load_s", "drifter_view_load_s")
+    def _comp(L, cold):
+        c = L["components"]; return c.get("True") or c.get("true") if cold else (c.get("False") or c.get("false"))
+    cold_comp = _comp(hdd, True); rank = sorted(comp_cols, key=lambda k: -cold_comp[k]["p50"])
+    for item, layout in (candidates or {}).items():
+        p = out_dir / f"{layout}.json"
+        if not p.exists():
+            rows.append({"item": item, "layout": layout, "status": "not measured"}); continue
+        L = read_json(p); Ldf = pd.read_csv(out_dir / f"{layout}_dataloader.csv")
+        col = {"metar_view": "metar_view_load_s", "aircraft_view": "aircraft_view_load_s", "drifter_view": "drifter_view_load_s"}.get(item)
+        g_h = hdf[(hdf.workers == 4) & hdf.cold]; g_l = Ldf[(Ldf.workers == 4) & Ldf.cold]
+        thr_h, thr_l = g_h.samples_per_s.median(), g_l.samples_per_s.median(); p95_h, p95_l = g_h.p95_s.median(), g_l.p95_s.median()
+        same_dir = int(((g_l.samples_per_s.values[:, None] > g_h.samples_per_s.values[None, :]).sum() + (g_l.p95_s.values[:, None] < g_h.p95_s.values[None, :]).sum()) > 0)
+        repeats_improved = int(sum(1 for a, b in zip(g_l.samples_per_s.sort_index().values, g_h.samples_per_s.sort_index().values) if a > b))
+        repeats_p95_improved = int(sum(1 for a, b in zip(g_l.p95_s.sort_index().values, g_h.p95_s.sort_index().values) if a < b))
+        n_rep = min(len(g_l), len(g_h))
+        cond1 = (col in rank[:2]) if col else False
+        cond2 = repeats_improved >= np.ceil(2 * n_rep / 3) or repeats_p95_improved >= np.ceil(2 * n_rep / 3)
+        cond3 = (thr_l >= 1.10 * thr_h) or (p95_l <= 0.85 * p95_h)
+        row = {"item": item, "layout": layout, "read_time_rank_all_hdd": (rank.index(col) + 1) if col else None, "read_time_p50_cold_all_hdd_s": cold_comp[col]["p50"] if col else None,
+               "read_time_p50_cold_candidate_s": _comp(L, True)[col]["p50"] if col else None,
+               "throughput_4w_cold_median_all_hdd": thr_h, "throughput_4w_cold_median_candidate": thr_l, "throughput_ratio": thr_l / thr_h,
+               "p95_4w_cold_median_all_hdd_s": p95_h, "p95_4w_cold_median_candidate_s": p95_l, "p95_ratio": p95_l / p95_h,
+               "repeats_improved_throughput": repeats_improved, "repeats_improved_p95": repeats_p95_improved, "repeats": n_rep,
+               "cond1_top_read_time": bool(cond1), "cond2_two_thirds_same_direction": bool(cond2), "cond3_10pct_or_15pct": bool(cond3), "keep_on_nvme": bool(cond1 and cond2 and cond3)}
+        rows.append(row)
+        if row["keep_on_nvme"]:
+            kept.append(item)
+    table = pd.DataFrame(rows); table.to_csv(out_dir / "retention_candidates.csv", index=False)
+    # component decomposition across layouts for the report
+    summ = {}
+    for name in [baseline, all_hdd] + list((candidates or {}).values()):
+        p = out_dir / f"{name}.json"
+        if p.exists():
+            L = read_json(p); d = pd.read_csv(out_dir / f"{name}_dataloader.csv")
+            summ[name] = {"device": L["device"], "components_cold": {k: round(v["p50"], 4) for k, v in _comp(L, True).items()}, "components_hot": {k: round(v["p50"], 4) for k, v in _comp(L, False).items()},
+                          "dataloader": {f"w{w}_{'cold' if c else 'hot'}": {"samples_per_s_median": round(float(g.samples_per_s.median()), 3), "p95_s_median": round(float(g.p95_s.median()), 3), "repeats": int(len(g))}
+                                         for (w, c), g in d.groupby(["workers", "cold"])}, "max_rss_MiB": float(d.max_rss_MiB.max())}
+    decision = {"generated": timestamp(), "git_head": git_head(), "rule": "all-HDD default; keep only items with top read time in all-HDD, ≥2/3 repeats same direction, 4-worker throughput median +≥10 % or end-to-end P95 −≥15 %; ties → smaller footprint; unmeasured/unstable → not kept",
+                "baseline": baseline, "all_hdd": all_hdd, "candidates": rows, "kept_on_nvme": kept, "all_hdd": not kept, "layouts": summ,
+                "note": "cold = posix_fadvise(DONTNEED) on the sample files before each pass (approximate cold read; the shared page cache is never emptied); v1.0 4-worker ≈ 9.4 samples/s is a reference only (different sample list / includes no held-out)"}
+    atomic_json(out_dir / "retention_decision.json", decision)
+    return decision

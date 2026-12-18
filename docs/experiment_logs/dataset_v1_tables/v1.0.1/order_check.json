@@ -1,0 +1,36 @@
+{
+  "generated": "2026-12-18T21:34:55",
+  "git_head": "9cf4a0188ac9e0e810dc90b895920b0bc4f5fa2a",
+  "sample_hashes_a": [
+    "b045f477d520f45ade72c09f59eff9b0f9e13a446bcee4ddd0a9f3a631b266a8",
+    "2073f99ff636c2bb74f327cffba608ec5a8757c108fc2e5281ca8c58fadb24b9",
+    "faf324154411aac9a90c3d4a0d869704868dbb2a67e1e2a1e6b1e50b01703c43",
+    "2446ef1dffa039458beaaa3fd5913fe0cc2078f067af79f25257cc637e737e21",
+    "4f9bf66a5830c965fc4acc97e6a58d732555c9ab79c73e5b6fa2f053814f0634",
+    "246d6eb62794daf02932acf1334f8286f81af46e748bf85a54c29adf518d2a5d",
+    "5d850ee5143742391ed01ef728d71c05f8f815b25ac8aa8f38f0c17af7ee5b51",
+    "3420fd0d8ffc7f8fd5c2663b87a9158b47532d798e9daa9c3bee87223a37c130",
+    "a33627f9c9570cd78ed817a098ee8c229c1d1811b03c0704d467ff8232c9a7ba",
+    "cf2a228f954ef3606ccf3ea57dd2db1fb44e18fca6d6030085488eb3a19ce9e3",
+    "0e33aa474e0028bdfaf3464cea479e702b632a567d071e571be03ef10af16950",
+    "b14184b49672ca43902dd301550028e523682356dc8cfe1ac3f3723175ead363"
+  ],
+  "reverse_order_equal": true,
+  "random_order_repeat_equal": true,
+  "batch_repeat_equal": true,
+  "batch_order_changes_hash_expected": true,
+  "sample_ids": [
+    "v1:20210101T00",
+    "v1:20210101T06",
+    "v1:20210101T12",
+    "v1:20210101T18",
+    "v1:20210102T00",
+    "v1:20210102T06",
+    "v1:20210102T12",
+    "v1:20210102T18",
+    "v1:20210103T00",
+    "v1:20210103T06",
+    "v1:20210103T12",
+    "v1:20210103T18"
+  ]
+}

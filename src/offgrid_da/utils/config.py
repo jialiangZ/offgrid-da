@@ -35,10 +35,13 @@ def load_config(path: str | Path | None = None, overrides: dict[str, Any] | None
         cfg = yaml.safe_load(f)
     if overrides:
         cfg = deep_update(cfg, overrides)
-    # Resolve cache dir relative to the project root
+    # Resolve cache dir relative to the project root.  The parent directory chain is resolved but the final component is kept as
+    # written: the historical dataset signatures (LazyArchesDataset, …) pin this string, and after the v1.0.1 storage migration
+    # ``outputs/<cache>`` entries are symbolic links onto the HDD — resolving them would silently change every signature.
     cache_dir = Path(cfg["data"]["cache_dir"])
     if not cache_dir.is_absolute():
-        cfg["data"]["cache_dir"] = str((PROJECT_ROOT / cache_dir).resolve())
+        p = PROJECT_ROOT / cache_dir
+        cfg["data"]["cache_dir"] = str(p.parent.resolve() / p.name)
     return cfg
 
 

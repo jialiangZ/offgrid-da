@@ -1,0 +1,20 @@
+{
+  "generated": "2026-12-18T22:14:52",
+  "git_head": "9cf4a0188ac9e0e810dc90b895920b0bc4f5fa2a",
+  "cycles": 7304,
+  "cycles_expected": 7304,
+  "cycles_with_flags": 16,
+  "flag_counts": {
+    "metar_empty_source_gaps": 16
+  },
+  "metar_missing": 0,
+  "aircraft_status": {
+    "ok": 7113,
+    "archive_missing": 157,
+    "partial_archive": 34
+  },
+  "drifter_status": {
+    "ok": 7304
+  },
+  "elapsed_seconds": 24.2
+}

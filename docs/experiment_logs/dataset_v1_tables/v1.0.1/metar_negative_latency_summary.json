@@ -1,0 +1,158 @@
+{
+  "generated": "2026-12-18T21:43:32",
+  "git_head": "9cf4a0188ac9e0e810dc90b895920b0bc4f5fa2a",
+  "cycles": 7304,
+  "records": 882564981,
+  "context_records": 710128883,
+  "negative_context_records": 13664951,
+  "negative_fraction_context": 0.019242916781910417,
+  "tokens_lost_if_latency_ge_0_required": {
+    "context_tokens_total": 127560070,
+    "context_tokens_with_a_negative_record": 4201464,
+    "fraction": 0.03293714090937705
+  },
+  "by_year": {
+    "2018": {
+      "negative": 3001924,
+      "negative_context": 2432285,
+      "negative_fraction": 0.017169845614866532,
+      "tokens_with_negative_record": 745598,
+      "lt_m15": 75748,
+      "lt_m60": 8,
+      "cross_day": 77265,
+      "obs_minute_00": 2217543,
+      "recv_before_nominal_hour": 2219128,
+      "lat_min": -85.0
+    },
+    "2019": {
+      "negative": 3390106,
+      "negative_context": 2741829,
+      "negative_fraction": 0.018914543900410745,
+      "tokens_with_negative_record": 818628,
+      "lt_m15": 79348,
+      "lt_m60": 2,
+      "cross_day": 89472,
+      "obs_minute_00": 2401471,
+      "recv_before_nominal_hour": 2403855,
+      "lat_min": -65.0
+    },
+    "2020": {
+      "negative": 3547205,
+      "negative_context": 2874770,
+      "negative_fraction": 0.020091483739339226,
+      "tokens_with_negative_record": 871723,
+      "lt_m15": 34652,
+      "lt_m60": 17,
+      "cross_day": 91909,
+      "obs_minute_00": 2447851,
+      "recv_before_nominal_hour": 2452654,
+      "lat_min": -85.0
+    },
+    "2021": {
+      "negative": 3403110,
+      "negative_context": 2749105,
+      "negative_fraction": 0.01954892239596806,
+      "tokens_with_negative_record": 873970,
+      "lt_m15": 38465,
+      "lt_m60": 116,
+      "cross_day": 88416,
+      "obs_minute_00": 2387194,
+      "recv_before_nominal_hour": 2388898,
+      "lat_min": -92.0
+    },
+    "2022": {
+      "negative": 3512977,
+      "negative_context": 2866962,
+      "negative_fraction": 0.020507757636036367,
+      "tokens_with_negative_record": 891545,
+      "lt_m15": 26503,
+      "lt_m60": 82,
+      "cross_day": 98082,
+      "obs_minute_00": 2634468,
+      "recv_before_nominal_hour": 2636325,
+      "lat_min": -98.0
+    }
+  },
+  "buckets_negative_records": {
+    "< -60": 744,
+    "-60..-30": 86706,
+    "-30..-15": 188593,
+    "-15..-5": 5099726,
+    "-5..0": 11479553
+  },
+  "cross_day_fraction": 0.026409700152865666,
+  "obs_minute_top": {
+    "0": 12088527,
+    "55": 3968843,
+    "50": 276976,
+    "35": 117517,
+    "45": 86554,
+    "30": 80463
+  },
+  "top_stations": [
+    {
+      "station": "SBBV",
+      "year": 2020,
+      "negative_records": 34520
+    },
+    {
+      "station": "SBFZ",
+      "year": 2020,
+      "negative_records": 34240
+    },
+    {
+      "station": "SBSL",
+      "year": 2020,
+      "negative_records": 34192
+    },
+    {
+      "station": "SBRF",
+      "year": 2020,
+      "negative_records": 34108
+    },
+    {
+      "station": "SBEG",
+      "year": 2020,
+      "negative_records": 33681
+    },
+    {
+      "station": "SBPV",
+      "year": 2020,
+      "negative_records": 33606
+    },
+    {
+      "station": "SBSV",
+      "year": 2020,
+      "negative_records": 33490
+    },
+    {
+      "station": "SBFZ",
+      "year": 2021,
+      "negative_records": 33364
+    },
+    {
+      "station": "SBBV",
+      "year": 2021,
+      "negative_records": 33336
+    },
+    {
+      "station": "SBMO",
+      "year": 2021,
+      "negative_records": 33242
+    },
+    {
+      "station": "SBBV",
+      "year": 2019,
+      "negative_records": 33231
+    },
+    {
+      "station": "SBMO",
+      "year": 2020,
+      "negative_records": 33095
+    }
+  ],
+  "stations_with_negative_records": 2648,
+  "stations_mostly_negative(>50% of their yearly records)": null,
+  "elapsed_seconds": 209.9,
+  "interpretation": "negative receipt latency = timeReceived earlier than timeObs in the WB2/MADIS partitions; it never violates the window rule (received ≤ t+30 min holds a fortiori) and is not leakage by itself; small negatives (≥ −15 min) match nominal-time coding (observation coded at the full hour, transmitted before it), large ones are timestamp/clock problems of the source; timestamps are left unchanged"
+}

@@ -1,0 +1,314 @@
+{
+  "generated": "2026-12-18T21:02:13",
+  "git_head": "9cf4a0188ac9e0e810dc90b895920b0bc4f5fa2a",
+  "items": [
+    {
+      "item": "dataset_v1",
+      "logical_path": "/home/user/ssd/jialiang/Projects/offgrid-da/outputs/dataset_v1",
+      "is_symlink": true,
+      "real_path": "/home/user/hdd/jialiang/offgrid-da/data/dataset_v1/dataset_v1",
+      "device_source": "/dev/sda",
+      "hdd_target": "/home/user/hdd/jialiang/offgrid-da/data/dataset_v1/dataset_v1"
+    },
+    {
+      "item": "cache",
+      "logical_path": "/home/user/ssd/jialiang/Projects/offgrid-da/outputs/cache",
+      "is_symlink": true,
+      "real_path": "/home/user/hdd/jialiang/offgrid-da/data/outputs_cold/cache",
+      "device_source": "/dev/sda",
+      "hdd_target": "/home/user/hdd/jialiang/offgrid-da/data/outputs_cold/cache"
+    },
+    {
+      "item": "obs_time_pilot/metar_cache",
+      "logical_path": "/home/user/ssd/jialiang/Projects/offgrid-da/outputs/obs_time_pilot/metar_cache",
+      "is_symlink": true,
+      "real_path": "/home/user/hdd/jialiang/offgrid-da/data/outputs_cold/obs_time_pilot/metar_cache",
+      "device_source": "/dev/sda",
+      "hdd_target": "/home/user/hdd/jialiang/offgrid-da/data/outputs_cold/obs_time_pilot/metar_cache"
+    },
+    {
+      "item": "obs_time_pilot/samples",
+      "logical_path": "/home/user/ssd/jialiang/Projects/offgrid-da/outputs/obs_time_pilot/samples",
+      "is_symlink": true,
+      "real_path": "/home/user/hdd/jialiang/offgrid-da/data/outputs_cold/obs_time_pilot/samples",
+      "device_source": "/dev/sda",
+      "hdd_target": "/home/user/hdd/jialiang/offgrid-da/data/outputs_cold/obs_time_pilot/samples"
+    },
+    {
+      "item": "obs_time_pilot/radiosonde",
+      "logical_path": "/home/user/ssd/jialiang/Projects/offgrid-da/outputs/obs_time_pilot/radiosonde",
+      "is_symlink": true,
+      "real_path": "/home/user/hdd/jialiang/offgrid-da/data/outputs_cold/obs_time_pilot/radiosonde",
+      "device_source": "/dev/sda",
+      "hdd_target": "/home/user/hdd/jialiang/offgrid-da/data/outputs_cold/obs_time_pilot/radiosonde"
+    },
+    {
+      "item": "obs_time_pilot/metar_fetch",
+      "logical_path": "/home/user/ssd/jialiang/Projects/offgrid-da/outputs/obs_time_pilot/metar_fetch",
+      "is_symlink": true,
+      "real_path": "/home/user/hdd/jialiang/offgrid-da/data/outputs_cold/obs_time_pilot/metar_fetch",
+      "device_source": "/dev/sda",
+      "hdd_target": "/home/user/hdd/jialiang/offgrid-da/data/outputs_cold/obs_time_pilot/metar_fetch"
+    },
+    {
+      "item": "obs_time_pilot/metar_history",
+      "logical_path": "/home/user/ssd/jialiang/Projects/offgrid-da/outputs/obs_time_pilot/metar_history",
+      "is_symlink": true,
+      "real_path": "/home/user/hdd/jialiang/offgrid-da/data/outputs_cold/obs_time_pilot/metar_history",
+      "device_source": "/dev/sda",
+      "hdd_target": "/home/user/hdd/jialiang/offgrid-da/data/outputs_cold/obs_time_pilot/metar_history"
+    },
+    {
+      "item": "metar_multivar_cache",
+      "logical_path": "/home/user/ssd/jialiang/Projects/offgrid-da/outputs/metar_multivar_cache",
+      "is_symlink": true,
+      "real_path": "/home/user/hdd/jialiang/offgrid-da/data/outputs_cold/metar_multivar_cache",
+      "device_source": "/dev/sda",
+      "hdd_target": "/home/user/hdd/jialiang/offgrid-da/data/outputs_cold/metar_multivar_cache"
+    },
+    {
+      "item": "da_sample_cache",
+      "logical_path": "/home/user/ssd/jialiang/Projects/offgrid-da/outputs/da_sample_cache",
+      "is_symlink": true,
+      "real_path": "/home/user/hdd/jialiang/offgrid-da/data/outputs_cold/da_sample_cache",
+      "device_source": "/dev/sda",
+      "hdd_target": "/home/user/hdd/jialiang/offgrid-da/data/outputs_cold/da_sample_cache"
+    },
+    {
+      "item": "obs_selection_h6/raw",
+      "logical_path": "/home/user/ssd/jialiang/Projects/offgrid-da/outputs/obs_selection_h6/raw",
+      "is_symlink": true,
+      "real_path": "/home/user/hdd/jialiang/offgrid-da/data/outputs_cold/obs_selection_h6/raw",
+      "device_source": "/dev/sda",
+      "hdd_target": "/home/user/hdd/jialiang/offgrid-da/data/outputs_cold/obs_selection_h6/raw"
+    },
+    {
+      "item": "obs_selection_h6/b2/raw",
+      "logical_path": "/home/user/ssd/jialiang/Projects/offgrid-da/outputs/obs_selection_h6/b2/raw",
+      "is_symlink": true,
+      "real_path": "/home/user/hdd/jialiang/offgrid-da/data/outputs_cold/obs_selection_h6/b2/raw",
+      "device_source": "/dev/sda",
+      "hdd_target": "/home/user/hdd/jialiang/offgrid-da/data/outputs_cold/obs_selection_h6/b2/raw"
+    },
+    {
+      "item": "obs_selection_h6/b2/decoded",
+      "logical_path": "/home/user/ssd/jialiang/Projects/offgrid-da/outputs/obs_selection_h6/b2/decoded",
+      "is_symlink": true,
+      "real_path": "/home/user/hdd/jialiang/offgrid-da/data/outputs_cold/obs_selection_h6/b2/decoded",
+      "device_source": "/dev/sda",
+      "hdd_target": "/home/user/hdd/jialiang/offgrid-da/data/outputs_cold/obs_selection_h6/b2/decoded"
+    },
+    {
+      "item": "obs_selection_h6/decoded",
+      "logical_path": "/home/user/ssd/jialiang/Projects/offgrid-da/outputs/obs_selection_h6/decoded",
+      "is_symlink": true,
+      "real_path": "/home/user/hdd/jialiang/offgrid-da/data/outputs_cold/obs_selection_h6/decoded",
+      "device_source": "/dev/sda",
+      "hdd_target": "/home/user/hdd/jialiang/offgrid-da/data/outputs_cold/obs_selection_h6/decoded"
+    },
+    {
+      "item": "obs_selection_h6/decoded_proxy",
+      "logical_path": "/home/user/ssd/jialiang/Projects/offgrid-da/outputs/obs_selection_h6/decoded_proxy",
+      "is_symlink": true,
+      "real_path": "/home/user/hdd/jialiang/offgrid-da/data/outputs_cold/obs_selection_h6/decoded_proxy",
+      "device_source": "/dev/sda",
+      "hdd_target": "/home/user/hdd/jialiang/offgrid-da/data/outputs_cold/obs_selection_h6/decoded_proxy"
+    },
+    {
+      "item": "obs_selection_h6/decoded_s3q",
+      "logical_path": "/home/user/ssd/jialiang/Projects/offgrid-da/outputs/obs_selection_h6/decoded_s3q",
+      "is_symlink": true,
+      "real_path": "/home/user/hdd/jialiang/offgrid-da/data/outputs_cold/obs_selection_h6/decoded_s3q",
+      "device_source": "/dev/sda",
+      "hdd_target": "/home/user/hdd/jialiang/offgrid-da/data/outputs_cold/obs_selection_h6/decoded_s3q"
+    },
+    {
+      "item": "obs_selection_h6/c0/cache",
+      "logical_path": "/home/user/ssd/jialiang/Projects/offgrid-da/outputs/obs_selection_h6/c0/cache",
+      "is_symlink": true,
+      "real_path": "/home/user/hdd/jialiang/offgrid-da/data/outputs_cold/obs_selection_h6/c0/cache",
+      "device_source": "/dev/sda",
+      "hdd_target": "/home/user/hdd/jialiang/offgrid-da/data/outputs_cold/obs_selection_h6/c0/cache"
+    },
+    {
+      "item": "obs_selection_h6/c0plus/raw",
+      "logical_path": "/home/user/ssd/jialiang/Projects/offgrid-da/outputs/obs_selection_h6/c0plus/raw",
+      "is_symlink": true,
+      "real_path": "/home/user/hdd/jialiang/offgrid-da/data/outputs_cold/obs_selection_h6/c0plus/raw",
+      "device_source": "/dev/sda",
+      "hdd_target": "/home/user/hdd/jialiang/offgrid-da/data/outputs_cold/obs_selection_h6/c0plus/raw"
+    },
+    {
+      "item": "obs_selection_h6/c0plus/decoded",
+      "logical_path": "/home/user/ssd/jialiang/Projects/offgrid-da/outputs/obs_selection_h6/c0plus/decoded",
+      "is_symlink": true,
+      "real_path": "/home/user/hdd/jialiang/offgrid-da/data/outputs_cold/obs_selection_h6/c0plus/decoded",
+      "device_source": "/dev/sda",
+      "hdd_target": "/home/user/hdd/jialiang/offgrid-da/data/outputs_cold/obs_selection_h6/c0plus/decoded"
+    },
+    {
+      "item": "obs_selection_h6/c0plus/mask",
+      "logical_path": "/home/user/ssd/jialiang/Projects/offgrid-da/outputs/obs_selection_h6/c0plus/mask",
+      "is_symlink": true,
+      "real_path": "/home/user/hdd/jialiang/offgrid-da/data/outputs_cold/obs_selection_h6/c0plus/mask",
+      "device_source": "/dev/sda",
+      "hdd_target": "/home/user/hdd/jialiang/offgrid-da/data/outputs_cold/obs_selection_h6/c0plus/mask"
+    }
+  ],
+  "checks": {
+    "dataset_v1": {
+      "link_ok": true,
+      "device": "/dev/sda",
+      "on_hdd": true,
+      "exists": true
+    },
+    "cache": {
+      "link_ok": true,
+      "device": "/dev/sda",
+      "on_hdd": true,
+      "exists": true
+    },
+    "obs_time_pilot/metar_cache": {
+      "link_ok": true,
+      "device": "/dev/sda",
+      "on_hdd": true,
+      "exists": true
+    },
+    "obs_time_pilot/samples": {
+      "link_ok": true,
+      "device": "/dev/sda",
+      "on_hdd": true,
+      "exists": true
+    },
+    "obs_time_pilot/radiosonde": {
+      "link_ok": true,
+      "device": "/dev/sda",
+      "on_hdd": true,
+      "exists": true
+    },
+    "obs_time_pilot/metar_fetch": {
+      "link_ok": true,
+      "device": "/dev/sda",
+      "on_hdd": true,
+      "exists": true
+    },
+    "obs_time_pilot/metar_history": {
+      "link_ok": true,
+      "device": "/dev/sda",
+      "on_hdd": true,
+      "exists": true
+    },
+    "metar_multivar_cache": {
+      "link_ok": true,
+      "device": "/dev/sda",
+      "on_hdd": true,
+      "exists": true
+    },
+    "da_sample_cache": {
+      "link_ok": true,
+      "device": "/dev/sda",
+      "on_hdd": true,
+      "exists": true
+    },
+    "obs_selection_h6/raw": {
+      "link_ok": true,
+      "device": "/dev/sda",
+      "on_hdd": true,
+      "exists": true
+    },
+    "obs_selection_h6/b2/raw": {
+      "link_ok": true,
+      "device": "/dev/sda",
+      "on_hdd": true,
+      "exists": true
+    },
+    "obs_selection_h6/b2/decoded": {
+      "link_ok": true,
+      "device": "/dev/sda",
+      "on_hdd": true,
+      "exists": true
+    },
+    "obs_selection_h6/decoded": {
+      "link_ok": true,
+      "device": "/dev/sda",
+      "on_hdd": true,
+      "exists": true
+    },
+    "obs_selection_h6/decoded_proxy": {
+      "link_ok": true,
+      "device": "/dev/sda",
+      "on_hdd": true,
+      "exists": true
+    },
+    "obs_selection_h6/decoded_s3q": {
+      "link_ok": true,
+      "device": "/dev/sda",
+      "on_hdd": true,
+      "exists": true
+    },
+    "obs_selection_h6/c0/cache": {
+      "link_ok": true,
+      "device": "/dev/sda",
+      "on_hdd": true,
+      "exists": true
+    },
+    "obs_selection_h6/c0plus/raw": {
+      "link_ok": true,
+      "device": "/dev/sda",
+      "on_hdd": true,
+      "exists": true
+    },
+    "obs_selection_h6/c0plus/decoded": {
+      "link_ok": true,
+      "device": "/dev/sda",
+      "on_hdd": true,
+      "exists": true
+    },
+    "obs_selection_h6/c0plus/mask": {
+      "link_ok": true,
+      "device": "/dev/sda",
+      "on_hdd": true,
+      "exists": true
+    }
+  },
+  "guard": {
+    "root": "/home/user/ssd/jialiang/Projects/offgrid-da/outputs/dataset_v1",
+    "resolved": "/home/user/hdd/jialiang/offgrid-da/data/dataset_v1/dataset_v1",
+    "exists": true,
+    "st_dev": 2048,
+    "mount": "/home/user/hdd",
+    "source": "/dev/sda",
+    "fstype": "ext4",
+    "marker": {
+      "root": "/home/user/hdd/jialiang/offgrid-da/data/dataset_v1/dataset_v1",
+      "resolved": "/home/user/hdd/jialiang/offgrid-da/data/dataset_v1/dataset_v1",
+      "st_dev": 2048,
+      "source": "/dev/sda",
+      "mount": "/home/user/hdd",
+      "written": "2026-12-18T16:53:10",
+      "git_head": "9cf4a0188ac9e0e810dc90b895920b0bc4f5fa2a"
+    }
+  },
+  "dataset_read": {
+    "sample_id": "v1:20210101T00",
+    "n": {
+      "metar": 17248,
+      "aircraft": 87521,
+      "drifter": 10586
+    },
+    "background_finite": true
+  },
+  "historical_entry_points": {
+    "metar_partition": {
+      "path": "/home/user/ssd/jialiang/Projects/offgrid-da/outputs/cache/08270bf4176d6352f075cc22f079633881d827eb",
+      "exists": true,
+      "device": "/dev/sda"
+    },
+    "h6_cache": {
+      "path": "/home/user/ssd/jialiang/Projects/offgrid-da/outputs/obs_time_pilot/metar_cache/befdbf8672f8fc87c071010a37ec5487253540744bd85b7ca530a8140cb612f8/20210115T00.pt",
+      "exists": true,
+      "device": "/dev/sda"
+    }
+  },
+  "ok": true
+}

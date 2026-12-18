@@ -41,9 +41,11 @@ def _latency_cycle(valid) -> dict:
     lat = (z["recv_s"] - z["obs_s"]) / 60.0; neg = lat < 0; ctx = (z["role"] == 0) & (z["alias_excluded"] == 0)
     out = {"valid": valid.isoformat(), "year": valid.year, "records": int(len(lat)), "context_records": int(ctx.sum()), "negative": int(neg.sum()), "negative_context": int((neg & ctx).sum()),
            "tokens_context": int(len({(int(s), int(q)) for s, q in zip(z["station_idx"][ctx], z["variable"][ctx])})), "neg_lt_m15": int((lat < -15).sum()), "neg_lt_m60": int((lat < -60).sum()),
-           "neg_cross_day": int((neg & (obs.date != rec.date)).sum()), "neg_obs_minute_00": int((neg & (z["obs_s"] % 3600 < 60)).sum()), "neg_recv_before_nominal_hour": int((neg & (rec.dt.floor("h") < obs.dt.floor("h"))).sum())}
+           "tokens_context_with_negative_record": int(len({(int(s), int(q)) for s, q, n in zip(z["station_idx"][ctx], z["variable"][ctx], neg[ctx]) if n})),
+           "neg_cross_day": int((neg & (obs.date != rec.date)).sum()), "neg_obs_minute_00": int((neg & (z["obs_s"] % 3600 < 60)).sum()), "neg_recv_before_nominal_hour": int((neg & (rec.floor("h") < obs.floor("h"))).sum())}
     if neg.any():
-        out["neg_stations"] = [(int(s), int(v)) for s, v in zip(*np.unique(z["station_idx"][neg], return_counts=True))]
+        names = np.asarray(z["station_id"])[z["station_idx"]]
+        out["neg_stations"] = [(str(nm), int(v)) for nm, v in zip(*np.unique(names[neg], return_counts=True))]
         out["neg_lat_min"] = float(lat[neg].min()); out["neg_obs_s"] = z["obs_s"][neg].tolist(); out["neg_recv_s"] = z["recv_s"][neg].tolist(); out["neg_var"] = z["variable"][neg].tolist(); out["neg_ctx"] = ctx[neg].tolist()
     return out
 
@@ -64,20 +66,22 @@ def metar_latency_audit(workers: int = 24) -> dict:
                 detail.append((r["year"], EPOCH + pd.Timedelta(seconds=int(o)), EPOCH + pd.Timedelta(seconds=int(rc)), int(vv), bool(cc)))
             r["neg_lat_min"] = lat; rows.append(r)
     df = pd.DataFrame(rows).sort_values("valid"); df.to_csv(AUDIT / "metar_negative_latency_by_cycle.csv", index=False)
-    det = pd.DataFrame(detail, columns=["year", "obs", "recv", "variable", "context"])
-    det["latency_min"] = (det.recv - det.obs).dt.total_seconds() / 60; det["obs_minute"] = det.obs.dt.minute; det["recv_minute"] = det.recv.dt.minute; det["cross_day"] = det.obs.dt.date != det.recv.dt.date
+    det = pd.DataFrame({"year": np.array([d[0] for d in detail], dtype=int), "obs": pd.to_datetime(np.array([d[1] for d in detail], dtype="datetime64[ns]")),
+                        "recv": pd.to_datetime(np.array([d[2] for d in detail], dtype="datetime64[ns]")), "variable": np.array([d[3] for d in detail], dtype=int), "context": np.array([d[4] for d in detail], dtype=bool)})
+    det["latency_min"] = (det["recv"] - det["obs"]).dt.total_seconds() / 60; det["obs_minute"] = det["obs"].dt.minute; det["recv_minute"] = det["recv"].dt.minute; det["cross_day"] = det["obs"].dt.date != det["recv"].dt.date
     det["bucket"] = pd.cut(det.latency_min, [-1e9, -60, -30, -15, -5, 0], labels=["< -60", "-60..-30", "-30..-15", "-15..-5", "-5..0"])
     by_year = det.groupby(["year", "bucket"], observed=True).size().unstack(fill_value=0); by_year.to_csv(AUDIT / "metar_negative_latency_year_bucket.csv")
     obs_min = det.groupby("obs_minute").size().sort_values(ascending=False); obs_min.to_csv(AUDIT / "metar_negative_latency_obs_minute.csv")
-    stations = pd.DataFrame([(y, s, n) for (y, s), n in station_year.items()], columns=["year", "station_idx", "negative_records"])
-    names = None
-    z0 = np.load(metar_path(pd.Timestamp("2021-01-15T00")), allow_pickle=True); names = {i: str(v) for i, v in enumerate(z0["station_id"])}
-    stations["station"] = stations.station_idx.map(lambda i: names.get(int(i), "?")); stations.sort_values("negative_records", ascending=False).to_csv(AUDIT / "metar_negative_latency_stations.csv", index=False)
+    stations = pd.DataFrame([(y, s, n) for (y, s), n in station_year.items()], columns=["year", "station", "negative_records"])
+    stations.sort_values("negative_records", ascending=False).to_csv(AUDIT / "metar_negative_latency_stations.csv", index=False)
     tot = df.context_records.sum(); negc = df.negative_context.sum()
     # station-level consistency: stations whose negative records dominate their records → clock offset; isolated → report-level
     per_station = stations.groupby("station").negative_records.sum()
     summary = {"generated": timestamp(), "git_head": git_head(), "cycles": int(len(df)), "records": int(df.records.sum()), "context_records": int(tot), "negative_context_records": int(negc), "negative_fraction_context": float(negc / max(1, tot)),
-               "tokens_lost_if_latency_ge_0_required_fraction": float(sum(min(1, 1) for _ in ()) or 0.0), "by_year": {int(y): {"negative": int(g.negative.sum()), "negative_context": int(g.negative_context.sum()), "negative_fraction": float(g.negative_context.sum() / max(1, g.context_records.sum())),
+               "tokens_lost_if_latency_ge_0_required": {"context_tokens_total": int(df.tokens_context.sum()), "context_tokens_with_a_negative_record": int(df.tokens_context_with_negative_record.sum()),
+                                                          "fraction": float(df.tokens_context_with_negative_record.sum() / max(1, df.tokens_context.sum()))},
+               "by_year": {int(y): {"negative": int(g.negative.sum()), "negative_context": int(g.negative_context.sum()), "negative_fraction": float(g.negative_context.sum() / max(1, g.context_records.sum())),
+                                                              "tokens_with_negative_record": int(g.tokens_context_with_negative_record.sum()),
                                                                                                                     "lt_m15": int(g.neg_lt_m15.sum()), "lt_m60": int(g.neg_lt_m60.sum()), "cross_day": int(g.neg_cross_day.sum()), "obs_minute_00": int(g.neg_minute_00.sum()) if "neg_minute_00" in g else int(g.neg_obs_minute_00.sum()),
                                                                                                                     "recv_before_nominal_hour": int(g.neg_recv_before_nominal_hour.sum()), "lat_min": float(g.neg_lat_min.min())} for y, g in df.groupby("year")},
                "buckets_negative_records": {str(k): int(v) for k, v in det.bucket.value_counts().sort_index().items()}, "cross_day_fraction": float(det.cross_day.mean()), "obs_minute_top": {int(k): int(v) for k, v in obs_min.head(6).items()},
@@ -91,6 +95,10 @@ def metar_latency_audit(workers: int = 24) -> dict:
 
 
 # ---------------------------------------------------------------------------------------------- ACARS 1000–1050 hPa boundary
+def _interp_cycle_args(args):
+    return _interp_cycle(*args)
+
+
 def _interp_cycle(valid, static_path: str) -> dict:
     static = StaticFields(static_path); valid = pd.Timestamp(valid)
     p = view_path("aircraft", valid)
@@ -119,7 +127,7 @@ def interp_boundary_audit(stride: int = 4, workers: int = 16) -> dict:
     import multiprocessing as mp
     cycles = all_cycles()[::stride]; static_path = str(OUT / "static/static_1p5.npz"); t0 = time.time(); rows = []
     with mp.get_context("spawn").Pool(workers) as pool:
-        for r in pool.imap_unordered(_interp_cycle, [(c.isoformat(), static_path) for c in cycles], chunksize=4):
+        for r in pool.imap_unordered(_interp_cycle, [(c.isoformat(), static_path) for c in cycles], chunksize=4) if False else pool.imap_unordered(_interp_cycle_args, [(c.isoformat(), static_path) for c in cycles], chunksize=4):
             if r:
                 rows.append(r)
     df = pd.DataFrame(rows).sort_values("valid"); df.to_csv(AUDIT / "aircraft_interp_boundary_by_cycle.csv", index=False)
@@ -172,3 +180,10 @@ def provenance() -> dict:
         pass
     atomic_json(AUDIT / "provenance_v101.json", out)
     return out
+
+
+if __name__ == "__main__":
+    import json as _json
+    _out = {"latency": metar_latency_audit(), "interp": interp_boundary_audit()}
+    _out["provenance"] = provenance()
+    print(_json.dumps({k: (v if not isinstance(v, dict) else {kk: vv for kk, vv in list(v.items())[:4]}) for k, v in _out.items()}, indent=1, default=str)[:3000])

@@ -1,0 +1,84 @@
+{
+  "before": {
+    "rows": 18277,
+    "drifting_rows": 7054,
+    "identifiable_rows": 6308,
+    "identifiable_platforms": 489,
+    "masked_rows": 746,
+    "reports_per_identifiable_platform_per_hour": 2.1559546798366287,
+    "unique_positions_identifiable": 615,
+    "cells_1deg_identifiable": 368,
+    "lat_range": [
+      -42.64,
+      80.8
+    ],
+    "anonymous_content_key_collisions": 11,
+    "bulletins": {
+      "SNV": 4216,
+      "SMV": 1140,
+      "SIV": 1068,
+      "IOB": 324,
+      "SSV": 306
+    },
+    "with_T": 4929,
+    "with_MSLP": 4983
+  },
+  "after": {
+    "rows": 29211,
+    "drifting_rows": 18089,
+    "identifiable_rows": 17341,
+    "identifiable_platforms": 2390,
+    "masked_rows": 748,
+    "reports_per_identifiable_platform_per_hour": 1.212643209286605,
+    "unique_positions_identifiable": 8528,
+    "cells_1deg_identifiable": 2155,
+    "lat_range": [
+      -70.5988,
+      119.715
+    ],
+    "anonymous_content_key_collisions": 17,
+    "bulletins": {
+      "IOB": 15843,
+      "SNV": 1078,
+      "SMV": 349,
+      "SSV": 306,
+      "SIV": 296,
+      "IOW": 217
+    },
+    "with_T": 5394,
+    "with_MSLP": 10566,
+    "_ids": null
+  },
+  "identifiable_platform_overlap": {
+    "before": 489,
+    "after": 2390,
+    "intersection": 219,
+    "examples": [
+      "13010.0",
+      "14041.0",
+      "14047.0",
+      "15002.0",
+      "15008.0",
+      "23001.0",
+      "23003.0",
+      "23009.0",
+      "23012.0",
+      "23013.0"
+    ]
+  },
+  "after_unpositioned_with_id": {
+    "rows": 12,
+    "platform_ids": 2,
+    "id_length_counts": {
+      "7": 12
+    },
+    "bulletins": {
+      "IOB": 12
+    },
+    "with_T": 0,
+    "with_MSLP": 0,
+    "receipt_time_present": 12
+  },
+  "generated": "2026-12-18T22:17:30",
+  "git_head": "9cf4a0188ac9e0e810dc90b895920b0bc4f5fa2a"
+}
