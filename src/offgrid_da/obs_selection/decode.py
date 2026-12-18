@@ -374,10 +374,14 @@ def decode_surface(path) -> tuple[pd.DataFrame, dict]:
                     r[SURFACE_FIELDS[k]] = _s(v)
                 elif k == 58008:
                     r["n_raw_strings"] = r.get("n_raw_strings", 0) + 1
-                elif k == 5002 and "lat" not in r:
+                elif k in (5002, 5001) and "lat" not in r:          # 005002 coarse / 005001 high-accuracy latitude (v1.0.1: IOB bulletins carry only 005001)
                     r["lat"] = float(v) if v is not None else None
-                elif k == 6002 and "lon" not in r:
+                    if v is None and k == 5002:
+                        r.pop("lat", None)                            # a missing coarse value must not hide a present high-accuracy one
+                elif k in (6002, 6001) and "lon" not in r:
                     r["lon"] = float(v) if v is not None else None
+                    if v is None and k == 6002:
+                        r.pop("lon", None)
                 elif k == 7001 and "selv_m" not in r:
                     r["selv_m"] = v
                 else:

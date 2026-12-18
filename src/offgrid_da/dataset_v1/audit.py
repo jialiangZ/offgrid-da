@@ -346,6 +346,7 @@ def figures(tables: dict, subset: dict | None = None):
 
 def run(workers: int = 24, stride: int = 8, with_perf: bool = True) -> dict:
     t0 = time.time()
+    from .common import storage_guard; storage_guard()
     df = run_scan(workers)
     tables = coverage_tables(df)
     sub = state_and_innovation_subset(stride=stride)

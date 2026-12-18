@@ -33,7 +33,8 @@ from ..obs_time import metar_timeline as mt
 from ..obs_time.aliases import load_exclusion
 from ..obs_time.common import LATENCY_MIN as _LAT, ROOT as _ROOT
 
-METAR_DIR = CYCLES / "metar"
+import os as _os
+METAR_DIR = Path(_os.environ.get("OFFGRID_DA_METAR_VIEW_DIR", CYCLES / "metar"))     # layout comparisons may point this at another copy
 EPOCH = pd.Timestamp("2018-01-01T00:00:00")
 VARIABLE_NAMES = {0: "2m_temperature", 1: "10m_u_component_of_wind", 2: "10m_v_component_of_wind", 3: "2m_dewpoint_temperature", 4: "mean_sea_level_pressure"}
 SCHEMA_VERSION = "dataset_v1.metar_cycle/1"
@@ -120,6 +121,7 @@ def _worker_args(args):
 
 def run(workers: int = 24, years=YEARS) -> dict:
     sig = signature(); t0 = time.time()
+    from .common import storage_guard; storage_guard()
     days = sorted({pd.Timestamp(c).normalize() for c in all_cycles(years)})
     missing = mt.missing_partitions([s for c in all_cycles(years) for s in mt.history_stamps(c, WINDOW_H)])
     print(f"METAR canonical view: {len(days)} days, {len(missing)} missing hourly partitions, signature {sig[:12]}", flush=True)

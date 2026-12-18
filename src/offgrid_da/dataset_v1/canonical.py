@@ -54,7 +54,7 @@ WSPD_MAX_AIRCAR = 130.0; WSPD_MAX_SFCSHIP = 100.0
 PMSL_RANGE = (88000.0, 108000.0)
 G0 = 9.80665
 
-SCHEMA_VERSION = "dataset_v1.canonical/1"
+SCHEMA_VERSION = "dataset_v1.canonical/2"   # 2: decode_surface reads 005001/006001 positions; IOB drifting-buoy classification (v1.0.1)
 
 
 def std_atm_pressure_hpa(height_m) -> float:
@@ -171,10 +171,13 @@ def _s1_class(df: pd.DataFrame) -> pd.Series:
     """Platform classes of ``obs_selection.b2_surface.classify_s1`` (copied verbatim so the canonical layer decodes without torch):
     KS[A-G]… (KWBC) = NDBC fixed buoys / C-MAN; SXUS… = US NWS marine fixed stations; BPID present or DB…/WDD…/7-digit call sign or a
     drifting-buoy bulletin (S[NMI]V[DBF]) = drifting buoy; non-masked call sign otherwise = ship; SHPC == MASKSTID = masked platform."""
-    bh = df["buhd"].fillna("").astype(str); sh = df["shpc"].fillna("").astype(str)
+    bh = df["buhd"].fillna("").astype(str); sh = df["shpc"].fillna("").astype(str); rp = df["rpid"].fillna("").astype(str).str.strip() if "rpid" in df else pd.Series("", index=df.index)
     drift_bulletin = bh.str.match(r"^S[NMI]V[DBF]\d")
+    # v1.0.1: NNJA moved most drifting buoys into the IOB* bulletin family on 2020-10-22 (no SHPC, BPID sometimes absent, WMO id in RPID,
+    # positions only as 005001/006001).  An IOB bulletin with any platform identifier (BPID or a numeric RPID) is a drifting buoy.
+    iob_with_id = bh.str.startswith(("IOB", "IOW")) & (df["bpid"].notna() | rp.str.fullmatch(r"\d{5,7}"))      # IOW = position-only drifter reports (DOMO/PLDS), no T/MSLP → never a token
     return np.select(
-        [df["bpid"].notna(), sh.str.startswith(("DB", "WDD")) | sh.str.fullmatch(r"\d{7}"), drift_bulletin, bh.str.startswith("KSA"), sh.eq("MASKSTID"), bh.str.startswith("SXUS"), sh.ne("")],
+        [df["bpid"].notna() | iob_with_id, sh.str.startswith(("DB", "WDD")) | sh.str.fullmatch(r"\d{7}"), drift_bulletin, bh.str.startswith("KSA"), sh.eq("MASKSTID"), bh.str.startswith("SXUS"), sh.ne("")],
         ["drifting_buoy", "drifting_buoy", "drifting_buoy", "ndbc_fixed_buoy", "masked_ship_or_platform", "us_marine_fixed_station", "ship"], default="other_marine")
 
 

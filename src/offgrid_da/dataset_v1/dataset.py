@@ -29,7 +29,7 @@ import numpy as np
 import pandas as pd
 import torch
 
-from .common import ROOT, OUT, AUDIT, STATS, CYCLES, read_json, stamp_of, atomic_json, timestamp, git_head
+from .common import ROOT, OUT, AUDIT, STATS, CYCLES, read_json, stamp_of, atomic_json, timestamp, git_head, storage_guard
 from .io import read_background, read_target, split_state, flatten_state
 from .operator import StaticFields
 from .features import derive_source_records, metar_records, derive_metar_tokens, derived_signature as _feat_sig, ACARS_LEGACY_THIN
@@ -38,6 +38,21 @@ from .stats import legacy_moments
 VERSION = "v1"
 SPLITS = ("train", "val", "test", "test_00z")
 SOURCES = ("metar", "aircraft", "drifter")
+CACHE_FORMAT_VERSION = 3            # v1.0 (format 1/2): signature without sources / strict / heldout → can never match a v1.0.1 cache dir
+GAP_STATUSES = ("archive_missing", "partial_archive", "decode_failed", "view_missing", "missing")
+
+
+def normalize_sources(sources) -> tuple:
+    """Validated, de-duplicated source tuple (order preserved for iteration; the signature uses the sorted set)."""
+    if isinstance(sources, str):
+        raise ValueError("sources must be an iterable of source names, not a string")
+    out = []
+    for s in sources:
+        if s not in SOURCES:
+            raise ValueError(f"unknown source {s!r}; choose from {SOURCES}")
+        if s not in out:
+            out.append(s)
+    return tuple(out)
 
 
 def _to_torch(x):
@@ -64,10 +79,12 @@ class OffgridDataset:
             raise ValueError(f"split must be one of {SPLITS} (2023 is sealed)")
         if state_layout not in ("flat", "split"):
             raise ValueError("state_layout must be 'flat' or 'split'")
-        self.version, self.split, self.sources, self.window_h = version, split, tuple(sources), int(window_hours)
+        self.version, self.split, self.sources, self.window_h = version, split, normalize_sources(sources), int(window_hours)
+        self.source_set = frozenset(self.sources)
         self.include_static, self.state_layout, self.normalization, self.interp_mode, self.surface_clamp_hpa, self.thinning = include_static, state_layout, normalization, interp_mode, surface_clamp_hpa, thinning
         self.include_heldout = (split != "train") if include_heldout is None else include_heldout
         self.strict_sources = strict_sources
+        storage_guard()
         av = pd.read_csv(availability or AUDIT / "availability.csv")
         sel = av.split == ("test" if split == "test_00z" else split)
         if split == "test_00z":
@@ -100,7 +117,8 @@ class OffgridDataset:
 
     # ------------------------------------------------------------------ signatures
     def _signature(self) -> str:
-        return _feat_sig({"version": self.version, "split_rule": {"train": [2018, 2019, 2020], "val": [2021], "test": [2022], "test_00z": "2022 00Z"}, "window_h": self.window_h, "normalization": self.normalization,
+        return _feat_sig({"version": self.version, "cache_format": CACHE_FORMAT_VERSION, "sources": sorted(self.source_set), "strict_sources": bool(self.strict_sources), "include_heldout": bool(self.include_heldout),
+                          "split_rule": {"train": [2018, 2019, 2020], "val": [2021], "test": [2022], "test_00z": "2022 00Z"}, "window_h": self.window_h, "normalization": self.normalization,
                           "interp_mode": self.interp_mode, "surface_clamp_hpa": self.surface_clamp_hpa, "thinning": self.thinning, "include_static": self.include_static, "metar_view_signature": self.metar_view_signature,
                           "view_signatures": self.view_signatures, "stats_signature": self.stats_signature, "static_sha256": self.static_manifest_sha,
                           "state_stats": {"mean_sha": hashlib.sha256(json.dumps(self.state_stats["input_mean"]).encode()).hexdigest(), "std_sha": hashlib.sha256(json.dumps(self.state_stats["input_std"]).encode()).hexdigest()},
@@ -119,8 +137,27 @@ class OffgridDataset:
                 "background_sha256": r.get("background_sha256"), "background_init": r.get("background_init")}
 
     # ------------------------------------------------------------------ derived features
+    def _check_strict(self, obs: dict, valid):
+        """strict_sources: every requested source must be a real (non-gap) view — applied identically on cache hits and misses."""
+        if self.strict_sources:
+            for s in ("aircraft", "drifter"):
+                if s in self.source_set and obs.get(s, {}).get("status") in GAP_STATUSES:
+                    raise RuntimeError(f"{s} {valid}: {obs[s].get('status')} (strict_sources)")
+
+    def _cache_consistent(self, d: dict) -> bool:
+        """A cached derived dict may be served only if it was built for exactly this configuration (sources, held-out, format)."""
+        derived = d.get("derived", {})
+        if CACHE_FORMAT_VERSION not in (d.get("cache_format"), derived.get("cache_format")):
+            return False
+        obs = derived.get("observations", {})
+        keys = {k for k in obs if not k.endswith("_heldout")}
+        want_heldout = self.include_heldout and "metar" in self.source_set
+        return keys == self.source_set and (("metar_heldout" in obs) == want_heldout) and derived.get("sample_id") is not None
+
     def derived(self, index: int) -> dict:
-        """Source record tables of the cycle (numpy); cached on disk when ``derived_cache`` is set (key = dataset signature)."""
+        """Source record tables of the cycle (numpy); cached on disk when ``derived_cache`` is set (key = dataset signature).
+        Cache hits are validated against the configuration (sources / held-out / format) and pass the same strict-mode check as
+        fresh builds; a stale signature is refused, an inconsistent file is rebuilt."""
         import torch
         valid = self.valid_times[index]; sid = self.sample_id(index)
         if self.derived_cache:
@@ -129,7 +166,9 @@ class OffgridDataset:
                 d = torch.load(p, weights_only=False)
                 if d.get("signature") != self.signature:
                     raise ValueError(f"stale derived cache {p}: signature {d.get('signature', '')[:12]} != {self.signature[:12]}")
-                return d["derived"]
+                if self._cache_consistent(d):
+                    self._check_strict(d["derived"]["observations"], valid)
+                    return d["derived"]
         bg = read_background(valid)
         obs = {}
         if "metar" in self.sources:
@@ -140,15 +179,14 @@ class OffgridDataset:
         for s in ("aircraft", "drifter"):
             if s in self.sources:
                 rec = derive_source_records(s, valid, bg, self.static, self.legacy, self.obs_stats, self.normalization, self.interp_mode, self.surface_clamp_hpa, self.thinning, self.window_h)
-                if self.strict_sources and rec.get("status") in ("archive_missing", "partial_archive", "decode_failed", "view_missing"):
-                    raise RuntimeError(f"{s} {valid}: {rec.get('status')}")
                 obs[s] = rec
-        out = {"observations": obs, "derived_signature": self.signature, "sample_id": sid, "valid_time": valid.isoformat(), "availability": self.availability(index)}
+        self._check_strict(obs, valid)
+        out = {"observations": obs, "derived_signature": self.signature, "sample_id": sid, "valid_time": valid.isoformat(), "availability": self.availability(index), "cache_format": CACHE_FORMAT_VERSION}
         if self.derived_cache:
             import tempfile, os
             p = self.derived_cache / (stamp_of(valid) + ".pt")
             fd, name = tempfile.mkstemp(prefix=p.name, dir=p.parent); os.close(fd)
-            torch.save({"signature": self.signature, "derived": out}, name); os.replace(name, p)
+            torch.save({"signature": self.signature, "cache_format": CACHE_FORMAT_VERSION, "derived": out}, name); os.replace(name, p)
         return out
 
     def __getitem__(self, index: int) -> dict:

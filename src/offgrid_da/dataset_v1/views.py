@@ -41,9 +41,15 @@ STATUS = ("ok", "partial_archive", "archive_missing", "decode_failed", "empty")
 EPOCH = pd.Timestamp("2018-01-01T00:00:00Z")     # canonical timestamps are tz-aware UTC
 
 
+import os as _os
+def view_dir(source: str) -> Path:
+    """Directory of a source's cycle views; OFFGRID_DA_<SOURCE>_VIEW_DIR overrides it for layout comparisons (default CYCLES/<source>)."""
+    return Path(_os.environ.get(f"OFFGRID_DA_{source.upper()}_VIEW_DIR", CYCLES / source))
+
+
 def view_path(source: str, valid) -> Path:
     v = pd.Timestamp(valid)
-    return CYCLES / source / f"{v.year}" / (stamp_of(valid) + ".npz")
+    return view_dir(source) / f"{v.year}" / (stamp_of(valid) + ".npz")
 
 
 def rule_sources() -> dict:
@@ -213,6 +219,7 @@ def _worker(args):
 
 def run(sources=("aircraft", "drifter"), years=None, workers: int = 24) -> dict:
     import multiprocessing as mp
+    from .common import storage_guard; storage_guard()
     years = years or (2018, 2019, 2020, 2021, 2022)
     sig = signature(); t0 = time.time()
     days = sorted({pd.Timestamp(c).normalize() for c in all_cycles(years)})

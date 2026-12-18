@@ -244,6 +244,7 @@ def fetch_one(obj: dict, led: Ledger, legacy_sha: dict) -> dict:
 
 def run_download(workers: int = DOWNLOAD_WORKERS, plan: list | None = None) -> dict:
     """Parallel resumable download of the plan; prints progress and writes ``raw/ledger_summary.json``."""
+    from .common import storage_guard; storage_guard()
     plan = plan or download_plan()
     done = ledger_index()
     todo = [o for o in plan if not (o["key"] in done and Path(o["path"]).exists() and Path(o["path"]).stat().st_size == o["bytes"])]

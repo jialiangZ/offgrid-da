@@ -192,6 +192,7 @@ def _worker(args):
 
 def run(workers: int = 24, limit: int | None = None) -> dict:
     import multiprocessing as mp
+    from .common import storage_guard; storage_guard()
     from ..data.full_state_data import CHANNELS
     av = pd.read_csv(AUDIT / "availability.csv")
     train = av.loc[(av.split == "train") & av.pair_ok.astype(bool)].sort_values("valid")

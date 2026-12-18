@@ -24,6 +24,10 @@ PRESSURE = np.asarray(PRESSURE, dtype=np.float64)
 LOGP = np.log(PRESSURE)
 SURF_CH = {"T2M": CH["2m_temperature"], "U10": CH["10m_u_component_of_wind"], "V10": CH["10m_v_component_of_wind"], "MSLP": CH["mean_sea_level_pressure"]}
 LEVEL_CH = {v: {int(p): CH[f"{v}@{int(p)}hPa"] for p in PRESSURE} for v in LEVEL}
+# how a background equivalent was obtained (per record): 0 log-p between levels, 1 exactly on a level, 2 clamped to the lowest level
+# (1000 hPa) because the report pressure lies in (1000, clamp], 3 invalid (outside the supported range / NaN), 4 nearest level (legacy mode)
+INTERP_LOGP, INTERP_EXACT, INTERP_CLAMPED, INTERP_INVALID, INTERP_NEAREST = 0, 1, 2, 3, 4
+INTERP_NAMES = {INTERP_LOGP: "logp", INTERP_EXACT: "exact_level", INTERP_CLAMPED: "clamped_surface", INTERP_INVALID: "invalid", INTERP_NEAREST: "nearest_level"}
 # which observed quantity maps to which state counterpart (None = no direct channel)
 VARIABLES = {
     "metar": {"T2M": "surface:T2M", "U10": "surface:U10", "V10": "surface:V10", "Td": None, "MSLP": "surface:MSLP"},
@@ -124,10 +128,12 @@ def state_equiv(background: np.ndarray, source: str, lat, lon, p_hpa=None, varia
                 v = np.full(n, np.nan); ok = np.zeros(n, bool)
                 for kk in np.unique(k):
                     m = k == kk; vv, oo = bilinear(stack[kk], lat[m], lon[m], latg, long); v[m] = vv; ok[m] = oo
-                out[var] = {"value": v, "valid": ok, "supported": True, "channel": LEVEL_CH[name], "interp": "nearest_level"}
+                out[var] = {"value": v, "valid": ok, "supported": True, "channel": LEVEL_CH[name], "interp": "nearest_level", "interp_code": np.full(n, INTERP_NEAREST, np.int8)}
             else:
                 v, ok, info = interp_logp(stack, lat, lon, p_hpa, latg, long, surface_clamp_hpa=surface_clamp_hpa)
-                out[var] = {"value": v, "valid": ok, "supported": True, "channel": LEVEL_CH[name], "interp": "logp", "k_lo": info["k_lo"], "k_hi": info["k_hi"], "w": info["w"], "clamped": info["clamped"]}
+                code = np.where(info["clamped"], INTERP_CLAMPED, np.where(info["k_lo"] == info["k_hi"], INTERP_EXACT, INTERP_LOGP)).astype(np.int8)
+                code[~info["inside"]] = INTERP_INVALID
+                out[var] = {"value": v, "valid": ok, "supported": True, "channel": LEVEL_CH[name], "interp": "logp", "k_lo": info["k_lo"], "k_hi": info["k_hi"], "w": info["w"], "clamped": info["clamped"], "interp_code": code}
     return out
 
 
@@ -139,7 +145,8 @@ class StaticFields:
         self.lat = z["latitude"].astype(np.float64); self.lon = z["longitude"].astype(np.float64)
         self.channels = {k: z[k] for k in ("land_fraction", "orography_m", "orography_std_m", "sin_lat", "cos_lat", "sin_lon", "cos_lon", "coast_distance_km")}
         self.masks = {k: z[k] for k in ("ocean_lt0.5", "ocean_lt0.1", "land_ge0.5") if k in z}
-        self.npz = z
+        self.manifest_sha = None
+        z.close()                                                     # no open file handles: the object stays picklable for DataLoader workers
 
     def at(self, name: str, lat, lon) -> tuple[np.ndarray, np.ndarray]:
         return bilinear(self.channels[name], lat, lon, self.lat, self.lon)

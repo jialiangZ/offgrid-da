@@ -1,0 +1,38 @@
+{
+ "single_then_three": {
+  "same_signature": true,
+  "served_keys": [
+   "metar",
+   "metar_heldout"
+  ],
+  "expected_keys": [
+   "aircraft",
+   "drifter",
+   "metar",
+   "metar_heldout"
+  ],
+  "files": 1
+ },
+ "three_then_single": {
+  "served_keys": [
+   "aircraft",
+   "drifter",
+   "metar",
+   "metar_heldout"
+  ],
+  "uncached_keys": [
+   "aircraft",
+   "drifter",
+   "metar",
+   "metar_heldout"
+  ]
+ },
+ "strict_after_lax_warm": {
+  "raised": false,
+  "served_status": "archive_missing",
+  "same_signature": true
+ },
+ "strict_cold": {
+  "raised": true
+ }
+}

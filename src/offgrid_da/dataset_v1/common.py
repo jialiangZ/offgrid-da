@@ -27,7 +27,9 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[3]
 EXP_ID = "dataset_v1"
-OUT = ROOT / "outputs/dataset_v1"
+# logical entry point of Dataset V1; after the v1.0.1 storage migration ``outputs/dataset_v1`` is a verified link onto the HDD copy.
+# The root can be redirected with OFFGRID_DA_DATASET_V1_ROOT (tests / layout comparisons); ``storage.guard`` checks the device.
+OUT = Path(os.environ.get("OFFGRID_DA_DATASET_V1_ROOT", ROOT / "outputs/dataset_v1"))
 RAW_NNJA = Path(os.environ.get("OFFGRID_DA_NNJA_RAW", "/home/user/hdd/jialiang/offgrid-da/data/nnja"))
 CANON = OUT / "canonical"
 CYCLES = OUT / "cycles"
@@ -186,6 +188,13 @@ def atomic_json(path, value):
 
 def read_json(path):
     return json.loads(Path(path).read_text())
+
+
+def storage_guard():
+    """Resolve the dataset root and verify it sits on the device recorded at switch time (StorageError when the HDD mount is missing
+    or the root fell back to another disk).  Imported lazily to avoid a circular import."""
+    from .storage import guard
+    return guard(OUT)
 
 
 def disk_free(path) -> dict:

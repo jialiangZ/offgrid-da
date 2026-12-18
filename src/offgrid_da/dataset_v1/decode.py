@@ -104,6 +104,7 @@ def _sha_if_exists(p: Path) -> str | None:
 
 def run(follow: bool = False, workers: int = DECODE_WORKERS, only: list[tuple[str, int, int]] | None = None, poll_s: int = 60, force: bool = False) -> dict:
     from .raw import INVENTORY, ledger_index
+    from .common import storage_guard; storage_guard()
     inv = read_json(INVENTORY)
     gs = [(s, y, m, o) for s, y, m, o in groups(inv) if only is None or (s, y, m) in set(only)]
     print(f"{len(gs)} groups; workers {workers}; follow={follow}", flush=True)

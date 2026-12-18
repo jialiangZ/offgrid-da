@@ -149,6 +149,13 @@ def derive_source_records(source: str, valid, bg: np.ndarray, static: StaticFiel
         rec["land_fraction"] = static.land_fraction_at(lat, lon)[0].astype(np.float32); rec["orography_m"] = static.orography_at(lat, lon)[0].astype(np.float32)
     # innovation semantics: value − background valid at t; for every record with age > 0 this is an ASYNCHRONOUS difference (flagged), only age == 0 is a same-time innovation
     rec["bg_valid_time"] = np.array(valid_ts.isoformat()); rec["innov_same_time"] = (rec["age_h"] == 0); rec["innovation_kind"] = "value - background(t); asynchronous_difference where age_h > 0"
+    # P3: explicit vertical-interpolation flags (see operator.INTERP_NAMES) and the "possibly underground" flag for aircraft
+    rec["interp_code"] = {var: eq[var].get("interp_code", np.full(n, 3, np.int8)).astype(np.int8) for var in varmap}
+    if source == "aircraft":
+        orog = static.orography_at(lat, lon)[0] if static is not None else np.full(n, np.nan)
+        rec["p_gt_1000"] = (p_hpa > 1000.0)
+        rec["below_orography"] = np.isfinite(zz["ialt_m"][keep].astype(np.float64)) & (zz["ialt_m"][keep].astype(np.float64) < orog)   # IALT altitude below the 1.5-deg model orography
+        rec["orography_m"] = orog.astype(np.float32)
     return rec
 
 
