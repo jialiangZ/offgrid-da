@@ -1,0 +1,81 @@
+{
+  "generated": "2026-12-18T12:04:15",
+  "git_head": "03c1ccd7a5ccddc9641835c37523306ba2c1858a",
+  "elapsed_seconds": 89.3,
+  "validation": {
+    "generated": "2026-12-18T12:03:05",
+    "git_head": "03c1ccd7a5ccddc9641835c37523306ba2c1858a",
+    "cycles": 7304,
+    "cycles_expected": 7304,
+    "cycles_with_flags": 16,
+    "flag_counts": {
+      "metar_empty_source_gaps": 16
+    },
+    "metar_missing": 0,
+    "aircraft_status": {
+      "ok": 7113,
+      "archive_missing": 157,
+      "partial_archive": 34
+    },
+    "drifter_status": {
+      "ok": 7304
+    },
+    "elapsed_seconds": 19.5
+  },
+  "subset_cycles": 913,
+  "load_performance": {
+    "cold_s_p50": 0.4006037712097168,
+    "cold_s_p95": 0.4487984657287597,
+    "hot_s_p50": 0.40065789222717285,
+    "hot_s_p95": 0.4485411405563354,
+    "n": 40,
+    "component_bytes": {
+      "background": 8242179,
+      "metar_view": 422510,
+      "aircraft_view": 2018066,
+      "drifter_view": 40809
+    },
+    "component_latency_s": {
+      "background": {
+        "p50": 0.03162717819213867,
+        "min": 0.031355857849121094
+      },
+      "target": {
+        "p50": 0.1356062889099121,
+        "min": 0.13518428802490234
+      },
+      "metar_view": {
+        "p50": 6.413459777832031e-05,
+        "min": 5.817413330078125e-05
+      },
+      "aircraft_view": {
+        "p50": 8.463859558105469e-05,
+        "min": 8.344650268554688e-05
+      }
+    },
+    "throughput": {
+      "workers_1": {
+        "samples_per_s": 2.704816751172181,
+        "s_per_sample": 0.3697109520435333
+      },
+      "workers_4": {
+        "samples_per_s": 9.376754625743649,
+        "s_per_sample": 0.10664677619934082
+      }
+    },
+    "memory": {
+      "max_rss_MiB_after_cold_hot": 7082.9,
+      "max_rss_MiB_after_dataloaders": 7082.9,
+      "per_sample_bytes_read": {
+        "background": 8242179,
+        "metar_view": 422510,
+        "aircraft_view": 2018066,
+        "drifter_view": 40809
+      },
+      "per_sample_MiB_read": 10.2,
+      "io_note": "background + ERA5 on HDD (≈50 MiB/s shared), views on NVMe; 4 workers keep the HDD below its limit at ≈0.25 s/sample"
+    },
+    "recommended_workers": 4,
+    "note": "single process cold = first touch of background (HDD) + ERA5 NetCDF (HDD) + views (NVMe); hot = page cache; measured on the shared server, GPU not used"
+  }
+}

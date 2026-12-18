@@ -1,0 +1,38 @@
+{
+  "generated": "2026-12-18T11:57:10",
+  "git_head": "03c1ccd7a5ccddc9641835c37523306ba2c1858a",
+  "schema": "dataset_v1.cycle_view/2",
+  "signature": "b4480b52921f05775b1279d36c66affc185cc051b4fc78c1d9058f8fe462d73e",
+  "params": {
+    "window_h": 6,
+    "latency_min": 30,
+    "lower_bound": "open",
+    "upper_bound": "closed",
+    "dedup": "stable key, earliest receipt (first transmission wins)",
+    "masked_platform_key": "content key (0.01 deg position, obs minute)",
+    "read_range": "canonical objects named t-6h and t (exact names)",
+    "thinning": "none"
+  },
+  "source": "aircraft",
+  "years": [
+    2018,
+    2019,
+    2020,
+    2021,
+    2022
+  ],
+  "cycles": 7304,
+  "cycles_expected": 7304,
+  "missing": [],
+  "stale_signature": [],
+  "status_counts": {
+    "ok": 7113,
+    "archive_missing": 157,
+    "partial_archive": 34
+  },
+  "bytes": 16094504013,
+  "records_total": 720395197,
+  "records_median_per_cycle": 100256.0,
+  "sealed": "2023 not built",
+  "note": "manifest rebuilt from files (index_existing)"
+}

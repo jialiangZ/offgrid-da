@@ -1,0 +1,195 @@
+{
+  "generated": "2026-12-18T04:32:49",
+  "git_head": "03c1ccd7a5ccddc9641835c37523306ba2c1858a",
+  "schema": "dataset_v1.static/1",
+  "source": "https://storage.googleapis.com/gcp-public-data-arco-era5/ar/1959-2022-6h-1440x721.zarr",
+  "output": "outputs/dataset_v1/static/static_1p5.npz",
+  "output_sha256": "42db637869a95a0624867f30b077a5bb8a69ea5d9fbf7489da80a689a43922c9",
+  "inputs": {
+    "land_sea_mask": {
+      "chunk_sha256": "03111ffe4a9da8dd3f2bf5201dc37cd5542e8c4c55cf3b220a863a7c201f98a3",
+      "chunk_bytes": 808766,
+      "reused_from_c0plus": true
+    },
+    "geopotential_at_surface": {
+      "chunk_sha256": "73c7d49a37213914fc780fc9357654482131006fa47084119978a543282592c5",
+      "chunk_bytes": 2765168,
+      "reused_from_c0plus": false
+    },
+    "latitude/0": {
+      "chunk_sha256": "ad2559188f8603a7a136eb4b81c1e96a4a78549a184b6e09def2a60a78631c25",
+      "chunk_bytes": 844,
+      "reused_from_c0plus": false
+    },
+    "latitude/.zarray": {
+      "chunk_sha256": "aad0eee7c8a71375b715bf39cc2372e6e5f329ce0199f39ae82571a383aea41d",
+      "chunk_bytes": 317,
+      "reused_from_c0plus": false
+    },
+    "longitude/0": {
+      "chunk_sha256": "7942ebac63ba4e69e05575019aaebe2b2ebb927b316590cac1dcfc7eb08f09ee",
+      "chunk_bytes": 1587,
+      "reused_from_c0plus": false
+    },
+    "longitude/.zarray": {
+      "chunk_sha256": "c5337a85069fa0fc78a930ecd2c9596325fabaa4df4b291f9b387639198baf56",
+      "chunk_bytes": 319,
+      "reused_from_c0plus": false
+    }
+  },
+  "constants": {
+    "g0_m_s2": 9.80665,
+    "r_earth_km": 6371.0,
+    "degree_to_radian": "np.deg2rad",
+    "orography": "ERA5 geopotential_at_surface / g0 (geopotential height, m)",
+    "land_fraction": "lsm box mean (0-1)",
+    "orography_std_m": "population std of the 49 fine-cell geopotential heights of the box (source resolution, before any coarsening)",
+    "coast": "0.25-deg cells whose lsm>=0.5 differs from any 4-neighbour (periodic longitude); distance = great-circle to the nearest coast-cell centre",
+    "resolution": {
+      "source_deg": 0.25,
+      "target_deg": 1.5,
+      "aggregation": "box7_stride6 (background convention): 7x7 box with edge padding, stride 6; coarse coordinate lat 90-1.5i, lon 1.5j"
+    },
+    "spherical_distance": "haversine / chord on unit sphere, R = 6371 km",
+    "longitude_convention": "[0, 360); sin/cos of the radian angle make the 0/360 seam continuous"
+  },
+  "channels": [
+    "land_fraction",
+    "orography_m",
+    "orography_std_m",
+    "sin_lat",
+    "cos_lat",
+    "sin_lon",
+    "cos_lon",
+    "coast_distance_km"
+  ],
+  "scoring_masks": [
+    "ocean_lt0.5",
+    "ocean_lt0.1",
+    "land_ge0.5"
+  ],
+  "grid_checks": {
+    "lat_first_last": [
+      90.0,
+      -90.0
+    ],
+    "lat_step": 0.25,
+    "lon_first_last": [
+      0.0,
+      359.75
+    ],
+    "lsm_range": [
+      0.0,
+      1.0
+    ],
+    "orography_m_range": [
+      -141.3832550048828,
+      5859.10302734375
+    ],
+    "north_pole_row_lsm_orog_m": [
+      0.0,
+      -0.007767369505017996
+    ],
+    "south_pole_row_lsm_orog_m": [
+      1.0,
+      2789.408203125
+    ],
+    "everest_region_max_m": 5339.658203125,
+    "dead_sea_region_min_m": -13.284591674804688,
+    "ocean_mean_orography_m": 2.043494939804077,
+    "land_mean_orography_m": 1116.496337890625,
+    "z_nan_count": 0
+  },
+  "seam_and_pole_checks": {
+    "coast_distance_km_max_abs_diff_across_seam": 159.4930419921875,
+    "sin_lon_continuous": true,
+    "coast_distance_pole_rows_km": [
+      694.9686889648438,
+      1278.741943359375
+    ],
+    "coast_distance_km_range": [
+      1.7229745935765095e-05,
+      4985.8310546875
+    ],
+    "n_coast_cells_0p25": 34663
+  },
+  "area_fractions_cos_lat_weighted": {
+    "ocean_lt0.5": 0.7129450533705447,
+    "ocean_lt0.1": 0.6676493878207372,
+    "land_ge0.5": 0.2870549466294553
+  },
+  "optional_fields_availability": {
+    "lake_cover": {
+      "available": true,
+      "shape": [
+        721,
+        1440
+      ],
+      "chunk_bytes": 744255,
+      "downloaded": false,
+      "role": "recorded availability only; not a required V1 field"
+    },
+    "lake_depth": {
+      "available": true,
+      "shape": [
+        721,
+        1440
+      ],
+      "chunk_bytes": 2558135,
+      "downloaded": false,
+      "role": "recorded availability only; not a required V1 field"
+    },
+    "type_of_high_vegetation": {
+      "available": true,
+      "shape": [
+        721,
+        1440
+      ],
+      "chunk_bytes": 230330,
+      "downloaded": false,
+      "role": "recorded availability only; not a required V1 field"
+    },
+    "type_of_low_vegetation": {
+      "available": true,
+      "shape": [
+        721,
+        1440
+      ],
+      "chunk_bytes": 303702,
+      "downloaded": false,
+      "role": "recorded availability only; not a required V1 field"
+    },
+    "high_vegetation_cover": {
+      "available": true,
+      "shape": [
+        721,
+        1440
+      ],
+      "chunk_bytes": 598812,
+      "downloaded": false,
+      "role": "recorded availability only; not a required V1 field"
+    },
+    "low_vegetation_cover": {
+      "available": true,
+      "shape": [
+        721,
+        1440
+      ],
+      "chunk_bytes": 746674,
+      "downloaded": false,
+      "role": "recorded availability only; not a required V1 field"
+    },
+    "soil_type": {
+      "available": true,
+      "shape": [
+        721,
+        1440
+      ],
+      "chunk_bytes": 273245,
+      "downloaded": false,
+      "role": "recorded availability only; not a required V1 field"
+    }
+  },
+  "elapsed_seconds": 5.4,
+  "usage": "static data stored once; model input can be switched off (include_static); scoring masks are independent of the model input; the 82-channel state and the AIFS native interface are untouched"
+}

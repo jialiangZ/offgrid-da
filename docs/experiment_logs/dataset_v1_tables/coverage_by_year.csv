@@ -1,0 +1,6 @@
+year,cycles,metar_tokens_median,metar_tokens_p05,metar_tokens_p95,aircraft_records_median,aircraft_platforms_median,aircraft_missing,aircraft_partial,drifter_records_median,drifter_platforms_median,drifter_masked_platforms_median
+2018,1460,17658.0,17104.95,18056.0,145511.0,3288.5,3,6,4983.0,1011.0,529.0
+2019,1460,17712.5,17227.95,18079.1,157201.0,3523.0,0,0,4813.5,941.0,584.0
+2020,1464,17471.0,16941.15,17920.95,62384.5,1447.5,7,16,4448.5,647.0,312.0
+2021,1460,17437.5,16931.95,17818.0,87870.5,2395.5,28,8,1183.0,364.0,162.0
+2022,1460,17402.5,16887.95,17797.05,104472.5,2853.5,119,4,1188.5,294.0,25.0

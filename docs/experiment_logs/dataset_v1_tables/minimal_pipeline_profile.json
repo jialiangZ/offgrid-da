@@ -1,0 +1,41 @@
+{
+  "aircar": {
+    "objects": 1454,
+    "rows_per_object_p50": 144939.5,
+    "raw_MiB_p50": 12.87,
+    "canonical_MiB_p50": 3.2,
+    "compression_vs_raw": 0.247,
+    "decode_s_p50_solo_worker": 52.355000000000004,
+    "decode_s_p95": 83.5615,
+    "cpu_h_per_year_single_core": 20.6,
+    "rows_per_year": 204194319,
+    "canonical_GiB_per_year": 4.39,
+    "raw_GiB_per_year": 17.71
+  },
+  "sfcshp": {
+    "objects": 1460,
+    "rows_per_object_p50": 18541.0,
+    "raw_MiB_p50": 3.72,
+    "canonical_MiB_p50": 0.34,
+    "compression_vs_raw": 0.09,
+    "decode_s_p50_solo_worker": 26.134999999999998,
+    "decode_s_p95": 29.9625,
+    "cpu_h_per_year_single_core": 10.5,
+    "rows_per_year": 26988022,
+    "canonical_GiB_per_year": 0.48,
+    "raw_GiB_per_year": 5.3
+  },
+  "cycle_view_aircraft_2018": {
+    "files": 583,
+    "MiB_p50": 2.998,
+    "GiB_total": 1.451
+  },
+  "cycle_view_metar_all": {
+    "files": 7304,
+    "MiB_p50": 0.401,
+    "GiB_total": 2.844
+  },
+  "metar_view_records_per_cycle_p50_2018": 122672.5,
+  "generated": "2026-12-18T06:03:59",
+  "git_head": "03c1ccd7a5ccddc9641835c37523306ba2c1858a"
+}

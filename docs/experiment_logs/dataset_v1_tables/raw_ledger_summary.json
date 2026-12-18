@@ -1,0 +1,26 @@
+{
+  "generated": "2026-12-18T05:31:25",
+  "git_head": "03c1ccd7a5ccddc9641835c37523306ba2c1858a",
+  "plan_objects": 14436,
+  "plan_bytes": 125073681832,
+  "fetched_this_run": 14436,
+  "network_bytes_this_run": 122594218912,
+  "reused_this_run": 282,
+  "verified_existing_this_run": 0,
+  "failures": [],
+  "elapsed_seconds": 4396.1,
+  "workers": 16,
+  "complete_objects": 14436,
+  "complete_bytes": 125073681832,
+  "by_stream": {
+    "aircar": {
+      "objects": 7131,
+      "bytes": 82478195000
+    },
+    "sfcshp": {
+      "objects": 7305,
+      "bytes": 42595486832
+    }
+  },
+  "status": "complete"
+}

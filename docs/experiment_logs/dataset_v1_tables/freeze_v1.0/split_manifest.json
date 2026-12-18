@@ -1,0 +1,51 @@
+{
+  "version": "v1.0",
+  "train": {
+    "years": [
+      2018,
+      2019,
+      2020
+    ],
+    "cycles": 4384,
+    "sample_ids_sha256": "19d3426333b0bf278726dfff7eb350f243440c591d015dab8dfca18d8fe27496",
+    "first": "2018-01-01T00:00:00",
+    "last": "2020-12-31T18:00:00",
+    "aircraft_archive_missing": 10,
+    "aircraft_partial": 22
+  },
+  "val": {
+    "years": [
+      2021
+    ],
+    "cycles": 1460,
+    "sample_ids_sha256": "bc7d361f8b16a2a5357397eebfebe09c1abaada68c4eeecd1e40ff34f8c99744",
+    "first": "2021-01-01T00:00:00",
+    "last": "2021-12-31T18:00:00",
+    "aircraft_archive_missing": 28,
+    "aircraft_partial": 8
+  },
+  "test": {
+    "years": [
+      2022
+    ],
+    "cycles": 1460,
+    "sample_ids_sha256": "f57ef77887d3c225e3ffb1d835d5587bf4c52b4216869b351bb0a58517cf9b2b",
+    "first": "2022-01-01T00:00:00",
+    "last": "2022-12-31T18:00:00",
+    "aircraft_archive_missing": 119,
+    "aircraft_partial": 4
+  },
+  "test_00z": {
+    "years": [
+      2022
+    ],
+    "cycles": 365,
+    "sample_ids_sha256": "17be96e03864749d96fb209804428aed897e5b5c1b2b987664f4f697ad96f741",
+    "first": "2022-01-01T00:00:00",
+    "last": "2022-12-31T00:00:00",
+    "aircraft_archive_missing": 29,
+    "aircraft_partial": 3
+  },
+  "note": "test_00z is the 365-cycle 00Z development re-evaluation subset of test (not counted twice); 2023 is sealed (no split)",
+  "availability_sha256": "b85529c05e9759318b74cb7157e54ae9b282bb8fb137a1be1575cb1dd9f4f315"
+}

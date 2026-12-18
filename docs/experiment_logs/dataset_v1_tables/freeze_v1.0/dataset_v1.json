@@ -1,0 +1,468 @@
+{
+  "dataset": "offgrid-da Dataset V1",
+  "version": "v1.0",
+  "status": "FROZEN",
+  "generated": "2026-12-18T12:32:14",
+  "git_head": "03c1ccd7a5ccddc9641835c37523306ba2c1858a",
+  "plan": "docs/OBSERVATION_SELECTION_PLAN.md @ 03c1ccd §D0–D8",
+  "sources": {
+    "metar": "WB2/MADIS METAR hourly partitions → T2M, Td, U10, V10, MSLP; H6 hourly sequence; 20 % held-out stations (seed 42), 7 alias groups excluded from input",
+    "aircraft": "NNJA aircar (ACARS): T, u, v, position, obs time, IALT → pressure (ISA), PRLC direct when present",
+    "drifter": "NNJA sfcshp drifting buoys only: air temperature (TMDB), MSLP (PMSL); wind masked by decision"
+  },
+  "conventions": {
+    "window": "t−6h < obs_time ≤ t (open lower bound; V1)",
+    "receipt": "received ≤ t + 30 min, verifiable receipt required for strict input",
+    "dedup": "stable key, earliest receipt (first transmission wins); masked platforms keyed by content",
+    "units": "K, m/s, Pa, m, degrees, UTC; lon [0, 360)",
+    "grid": "1.5°: lat 90 → −90 (121), lon 0 → 358.5 (240); state 82 channels = 4 surface + 6 variables × 13 levels (CHANNELS order)",
+    "background": "AIFS-single-1.1 +6 h (init t−6 h), N320 → 0.25° → 7×7 box mean → 1.5°",
+    "reference": "ERA5 1.5° (era5_240)"
+  },
+  "schemas": {
+    "canonical": "dataset_v1.canonical/1 (parquet per NNJA object)",
+    "metar_cycle": "dataset_v1.metar_cycle/1 (npz per cycle)",
+    "cycle_view": "dataset_v1.cycle_view/1 (npz per cycle)",
+    "static": "dataset_v1.static/1",
+    "state_stats": "dataset_v1.state_stats/1",
+    "obs_stats": "dataset_v1.obs_stats/1",
+    "loss_weights": "dataset_v1.loss_weights/1",
+    "availability": "audit/availability.csv (one row per cycle 2018–2023)",
+    "document": "docs/DATASET_V1.md"
+  },
+  "signatures": {
+    "metar_view": "52f9c8347528604b9394db58215ac79df23ef3edabbc9710a2d429f7160cf196",
+    "aircraft_view": "b4480b52921f05775b1279d36c66affc185cc051b4fc78c1d9058f8fe462d73e",
+    "drifter_view": "b4480b52921f05775b1279d36c66affc185cc051b4fc78c1d9058f8fe462d73e",
+    "static_sha256": "42db637869a95a0624867f30b077a5bb8a69ea5d9fbf7489da80a689a43922c9",
+    "stats": "986bc32497e72470f6e8a81fc2bb268042f49562af7ac6d8dd5ff845d3109499",
+    "legacy_normalization_sha256": "2c434e6505384f4aa51705e76d5e1b592a0728fe74ac140747058f74b3057f7d",
+    "h6_cache": "befdbf8672f8fc87c071010a37ec5487253540744bd85b7ca530a8140cb612f8",
+    "h6_seed42_best_sha256": "3b91b5004e29e8c6d0ee38458843aed97a874aead941e13b31c0a496e1e96bc5"
+  },
+  "splits": {
+    "train": {
+      "years": [
+        2018,
+        2019,
+        2020
+      ],
+      "cycles": 4384,
+      "sample_ids_sha256": "19d3426333b0bf278726dfff7eb350f243440c591d015dab8dfca18d8fe27496",
+      "first": "2018-01-01T00:00:00",
+      "last": "2020-12-31T18:00:00",
+      "aircraft_archive_missing": 10,
+      "aircraft_partial": 22
+    },
+    "val": {
+      "years": [
+        2021
+      ],
+      "cycles": 1460,
+      "sample_ids_sha256": "bc7d361f8b16a2a5357397eebfebe09c1abaada68c4eeecd1e40ff34f8c99744",
+      "first": "2021-01-01T00:00:00",
+      "last": "2021-12-31T18:00:00",
+      "aircraft_archive_missing": 28,
+      "aircraft_partial": 8
+    },
+    "test": {
+      "years": [
+        2022
+      ],
+      "cycles": 1460,
+      "sample_ids_sha256": "f57ef77887d3c225e3ffb1d835d5587bf4c52b4216869b351bb0a58517cf9b2b",
+      "first": "2022-01-01T00:00:00",
+      "last": "2022-12-31T18:00:00",
+      "aircraft_archive_missing": 119,
+      "aircraft_partial": 4
+    },
+    "test_00z": {
+      "years": [
+        2022
+      ],
+      "cycles": 365,
+      "sample_ids_sha256": "17be96e03864749d96fb209804428aed897e5b5c1b2b987664f4f697ad96f741",
+      "first": "2022-01-01T00:00:00",
+      "last": "2022-12-31T00:00:00",
+      "aircraft_archive_missing": 29,
+      "aircraft_partial": 3
+    },
+    "note": "test_00z is the 365-cycle 00Z development re-evaluation subset of test (not counted twice); 2023 is sealed (no split)"
+  },
+  "checklist": {
+    "raw_ledger_complete": {
+      "pass": true,
+      "evidence": {
+        "objects": 14436,
+        "bytes": 125073681832,
+        "plan_objects": 14436,
+        "failures": 0
+      }
+    },
+    "canonical_complete": {
+      "pass": true,
+      "evidence": {
+        "objects": 14436,
+        "expected": 14436,
+        "rows": 1009839483,
+        "errors": 0
+      }
+    },
+    "cycle_views_complete": {
+      "pass": true,
+      "evidence": {
+        "aircraft": {
+          "cycles": 7304,
+          "status": {
+            "ok": 7113,
+            "archive_missing": 157,
+            "partial_archive": 34
+          },
+          "signature": "b4480b52921f05775b1279d36c66affc185cc051b4fc78c1d9058f8fe462d73e"
+        },
+        "drifter": {
+          "cycles": 7304,
+          "status": {
+            "ok": 7304
+          },
+          "signature": "b4480b52921f05775b1279d36c66affc185cc051b4fc78c1d9058f8fe462d73e"
+        }
+      }
+    },
+    "metar_view_complete": {
+      "pass": true,
+      "evidence": {
+        "cycles_ok": 7304,
+        "bad_files": [],
+        "signature": "52f9c8347528604b9394db58215ac79df23ef3edabbc9710a2d429f7160cf196"
+      }
+    },
+    "static_complete": {
+      "pass": true,
+      "evidence": {
+        "sha256": "42db637869a95a0624867f30b077a5bb8a69ea5d9fbf7489da80a689a43922c9",
+        "channels": [
+          "land_fraction",
+          "orography_m",
+          "orography_std_m",
+          "sin_lat",
+          "cos_lat",
+          "sin_lon",
+          "cos_lon",
+          "coast_distance_km"
+        ],
+        "area": {
+          "ocean_lt0.5": 0.7129450533705447,
+          "ocean_lt0.1": 0.6676493878207372,
+          "land_ge0.5": 0.2870549466294553
+        }
+      }
+    },
+    "stats_complete": {
+      "pass": true,
+      "evidence": {
+        "signature": "986bc32497e72470f6e8a81fc2bb268042f49562af7ac6d8dd5ff845d3109499",
+        "train_cycles": 4384,
+        "n_keys": 23,
+        "legacy_max_rel_std_diff": 0.0004829729946970114
+      }
+    },
+    "availability_complete": {
+      "pass": true,
+      "evidence": {
+        "sealed": {
+          "cycles": 1460,
+          "pair_ok": 1,
+          "metar_ok": 0
+        },
+        "test": {
+          "cycles": 1460,
+          "pair_ok": 1460,
+          "metar_ok": 1460
+        },
+        "train": {
+          "cycles": 4384,
+          "pair_ok": 4384,
+          "metar_ok": 4384
+        },
+        "val": {
+          "cycles": 1460,
+          "pair_ok": 1460,
+          "metar_ok": 1460
+        },
+        "dev_reeval_00z": {
+          "cycles": 365
+        }
+      }
+    },
+    "validation_no_leakage": {
+      "pass": true,
+      "evidence": {
+        "cycles": 7304,
+        "flags": {
+          "metar_empty_source_gaps": 16
+        },
+        "blocking_flags": {}
+      }
+    },
+    "legacy_h6_reproduction": {
+      "pass": true,
+      "evidence": {
+        "all_tokens_equal": true,
+        "token_checks": [
+          [
+            "20180105T00",
+            true
+          ],
+          [
+            "20180615T12",
+            true
+          ],
+          [
+            "20190325T18",
+            true
+          ],
+          [
+            "20200105T00",
+            true
+          ],
+          [
+            "20200725T06",
+            true
+          ],
+          [
+            "20210115T00",
+            true
+          ],
+          [
+            "20210115T12",
+            true
+          ],
+          [
+            "20220322T00",
+            true
+          ],
+          [
+            "20221231T18",
+            true
+          ]
+        ],
+        "forward": [
+          {
+            "valid": "20210115T00",
+            "n_tokens": 17396,
+            "checkpoint_step": 131520,
+            "checkpoint_best": 0.8056148034760863,
+            "device": "cuda:0",
+            "analysis_max_abs_diff": 0.0,
+            "analysis_bitwise_equal": true,
+            "analysis_abs_max": 22.314207077026367
+          },
+          {
+            "valid": "20200105T00",
+            "n_tokens": 17379,
+            "checkpoint_step": 131520,
+            "checkpoint_best": 0.8056148034760863,
+            "device": "cuda:0",
+            "analysis_max_abs_diff": 0.0,
+            "analysis_bitwise_equal": true,
+            "analysis_abs_max": 23.360116958618164
+          }
+        ]
+      }
+    },
+    "tests_passed": {
+      "pass": true,
+      "evidence": {
+        "generated": "2026-12-18T12:31:30",
+        "git_head": "03c1ccd7a5ccddc9641835c37523306ba2c1858a",
+        "command": "tests -m not slow and not requires_gcs -q -p no:cacheprovider",
+        "returncode": 0,
+        "passed": 239,
+        "failed": 0,
+        "skipped": 6,
+        "errors": 0,
+        "deselected": 42,
+        "elapsed_seconds": 277.5,
+        "log": "outputs/dataset_v1/logs/pytest_regression_dataset_v1.log"
+      }
+    }
+  },
+  "missing_required_items": [],
+  "limitations": [
+    {
+      "item": "aircar archive gaps (NNJA source side)",
+      "split": "train",
+      "cycles_archive_missing": 10,
+      "cycles_partial": 22,
+      "handling": "explicit empty block (archive_missing) or partial window (partial_archive); never counted as 'no observation'; denominator unchanged",
+      "months_over_5pct": "see audit/archive_monthly_rates.csv"
+    },
+    {
+      "item": "aircar archive gaps (NNJA source side)",
+      "split": "val",
+      "cycles_archive_missing": 28,
+      "cycles_partial": 8,
+      "handling": "explicit empty block (archive_missing) or partial window (partial_archive); never counted as 'no observation'; denominator unchanged",
+      "months_over_5pct": "see audit/archive_monthly_rates.csv"
+    },
+    {
+      "item": "aircar archive gaps (NNJA source side)",
+      "split": "test",
+      "cycles_archive_missing": 119,
+      "cycles_partial": 4,
+      "handling": "explicit empty block (archive_missing) or partial window (partial_archive); never counted as 'no observation'; denominator unchanged",
+      "months_over_5pct": "see audit/archive_monthly_rates.csv"
+    },
+    {
+      "item": "months with > 5 % aircar missing/partial cycles",
+      "months": [
+        "2020-05",
+        "2021-07",
+        "2021-08",
+        "2021-09",
+        "2021-10",
+        "2022-04"
+      ],
+      "rates": [
+        0.097,
+        0.073,
+        0.073,
+        0.075,
+        0.073,
+        1.0
+      ],
+      "explanation": "NNJA upper-air family gaps (aircar / aircft / adpupa all absent): 2021-07-25→10-26 on days 25–26 of each month, 2022-03-22 00Z, 2022-04 whole month; the t−6h object recovers part of the first cycle after each gap (partial_archive)"
+    },
+    {
+      "item": "drifter wind masked",
+      "detail": "TIWM values 8/12 undocumented; anemometer height and platform-motion correction unknown → wind not an input (kept in the canonical layer for traceability)"
+    },
+    {
+      "item": "METAR negative receipt latencies",
+      "detail": "≈1.8 % of WB2 records have timeReceived < timeObs (clock skew, min ≈ −56 min); visibility rule applied as-is; counted in the funnel"
+    },
+    {
+      "item": "masked drifting-buoy identifiers (MASKSTID)",
+      "detail": "≈16 % of drifting-buoy reports hide the platform id; V1 keys them by content (0.01° position + minute) so they are never merged into one station — this raises the drifter token count relative to C0/C0+ (itemised in audit/legacy_source_adapter_vs_c0plus.csv)"
+    },
+    {
+      "item": "tie-break of equal receipts",
+      "detail": "when two transmissions of the same report carry the same receipt minute, V1 keeps the one from the t−6h object first (file_idx, msg, subset order); the C0/C0+ caches depended on their parquet concatenation order"
+    },
+    {
+      "item": "2023 readiness",
+      "detail": "sealed; see sealed_2023 in the manifest (ERA5 complete, AIFS backgrounds not prepared, aircar listing 1100/1460, METAR not fetched)"
+    }
+  ],
+  "sealed_2023": {
+    "status": "sealed — integrity / availability only; nothing decoded, read numerically, fitted or evaluated",
+    "era5_cycles_present": 1460,
+    "backgrounds_present": 1,
+    "backgrounds_note": "AIFS inputs for 2023 were never prepared (only the trailing 2023-01-01T00 state exists); preparing them is a separate task",
+    "aircar_listing": {
+      "cycles_present": 1100,
+      "cycles_expected": 1460,
+      "GiB": 13.977,
+      "name_patterns": [
+        "gdas.YYYYMMDD.tHHz.aircar.bufr_d.nr"
+      ]
+    },
+    "aircar_missing_cycles": 360,
+    "sfcshp_listing": {
+      "cycles_present": 1460,
+      "cycles_expected": 1460,
+      "GiB": 13.591,
+      "name_patterns": [
+        "gdas.YYYYMMDD.tHHz.sfcshp.bufr_d.nr"
+      ]
+    },
+    "metar": "not fetched / not built (sealed)",
+    "ready_for_use": false
+  },
+  "resources": {
+    "download": {
+      "objects": 14436,
+      "bytes": 125073681832,
+      "GiB": 116.48,
+      "network_bytes": 122594218912,
+      "reused_objects": 282,
+      "elapsed_seconds_all_runs": null,
+      "rate_MiB_s_observed": "≈27 (16 workers)",
+      "retries": "see raw/ledger.jsonl (attempts per object)",
+      "location": "/home/user/hdd/jialiang/offgrid-da/data/nnja"
+    },
+    "decode": {
+      "objects": 14436,
+      "rows": 1009839483,
+      "cpu_hours_pybufrkit": 307.4,
+      "canonical_GiB": 21.14,
+      "workers": "24 → 48 → 80 (venv-bufr)",
+      "wall": "≈4 h following the download"
+    },
+    "static": {
+      "download_bytes": 3577001,
+      "lsm_reused_from_c0plus": true
+    },
+    "metar_view": {
+      "files": 7306,
+      "GiB": 2.85
+    },
+    "aircraft_view": {
+      "files": 7306,
+      "GiB": 14.99
+    },
+    "drifter_view": {
+      "files": 7306,
+      "GiB": 0.45
+    },
+    "canonical": {
+      "files": 14559,
+      "GiB": 21.18
+    },
+    "raw_nnja": {
+      "files": 14436,
+      "GiB": 116.48,
+      "filesystem": "HDD /dev/sda (23 TiB free at start)"
+    },
+    "disk": {
+      "nvme_free_GiB_at_start": 2700,
+      "note": "see docs report for measured free space before / after"
+    }
+  },
+  "shards": {
+    "raw_ledger": {
+      "path": "outputs/dataset_v1/raw/ledger.jsonl",
+      "sha256": "805d7be3548be39c2154e65b918f6bfb954614e949a6bc3b313f0e5f77bfb884",
+      "entries": 14436
+    },
+    "inventory_sha256": "cdfc2ab4726e63ddd63c485577c1673af99100935e4679a9169f85d3457384dc",
+    "canonical_manifest_sha256": "1d916015eb53243cfb1ec1265909957c60052ed205da675238007e5fd547e796",
+    "metar_manifest_sha256": "6931d90020fc5f2f659bf2940932a0747300e1c6478334f865b30a41619c716e",
+    "aircraft_manifest_sha256": "7ad52d7b12082ea7ed8a75da13a93f328a629c2b71b0a0367f4ecde3f312a222",
+    "drifter_manifest_sha256": "7318e99f0ff68e23477d52af9d8c32e97da44b684140030fd2ec4fd087144d11",
+    "availability_sha256": "b85529c05e9759318b74cb7157e54ae9b282bb8fb137a1be1575cb1dd9f4f315"
+  },
+  "commands": {
+    "inventory": ".venv/bin/python scripts/dataset_v1_raw.py inventory",
+    "download": "tmux new-session -d -s dsv1_download 'cd <repo> && .venv/bin/python scripts/dataset_v1_raw.py download --workers 16 2>&1 | tee outputs/dataset_v1/logs/download.log'",
+    "verify": ".venv/bin/python scripts/dataset_v1_raw.py verify",
+    "decode": "tmux new-session -d -s dsv1_decode 'cd <repo> && PYTHONPATH=src /home/user/ssd/jialiang/offgrid-da/venv-bufr/bin/python -m offgrid_da.dataset_v1.decode --follow --workers 80 2>&1 | tee outputs/dataset_v1/logs/decode.log'",
+    "metar_view": "tmux new-session -d -s dsv1_metar 'cd <repo> && .venv/bin/python -m offgrid_da.dataset_v1.metar_view 24'",
+    "static": ".venv/bin/python -m offgrid_da.dataset_v1.static",
+    "views": ".venv/bin/python -m offgrid_da.dataset_v1.views 24",
+    "availability": ".venv/bin/python -m offgrid_da.dataset_v1.availability",
+    "stats": "tmux new-session -d -s dsv1_stats 'cd <repo> && .venv/bin/python -m offgrid_da.dataset_v1.stats 24'",
+    "audit": "tmux new-session -d -s dsv1_audit 'cd <repo> && .venv/bin/python -m offgrid_da.dataset_v1.audit 24'",
+    "legacy_checks": ".venv/bin/python scripts/dataset_v1_checks.py legacy",
+    "tests": ".venv/bin/python -m pytest tests -m 'not slow and not requires_gcs' -q",
+    "freeze": ".venv/bin/python -m offgrid_da.dataset_v1.freeze"
+  },
+  "recovery": {
+    "download": "resumable: re-run the download command; verified objects (ledger entry + size) are skipped; interrupted .part files are re-downloaded",
+    "decode": "resumable: --follow skips objects whose canonical parquet matches the recorded sha",
+    "views_metar_stats_audit": "idempotent: existing outputs with the current signature are reused (force rebuild with a code change → new signature)",
+    "after_reboot": "tmux sessions are not preserved; restart each step in order (download → decode → views → metar → stats → audit → freeze); every step records its own manifest"
+  },
+  "not_committed": "raw NNJA objects (HDD), canonical parquet, cycle views, ERA5 / AIFS data, checkpoints, caches — all under outputs/ or the HDD data directory (git-ignored); committed: code, tests, configs, manifests, summary tables, report"
+}

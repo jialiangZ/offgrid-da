@@ -1,0 +1,437 @@
+{
+  "generated": "2026-12-18T12:02:44",
+  "git_head": "03c1ccd7a5ccddc9641835c37523306ba2c1858a",
+  "expected_cycles": {
+    "2018": 1460,
+    "2019": 1460,
+    "2020": 1464,
+    "2021": 1460,
+    "2022": 1460,
+    "2023": 1460
+  },
+  "splits": {
+    "train": "2018–2020 (4,384 cycles)",
+    "val": "2021 (1,460)",
+    "test": "2022 (1,460); dev_reeval_00z = 365 cycles at 00Z (subset, not counted twice)",
+    "sealed": "2023 (integrity / availability only)"
+  },
+  "era5_files": {
+    "2018": {
+      "0": {
+        "n_times": 365,
+        "lat_first_last": [
+          -90.0,
+          90.0
+        ],
+        "lon_first_last": [
+          0.0,
+          358.5
+        ],
+        "n_vars": 10,
+        "bytes": 3476696559
+      },
+      "6": {
+        "n_times": 365,
+        "lat_first_last": [
+          -90.0,
+          90.0
+        ],
+        "lon_first_last": [
+          0.0,
+          358.5
+        ],
+        "n_vars": 10,
+        "bytes": 3476696559
+      },
+      "12": {
+        "n_times": 365,
+        "lat_first_last": [
+          -90.0,
+          90.0
+        ],
+        "lon_first_last": [
+          0.0,
+          358.5
+        ],
+        "n_vars": 10,
+        "bytes": 3476696559
+      },
+      "18": {
+        "n_times": 365,
+        "lat_first_last": [
+          -90.0,
+          90.0
+        ],
+        "lon_first_last": [
+          0.0,
+          358.5
+        ],
+        "n_vars": 10,
+        "bytes": 3476696559
+      }
+    },
+    "2019": {
+      "0": {
+        "n_times": 365,
+        "lat_first_last": [
+          -90.0,
+          90.0
+        ],
+        "lon_first_last": [
+          0.0,
+          358.5
+        ],
+        "n_vars": 10,
+        "bytes": 3476696559
+      },
+      "6": {
+        "n_times": 365,
+        "lat_first_last": [
+          -90.0,
+          90.0
+        ],
+        "lon_first_last": [
+          0.0,
+          358.5
+        ],
+        "n_vars": 10,
+        "bytes": 3476696559
+      },
+      "12": {
+        "n_times": 365,
+        "lat_first_last": [
+          -90.0,
+          90.0
+        ],
+        "lon_first_last": [
+          0.0,
+          358.5
+        ],
+        "n_vars": 10,
+        "bytes": 3476696559
+      },
+      "18": {
+        "n_times": 365,
+        "lat_first_last": [
+          -90.0,
+          90.0
+        ],
+        "lon_first_last": [
+          0.0,
+          358.5
+        ],
+        "n_vars": 10,
+        "bytes": 3476696559
+      }
+    },
+    "2020": {
+      "0": {
+        "n_times": 366,
+        "lat_first_last": [
+          -90.0,
+          90.0
+        ],
+        "lon_first_last": [
+          0.0,
+          358.5
+        ],
+        "n_vars": 10,
+        "bytes": 3486221687
+      },
+      "6": {
+        "n_times": 366,
+        "lat_first_last": [
+          -90.0,
+          90.0
+        ],
+        "lon_first_last": [
+          0.0,
+          358.5
+        ],
+        "n_vars": 10,
+        "bytes": 3486221687
+      },
+      "12": {
+        "n_times": 366,
+        "lat_first_last": [
+          -90.0,
+          90.0
+        ],
+        "lon_first_last": [
+          0.0,
+          358.5
+        ],
+        "n_vars": 10,
+        "bytes": 3486221687
+      },
+      "18": {
+        "n_times": 366,
+        "lat_first_last": [
+          -90.0,
+          90.0
+        ],
+        "lon_first_last": [
+          0.0,
+          358.5
+        ],
+        "n_vars": 10,
+        "bytes": 3486221687
+      }
+    },
+    "2021": {
+      "0": {
+        "n_times": 365,
+        "lat_first_last": [
+          -90.0,
+          90.0
+        ],
+        "lon_first_last": [
+          0.0,
+          358.5
+        ],
+        "n_vars": 10,
+        "bytes": 3476696559
+      },
+      "6": {
+        "n_times": 365,
+        "lat_first_last": [
+          -90.0,
+          90.0
+        ],
+        "lon_first_last": [
+          0.0,
+          358.5
+        ],
+        "n_vars": 10,
+        "bytes": 3476696559
+      },
+      "12": {
+        "n_times": 365,
+        "lat_first_last": [
+          -90.0,
+          90.0
+        ],
+        "lon_first_last": [
+          0.0,
+          358.5
+        ],
+        "n_vars": 10,
+        "bytes": 3476696559
+      },
+      "18": {
+        "n_times": 365,
+        "lat_first_last": [
+          -90.0,
+          90.0
+        ],
+        "lon_first_last": [
+          0.0,
+          358.5
+        ],
+        "n_vars": 10,
+        "bytes": 3476696559
+      }
+    },
+    "2022": {
+      "0": {
+        "n_times": 365,
+        "lat_first_last": [
+          -90.0,
+          90.0
+        ],
+        "lon_first_last": [
+          0.0,
+          358.5
+        ],
+        "n_vars": 10,
+        "bytes": 3476696559
+      },
+      "6": {
+        "n_times": 365,
+        "lat_first_last": [
+          -90.0,
+          90.0
+        ],
+        "lon_first_last": [
+          0.0,
+          358.5
+        ],
+        "n_vars": 10,
+        "bytes": 3476696559
+      },
+      "12": {
+        "n_times": 365,
+        "lat_first_last": [
+          -90.0,
+          90.0
+        ],
+        "lon_first_last": [
+          0.0,
+          358.5
+        ],
+        "n_vars": 10,
+        "bytes": 3476696559
+      },
+      "18": {
+        "n_times": 365,
+        "lat_first_last": [
+          -90.0,
+          90.0
+        ],
+        "lon_first_last": [
+          0.0,
+          358.5
+        ],
+        "n_vars": 10,
+        "bytes": 3476696559
+      }
+    },
+    "2023": {
+      "0": {
+        "n_times": 365,
+        "lat_first_last": [
+          -90.0,
+          90.0
+        ],
+        "lon_first_last": [
+          0.0,
+          358.5
+        ],
+        "n_vars": 10,
+        "bytes": 3476690994
+      },
+      "6": {
+        "n_times": 365,
+        "lat_first_last": [
+          -90.0,
+          90.0
+        ],
+        "lon_first_last": [
+          0.0,
+          358.5
+        ],
+        "n_vars": 10,
+        "bytes": 3476690994
+      },
+      "12": {
+        "n_times": 365,
+        "lat_first_last": [
+          -90.0,
+          90.0
+        ],
+        "lon_first_last": [
+          0.0,
+          358.5
+        ],
+        "n_vars": 10,
+        "bytes": 3476690994
+      },
+      "18": {
+        "n_times": 365,
+        "lat_first_last": [
+          -90.0,
+          90.0
+        ],
+        "lon_first_last": [
+          0.0,
+          358.5
+        ],
+        "n_vars": 10,
+        "bytes": 3476690994
+      }
+    }
+  },
+  "background_manifests": {
+    "train_val": "/home/user/ssd/jialiang/Projects/offgrid-da/outputs/single_da_12_aifs_background/backgrounds/manifest.json",
+    "2022": "/home/user/ssd/jialiang/Projects/offgrid-da/experiments/aifs-background/data/bg_aifs_2022/manifest.json"
+  },
+  "summary": {
+    "sealed": {
+      "cycles": 1460,
+      "background_present": 1,
+      "era5_present": 1460,
+      "pair_ok": 1,
+      "metar_ok": 0
+    },
+    "test": {
+      "cycles": 1460,
+      "background_present": 1460,
+      "era5_present": 1460,
+      "pair_ok": 1460,
+      "metar_ok": 1460,
+      "aircraft_archive": {
+        "ok": 1337,
+        "archive_missing": 119,
+        "partial_archive": 4
+      },
+      "aircraft_view": {
+        "ok": 1337,
+        "archive_missing": 119,
+        "partial_archive": 4
+      },
+      "aircraft_records_median": 104472.5,
+      "drifter_archive": {
+        "ok": 1460
+      },
+      "drifter_view": {
+        "ok": 1460
+      },
+      "drifter_records_median": 1188.5
+    },
+    "train": {
+      "cycles": 4384,
+      "background_present": 4384,
+      "era5_present": 4384,
+      "pair_ok": 4384,
+      "metar_ok": 4384,
+      "aircraft_archive": {
+        "ok": 4352,
+        "partial_archive": 22,
+        "archive_missing": 10
+      },
+      "aircraft_view": {
+        "ok": 4352,
+        "partial_archive": 22,
+        "archive_missing": 10
+      },
+      "aircraft_records_median": 129630.5,
+      "drifter_archive": {
+        "ok": 4384
+      },
+      "drifter_view": {
+        "ok": 4384
+      },
+      "drifter_records_median": 4762.0
+    },
+    "val": {
+      "cycles": 1460,
+      "background_present": 1460,
+      "era5_present": 1460,
+      "pair_ok": 1460,
+      "metar_ok": 1460,
+      "aircraft_archive": {
+        "ok": 1424,
+        "archive_missing": 28,
+        "partial_archive": 8
+      },
+      "aircraft_view": {
+        "ok": 1424,
+        "archive_missing": 28,
+        "partial_archive": 8
+      },
+      "aircraft_records_median": 87870.5,
+      "drifter_archive": {
+        "ok": 1460
+      },
+      "drifter_view": {
+        "ok": 1460
+      },
+      "drifter_records_median": 1183.0
+    },
+    "dev_reeval_00z": {
+      "cycles": 365
+    }
+  },
+  "cycles_2018_2022": 7304,
+  "note": "pairing is by UTC valid time; nothing assumes array-index alignment between sources"
+}

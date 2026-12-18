@@ -1,0 +1,12 @@
+{
+  "schema": "dataset_v1.loss_weights/1",
+  "legacy_da09": {
+    "path": "outputs/single_da_09_full82_loss_balanced/loss_statistics.json",
+    "sha256": "bb22d6060334db7a03d5c5bdc12c82fcf5df3a19968bbc4b7955b86eb0143657",
+    "exists": true
+  },
+  "rule": "physical RMSE of a channel = normalised RMSE × state std of that channel; wind-vector RMSE = sqrt(mean(u², v²)) after pooling the SSE of u and v, never the mean of two RMSEs",
+  "generated": "2026-12-18T12:00:52",
+  "git_head": "03c1ccd7a5ccddc9641835c37523306ba2c1858a",
+  "signature": "986bc32497e72470f6e8a81fc2bb268042f49562af7ac6d8dd5ff845d3109499"
+}

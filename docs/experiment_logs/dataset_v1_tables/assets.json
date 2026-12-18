@@ -1,0 +1,420 @@
+{
+  "generated": "2026-12-18T12:02:45",
+  "git_head": "03c1ccd7a5ccddc9641835c37523306ba2c1858a",
+  "assets": [
+    {
+      "asset": "aifs_background_2018_2021",
+      "category": "state",
+      "path": "/home/user/ssd/jialiang/Projects/offgrid-da/outputs/single_da_12_aifs_background/backgrounds",
+      "format": "npz (surface [4,1,121,240], level [6,13,121,240], float32)",
+      "source": "AIFS-single-1.1 +6h via run_aifs_background.py",
+      "version_or_hash": "manifest sha a9ba025acb4b1d7e; ckpt 6acedcd2baee0e4a; downscale N320 -> 0.25 deg -> 7x7 box average -> 240x121 (boxavg convention)",
+      "license": "ECMWF AIFS weights (research use, per ECMWF licence); derived fields internal",
+      "size": {
+        "files": 5845,
+        "bytes": 48079960129
+      },
+      "coverage": "['2018-01-01T00:00:00Z', '2022-01-01T00:00:00Z'] (5844 cycles)",
+      "live_dependencies": "da_12 / Step 8.5 / obs_time / obs_selection datasets (by manifest valid_utc)",
+      "reusability_for_v1": "reused unchanged — V1 reads the same files and sha256",
+      "gap_or_note": "2022 not in this manifest",
+      "role_in_v1": "background state (all splits 2018–2021)"
+    },
+    {
+      "asset": "aifs_background_2022",
+      "category": "state",
+      "path": "/home/user/ssd/jialiang/Projects/offgrid-da/experiments/aifs-background/data/bg_aifs_2022",
+      "format": "npz (same layout)",
+      "source": "AIFS-single-1.1 +6h",
+      "version_or_hash": "manifest sha 9058cb634161d663",
+      "license": "as above",
+      "size": {
+        "files": 1461,
+        "bytes": 12019603795
+      },
+      "coverage": "2022-01-01T00 … 2023-01-01T00 (1461 states incl. one 2023 trailing state)",
+      "live_dependencies": "step6/step7/step8 2022 evaluations (by manifest valid_utc)",
+      "reusability_for_v1": "reused unchanged",
+      "gap_or_note": "only one 2023 state (2023-01-01T00): 2023 backgrounds not prepared (sealed)",
+      "role_in_v1": "background state (test split 2022)"
+    },
+    {
+      "asset": "era5_1p5_2017_2023",
+      "category": "state",
+      "path": "/home/user/hdd/jialiang/offgrid-da/data/arches/era5_240/full",
+      "format": "NetCDF, one file per year × UTC hour, 10 variables",
+      "source": "WeatherBench2 / ARCO ERA5 on the 1.5° grid (era5_240)",
+      "version_or_hash": "file sizes verified against the ingest snapshot (rebuild 2026-12-12)",
+      "license": "Copernicus ERA5 (open data)",
+      "size": {
+        "files": 28,
+        "bytes": 97385581904
+      },
+      "coverage": "2017–2023 (28 files; 2018–2023 time coordinates verified in availability.csv)",
+      "live_dependencies": "all experiments (reference / target; xarray lazy open)",
+      "reusability_for_v1": "reused unchanged",
+      "gap_or_note": "—",
+      "role_in_v1": "reference / target state (all splits); 2023 integrity only"
+    },
+    {
+      "asset": "arches_t2m_background_families",
+      "category": "legacy index",
+      "path": "/home/user/hdd/jialiang/offgrid-da/data/arches/bg_t2m_train_2018_2020",
+      "format": "npz per cycle",
+      "source": "ArchesWeather 250k T2M forecasts",
+      "version_or_hash": "frozen 2026-10-31",
+      "license": "—",
+      "size": {
+        "files": 4385,
+        "bytes": 1706518991
+      },
+      "coverage": "2018–2020",
+      "live_dependencies": "MultivarMetarDataset → FullStateInputDataset → LazyArchesDataset (index of da_12 / Step 8.5 / obs_time datasets)",
+      "reusability_for_v1": "NOT used by V1 (V1 pairs by UTC valid time)",
+      "gap_or_note": "kept for historical reproducibility only",
+      "role_in_v1": "legacy index dependency of the historical da_12-family datasets"
+    },
+    {
+      "asset": "legacy_sample_cache",
+      "category": "legacy index",
+      "path": "/home/user/ssd/jialiang/Projects/offgrid-da/outputs/da_sample_cache",
+      "format": "pt per cycle",
+      "source": "single_da_06 observation cache",
+      "version_or_hash": "signature-protected",
+      "license": "internal",
+      "size": {
+        "files": 5846,
+        "bytes": 5128811952
+      },
+      "coverage": "2018–2022",
+      "live_dependencies": "MultivarMetarDataset (cache_signature check)",
+      "reusability_for_v1": "NOT used by V1",
+      "gap_or_note": "kept for historical reproducibility",
+      "role_in_v1": "legacy"
+    },
+    {
+      "asset": "wb2_metar_hourly_partitions",
+      "category": "observation raw",
+      "path": "/home/user/ssd/jialiang/Projects/offgrid-da/outputs/cache",
+      "format": "content-addressed parquet (sha1 of the gs URL)",
+      "source": "WeatherBench2/MADIS METAR timeObs-by-hour",
+      "version_or_hash": "layout metar-timeObs-by-hour_2001-07-01T00_2024-01-01T00",
+      "license": "MADIS/NOAA public (WB2)",
+      "size": {
+        "files": 43848,
+        "bytes": 12978317061
+      },
+      "coverage": "2018–2022 (43,848 hourly partitions; 2023 not fetched)",
+      "live_dependencies": "metar_timeline.MetarHistory (V1 METAR view) and the H6 production cache",
+      "reusability_for_v1": "reused unchanged",
+      "gap_or_note": "—",
+      "role_in_v1": "raw METAR (all splits)"
+    },
+    {
+      "asset": "h6_production_metar_cache",
+      "category": "legacy derived",
+      "path": "/home/user/ssd/jialiang/Projects/offgrid-da/outputs/obs_time_pilot/metar_cache/befdbf8672f8fc87c071010a37ec5487253540744bd85b7ca530a8140cb612f8",
+      "format": "torch pt per cycle (normalised tokens)",
+      "source": "obs_time cache_builder (signature befdbf86)",
+      "version_or_hash": "befdbf86…",
+      "license": "internal",
+      "size": {
+        "files": 7304,
+        "bytes": 19992362280
+      },
+      "coverage": "2018–2022 (7,304 files)",
+      "live_dependencies": "H6 / L6 / M1 / C0 / C0+ experiments (obs_time_lib.ExpData)",
+      "reusability_for_v1": "NOT used by V1; reproduced bit-for-bit by dataset_v1.legacy_h6",
+      "gap_or_note": "kept for historical reproducibility",
+      "role_in_v1": "legacy derived view"
+    },
+    {
+      "asset": "metar_v1_cycle_view",
+      "category": "observation canonical (V1)",
+      "path": "/home/user/ssd/jialiang/Projects/offgrid-da/outputs/dataset_v1/cycles/metar",
+      "format": "npz per cycle (physical units; latest per station × variable × hourly bin; context + held-out + alias flag)",
+      "source": "WB2/MADIS partitions → metar_timeline.hourly_latest (frozen QC chain)",
+      "version_or_hash": "signature 52f9c8347528604b",
+      "license": "derived from MADIS/NOAA public data",
+      "size": {
+        "files": 7304,
+        "bytes": 3053391099
+      },
+      "coverage": "2018–2022 (7,304 cycles); 2023 sealed",
+      "live_dependencies": "V1 dataset (metar_records) and legacy_h6",
+      "reusability_for_v1": "V1 product",
+      "gap_or_note": "—",
+      "role_in_v1": "METAR canonical view"
+    },
+    {
+      "asset": "nnja_aircar_raw",
+      "category": "observation raw",
+      "path": "/home/user/hdd/jialiang/offgrid-da/data/nnja/aircar",
+      "format": "BUFR (NCEP re-encoded WMO BUFR, bufr_d)",
+      "source": "NOAA/NCEP NNJA conv/convbufr/aircar (s3://noaa-reanalyses-pds)",
+      "version_or_hash": "ledger 14436 entries; per-object sha256 in raw/ledger.jsonl",
+      "license": "U.S. Government work (public domain)",
+      "size": {
+        "objects": 7131,
+        "bytes": 82478195000,
+        "reused_from_earlier_phases": 179,
+        "downloaded": 6952
+      },
+      "coverage": "2018–2022 (7130 cycles present of 14,608 expected; boundary 2017-12-31T18; 2023 listed only: 1100/1460)",
+      "live_dependencies": "V1 canonical decode (venv-bufr)",
+      "reusability_for_v1": "V1 raw layer",
+      "gap_or_note": "archive gaps by year {'2018': 6, '2019': 0, '2020': 15, '2021': 32, '2022': 121}; 2023: incomplete (not downloaded)",
+      "role_in_v1": "raw ACARS (NNJA aircar)"
+    },
+    {
+      "asset": "canonical_aircar",
+      "category": "observation canonical (V1)",
+      "path": "/home/user/ssd/jialiang/Projects/offgrid-da/outputs/dataset_v1/canonical/aircar",
+      "format": "parquet per NNJA object (all decoded reports, physical units, QC flags, var masks)",
+      "source": "pybufrkit 0.2.26 decoders (obs_selection.decode) + dataset_v1.canonical",
+      "version_or_hash": "schema dataset_v1.canonical/1",
+      "license": "derived from NNJA public domain",
+      "size": {},
+      "coverage": "2018–2022 (+ boundary object)",
+      "live_dependencies": "V1 cycle views (views.build_view)",
+      "reusability_for_v1": "V1 product",
+      "gap_or_note": "—",
+      "role_in_v1": "canonical ACARS (NNJA aircar)"
+    },
+    {
+      "asset": "cycle_view_aircraft",
+      "category": "observation view (V1)",
+      "path": "/home/user/ssd/jialiang/Projects/offgrid-da/outputs/dataset_v1/cycles/aircraft",
+      "format": "npz per cycle (strict records, physical units, no thinning)",
+      "source": "dataset_v1.views (window (t−6h, t], receipt ≤ t+30 min, stable-key dedup)",
+      "version_or_hash": "signature b4480b52921f0577",
+      "license": "derived from NNJA public domain",
+      "size": {
+        "cycles": 7304,
+        "bytes": 16094504013,
+        "status": {
+          "ok": 7113,
+          "archive_missing": 157,
+          "partial_archive": 34
+        }
+      },
+      "coverage": "2018–2022",
+      "live_dependencies": "V1 dataset (features.derive_source_records), stats, legacy_sources",
+      "reusability_for_v1": "V1 product",
+      "gap_or_note": "archive gaps flagged per cycle (partial_archive / archive_missing)",
+      "role_in_v1": "cycle view ACARS (NNJA aircar)"
+    },
+    {
+      "asset": "nnja_sfcshp_raw",
+      "category": "observation raw",
+      "path": "/home/user/hdd/jialiang/offgrid-da/data/nnja/sfcshp",
+      "format": "BUFR (NCEP re-encoded WMO BUFR, bufr_d)",
+      "source": "NOAA/NCEP NNJA conv/convbufr/sfcshp (s3://noaa-reanalyses-pds)",
+      "version_or_hash": "ledger 14436 entries; per-object sha256 in raw/ledger.jsonl",
+      "license": "U.S. Government work (public domain)",
+      "size": {
+        "objects": 7305,
+        "bytes": 42595486832,
+        "reused_from_earlier_phases": 103,
+        "downloaded": 7202
+      },
+      "coverage": "2018–2022 (7304 cycles present of 14,608 expected; boundary 2017-12-31T18; 2023 listed only: 1460/1460)",
+      "live_dependencies": "V1 canonical decode (venv-bufr)",
+      "reusability_for_v1": "V1 raw layer",
+      "gap_or_note": "archive gaps by year {'2018': 0, '2019': 0, '2020': 0, '2021': 0, '2022': 0}; 2023: complete (not downloaded)",
+      "role_in_v1": "raw drifting buoys (NNJA sfcshp)"
+    },
+    {
+      "asset": "canonical_sfcshp",
+      "category": "observation canonical (V1)",
+      "path": "/home/user/ssd/jialiang/Projects/offgrid-da/outputs/dataset_v1/canonical/sfcshp",
+      "format": "parquet per NNJA object (all decoded reports, physical units, QC flags, var masks)",
+      "source": "pybufrkit 0.2.26 decoders (obs_selection.decode) + dataset_v1.canonical",
+      "version_or_hash": "schema dataset_v1.canonical/1",
+      "license": "derived from NNJA public domain",
+      "size": {},
+      "coverage": "2018–2022 (+ boundary object)",
+      "live_dependencies": "V1 cycle views (views.build_view)",
+      "reusability_for_v1": "V1 product",
+      "gap_or_note": "—",
+      "role_in_v1": "canonical drifting buoys (NNJA sfcshp)"
+    },
+    {
+      "asset": "cycle_view_drifter",
+      "category": "observation view (V1)",
+      "path": "/home/user/ssd/jialiang/Projects/offgrid-da/outputs/dataset_v1/cycles/drifter",
+      "format": "npz per cycle (strict records, physical units, no thinning)",
+      "source": "dataset_v1.views (window (t−6h, t], receipt ≤ t+30 min, stable-key dedup)",
+      "version_or_hash": "signature b4480b52921f0577",
+      "license": "derived from NNJA public domain",
+      "size": {
+        "cycles": 7304,
+        "bytes": 485431056,
+        "status": {
+          "ok": 7304
+        }
+      },
+      "coverage": "2018–2022",
+      "live_dependencies": "V1 dataset (features.derive_source_records), stats, legacy_sources",
+      "reusability_for_v1": "V1 product",
+      "gap_or_note": "archive gaps flagged per cycle (partial_archive / archive_missing)",
+      "role_in_v1": "cycle view drifting buoys (NNJA sfcshp)"
+    },
+    {
+      "asset": "static_1p5",
+      "category": "static",
+      "path": "/home/user/ssd/jialiang/Projects/offgrid-da/outputs/dataset_v1/static/static_1p5.npz",
+      "format": "npz (8 channels + 3 scoring masks + 0.25° sources)",
+      "source": "ARCO-ERA5 land_sea_mask + geopotential_at_surface",
+      "version_or_hash": "sha 42db637869a95a06",
+      "license": "Copernicus ERA5 (open data)",
+      "size": {
+        "bytes": 9336742
+      },
+      "coverage": "invariant",
+      "live_dependencies": "V1 dataset (include_static), scoring masks, orography differences",
+      "reusability_for_v1": "V1 product",
+      "gap_or_note": "optional fields (lakes, vegetation, soil) recorded as available, not required",
+      "role_in_v1": "static channels"
+    },
+    {
+      "asset": "stats_v1",
+      "category": "statistics",
+      "path": "/home/user/ssd/jialiang/Projects/offgrid-da/outputs/dataset_v1/stats/986bc32497e72470f6e8a81fc2bb268042f49562af7ac6d8dd5ff845d3109499",
+      "format": "json (state / obs / loss-weight reference)",
+      "source": "dataset_v1.stats (train 2018–2020 only)",
+      "version_or_hash": "986bc32497e72470",
+      "license": "internal",
+      "size": {
+        "files": 3,
+        "bytes": 50165
+      },
+      "coverage": "fitted on 2018–2020",
+      "live_dependencies": "V1 dataset (normalisation = obs_moments)",
+      "reusability_for_v1": "V1 product",
+      "gap_or_note": "legacy_state normalisation remains the default for reproduction",
+      "role_in_v1": "versioned statistics"
+    },
+    {
+      "asset": "legacy_normalization_da12",
+      "category": "statistics",
+      "path": "/home/user/ssd/jialiang/Projects/offgrid-da/outputs/single_da_12_aifs_background/normalization.json",
+      "format": "json",
+      "source": "prepare_full_state_input.py (train 2018–2020 82ch moments)",
+      "version_or_hash": "sha 2c434e6505384f4a",
+      "license": "internal",
+      "size": {
+        "bytes": 11186
+      },
+      "coverage": "2018–2020",
+      "live_dependencies": "all historical experiments; V1 default normalisation (legacy_state)",
+      "reusability_for_v1": "reused unchanged",
+      "gap_or_note": "—",
+      "role_in_v1": "state normalisation (legacy_state) + METAR/ACARS token normalisation"
+    },
+    {
+      "asset": "legacy_loss_statistics_da09",
+      "category": "statistics",
+      "path": "/home/user/ssd/jialiang/Projects/offgrid-da/outputs/single_da_09_full82_loss_balanced/loss_statistics.json",
+      "format": "json",
+      "source": "error-balanced loss weights (frozen)",
+      "version_or_hash": "sha bb22d6060334db7a",
+      "license": "internal",
+      "size": {
+        "bytes": 18499
+      },
+      "coverage": "2018–2020",
+      "live_dependencies": "all DA training / evaluation of the da_09/da_12/obs_time/obs_selection lines",
+      "reusability_for_v1": "reused unchanged (referenced by loss_weights.json)",
+      "gap_or_note": "—",
+      "role_in_v1": "loss weights (reproduction)"
+    },
+    {
+      "asset": "h6_seed42_best",
+      "category": "checkpoint",
+      "path": "/home/user/ssd/jialiang/Projects/offgrid-da/outputs/obs_time_pilot/runs/h6/seed42/best.pt",
+      "format": "torch pt (state_dict + optimizer)",
+      "source": "obs_time_pilot Phase D-METAR (H6 tiny)",
+      "version_or_hash": "sha 3b91b5004e29e8c6",
+      "license": "internal",
+      "size": {
+        "bytes": 20478791
+      },
+      "coverage": "trained 2018–2020",
+      "live_dependencies": "legacy_h6.forward_check (H6); historical evaluations",
+      "reusability_for_v1": "kept; never modified",
+      "gap_or_note": "—",
+      "role_in_v1": "frozen weights (reproduction only)"
+    },
+    {
+      "asset": "h6_seed43_best",
+      "category": "checkpoint",
+      "path": "/home/user/ssd/jialiang/Projects/offgrid-da/outputs/obs_time_pilot/runs/h6/seed43/best.pt",
+      "format": "torch pt (state_dict + optimizer)",
+      "source": "obs_time_pilot Phase D-METAR (H6 tiny)",
+      "version_or_hash": "sha a88b821bd212c426",
+      "license": "internal",
+      "size": {
+        "bytes": 20478791
+      },
+      "coverage": "trained 2018–2020",
+      "live_dependencies": "legacy_h6.forward_check (H6); historical evaluations",
+      "reusability_for_v1": "kept; never modified",
+      "gap_or_note": "—",
+      "role_in_v1": "frozen weights (reproduction only)"
+    },
+    {
+      "asset": "da12_seed42_da_best",
+      "category": "checkpoint",
+      "path": "/home/user/ssd/jialiang/Projects/offgrid-da/outputs/single_da_12_aifs_background/seed42/da/formal/best.pt",
+      "format": "torch pt (state_dict + optimizer)",
+      "source": "single_da_12 (DA tiny)",
+      "version_or_hash": "sha 83de2f014b03615b",
+      "license": "internal",
+      "size": {
+        "bytes": 19409218
+      },
+      "coverage": "trained 2018–2020",
+      "live_dependencies": "legacy_h6.forward_check (H6); historical evaluations",
+      "reusability_for_v1": "kept; never modified",
+      "gap_or_note": "—",
+      "role_in_v1": "frozen weights (reproduction only)"
+    },
+    {
+      "asset": "da12_seed43_da_best",
+      "category": "checkpoint",
+      "path": "/home/user/ssd/jialiang/Projects/offgrid-da/outputs/single_da_12_aifs_background/seed43/da/formal/best.pt",
+      "format": "torch pt (state_dict + optimizer)",
+      "source": "single_da_12 (DA tiny)",
+      "version_or_hash": "sha e4fb2cf8f2aeb84d",
+      "license": "internal",
+      "size": {
+        "bytes": 19409282
+      },
+      "coverage": "trained 2018–2020",
+      "live_dependencies": "legacy_h6.forward_check (H6); historical evaluations",
+      "reusability_for_v1": "kept; never modified",
+      "gap_or_note": "—",
+      "role_in_v1": "frozen weights (reproduction only)"
+    },
+    {
+      "asset": "c0_c0plus_source_caches",
+      "category": "legacy derived",
+      "path": "/home/user/ssd/jialiang/Projects/offgrid-da/outputs/obs_selection_h6/c0/cache",
+      "format": "torch pt per cycle (normalised A/D tokens)",
+      "source": "obs_sources.cache (C0 / C0+ signatures)",
+      "version_or_hash": "C0+ signatures f5c9ecdd… / bdafd6c5…",
+      "license": "internal",
+      "size": {
+        "files": 438,
+        "bytes": 721103764
+      },
+      "coverage": "design cycles 2018–2021",
+      "live_dependencies": "C0 / C0+ smokes and audits",
+      "reusability_for_v1": "reference for legacy_sources comparison",
+      "gap_or_note": "kept for historical reproducibility",
+      "role_in_v1": "legacy derived view"
+    }
+  ],
+  "pairing": "V1 pairs by UTC valid time (availability.csv): AIFS manifests + ERA5 time coordinates + cycle views; no array-index alignment between sources; the ArchesWeather T2M families are NOT a dependency of V1"
+}

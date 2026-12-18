@@ -1,0 +1,13 @@
+{
+  "generated": "2026-12-18T12:31:30",
+  "git_head": "03c1ccd7a5ccddc9641835c37523306ba2c1858a",
+  "command": "tests -m not slow and not requires_gcs -q -p no:cacheprovider",
+  "returncode": 0,
+  "passed": 239,
+  "failed": 0,
+  "skipped": 6,
+  "errors": 0,
+  "deselected": 42,
+  "elapsed_seconds": 277.5,
+  "log": "outputs/dataset_v1/logs/pytest_regression_dataset_v1.log"
+}
