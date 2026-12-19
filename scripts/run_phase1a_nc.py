@@ -800,7 +800,9 @@ def stage_decide(args):
                legacy_reference={"per_seed": legacy, "mean_score": legacy_mean}, all_candidates_below_legacy_reference=bool(legacy_mean is not None and max(np.mean(list(final_scores[a].values())) for a in fins) > legacy_mean),
                note_on_scope="intervals reflect only the temporal sampling variability of the 2021 validation year; they do not cover model selection, screening or the seed population; 2022/2023 untouched; analysis field only (no forecast claim)",
                generated=lib.now(), git=git_state())
-    dec["candidate_list"] = [{"arm": a, "seed": s, "checkpoint": str((lib.run_dir(a, s) / "best.pt").relative_to(ROOT)), "sha256": lib.sha256_file(lib.run_dir(a, s) / "best.pt"), "score": per_seed_score[a][s]} for a in fins for s in (42, 43)]
+    def _rel(p):
+        return str(p.relative_to(ROOT)) if ROOT in Path(p).parents else str(p)
+    dec["candidate_list"] = [{"arm": a, "seed": s, "checkpoint": _rel(lib.run_dir(a, s) / "best.pt"), "sha256": lib.sha256_file(lib.run_dir(a, s) / "best.pt") if (lib.run_dir(a, s) / "best.pt").exists() else None, "score": per_seed_score[a][s]} for a in fins for s in (42, 43)]
     dec["default_nc_overwritten"] = False; dec["phase1b_started"] = False
     lib.atomic_json(lib.SUMMARY / "decision.json", dec)
     print(json.dumps({k: dec[k] for k in ("L", "H", "r_percent", "ci95_7day", "same_direction_both_seeds", "status", "recommended", "decision", "needs_manual_review", "review_flags", "all_candidates_below_legacy_reference")}, indent=1, default=str))

@@ -619,21 +619,23 @@ def bootstrap_relative(sse_by_model: dict, den_by_day: np.ndarray, day_of_cycle:
     ``day_of_cycle``: day index per cycle.  Both models and both seeds share the resampled day indices."""
     n_days = len(den_by_day)
     models_ = list(sse_by_model)
+    if len(models_) != 2:
+        raise ValueError("bootstrap_relative compares exactly two models")
     # per-day SSE per model / seed
     day_sse = {m: {s: np.zeros((n_days, 82)) for s in seeds} for m in models_}
     for m in models_:
         for s in seeds:
             np.add.at(day_sse[m][s], day_of_cycle, sse_by_model[m][s])
+    point = {m: {str(s): scores_from_sse(sse_by_model[m][s].sum(0), den_by_day.sum(), weights) for s in seeds} for m in models_}
+    mean = {m: float(np.mean(list(point[m].values()))) for m in models_}
+    Lm = min(models_, key=lambda m: mean[m]); Hm = [m for m in models_ if m != Lm][0]      # L = lower 2-seed mean score (plan §4.2)
     idx = circular_block_indices(n_days, L, n_boot)
     w_idx_den = den_by_day[idx].sum(1)                                   # [n_boot]
     boot = {m: {s: np.sqrt(((day_sse[m][s][idx].sum(1)) / w_idx_den[:, None] * weights).sum(1)) for s in seeds} for m in models_}
-    Lm, Hm = models_[0], models_[1]
     per_seed = {str(s): 100 * (boot[Hm][s] - boot[Lm][s]) / boot[Hm][s] for s in seeds}          # per-seed r of every resample
     boot_mean = {m: np.mean([boot[m][s] for s in seeds], axis=0) for m in models_}                 # resampled 2-seed mean scores
     r = 100 * (boot_mean[Hm] - boot_mean[Lm]) / boot_mean[Hm]                                       # r on the seed-averaged scores (plan §4.2 definition)
     r_mean_of_per_seed = np.mean([per_seed[str(s)] for s in seeds], axis=0)
-    point = {m: {str(s): scores_from_sse(sse_by_model[m][s].sum(0), den_by_day.sum(), weights) for s in seeds} for m in models_}
-    mean = {m: float(np.mean(list(point[m].values()))) for m in models_}
     r_point = 100 * (mean[Hm] - mean[Lm]) / mean[Hm]
     r_seeds = {str(s): 100 * (point[Hm][str(s)] - point[Lm][str(s)]) / point[Hm][str(s)] for s in seeds}
     return {"L": Lm, "H": Hm, "block_days": L, "n_boot": int(len(r)), "r_point": r_point, "r_per_seed": r_seeds, "mean_score": mean, "score": point,

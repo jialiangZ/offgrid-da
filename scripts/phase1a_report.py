@@ -101,7 +101,8 @@ def write_report(lib) -> dict:
     for tag, lab in (("legacy_nc30_s42", "历史 Tiny NC30（10 ep→30 ep，无静态，零填充）s42"), ("legacy_nc30_s43", "历史 Tiny NC30 s43")):
         e = A["eval"].get(tag)
         if e:
-            out.append(f"| — | {lab}（参考，不参与排序） | {tag[-3:]} | {e['parameters']:,} | 30 | 30 | {e['score']:.6f} | {e['t2m_K']:.6f} | 5.46 / 3.77（Step 8.5 记录） | 310 | — | — | — | — |")
+            wall = {"legacy_nc30_s42": "5.46", "legacy_nc30_s43": "3.77（搭车 DA 同卡）"}[tag]
+            out.append(f"| — | {lab}（参考，不参与排序） | {tag[-3:]} | {e.get('parameters', 1285842):,} | 30 | 30 | {e['score']:.6f} | {e['t2m_K']:.6f} | {wall}（Step 8.5 记录） | 310 | — | — | — | — |")
     out.append("\nGPU·h = 墙钟小时（单卡）；训练 ms/步不含数据等待。推理延迟：单卡 batch 1、常驻输入、预热 20 次后同步计时 200 次，不含 I/O。\n")
     # ---- selection -----------------------------------------------------------------------------------------------------
     sel = A["selection"]
@@ -200,10 +201,10 @@ def write_report(lib) -> dict:
     curves = {}
     for (arm, seed), r in A["runs"].items():
         if r:
-            curves[f"{arm}_s{seed}"] = [{"epoch": h["epoch"], "score": h["score"], "t2m": h["t2m_rmse_K"]} for h in r["validation_history"]]
+            curves[f"{arm}_s{seed}"] = [{"epoch": h["epoch"] + 1, "score": h["score"], "t2m": h["t2m_rmse_K"]} for h in r["validation_history"]]   # ledger epochs are 0-based → report 1-based (step 0 → epoch 0)
             ep = lib.load_jsonl(lib.run_dir(arm, seed) / "epochs.jsonl")
-            for h, e in zip(curves[f"{arm}_s{seed}"][1:], ep):
-                h["train_loss_mean"] = e["train_loss_mean"]; h["clip_fraction"] = e["clip_fraction"]; h["epoch_wall_seconds"] = e["epoch_wall_seconds"]
+            for h, e in zip([c for c in curves[f"{arm}_s{seed}"] if c["epoch"] >= 1], ep):
+                h["train_loss_mean"] = e.get("train_loss_mean"); h["clip_fraction"] = e.get("clip_fraction"); h["epoch_wall_seconds"] = e.get("epoch_wall_seconds")
     out.append("## 8. 训练曲线（逐轮；完整逐周期充分统计量在 `evaluation/per_cycle_*.jsonl`）\n")
     out.append("| run | " + " | ".join(f"e{e}" for e in (1, 5, 10, 15, 20, 25, 27, 28, 29, 30)) + " | 末 3 轮 Δscore | 末 3 轮相对 |")
     out.append("|---|" + "---:|" * 12)
