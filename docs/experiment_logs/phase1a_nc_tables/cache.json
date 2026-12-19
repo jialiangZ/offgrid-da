@@ -1,0 +1,37 @@
+{
+ "built": {
+  "train": {
+   "n": 4384,
+   "complete": true,
+   "seconds": 462.2230613231659
+  },
+  "val": {
+   "n": 1460,
+   "complete": true,
+   "seconds": 36.77296447753906
+  }
+ },
+ "verified": true,
+ "verify": {
+  "train": {
+   "n_checked": 66,
+   "all_bitwise_equal": true,
+   "cache_signature": "356cf8a7ed74de96e9d35879123b70cb8663f1fc704c92354a06edf747c15b09",
+   "direct_signature": "356cf8a7ed74de96e9d35879123b70cb8663f1fc704c92354a06edf747c15b09",
+   "cache_manifest_sha256": "c0db5fa7f2db892b7057b88e532b5258c2ffd9eadd40e32f111d732ed265b31b"
+  },
+  "val": {
+   "n_checked": 66,
+   "all_bitwise_equal": true,
+   "cache_signature": "d61c984e522fb27e5535aa8f3f6b935f4c9bbdaeeb47f9d15d78a25565044a2d",
+   "direct_signature": "d61c984e522fb27e5535aa8f3f6b935f4c9bbdaeeb47f9d15d78a25565044a2d",
+   "cache_manifest_sha256": "2f56b69c38389902e39d75dcb2fb66a053e0daa0a200117477826d8d555ee06e"
+  }
+ },
+ "bytes": 111330350592,
+ "GiB": 103.6844687461853,
+ "dir": "/home/user/ssd/jialiang/Projects/offgrid-da/outputs/phase1a_nc_selection/20261219/cache",
+ "finished": "2026-12-19T16:45:24",
+ "git": null,
+ "note": "built 2026-12-19 16:33-16:41 by scripts/run_phase1a_nc.py --stage cache (8 workers; train 9.4 files/s HDD-bound, val 40 files/s page-cached); verification re-run in-process after a bug in verify_cache (cache_dir not passed) was fixed"
+}

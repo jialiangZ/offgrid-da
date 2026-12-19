@@ -1,0 +1,361 @@
+{
+ "generated": "2026-12-19T16:25:39",
+ "git": {
+  "head": "2a3af4b52d6cd959d11f89853b9633aa4f2e74ad",
+  "dirty": true
+ },
+ "tmux": [
+  "phase1a_preflight: 1 windows (created Sat Dec 19 16:25:38 2026)"
+ ],
+ "gpu_state": [
+  {
+   "index": 0,
+   "uuid": "GPU-fa1ade55-b4bb-af7c-1698-5d2d9d8eadd9",
+   "memory_used_MiB": 93409,
+   "memory_total_MiB": 97887,
+   "utilization_percent": 100
+  },
+  {
+   "index": 1,
+   "uuid": "GPU-5e147699-b743-6f35-ab7c-41ed59781114",
+   "memory_used_MiB": 95575,
+   "memory_total_MiB": 97887,
+   "utilization_percent": 100
+  },
+  {
+   "index": 2,
+   "uuid": "GPU-58af6913-0511-7f0b-1223-acf1f3b49c98",
+   "memory_used_MiB": 15,
+   "memory_total_MiB": 97887,
+   "utilization_percent": 0
+  },
+  {
+   "index": 3,
+   "uuid": "GPU-7f325da3-4c4e-9abc-9b82-13bd9b7dac72",
+   "memory_used_MiB": 15,
+   "memory_total_MiB": 97887,
+   "utilization_percent": 0
+  }
+ ],
+ "python": "3.12.16",
+ "torch": "2.13.0+cu130",
+ "numpy": "2.5.5",
+ "platform": "Linux-6.8.0-149-generic-x86_64-with-glibc2.35",
+ "freeze_v1_0_1": {
+  "path": "/home/user/ssd/jialiang/Projects/offgrid-da/outputs/dataset_v1/freeze/v1.0.1/dataset_v1_0_1.json",
+  "status": "FROZEN",
+  "sha256": "25dbc8f785dda6b04e5d7420ce233df45d594d1b8a2cffa3634b27b91c6f57b3"
+ },
+ "storage_guard": {
+  "root": "/home/user/ssd/jialiang/Projects/offgrid-da/outputs/dataset_v1",
+  "resolved": "/home/user/hdd/jialiang/offgrid-da/data/dataset_v1/dataset_v1",
+  "exists": true,
+  "st_dev": 2048,
+  "mount": "/home/user/hdd",
+  "source": "/dev/sda",
+  "fstype": "ext4",
+  "marker": {
+   "root": "/home/user/hdd/jialiang/offgrid-da/data/dataset_v1/dataset_v1",
+   "resolved": "/home/user/hdd/jialiang/offgrid-da/data/dataset_v1/dataset_v1",
+   "st_dev": 2048,
+   "source": "/dev/sda",
+   "mount": "/home/user/hdd",
+   "written": "2026-12-18T16:53:10",
+   "git_head": "9cf4a0188ac9e0e810dc90b895920b0bc4f5fa2a"
+  }
+ },
+ "loss_statistics": {
+  "path": "/home/user/ssd/jialiang/Projects/offgrid-da/outputs/single_da_09_full82_loss_balanced/loss_statistics.json",
+  "sha256": "bb22d6060334db7a03d5c5bdc12c82fcf5df3a19968bbc4b7955b86eb0143657",
+  "cycles": 4384,
+  "complete": true,
+  "group_names": [
+   "0",
+   "1",
+   "2",
+   "3",
+   "4",
+   "17",
+   "30",
+   "43",
+   "56",
+   "69"
+  ],
+  "group_training_balanced_mse": {
+   "0": 0.1,
+   "1": 0.1,
+   "2": 0.1,
+   "3": 0.1,
+   "4": 0.10000000000000002,
+   "17": 0.1,
+   "30": 0.1,
+   "43": 0.1,
+   "56": 0.1,
+   "69": 0.1
+  }
+ },
+ "normalization": {
+  "path": "/home/user/ssd/jialiang/Projects/offgrid-da/outputs/single_da_12_aifs_background/normalization.json",
+  "sha256": "2c434e6505384f4aa51705e76d5e1b592a0728fe74ac140747058f74b3057f7d",
+  "train_cycles": 4384,
+  "equals_dataset_v1_legacy_moments": true,
+  "T2M_input_std": 21.194486618041992
+ },
+ "splits": {
+  "train": {
+   "n": 4384,
+   "first": "2018-01-01T00:00:00",
+   "last": "2020-12-31T18:00:00",
+   "unique": 4384
+  },
+  "val": {
+   "n": 1460,
+   "first": "2021-01-01T00:00:00",
+   "last": "2021-12-31T18:00:00",
+   "unique": 1460
+  },
+  "intersection": 0,
+  "expected": {
+   "train": 4384,
+   "val": 1460
+  },
+  "filter": "pair_ok only (background + ERA5 present); no observation-source status used",
+  "phases_val": {
+   "0": 365,
+   "6": 365,
+   "12": 365,
+   "18": 365
+  },
+  "metar_gap_cycles_train_not_excluded": 0,
+  "aircraft_gap_cycles_train_not_excluded": 32
+ },
+ "static": {
+  "npz_sha256": "42db637869a95a0624867f30b077a5bb8a69ea5d9fbf7489da80a689a43922c9",
+  "channels": [
+   "land_fraction",
+   "orography_m",
+   "orography_std_m",
+   "sin_lat",
+   "cos_lat",
+   "sin_lon",
+   "cos_lon",
+   "coast_distance_km"
+  ],
+  "units": {
+   "land_fraction": "0-1",
+   "orography_m": "m (ERA5 geopotential height / g0)",
+   "orography_std_m": "m (sub-grid std over the 7x7 box)",
+   "sin_lat": "radian",
+   "cos_lat": "radian",
+   "sin_lon": "radian",
+   "cos_lon": "radian",
+   "coast_distance_km": "km (great circle)"
+  },
+  "per_field": {
+   "land_fraction": {
+    "min": 0.0,
+    "max": 1.0,
+    "mean": 0.33701473474502563
+   },
+   "orography_m": {
+    "min": -29.299062728881836,
+    "max": 5274.94091796875,
+    "mean": 386.76739501953125
+   },
+   "orography_std_m": {
+    "min": 0.06167164817452431,
+    "max": 1826.298828125,
+    "mean": 55.92230224609375
+   },
+   "sin_lat": {
+    "min": -1.0,
+    "max": 1.0,
+    "mean": 0.0
+   },
+   "cos_lat": {
+    "min": 6.123234262925839e-17,
+    "max": 1.0,
+    "mean": 0.6313223838806152
+   },
+   "sin_lon": {
+    "min": -1.0,
+    "max": 1.0,
+    "mean": 0.0
+   },
+   "cos_lon": {
+    "min": -1.0,
+    "max": 1.0,
+    "mean": 0.0
+   },
+   "coast_distance_km": {
+    "min": 1.7229745935765095e-05,
+    "max": 4985.8310546875,
+    "mean": 806.572998046875
+   }
+  },
+  "nan_count": 0,
+  "coast_distance_max_abs_diff_across_dateline_km": 159.4930419921875,
+  "masks": {
+   "ocean_lt0.5": 19210,
+   "ocean_lt0.1": 17839,
+   "land_ge0.5": 9830
+  },
+  "land_fraction_threshold_cells": 9830,
+  "high_terrain_cells": 2921
+ },
+ "static_standardization": {
+  "mean": [
+   0.33701473474502563,
+   386.76739501953125,
+   55.92230224609375,
+   0.0,
+   0.6313223838806152,
+   0.0,
+   0.0,
+   806.572998046875
+  ],
+  "std": [
+   0.44909849762916565,
+   849.035400390625,
+   127.69194793701172,
+   0.7100226879119873,
+   0.3119291663169861,
+   0.7071067690849304,
+   0.7071067690849304,
+   817.1094970703125
+  ],
+  "rule": "x_std = (x - mean_field) / std_field; mean and population std over all 121x240 cells of the constant grid, computed once; no label used",
+  "npz_sha256": "42db637869a95a0624867f30b077a5bb8a69ea5d9fbf7489da80a689a43922c9",
+  "standardized_sha256": "a2e859ac23d0f0dc6158501a5e8a73470e5af365e800d445d639d8d3374ca705"
+ },
+ "parameter_match": {
+  "target": {
+   "arm": "S",
+   "trainable_parameters": 4155154,
+   "tolerance": 0.1,
+   "window": [
+    3739638,
+    4570669
+   ]
+  },
+  "chosen": {
+   "A": {
+    "config": {
+     "d": 96,
+     "heads": 4,
+     "n_enc": 3,
+     "n_coarse": 3,
+     "n_dec": 3,
+     "mlp_ratio": 4,
+     "window_fine": [
+      6,
+      8
+     ],
+     "window_coarse": [
+      6,
+      10
+     ]
+    },
+    "trainable_parameters": 4209880,
+    "gap_fraction": 0.013170630980223598
+   },
+   "P": {
+    "config": {
+     "d": 128,
+     "heads": 4,
+     "n_enc": 3,
+     "n_coarse": 3,
+     "n_dec": 3,
+     "mlp_ratio": 4,
+     "n_latent": 3,
+     "window_fine": [
+      2,
+      6,
+      8
+     ],
+     "window_coarse": [
+      2,
+      6,
+      10
+     ]
+    },
+    "trainable_parameters": 4299736,
+    "gap_fraction": 0.03479582224870607
+   },
+   "T": {
+    "config": {
+     "dim": 128,
+     "depth": 4
+    },
+    "trainable_parameters": 1295058,
+    "gap_fraction": null
+   },
+   "S": {
+    "config": {
+     "dim": 192,
+     "depth": 6
+    },
+    "trainable_parameters": 4155154,
+    "gap_fraction": 0.0
+   }
+  },
+  "within_tolerance": {
+   "T": true,
+   "S": true,
+   "A": true,
+   "P": true
+  },
+  "note": "frozen before any training / validation of A and P; parameter match is not a FLOPs match"
+ },
+ "legacy_anchor_direct": {
+  "background": {
+   "score": 0.886759197942642,
+   "t2m": 0.42980787711049595,
+   "cycles": 1460
+  },
+  "s42": {
+   "present": true,
+   "score": 0.8113819278589465,
+   "t2m": 0.374729294691015,
+   "expected": {
+    "score": 0.811382,
+    "t2m": 0.374729
+   },
+   "abs_diff": {
+    "score": 7.21410535753364e-08,
+    "t2m": 2.946910150347648e-07
+   },
+   "within_1e-5": true,
+   "best_step": 131520,
+   "best_pt_sha256": "d62ec0a6556a64eef075b3728a249646cf7787182f7ada3e438e059d0c7f9d49"
+  },
+  "s43": {
+   "present": true,
+   "score": 0.8116700033374069,
+   "t2m": 0.37486222363087035,
+   "expected": {
+    "score": 0.81167,
+    "t2m": 0.374862
+   },
+   "abs_diff": {
+    "score": 3.3374069063896172e-09,
+    "t2m": 2.2363087037735596e-07
+   },
+   "within_1e-5": true,
+   "best_step": 127136,
+   "best_pt_sha256": "3ae7bffa960a6c6bf8121a3d52191b4d016759a6acaa2e5c70ac5c7bc40dff62"
+  },
+  "data_signature": "d61c984e522fb27e5535aa8f3f6b935f4c9bbdaeeb47f9d15d78a25565044a2d",
+  "cache": false
+ },
+ "optimizer_defaults": {
+  "betas": [
+   0.9,
+   0.999
+  ],
+  "eps": 1e-08,
+  "amsgrad": false,
+  "note": "torch.optim.AdamW defaults; lr / weight_decay from the plan"
+ },
+ "passed": true
+}

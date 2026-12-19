@@ -1,0 +1,39 @@
+{
+ "complete": true,
+ "signatures": {
+  "train": "356cf8a7ed74de96e9d35879123b70cb8663f1fc704c92354a06edf747c15b09",
+  "val": "d61c984e522fb27e5535aa8f3f6b935f4c9bbdaeeb47f9d15d78a25565044a2d"
+ },
+ "loss_statistics_sha256": "bb22d6060334db7a03d5c5bdc12c82fcf5df3a19968bbc4b7955b86eb0143657",
+ "normalization_sha256": "2c434e6505384f4aa51705e76d5e1b592a0728fe74ac140747058f74b3057f7d",
+ "static_standardized_sha256": "a2e859ac23d0f0dc6158501a5e8a73470e5af365e800d445d639d8d3374ca705",
+ "static_npz_sha256": "42db637869a95a0624867f30b077a5bb8a69ea5d9fbf7489da80a689a43922c9",
+ "cache": {
+  "verified": true,
+  "dir": "/home/user/ssd/jialiang/Projects/offgrid-da/outputs/phase1a_nc_selection/20261219/cache"
+ },
+ "legacy_anchor": {
+  "s42": {
+   "present": true,
+   "score": 0.8113819278589465,
+   "t2m": 0.374729294691015,
+   "expected": {
+    "score": 0.811382,
+    "t2m": 0.374729
+   },
+   "abs_diff": {
+    "score": 7.21410535753364e-08,
+    "t2m": 2.946910150347648e-07
+   },
+   "within_1e-5": true,
+   "best_step": 131520,
+   "best_pt_sha256": "d62ec0a6556a64eef075b3728a249646cf7787182f7ada3e438e059d0c7f9d49"
+  }
+ },
+ "parameter_match_record": "outputs/phase1a_nc_selection/20261219/preflight/parameter_match.json",
+ "git_head": "2a3af4b52d6cd959d11f89853b9633aa4f2e74ad",
+ "prepared": "2026-12-19T16:56:23",
+ "note": "Phase 1A: cycles from dataset_v1 availability.csv (pair_ok), backgrounds/targets via dataset_v1.io, legacy_state normalisation, no observations",
+ "n_train": 4384,
+ "n_val": 1460
+}

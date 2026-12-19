@@ -1,0 +1,380 @@
+{
+ "T": {
+  "arm": "T",
+  "seed": 42,
+  "sample_indices": [
+   3270,
+   1716,
+   3436,
+   2425,
+   490,
+   3428,
+   1714,
+   603
+  ],
+  "sample_valid_times": [
+   "2020-03-28T12:00:00",
+   "2019-03-06T00:00:00",
+   "2020-05-09T00:00:00",
+   "2019-08-30T06:00:00",
+   "2018-05-03T12:00:00",
+   "2020-05-07T00:00:00",
+   "2019-03-05T12:00:00",
+   "2018-05-31T18:00:00"
+  ],
+  "n_params": 1295058,
+  "identity_at_init_exact": true,
+  "finite_all_steps": true,
+  "warmup_steps": 32,
+  "timed_steps": 128,
+  "ms_per_step_timed_batch8": 65.49280695617199,
+  "ms_per_step_timed": 65.49280695617199,
+  "ms_per_sample_batch8": 8.186600869521499,
+  "ms_per_step_timed_batch1": 6.993435323238373,
+  "peak_memory_MiB_batch8": 3092.95263671875,
+  "peak_memory_MiB": 514.1279296875,
+  "peak_memory_MiB_batch1": 514.1279296875,
+  "infer_ms_batch8": 21.94877862930298,
+  "infer_ms_batch1": 2.183353900909424,
+  "loss_first_warmup": 0.8808159828186035,
+  "loss_last_timed": 0.784454345703125,
+  "static_response_after_warmup_normalized": 0.7174733877182007,
+  "grad_reach": {
+   "step1": {
+    "input": 0.0,
+    "blocks": 0.0,
+    "output": 37.797314524650574
+   },
+   "step2": {
+    "input": 0.04120160054299049,
+    "blocks": 0.07252686823994736,
+    "output": 37.67590010166168
+   }
+  },
+  "short_fit": {
+   "steps": 300,
+   "lr": 0.001,
+   "no_warmup": true,
+   "loss_first8_mean": 1.4308543875813484,
+   "loss_last8_mean": 0.7574055008590221,
+   "loss_max": 2.5360019207000732,
+   "loss_at_half": 0.8203928247094154,
+   "decreased": true,
+   "ratio": 0.5293379308423592,
+   "identity_loss": 0.8808159828186035
+  },
+  "device": {
+   "physical_index": 3,
+   "uuid": "7f325da3-4c4e-9abc-9b82-13bd9b7dac72",
+   "name": "NVIDIA RTX PRO 6000 Blackwell Workstation Edition",
+   "memory_used_MiB_at_start": 573,
+   "memory_total_MiB": 97887,
+   "utilization_percent_at_start": 0,
+   "torch_cuda_version": "13.0",
+   "total_memory_GiB": 94.97
+  },
+  "torch_version": "2.13.0+cu130",
+  "cache": false,
+  "finished": "2026-12-19T16:49:56",
+  "checks": {
+   "identity_exact": true,
+   "finite": true,
+   "loss_decreases_short_fit": true,
+   "gradient_reaches_head_step1": true,
+   "zero_head_blocks_upstream_step1": true,
+   "gradient_reaches_all_modules_step2": true,
+   "static_responds_after_head_nonzero": true
+  },
+  "passed": true
+ },
+ "S": {
+  "arm": "S",
+  "seed": 42,
+  "sample_indices": [
+   3270,
+   1716,
+   3436,
+   2425,
+   490,
+   3428,
+   1714,
+   603
+  ],
+  "sample_valid_times": [
+   "2020-03-28T12:00:00",
+   "2019-03-06T00:00:00",
+   "2020-05-09T00:00:00",
+   "2019-08-30T06:00:00",
+   "2018-05-03T12:00:00",
+   "2020-05-07T00:00:00",
+   "2019-03-05T12:00:00",
+   "2018-05-31T18:00:00"
+  ],
+  "n_params": 4155154,
+  "identity_at_init_exact": true,
+  "finite_all_steps": true,
+  "warmup_steps": 32,
+  "timed_steps": 128,
+  "ms_per_step_timed_batch8": 153.95748242735863,
+  "ms_per_step_timed": 153.95748242735863,
+  "ms_per_sample_batch8": 19.24468530341983,
+  "ms_per_step_timed_batch1": 19.46624368429184,
+  "peak_memory_MiB_batch8": 5548.048828125,
+  "peak_memory_MiB": 815.484375,
+  "peak_memory_MiB_batch1": 815.484375,
+  "infer_ms_batch8": 51.81485414505005,
+  "infer_ms_batch1": 7.9779863357543945,
+  "loss_first_warmup": 0.8808159828186035,
+  "loss_last_timed": 0.76324862241745,
+  "static_response_after_warmup_normalized": 0.7370386123657227,
+  "grad_reach": {
+   "step1": {
+    "input": 0.0,
+    "blocks": 0.0,
+    "output": 46.421690583229065
+   },
+   "step2": {
+    "input": 0.0513346305815503,
+    "blocks": 0.20441578852660314,
+    "output": 46.31655538082123
+   }
+  },
+  "short_fit": {
+   "steps": 300,
+   "lr": 0.001,
+   "no_warmup": true,
+   "loss_first8_mean": 75.95909060537815,
+   "loss_last8_mean": 0.854362778365612,
+   "loss_max": 3669.97314453125,
+   "loss_at_half": 0.8724728375673294,
+   "decreased": true,
+   "ratio": 0.011247669917537433,
+   "identity_loss": 0.8808159828186035
+  },
+  "device": {
+   "physical_index": 3,
+   "uuid": "7f325da3-4c4e-9abc-9b82-13bd9b7dac72",
+   "name": "NVIDIA RTX PRO 6000 Blackwell Workstation Edition",
+   "memory_used_MiB_at_start": 573,
+   "memory_total_MiB": 97887,
+   "utilization_percent_at_start": 0,
+   "torch_cuda_version": "13.0",
+   "total_memory_GiB": 94.97
+  },
+  "torch_version": "2.13.0+cu130",
+  "cache": false,
+  "finished": "2026-12-19T16:50:35",
+  "checks": {
+   "identity_exact": true,
+   "finite": true,
+   "loss_decreases_short_fit": true,
+   "gradient_reaches_head_step1": true,
+   "zero_head_blocks_upstream_step1": true,
+   "gradient_reaches_all_modules_step2": true,
+   "static_responds_after_head_nonzero": true
+  },
+  "passed": true
+ },
+ "P": {
+  "arm": "P",
+  "seed": 42,
+  "sample_indices": [
+   3270,
+   1716,
+   3436,
+   2425,
+   490,
+   3428,
+   1714,
+   603
+  ],
+  "sample_valid_times": [
+   "2020-03-28T12:00:00",
+   "2019-03-06T00:00:00",
+   "2020-05-09T00:00:00",
+   "2019-08-30T06:00:00",
+   "2018-05-03T12:00:00",
+   "2020-05-07T00:00:00",
+   "2019-03-05T12:00:00",
+   "2018-05-31T18:00:00"
+  ],
+  "n_params": 4299736,
+  "identity_at_init_exact": true,
+  "finite_all_steps": true,
+  "warmup_steps": 32,
+  "timed_steps": 128,
+  "ms_per_step_timed_batch8": 337.4852351844311,
+  "ms_per_step_timed": 337.4852351844311,
+  "ms_per_sample_batch8": 42.185654398053885,
+  "ms_per_step_timed_batch1": 38.253240287303925,
+  "peak_memory_MiB_batch8": 31251.1650390625,
+  "peak_memory_MiB": 4283.98291015625,
+  "peak_memory_MiB_batch1": 4283.98291015625,
+  "infer_ms_batch8": 100.48691034317017,
+  "infer_ms_batch1": 10.79031229019165,
+  "loss_first_warmup": 0.8808159828186035,
+  "loss_last_timed": 0.8036940097808838,
+  "static_response_after_warmup_normalized": 0.5733467936515808,
+  "grad_reach": {
+   "step1": {
+    "embed": 0.0,
+    "resampler": 0.0,
+    "hidden_level": 0.0,
+    "enc": 0.0,
+    "down": 0.0,
+    "coarse": 0.0,
+    "up": 0.0,
+    "fuse": 0.0,
+    "dec": 0.0,
+    "readout": 0.0,
+    "heads_out": 22.387575954198837
+   },
+   "step2": {
+    "embed": 0.00951860164423124,
+    "resampler": 0.028091471099116916,
+    "hidden_level": 0.0006783308344893157,
+    "enc": 0.07520008179380966,
+    "down": 0.013702789572562324,
+    "coarse": 0.034013868242496414,
+    "up": 0.012945710856001824,
+    "fuse": 0.01359281555050984,
+    "dec": 0.02572699132642242,
+    "readout": 0.009470246350755218,
+    "heads_out": 22.141571044921875
+   }
+  },
+  "short_fit": {
+   "steps": 300,
+   "lr": 0.001,
+   "no_warmup": true,
+   "loss_first8_mean": 0.9494067654013634,
+   "loss_last8_mean": 0.8790002837777138,
+   "loss_max": 1.190076231956482,
+   "loss_at_half": 0.8778287693858147,
+   "decreased": true,
+   "ratio": 0.9258416053166788,
+   "identity_loss": 0.8808159828186035
+  },
+  "device": {
+   "physical_index": 3,
+   "uuid": "7f325da3-4c4e-9abc-9b82-13bd9b7dac72",
+   "name": "NVIDIA RTX PRO 6000 Blackwell Workstation Edition",
+   "memory_used_MiB_at_start": 573,
+   "memory_total_MiB": 97887,
+   "utilization_percent_at_start": 0,
+   "torch_cuda_version": "13.0",
+   "total_memory_GiB": 94.97
+  },
+  "torch_version": "2.13.0+cu130",
+  "cache": false,
+  "finished": "2026-12-19T16:55:04",
+  "checks": {
+   "identity_exact": true,
+   "finite": true,
+   "loss_decreases_short_fit": true,
+   "gradient_reaches_head_step1": true,
+   "zero_head_blocks_upstream_step1": true,
+   "gradient_reaches_all_modules_step2": true,
+   "static_responds_after_head_nonzero": true
+  },
+  "passed": true
+ },
+ "A": {
+  "arm": "A",
+  "seed": 42,
+  "sample_indices": [
+   3270,
+   1716,
+   3436,
+   2425,
+   490,
+   3428,
+   1714,
+   603
+  ],
+  "sample_valid_times": [
+   "2020-03-28T12:00:00",
+   "2019-03-06T00:00:00",
+   "2020-05-09T00:00:00",
+   "2019-08-30T06:00:00",
+   "2018-05-03T12:00:00",
+   "2020-05-07T00:00:00",
+   "2019-03-05T12:00:00",
+   "2018-05-31T18:00:00"
+  ],
+  "n_params": 4209880,
+  "identity_at_init_exact": true,
+  "finite_all_steps": true,
+  "warmup_steps": 32,
+  "timed_steps": 128,
+  "ms_per_step_timed_batch8": 912.2120775282383,
+  "ms_per_step_timed": 912.2120775282383,
+  "ms_per_sample_batch8": 114.02650969102979,
+  "ms_per_step_timed_batch1": 104.3928936123848,
+  "peak_memory_MiB_batch8": 86344.5224609375,
+  "peak_memory_MiB": 11082.89501953125,
+  "peak_memory_MiB_batch1": 11082.89501953125,
+  "infer_ms_batch8": 276.39795541763306,
+  "infer_ms_batch1": 29.131710529327393,
+  "loss_first_warmup": 0.8808159828186035,
+  "loss_last_timed": 0.8073902726173401,
+  "static_response_after_warmup_normalized": 0.094086654484272,
+  "grad_reach": {
+   "step1": {
+    "embed": 0.0,
+    "enc": 0.0,
+    "down": 0.0,
+    "coarse": 0.0,
+    "up": 0.0,
+    "fuse": 0.0,
+    "dec": 0.0,
+    "heads_out": 23.861644595861435
+   },
+   "step2": {
+    "embed": 0.009056004186277278,
+    "enc": 0.09794623784480905,
+    "down": 0.009372439614708128,
+    "coarse": 0.04112664157818813,
+    "up": 0.0096262685401598,
+    "fuse": 0.011123011008749017,
+    "dec": 0.03672436984537342,
+    "heads_out": 23.419802457094193
+   }
+  },
+  "short_fit": {
+   "steps": 300,
+   "lr": 0.001,
+   "no_warmup": true,
+   "loss_first8_mean": 1.0613621324300766,
+   "loss_last8_mean": 0.8685318008065224,
+   "loss_max": 1.250211477279663,
+   "loss_at_half": 0.8697060495615005,
+   "decreased": true,
+   "ratio": 0.818318059659757,
+   "identity_loss": 0.8808159828186035
+  },
+  "device": {
+   "physical_index": 3,
+   "uuid": "7f325da3-4c4e-9abc-9b82-13bd9b7dac72",
+   "name": "NVIDIA RTX PRO 6000 Blackwell Workstation Edition",
+   "memory_used_MiB_at_start": 573,
+   "memory_total_MiB": 97887,
+   "utilization_percent_at_start": 2,
+   "torch_cuda_version": "13.0",
+   "total_memory_GiB": 94.97
+  },
+  "torch_version": "2.13.0+cu130",
+  "cache": false,
+  "finished": "2026-12-19T16:53:48",
+  "checks": {
+   "identity_exact": true,
+   "finite": true,
+   "loss_decreases_short_fit": true,
+   "gradient_reaches_head_step1": true,
+   "zero_head_blocks_upstream_step1": true,
+   "gradient_reaches_all_modules_step2": true,
+   "static_responds_after_head_nonzero": true
+  },
+  "passed": true
+ }
+}

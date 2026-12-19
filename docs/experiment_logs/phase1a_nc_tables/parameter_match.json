@@ -1,0 +1,399 @@
+{
+ "target": {
+  "arm": "S",
+  "trainable_parameters": 4155154,
+  "tolerance": 0.1,
+  "window": [
+   3739638,
+   4570669
+  ]
+ },
+ "arms": {
+  "A": {
+   "n_configs": 3840,
+   "n_within_any": 355,
+   "balanced_within_plan_width_ratio4": [
+    {
+     "config": {
+      "d": 96,
+      "heads": 4,
+      "n_enc": 3,
+      "n_coarse": 3,
+      "n_dec": 3,
+      "mlp_ratio": 4,
+      "window_fine": [
+       6,
+       8
+      ],
+      "window_coarse": [
+       6,
+       10
+      ]
+     },
+     "trainable_parameters": 4209880,
+     "gap_fraction": 0.013170630980223598
+    },
+    {
+     "config": {
+      "d": 96,
+      "heads": 4,
+      "n_enc": 2,
+      "n_coarse": 3,
+      "n_dec": 2,
+      "mlp_ratio": 4,
+      "window_fine": [
+       6,
+       8
+      ],
+      "window_coarse": [
+       6,
+       10
+      ]
+     },
+     "trainable_parameters": 3759632,
+     "gap_fraction": -0.0951882890501772
+    },
+    {
+     "config": {
+      "d": 96,
+      "heads": 4,
+      "n_enc": 4,
+      "n_coarse": 2,
+      "n_dec": 4,
+      "mlp_ratio": 4,
+      "window_fine": [
+       6,
+       8
+      ],
+      "window_coarse": [
+       6,
+       10
+      ]
+     },
+     "trainable_parameters": 3767160,
+     "gap_fraction": -0.09337656317912646
+    },
+    {
+     "config": {
+      "d": 96,
+      "heads": 4,
+      "n_enc": 1,
+      "n_coarse": 4,
+      "n_dec": 1,
+      "mlp_ratio": 4,
+      "window_fine": [
+       6,
+       8
+      ],
+      "window_coarse": [
+       6,
+       10
+      ]
+     },
+     "trainable_parameters": 4202352,
+     "gap_fraction": 0.011358905109172849
+    },
+    {
+     "config": {
+      "d": 96,
+      "heads": 4,
+      "n_enc": 5,
+      "n_coarse": 2,
+      "n_dec": 5,
+      "mlp_ratio": 4,
+      "window_fine": [
+       6,
+       8
+      ],
+      "window_coarse": [
+       6,
+       10
+      ]
+     },
+     "trainable_parameters": 4217408,
+     "gap_fraction": 0.014982356851274345
+    },
+    {
+     "config": {
+      "d": 96,
+      "heads": 4,
+      "n_enc": 6,
+      "n_coarse": 1,
+      "n_dec": 6,
+      "mlp_ratio": 4,
+      "window_fine": [
+       6,
+       8
+      ],
+      "window_coarse": [
+       6,
+       10
+      ]
+     },
+     "trainable_parameters": 3774688,
+     "gap_fraction": -0.0915648373080757
+    }
+   ],
+   "closest_any": {
+    "d": 64,
+    "heads": 4,
+    "n_enc": 0,
+    "n_coarse": 9,
+    "n_dec": 5,
+    "mlp_ratio": 4,
+    "window_fine": [
+     6,
+     8
+    ],
+    "window_coarse": [
+     6,
+     10
+    ],
+    "trainable_parameters": 4188420
+   }
+  },
+  "P": {
+   "n_configs": 3840,
+   "n_within_any": 407,
+   "balanced_within_plan_width_ratio4": [
+    {
+     "config": {
+      "d": 128,
+      "heads": 4,
+      "n_enc": 3,
+      "n_coarse": 3,
+      "n_dec": 3,
+      "mlp_ratio": 4,
+      "n_latent": 3,
+      "window_fine": [
+       2,
+       6,
+       8
+      ],
+      "window_coarse": [
+       2,
+       6,
+       10
+      ]
+     },
+     "trainable_parameters": 4299736,
+     "gap_fraction": 0.03479582224870607
+    },
+    {
+     "config": {
+      "d": 128,
+      "heads": 4,
+      "n_enc": 2,
+      "n_coarse": 3,
+      "n_dec": 2,
+      "mlp_ratio": 4,
+      "n_latent": 3,
+      "window_fine": [
+       2,
+       6,
+       8
+      ],
+      "window_coarse": [
+       2,
+       6,
+       10
+      ]
+     },
+     "trainable_parameters": 3899232,
+     "gap_fraction": -0.06159145966671753
+    },
+    {
+     "config": {
+      "d": 128,
+      "heads": 4,
+      "n_enc": 4,
+      "n_coarse": 2,
+      "n_dec": 4,
+      "mlp_ratio": 4,
+      "n_latent": 3,
+      "window_fine": [
+       2,
+       6,
+       8
+      ],
+      "window_coarse": [
+       2,
+       6,
+       10
+      ]
+     },
+     "trainable_parameters": 3905464,
+     "gap_fraction": -0.060091635592808355
+    },
+    {
+     "config": {
+      "d": 128,
+      "heads": 4,
+      "n_enc": 1,
+      "n_coarse": 4,
+      "n_dec": 1,
+      "mlp_ratio": 4,
+      "n_latent": 3,
+      "window_fine": [
+       2,
+       6,
+       8
+      ],
+      "window_coarse": [
+       2,
+       6,
+       10
+      ]
+     },
+     "trainable_parameters": 4293504,
+     "gap_fraction": 0.03329599817479689
+    },
+    {
+     "config": {
+      "d": 128,
+      "heads": 4,
+      "n_enc": 5,
+      "n_coarse": 2,
+      "n_dec": 5,
+      "mlp_ratio": 4,
+      "n_latent": 3,
+      "window_fine": [
+       2,
+       6,
+       8
+      ],
+      "window_coarse": [
+       2,
+       6,
+       10
+      ]
+     },
+     "trainable_parameters": 4305968,
+     "gap_fraction": 0.03629564632261524
+    },
+    {
+     "config": {
+      "d": 128,
+      "heads": 4,
+      "n_enc": 6,
+      "n_coarse": 1,
+      "n_dec": 6,
+      "mlp_ratio": 4,
+      "n_latent": 3,
+      "window_fine": [
+       2,
+       6,
+       8
+      ],
+      "window_coarse": [
+       2,
+       6,
+       10
+      ]
+     },
+     "trainable_parameters": 3911696,
+     "gap_fraction": -0.05859181151889918
+    }
+   ],
+   "closest_any": {
+    "d": 96,
+    "heads": 4,
+    "n_enc": 6,
+    "n_coarse": 5,
+    "n_dec": 7,
+    "mlp_ratio": 4,
+    "n_latent": 3,
+    "window_fine": [
+     2,
+     6,
+     8
+    ],
+    "window_coarse": [
+     2,
+     6,
+     10
+    ],
+    "trainable_parameters": 4135468
+   }
+  }
+ },
+ "chosen": {
+  "A": {
+   "config": {
+    "d": 96,
+    "heads": 4,
+    "n_enc": 3,
+    "n_coarse": 3,
+    "n_dec": 3,
+    "mlp_ratio": 4,
+    "window_fine": [
+     6,
+     8
+    ],
+    "window_coarse": [
+     6,
+     10
+    ]
+   },
+   "trainable_parameters": 4209880,
+   "gap_fraction": 0.013170630980223598,
+   "analytic": true,
+   "base": 180232,
+   "fine_pair": 225124,
+   "coarse_pair": 892968,
+   "rule_tier": "plan width, mlp 4",
+   "instantiated_parameters": 4209880,
+   "within_tolerance": true
+  },
+  "P": {
+   "config": {
+    "d": 128,
+    "heads": 4,
+    "n_enc": 3,
+    "n_coarse": 3,
+    "n_dec": 3,
+    "mlp_ratio": 4,
+    "n_latent": 3,
+    "window_fine": [
+     2,
+     6,
+     8
+    ],
+    "window_coarse": [
+     2,
+     6,
+     10
+    ]
+   },
+   "trainable_parameters": 4299736,
+   "gap_fraction": 0.03479582224870607,
+   "analytic": true,
+   "base": 713896,
+   "fine_pair": 200252,
+   "coarse_pair": 794776,
+   "rule_tier": "plan width, mlp 4",
+   "instantiated_parameters": 4299736,
+   "within_tolerance": true
+  },
+  "T": {
+   "config": {
+    "dim": 128,
+    "depth": 4
+   },
+   "trainable_parameters": 1295058,
+   "gap_fraction": null
+  },
+  "S": {
+   "config": {
+    "dim": 192,
+    "depth": 6
+   },
+   "trainable_parameters": 4155154,
+   "gap_fraction": 0.0
+  }
+ },
+ "rule": "plan width/heads + mlp_ratio 4; n_enc == n_dec ≥ 1, n_coarse ≥ 1; within ±10 % of S: most uniform allocation (min |n_enc − n_coarse|), then min |gap|; fallback ratio 2, then other widths; no idle parameters",
+ "generated": "2026-12-19T16:03:52",
+ "git_head": "2a3af4b52d6cd959d11f89853b9633aa4f2e74ad",
+ "note": "frozen before any training / validation of A and P; parameter match is not a FLOPs match"
+}
