@@ -134,7 +134,7 @@ def write_report(lib) -> dict:
             b = dec["bootstrap"][L]
             out.append(f"| {L} 日 | [{b['ci95'][0]:+.4f}, {b['ci95'][1]:+.4f}] % | [{b['ci95_per_seed']['42'][0]:+.4f}, {b['ci95_per_seed']['42'][1]:+.4f}] | [{b['ci95_per_seed']['43'][0]:+.4f}, {b['ci95_per_seed']['43'][1]:+.4f}] | {b['fraction_r_le_0']:.4f} |")
         out.append(f"\n成本（单卡 batch 1 推理）：" + "；".join(f"{a} p50 {c['latency_p50_ms']:.2f} ms，峰值 {c['peak_memory_MiB']:.0f} MiB，参数 {c['parameters']:,}" for a, c in dec["costs_by_arm"].items()))
-        out.append(f"\n**判定**：状态 `{dec['status']}`，推荐 **{dec.get('recommended')}`** —— {dec.get('reason')}。{dec.get('cost_rule', '')}")
+        out.append(f"\n**判定**：状态 `{dec['status']}`，推荐 **{dec.get("recommended")}** —— {dec.get("reason")}。{dec.get("cost_rule", "")}")
         out.append(f"\n{dec['decision']}。需人工复核：{dec['needs_manual_review']}；标记：{dec['review_flags']}")
         if "trend_detail" in dec:
             out.append("\n末轮趋势 / 训练-验证间隙（推荐者）：")
