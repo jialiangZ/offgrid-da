@@ -3,8 +3,8 @@
 | 项 | 值 |
 |---|---|
 | 实验 ID | `phase1a_nc_selection`（Phase 1A） |
-| 记录日期 | **2026-12-19**（服务器端执行记录；结果另见[结果报告](2026-12-19_phase1a_nc_selection_结果报告.md)，预注册见[预注册记录](2026-12-19_phase1a_nc_selection_预注册记录.md)） |
-| 运行区间 | 预检 2026-12-19 16:22 → 16:30；缓存 16:32 → 16:41（校验 16:44）；冒烟 16:36 → 16:55；profile 16:46 → 16:49；**正式队列启动见 §5** |
+| 记录日期 | **2026-12-19**（中途快照更新 2026-12-20 00:50；服务器端执行记录；结果另见[结果报告](2026-12-19_phase1a_nc_selection_结果报告.md)，预注册见[预注册记录](2026-12-19_phase1a_nc_selection_预注册记录.md)） |
+| 运行区间 | 预检 2026-12-19 16:22 → 16:30；缓存 16:32 → 16:44；冒烟 16:36 → 16:55；profile 16:46 → 16:49；**正式队列 17:07 启动**（22:25 事故后 22:31 重启）；s42 四臂 18:46–22:25 完成；s43 S 23:25 完成、A 预计 2026-12-20 02:55 |
 | 依据 / 版本 | 计划 `docs/PHASE1A_NC_SELECTION_PLAN.md` @ main `2a3af4b`（`git pull --ff-only`，工作区干净）；实现与预注册提交见 §5 的 SHA；机器 128 核 / 219 GiB / 4×RTX PRO 6000 96 GB；只用 **GPU 2、3** |
 | 配置与模型版本 | 四臂冻结配置见 `phase1a_nc_tables/configs.json`（= `outputs/phase1a_nc_selection/20261219/runs/<ID>/seed<seed>/config.json`）；参数 T 1,295,058 / S 4,155,154 / A 4,209,880 / P 4,299,736；每个 run 的 `best.pt` sha 在 `summary/decision.json` 候选清单与 `summary/report.md` |
 | 数据与时段 | 训练 2018–2020 全 4,384 周期；验证/选模 2021 全 1,460 周期（四相位各 365）；2022/2023 本轮不读。数据签名 train `356cf8a7…` / val `d61c984e…`（`preparation.json`）；损失权重 sha `bb22d606…`；归一化 sha `2c434e65…`；静态 npz sha `42db6378…`，标准化张量 sha `a2e859ac…` |
@@ -12,7 +12,7 @@
 | 指标与单位 | 2021 验证 score = da_09 冻结权重的 82 通道 cos-lat 池化 RMSE（无量纲，逐周期 SSE 汇总后开方）；T2M 等物理 RMSE（K / m/s / Pa，= 归一化 RMSE × AIFS 状态尺度 `input_std`）；推理延迟 ms；GPU·h = 单卡墙钟小时 |
 | DA 实验标注 | **NC**（不读当次观测，无观测窗口/到报条件）；背景 AIFS-single-1.1 +6 h（起报 t−6 h，N320→0.25°→7×7 盒平均→1.5°）；**单周期**；评估对象是**分析场** xc = xb + C(xb, g)，无预报 |
 | 证据路径 | `outputs/phase1a_nc_selection/20261219/`：`preflight/`（`preflight.json`、`parameter_match.json`、`static_standardization.json`、`cache.json`）、`cache/`（103.7 GiB）、`smoke/`、`profile/`（`profile.json`、`budget.json`）、`preparation.json`、`runs/<ID>/seed<seed>/`（`config.json`、`training.jsonl`、`validation.jsonl`、`epochs.jsonl`、`best.pt`、`last.pt`、`epoch10.pt`、`result.json`）、`logs/`、`evaluation/`、`summary/`、`queue_status.json`；小表副本 `docs/experiment_logs/phase1a_nc_tables/` |
-| 结论 | 见 §6 / 结果报告 |
+| 结论 | **进行中**（s42 四臂完成、A/S 入围、S s43 完成、A s43 训练中）——见 §6 中途快照；最终判定待结果报告 |
 | 未验证项 | 见 §7 |
 
 ---
@@ -52,12 +52,42 @@
 
 ## 5. 提交与正式启动
 
-（待填：提交 SHA、tmux 会话、泳道、启动时间、恢复命令。）
+- **预注册提交 `ccc056c`**（2026-12-19 17:06，本地；推送见交接）：`src/offgrid_da/models/nc_static.py`、`scripts/phase1a_nc_lib.py`、`scripts/phase1a_nc_train.py`、`scripts/run_phase1a_nc.py`、`scripts/phase1a_report.py`、`scripts/launch_phase1a_nc.sh`、`tests/test_phase1a_nc.py`、预注册记录、本运行记录（§1–§4）、索引行、小表副本。提交内容不含任何验证结果。
+- **正式启动 2026-12-19 17:07:19**：tmux 会话 **`phase1a_queue`**（`scripts/launch_phase1a_nc.sh queue 2 3` → `set -o pipefail && CUDA_VISIBLE_DEVICES='' .venv/bin/python -u scripts/run_phase1a_nc.py --stage queue --gpus 2 3 2>&1 | tee logs/phase1a_queue_20261219T170718.log`）；驱动日志 `outputs/phase1a_nc_selection/20261219/logs/phase1a_queue_20261219T170718.log`，各臂日志 `logs/<ID>_s<seed>.log`，队列状态 `queue_status.json`，锁 `queue.lock`（重复启动被拒）。
+- 泳道（按预算估计，最贵两臂各占一卡先跑）：**GPU 2**：A s42 → S s42；**GPU 3**：P s42 → T s42；四臂完成后阶段 1 选择 → 入围两臂 s43（最贵者 GPU 2、另一 GPU 3）→ `eval`（GPU 2）→ `latency`（GPU 2）→ `decide` → `report`。驱动本身不用 GPU；每个训练进程 `CUDA_VISIBLE_DEVICES=<物理卡>`，启动时 `device_guard` 核对 UUID（A：GPU 2 `58af6913…`；P：GPU 3 `7f325da3…`，日志 `DEVICE` 行）。
+- 启动时 GPU 状态：GPU 0/1 被其他用户占用（93–95 GB），GPU 2/3 空闲（15 MiB）；启动后 A 占 12.4 GB（94 % 利用率）、P 占 5.5 GB（88 %）。显存与单步时间与冒烟一致（A 105 ms/步、10.9 GB；P 40 ms/步、4.1 GB；数据等待 < 1 ms/步 → 缓存完全隐藏 I/O）。
+- Step-0 验证（两臂）：score **0.886759197942642 = baseline0**，T2M 0.4298079 —— 零初始化在 2021 全年逐位成立。
+- **恢复**：`tmux kill-session -t phase1a_queue` 后重新执行 `scripts/launch_phase1a_nc.sh queue 2 3` —— 已完成臂跳过，中断臂从各自 `last.pt` 续跑（签名、配置 sha、数据签名、缓存开关全部相符才续；每 2,000 步存一次），失败臂自动重试一次（OOM 时启用激活重算）。机器重启后 tmux 不保留，同样用上面命令恢复并在本记录注明中断点。查看：`scripts/launch_phase1a_nc.sh status | log queue [N]`；`tail -f outputs/phase1a_nc_selection/20261219/logs/<ID>_s<seed>.log`。
+- 预计完成：P ≈ 18:45、T ≈ 19:20（GPU 3）、A ≈ 21:20、S ≈ 22:10（GPU 2）。
+- **实际**：P s42 18:46:54 完成（rc 0）→ T s42 19:10:38 完成（rc 0）；A s42 21:29:19 完成（rc 0）→ S s42 启动；S s42 22:25 完成（rc 0）。
+- **事故（s43 启动失败，22:25:49）**：四臂 s42 完成后阶段 1 选择正确产出（入围 A、S），但队列驱动在启动 s43 泳道线程时因列表推导中 `lambda g=gpu` 的变量名错误抛出 `NameError` 退出（`logs/phase1a_queue_20261219T170718.log` 尾部），GPU 2/3 随即空闲约 6 分钟，无训练进程受影响（s42 产物完整，锁文件已由 `finally` 清除）。修正为 `lambda g=g`（提交 `629c49a`），**22:31:41 重启队列**（新 tmux 会话同名 `phase1a_queue`，日志 `logs/phase1a_queue_20261219T223141.log`，`queue_status.json` 的 `restarts` 记录了前一进程）：s42 四臂全部"skip complete"，阶段 1 重算结果相同，**A s43 → GPU 2、S s43 → GPU 3**（最贵者 GPU 2）。预计 S s43 ≈ 23:25、A s43 ≈ 次日 02:55 完成，随后评估/延迟/判定 ≈ 03:30。
 
-## 6. 结果
+## 6. 结果（2026-12-20 00:50 中途快照：四臂 s42 完成、阶段 1 已选、S s43 完成、**A s43 进行中**；最终判定见结果报告）
 
-（待填：见结果报告。）
+### 6.1 四臂 s42（2021 全 1,460 周期，best checkpoint；score 越低越好）
 
-## 7. 未验证项 / 风险 / 偏离
+| 名次 | ID | 模型 | 参数 | 最佳轮 | 末轮 score | **score** | T2M (K) | GPU·h | 训练 ms/步（计算） | 峰值显存 MiB |
+|---:|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| 1 | **A** | ArchesWeather-style | 4,209,880 | 11 | 0.812919 | **0.799623** | 0.371725 | 4.37 | 106.9 | 10,916 |
+| 2 | **S** | Small CNN + Static 192×6 | 4,155,154 | 23 | 0.802866 | **0.801752** | 0.373383 | 0.94 | 20.9 | 632 |
+| 3 | T | Tiny CNN + Static 128×4 | 1,295,058 | 30 | 0.806702 | 0.806702 | 0.372563 | 0.39 | 7.8 | 323 |
+| 4 | P | Aurora-style | 4,299,736 | 14 | 0.819272 | 0.809030 | 0.374919 | 1.66 | 39.4 | 4,109 |
+| — | 历史 Tiny NC30 s42（无静态、零填充；参考） | Step 8.5 CNN | 1,285,842 | 30 | — | 0.811382 | 0.374729 | 5.46（Step 8.5 记录） | — | 310 |
+| — | 背景 AIFS-single-1.1 +6 h | — | 0 | — | — | 0.886759 | 0.429808 | — | — | — |
 
-（待填。）
+- 四臂 s42 全部低于历史 Tiny NC30 s42（0.811382）：A −1.17 %、S −0.95 %、T −0.58 %、P −0.29 %。四臂的 `best.pt` 均经 `result.json` 的 `checkpoint_reload_exact`（重载后前向逐位相同）与 `identity_at_init`（step-0 score = baseline0 0.8867592）检查；所有 run 无 NaN、数据等待 ≤ 222 s/全程（缓存隐藏 I/O）。
+- **阶段 1（预注册规则：s42 score 升序取前二）**：入围 **A、S** 进入 s43；T、P 不替换名额。`summary/selection_stage1.json`。
+- **训练动态（重要观察）**：A 与 P 两种窗口注意力模型在统一配方（30 轮、lr 3e−4 余弦、wd 0.01、无 dropout/增广）下**早期最佳、后期明显过拟合**——A 第 11 轮 0.7996 → 末轮 0.8129（+1.7 %，T2M 0.3717 → 0.3941 K），P 第 14 轮 0.8090 → 0.8193（+1.3 %），训练损失全程下降（A 末轮 0.569，sqrt 0.754 vs 验证 0.813，间隙 0.059）；S 轻微（最佳第 23 轮，末轮 +0.14 %）；T 持续改善到末轮（最佳 = 末轮，第 27→30 轮 −0.03 %）。按计划 §2.4，这只说明"本配方下的性能"：选模规则取 2021 最低 checkpoint，A 的过拟合不影响其入选，但说明 A 的 30 轮日程并未匹配其收敛特性（无证据说明更多轮次或正则会更好）。
+
+### 6.2 s43（进行中）
+
+- **S s43 完成（23:25）：0.802232 / T2M 0.3735 K（第 24 轮；末轮 0.8035）**，0.85 GPU·h；S 两种子均值 **0.801992**（s42 0.801752 / s43 0.802232）。
+- **A s43（GPU 2，00:50 第 16 轮）**：第 10 轮 0.799923 为目前最低，轨迹与 s42 同期几乎重合（s42 第 10 轮 0.8005、第 11 轮 0.7996）；预计 02:55 完成后进入 eval → latency → decide → report。
+
+## 7. 未验证项 / 风险 / 偏离（截至 00:50）
+
+- **偏离/事故**：(1) s43 启动时队列驱动 `NameError`（§5），GPU 空闲 6 分钟，修正后重启，s42 产物未受影响；(2) `verify_cache` 与 `build_cache` 两处首版缺陷（§2），均在正式训练前修正；(3) 冒烟阶段 `grad_reach` 键名与短拟合广播两处缺陷导致四臂冒烟首版"未全过"，修正后四臂全过（§3）。
+- **边界条件与历史 CNN 不同**：四臂经度周期（历史零填充），T 与 Tiny NC30 的差异同时含静态输入与边界两项，不能单独归因。
+- **P 未入围**：A 对 P 的比较只能基于 s42 单种子（A 优 1.2 %），P 的两种子表现未验证；A 与 P 的差异不能单独归因于某个注意力模块。
+- **过拟合**：A/P 的训练后期退化只在本配方下观察到，未测试正则/dropout/更短日程（本轮禁止额外超参搜索）。
+- 2022/2023 未读；无预报评估；无独立年验证；区间只反映 2021 内时间抽样波动。

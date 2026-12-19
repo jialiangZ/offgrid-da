@@ -1,0 +1,44 @@
+{
+ "status": "complete",
+ "ranked": [
+  {
+   "arm": "A",
+   "score": 0.7996231401390617,
+   "t2m_K": 0.37172513495982834,
+   "parameters": 4209880,
+   "best_epoch": 11,
+   "latency_p50_ms": 276.39795541763306
+  },
+  {
+   "arm": "S",
+   "score": 0.8017516449055246,
+   "t2m_K": 0.3733830490103867,
+   "parameters": 4155154,
+   "best_epoch": 23,
+   "latency_p50_ms": 51.81485414505005
+  },
+  {
+   "arm": "T",
+   "score": 0.8067023570055303,
+   "t2m_K": 0.3725633177314677,
+   "parameters": 1295058,
+   "best_epoch": 30,
+   "latency_p50_ms": 21.94877862930298
+  },
+  {
+   "arm": "P",
+   "score": 0.8090301080958915,
+   "t2m_K": 0.37491884992745106,
+   "parameters": 4299736,
+   "best_epoch": 14,
+   "latency_p50_ms": 100.48691034317017
+  }
+ ],
+ "finalists": [
+  "A",
+  "S"
+ ],
+ "rule": "ascending s42 2021 score; exact ties → lower latency, fewer parameters, ID order; only the two finalists get seed 43 (single-seed screening may miss good models)",
+ "not_replaced_if_A_absent": true,
+ "generated": "2026-12-19T22:31:42"
+}

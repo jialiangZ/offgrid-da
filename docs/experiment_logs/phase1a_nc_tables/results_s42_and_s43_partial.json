@@ -1,0 +1,1377 @@
+{
+ "T_s42": {
+  "score": 0.8067023570055303,
+  "t2m_K": 0.3725633177314677,
+  "best_epoch_1based": 30,
+  "last_score": 0.8067023570055303,
+  "steps": 131520,
+  "parameters": 1295058,
+  "wall_h": 0.3944483941131168,
+  "compute_h": 0.28452433321327486,
+  "peak_memory_MiB": 323.48974609375,
+  "ms_per_step_compute": 7.788074814231977,
+  "group_rmse_normalized": {
+   "10m_u_component_of_wind": 0.23685452180225125,
+   "10m_v_component_of_wind": 0.2348578352416512,
+   "2m_temperature": 0.272490580665926,
+   "mean_sea_level_pressure": 0.2319626604199343,
+   "geopotential": 0.2523673058528691,
+   "u_component_of_wind": 0.26016249946809716,
+   "v_component_of_wind": 0.2549528483273782,
+   "temperature": 0.25217481895014854,
+   "specific_humidity": 0.2723746153637,
+   "vertical_velocity": 0.27802486341105
+  },
+  "physical_rmse_by_channel": {
+   "10m_u_component_of_wind": 0.33940010902737394,
+   "10m_v_component_of_wind": 0.34842671422162863,
+   "2m_temperature": 0.3725633177314677,
+   "mean_sea_level_pressure": 22.753059882713526,
+   "geopotential@50hPa": 37.63918421492507,
+   "geopotential@100hPa": 28.489787815700495,
+   "geopotential@150hPa": 25.97057090631864,
+   "geopotential@200hPa": 24.762211362528095,
+   "geopotential@250hPa": 23.96462249611925,
+   "geopotential@300hPa": 22.938260509701667,
+   "geopotential@400hPa": 20.510897996107953,
+   "geopotential@500hPa": 18.57870026144092,
+   "geopotential@600hPa": 17.433767164969222,
+   "geopotential@700hPa": 16.89054377824541,
+   "geopotential@850hPa": 16.88028067408455,
+   "geopotential@925hPa": 17.226790022929347,
+   "geopotential@1000hPa": 18.105152697010233,
+   "u_component_of_wind@50hPa": 0.7931919435459,
+   "u_component_of_wind@100hPa": 0.8835644223761073,
+   "u_component_of_wind@150hPa": 1.0140142676955026,
+   "u_component_of_wind@200hPa": 0.9930046218812453,
+   "u_component_of_wind@250hPa": 0.9683738058362378,
+   "u_component_of_wind@300hPa": 0.9342232802583158,
+   "u_component_of_wind@400hPa": 0.8283004238960205,
+   "u_component_of_wind@500hPa": 0.7190508361485486,
+   "u_component_of_wind@600hPa": 0.6539712408979815,
+   "u_component_of_wind@700hPa": 0.6199473608098754,
+   "u_component_of_wind@850hPa": 0.5510865503701468,
+   "u_component_of_wind@925hPa": 0.48964424803877304,
+   "u_component_of_wind@1000hPa": 0.37754363473048774,
+   "v_component_of_wind@50hPa": 0.7841032956306185,
+   "v_component_of_wind@100hPa": 0.8758911306212562,
+   "v_component_of_wind@150hPa": 0.9973751678069722,
+   "v_component_of_wind@200hPa": 0.9826080099666795,
+   "v_component_of_wind@250hPa": 0.9735585139345034,
+   "v_component_of_wind@300hPa": 0.9521218792009629,
+   "v_component_of_wind@400hPa": 0.8486935091398758,
+   "v_component_of_wind@500hPa": 0.7328861296216919,
+   "v_component_of_wind@600hPa": 0.6624776098542687,
+   "v_component_of_wind@700hPa": 0.6261293833116399,
+   "v_component_of_wind@850hPa": 0.5574193970827526,
+   "v_component_of_wind@925hPa": 0.49908508875654684,
+   "v_component_of_wind@1000hPa": 0.38725928993405956,
+   "temperature@50hPa": 0.4318744250630146,
+   "temperature@100hPa": 0.370622372343426,
+   "temperature@150hPa": 0.2740683843162714,
+   "temperature@200hPa": 0.2532968865026463,
+   "temperature@250hPa": 0.22929420082075466,
+   "temperature@300hPa": 0.21387465067315597,
+   "temperature@400hPa": 0.2122338781452542,
+   "temperature@500hPa": 0.2097015125043065,
+   "temperature@600hPa": 0.21582573907929914,
+   "temperature@700hPa": 0.22902226477437196,
+   "temperature@850hPa": 0.29352221094999265,
+   "temperature@925hPa": 0.2631281770724035,
+   "temperature@1000hPa": 0.26705949750033664,
+   "specific_humidity@50hPa": 1.1692978886442395e-08,
+   "specific_humidity@100hPa": 7.018638279328165e-08,
+   "specific_humidity@150hPa": 5.697035815681417e-07,
+   "specific_humidity@200hPa": 3.359224179796853e-06,
+   "specific_humidity@250hPa": 1.1487194415020409e-05,
+   "specific_humidity@300hPa": 2.5922332836006528e-05,
+   "specific_humidity@400hPa": 7.291264907576996e-05,
+   "specific_humidity@500hPa": 0.0001336995358628203,
+   "specific_humidity@600hPa": 0.0001903992981417096,
+   "specific_humidity@700hPa": 0.0002522853506572554,
+   "specific_humidity@850hPa": 0.00030097838069644044,
+   "specific_humidity@925hPa": 0.0002501931104661421,
+   "specific_humidity@1000hPa": 0.00019202532287115824,
+   "vertical_velocity@50hPa": 0.006687476343956733,
+   "vertical_velocity@100hPa": 0.012345639505382882,
+   "vertical_velocity@150hPa": 0.02399883955101535,
+   "vertical_velocity@200hPa": 0.036267628263583276,
+   "vertical_velocity@250hPa": 0.04720307492450641,
+   "vertical_velocity@300hPa": 0.057247317963232645,
+   "vertical_velocity@400hPa": 0.07123343556033647,
+   "vertical_velocity@500hPa": 0.07550263991265194,
+   "vertical_velocity@600hPa": 0.07714165331989623,
+   "vertical_velocity@700hPa": 0.07575176777887523,
+   "vertical_velocity@850hPa": 0.05960944281876563,
+   "vertical_velocity@925hPa": 0.04042272236760944,
+   "vertical_velocity@1000hPa": 0.01722266893578463
+  },
+  "checks": {
+   "observations_unused": true,
+   "checkpoint_reload_exact": true,
+   "output_finite": true,
+   "static_sensitivity_normalized_last_state": 2.2996087074279785,
+   "static_roll_sensitivity_normalized_last_state": 3.4782297611236572,
+   "identity_at_init": true
+  },
+  "device": 3,
+  "best_pt_sha256": "02451c09fc9beb9b5ec85bc5f74f1d8d8851389dd3cf471f63760f1976471272",
+  "validation_curve": [
+   [
+    0,
+    0.886759197942642,
+    0.42980787711049595
+   ],
+   [
+    1,
+    0.8389867599129577,
+    0.39112054997865525
+   ],
+   [
+    2,
+    0.8320654088582629,
+    0.3861420248305681
+   ],
+   [
+    3,
+    0.8281333319099556,
+    0.3852974478747518
+   ],
+   [
+    4,
+    0.8256721182584605,
+    0.3841648490595629
+   ],
+   [
+    5,
+    0.8269303966016988,
+    0.38564741653393664
+   ],
+   [
+    6,
+    0.8227177130884517,
+    0.38082648053933654
+   ],
+   [
+    7,
+    0.8214520285701372,
+    0.3806622990005142
+   ],
+   [
+    8,
+    0.8223155768000129,
+    0.38053809503415525
+   ],
+   [
+    9,
+    0.8214324215465163,
+    0.38075187393892673
+   ],
+   [
+    10,
+    0.8197302789966824,
+    0.3787354636864221
+   ],
+   [
+    11,
+    0.8181901791148648,
+    0.37772750495521273
+   ],
+   [
+    12,
+    0.8171681411147461,
+    0.3774825691734293
+   ],
+   [
+    13,
+    0.8157438617266245,
+    0.3766816254437505
+   ],
+   [
+    14,
+    0.8158743640311142,
+    0.3779947261252657
+   ],
+   [
+    15,
+    0.8146952055831105,
+    0.3765666518488916
+   ],
+   [
+    16,
+    0.8134289358152026,
+    0.37559161305619615
+   ],
+   [
+    17,
+    0.812761430175397,
+    0.37525885973344775
+   ],
+   [
+    18,
+    0.8119885151496404,
+    0.37511180162751623
+   ],
+   [
+    19,
+    0.8112605128615579,
+    0.3747579566486054
+   ],
+   [
+    20,
+    0.8110447360458248,
+    0.37406753155421707
+   ],
+   [
+    21,
+    0.809698278566539,
+    0.3741134297648399
+   ],
+   [
+    22,
+    0.8099926617361243,
+    0.37347727601699054
+   ],
+   [
+    23,
+    0.8087186555796408,
+    0.3733585181090967
+   ],
+   [
+    24,
+    0.8083960506556283,
+    0.37326535881533746
+   ],
+   [
+    25,
+    0.8077282160760211,
+    0.37316327380488284
+   ],
+   [
+    26,
+    0.8076411781527856,
+    0.3731255332727312
+   ],
+   [
+    27,
+    0.806873893680922,
+    0.37242233658550306
+   ],
+   [
+    28,
+    0.8069370309852388,
+    0.3727967992359935
+   ],
+   [
+    29,
+    0.8070336492424376,
+    0.3727676705632819
+   ],
+   [
+    30,
+    0.8067023570055303,
+    0.3725633177314677
+   ]
+  ]
+ },
+ "S_s42": {
+  "score": 0.8017516449055246,
+  "t2m_K": 0.3733830490103867,
+  "best_epoch_1based": 23,
+  "last_score": 0.8028657118439804,
+  "steps": 131520,
+  "parameters": 4155154,
+  "wall_h": 0.9405220336384243,
+  "compute_h": 0.762300045422744,
+  "peak_memory_MiB": 632.30126953125,
+  "ms_per_step_compute": 20.865877155732043,
+  "group_rmse_normalized": {
+   "10m_u_component_of_wind": 0.23463827892854835,
+   "10m_v_component_of_wind": 0.23265698204054736,
+   "2m_temperature": 0.27309012721694653,
+   "mean_sea_level_pressure": 0.22983320846650312,
+   "geopotential": 0.2504294939683379,
+   "u_component_of_wind": 0.2587881548331763,
+   "v_component_of_wind": 0.2536387337272062,
+   "temperature": 0.25070336836011353,
+   "specific_humidity": 0.27061083968567395,
+   "vertical_velocity": 0.27589587227818735
+  },
+  "physical_rmse_by_channel": {
+   "10m_u_component_of_wind": 0.336224349209734,
+   "10m_v_component_of_wind": 0.34516160684909514,
+   "2m_temperature": 0.3733830490103867,
+   "mean_sea_level_pressure": 22.544183386271957,
+   "geopotential@50hPa": 37.47563785960235,
+   "geopotential@100hPa": 28.345595743703385,
+   "geopotential@150hPa": 25.768210263705473,
+   "geopotential@200hPa": 24.544764987645003,
+   "geopotential@250hPa": 23.75314974892934,
+   "geopotential@300hPa": 22.75961242568783,
+   "geopotential@400hPa": 20.355435795221375,
+   "geopotential@500hPa": 18.432248527943386,
+   "geopotential@600hPa": 17.291648012807627,
+   "geopotential@700hPa": 16.7469498917428,
+   "geopotential@850hPa": 16.74436793838942,
+   "geopotential@925hPa": 17.077531684171397,
+   "geopotential@1000hPa": 17.944586469575995,
+   "u_component_of_wind@50hPa": 0.7916761726053023,
+   "u_component_of_wind@100hPa": 0.8815032514446617,
+   "u_component_of_wind@150hPa": 1.009487142345453,
+   "u_component_of_wind@200hPa": 0.9873610508629435,
+   "u_component_of_wind@250hPa": 0.9644812045780086,
+   "u_component_of_wind@300hPa": 0.9310834341416331,
+   "u_component_of_wind@400hPa": 0.8248588396380087,
+   "u_component_of_wind@500hPa": 0.7152644161739083,
+   "u_component_of_wind@600hPa": 0.6502775524900574,
+   "u_component_of_wind@700hPa": 0.6164278614801685,
+   "u_component_of_wind@850hPa": 0.5466426926592914,
+   "u_component_of_wind@925hPa": 0.4849354383445911,
+   "u_component_of_wind@1000hPa": 0.37417908852174286,
+   "v_component_of_wind@50hPa": 0.7830770731015474,
+   "v_component_of_wind@100hPa": 0.8741724581344377,
+   "v_component_of_wind@150hPa": 0.993190216794235,
+   "v_component_of_wind@200hPa": 0.9778225306246129,
+   "v_component_of_wind@250hPa": 0.9700105074826286,
+   "v_component_of_wind@300hPa": 0.9489534792813237,
+   "v_component_of_wind@400hPa": 0.8451545704551838,
+   "v_component_of_wind@500hPa": 0.7290952946321793,
+   "v_component_of_wind@600hPa": 0.658599039380658,
+   "v_component_of_wind@700hPa": 0.6222738731827768,
+   "v_component_of_wind@850hPa": 0.5527181453446874,
+   "v_component_of_wind@925hPa": 0.49470674804977216,
+   "v_component_of_wind@1000hPa": 0.3838551782512986,
+   "temperature@50hPa": 0.43141302108352064,
+   "temperature@100hPa": 0.37010814038085377,
+   "temperature@150hPa": 0.27348105831612785,
+   "temperature@200hPa": 0.25222646249039066,
+   "temperature@250hPa": 0.228160546423378,
+   "temperature@300hPa": 0.21285054597331846,
+   "temperature@400hPa": 0.21117467732614945,
+   "temperature@500hPa": 0.20874367383759154,
+   "temperature@600hPa": 0.21453657550001354,
+   "temperature@700hPa": 0.2275086426471049,
+   "temperature@850hPa": 0.2906332247080251,
+   "temperature@925hPa": 0.26041387576897695,
+   "temperature@1000hPa": 0.2629543081107954,
+   "specific_humidity@50hPa": 1.166413149761648e-08,
+   "specific_humidity@100hPa": 7.002247628981344e-08,
+   "specific_humidity@150hPa": 5.648778281724078e-07,
+   "specific_humidity@200hPa": 3.336549075119585e-06,
+   "specific_humidity@250hPa": 1.1397009283626717e-05,
+   "specific_humidity@300hPa": 2.5755781808903854e-05,
+   "specific_humidity@400hPa": 7.249361956227113e-05,
+   "specific_humidity@500hPa": 0.00013315947658057228,
+   "specific_humidity@600hPa": 0.00018983673436952648,
+   "specific_humidity@700hPa": 0.00025147216287079864,
+   "specific_humidity@850hPa": 0.00029887487593855354,
+   "specific_humidity@925hPa": 0.0002476523207490128,
+   "specific_humidity@1000hPa": 0.0001886457205654037,
+   "vertical_velocity@50hPa": 0.006671638759575562,
+   "vertical_velocity@100hPa": 0.01231985510456647,
+   "vertical_velocity@150hPa": 0.023904195368217227,
+   "vertical_velocity@200hPa": 0.036097751589691564,
+   "vertical_velocity@250hPa": 0.04701598504416729,
+   "vertical_velocity@300hPa": 0.05700082793504693,
+   "vertical_velocity@400hPa": 0.07089050535118487,
+   "vertical_velocity@500hPa": 0.07512859167806439,
+   "vertical_velocity@600hPa": 0.0766826372782102,
+   "vertical_velocity@700hPa": 0.07526663404284333,
+   "vertical_velocity@850hPa": 0.059069210087687646,
+   "vertical_velocity@925hPa": 0.03996903272487822,
+   "vertical_velocity@1000hPa": 0.016695905518856243
+  },
+  "checks": {
+   "observations_unused": true,
+   "checkpoint_reload_exact": true,
+   "output_finite": true,
+   "static_sensitivity_normalized_last_state": 3.638667583465576,
+   "static_roll_sensitivity_normalized_last_state": 8.849737167358398,
+   "identity_at_init": true
+  },
+  "device": 2,
+  "best_pt_sha256": "2601d982fa0eacbeb2c2d26c6a4f5b2473f9df1d9ee94383d0eca5d34de499bb",
+  "validation_curve": [
+   [
+    0,
+    0.886759197942642,
+    0.42980787711049595
+   ],
+   [
+    1,
+    0.8367349106215323,
+    0.39168119506630833
+   ],
+   [
+    2,
+    0.8270943914818647,
+    0.3841380969264292
+   ],
+   [
+    3,
+    0.8228668120670988,
+    0.3815605404300245
+   ],
+   [
+    4,
+    0.8193363944235296,
+    0.38137386184684247
+   ],
+   [
+    5,
+    0.8216418356601333,
+    0.38231365100537307
+   ],
+   [
+    6,
+    0.8172433062165723,
+    0.37748871972586284
+   ],
+   [
+    7,
+    0.8156058210224971,
+    0.3771383728687801
+   ],
+   [
+    8,
+    0.8155136601407339,
+    0.3763437898758672
+   ],
+   [
+    9,
+    0.814505012832814,
+    0.3772080381736252
+   ],
+   [
+    10,
+    0.8124297995198245,
+    0.3752946518864485
+   ],
+   [
+    11,
+    0.8119093831877843,
+    0.3750255584265068
+   ],
+   [
+    12,
+    0.8100628713289444,
+    0.3735896322745259
+   ],
+   [
+    13,
+    0.8089135962756925,
+    0.37322719839767793
+   ],
+   [
+    14,
+    0.8080371113687821,
+    0.3745279008012533
+   ],
+   [
+    15,
+    0.8069462587125715,
+    0.3725725905660286
+   ],
+   [
+    16,
+    0.8056793337037117,
+    0.3723475724677887
+   ],
+   [
+    17,
+    0.804835710102671,
+    0.3715151889692439
+   ],
+   [
+    18,
+    0.8043386599111141,
+    0.3721126756889956
+   ],
+   [
+    19,
+    0.8034514660225665,
+    0.37223491099803063
+   ],
+   [
+    20,
+    0.8037480216053664,
+    0.37202355998909775
+   ],
+   [
+    21,
+    0.8024146439025545,
+    0.3729133348293354
+   ],
+   [
+    22,
+    0.8030953762971502,
+    0.3731515956447302
+   ],
+   [
+    23,
+    0.8017516449055246,
+    0.3733830490103867
+   ],
+   [
+    24,
+    0.8022247858271955,
+    0.3741327031315753
+   ],
+   [
+    25,
+    0.8019258629289431,
+    0.37549615309132817
+   ],
+   [
+    26,
+    0.8023654520530789,
+    0.37707488692961516
+   ],
+   [
+    27,
+    0.8020020115533127,
+    0.376870658467815
+   ],
+   [
+    28,
+    0.8023903722192847,
+    0.37817310392436204
+   ],
+   [
+    29,
+    0.8031207306647987,
+    0.38001621247264805
+   ],
+   [
+    30,
+    0.8028657118439804,
+    0.3796311325276135
+   ]
+  ]
+ },
+ "S_s43": {
+  "score": 0.8022320307159155,
+  "t2m_K": 0.37567580450400134,
+  "best_epoch_1based": 24,
+  "last_score": 0.8035461074287578,
+  "steps": 131520,
+  "parameters": 4155154,
+  "wall_h": 0.9382016460100809,
+  "compute_h": 0.7599137050696623,
+  "peak_memory_MiB": 632.30126953125,
+  "ms_per_step_compute": 20.800557620519953,
+  "group_rmse_normalized": {
+   "10m_u_component_of_wind": 0.23481303618884225,
+   "10m_v_component_of_wind": 0.23257288311856686,
+   "2m_temperature": 0.27476703486202586,
+   "mean_sea_level_pressure": 0.22965952687347396,
+   "geopotential": 0.25030455329722257,
+   "u_component_of_wind": 0.25877157170001974,
+   "v_component_of_wind": 0.2535800309492795,
+   "temperature": 0.25069104140697146,
+   "specific_humidity": 0.27057676180655477,
+   "vertical_velocity": 0.27592171237611546
+  },
+  "physical_rmse_by_channel": {
+   "10m_u_component_of_wind": 0.3364747671994171,
+   "10m_v_component_of_wind": 0.34503684068566237,
+   "2m_temperature": 0.37567580450400134,
+   "mean_sea_level_pressure": 22.527147076722983,
+   "geopotential@50hPa": 37.525679026943216,
+   "geopotential@100hPa": 28.344591883989466,
+   "geopotential@150hPa": 25.78809565057102,
+   "geopotential@200hPa": 24.575109735818753,
+   "geopotential@250hPa": 23.757920182916433,
+   "geopotential@300hPa": 22.721408162660445,
+   "geopotential@400hPa": 20.315471767076982,
+   "geopotential@500hPa": 18.399986107856975,
+   "geopotential@600hPa": 17.261468245307775,
+   "geopotential@700hPa": 16.72917727797389,
+   "geopotential@850hPa": 16.72803051808817,
+   "geopotential@925hPa": 17.069899971758524,
+   "geopotential@1000hPa": 17.93801849367027,
+   "u_component_of_wind@50hPa": 0.7918315097916477,
+   "u_component_of_wind@100hPa": 0.8811758481859286,
+   "u_component_of_wind@150hPa": 1.0092476573906972,
+   "u_component_of_wind@200hPa": 0.9877070631796173,
+   "u_component_of_wind@250hPa": 0.9648981196526727,
+   "u_component_of_wind@300hPa": 0.9310405534801125,
+   "u_component_of_wind@400hPa": 0.8248176446710068,
+   "u_component_of_wind@500hPa": 0.7151377908446633,
+   "u_component_of_wind@600hPa": 0.6501926511058042,
+   "u_component_of_wind@700hPa": 0.6161241334451119,
+   "u_component_of_wind@850hPa": 0.546484057778867,
+   "u_component_of_wind@925hPa": 0.48477157036764906,
+   "u_component_of_wind@1000hPa": 0.37438582147122207,
+   "v_component_of_wind@50hPa": 0.7829987698896905,
+   "v_component_of_wind@100hPa": 0.8734646903714536,
+   "v_component_of_wind@150hPa": 0.9926503036723519,
+   "v_component_of_wind@200hPa": 0.9783119390631714,
+   "v_component_of_wind@250hPa": 0.9700012938746958,
+   "v_component_of_wind@300hPa": 0.94880573383335,
+   "v_component_of_wind@400hPa": 0.844736776301987,
+   "v_component_of_wind@500hPa": 0.7286727355283861,
+   "v_component_of_wind@600hPa": 0.6583951365808864,
+   "v_component_of_wind@700hPa": 0.6224479176969595,
+   "v_component_of_wind@850hPa": 0.5528310341667212,
+   "v_component_of_wind@925hPa": 0.49464871068807625,
+   "v_component_of_wind@1000hPa": 0.3835704437348126,
+   "temperature@50hPa": 0.4313547563976643,
+   "temperature@100hPa": 0.3699442591607496,
+   "temperature@150hPa": 0.2733386080927947,
+   "temperature@200hPa": 0.25222703937202084,
+   "temperature@250hPa": 0.2281835001066746,
+   "temperature@300hPa": 0.21307088442811223,
+   "temperature@400hPa": 0.21133807778599675,
+   "temperature@500hPa": 0.20872594252039342,
+   "temperature@600hPa": 0.21447383309446358,
+   "temperature@700hPa": 0.22745809070153414,
+   "temperature@850hPa": 0.2906610133094191,
+   "temperature@925hPa": 0.26019644173275297,
+   "temperature@1000hPa": 0.2629606407241098,
+   "specific_humidity@50hPa": 1.1667231560927084e-08,
+   "specific_humidity@100hPa": 6.994610687157844e-08,
+   "specific_humidity@150hPa": 5.63719257931134e-07,
+   "specific_humidity@200hPa": 3.3364965975863217e-06,
+   "specific_humidity@250hPa": 1.1393014557570438e-05,
+   "specific_humidity@300hPa": 2.570076593748158e-05,
+   "specific_humidity@400hPa": 7.249248829157544e-05,
+   "specific_humidity@500hPa": 0.00013312910769833002,
+   "specific_humidity@600hPa": 0.00018980571044432064,
+   "specific_humidity@700hPa": 0.0002513049399167016,
+   "specific_humidity@850hPa": 0.00029879573375596276,
+   "specific_humidity@925hPa": 0.00024860520619172314,
+   "specific_humidity@1000hPa": 0.0001888701478821534,
+   "vertical_velocity@50hPa": 0.006673314430853533,
+   "vertical_velocity@100hPa": 0.012318396106798241,
+   "vertical_velocity@150hPa": 0.023902455215014506,
+   "vertical_velocity@200hPa": 0.03611008001788416,
+   "vertical_velocity@250hPa": 0.04702314510518774,
+   "vertical_velocity@300hPa": 0.0570287419359258,
+   "vertical_velocity@400hPa": 0.07090198438981142,
+   "vertical_velocity@500hPa": 0.07515059179271756,
+   "vertical_velocity@600hPa": 0.07668593370311778,
+   "vertical_velocity@700hPa": 0.07528835453314339,
+   "vertical_velocity@850hPa": 0.059076136366077024,
+   "vertical_velocity@925hPa": 0.03994254333725069,
+   "vertical_velocity@1000hPa": 0.016693574194295378
+  },
+  "checks": {
+   "observations_unused": true,
+   "checkpoint_reload_exact": true,
+   "output_finite": true,
+   "static_sensitivity_normalized_last_state": 3.4293479919433594,
+   "static_roll_sensitivity_normalized_last_state": 3.9441332817077637,
+   "identity_at_init": true
+  },
+  "device": 3,
+  "best_pt_sha256": "059fea62e8106f2289db6b4c31ef12a69f06924cc3c28982ac90f2d420a00286",
+  "validation_curve": [
+   [
+    0,
+    0.886759197942642,
+    0.42980787711049595
+   ],
+   [
+    1,
+    0.8364831483148245,
+    0.3895196431007458
+   ],
+   [
+    2,
+    0.8265565375950311,
+    0.3833867737607602
+   ],
+   [
+    3,
+    0.8218414537796653,
+    0.38210502987936634
+   ],
+   [
+    4,
+    0.8223667128898874,
+    0.3831389562311462
+   ],
+   [
+    5,
+    0.8190514861029753,
+    0.37809987171317977
+   ],
+   [
+    6,
+    0.8165966214320431,
+    0.37774150816526453
+   ],
+   [
+    7,
+    0.8163035759159457,
+    0.3773882097259673
+   ],
+   [
+    8,
+    0.8161101361171401,
+    0.3775383265698671
+   ],
+   [
+    9,
+    0.8142600641753593,
+    0.3755014974235238
+   ],
+   [
+    10,
+    0.8120444796515881,
+    0.37533420525501476
+   ],
+   [
+    11,
+    0.8107299182714938,
+    0.373708787552272
+   ],
+   [
+    12,
+    0.8097561731681459,
+    0.3736053343631285
+   ],
+   [
+    13,
+    0.8090434885323321,
+    0.3746934438930701
+   ],
+   [
+    14,
+    0.8081551259814607,
+    0.373305043108199
+   ],
+   [
+    15,
+    0.8069001308104427,
+    0.3729501298415603
+   ],
+   [
+    16,
+    0.8058367111188888,
+    0.37216055883652377
+   ],
+   [
+    17,
+    0.8053512223786403,
+    0.37258423867279583
+   ],
+   [
+    18,
+    0.8043484295969158,
+    0.37251416708910967
+   ],
+   [
+    19,
+    0.804471462395232,
+    0.3722974787638362
+   ],
+   [
+    20,
+    0.8030358131065289,
+    0.3730216852708217
+   ],
+   [
+    21,
+    0.8035461726434305,
+    0.37359574414298846
+   ],
+   [
+    22,
+    0.8023270167681117,
+    0.3735409254461846
+   ],
+   [
+    23,
+    0.8027196515975689,
+    0.3743336539625231
+   ],
+   [
+    24,
+    0.8022320307159155,
+    0.37567580450400134
+   ],
+   [
+    25,
+    0.8025332550171409,
+    0.37639269539771947
+   ],
+   [
+    26,
+    0.8022608733800894,
+    0.37666450209568203
+   ],
+   [
+    27,
+    0.8027131733755393,
+    0.37906388353515486
+   ],
+   [
+    28,
+    0.803097971098562,
+    0.3797536671137503
+   ],
+   [
+    29,
+    0.8028933935727315,
+    0.3796883545520664
+   ],
+   [
+    30,
+    0.8035461074287578,
+    0.38114620303886787
+   ]
+  ]
+ },
+ "A_s42": {
+  "score": 0.7996231401390617,
+  "t2m_K": 0.37172513495982834,
+  "best_epoch_1based": 11,
+  "last_score": 0.81291937858002,
+  "steps": 131520,
+  "parameters": 4209880,
+  "wall_h": 4.365605536765522,
+  "compute_h": 3.9068625830002324,
+  "peak_memory_MiB": 10915.701171875,
+  "ms_per_step_compute": 106.9396692427071,
+  "group_rmse_normalized": {
+   "10m_u_component_of_wind": 0.23728783721380495,
+   "10m_v_component_of_wind": 0.23510918285140397,
+   "2m_temperature": 0.2718775388035685,
+   "mean_sea_level_pressure": 0.2249209474511974,
+   "geopotential": 0.2456914143023132,
+   "u_component_of_wind": 0.25872246564737156,
+   "v_component_of_wind": 0.2532809343783409,
+   "temperature": 0.24858342278191534,
+   "specific_humidity": 0.2696496239216171,
+   "vertical_velocity": 0.2781205443900709
+  },
+  "physical_rmse_by_channel": {
+   "10m_u_component_of_wind": 0.34002102728895284,
+   "10m_v_component_of_wind": 0.3487996045776328,
+   "2m_temperature": 0.37172513495982834,
+   "mean_sea_level_pressure": 22.06234303818132,
+   "geopotential@50hPa": 36.926329502963775,
+   "geopotential@100hPa": 27.8794248783759,
+   "geopotential@150hPa": 25.378295120928833,
+   "geopotential@200hPa": 24.110462751852694,
+   "geopotential@250hPa": 23.30459742970288,
+   "geopotential@300hPa": 22.314266670113994,
+   "geopotential@400hPa": 19.91802863861006,
+   "geopotential@500hPa": 17.987350000714443,
+   "geopotential@600hPa": 16.858967538232097,
+   "geopotential@700hPa": 16.37361831625379,
+   "geopotential@850hPa": 16.428905635600625,
+   "geopotential@925hPa": 16.79205754559038,
+   "geopotential@1000hPa": 17.691170780160697,
+   "u_component_of_wind@50hPa": 0.789406822962018,
+   "u_component_of_wind@100hPa": 0.8767000512431246,
+   "u_component_of_wind@150hPa": 1.001856175009668,
+   "u_component_of_wind@200hPa": 0.9806139541263038,
+   "u_component_of_wind@250hPa": 0.9583823281903314,
+   "u_component_of_wind@300hPa": 0.9265387531659758,
+   "u_component_of_wind@400hPa": 0.8224518870035917,
+   "u_component_of_wind@500hPa": 0.7140928494277472,
+   "u_component_of_wind@600hPa": 0.6500220977208069,
+   "u_component_of_wind@700hPa": 0.6177494681510495,
+   "u_component_of_wind@850hPa": 0.5520596075812276,
+   "u_component_of_wind@925hPa": 0.49040655670251343,
+   "u_component_of_wind@1000hPa": 0.37928276516808035,
+   "v_component_of_wind@50hPa": 0.7814110664843625,
+   "v_component_of_wind@100hPa": 0.8703224399514072,
+   "v_component_of_wind@150hPa": 0.9852950876399623,
+   "v_component_of_wind@200hPa": 0.9709973911171375,
+   "v_component_of_wind@250hPa": 0.9628419889788531,
+   "v_component_of_wind@300hPa": 0.943299458483021,
+   "v_component_of_wind@400hPa": 0.8420174023247874,
+   "v_component_of_wind@500hPa": 0.7269710871262421,
+   "v_component_of_wind@600hPa": 0.6574348587445004,
+   "v_component_of_wind@700hPa": 0.6223052666466229,
+   "v_component_of_wind@850hPa": 0.555705351473087,
+   "v_component_of_wind@925hPa": 0.49867877671614397,
+   "v_component_of_wind@1000hPa": 0.38846325329444514,
+   "temperature@50hPa": 0.43024774553267325,
+   "temperature@100hPa": 0.368593453880938,
+   "temperature@150hPa": 0.2715091238620946,
+   "temperature@200hPa": 0.24952074124328774,
+   "temperature@250hPa": 0.22527063181871318,
+   "temperature@300hPa": 0.21028564311626327,
+   "temperature@400hPa": 0.2093779327413291,
+   "temperature@500hPa": 0.20697574407815797,
+   "temperature@600hPa": 0.21262017385464096,
+   "temperature@700hPa": 0.22505019328519646,
+   "temperature@850hPa": 0.28788097453208533,
+   "temperature@925hPa": 0.25795990433896654,
+   "temperature@1000hPa": 0.2613148106891006,
+   "specific_humidity@50hPa": 1.1507254592121103e-08,
+   "specific_humidity@100hPa": 6.963639025434127e-08,
+   "specific_humidity@150hPa": 5.585626834454743e-07,
+   "specific_humidity@200hPa": 3.3085244438256187e-06,
+   "specific_humidity@250hPa": 1.1325146641008478e-05,
+   "specific_humidity@300hPa": 2.5590117729786488e-05,
+   "specific_humidity@400hPa": 7.222670431130238e-05,
+   "specific_humidity@500hPa": 0.00013270637261622012,
+   "specific_humidity@600hPa": 0.00018922338714574586,
+   "specific_humidity@700hPa": 0.0002511399143547141,
+   "specific_humidity@850hPa": 0.00029874329070298043,
+   "specific_humidity@925hPa": 0.0002491707215880092,
+   "specific_humidity@1000hPa": 0.0001901529142746493,
+   "vertical_velocity@50hPa": 0.006625579430647333,
+   "vertical_velocity@100hPa": 0.01225910936815635,
+   "vertical_velocity@150hPa": 0.023831363227445154,
+   "vertical_velocity@200hPa": 0.036030266467077424,
+   "vertical_velocity@250hPa": 0.04703782463550993,
+   "vertical_velocity@300hPa": 0.05724773683092495,
+   "vertical_velocity@400hPa": 0.07124429581061656,
+   "vertical_velocity@500hPa": 0.0757016751436859,
+   "vertical_velocity@600hPa": 0.0775365184880918,
+   "vertical_velocity@700hPa": 0.07622147625289528,
+   "vertical_velocity@850hPa": 0.06025110145670933,
+   "vertical_velocity@925hPa": 0.04097897485730219,
+   "vertical_velocity@1000hPa": 0.0171723051488092
+  },
+  "checks": {
+   "observations_unused": true,
+   "checkpoint_reload_exact": true,
+   "output_finite": true,
+   "static_sensitivity_normalized_last_state": 4.933728218078613,
+   "static_roll_sensitivity_normalized_last_state": 4.327301979064941,
+   "identity_at_init": true
+  },
+  "device": 2,
+  "best_pt_sha256": "304862e8ca726289f4866408ef5faa9eff4bd86b8e3984e17adafa65a3207284",
+  "validation_curve": [
+   [
+    0,
+    0.886759197942642,
+    0.42980787711049595
+   ],
+   [
+    1,
+    0.830321652485383,
+    0.3874284831620307
+   ],
+   [
+    2,
+    0.818873273920331,
+    0.3811862766311703
+   ],
+   [
+    3,
+    0.8117934716090112,
+    0.37699365635889376
+   ],
+   [
+    4,
+    0.8081647004936707,
+    0.37636837476496826
+   ],
+   [
+    5,
+    0.8068677981634717,
+    0.3761149726066644
+   ],
+   [
+    6,
+    0.8039335599811336,
+    0.37340091296271466
+   ],
+   [
+    7,
+    0.802845362363814,
+    0.3745820033971163
+   ],
+   [
+    8,
+    0.8011958420558188,
+    0.37219032306743094
+   ],
+   [
+    9,
+    0.8018782250270863,
+    0.374230682818714
+   ],
+   [
+    10,
+    0.8005386993977985,
+    0.3718308813029153
+   ],
+   [
+    11,
+    0.7996231401390617,
+    0.37172513495982834
+   ],
+   [
+    12,
+    0.8001902272567635,
+    0.37390118504989134
+   ],
+   [
+    13,
+    0.8000177752073889,
+    0.372938980277435
+   ],
+   [
+    14,
+    0.8007281568745971,
+    0.37575610964962775
+   ],
+   [
+    15,
+    0.8004155473829182,
+    0.3745950942905877
+   ],
+   [
+    16,
+    0.8012406758208453,
+    0.37582792849364405
+   ],
+   [
+    17,
+    0.8019214994513328,
+    0.3776390362169487
+   ],
+   [
+    18,
+    0.8036320247332507,
+    0.38057419172167745
+   ],
+   [
+    19,
+    0.8028150600732414,
+    0.37996403014177454
+   ],
+   [
+    20,
+    0.8052576510856867,
+    0.38297174644589793
+   ],
+   [
+    21,
+    0.8056732813791722,
+    0.3838877996858853
+   ],
+   [
+    22,
+    0.8066699673883697,
+    0.3871560398274664
+   ],
+   [
+    23,
+    0.8070217279552906,
+    0.3867903434876364
+   ],
+   [
+    24,
+    0.8079245851190908,
+    0.38736126445877356
+   ],
+   [
+    25,
+    0.8092987526008419,
+    0.3905226024335931
+   ],
+   [
+    26,
+    0.8110473083734112,
+    0.3934968754398911
+   ],
+   [
+    27,
+    0.8112837629901435,
+    0.3932534677801708
+   ],
+   [
+    28,
+    0.8119442158314993,
+    0.3941438127436335
+   ],
+   [
+    29,
+    0.8121595194694958,
+    0.39485270320415905
+   ],
+   [
+    30,
+    0.81291937858002,
+    0.3961776595970043
+   ]
+  ]
+ },
+ "P_s42": {
+  "score": 0.8090301080958915,
+  "t2m_K": 0.37491884992745106,
+  "best_epoch_1based": 14,
+  "last_score": 0.8192719389107723,
+  "steps": 131520,
+  "parameters": 4299736,
+  "wall_h": 1.6586528038316304,
+  "compute_h": 1.4410541491330757,
+  "peak_memory_MiB": 4108.9853515625,
+  "ms_per_step_compute": 39.44491284123382,
+  "group_rmse_normalized": {
+   "10m_u_component_of_wind": 0.23876910113887476,
+   "10m_v_component_of_wind": 0.23663580233912154,
+   "2m_temperature": 0.27421340281537715,
+   "mean_sea_level_pressure": 0.22676190600528964,
+   "geopotential": 0.2476767427410294,
+   "u_component_of_wind": 0.26183535343115655,
+   "v_component_of_wind": 0.2564432950622929,
+   "temperature": 0.251082474309536,
+   "specific_humidity": 0.27543445166608466,
+   "vertical_velocity": 0.28343843431323373
+  },
+  "physical_rmse_by_channel": {
+   "10m_u_component_of_wind": 0.3421436008156966,
+   "10m_v_component_of_wind": 0.3510644428421294,
+   "2m_temperature": 0.37491884992745106,
+   "mean_sea_level_pressure": 22.24292141293795,
+   "geopotential@50hPa": 37.18309728518964,
+   "geopotential@100hPa": 28.098100360762206,
+   "geopotential@150hPa": 25.593030003761047,
+   "geopotential@200hPa": 24.298824963547194,
+   "geopotential@250hPa": 23.476481491794022,
+   "geopotential@300hPa": 22.471814319385494,
+   "geopotential@400hPa": 20.06285275616587,
+   "geopotential@500hPa": 18.128260021880983,
+   "geopotential@600hPa": 17.005859050639287,
+   "geopotential@700hPa": 16.5222073023709,
+   "geopotential@850hPa": 16.582170016935084,
+   "geopotential@925hPa": 16.938980431783254,
+   "geopotential@1000hPa": 17.847060988460015,
+   "u_component_of_wind@50hPa": 0.7962299502422918,
+   "u_component_of_wind@100hPa": 0.8835915630767228,
+   "u_component_of_wind@150hPa": 1.0140065497659432,
+   "u_component_of_wind@200hPa": 0.993693418809354,
+   "u_component_of_wind@250hPa": 0.9703921489441274,
+   "u_component_of_wind@300hPa": 0.937511068266934,
+   "u_component_of_wind@400hPa": 0.834012574128584,
+   "u_component_of_wind@500hPa": 0.72410947407953,
+   "u_component_of_wind@600hPa": 0.6593484902224312,
+   "u_component_of_wind@700hPa": 0.6262696470970188,
+   "u_component_of_wind@850hPa": 0.5597530601864122,
+   "u_component_of_wind@925hPa": 0.49506308154274037,
+   "u_component_of_wind@1000hPa": 0.3828529122373689,
+   "v_component_of_wind@50hPa": 0.7869267060742515,
+   "v_component_of_wind@100hPa": 0.8775487576599715,
+   "v_component_of_wind@150hPa": 0.9986521593630899,
+   "v_component_of_wind@200hPa": 0.9846627194722692,
+   "v_component_of_wind@250hPa": 0.9760726510260693,
+   "v_component_of_wind@300hPa": 0.9551749740482378,
+   "v_component_of_wind@400hPa": 0.8532044222408447,
+   "v_component_of_wind@500hPa": 0.737059373236157,
+   "v_component_of_wind@600hPa": 0.6670434290701395,
+   "v_component_of_wind@700hPa": 0.6310033459467063,
+   "v_component_of_wind@850hPa": 0.5646073336678425,
+   "v_component_of_wind@925hPa": 0.503940215268321,
+   "v_component_of_wind@1000hPa": 0.39209610173386317,
+   "temperature@50hPa": 0.4329474674358127,
+   "temperature@100hPa": 0.37190830845234096,
+   "temperature@150hPa": 0.2740211804954879,
+   "temperature@200hPa": 0.25200172986552277,
+   "temperature@250hPa": 0.2273108988649292,
+   "temperature@300hPa": 0.21251532765815606,
+   "temperature@400hPa": 0.21175748427254146,
+   "temperature@500hPa": 0.20933384485793494,
+   "temperature@600hPa": 0.2153771806636841,
+   "temperature@700hPa": 0.22794910704369675,
+   "temperature@850hPa": 0.29037319829374486,
+   "temperature@925hPa": 0.26058734842293274,
+   "temperature@1000hPa": 0.2633572653637037,
+   "specific_humidity@50hPa": 1.1727032040287115e-08,
+   "specific_humidity@100hPa": 7.114791790249117e-08,
+   "specific_humidity@150hPa": 5.762705485689215e-07,
+   "specific_humidity@200hPa": 3.411519602181669e-06,
+   "specific_humidity@250hPa": 1.172879159260724e-05,
+   "specific_humidity@300hPa": 2.627438969537523e-05,
+   "specific_humidity@400hPa": 7.393320010788112e-05,
+   "specific_humidity@500hPa": 0.00013581233087213968,
+   "specific_humidity@600hPa": 0.0001929902320647309,
+   "specific_humidity@700hPa": 0.00025589015043901025,
+   "specific_humidity@850hPa": 0.00030237598240029156,
+   "specific_humidity@925hPa": 0.00025149140974617043,
+   "specific_humidity@1000hPa": 0.0001918786607749542,
+   "vertical_velocity@50hPa": 0.00677774596513319,
+   "vertical_velocity@100hPa": 0.012513391779763721,
+   "vertical_velocity@150hPa": 0.024384174670576454,
+   "vertical_velocity@200hPa": 0.03687569987630714,
+   "vertical_velocity@250hPa": 0.04817165356301295,
+   "vertical_velocity@300hPa": 0.05865282169365694,
+   "vertical_velocity@400hPa": 0.07276412663919367,
+   "vertical_velocity@500hPa": 0.07730948699558542,
+   "vertical_velocity@600hPa": 0.07921407001452564,
+   "vertical_velocity@700hPa": 0.07766693171768277,
+   "vertical_velocity@850hPa": 0.06108115693542103,
+   "vertical_velocity@925hPa": 0.04148535909718769,
+   "vertical_velocity@1000hPa": 0.017231670023131605
+  },
+  "checks": {
+   "observations_unused": true,
+   "checkpoint_reload_exact": true,
+   "output_finite": true,
+   "static_sensitivity_normalized_last_state": 5.770597457885742,
+   "static_roll_sensitivity_normalized_last_state": 5.387975692749023,
+   "identity_at_init": true
+  },
+  "device": 3,
+  "best_pt_sha256": "51cc105161aa60f00128ceb9f81ad5b31aaba043855e9308e70b0e26623338bf",
+  "validation_curve": [
+   [
+    0,
+    0.886759197942642,
+    0.42980787711049595
+   ],
+   [
+    1,
+    0.8364188163277578,
+    0.3881387643918231
+   ],
+   [
+    2,
+    0.8282555943069484,
+    0.38325111243517895
+   ],
+   [
+    3,
+    0.8222803877061303,
+    0.37953346928770487
+   ],
+   [
+    4,
+    0.8183938279184804,
+    0.3779639694806094
+   ],
+   [
+    5,
+    0.816281332479863,
+    0.3772662900040855
+   ],
+   [
+    6,
+    0.8139245035624506,
+    0.37470996903887677
+   ],
+   [
+    7,
+    0.8129318866543378,
+    0.3758516855925065
+   ],
+   [
+    8,
+    0.8116249406342466,
+    0.3740191421008452
+   ],
+   [
+    9,
+    0.8116457194115598,
+    0.3751593732163129
+   ],
+   [
+    10,
+    0.8103787442973818,
+    0.3735624122876487
+   ],
+   [
+    11,
+    0.8093909613003296,
+    0.37309414837210103
+   ],
+   [
+    12,
+    0.8099601652764759,
+    0.37455774484248056
+   ],
+   [
+    13,
+    0.8092299654330888,
+    0.373800262759292
+   ],
+   [
+    14,
+    0.8090301080958915,
+    0.37491884992745106
+   ],
+   [
+    15,
+    0.809143437130211,
+    0.3744802049410645
+   ],
+   [
+    16,
+    0.8094760730927332,
+    0.37519189187872753
+   ],
+   [
+    17,
+    0.8104256522830622,
+    0.3770054394547879
+   ],
+   [
+    18,
+    0.8112748744261316,
+    0.3782737686427564
+   ],
+   [
+    19,
+    0.8113193930461138,
+    0.3798501460421126
+   ],
+   [
+    20,
+    0.8128678473998385,
+    0.38083107894280077
+   ],
+   [
+    21,
+    0.8125951020308035,
+    0.38108618071122535
+   ],
+   [
+    22,
+    0.8140009219914854,
+    0.38338059863943486
+   ],
+   [
+    23,
+    0.813934832577482,
+    0.3840495920430449
+   ],
+   [
+    24,
+    0.815424937266857,
+    0.3854286261352334
+   ],
+   [
+    25,
+    0.8164817315434892,
+    0.38750274413153785
+   ],
+   [
+    26,
+    0.8176775698473707,
+    0.38947153459376593
+   ],
+   [
+    27,
+    0.8174642739386305,
+    0.389054144006198
+   ],
+   [
+    28,
+    0.8180957487975065,
+    0.3899333245848814
+   ],
+   [
+    29,
+    0.8185257026605955,
+    0.3904306803175118
+   ],
+   [
+    30,
+    0.8192719389107723,
+    0.39204477358014983
+   ]
+  ]
+ }
+}
