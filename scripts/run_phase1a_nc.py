@@ -597,7 +597,7 @@ def stage_queue(args):
         lanes43 = {args.gpus[0]: [(f_order[0], 43)], args.gpus[1]: [(f_order[1], 43)]}
         state["lanes_s43"] = {str(k): v for k, v in lanes43.items()}; state["phase"] = "s43"; lib.atomic_json(lib.OUT / "queue_status.json", state)
         results = {}
-        ths = [threading.Thread(target=lambda g=gpu: results.update({g: _lane(g, lanes43[g], state, "s43")})) for g in args.gpus]
+        ths = [threading.Thread(target=lambda g=g: results.update({g: _lane(g, lanes43[g], state, "s43")})) for g in args.gpus]
         for t in ths: t.start()
         for t in ths: t.join()
         rc43 = {k: v for g in results for k, v in results[g].items()}
