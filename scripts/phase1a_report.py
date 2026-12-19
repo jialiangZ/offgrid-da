@@ -152,6 +152,7 @@ def write_report(lib) -> dict:
     # ---- appendix: groups / channels / strata ------------------------------------------------------------------------------
     ev = A["eval"]
     arms_done = sorted({n for n in ev if n not in ("background",) and not n.startswith("legacy")})
+    stats_json: dict = {}
     if arms_done:
         out.append("## 6. 附表 A ｜ 十组诊断与 82 通道物理 RMSE（best checkpoint，2021 全年）\n")
         groups = list(next(iter(ev.values()))["group_diagnostics"].keys())
@@ -167,10 +168,25 @@ def write_report(lib) -> dict:
             u = UNIT.get(ch.split("@")[0], "")
             out.append(f"| {ch} | {u} | " + " | ".join(f"{ev[n]['physical_rmse_by_channel'][ch]:.4f}" for n in arms_done) + f" | {ev.get('background', {}).get('physical_rmse_by_channel', {}).get(ch, float('nan')):.4f} |")
         out.append(f"\n全部 82 通道见 `summary/tables.json`（`channels82`）。背景 score {ev.get('background', {}).get('score', float('nan')):.6f}。\n")
+        # per pressure level: frozen-weight-normalised RMSE pooled over the six level variables at that level
+        wts = np.asarray(lib.loss_statistics()["loss_weights"]); mse_ch = {}
+        for n in list(arms_done) + ["background"]:
+            recs = lib.load_jsonl(lib.EVAL / f"per_cycle_{n}.jsonl")
+            if recs:
+                mse_ch[n] = np.sum([r["sse"] for r in recs], 0) / sum(r["den"] for r in recs)
+        out.append("按气压层（该层 6 个变量按冻结权重池化后的归一化 RMSE，再开方）：\n")
+        out.append("| hPa | " + " | ".join(arms_done) + " | 背景 |")
+        out.append("|---|" + "---:|" * (len(arms_done) + 1))
+        stats_json["pressure_levels"] = {}
+        for li, p_ in enumerate(lib.PRESSURE):
+            ix = [4 + v * 13 + li for v in range(6)]
+            row = {n: float(np.sqrt((mse_ch[n][ix] * wts[ix]).sum())) for n in mse_ch}
+            stats_json["pressure_levels"][str(p_)] = row
+            out.append(f"| {p_} | " + " | ".join(f"{row[n]:.5f}" for n in arms_done) + f" | {row.get('background', float('nan')):.5f} |")
+        out.append("")
         # strata
         out.append("## 7. 附表 B ｜ 分层诊断（cos-lat 面积加权；score 同口径 = 冻结权重归一化 RMSE）\n")
         w = np.asarray(lib.loss_statistics()["loss_weights"])
-        stats_json = {}
         for stratum_key in ("phase", "strata"):
             names = ["00Z", "06Z", "12Z", "18Z"] if stratum_key == "phase" else ["land", "ocean", "high_terrain", "low_terrain"]
             out.append(f"\n**{'相位' if stratum_key == 'phase' else '陆海 / 地形（land_fraction ≥ 0.5；orography ≥ 1500 m）'}**\n")
