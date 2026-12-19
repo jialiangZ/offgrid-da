@@ -614,3 +614,21 @@
 **产物**：`outputs/dataset_v1/`（HDD；`freeze/v1.0.1/dataset_v1_0_1.json`、`audit/{buoy_*,metar_negative_latency_*,aircraft_interp_boundary_*,provenance_v101,storage_*,fixed_sample_hashes_*,storage_perf/}`、`_versions/v1.0/`）、`data/{dataset_v1,outputs_cold}/_migration/`；代码 `src/offgrid_da/dataset_v1/{storage,perf,buoy_audit,checks_v101,freeze_v101}.py`、`scripts/dataset_v1_{storage,perf}.py`、`src/offgrid_da/utils/config.py`（签名路径）、`src/offgrid_da/obs_selection/decode.py`（位置回退）；测试 `tests/test_dataset_v1_cache.py`；文档 `experiment_logs/2026-12-18_dataset_v1_修订与存储迁移复核报告.md`、`DATASET_V1.md` §2/§9。
 
 **待决 / 下一步**：交付后停止；研究端可考虑：钳制/低于地形的 ACARS 记录是否降权或剔除（标志已提供）、ACARS 视图是否单独镜像到 NVMe 以缩短冷启动、2023 背景准备（另立任务）。
+
+## 阶段 11：四种静态背景订正网络的选择（phase1a_nc_selection，2026-12-19 → 12-20，Phase 1A）
+
+**动机**：后续 DA 研究需要一个稳定、准确、能负担重复运行的**无当次观测**背景订正器（xc = xb + C(xb, g)）。研究端预注册（`docs/PHASE1A_NC_SELECTION_PLAN.md` @ `2a3af4b`）四种候选在同一数据、同一训练配方下比较，并提前锁定选择规则：T Tiny CNN+静态（Step 8.5 128×4，输入 82+8）、S Small CNN+静态（192×6，容量对照）、A ArchesWeather-style（显式气压层、逐层水平移窗 + 逐柱全柱注意力、两尺度 U-Net）、P Aurora-style（逐柱 Perceiver 压缩 13 层→3 latent、3D 移窗 U-Net、13 层 query 读回）。只评价 2021 验证年的分析误差；不给 Arches 加分；不进入观测更新网络训练。
+
+**做法**：Dataset V1 只读薄适配器（`availability.csv` 的 `pair_ok` 周期、`io.read_background/read_target`、`legacy_state` 归一化、8 静态字段一次性逐字段标准化）+ 103.7 GiB 逐位校验的紧凑缓存；历史 Tiny NC30 s42 `best.pt` 经新路径复现 0.8113819 / 0.3747293 K 作为数据路径锚点；参数匹配 S 4,155,154 → A +1.32 %、P +3.48 %（预注册规则：计划宽度、MLP 4、n_enc = n_dec、均匀分配）；四臂经度周期、纬度填充掩码（与历史 CNN 零填充不同，单测）；30 轮 × 4,384 步统一配方、da_09 冻结权重、每轮全 2021 验证取最低 checkpoint；四臂 s42 → 升序前二做 s43 → 两种子均值 + 7 日循环块 bootstrap（3/14 日敏感性）+ 成本与退化复核。只用 GPU 2/3，tmux，设备 UUID 守卫；38 项新测试。
+
+**结论**：
+- **四臂 s42 均优于历史 Tiny NC30 s42（0.811382）**：A **0.799623**（−1.45 %）/ T2M 0.371725 K、S 0.801752（−1.19 %）、T 0.806702（−0.58 %）、P 0.809030（−0.29 %）；背景 0.886759。
+- **双种子判定**：A 均值 0.799773 vs S 0.801992，r = +0.277 %（逐种子 +0.266 / +0.288 %，7 日循环块 95 % [+0.233, +0.323] %）→ 规则推荐 **A**；但 10 m u/v 风组 A 劣于 S 1.08–1.09 %（其余八组 A 更优：MSLP −2.13 %、位势 −1.81 %、温度 −0.81 %）触发复核标记 → **候选 A，暂不冻结**，两种子保留，默认 NC 未覆盖。
+- **结构解释（诊断，不改排名）**：A 的优势集中在陆地（−0.67 %）与高地（−2.01 %；背景 1.3005）和 00Z/12Z 相位，海上与 06/18Z 几乎无差；A 在 50–700 hPa 更优、S 在 850–1000 hPa 略优——窗口注意力 + 静态地形主要改善高空/地形相关的大尺度订正，近地面风略逊于同参数预算的 CNN。
+- **训练动态**：A 与 P 两种窗口注意力模型在统一 30 轮配方下早期最佳（第 10–11 / 14 轮）、后期明显过拟合（A 末轮比最佳差 1.7 %，训练 sqrt(loss) 0.753 vs 验证 0.813）；S 轻微、T 持续改善到末轮。结论只针对本配方；未测试更短日程或正则。
+- **成本**：A 推理 29.4 ms / 611 MiB、训练 4.4 GPU·h/次（10.9 GB）；S 8.4 ms / 115 MiB / 0.94 GPU·h；T 2.3 ms；P 10.8 ms。总消耗 ≈ 13.0 GPU·h（上限 120）。
+- 静态输入本身的收益未被隔离（T 相对 Tiny NC30 同时改变了输入与边界）；P 的两种子表现未知；A 对 P 只有单种子比较（A 低 1.16 %）且不能归因到单个模块。
+
+**产物**：`outputs/phase1a_nc_selection/20261219/`（`preflight/`、`cache/`、`smoke/`、`profile/`、`runs/<ID>/seed<seed>/`、`evaluation/`、`summary/`）；代码 `src/offgrid_da/models/nc_static.py`、`scripts/{phase1a_nc_lib,phase1a_nc_train,run_phase1a_nc,phase1a_report}.py`、`scripts/launch_phase1a_nc.sh`；测试 `tests/test_phase1a_nc.py`；记录 `experiment_logs/2026-12-19_phase1a_nc_selection_{预注册记录,运行记录}.md`、`2026-12-20_phase1a_nc_selection_结果报告.md`、小表 `experiment_logs/phase1a_nc_tables/`；提交 `ccc056c`（预注册）→ `629c49a`（驱动修复）→ `a95f156`（中途）→ 结果提交。
+
+**待决 / 下一步**：停止于 Phase 1A。研究端需人工复核 A 的两组近地面风退化与后期过拟合，再决定是否以 A（或 S 作为低成本备选）冻结为后续 DA 的背景订正基线；若需要可重复、稳定的 A，可考虑以最佳轮附近日程或正则化重跑（另立实验）。

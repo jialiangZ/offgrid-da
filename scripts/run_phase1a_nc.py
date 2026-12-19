@@ -606,7 +606,7 @@ def stage_queue(args):
             state["phase"] = "s43_failed"; lib.atomic_json(lib.OUT / "queue_status.json", state); lib.log("an s43 arm failed twice; stopping before decision"); return 1
         state["phase"] = "eval"; lib.atomic_json(lib.OUT / "queue_status.json", state)
         for stage in ("eval", "latency"):
-            cmd = [PY, "-u", __file__, "--stage", stage, "--gpu", args.gpus[0]]
+            cmd = [PY, "-u", __file__, "--stage", stage, "--gpu", str(args.gpus[0])]
             rc = subprocess.call(cmd, cwd=ROOT, env=dict(os.environ, CUDA_VISIBLE_DEVICES=str(args.gpus[0])))
             if rc != 0:
                 state["phase"] = f"{stage}_failed"; lib.atomic_json(lib.OUT / "queue_status.json", state); return 1

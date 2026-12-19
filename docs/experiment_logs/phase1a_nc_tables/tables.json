@@ -1,0 +1,4127 @@
+{
+ "generated": "2026-12-20T03:19:07",
+ "main_rows": [
+  {
+   "arm": "T",
+   "seed": 42,
+   "params": 1295058,
+   "best_epoch": 30,
+   "last_epoch": 30,
+   "score": 0.8067023570055303,
+   "t2m": 0.3725633177314677,
+   "gpu_h": 0.3944483941131168,
+   "peak_MiB": 323.48974609375,
+   "ms_step_compute": 7.788074814231977,
+   "ms_step_wall": 10.796945094337138,
+   "data_wait_h": 0.051350730042063836,
+   "val_s": 6.245800664347987,
+   "lat": {
+    "latency_p50_ms": 2.302555018104613,
+    "latency_p95_ms": 2.3217830574139953,
+    "latency_mean_ms": 2.3005922720767558,
+    "n": 200,
+    "warmup": 20,
+    "peak_memory_MiB_infer": 72.10205078125,
+    "parameters": 1295058,
+    "batch": 1,
+    "io": "resident input, no loader",
+    "device": {
+     "physical_index": 2,
+     "uuid": "58af6913-0511-7f0b-1223-acf1f3b49c98",
+     "name": "NVIDIA RTX PRO 6000 Blackwell Workstation Edition",
+     "memory_used_MiB_at_start": 573,
+     "memory_total_MiB": 97887,
+     "utilization_percent_at_start": 0,
+     "torch_cuda_version": "13.0",
+     "total_memory_GiB": 94.97
+    },
+    "ckpt_sha256": "02451c09fc9beb9b5ec85bc5f74f1d8d8851389dd3cf471f63760f1976471272"
+   },
+   "eval": {
+    "name": "T_s42",
+    "kind": "T",
+    "seed": 42,
+    "parameters": 1295058,
+    "ckpt": "/home/user/ssd/jialiang/Projects/offgrid-da/outputs/phase1a_nc_selection/20261219/runs/T/seed42/best.pt",
+    "ckpt_sha256": "02451c09fc9beb9b5ec85bc5f74f1d8d8851389dd3cf471f63760f1976471272",
+    "peak_memory_MiB_infer": 127.49365234375,
+    "score": 0.8067023570055303,
+    "t2m_K": 0.3725633177314677,
+    "cycles": 1460,
+    "denominator": 26767059.802669287,
+    "group_weighted_mse": {
+     "10m_u_component_of_wind": 0.05610006449817311,
+     "10m_v_component_of_wind": 0.05515820277439459,
+     "2m_temperature": 0.07425111655165352,
+     "mean_sea_level_pressure": 0.05380667582909376,
+     "geopotential": 0.06368925706343559,
+     "u_component_of_wind": 0.06768452612948765,
+     "v_component_of_wind": 0.06500095487024311,
+     "temperature": 0.06359213931254021,
+     "specific_humidity": 0.07418793109452353,
+     "vertical_velocity": 0.07729782467473299
+    },
+    "group_fraction": {
+     "10m_u_component_of_wind": 0.08620584413325907,
+     "10m_v_component_of_wind": 0.0847585376875102,
+     "2m_temperature": 0.11409755474310979,
+     "mean_sea_level_pressure": 0.082681721515716,
+     "geopotential": 0.09786773360220274,
+     "u_component_of_wind": 0.10400704102474112,
+     "v_component_of_wind": 0.0998833465555046,
+     "temperature": 0.09771849816421974,
+     "specific_humidity": 0.11400046117080179,
+     "vertical_velocity": 0.11877926140293504
+    },
+    "group_diagnostics": {
+     "10m_u_component_of_wind": {
+      "group_rmse_normalized": 0.23685452180225125,
+      "share_of_score2": 0.08620584413325907
+     },
+     "10m_v_component_of_wind": {
+      "group_rmse_normalized": 0.2348578352416512,
+      "share_of_score2": 0.0847585376875102
+     },
+     "2m_temperature": {
+      "group_rmse_normalized": 0.272490580665926,
+      "share_of_score2": 0.11409755474310979
+     },
+     "mean_sea_level_pressure": {
+      "group_rmse_normalized": 0.2319626604199343,
+      "share_of_score2": 0.082681721515716
+     },
+     "geopotential": {
+      "group_rmse_normalized": 0.2523673058528691,
+      "share_of_score2": 0.09786773360220274
+     },
+     "u_component_of_wind": {
+      "group_rmse_normalized": 0.26016249946809716,
+      "share_of_score2": 0.10400704102474112
+     },
+     "v_component_of_wind": {
+      "group_rmse_normalized": 0.2549528483273782,
+      "share_of_score2": 0.0998833465555046
+     },
+     "temperature": {
+      "group_rmse_normalized": 0.25217481895014854,
+      "share_of_score2": 0.09771849816421974
+     },
+     "specific_humidity": {
+      "group_rmse_normalized": 0.2723746153637,
+      "share_of_score2": 0.11400046117080179
+     },
+     "vertical_velocity": {
+      "group_rmse_normalized": 0.27802486341105,
+      "share_of_score2": 0.11877926140293504
+     }
+    },
+    "physical_rmse_by_channel": {
+     "10m_u_component_of_wind": 0.33940010902737394,
+     "10m_v_component_of_wind": 0.34842671422162863,
+     "2m_temperature": 0.3725633177314677,
+     "mean_sea_level_pressure": 22.753059882713526,
+     "geopotential@50hPa": 37.63918421492507,
+     "geopotential@100hPa": 28.489787815700495,
+     "geopotential@150hPa": 25.97057090631864,
+     "geopotential@200hPa": 24.762211362528095,
+     "geopotential@250hPa": 23.96462249611925,
+     "geopotential@300hPa": 22.938260509701667,
+     "geopotential@400hPa": 20.510897996107953,
+     "geopotential@500hPa": 18.57870026144092,
+     "geopotential@600hPa": 17.433767164969222,
+     "geopotential@700hPa": 16.89054377824541,
+     "geopotential@850hPa": 16.88028067408455,
+     "geopotential@925hPa": 17.226790022929347,
+     "geopotential@1000hPa": 18.105152697010233,
+     "u_component_of_wind@50hPa": 0.7931919435459,
+     "u_component_of_wind@100hPa": 0.8835644223761073,
+     "u_component_of_wind@150hPa": 1.0140142676955026,
+     "u_component_of_wind@200hPa": 0.9930046218812453,
+     "u_component_of_wind@250hPa": 0.9683738058362378,
+     "u_component_of_wind@300hPa": 0.9342232802583158,
+     "u_component_of_wind@400hPa": 0.8283004238960205,
+     "u_component_of_wind@500hPa": 0.7190508361485486,
+     "u_component_of_wind@600hPa": 0.6539712408979815,
+     "u_component_of_wind@700hPa": 0.6199473608098754,
+     "u_component_of_wind@850hPa": 0.5510865503701468,
+     "u_component_of_wind@925hPa": 0.48964424803877304,
+     "u_component_of_wind@1000hPa": 0.37754363473048774,
+     "v_component_of_wind@50hPa": 0.7841032956306185,
+     "v_component_of_wind@100hPa": 0.8758911306212562,
+     "v_component_of_wind@150hPa": 0.9973751678069722,
+     "v_component_of_wind@200hPa": 0.9826080099666795,
+     "v_component_of_wind@250hPa": 0.9735585139345034,
+     "v_component_of_wind@300hPa": 0.9521218792009629,
+     "v_component_of_wind@400hPa": 0.8486935091398758,
+     "v_component_of_wind@500hPa": 0.7328861296216919,
+     "v_component_of_wind@600hPa": 0.6624776098542687,
+     "v_component_of_wind@700hPa": 0.6261293833116399,
+     "v_component_of_wind@850hPa": 0.5574193970827526,
+     "v_component_of_wind@925hPa": 0.49908508875654684,
+     "v_component_of_wind@1000hPa": 0.38725928993405956,
+     "temperature@50hPa": 0.4318744250630146,
+     "temperature@100hPa": 0.370622372343426,
+     "temperature@150hPa": 0.2740683843162714,
+     "temperature@200hPa": 0.2532968865026463,
+     "temperature@250hPa": 0.22929420082075466,
+     "temperature@300hPa": 0.21387465067315597,
+     "temperature@400hPa": 0.2122338781452542,
+     "temperature@500hPa": 0.2097015125043065,
+     "temperature@600hPa": 0.21582573907929914,
+     "temperature@700hPa": 0.22902226477437196,
+     "temperature@850hPa": 0.29352221094999265,
+     "temperature@925hPa": 0.2631281770724035,
+     "temperature@1000hPa": 0.26705949750033664,
+     "specific_humidity@50hPa": 1.1692978886442395e-08,
+     "specific_humidity@100hPa": 7.018638279328165e-08,
+     "specific_humidity@150hPa": 5.697035815681417e-07,
+     "specific_humidity@200hPa": 3.359224179796853e-06,
+     "specific_humidity@250hPa": 1.1487194415020409e-05,
+     "specific_humidity@300hPa": 2.5922332836006528e-05,
+     "specific_humidity@400hPa": 7.291264907576996e-05,
+     "specific_humidity@500hPa": 0.0001336995358628203,
+     "specific_humidity@600hPa": 0.0001903992981417096,
+     "specific_humidity@700hPa": 0.0002522853506572554,
+     "specific_humidity@850hPa": 0.00030097838069644044,
+     "specific_humidity@925hPa": 0.0002501931104661421,
+     "specific_humidity@1000hPa": 0.00019202532287115824,
+     "vertical_velocity@50hPa": 0.006687476343956733,
+     "vertical_velocity@100hPa": 0.012345639505382882,
+     "vertical_velocity@150hPa": 0.02399883955101535,
+     "vertical_velocity@200hPa": 0.036267628263583276,
+     "vertical_velocity@250hPa": 0.04720307492450641,
+     "vertical_velocity@300hPa": 0.057247317963232645,
+     "vertical_velocity@400hPa": 0.07123343556033647,
+     "vertical_velocity@500hPa": 0.07550263991265194,
+     "vertical_velocity@600hPa": 0.07714165331989623,
+     "vertical_velocity@700hPa": 0.07575176777887523,
+     "vertical_velocity@850hPa": 0.05960944281876563,
+     "vertical_velocity@925hPa": 0.04042272236760944,
+     "vertical_velocity@1000hPa": 0.01722266893578463
+    },
+    "baseline0_score": 0.886759197942642,
+    "data_signature": "d61c984e522fb27e5535aa8f3f6b935f4c9bbdaeeb47f9d15d78a25565044a2d",
+    "device": {
+     "physical_index": 2,
+     "uuid": "58af6913-0511-7f0b-1223-acf1f3b49c98",
+     "name": "NVIDIA RTX PRO 6000 Blackwell Workstation Edition",
+     "memory_used_MiB_at_start": 573,
+     "memory_total_MiB": 97887,
+     "utilization_percent_at_start": 0,
+     "torch_cuda_version": "13.0",
+     "total_memory_GiB": 94.97
+    },
+    "cache": true,
+    "finished": "2026-12-20T03:15:25",
+    "per_cycle_file": "outputs/phase1a_nc_selection/20261219/evaluation/per_cycle_T_s42.jsonl"
+   },
+   "best_step": 131520,
+   "config_sha256": "927258bc22e9"
+  },
+  {
+   "arm": "S",
+   "seed": 42,
+   "params": 4155154,
+   "best_epoch": 23,
+   "last_epoch": 30,
+   "score": 0.8017516449055246,
+   "t2m": 0.3733830490103867,
+   "gpu_h": 0.9405220336384243,
+   "peak_MiB": 632.30126953125,
+   "ms_step_compute": 20.865877155732043,
+   "ms_step_wall": 25.744216249226945,
+   "data_wait_h": 0.05221446450159419,
+   "val_s": 13.782335719754618,
+   "lat": {
+    "latency_p50_ms": 8.371534990146756,
+    "latency_p95_ms": 8.531625650357455,
+    "latency_mean_ms": 8.40149778407067,
+    "n": 200,
+    "warmup": 20,
+    "peak_memory_MiB_infer": 114.615234375,
+    "parameters": 4155154,
+    "batch": 1,
+    "io": "resident input, no loader",
+    "device": {
+     "physical_index": 2,
+     "uuid": "58af6913-0511-7f0b-1223-acf1f3b49c98",
+     "name": "NVIDIA RTX PRO 6000 Blackwell Workstation Edition",
+     "memory_used_MiB_at_start": 573,
+     "memory_total_MiB": 97887,
+     "utilization_percent_at_start": 0,
+     "torch_cuda_version": "13.0",
+     "total_memory_GiB": 94.97
+    },
+    "ckpt_sha256": "2601d982fa0eacbeb2c2d26c6a4f5b2473f9df1d9ee94383d0eca5d34de499bb"
+   },
+   "eval": {
+    "name": "S_s42",
+    "kind": "S",
+    "seed": 42,
+    "parameters": 4155154,
+    "ckpt": "/home/user/ssd/jialiang/Projects/offgrid-da/outputs/phase1a_nc_selection/20261219/runs/S/seed42/best.pt",
+    "ckpt_sha256": "2601d982fa0eacbeb2c2d26c6a4f5b2473f9df1d9ee94383d0eca5d34de499bb",
+    "peak_memory_MiB_infer": 169.2158203125,
+    "score": 0.8017516449055246,
+    "t2m_K": 0.3733830490103867,
+    "cycles": 1460,
+    "denominator": 26767059.802669287,
+    "group_weighted_mse": {
+     "10m_u_component_of_wind": 0.055055121938551256,
+     "10m_v_component_of_wind": 0.05412927129221557,
+     "2m_temperature": 0.07457821758336804,
+     "mean_sea_level_pressure": 0.05282330371400708,
+     "geopotential": 0.0627149314492378,
+     "u_component_of_wind": 0.06697130908196003,
+     "v_component_of_wind": 0.06433260724674061,
+     "temperature": 0.06285217890710677,
+     "specific_humidity": 0.07323022655538552,
+     "vertical_velocity": 0.07611853234014188
+    },
+    "group_fraction": {
+     "10m_u_component_of_wind": 0.08564815453447296,
+     "10m_v_component_of_wind": 0.08420782715999711,
+     "2m_temperature": 0.11601984483142416,
+     "mean_sea_level_pressure": 0.08217615946011887,
+     "geopotential": 0.09756436733313215,
+     "u_component_of_wind": 0.10418592907722117,
+     "v_component_of_wind": 0.10008095328940045,
+     "temperature": 0.09777788046446523,
+     "specific_humidity": 0.11392280208934125,
+     "vertical_velocity": 0.11841608176042671
+    },
+    "group_diagnostics": {
+     "10m_u_component_of_wind": {
+      "group_rmse_normalized": 0.23463827892854835,
+      "share_of_score2": 0.08564815453447296
+     },
+     "10m_v_component_of_wind": {
+      "group_rmse_normalized": 0.23265698204054736,
+      "share_of_score2": 0.08420782715999711
+     },
+     "2m_temperature": {
+      "group_rmse_normalized": 0.27309012721694653,
+      "share_of_score2": 0.11601984483142416
+     },
+     "mean_sea_level_pressure": {
+      "group_rmse_normalized": 0.22983320846650312,
+      "share_of_score2": 0.08217615946011887
+     },
+     "geopotential": {
+      "group_rmse_normalized": 0.2504294939683379,
+      "share_of_score2": 0.09756436733313215
+     },
+     "u_component_of_wind": {
+      "group_rmse_normalized": 0.2587881548331763,
+      "share_of_score2": 0.10418592907722117
+     },
+     "v_component_of_wind": {
+      "group_rmse_normalized": 0.2536387337272062,
+      "share_of_score2": 0.10008095328940045
+     },
+     "temperature": {
+      "group_rmse_normalized": 0.25070336836011353,
+      "share_of_score2": 0.09777788046446523
+     },
+     "specific_humidity": {
+      "group_rmse_normalized": 0.27061083968567395,
+      "share_of_score2": 0.11392280208934125
+     },
+     "vertical_velocity": {
+      "group_rmse_normalized": 0.27589587227818735,
+      "share_of_score2": 0.11841608176042671
+     }
+    },
+    "physical_rmse_by_channel": {
+     "10m_u_component_of_wind": 0.336224349209734,
+     "10m_v_component_of_wind": 0.34516160684909514,
+     "2m_temperature": 0.3733830490103867,
+     "mean_sea_level_pressure": 22.544183386271957,
+     "geopotential@50hPa": 37.47563785960235,
+     "geopotential@100hPa": 28.345595743703385,
+     "geopotential@150hPa": 25.768210263705473,
+     "geopotential@200hPa": 24.544764987645003,
+     "geopotential@250hPa": 23.75314974892934,
+     "geopotential@300hPa": 22.75961242568783,
+     "geopotential@400hPa": 20.355435795221375,
+     "geopotential@500hPa": 18.432248527943386,
+     "geopotential@600hPa": 17.291648012807627,
+     "geopotential@700hPa": 16.7469498917428,
+     "geopotential@850hPa": 16.74436793838942,
+     "geopotential@925hPa": 17.077531684171397,
+     "geopotential@1000hPa": 17.944586469575995,
+     "u_component_of_wind@50hPa": 0.7916761726053023,
+     "u_component_of_wind@100hPa": 0.8815032514446617,
+     "u_component_of_wind@150hPa": 1.009487142345453,
+     "u_component_of_wind@200hPa": 0.9873610508629435,
+     "u_component_of_wind@250hPa": 0.9644812045780086,
+     "u_component_of_wind@300hPa": 0.9310834341416331,
+     "u_component_of_wind@400hPa": 0.8248588396380087,
+     "u_component_of_wind@500hPa": 0.7152644161739083,
+     "u_component_of_wind@600hPa": 0.6502775524900574,
+     "u_component_of_wind@700hPa": 0.6164278614801685,
+     "u_component_of_wind@850hPa": 0.5466426926592914,
+     "u_component_of_wind@925hPa": 0.4849354383445911,
+     "u_component_of_wind@1000hPa": 0.37417908852174286,
+     "v_component_of_wind@50hPa": 0.7830770731015474,
+     "v_component_of_wind@100hPa": 0.8741724581344377,
+     "v_component_of_wind@150hPa": 0.993190216794235,
+     "v_component_of_wind@200hPa": 0.9778225306246129,
+     "v_component_of_wind@250hPa": 0.9700105074826286,
+     "v_component_of_wind@300hPa": 0.9489534792813237,
+     "v_component_of_wind@400hPa": 0.8451545704551838,
+     "v_component_of_wind@500hPa": 0.7290952946321793,
+     "v_component_of_wind@600hPa": 0.658599039380658,
+     "v_component_of_wind@700hPa": 0.6222738731827768,
+     "v_component_of_wind@850hPa": 0.5527181453446874,
+     "v_component_of_wind@925hPa": 0.49470674804977216,
+     "v_component_of_wind@1000hPa": 0.3838551782512986,
+     "temperature@50hPa": 0.43141302108352064,
+     "temperature@100hPa": 0.37010814038085377,
+     "temperature@150hPa": 0.27348105831612785,
+     "temperature@200hPa": 0.25222646249039066,
+     "temperature@250hPa": 0.228160546423378,
+     "temperature@300hPa": 0.21285054597331846,
+     "temperature@400hPa": 0.21117467732614945,
+     "temperature@500hPa": 0.20874367383759154,
+     "temperature@600hPa": 0.21453657550001354,
+     "temperature@700hPa": 0.2275086426471049,
+     "temperature@850hPa": 0.2906332247080251,
+     "temperature@925hPa": 0.26041387576897695,
+     "temperature@1000hPa": 0.2629543081107954,
+     "specific_humidity@50hPa": 1.166413149761648e-08,
+     "specific_humidity@100hPa": 7.002247628981344e-08,
+     "specific_humidity@150hPa": 5.648778281724078e-07,
+     "specific_humidity@200hPa": 3.336549075119585e-06,
+     "specific_humidity@250hPa": 1.1397009283626717e-05,
+     "specific_humidity@300hPa": 2.5755781808903854e-05,
+     "specific_humidity@400hPa": 7.249361956227113e-05,
+     "specific_humidity@500hPa": 0.00013315947658057228,
+     "specific_humidity@600hPa": 0.00018983673436952648,
+     "specific_humidity@700hPa": 0.00025147216287079864,
+     "specific_humidity@850hPa": 0.00029887487593855354,
+     "specific_humidity@925hPa": 0.0002476523207490128,
+     "specific_humidity@1000hPa": 0.0001886457205654037,
+     "vertical_velocity@50hPa": 0.006671638759575562,
+     "vertical_velocity@100hPa": 0.01231985510456647,
+     "vertical_velocity@150hPa": 0.023904195368217227,
+     "vertical_velocity@200hPa": 0.036097751589691564,
+     "vertical_velocity@250hPa": 0.04701598504416729,
+     "vertical_velocity@300hPa": 0.05700082793504693,
+     "vertical_velocity@400hPa": 0.07089050535118487,
+     "vertical_velocity@500hPa": 0.07512859167806439,
+     "vertical_velocity@600hPa": 0.0766826372782102,
+     "vertical_velocity@700hPa": 0.07526663404284333,
+     "vertical_velocity@850hPa": 0.059069210087687646,
+     "vertical_velocity@925hPa": 0.03996903272487822,
+     "vertical_velocity@1000hPa": 0.016695905518856243
+    },
+    "baseline0_score": 0.886759197942642,
+    "data_signature": "d61c984e522fb27e5535aa8f3f6b935f4c9bbdaeeb47f9d15d78a25565044a2d",
+    "device": {
+     "physical_index": 2,
+     "uuid": "58af6913-0511-7f0b-1223-acf1f3b49c98",
+     "name": "NVIDIA RTX PRO 6000 Blackwell Workstation Edition",
+     "memory_used_MiB_at_start": 573,
+     "memory_total_MiB": 97887,
+     "utilization_percent_at_start": 0,
+     "torch_cuda_version": "13.0",
+     "total_memory_GiB": 94.97
+    },
+    "cache": true,
+    "finished": "2026-12-20T03:15:46",
+    "per_cycle_file": "outputs/phase1a_nc_selection/20261219/evaluation/per_cycle_S_s42.jsonl"
+   },
+   "best_step": 100832,
+   "config_sha256": "d20251f5fcae"
+  },
+  {
+   "arm": "S",
+   "seed": 43,
+   "params": 4155154,
+   "best_epoch": 24,
+   "last_epoch": 30,
+   "score": 0.8022320307159155,
+   "t2m": 0.37567580450400134,
+   "gpu_h": 0.9382016460100809,
+   "peak_MiB": 632.30126953125,
+   "ms_step_compute": 20.800557620519953,
+   "ms_step_wall": 25.680701989327034,
+   "data_wait_h": 0.053302686640882814,
+   "val_s": 13.637375239403017,
+   "lat": {
+    "latency_p50_ms": 8.3597875200212,
+    "latency_p95_ms": 8.55543582001701,
+    "latency_mean_ms": 8.387063422123902,
+    "n": 200,
+    "warmup": 20,
+    "peak_memory_MiB_infer": 114.818359375,
+    "parameters": 4155154,
+    "batch": 1,
+    "io": "resident input, no loader",
+    "device": {
+     "physical_index": 2,
+     "uuid": "58af6913-0511-7f0b-1223-acf1f3b49c98",
+     "name": "NVIDIA RTX PRO 6000 Blackwell Workstation Edition",
+     "memory_used_MiB_at_start": 573,
+     "memory_total_MiB": 97887,
+     "utilization_percent_at_start": 0,
+     "torch_cuda_version": "13.0",
+     "total_memory_GiB": 94.97
+    },
+    "ckpt_sha256": "059fea62e8106f2289db6b4c31ef12a69f06924cc3c28982ac90f2d420a00286"
+   },
+   "eval": {
+    "name": "S_s43",
+    "kind": "S",
+    "seed": 43,
+    "parameters": 4155154,
+    "ckpt": "/home/user/ssd/jialiang/Projects/offgrid-da/outputs/phase1a_nc_selection/20261219/runs/S/seed43/best.pt",
+    "ckpt_sha256": "059fea62e8106f2289db6b4c31ef12a69f06924cc3c28982ac90f2d420a00286",
+    "peak_memory_MiB_infer": 169.2158203125,
+    "score": 0.8022320307159155,
+    "t2m_K": 0.37567580450400134,
+    "cycles": 1460,
+    "denominator": 26767059.802669287,
+    "group_weighted_mse": {
+     "10m_u_component_of_wind": 0.05513716196422254,
+     "10m_v_component_of_wind": 0.054090145962082566,
+     "2m_temperature": 0.07549692344686974,
+     "mean_sea_level_pressure": 0.052743498283747914,
+     "geopotential": 0.06265236940132214,
+     "u_component_of_wind": 0.06696272632009846,
+     "v_component_of_wind": 0.06430283209623754,
+     "temperature": 0.06284599824171187,
+     "specific_humidity": 0.07321178402972109,
+     "vertical_velocity": 0.07613279136056779
+    },
+    "group_fraction": {
+     "10m_u_component_of_wind": 0.08567308626270781,
+     "10m_v_component_of_wind": 0.08404621449284815,
+     "2m_temperature": 0.11730843961881313,
+     "mean_sea_level_pressure": 0.08195376978584089,
+     "geopotential": 0.09735034697225539,
+     "u_component_of_wind": 0.10404785491372331,
+     "v_component_of_wind": 0.09991486476384248,
+     "temperature": 0.09765121084980538,
+     "specific_humidity": 0.11375775003970992,
+     "vertical_velocity": 0.11829646230045368
+    },
+    "group_diagnostics": {
+     "10m_u_component_of_wind": {
+      "group_rmse_normalized": 0.23481303618884225,
+      "share_of_score2": 0.08567308626270781
+     },
+     "10m_v_component_of_wind": {
+      "group_rmse_normalized": 0.23257288311856686,
+      "share_of_score2": 0.08404621449284815
+     },
+     "2m_temperature": {
+      "group_rmse_normalized": 0.27476703486202586,
+      "share_of_score2": 0.11730843961881313
+     },
+     "mean_sea_level_pressure": {
+      "group_rmse_normalized": 0.22965952687347396,
+      "share_of_score2": 0.08195376978584089
+     },
+     "geopotential": {
+      "group_rmse_normalized": 0.25030455329722257,
+      "share_of_score2": 0.09735034697225539
+     },
+     "u_component_of_wind": {
+      "group_rmse_normalized": 0.25877157170001974,
+      "share_of_score2": 0.10404785491372331
+     },
+     "v_component_of_wind": {
+      "group_rmse_normalized": 0.2535800309492795,
+      "share_of_score2": 0.09991486476384248
+     },
+     "temperature": {
+      "group_rmse_normalized": 0.25069104140697146,
+      "share_of_score2": 0.09765121084980538
+     },
+     "specific_humidity": {
+      "group_rmse_normalized": 0.27057676180655477,
+      "share_of_score2": 0.11375775003970992
+     },
+     "vertical_velocity": {
+      "group_rmse_normalized": 0.27592171237611546,
+      "share_of_score2": 0.11829646230045368
+     }
+    },
+    "physical_rmse_by_channel": {
+     "10m_u_component_of_wind": 0.3364747671994171,
+     "10m_v_component_of_wind": 0.34503684068566237,
+     "2m_temperature": 0.37567580450400134,
+     "mean_sea_level_pressure": 22.527147076722983,
+     "geopotential@50hPa": 37.525679026943216,
+     "geopotential@100hPa": 28.344591883989466,
+     "geopotential@150hPa": 25.78809565057102,
+     "geopotential@200hPa": 24.575109735818753,
+     "geopotential@250hPa": 23.757920182916433,
+     "geopotential@300hPa": 22.721408162660445,
+     "geopotential@400hPa": 20.315471767076982,
+     "geopotential@500hPa": 18.399986107856975,
+     "geopotential@600hPa": 17.261468245307775,
+     "geopotential@700hPa": 16.72917727797389,
+     "geopotential@850hPa": 16.72803051808817,
+     "geopotential@925hPa": 17.069899971758524,
+     "geopotential@1000hPa": 17.93801849367027,
+     "u_component_of_wind@50hPa": 0.7918315097916477,
+     "u_component_of_wind@100hPa": 0.8811758481859286,
+     "u_component_of_wind@150hPa": 1.0092476573906972,
+     "u_component_of_wind@200hPa": 0.9877070631796173,
+     "u_component_of_wind@250hPa": 0.9648981196526727,
+     "u_component_of_wind@300hPa": 0.9310405534801125,
+     "u_component_of_wind@400hPa": 0.8248176446710068,
+     "u_component_of_wind@500hPa": 0.7151377908446633,
+     "u_component_of_wind@600hPa": 0.6501926511058042,
+     "u_component_of_wind@700hPa": 0.6161241334451119,
+     "u_component_of_wind@850hPa": 0.546484057778867,
+     "u_component_of_wind@925hPa": 0.48477157036764906,
+     "u_component_of_wind@1000hPa": 0.37438582147122207,
+     "v_component_of_wind@50hPa": 0.7829987698896905,
+     "v_component_of_wind@100hPa": 0.8734646903714536,
+     "v_component_of_wind@150hPa": 0.9926503036723519,
+     "v_component_of_wind@200hPa": 0.9783119390631714,
+     "v_component_of_wind@250hPa": 0.9700012938746958,
+     "v_component_of_wind@300hPa": 0.94880573383335,
+     "v_component_of_wind@400hPa": 0.844736776301987,
+     "v_component_of_wind@500hPa": 0.7286727355283861,
+     "v_component_of_wind@600hPa": 0.6583951365808864,
+     "v_component_of_wind@700hPa": 0.6224479176969595,
+     "v_component_of_wind@850hPa": 0.5528310341667212,
+     "v_component_of_wind@925hPa": 0.49464871068807625,
+     "v_component_of_wind@1000hPa": 0.3835704437348126,
+     "temperature@50hPa": 0.4313547563976643,
+     "temperature@100hPa": 0.3699442591607496,
+     "temperature@150hPa": 0.2733386080927947,
+     "temperature@200hPa": 0.25222703937202084,
+     "temperature@250hPa": 0.2281835001066746,
+     "temperature@300hPa": 0.21307088442811223,
+     "temperature@400hPa": 0.21133807778599675,
+     "temperature@500hPa": 0.20872594252039342,
+     "temperature@600hPa": 0.21447383309446358,
+     "temperature@700hPa": 0.22745809070153414,
+     "temperature@850hPa": 0.2906610133094191,
+     "temperature@925hPa": 0.26019644173275297,
+     "temperature@1000hPa": 0.2629606407241098,
+     "specific_humidity@50hPa": 1.1667231560927084e-08,
+     "specific_humidity@100hPa": 6.994610687157844e-08,
+     "specific_humidity@150hPa": 5.63719257931134e-07,
+     "specific_humidity@200hPa": 3.3364965975863217e-06,
+     "specific_humidity@250hPa": 1.1393014557570438e-05,
+     "specific_humidity@300hPa": 2.570076593748158e-05,
+     "specific_humidity@400hPa": 7.249248829157544e-05,
+     "specific_humidity@500hPa": 0.00013312910769833002,
+     "specific_humidity@600hPa": 0.00018980571044432064,
+     "specific_humidity@700hPa": 0.0002513049399167016,
+     "specific_humidity@850hPa": 0.00029879573375596276,
+     "specific_humidity@925hPa": 0.00024860520619172314,
+     "specific_humidity@1000hPa": 0.0001888701478821534,
+     "vertical_velocity@50hPa": 0.006673314430853533,
+     "vertical_velocity@100hPa": 0.012318396106798241,
+     "vertical_velocity@150hPa": 0.023902455215014506,
+     "vertical_velocity@200hPa": 0.03611008001788416,
+     "vertical_velocity@250hPa": 0.04702314510518774,
+     "vertical_velocity@300hPa": 0.0570287419359258,
+     "vertical_velocity@400hPa": 0.07090198438981142,
+     "vertical_velocity@500hPa": 0.07515059179271756,
+     "vertical_velocity@600hPa": 0.07668593370311778,
+     "vertical_velocity@700hPa": 0.07528835453314339,
+     "vertical_velocity@850hPa": 0.059076136366077024,
+     "vertical_velocity@925hPa": 0.03994254333725069,
+     "vertical_velocity@1000hPa": 0.016693574194295378
+    },
+    "baseline0_score": 0.886759197942642,
+    "data_signature": "d61c984e522fb27e5535aa8f3f6b935f4c9bbdaeeb47f9d15d78a25565044a2d",
+    "device": {
+     "physical_index": 2,
+     "uuid": "58af6913-0511-7f0b-1223-acf1f3b49c98",
+     "name": "NVIDIA RTX PRO 6000 Blackwell Workstation Edition",
+     "memory_used_MiB_at_start": 573,
+     "memory_total_MiB": 97887,
+     "utilization_percent_at_start": 0,
+     "torch_cuda_version": "13.0",
+     "total_memory_GiB": 94.97
+    },
+    "cache": true,
+    "finished": "2026-12-20T03:16:07",
+    "per_cycle_file": "outputs/phase1a_nc_selection/20261219/evaluation/per_cycle_S_s43.jsonl"
+   },
+   "best_step": 105216,
+   "config_sha256": "ef85537202f4"
+  },
+  {
+   "arm": "A",
+   "seed": 42,
+   "params": 4209880,
+   "best_epoch": 11,
+   "last_epoch": 30,
+   "score": 0.7996231401390617,
+   "t2m": 0.37172513495982834,
+   "gpu_h": 4.365605536765522,
+   "peak_MiB": 10915.701171875,
+   "ms_step_compute": 106.9396692427071,
+   "ms_step_wall": 119.4965019187643,
+   "data_wait_h": 0.06169986013707886,
+   "val_s": 44.2490010030808,
+   "lat": {
+    "latency_p50_ms": 29.431195463985205,
+    "latency_p95_ms": 29.480490053538233,
+    "latency_mean_ms": 29.425533665926196,
+    "n": 200,
+    "warmup": 20,
+    "peak_memory_MiB_infer": 611.01220703125,
+    "parameters": 4209880,
+    "batch": 1,
+    "io": "resident input, no loader",
+    "device": {
+     "physical_index": 2,
+     "uuid": "58af6913-0511-7f0b-1223-acf1f3b49c98",
+     "name": "NVIDIA RTX PRO 6000 Blackwell Workstation Edition",
+     "memory_used_MiB_at_start": 573,
+     "memory_total_MiB": 97887,
+     "utilization_percent_at_start": 0,
+     "torch_cuda_version": "13.0",
+     "total_memory_GiB": 94.97
+    },
+    "ckpt_sha256": "304862e8ca726289f4866408ef5faa9eff4bd86b8e3984e17adafa65a3207284"
+   },
+   "eval": {
+    "name": "A_s42",
+    "kind": "A",
+    "seed": 42,
+    "parameters": 4209880,
+    "ckpt": "/home/user/ssd/jialiang/Projects/offgrid-da/outputs/phase1a_nc_selection/20261219/runs/A/seed42/best.pt",
+    "ckpt_sha256": "304862e8ca726289f4866408ef5faa9eff4bd86b8e3984e17adafa65a3207284",
+    "peak_memory_MiB_infer": 665.93310546875,
+    "score": 0.7996231401390617,
+    "t2m_K": 0.37172513495982834,
+    "cycles": 1460,
+    "denominator": 26767059.802669287,
+    "group_weighted_mse": {
+     "10m_u_component_of_wind": 0.05630551768960519,
+     "10m_v_component_of_wind": 0.05527632786105491,
+     "2m_temperature": 0.07391739610588591,
+     "mean_sea_level_pressure": 0.050589432602344296,
+     "geopotential": 0.06036427106187091,
+     "u_component_of_wind": 0.06693731423065535,
+     "v_component_of_wind": 0.06415123171956545,
+     "temperature": 0.06179371808197247,
+     "specific_humidity": 0.07271091968106956,
+     "vertical_velocity": 0.07735103721182938
+    },
+    "group_fraction": {
+     "10m_u_component_of_wind": 0.08806031784625593,
+     "10m_v_component_of_wind": 0.08645069258846341,
+     "2m_temperature": 0.1156048228050233,
+     "mean_sea_level_pressure": 0.07912051424840418,
+     "geopotential": 0.09440809914171618,
+     "u_component_of_wind": 0.10468816216948545,
+     "v_component_of_wind": 0.10033080392930421,
+     "temperature": 0.09664371590006747,
+     "specific_humidity": 0.11371792607086972,
+     "vertical_velocity": 0.12097494530041017
+    },
+    "group_diagnostics": {
+     "10m_u_component_of_wind": {
+      "group_rmse_normalized": 0.23728783721380495,
+      "share_of_score2": 0.08806031784625593
+     },
+     "10m_v_component_of_wind": {
+      "group_rmse_normalized": 0.23510918285140397,
+      "share_of_score2": 0.08645069258846341
+     },
+     "2m_temperature": {
+      "group_rmse_normalized": 0.2718775388035685,
+      "share_of_score2": 0.1156048228050233
+     },
+     "mean_sea_level_pressure": {
+      "group_rmse_normalized": 0.2249209474511974,
+      "share_of_score2": 0.07912051424840418
+     },
+     "geopotential": {
+      "group_rmse_normalized": 0.2456914143023132,
+      "share_of_score2": 0.09440809914171618
+     },
+     "u_component_of_wind": {
+      "group_rmse_normalized": 0.25872246564737156,
+      "share_of_score2": 0.10468816216948545
+     },
+     "v_component_of_wind": {
+      "group_rmse_normalized": 0.2532809343783409,
+      "share_of_score2": 0.10033080392930421
+     },
+     "temperature": {
+      "group_rmse_normalized": 0.24858342278191534,
+      "share_of_score2": 0.09664371590006747
+     },
+     "specific_humidity": {
+      "group_rmse_normalized": 0.2696496239216171,
+      "share_of_score2": 0.11371792607086972
+     },
+     "vertical_velocity": {
+      "group_rmse_normalized": 0.2781205443900709,
+      "share_of_score2": 0.12097494530041017
+     }
+    },
+    "physical_rmse_by_channel": {
+     "10m_u_component_of_wind": 0.34002102728895284,
+     "10m_v_component_of_wind": 0.3487996045776328,
+     "2m_temperature": 0.37172513495982834,
+     "mean_sea_level_pressure": 22.06234303818132,
+     "geopotential@50hPa": 36.926329502963775,
+     "geopotential@100hPa": 27.8794248783759,
+     "geopotential@150hPa": 25.378295120928833,
+     "geopotential@200hPa": 24.110462751852694,
+     "geopotential@250hPa": 23.30459742970288,
+     "geopotential@300hPa": 22.314266670113994,
+     "geopotential@400hPa": 19.91802863861006,
+     "geopotential@500hPa": 17.987350000714443,
+     "geopotential@600hPa": 16.858967538232097,
+     "geopotential@700hPa": 16.37361831625379,
+     "geopotential@850hPa": 16.428905635600625,
+     "geopotential@925hPa": 16.79205754559038,
+     "geopotential@1000hPa": 17.691170780160697,
+     "u_component_of_wind@50hPa": 0.789406822962018,
+     "u_component_of_wind@100hPa": 0.8767000512431246,
+     "u_component_of_wind@150hPa": 1.001856175009668,
+     "u_component_of_wind@200hPa": 0.9806139541263038,
+     "u_component_of_wind@250hPa": 0.9583823281903314,
+     "u_component_of_wind@300hPa": 0.9265387531659758,
+     "u_component_of_wind@400hPa": 0.8224518870035917,
+     "u_component_of_wind@500hPa": 0.7140928494277472,
+     "u_component_of_wind@600hPa": 0.6500220977208069,
+     "u_component_of_wind@700hPa": 0.6177494681510495,
+     "u_component_of_wind@850hPa": 0.5520596075812276,
+     "u_component_of_wind@925hPa": 0.49040655670251343,
+     "u_component_of_wind@1000hPa": 0.37928276516808035,
+     "v_component_of_wind@50hPa": 0.7814110664843625,
+     "v_component_of_wind@100hPa": 0.8703224399514072,
+     "v_component_of_wind@150hPa": 0.9852950876399623,
+     "v_component_of_wind@200hPa": 0.9709973911171375,
+     "v_component_of_wind@250hPa": 0.9628419889788531,
+     "v_component_of_wind@300hPa": 0.943299458483021,
+     "v_component_of_wind@400hPa": 0.8420174023247874,
+     "v_component_of_wind@500hPa": 0.7269710871262421,
+     "v_component_of_wind@600hPa": 0.6574348587445004,
+     "v_component_of_wind@700hPa": 0.6223052666466229,
+     "v_component_of_wind@850hPa": 0.555705351473087,
+     "v_component_of_wind@925hPa": 0.49867877671614397,
+     "v_component_of_wind@1000hPa": 0.38846325329444514,
+     "temperature@50hPa": 0.43024774553267325,
+     "temperature@100hPa": 0.368593453880938,
+     "temperature@150hPa": 0.2715091238620946,
+     "temperature@200hPa": 0.24952074124328774,
+     "temperature@250hPa": 0.22527063181871318,
+     "temperature@300hPa": 0.21028564311626327,
+     "temperature@400hPa": 0.2093779327413291,
+     "temperature@500hPa": 0.20697574407815797,
+     "temperature@600hPa": 0.21262017385464096,
+     "temperature@700hPa": 0.22505019328519646,
+     "temperature@850hPa": 0.28788097453208533,
+     "temperature@925hPa": 0.25795990433896654,
+     "temperature@1000hPa": 0.2613148106891006,
+     "specific_humidity@50hPa": 1.1507254592121103e-08,
+     "specific_humidity@100hPa": 6.963639025434127e-08,
+     "specific_humidity@150hPa": 5.585626834454743e-07,
+     "specific_humidity@200hPa": 3.3085244438256187e-06,
+     "specific_humidity@250hPa": 1.1325146641008478e-05,
+     "specific_humidity@300hPa": 2.5590117729786488e-05,
+     "specific_humidity@400hPa": 7.222670431130238e-05,
+     "specific_humidity@500hPa": 0.00013270637261622012,
+     "specific_humidity@600hPa": 0.00018922338714574586,
+     "specific_humidity@700hPa": 0.0002511399143547141,
+     "specific_humidity@850hPa": 0.00029874329070298043,
+     "specific_humidity@925hPa": 0.0002491707215880092,
+     "specific_humidity@1000hPa": 0.0001901529142746493,
+     "vertical_velocity@50hPa": 0.006625579430647333,
+     "vertical_velocity@100hPa": 0.01225910936815635,
+     "vertical_velocity@150hPa": 0.023831363227445154,
+     "vertical_velocity@200hPa": 0.036030266467077424,
+     "vertical_velocity@250hPa": 0.04703782463550993,
+     "vertical_velocity@300hPa": 0.05724773683092495,
+     "vertical_velocity@400hPa": 0.07124429581061656,
+     "vertical_velocity@500hPa": 0.0757016751436859,
+     "vertical_velocity@600hPa": 0.0775365184880918,
+     "vertical_velocity@700hPa": 0.07622147625289528,
+     "vertical_velocity@850hPa": 0.06025110145670933,
+     "vertical_velocity@925hPa": 0.04097897485730219,
+     "vertical_velocity@1000hPa": 0.0171723051488092
+    },
+    "baseline0_score": 0.886759197942642,
+    "data_signature": "d61c984e522fb27e5535aa8f3f6b935f4c9bbdaeeb47f9d15d78a25565044a2d",
+    "device": {
+     "physical_index": 2,
+     "uuid": "58af6913-0511-7f0b-1223-acf1f3b49c98",
+     "name": "NVIDIA RTX PRO 6000 Blackwell Workstation Edition",
+     "memory_used_MiB_at_start": 573,
+     "memory_total_MiB": 97887,
+     "utilization_percent_at_start": 0,
+     "torch_cuda_version": "13.0",
+     "total_memory_GiB": 94.97
+    },
+    "cache": true,
+    "finished": "2026-12-20T03:16:58",
+    "per_cycle_file": "outputs/phase1a_nc_selection/20261219/evaluation/per_cycle_A_s42.jsonl"
+   },
+   "best_step": 48224,
+   "config_sha256": "ae0e245254f6"
+  },
+  {
+   "arm": "A",
+   "seed": 43,
+   "params": 4209880,
+   "best_epoch": 10,
+   "last_epoch": 30,
+   "score": 0.7999234035534707,
+   "t2m": 0.3718573824745071,
+   "gpu_h": 4.360235040783882,
+   "peak_MiB": 10915.701171875,
+   "ms_step_compute": 106.75701470427245,
+   "ms_step_wall": 119.34949929152963,
+   "data_wait_h": 0.06076221964128005,
+   "val_s": 44.50194806437339,
+   "lat": {
+    "latency_p50_ms": 29.446549073327333,
+    "latency_p95_ms": 29.48391124373302,
+    "latency_mean_ms": 29.44072552025318,
+    "n": 200,
+    "warmup": 20,
+    "peak_memory_MiB_infer": 611.01220703125,
+    "parameters": 4209880,
+    "batch": 1,
+    "io": "resident input, no loader",
+    "device": {
+     "physical_index": 2,
+     "uuid": "58af6913-0511-7f0b-1223-acf1f3b49c98",
+     "name": "NVIDIA RTX PRO 6000 Blackwell Workstation Edition",
+     "memory_used_MiB_at_start": 573,
+     "memory_total_MiB": 97887,
+     "utilization_percent_at_start": 0,
+     "torch_cuda_version": "13.0",
+     "total_memory_GiB": 94.97
+    },
+    "ckpt_sha256": "dbb27231c864d5591a25348a872fbd3681c61aa218e656843683e967c186d8b5"
+   },
+   "eval": {
+    "name": "A_s43",
+    "kind": "A",
+    "seed": 43,
+    "parameters": 4209880,
+    "ckpt": "/home/user/ssd/jialiang/Projects/offgrid-da/outputs/phase1a_nc_selection/20261219/runs/A/seed43/best.pt",
+    "ckpt_sha256": "dbb27231c864d5591a25348a872fbd3681c61aa218e656843683e967c186d8b5",
+    "peak_memory_MiB_infer": 665.93310546875,
+    "score": 0.7999234035534707,
+    "t2m_K": 0.3718573824745071,
+    "cycles": 1460,
+    "denominator": 26767059.802669287,
+    "group_weighted_mse": {
+     "10m_u_component_of_wind": 0.05627420184115183,
+     "10m_v_component_of_wind": 0.055313313318950216,
+     "2m_temperature": 0.07397000019362526,
+     "mean_sea_level_pressure": 0.050530783285839674,
+     "geopotential": 0.06050310267033168,
+     "u_component_of_wind": 0.06693772277634209,
+     "v_component_of_wind": 0.06420169033496395,
+     "temperature": 0.061865604183931305,
+     "specific_humidity": 0.07282894122458125,
+     "vertical_velocity": 0.07745209172285161
+    },
+    "group_fraction": {
+     "10m_u_component_of_wind": 0.08794528031048872,
+     "10m_v_component_of_wind": 0.08644360445072814,
+     "2m_temperature": 0.11560026066576952,
+     "mean_sea_level_pressure": 0.07896947011218185,
+     "geopotential": 0.09455420334554653,
+     "u_component_of_wind": 0.10461022280739464,
+     "v_component_of_wind": 0.1003343533659265,
+     "temperature": 0.09668351968618911,
+     "specific_humidity": 0.11381701456719956,
+     "vertical_velocity": 0.12104207068857556
+    },
+    "group_diagnostics": {
+     "10m_u_component_of_wind": {
+      "group_rmse_normalized": 0.23722184098676882,
+      "share_of_score2": 0.08794528031048872
+     },
+     "10m_v_component_of_wind": {
+      "group_rmse_normalized": 0.23518782561805834,
+      "share_of_score2": 0.08644360445072814
+     },
+     "2m_temperature": {
+      "group_rmse_normalized": 0.27197426384425655,
+      "share_of_score2": 0.11560026066576952
+     },
+     "mean_sea_level_pressure": {
+      "group_rmse_normalized": 0.22479053202001117,
+      "share_of_score2": 0.07896947011218185
+     },
+     "geopotential": {
+      "group_rmse_normalized": 0.24597378451845572,
+      "share_of_score2": 0.09455420334554653
+     },
+     "u_component_of_wind": {
+      "group_rmse_normalized": 0.2587232551904488,
+      "share_of_score2": 0.10461022280739464
+     },
+     "v_component_of_wind": {
+      "group_rmse_normalized": 0.25338052477442685,
+      "share_of_score2": 0.1003343533659265
+     },
+     "temperature": {
+      "group_rmse_normalized": 0.2487279722587134,
+      "share_of_score2": 0.09668351968618911
+     },
+     "specific_humidity": {
+      "group_rmse_normalized": 0.2698683775928207,
+      "share_of_score2": 0.11381701456719956
+     },
+     "vertical_velocity": {
+      "group_rmse_normalized": 0.2783021590337589,
+      "share_of_score2": 0.12104207068857556
+     }
+    },
+    "physical_rmse_by_channel": {
+     "10m_u_component_of_wind": 0.3399264581564701,
+     "10m_v_component_of_wind": 0.3489162761834767,
+     "2m_temperature": 0.3718573824745071,
+     "mean_sea_level_pressure": 22.04955067707442,
+     "geopotential@50hPa": 36.90699942904623,
+     "geopotential@100hPa": 27.8814280247276,
+     "geopotential@150hPa": 25.424418786606864,
+     "geopotential@200hPa": 24.179356730812252,
+     "geopotential@250hPa": 23.37607854268553,
+     "geopotential@300hPa": 22.36199409415538,
+     "geopotential@400hPa": 19.934946584554712,
+     "geopotential@500hPa": 18.004716445085677,
+     "geopotential@600hPa": 16.86700071815714,
+     "geopotential@700hPa": 16.38072979462733,
+     "geopotential@850hPa": 16.44140143808733,
+     "geopotential@925hPa": 16.808368873652896,
+     "geopotential@1000hPa": 17.713023870923248,
+     "u_component_of_wind@50hPa": 0.7895465854410658,
+     "u_component_of_wind@100hPa": 0.8766221287218955,
+     "u_component_of_wind@150hPa": 1.002218419252276,
+     "u_component_of_wind@200hPa": 0.980761966054364,
+     "u_component_of_wind@250hPa": 0.9589572184849225,
+     "u_component_of_wind@300hPa": 0.9269570062725045,
+     "u_component_of_wind@400hPa": 0.8226850545861636,
+     "u_component_of_wind@500hPa": 0.7142402021787421,
+     "u_component_of_wind@600hPa": 0.6500410592905045,
+     "u_component_of_wind@700hPa": 0.6177222131883442,
+     "u_component_of_wind@850hPa": 0.5512959240473133,
+     "u_component_of_wind@925hPa": 0.48976544741429123,
+     "u_component_of_wind@1000hPa": 0.3795563391946918,
+     "v_component_of_wind@50hPa": 0.780851038859537,
+     "v_component_of_wind@100hPa": 0.8703117501896465,
+     "v_component_of_wind@150hPa": 0.9856428214813359,
+     "v_component_of_wind@200hPa": 0.9710384659229336,
+     "v_component_of_wind@250hPa": 0.9633213008877908,
+     "v_component_of_wind@300hPa": 0.9439972943747251,
+     "v_component_of_wind@400hPa": 0.8425076297672728,
+     "v_component_of_wind@500hPa": 0.7271488179774702,
+     "v_component_of_wind@600hPa": 0.6577576123167111,
+     "v_component_of_wind@700hPa": 0.6227423464202225,
+     "v_component_of_wind@850hPa": 0.556014777873235,
+     "v_component_of_wind@925hPa": 0.49880246257191785,
+     "v_component_of_wind@1000hPa": 0.38897151991613066,
+     "temperature@50hPa": 0.43023196869786356,
+     "temperature@100hPa": 0.36870555183496295,
+     "temperature@150hPa": 0.27155173698206475,
+     "temperature@200hPa": 0.24943225369193858,
+     "temperature@250hPa": 0.22522333220052448,
+     "temperature@300hPa": 0.21032354456481747,
+     "temperature@400hPa": 0.20954278040636978,
+     "temperature@500hPa": 0.20709873130955592,
+     "temperature@600hPa": 0.21274254052430025,
+     "temperature@700hPa": 0.2252918112215531,
+     "temperature@850hPa": 0.28822672758561707,
+     "temperature@925hPa": 0.25820733741276936,
+     "temperature@1000hPa": 0.26183820734354796,
+     "specific_humidity@50hPa": 1.153651635332023e-08,
+     "specific_humidity@100hPa": 6.96882446853281e-08,
+     "specific_humidity@150hPa": 5.590855523305548e-07,
+     "specific_humidity@200hPa": 3.3113504033977336e-06,
+     "specific_humidity@250hPa": 1.1338302364734403e-05,
+     "specific_humidity@300hPa": 2.561152363236809e-05,
+     "specific_humidity@400hPa": 7.224069082976706e-05,
+     "specific_humidity@500hPa": 0.00013277311416544317,
+     "specific_humidity@600hPa": 0.00018931380722042156,
+     "specific_humidity@700hPa": 0.00025119042228489774,
+     "specific_humidity@850hPa": 0.00029902235318828095,
+     "specific_humidity@925hPa": 0.00024917640490710664,
+     "specific_humidity@1000hPa": 0.00019045837689153446,
+     "vertical_velocity@50hPa": 0.006636489177011852,
+     "vertical_velocity@100hPa": 0.012271037978103716,
+     "vertical_velocity@150hPa": 0.02384438210209343,
+     "vertical_velocity@200hPa": 0.036057632627930304,
+     "vertical_velocity@250hPa": 0.04709328608070436,
+     "vertical_velocity@300hPa": 0.05731186010383718,
+     "vertical_velocity@400hPa": 0.07133759574330562,
+     "vertical_velocity@500hPa": 0.07582380449218255,
+     "vertical_velocity@600hPa": 0.07765234986744186,
+     "vertical_velocity@700hPa": 0.07626939397892384,
+     "vertical_velocity@850hPa": 0.06027141186124575,
+     "vertical_velocity@925hPa": 0.04096397116505998,
+     "vertical_velocity@1000hPa": 0.017133987334904392
+    },
+    "baseline0_score": 0.886759197942642,
+    "data_signature": "d61c984e522fb27e5535aa8f3f6b935f4c9bbdaeeb47f9d15d78a25565044a2d",
+    "device": {
+     "physical_index": 2,
+     "uuid": "58af6913-0511-7f0b-1223-acf1f3b49c98",
+     "name": "NVIDIA RTX PRO 6000 Blackwell Workstation Edition",
+     "memory_used_MiB_at_start": 573,
+     "memory_total_MiB": 97887,
+     "utilization_percent_at_start": 0,
+     "torch_cuda_version": "13.0",
+     "total_memory_GiB": 94.97
+    },
+    "cache": true,
+    "finished": "2026-12-20T03:17:50",
+    "per_cycle_file": "outputs/phase1a_nc_selection/20261219/evaluation/per_cycle_A_s43.jsonl"
+   },
+   "best_step": 43840,
+   "config_sha256": "c8b6ac649e35"
+  },
+  {
+   "arm": "P",
+   "seed": 42,
+   "params": 4299736,
+   "best_epoch": 14,
+   "last_epoch": 30,
+   "score": 0.8090301080958915,
+   "t2m": 0.37491884992745106,
+   "gpu_h": 1.6586528038316304,
+   "peak_MiB": 4108.9853515625,
+   "ms_step_compute": 39.44491284123382,
+   "ms_step_wall": 45.40108039685119,
+   "data_wait_h": 0.05651939242334467,
+   "val_s": 17.734948919665428,
+   "lat": {
+    "latency_p50_ms": 10.84302447270602,
+    "latency_p95_ms": 10.865164559800178,
+    "latency_mean_ms": 10.832359565538354,
+    "n": 200,
+    "warmup": 20,
+    "peak_memory_MiB_infer": 616.849609375,
+    "parameters": 4299736,
+    "batch": 1,
+    "io": "resident input, no loader",
+    "device": {
+     "physical_index": 2,
+     "uuid": "58af6913-0511-7f0b-1223-acf1f3b49c98",
+     "name": "NVIDIA RTX PRO 6000 Blackwell Workstation Edition",
+     "memory_used_MiB_at_start": 573,
+     "memory_total_MiB": 97887,
+     "utilization_percent_at_start": 0,
+     "torch_cuda_version": "13.0",
+     "total_memory_GiB": 94.97
+    },
+    "ckpt_sha256": "51cc105161aa60f00128ceb9f81ad5b31aaba043855e9308e70b0e26623338bf"
+   },
+   "eval": {
+    "name": "P_s42",
+    "kind": "P",
+    "seed": 42,
+    "parameters": 4299736,
+    "ckpt": "/home/user/ssd/jialiang/Projects/offgrid-da/outputs/phase1a_nc_selection/20261219/runs/P/seed42/best.pt",
+    "ckpt_sha256": "51cc105161aa60f00128ceb9f81ad5b31aaba043855e9308e70b0e26623338bf",
+    "peak_memory_MiB_infer": 673.1826171875,
+    "score": 0.8090301080958915,
+    "t2m_K": 0.37491884992745106,
+    "cycles": 1460,
+    "denominator": 26767059.802669287,
+    "group_weighted_mse": {
+     "10m_u_component_of_wind": 0.057010683658666204,
+     "10m_v_component_of_wind": 0.055996502948679805,
+     "2m_temperature": 0.07519299028358829,
+     "mean_sea_level_pressure": 0.05142096201515182,
+     "geopotential": 0.06134376889480607,
+     "u_component_of_wind": 0.06855775230641865,
+     "v_component_of_wind": 0.06576316358240623,
+     "temperature": 0.06304240890539882,
+     "specific_humidity": 0.07586413716459672,
+     "vertical_velocity": 0.08033734604593731
+    },
+    "group_fraction": {
+     "10m_u_component_of_wind": 0.08710174997706972,
+     "10m_v_component_of_wind": 0.08555226996799471,
+     "2m_temperature": 0.11488094194628656,
+     "mean_sea_level_pressure": 0.07856169211791798,
+     "geopotential": 0.09372190049354603,
+     "u_component_of_wind": 0.10474352905739666,
+     "v_component_of_wind": 0.10047391584270463,
+     "temperature": 0.09631710735669344,
+     "specific_humidity": 0.11590632989247374,
+     "vertical_velocity": 0.12274056334791676
+    },
+    "group_diagnostics": {
+     "10m_u_component_of_wind": {
+      "group_rmse_normalized": 0.23876910113887476,
+      "share_of_score2": 0.08710174997706972
+     },
+     "10m_v_component_of_wind": {
+      "group_rmse_normalized": 0.23663580233912154,
+      "share_of_score2": 0.08555226996799471
+     },
+     "2m_temperature": {
+      "group_rmse_normalized": 0.27421340281537715,
+      "share_of_score2": 0.11488094194628656
+     },
+     "mean_sea_level_pressure": {
+      "group_rmse_normalized": 0.22676190600528964,
+      "share_of_score2": 0.07856169211791798
+     },
+     "geopotential": {
+      "group_rmse_normalized": 0.2476767427410294,
+      "share_of_score2": 0.09372190049354603
+     },
+     "u_component_of_wind": {
+      "group_rmse_normalized": 0.26183535343115655,
+      "share_of_score2": 0.10474352905739666
+     },
+     "v_component_of_wind": {
+      "group_rmse_normalized": 0.2564432950622929,
+      "share_of_score2": 0.10047391584270463
+     },
+     "temperature": {
+      "group_rmse_normalized": 0.251082474309536,
+      "share_of_score2": 0.09631710735669344
+     },
+     "specific_humidity": {
+      "group_rmse_normalized": 0.27543445166608466,
+      "share_of_score2": 0.11590632989247374
+     },
+     "vertical_velocity": {
+      "group_rmse_normalized": 0.28343843431323373,
+      "share_of_score2": 0.12274056334791676
+     }
+    },
+    "physical_rmse_by_channel": {
+     "10m_u_component_of_wind": 0.3421436008156966,
+     "10m_v_component_of_wind": 0.3510644428421294,
+     "2m_temperature": 0.37491884992745106,
+     "mean_sea_level_pressure": 22.24292141293795,
+     "geopotential@50hPa": 37.18309728518964,
+     "geopotential@100hPa": 28.098100360762206,
+     "geopotential@150hPa": 25.593030003761047,
+     "geopotential@200hPa": 24.298824963547194,
+     "geopotential@250hPa": 23.476481491794022,
+     "geopotential@300hPa": 22.471814319385494,
+     "geopotential@400hPa": 20.06285275616587,
+     "geopotential@500hPa": 18.128260021880983,
+     "geopotential@600hPa": 17.005859050639287,
+     "geopotential@700hPa": 16.5222073023709,
+     "geopotential@850hPa": 16.582170016935084,
+     "geopotential@925hPa": 16.938980431783254,
+     "geopotential@1000hPa": 17.847060988460015,
+     "u_component_of_wind@50hPa": 0.7962299502422918,
+     "u_component_of_wind@100hPa": 0.8835915630767228,
+     "u_component_of_wind@150hPa": 1.0140065497659432,
+     "u_component_of_wind@200hPa": 0.993693418809354,
+     "u_component_of_wind@250hPa": 0.9703921489441274,
+     "u_component_of_wind@300hPa": 0.937511068266934,
+     "u_component_of_wind@400hPa": 0.834012574128584,
+     "u_component_of_wind@500hPa": 0.72410947407953,
+     "u_component_of_wind@600hPa": 0.6593484902224312,
+     "u_component_of_wind@700hPa": 0.6262696470970188,
+     "u_component_of_wind@850hPa": 0.5597530601864122,
+     "u_component_of_wind@925hPa": 0.49506308154274037,
+     "u_component_of_wind@1000hPa": 0.3828529122373689,
+     "v_component_of_wind@50hPa": 0.7869267060742515,
+     "v_component_of_wind@100hPa": 0.8775487576599715,
+     "v_component_of_wind@150hPa": 0.9986521593630899,
+     "v_component_of_wind@200hPa": 0.9846627194722692,
+     "v_component_of_wind@250hPa": 0.9760726510260693,
+     "v_component_of_wind@300hPa": 0.9551749740482378,
+     "v_component_of_wind@400hPa": 0.8532044222408447,
+     "v_component_of_wind@500hPa": 0.737059373236157,
+     "v_component_of_wind@600hPa": 0.6670434290701395,
+     "v_component_of_wind@700hPa": 0.6310033459467063,
+     "v_component_of_wind@850hPa": 0.5646073336678425,
+     "v_component_of_wind@925hPa": 0.503940215268321,
+     "v_component_of_wind@1000hPa": 0.39209610173386317,
+     "temperature@50hPa": 0.4329474674358127,
+     "temperature@100hPa": 0.37190830845234096,
+     "temperature@150hPa": 0.2740211804954879,
+     "temperature@200hPa": 0.25200172986552277,
+     "temperature@250hPa": 0.2273108988649292,
+     "temperature@300hPa": 0.21251532765815606,
+     "temperature@400hPa": 0.21175748427254146,
+     "temperature@500hPa": 0.20933384485793494,
+     "temperature@600hPa": 0.2153771806636841,
+     "temperature@700hPa": 0.22794910704369675,
+     "temperature@850hPa": 0.29037319829374486,
+     "temperature@925hPa": 0.26058734842293274,
+     "temperature@1000hPa": 0.2633572653637037,
+     "specific_humidity@50hPa": 1.1727032040287115e-08,
+     "specific_humidity@100hPa": 7.114791790249117e-08,
+     "specific_humidity@150hPa": 5.762705485689215e-07,
+     "specific_humidity@200hPa": 3.411519602181669e-06,
+     "specific_humidity@250hPa": 1.172879159260724e-05,
+     "specific_humidity@300hPa": 2.627438969537523e-05,
+     "specific_humidity@400hPa": 7.393320010788112e-05,
+     "specific_humidity@500hPa": 0.00013581233087213968,
+     "specific_humidity@600hPa": 0.0001929902320647309,
+     "specific_humidity@700hPa": 0.00025589015043901025,
+     "specific_humidity@850hPa": 0.00030237598240029156,
+     "specific_humidity@925hPa": 0.00025149140974617043,
+     "specific_humidity@1000hPa": 0.0001918786607749542,
+     "vertical_velocity@50hPa": 0.00677774596513319,
+     "vertical_velocity@100hPa": 0.012513391779763721,
+     "vertical_velocity@150hPa": 0.024384174670576454,
+     "vertical_velocity@200hPa": 0.03687569987630714,
+     "vertical_velocity@250hPa": 0.04817165356301295,
+     "vertical_velocity@300hPa": 0.05865282169365694,
+     "vertical_velocity@400hPa": 0.07276412663919367,
+     "vertical_velocity@500hPa": 0.07730948699558542,
+     "vertical_velocity@600hPa": 0.07921407001452564,
+     "vertical_velocity@700hPa": 0.07766693171768277,
+     "vertical_velocity@850hPa": 0.06108115693542103,
+     "vertical_velocity@925hPa": 0.04148535909718769,
+     "vertical_velocity@1000hPa": 0.017231670023131605
+    },
+    "baseline0_score": 0.886759197942642,
+    "data_signature": "d61c984e522fb27e5535aa8f3f6b935f4c9bbdaeeb47f9d15d78a25565044a2d",
+    "device": {
+     "physical_index": 2,
+     "uuid": "58af6913-0511-7f0b-1223-acf1f3b49c98",
+     "name": "NVIDIA RTX PRO 6000 Blackwell Workstation Edition",
+     "memory_used_MiB_at_start": 573,
+     "memory_total_MiB": 97887,
+     "utilization_percent_at_start": 0,
+     "torch_cuda_version": "13.0",
+     "total_memory_GiB": 94.97
+    },
+    "cache": true,
+    "finished": "2026-12-20T03:18:16",
+    "per_cycle_file": "outputs/phase1a_nc_selection/20261219/evaluation/per_cycle_P_s42.jsonl"
+   },
+   "best_step": 61376,
+   "config_sha256": "a4fcd1ad716f"
+  }
+ ],
+ "channels82": {
+  "A_s42": {
+   "10m_u_component_of_wind": 0.34002102728895284,
+   "10m_v_component_of_wind": 0.3487996045776328,
+   "2m_temperature": 0.37172513495982834,
+   "mean_sea_level_pressure": 22.06234303818132,
+   "geopotential@50hPa": 36.926329502963775,
+   "geopotential@100hPa": 27.8794248783759,
+   "geopotential@150hPa": 25.378295120928833,
+   "geopotential@200hPa": 24.110462751852694,
+   "geopotential@250hPa": 23.30459742970288,
+   "geopotential@300hPa": 22.314266670113994,
+   "geopotential@400hPa": 19.91802863861006,
+   "geopotential@500hPa": 17.987350000714443,
+   "geopotential@600hPa": 16.858967538232097,
+   "geopotential@700hPa": 16.37361831625379,
+   "geopotential@850hPa": 16.428905635600625,
+   "geopotential@925hPa": 16.79205754559038,
+   "geopotential@1000hPa": 17.691170780160697,
+   "u_component_of_wind@50hPa": 0.789406822962018,
+   "u_component_of_wind@100hPa": 0.8767000512431246,
+   "u_component_of_wind@150hPa": 1.001856175009668,
+   "u_component_of_wind@200hPa": 0.9806139541263038,
+   "u_component_of_wind@250hPa": 0.9583823281903314,
+   "u_component_of_wind@300hPa": 0.9265387531659758,
+   "u_component_of_wind@400hPa": 0.8224518870035917,
+   "u_component_of_wind@500hPa": 0.7140928494277472,
+   "u_component_of_wind@600hPa": 0.6500220977208069,
+   "u_component_of_wind@700hPa": 0.6177494681510495,
+   "u_component_of_wind@850hPa": 0.5520596075812276,
+   "u_component_of_wind@925hPa": 0.49040655670251343,
+   "u_component_of_wind@1000hPa": 0.37928276516808035,
+   "v_component_of_wind@50hPa": 0.7814110664843625,
+   "v_component_of_wind@100hPa": 0.8703224399514072,
+   "v_component_of_wind@150hPa": 0.9852950876399623,
+   "v_component_of_wind@200hPa": 0.9709973911171375,
+   "v_component_of_wind@250hPa": 0.9628419889788531,
+   "v_component_of_wind@300hPa": 0.943299458483021,
+   "v_component_of_wind@400hPa": 0.8420174023247874,
+   "v_component_of_wind@500hPa": 0.7269710871262421,
+   "v_component_of_wind@600hPa": 0.6574348587445004,
+   "v_component_of_wind@700hPa": 0.6223052666466229,
+   "v_component_of_wind@850hPa": 0.555705351473087,
+   "v_component_of_wind@925hPa": 0.49867877671614397,
+   "v_component_of_wind@1000hPa": 0.38846325329444514,
+   "temperature@50hPa": 0.43024774553267325,
+   "temperature@100hPa": 0.368593453880938,
+   "temperature@150hPa": 0.2715091238620946,
+   "temperature@200hPa": 0.24952074124328774,
+   "temperature@250hPa": 0.22527063181871318,
+   "temperature@300hPa": 0.21028564311626327,
+   "temperature@400hPa": 0.2093779327413291,
+   "temperature@500hPa": 0.20697574407815797,
+   "temperature@600hPa": 0.21262017385464096,
+   "temperature@700hPa": 0.22505019328519646,
+   "temperature@850hPa": 0.28788097453208533,
+   "temperature@925hPa": 0.25795990433896654,
+   "temperature@1000hPa": 0.2613148106891006,
+   "specific_humidity@50hPa": 1.1507254592121103e-08,
+   "specific_humidity@100hPa": 6.963639025434127e-08,
+   "specific_humidity@150hPa": 5.585626834454743e-07,
+   "specific_humidity@200hPa": 3.3085244438256187e-06,
+   "specific_humidity@250hPa": 1.1325146641008478e-05,
+   "specific_humidity@300hPa": 2.5590117729786488e-05,
+   "specific_humidity@400hPa": 7.222670431130238e-05,
+   "specific_humidity@500hPa": 0.00013270637261622012,
+   "specific_humidity@600hPa": 0.00018922338714574586,
+   "specific_humidity@700hPa": 0.0002511399143547141,
+   "specific_humidity@850hPa": 0.00029874329070298043,
+   "specific_humidity@925hPa": 0.0002491707215880092,
+   "specific_humidity@1000hPa": 0.0001901529142746493,
+   "vertical_velocity@50hPa": 0.006625579430647333,
+   "vertical_velocity@100hPa": 0.01225910936815635,
+   "vertical_velocity@150hPa": 0.023831363227445154,
+   "vertical_velocity@200hPa": 0.036030266467077424,
+   "vertical_velocity@250hPa": 0.04703782463550993,
+   "vertical_velocity@300hPa": 0.05724773683092495,
+   "vertical_velocity@400hPa": 0.07124429581061656,
+   "vertical_velocity@500hPa": 0.0757016751436859,
+   "vertical_velocity@600hPa": 0.0775365184880918,
+   "vertical_velocity@700hPa": 0.07622147625289528,
+   "vertical_velocity@850hPa": 0.06025110145670933,
+   "vertical_velocity@925hPa": 0.04097897485730219,
+   "vertical_velocity@1000hPa": 0.0171723051488092
+  },
+  "A_s43": {
+   "10m_u_component_of_wind": 0.3399264581564701,
+   "10m_v_component_of_wind": 0.3489162761834767,
+   "2m_temperature": 0.3718573824745071,
+   "mean_sea_level_pressure": 22.04955067707442,
+   "geopotential@50hPa": 36.90699942904623,
+   "geopotential@100hPa": 27.8814280247276,
+   "geopotential@150hPa": 25.424418786606864,
+   "geopotential@200hPa": 24.179356730812252,
+   "geopotential@250hPa": 23.37607854268553,
+   "geopotential@300hPa": 22.36199409415538,
+   "geopotential@400hPa": 19.934946584554712,
+   "geopotential@500hPa": 18.004716445085677,
+   "geopotential@600hPa": 16.86700071815714,
+   "geopotential@700hPa": 16.38072979462733,
+   "geopotential@850hPa": 16.44140143808733,
+   "geopotential@925hPa": 16.808368873652896,
+   "geopotential@1000hPa": 17.713023870923248,
+   "u_component_of_wind@50hPa": 0.7895465854410658,
+   "u_component_of_wind@100hPa": 0.8766221287218955,
+   "u_component_of_wind@150hPa": 1.002218419252276,
+   "u_component_of_wind@200hPa": 0.980761966054364,
+   "u_component_of_wind@250hPa": 0.9589572184849225,
+   "u_component_of_wind@300hPa": 0.9269570062725045,
+   "u_component_of_wind@400hPa": 0.8226850545861636,
+   "u_component_of_wind@500hPa": 0.7142402021787421,
+   "u_component_of_wind@600hPa": 0.6500410592905045,
+   "u_component_of_wind@700hPa": 0.6177222131883442,
+   "u_component_of_wind@850hPa": 0.5512959240473133,
+   "u_component_of_wind@925hPa": 0.48976544741429123,
+   "u_component_of_wind@1000hPa": 0.3795563391946918,
+   "v_component_of_wind@50hPa": 0.780851038859537,
+   "v_component_of_wind@100hPa": 0.8703117501896465,
+   "v_component_of_wind@150hPa": 0.9856428214813359,
+   "v_component_of_wind@200hPa": 0.9710384659229336,
+   "v_component_of_wind@250hPa": 0.9633213008877908,
+   "v_component_of_wind@300hPa": 0.9439972943747251,
+   "v_component_of_wind@400hPa": 0.8425076297672728,
+   "v_component_of_wind@500hPa": 0.7271488179774702,
+   "v_component_of_wind@600hPa": 0.6577576123167111,
+   "v_component_of_wind@700hPa": 0.6227423464202225,
+   "v_component_of_wind@850hPa": 0.556014777873235,
+   "v_component_of_wind@925hPa": 0.49880246257191785,
+   "v_component_of_wind@1000hPa": 0.38897151991613066,
+   "temperature@50hPa": 0.43023196869786356,
+   "temperature@100hPa": 0.36870555183496295,
+   "temperature@150hPa": 0.27155173698206475,
+   "temperature@200hPa": 0.24943225369193858,
+   "temperature@250hPa": 0.22522333220052448,
+   "temperature@300hPa": 0.21032354456481747,
+   "temperature@400hPa": 0.20954278040636978,
+   "temperature@500hPa": 0.20709873130955592,
+   "temperature@600hPa": 0.21274254052430025,
+   "temperature@700hPa": 0.2252918112215531,
+   "temperature@850hPa": 0.28822672758561707,
+   "temperature@925hPa": 0.25820733741276936,
+   "temperature@1000hPa": 0.26183820734354796,
+   "specific_humidity@50hPa": 1.153651635332023e-08,
+   "specific_humidity@100hPa": 6.96882446853281e-08,
+   "specific_humidity@150hPa": 5.590855523305548e-07,
+   "specific_humidity@200hPa": 3.3113504033977336e-06,
+   "specific_humidity@250hPa": 1.1338302364734403e-05,
+   "specific_humidity@300hPa": 2.561152363236809e-05,
+   "specific_humidity@400hPa": 7.224069082976706e-05,
+   "specific_humidity@500hPa": 0.00013277311416544317,
+   "specific_humidity@600hPa": 0.00018931380722042156,
+   "specific_humidity@700hPa": 0.00025119042228489774,
+   "specific_humidity@850hPa": 0.00029902235318828095,
+   "specific_humidity@925hPa": 0.00024917640490710664,
+   "specific_humidity@1000hPa": 0.00019045837689153446,
+   "vertical_velocity@50hPa": 0.006636489177011852,
+   "vertical_velocity@100hPa": 0.012271037978103716,
+   "vertical_velocity@150hPa": 0.02384438210209343,
+   "vertical_velocity@200hPa": 0.036057632627930304,
+   "vertical_velocity@250hPa": 0.04709328608070436,
+   "vertical_velocity@300hPa": 0.05731186010383718,
+   "vertical_velocity@400hPa": 0.07133759574330562,
+   "vertical_velocity@500hPa": 0.07582380449218255,
+   "vertical_velocity@600hPa": 0.07765234986744186,
+   "vertical_velocity@700hPa": 0.07626939397892384,
+   "vertical_velocity@850hPa": 0.06027141186124575,
+   "vertical_velocity@925hPa": 0.04096397116505998,
+   "vertical_velocity@1000hPa": 0.017133987334904392
+  },
+  "P_s42": {
+   "10m_u_component_of_wind": 0.3421436008156966,
+   "10m_v_component_of_wind": 0.3510644428421294,
+   "2m_temperature": 0.37491884992745106,
+   "mean_sea_level_pressure": 22.24292141293795,
+   "geopotential@50hPa": 37.18309728518964,
+   "geopotential@100hPa": 28.098100360762206,
+   "geopotential@150hPa": 25.593030003761047,
+   "geopotential@200hPa": 24.298824963547194,
+   "geopotential@250hPa": 23.476481491794022,
+   "geopotential@300hPa": 22.471814319385494,
+   "geopotential@400hPa": 20.06285275616587,
+   "geopotential@500hPa": 18.128260021880983,
+   "geopotential@600hPa": 17.005859050639287,
+   "geopotential@700hPa": 16.5222073023709,
+   "geopotential@850hPa": 16.582170016935084,
+   "geopotential@925hPa": 16.938980431783254,
+   "geopotential@1000hPa": 17.847060988460015,
+   "u_component_of_wind@50hPa": 0.7962299502422918,
+   "u_component_of_wind@100hPa": 0.8835915630767228,
+   "u_component_of_wind@150hPa": 1.0140065497659432,
+   "u_component_of_wind@200hPa": 0.993693418809354,
+   "u_component_of_wind@250hPa": 0.9703921489441274,
+   "u_component_of_wind@300hPa": 0.937511068266934,
+   "u_component_of_wind@400hPa": 0.834012574128584,
+   "u_component_of_wind@500hPa": 0.72410947407953,
+   "u_component_of_wind@600hPa": 0.6593484902224312,
+   "u_component_of_wind@700hPa": 0.6262696470970188,
+   "u_component_of_wind@850hPa": 0.5597530601864122,
+   "u_component_of_wind@925hPa": 0.49506308154274037,
+   "u_component_of_wind@1000hPa": 0.3828529122373689,
+   "v_component_of_wind@50hPa": 0.7869267060742515,
+   "v_component_of_wind@100hPa": 0.8775487576599715,
+   "v_component_of_wind@150hPa": 0.9986521593630899,
+   "v_component_of_wind@200hPa": 0.9846627194722692,
+   "v_component_of_wind@250hPa": 0.9760726510260693,
+   "v_component_of_wind@300hPa": 0.9551749740482378,
+   "v_component_of_wind@400hPa": 0.8532044222408447,
+   "v_component_of_wind@500hPa": 0.737059373236157,
+   "v_component_of_wind@600hPa": 0.6670434290701395,
+   "v_component_of_wind@700hPa": 0.6310033459467063,
+   "v_component_of_wind@850hPa": 0.5646073336678425,
+   "v_component_of_wind@925hPa": 0.503940215268321,
+   "v_component_of_wind@1000hPa": 0.39209610173386317,
+   "temperature@50hPa": 0.4329474674358127,
+   "temperature@100hPa": 0.37190830845234096,
+   "temperature@150hPa": 0.2740211804954879,
+   "temperature@200hPa": 0.25200172986552277,
+   "temperature@250hPa": 0.2273108988649292,
+   "temperature@300hPa": 0.21251532765815606,
+   "temperature@400hPa": 0.21175748427254146,
+   "temperature@500hPa": 0.20933384485793494,
+   "temperature@600hPa": 0.2153771806636841,
+   "temperature@700hPa": 0.22794910704369675,
+   "temperature@850hPa": 0.29037319829374486,
+   "temperature@925hPa": 0.26058734842293274,
+   "temperature@1000hPa": 0.2633572653637037,
+   "specific_humidity@50hPa": 1.1727032040287115e-08,
+   "specific_humidity@100hPa": 7.114791790249117e-08,
+   "specific_humidity@150hPa": 5.762705485689215e-07,
+   "specific_humidity@200hPa": 3.411519602181669e-06,
+   "specific_humidity@250hPa": 1.172879159260724e-05,
+   "specific_humidity@300hPa": 2.627438969537523e-05,
+   "specific_humidity@400hPa": 7.393320010788112e-05,
+   "specific_humidity@500hPa": 0.00013581233087213968,
+   "specific_humidity@600hPa": 0.0001929902320647309,
+   "specific_humidity@700hPa": 0.00025589015043901025,
+   "specific_humidity@850hPa": 0.00030237598240029156,
+   "specific_humidity@925hPa": 0.00025149140974617043,
+   "specific_humidity@1000hPa": 0.0001918786607749542,
+   "vertical_velocity@50hPa": 0.00677774596513319,
+   "vertical_velocity@100hPa": 0.012513391779763721,
+   "vertical_velocity@150hPa": 0.024384174670576454,
+   "vertical_velocity@200hPa": 0.03687569987630714,
+   "vertical_velocity@250hPa": 0.04817165356301295,
+   "vertical_velocity@300hPa": 0.05865282169365694,
+   "vertical_velocity@400hPa": 0.07276412663919367,
+   "vertical_velocity@500hPa": 0.07730948699558542,
+   "vertical_velocity@600hPa": 0.07921407001452564,
+   "vertical_velocity@700hPa": 0.07766693171768277,
+   "vertical_velocity@850hPa": 0.06108115693542103,
+   "vertical_velocity@925hPa": 0.04148535909718769,
+   "vertical_velocity@1000hPa": 0.017231670023131605
+  },
+  "S_s42": {
+   "10m_u_component_of_wind": 0.336224349209734,
+   "10m_v_component_of_wind": 0.34516160684909514,
+   "2m_temperature": 0.3733830490103867,
+   "mean_sea_level_pressure": 22.544183386271957,
+   "geopotential@50hPa": 37.47563785960235,
+   "geopotential@100hPa": 28.345595743703385,
+   "geopotential@150hPa": 25.768210263705473,
+   "geopotential@200hPa": 24.544764987645003,
+   "geopotential@250hPa": 23.75314974892934,
+   "geopotential@300hPa": 22.75961242568783,
+   "geopotential@400hPa": 20.355435795221375,
+   "geopotential@500hPa": 18.432248527943386,
+   "geopotential@600hPa": 17.291648012807627,
+   "geopotential@700hPa": 16.7469498917428,
+   "geopotential@850hPa": 16.74436793838942,
+   "geopotential@925hPa": 17.077531684171397,
+   "geopotential@1000hPa": 17.944586469575995,
+   "u_component_of_wind@50hPa": 0.7916761726053023,
+   "u_component_of_wind@100hPa": 0.8815032514446617,
+   "u_component_of_wind@150hPa": 1.009487142345453,
+   "u_component_of_wind@200hPa": 0.9873610508629435,
+   "u_component_of_wind@250hPa": 0.9644812045780086,
+   "u_component_of_wind@300hPa": 0.9310834341416331,
+   "u_component_of_wind@400hPa": 0.8248588396380087,
+   "u_component_of_wind@500hPa": 0.7152644161739083,
+   "u_component_of_wind@600hPa": 0.6502775524900574,
+   "u_component_of_wind@700hPa": 0.6164278614801685,
+   "u_component_of_wind@850hPa": 0.5466426926592914,
+   "u_component_of_wind@925hPa": 0.4849354383445911,
+   "u_component_of_wind@1000hPa": 0.37417908852174286,
+   "v_component_of_wind@50hPa": 0.7830770731015474,
+   "v_component_of_wind@100hPa": 0.8741724581344377,
+   "v_component_of_wind@150hPa": 0.993190216794235,
+   "v_component_of_wind@200hPa": 0.9778225306246129,
+   "v_component_of_wind@250hPa": 0.9700105074826286,
+   "v_component_of_wind@300hPa": 0.9489534792813237,
+   "v_component_of_wind@400hPa": 0.8451545704551838,
+   "v_component_of_wind@500hPa": 0.7290952946321793,
+   "v_component_of_wind@600hPa": 0.658599039380658,
+   "v_component_of_wind@700hPa": 0.6222738731827768,
+   "v_component_of_wind@850hPa": 0.5527181453446874,
+   "v_component_of_wind@925hPa": 0.49470674804977216,
+   "v_component_of_wind@1000hPa": 0.3838551782512986,
+   "temperature@50hPa": 0.43141302108352064,
+   "temperature@100hPa": 0.37010814038085377,
+   "temperature@150hPa": 0.27348105831612785,
+   "temperature@200hPa": 0.25222646249039066,
+   "temperature@250hPa": 0.228160546423378,
+   "temperature@300hPa": 0.21285054597331846,
+   "temperature@400hPa": 0.21117467732614945,
+   "temperature@500hPa": 0.20874367383759154,
+   "temperature@600hPa": 0.21453657550001354,
+   "temperature@700hPa": 0.2275086426471049,
+   "temperature@850hPa": 0.2906332247080251,
+   "temperature@925hPa": 0.26041387576897695,
+   "temperature@1000hPa": 0.2629543081107954,
+   "specific_humidity@50hPa": 1.166413149761648e-08,
+   "specific_humidity@100hPa": 7.002247628981344e-08,
+   "specific_humidity@150hPa": 5.648778281724078e-07,
+   "specific_humidity@200hPa": 3.336549075119585e-06,
+   "specific_humidity@250hPa": 1.1397009283626717e-05,
+   "specific_humidity@300hPa": 2.5755781808903854e-05,
+   "specific_humidity@400hPa": 7.249361956227113e-05,
+   "specific_humidity@500hPa": 0.00013315947658057228,
+   "specific_humidity@600hPa": 0.00018983673436952648,
+   "specific_humidity@700hPa": 0.00025147216287079864,
+   "specific_humidity@850hPa": 0.00029887487593855354,
+   "specific_humidity@925hPa": 0.0002476523207490128,
+   "specific_humidity@1000hPa": 0.0001886457205654037,
+   "vertical_velocity@50hPa": 0.006671638759575562,
+   "vertical_velocity@100hPa": 0.01231985510456647,
+   "vertical_velocity@150hPa": 0.023904195368217227,
+   "vertical_velocity@200hPa": 0.036097751589691564,
+   "vertical_velocity@250hPa": 0.04701598504416729,
+   "vertical_velocity@300hPa": 0.05700082793504693,
+   "vertical_velocity@400hPa": 0.07089050535118487,
+   "vertical_velocity@500hPa": 0.07512859167806439,
+   "vertical_velocity@600hPa": 0.0766826372782102,
+   "vertical_velocity@700hPa": 0.07526663404284333,
+   "vertical_velocity@850hPa": 0.059069210087687646,
+   "vertical_velocity@925hPa": 0.03996903272487822,
+   "vertical_velocity@1000hPa": 0.016695905518856243
+  },
+  "S_s43": {
+   "10m_u_component_of_wind": 0.3364747671994171,
+   "10m_v_component_of_wind": 0.34503684068566237,
+   "2m_temperature": 0.37567580450400134,
+   "mean_sea_level_pressure": 22.527147076722983,
+   "geopotential@50hPa": 37.525679026943216,
+   "geopotential@100hPa": 28.344591883989466,
+   "geopotential@150hPa": 25.78809565057102,
+   "geopotential@200hPa": 24.575109735818753,
+   "geopotential@250hPa": 23.757920182916433,
+   "geopotential@300hPa": 22.721408162660445,
+   "geopotential@400hPa": 20.315471767076982,
+   "geopotential@500hPa": 18.399986107856975,
+   "geopotential@600hPa": 17.261468245307775,
+   "geopotential@700hPa": 16.72917727797389,
+   "geopotential@850hPa": 16.72803051808817,
+   "geopotential@925hPa": 17.069899971758524,
+   "geopotential@1000hPa": 17.93801849367027,
+   "u_component_of_wind@50hPa": 0.7918315097916477,
+   "u_component_of_wind@100hPa": 0.8811758481859286,
+   "u_component_of_wind@150hPa": 1.0092476573906972,
+   "u_component_of_wind@200hPa": 0.9877070631796173,
+   "u_component_of_wind@250hPa": 0.9648981196526727,
+   "u_component_of_wind@300hPa": 0.9310405534801125,
+   "u_component_of_wind@400hPa": 0.8248176446710068,
+   "u_component_of_wind@500hPa": 0.7151377908446633,
+   "u_component_of_wind@600hPa": 0.6501926511058042,
+   "u_component_of_wind@700hPa": 0.6161241334451119,
+   "u_component_of_wind@850hPa": 0.546484057778867,
+   "u_component_of_wind@925hPa": 0.48477157036764906,
+   "u_component_of_wind@1000hPa": 0.37438582147122207,
+   "v_component_of_wind@50hPa": 0.7829987698896905,
+   "v_component_of_wind@100hPa": 0.8734646903714536,
+   "v_component_of_wind@150hPa": 0.9926503036723519,
+   "v_component_of_wind@200hPa": 0.9783119390631714,
+   "v_component_of_wind@250hPa": 0.9700012938746958,
+   "v_component_of_wind@300hPa": 0.94880573383335,
+   "v_component_of_wind@400hPa": 0.844736776301987,
+   "v_component_of_wind@500hPa": 0.7286727355283861,
+   "v_component_of_wind@600hPa": 0.6583951365808864,
+   "v_component_of_wind@700hPa": 0.6224479176969595,
+   "v_component_of_wind@850hPa": 0.5528310341667212,
+   "v_component_of_wind@925hPa": 0.49464871068807625,
+   "v_component_of_wind@1000hPa": 0.3835704437348126,
+   "temperature@50hPa": 0.4313547563976643,
+   "temperature@100hPa": 0.3699442591607496,
+   "temperature@150hPa": 0.2733386080927947,
+   "temperature@200hPa": 0.25222703937202084,
+   "temperature@250hPa": 0.2281835001066746,
+   "temperature@300hPa": 0.21307088442811223,
+   "temperature@400hPa": 0.21133807778599675,
+   "temperature@500hPa": 0.20872594252039342,
+   "temperature@600hPa": 0.21447383309446358,
+   "temperature@700hPa": 0.22745809070153414,
+   "temperature@850hPa": 0.2906610133094191,
+   "temperature@925hPa": 0.26019644173275297,
+   "temperature@1000hPa": 0.2629606407241098,
+   "specific_humidity@50hPa": 1.1667231560927084e-08,
+   "specific_humidity@100hPa": 6.994610687157844e-08,
+   "specific_humidity@150hPa": 5.63719257931134e-07,
+   "specific_humidity@200hPa": 3.3364965975863217e-06,
+   "specific_humidity@250hPa": 1.1393014557570438e-05,
+   "specific_humidity@300hPa": 2.570076593748158e-05,
+   "specific_humidity@400hPa": 7.249248829157544e-05,
+   "specific_humidity@500hPa": 0.00013312910769833002,
+   "specific_humidity@600hPa": 0.00018980571044432064,
+   "specific_humidity@700hPa": 0.0002513049399167016,
+   "specific_humidity@850hPa": 0.00029879573375596276,
+   "specific_humidity@925hPa": 0.00024860520619172314,
+   "specific_humidity@1000hPa": 0.0001888701478821534,
+   "vertical_velocity@50hPa": 0.006673314430853533,
+   "vertical_velocity@100hPa": 0.012318396106798241,
+   "vertical_velocity@150hPa": 0.023902455215014506,
+   "vertical_velocity@200hPa": 0.03611008001788416,
+   "vertical_velocity@250hPa": 0.04702314510518774,
+   "vertical_velocity@300hPa": 0.0570287419359258,
+   "vertical_velocity@400hPa": 0.07090198438981142,
+   "vertical_velocity@500hPa": 0.07515059179271756,
+   "vertical_velocity@600hPa": 0.07668593370311778,
+   "vertical_velocity@700hPa": 0.07528835453314339,
+   "vertical_velocity@850hPa": 0.059076136366077024,
+   "vertical_velocity@925hPa": 0.03994254333725069,
+   "vertical_velocity@1000hPa": 0.016693574194295378
+  },
+  "T_s42": {
+   "10m_u_component_of_wind": 0.33940010902737394,
+   "10m_v_component_of_wind": 0.34842671422162863,
+   "2m_temperature": 0.3725633177314677,
+   "mean_sea_level_pressure": 22.753059882713526,
+   "geopotential@50hPa": 37.63918421492507,
+   "geopotential@100hPa": 28.489787815700495,
+   "geopotential@150hPa": 25.97057090631864,
+   "geopotential@200hPa": 24.762211362528095,
+   "geopotential@250hPa": 23.96462249611925,
+   "geopotential@300hPa": 22.938260509701667,
+   "geopotential@400hPa": 20.510897996107953,
+   "geopotential@500hPa": 18.57870026144092,
+   "geopotential@600hPa": 17.433767164969222,
+   "geopotential@700hPa": 16.89054377824541,
+   "geopotential@850hPa": 16.88028067408455,
+   "geopotential@925hPa": 17.226790022929347,
+   "geopotential@1000hPa": 18.105152697010233,
+   "u_component_of_wind@50hPa": 0.7931919435459,
+   "u_component_of_wind@100hPa": 0.8835644223761073,
+   "u_component_of_wind@150hPa": 1.0140142676955026,
+   "u_component_of_wind@200hPa": 0.9930046218812453,
+   "u_component_of_wind@250hPa": 0.9683738058362378,
+   "u_component_of_wind@300hPa": 0.9342232802583158,
+   "u_component_of_wind@400hPa": 0.8283004238960205,
+   "u_component_of_wind@500hPa": 0.7190508361485486,
+   "u_component_of_wind@600hPa": 0.6539712408979815,
+   "u_component_of_wind@700hPa": 0.6199473608098754,
+   "u_component_of_wind@850hPa": 0.5510865503701468,
+   "u_component_of_wind@925hPa": 0.48964424803877304,
+   "u_component_of_wind@1000hPa": 0.37754363473048774,
+   "v_component_of_wind@50hPa": 0.7841032956306185,
+   "v_component_of_wind@100hPa": 0.8758911306212562,
+   "v_component_of_wind@150hPa": 0.9973751678069722,
+   "v_component_of_wind@200hPa": 0.9826080099666795,
+   "v_component_of_wind@250hPa": 0.9735585139345034,
+   "v_component_of_wind@300hPa": 0.9521218792009629,
+   "v_component_of_wind@400hPa": 0.8486935091398758,
+   "v_component_of_wind@500hPa": 0.7328861296216919,
+   "v_component_of_wind@600hPa": 0.6624776098542687,
+   "v_component_of_wind@700hPa": 0.6261293833116399,
+   "v_component_of_wind@850hPa": 0.5574193970827526,
+   "v_component_of_wind@925hPa": 0.49908508875654684,
+   "v_component_of_wind@1000hPa": 0.38725928993405956,
+   "temperature@50hPa": 0.4318744250630146,
+   "temperature@100hPa": 0.370622372343426,
+   "temperature@150hPa": 0.2740683843162714,
+   "temperature@200hPa": 0.2532968865026463,
+   "temperature@250hPa": 0.22929420082075466,
+   "temperature@300hPa": 0.21387465067315597,
+   "temperature@400hPa": 0.2122338781452542,
+   "temperature@500hPa": 0.2097015125043065,
+   "temperature@600hPa": 0.21582573907929914,
+   "temperature@700hPa": 0.22902226477437196,
+   "temperature@850hPa": 0.29352221094999265,
+   "temperature@925hPa": 0.2631281770724035,
+   "temperature@1000hPa": 0.26705949750033664,
+   "specific_humidity@50hPa": 1.1692978886442395e-08,
+   "specific_humidity@100hPa": 7.018638279328165e-08,
+   "specific_humidity@150hPa": 5.697035815681417e-07,
+   "specific_humidity@200hPa": 3.359224179796853e-06,
+   "specific_humidity@250hPa": 1.1487194415020409e-05,
+   "specific_humidity@300hPa": 2.5922332836006528e-05,
+   "specific_humidity@400hPa": 7.291264907576996e-05,
+   "specific_humidity@500hPa": 0.0001336995358628203,
+   "specific_humidity@600hPa": 0.0001903992981417096,
+   "specific_humidity@700hPa": 0.0002522853506572554,
+   "specific_humidity@850hPa": 0.00030097838069644044,
+   "specific_humidity@925hPa": 0.0002501931104661421,
+   "specific_humidity@1000hPa": 0.00019202532287115824,
+   "vertical_velocity@50hPa": 0.006687476343956733,
+   "vertical_velocity@100hPa": 0.012345639505382882,
+   "vertical_velocity@150hPa": 0.02399883955101535,
+   "vertical_velocity@200hPa": 0.036267628263583276,
+   "vertical_velocity@250hPa": 0.04720307492450641,
+   "vertical_velocity@300hPa": 0.057247317963232645,
+   "vertical_velocity@400hPa": 0.07123343556033647,
+   "vertical_velocity@500hPa": 0.07550263991265194,
+   "vertical_velocity@600hPa": 0.07714165331989623,
+   "vertical_velocity@700hPa": 0.07575176777887523,
+   "vertical_velocity@850hPa": 0.05960944281876563,
+   "vertical_velocity@925hPa": 0.04042272236760944,
+   "vertical_velocity@1000hPa": 0.01722266893578463
+  },
+  "background": {
+   "10m_u_component_of_wind": 0.3841946042960557,
+   "10m_v_component_of_wind": 0.3921949596549091,
+   "2m_temperature": 0.42980787711049595,
+   "mean_sea_level_pressure": 26.0557783850897,
+   "geopotential@50hPa": 39.67406709527325,
+   "geopotential@100hPa": 30.304396659489267,
+   "geopotential@150hPa": 28.01363395040622,
+   "geopotential@200hPa": 26.448220250606553,
+   "geopotential@250hPa": 25.376822648430416,
+   "geopotential@300hPa": 24.32434255871282,
+   "geopotential@400hPa": 21.777319912866982,
+   "geopotential@500hPa": 19.855043753191936,
+   "geopotential@600hPa": 18.696582414053065,
+   "geopotential@700hPa": 18.236900147777103,
+   "geopotential@850hPa": 18.804868457899598,
+   "geopotential@925hPa": 19.46853110140563,
+   "geopotential@1000hPa": 20.701161243139946,
+   "u_component_of_wind@50hPa": 0.7985272194316532,
+   "u_component_of_wind@100hPa": 0.8942011405074146,
+   "u_component_of_wind@150hPa": 1.0319120179836214,
+   "u_component_of_wind@200hPa": 1.004646398626659,
+   "u_component_of_wind@250hPa": 0.9823521685584958,
+   "u_component_of_wind@300hPa": 0.9481037411752198,
+   "u_component_of_wind@400hPa": 0.84364072778865,
+   "u_component_of_wind@500hPa": 0.735248581412566,
+   "u_component_of_wind@600hPa": 0.6731218624236093,
+   "u_component_of_wind@700hPa": 0.6460917130465282,
+   "u_component_of_wind@850hPa": 0.5919518608704649,
+   "u_component_of_wind@925hPa": 0.5410477379132279,
+   "u_component_of_wind@1000hPa": 0.42585206834540257,
+   "v_component_of_wind@50hPa": 0.7889900932389331,
+   "v_component_of_wind@100hPa": 0.8838764844701891,
+   "v_component_of_wind@150hPa": 1.0128799004423585,
+   "v_component_of_wind@200hPa": 0.9941269765522704,
+   "v_component_of_wind@250hPa": 0.9864272559005379,
+   "v_component_of_wind@300hPa": 0.9635912881998189,
+   "v_component_of_wind@400hPa": 0.8618083874288246,
+   "v_component_of_wind@500hPa": 0.7449573645489143,
+   "v_component_of_wind@600hPa": 0.6769871719747935,
+   "v_component_of_wind@700hPa": 0.6456130589092051,
+   "v_component_of_wind@850hPa": 0.592333891483775,
+   "v_component_of_wind@925hPa": 0.5452092959900224,
+   "v_component_of_wind@1000hPa": 0.434162260514786,
+   "temperature@50hPa": 0.43583923587576645,
+   "temperature@100hPa": 0.3735209162895222,
+   "temperature@150hPa": 0.27675738855496307,
+   "temperature@200hPa": 0.2572189933307307,
+   "temperature@250hPa": 0.23321961307167743,
+   "temperature@300hPa": 0.21737743180256708,
+   "temperature@400hPa": 0.2163619022964084,
+   "temperature@500hPa": 0.2143564230983844,
+   "temperature@600hPa": 0.22480598546219374,
+   "temperature@700hPa": 0.2403355110288546,
+   "temperature@850hPa": 0.31135204850251724,
+   "temperature@925hPa": 0.2855324556463446,
+   "temperature@1000hPa": 0.29587873231732126,
+   "specific_humidity@50hPa": 1.1745383427174303e-08,
+   "specific_humidity@100hPa": 7.139730096982975e-08,
+   "specific_humidity@150hPa": 5.991981963921218e-07,
+   "specific_humidity@200hPa": 3.659908522491602e-06,
+   "specific_humidity@250hPa": 1.2507597613493464e-05,
+   "specific_humidity@300hPa": 2.7123182815974382e-05,
+   "specific_humidity@400hPa": 7.578025168788917e-05,
+   "specific_humidity@500hPa": 0.00013823327473387015,
+   "specific_humidity@600hPa": 0.0001968172884605793,
+   "specific_humidity@700hPa": 0.0002627878828368624,
+   "specific_humidity@850hPa": 0.0003193255085081627,
+   "specific_humidity@925hPa": 0.0002811507462358804,
+   "specific_humidity@1000hPa": 0.00022634969973510676,
+   "vertical_velocity@50hPa": 0.006787187838162547,
+   "vertical_velocity@100hPa": 0.012545382480015129,
+   "vertical_velocity@150hPa": 0.02468352857005957,
+   "vertical_velocity@200hPa": 0.03773483161253207,
+   "vertical_velocity@250hPa": 0.049458968615642904,
+   "vertical_velocity@300hPa": 0.06036080045321774,
+   "vertical_velocity@400hPa": 0.07531402168161856,
+   "vertical_velocity@500hPa": 0.08036158420079319,
+   "vertical_velocity@600hPa": 0.08198702516711513,
+   "vertical_velocity@700hPa": 0.08172131386632264,
+   "vertical_velocity@850hPa": 0.06776336879363311,
+   "vertical_velocity@925hPa": 0.051728682959355225,
+   "vertical_velocity@1000hPa": 0.03241027562485884
+  },
+  "legacy_nc30_s42": {
+   "10m_u_component_of_wind": 0.3428145009603226,
+   "10m_v_component_of_wind": 0.35202845279900113,
+   "2m_temperature": 0.374729294691015,
+   "mean_sea_level_pressure": 22.980073332555474,
+   "geopotential@50hPa": 37.82991294153849,
+   "geopotential@100hPa": 28.68961413043389,
+   "geopotential@150hPa": 26.20084514320414,
+   "geopotential@200hPa": 24.96091130204402,
+   "geopotential@250hPa": 24.136191942441783,
+   "geopotential@300hPa": 23.094027992193922,
+   "geopotential@400hPa": 20.661673424181757,
+   "geopotential@500hPa": 18.722906465916274,
+   "geopotential@600hPa": 17.575051557175165,
+   "geopotential@700hPa": 17.033366117564725,
+   "geopotential@850hPa": 17.03868542412483,
+   "geopotential@925hPa": 17.392965798643473,
+   "geopotential@1000hPa": 18.284144491255372,
+   "u_component_of_wind@50hPa": 0.7939251352312182,
+   "u_component_of_wind@100hPa": 0.8843918007405894,
+   "u_component_of_wind@150hPa": 1.0153777748439239,
+   "u_component_of_wind@200hPa": 0.9935758265186203,
+   "u_component_of_wind@250hPa": 0.9696251327473734,
+   "u_component_of_wind@300hPa": 0.9353816896634086,
+   "u_component_of_wind@400hPa": 0.8294234179852141,
+   "u_component_of_wind@500hPa": 0.7204731863715825,
+   "u_component_of_wind@600hPa": 0.6556497593416745,
+   "u_component_of_wind@700hPa": 0.6221391919483904,
+   "u_component_of_wind@850hPa": 0.5541159724476085,
+   "u_component_of_wind@925hPa": 0.49341505888601295,
+   "u_component_of_wind@1000hPa": 0.3814157796676884,
+   "v_component_of_wind@50hPa": 0.7847495189865259,
+   "v_component_of_wind@100hPa": 0.8764846282288904,
+   "v_component_of_wind@150hPa": 0.9988689048916156,
+   "v_component_of_wind@200hPa": 0.9837149426439648,
+   "v_component_of_wind@250hPa": 0.9748349620575948,
+   "v_component_of_wind@300hPa": 0.9533699140932614,
+   "v_component_of_wind@400hPa": 0.8501710778208607,
+   "v_component_of_wind@500hPa": 0.7341180862948445,
+   "v_component_of_wind@600hPa": 0.664219564213474,
+   "v_component_of_wind@700hPa": 0.6289935950931159,
+   "v_component_of_wind@850hPa": 0.5599472502315871,
+   "v_component_of_wind@925hPa": 0.5033799560420962,
+   "v_component_of_wind@1000hPa": 0.3912759153581632,
+   "temperature@50hPa": 0.4322086609338212,
+   "temperature@100hPa": 0.37070160743234704,
+   "temperature@150hPa": 0.27434951436234656,
+   "temperature@200hPa": 0.253644703704405,
+   "temperature@250hPa": 0.2297389958962934,
+   "temperature@300hPa": 0.21434166509016833,
+   "temperature@400hPa": 0.21265746387399678,
+   "temperature@500hPa": 0.21017345558546183,
+   "temperature@600hPa": 0.2164123845279405,
+   "temperature@700hPa": 0.229696370416715,
+   "temperature@850hPa": 0.29540455384406356,
+   "temperature@925hPa": 0.2647358052349794,
+   "temperature@1000hPa": 0.2687944800498567,
+   "specific_humidity@50hPa": 1.169287844817092e-08,
+   "specific_humidity@100hPa": 7.028235940212728e-08,
+   "specific_humidity@150hPa": 5.701508352373847e-07,
+   "specific_humidity@200hPa": 3.361599127805008e-06,
+   "specific_humidity@250hPa": 1.1507183737043517e-05,
+   "specific_humidity@300hPa": 2.5909488031773507e-05,
+   "specific_humidity@400hPa": 7.296176194171992e-05,
+   "specific_humidity@500hPa": 0.00013384693524467697,
+   "specific_humidity@600hPa": 0.00019074700216989163,
+   "specific_humidity@700hPa": 0.00025268949619196225,
+   "specific_humidity@850hPa": 0.0003018760758998043,
+   "specific_humidity@925hPa": 0.00025110616018221094,
+   "specific_humidity@1000hPa": 0.00019386401020863824,
+   "vertical_velocity@50hPa": 0.006687937044921017,
+   "vertical_velocity@100hPa": 0.012349527370787762,
+   "vertical_velocity@150hPa": 0.02405629845504517,
+   "vertical_velocity@200hPa": 0.03635261868413271,
+   "vertical_velocity@250hPa": 0.04738130372484147,
+   "vertical_velocity@300hPa": 0.05748756073396271,
+   "vertical_velocity@400hPa": 0.07143470758415542,
+   "vertical_velocity@500hPa": 0.07572326794677342,
+   "vertical_velocity@600hPa": 0.07737277891007374,
+   "vertical_velocity@700hPa": 0.07602731485823569,
+   "vertical_velocity@850hPa": 0.059923671356563575,
+   "vertical_velocity@925hPa": 0.040759247731797704,
+   "vertical_velocity@1000hPa": 0.01770783293955616
+  },
+  "legacy_nc30_s43": {
+   "10m_u_component_of_wind": 0.34297260706867067,
+   "10m_v_component_of_wind": 0.35234893860658484,
+   "2m_temperature": 0.37486222363087035,
+   "mean_sea_level_pressure": 22.988309693754132,
+   "geopotential@50hPa": 37.87308042925581,
+   "geopotential@100hPa": 28.730251025647508,
+   "geopotential@150hPa": 26.228606698327,
+   "geopotential@200hPa": 24.9675134390656,
+   "geopotential@250hPa": 24.138734892771254,
+   "geopotential@300hPa": 23.096630881051823,
+   "geopotential@400hPa": 20.665284641558795,
+   "geopotential@500hPa": 18.725567092825102,
+   "geopotential@600hPa": 17.58047544212868,
+   "geopotential@700hPa": 17.032884280946107,
+   "geopotential@850hPa": 17.04251103975599,
+   "geopotential@925hPa": 17.40008740423938,
+   "geopotential@1000hPa": 18.292012065907112,
+   "u_component_of_wind@50hPa": 0.7941014755876877,
+   "u_component_of_wind@100hPa": 0.8845452659303307,
+   "u_component_of_wind@150hPa": 1.0158012677151134,
+   "u_component_of_wind@200hPa": 0.9937937995325262,
+   "u_component_of_wind@250hPa": 0.9693155725297626,
+   "u_component_of_wind@300hPa": 0.9352560644123216,
+   "u_component_of_wind@400hPa": 0.8293288085219741,
+   "u_component_of_wind@500hPa": 0.720308440861996,
+   "u_component_of_wind@600hPa": 0.656043756742488,
+   "u_component_of_wind@700hPa": 0.6227007918981449,
+   "u_component_of_wind@850hPa": 0.5543067211335908,
+   "u_component_of_wind@925hPa": 0.49381546630803286,
+   "u_component_of_wind@1000hPa": 0.3815582427952103,
+   "v_component_of_wind@50hPa": 0.7845627621155477,
+   "v_component_of_wind@100hPa": 0.8765441721742037,
+   "v_component_of_wind@150hPa": 0.9985923431296858,
+   "v_component_of_wind@200hPa": 0.983445883378748,
+   "v_component_of_wind@250hPa": 0.9746266809263026,
+   "v_component_of_wind@300hPa": 0.9532251652028334,
+   "v_component_of_wind@400hPa": 0.84980786430037,
+   "v_component_of_wind@500hPa": 0.7340374719274841,
+   "v_component_of_wind@600hPa": 0.6639962184288305,
+   "v_component_of_wind@700hPa": 0.6292130829972195,
+   "v_component_of_wind@850hPa": 0.5603549916923436,
+   "v_component_of_wind@925hPa": 0.5037513688092473,
+   "v_component_of_wind@1000hPa": 0.39163518894995647,
+   "temperature@50hPa": 0.43227088703881394,
+   "temperature@100hPa": 0.3708119714276313,
+   "temperature@150hPa": 0.2743817821375945,
+   "temperature@200hPa": 0.2536442495549886,
+   "temperature@250hPa": 0.22978735821251156,
+   "temperature@300hPa": 0.21429066217796505,
+   "temperature@400hPa": 0.21271272857239965,
+   "temperature@500hPa": 0.21016715688890766,
+   "temperature@600hPa": 0.2164546239576058,
+   "temperature@700hPa": 0.22976775114943676,
+   "temperature@850hPa": 0.2952723963133283,
+   "temperature@925hPa": 0.2647412234660165,
+   "temperature@1000hPa": 0.2689622808654253,
+   "specific_humidity@50hPa": 1.1691700692770796e-08,
+   "specific_humidity@100hPa": 7.026716930279405e-08,
+   "specific_humidity@150hPa": 5.701287119892166e-07,
+   "specific_humidity@200hPa": 3.3634703114782277e-06,
+   "specific_humidity@250hPa": 1.1509137010003477e-05,
+   "specific_humidity@300hPa": 2.593746313958301e-05,
+   "specific_humidity@400hPa": 7.295911770544784e-05,
+   "specific_humidity@500hPa": 0.00013396810273616513,
+   "specific_humidity@600hPa": 0.0001908561747331027,
+   "specific_humidity@700hPa": 0.0002528425556271542,
+   "specific_humidity@850hPa": 0.0003021024840799133,
+   "specific_humidity@925hPa": 0.00025177849647332846,
+   "specific_humidity@1000hPa": 0.00019418125477127244,
+   "vertical_velocity@50hPa": 0.006688179769540347,
+   "vertical_velocity@100hPa": 0.012349287595123956,
+   "vertical_velocity@150hPa": 0.024039281061589486,
+   "vertical_velocity@200hPa": 0.03635298221620377,
+   "vertical_velocity@250hPa": 0.04735965061684549,
+   "vertical_velocity@300hPa": 0.05746085953669053,
+   "vertical_velocity@400hPa": 0.07137115082797407,
+   "vertical_velocity@500hPa": 0.0756800249423613,
+   "vertical_velocity@600hPa": 0.0773404410372302,
+   "vertical_velocity@700hPa": 0.0759819557995354,
+   "vertical_velocity@850hPa": 0.05993384147836582,
+   "vertical_velocity@925hPa": 0.04078124930977395,
+   "vertical_velocity@1000hPa": 0.017762203446839007
+  }
+ },
+ "groups": {
+  "A_s42": {
+   "10m_u_component_of_wind": {
+    "group_rmse_normalized": 0.23728783721380495,
+    "share_of_score2": 0.08806031784625593
+   },
+   "10m_v_component_of_wind": {
+    "group_rmse_normalized": 0.23510918285140397,
+    "share_of_score2": 0.08645069258846341
+   },
+   "2m_temperature": {
+    "group_rmse_normalized": 0.2718775388035685,
+    "share_of_score2": 0.1156048228050233
+   },
+   "mean_sea_level_pressure": {
+    "group_rmse_normalized": 0.2249209474511974,
+    "share_of_score2": 0.07912051424840418
+   },
+   "geopotential": {
+    "group_rmse_normalized": 0.2456914143023132,
+    "share_of_score2": 0.09440809914171618
+   },
+   "u_component_of_wind": {
+    "group_rmse_normalized": 0.25872246564737156,
+    "share_of_score2": 0.10468816216948545
+   },
+   "v_component_of_wind": {
+    "group_rmse_normalized": 0.2532809343783409,
+    "share_of_score2": 0.10033080392930421
+   },
+   "temperature": {
+    "group_rmse_normalized": 0.24858342278191534,
+    "share_of_score2": 0.09664371590006747
+   },
+   "specific_humidity": {
+    "group_rmse_normalized": 0.2696496239216171,
+    "share_of_score2": 0.11371792607086972
+   },
+   "vertical_velocity": {
+    "group_rmse_normalized": 0.2781205443900709,
+    "share_of_score2": 0.12097494530041017
+   }
+  },
+  "A_s43": {
+   "10m_u_component_of_wind": {
+    "group_rmse_normalized": 0.23722184098676882,
+    "share_of_score2": 0.08794528031048872
+   },
+   "10m_v_component_of_wind": {
+    "group_rmse_normalized": 0.23518782561805834,
+    "share_of_score2": 0.08644360445072814
+   },
+   "2m_temperature": {
+    "group_rmse_normalized": 0.27197426384425655,
+    "share_of_score2": 0.11560026066576952
+   },
+   "mean_sea_level_pressure": {
+    "group_rmse_normalized": 0.22479053202001117,
+    "share_of_score2": 0.07896947011218185
+   },
+   "geopotential": {
+    "group_rmse_normalized": 0.24597378451845572,
+    "share_of_score2": 0.09455420334554653
+   },
+   "u_component_of_wind": {
+    "group_rmse_normalized": 0.2587232551904488,
+    "share_of_score2": 0.10461022280739464
+   },
+   "v_component_of_wind": {
+    "group_rmse_normalized": 0.25338052477442685,
+    "share_of_score2": 0.1003343533659265
+   },
+   "temperature": {
+    "group_rmse_normalized": 0.2487279722587134,
+    "share_of_score2": 0.09668351968618911
+   },
+   "specific_humidity": {
+    "group_rmse_normalized": 0.2698683775928207,
+    "share_of_score2": 0.11381701456719956
+   },
+   "vertical_velocity": {
+    "group_rmse_normalized": 0.2783021590337589,
+    "share_of_score2": 0.12104207068857556
+   }
+  },
+  "P_s42": {
+   "10m_u_component_of_wind": {
+    "group_rmse_normalized": 0.23876910113887476,
+    "share_of_score2": 0.08710174997706972
+   },
+   "10m_v_component_of_wind": {
+    "group_rmse_normalized": 0.23663580233912154,
+    "share_of_score2": 0.08555226996799471
+   },
+   "2m_temperature": {
+    "group_rmse_normalized": 0.27421340281537715,
+    "share_of_score2": 0.11488094194628656
+   },
+   "mean_sea_level_pressure": {
+    "group_rmse_normalized": 0.22676190600528964,
+    "share_of_score2": 0.07856169211791798
+   },
+   "geopotential": {
+    "group_rmse_normalized": 0.2476767427410294,
+    "share_of_score2": 0.09372190049354603
+   },
+   "u_component_of_wind": {
+    "group_rmse_normalized": 0.26183535343115655,
+    "share_of_score2": 0.10474352905739666
+   },
+   "v_component_of_wind": {
+    "group_rmse_normalized": 0.2564432950622929,
+    "share_of_score2": 0.10047391584270463
+   },
+   "temperature": {
+    "group_rmse_normalized": 0.251082474309536,
+    "share_of_score2": 0.09631710735669344
+   },
+   "specific_humidity": {
+    "group_rmse_normalized": 0.27543445166608466,
+    "share_of_score2": 0.11590632989247374
+   },
+   "vertical_velocity": {
+    "group_rmse_normalized": 0.28343843431323373,
+    "share_of_score2": 0.12274056334791676
+   }
+  },
+  "S_s42": {
+   "10m_u_component_of_wind": {
+    "group_rmse_normalized": 0.23463827892854835,
+    "share_of_score2": 0.08564815453447296
+   },
+   "10m_v_component_of_wind": {
+    "group_rmse_normalized": 0.23265698204054736,
+    "share_of_score2": 0.08420782715999711
+   },
+   "2m_temperature": {
+    "group_rmse_normalized": 0.27309012721694653,
+    "share_of_score2": 0.11601984483142416
+   },
+   "mean_sea_level_pressure": {
+    "group_rmse_normalized": 0.22983320846650312,
+    "share_of_score2": 0.08217615946011887
+   },
+   "geopotential": {
+    "group_rmse_normalized": 0.2504294939683379,
+    "share_of_score2": 0.09756436733313215
+   },
+   "u_component_of_wind": {
+    "group_rmse_normalized": 0.2587881548331763,
+    "share_of_score2": 0.10418592907722117
+   },
+   "v_component_of_wind": {
+    "group_rmse_normalized": 0.2536387337272062,
+    "share_of_score2": 0.10008095328940045
+   },
+   "temperature": {
+    "group_rmse_normalized": 0.25070336836011353,
+    "share_of_score2": 0.09777788046446523
+   },
+   "specific_humidity": {
+    "group_rmse_normalized": 0.27061083968567395,
+    "share_of_score2": 0.11392280208934125
+   },
+   "vertical_velocity": {
+    "group_rmse_normalized": 0.27589587227818735,
+    "share_of_score2": 0.11841608176042671
+   }
+  },
+  "S_s43": {
+   "10m_u_component_of_wind": {
+    "group_rmse_normalized": 0.23481303618884225,
+    "share_of_score2": 0.08567308626270781
+   },
+   "10m_v_component_of_wind": {
+    "group_rmse_normalized": 0.23257288311856686,
+    "share_of_score2": 0.08404621449284815
+   },
+   "2m_temperature": {
+    "group_rmse_normalized": 0.27476703486202586,
+    "share_of_score2": 0.11730843961881313
+   },
+   "mean_sea_level_pressure": {
+    "group_rmse_normalized": 0.22965952687347396,
+    "share_of_score2": 0.08195376978584089
+   },
+   "geopotential": {
+    "group_rmse_normalized": 0.25030455329722257,
+    "share_of_score2": 0.09735034697225539
+   },
+   "u_component_of_wind": {
+    "group_rmse_normalized": 0.25877157170001974,
+    "share_of_score2": 0.10404785491372331
+   },
+   "v_component_of_wind": {
+    "group_rmse_normalized": 0.2535800309492795,
+    "share_of_score2": 0.09991486476384248
+   },
+   "temperature": {
+    "group_rmse_normalized": 0.25069104140697146,
+    "share_of_score2": 0.09765121084980538
+   },
+   "specific_humidity": {
+    "group_rmse_normalized": 0.27057676180655477,
+    "share_of_score2": 0.11375775003970992
+   },
+   "vertical_velocity": {
+    "group_rmse_normalized": 0.27592171237611546,
+    "share_of_score2": 0.11829646230045368
+   }
+  },
+  "T_s42": {
+   "10m_u_component_of_wind": {
+    "group_rmse_normalized": 0.23685452180225125,
+    "share_of_score2": 0.08620584413325907
+   },
+   "10m_v_component_of_wind": {
+    "group_rmse_normalized": 0.2348578352416512,
+    "share_of_score2": 0.0847585376875102
+   },
+   "2m_temperature": {
+    "group_rmse_normalized": 0.272490580665926,
+    "share_of_score2": 0.11409755474310979
+   },
+   "mean_sea_level_pressure": {
+    "group_rmse_normalized": 0.2319626604199343,
+    "share_of_score2": 0.082681721515716
+   },
+   "geopotential": {
+    "group_rmse_normalized": 0.2523673058528691,
+    "share_of_score2": 0.09786773360220274
+   },
+   "u_component_of_wind": {
+    "group_rmse_normalized": 0.26016249946809716,
+    "share_of_score2": 0.10400704102474112
+   },
+   "v_component_of_wind": {
+    "group_rmse_normalized": 0.2549528483273782,
+    "share_of_score2": 0.0998833465555046
+   },
+   "temperature": {
+    "group_rmse_normalized": 0.25217481895014854,
+    "share_of_score2": 0.09771849816421974
+   },
+   "specific_humidity": {
+    "group_rmse_normalized": 0.2723746153637,
+    "share_of_score2": 0.11400046117080179
+   },
+   "vertical_velocity": {
+    "group_rmse_normalized": 0.27802486341105,
+    "share_of_score2": 0.11877926140293504
+   }
+  },
+  "background": {
+   "10m_u_component_of_wind": {
+    "group_rmse_normalized": 0.26811490880283734,
+    "share_of_score2": 0.09141774919456265
+   },
+   "10m_v_component_of_wind": {
+    "group_rmse_normalized": 0.2643599226397117,
+    "share_of_score2": 0.08887504393174815
+   },
+   "2m_temperature": {
+    "group_rmse_normalized": 0.3143589087668677,
+    "share_of_score2": 0.1256724672128389
+   },
+   "mean_sea_level_pressure": {
+    "group_rmse_normalized": 0.2656331809731441,
+    "share_of_score2": 0.08973321791074444
+   },
+   "geopotential": {
+    "group_rmse_normalized": 0.27259673529773915,
+    "share_of_score2": 0.09449958401636091
+   },
+   "u_component_of_wind": {
+    "group_rmse_normalized": 0.27002702144529483,
+    "share_of_score2": 0.09272632504534785
+   },
+   "v_component_of_wind": {
+    "group_rmse_normalized": 0.2633470138035403,
+    "share_of_score2": 0.08819528995229749
+   },
+   "temperature": {
+    "group_rmse_normalized": 0.2612891020008955,
+    "share_of_score2": 0.08682228046501679
+   },
+   "specific_humidity": {
+    "group_rmse_normalized": 0.289471369610841,
+    "share_of_score2": 0.1065613780391599
+   },
+   "vertical_velocity": {
+    "group_rmse_normalized": 0.3264149215749592,
+    "share_of_score2": 0.13549666423192303
+   }
+  },
+  "legacy_nc30_s42": {
+   "10m_u_component_of_wind": {
+    "group_rmse_normalized": 0.2392372970195061,
+    "share_of_score2": 0.08693749318934965
+   },
+   "10m_v_component_of_wind": {
+    "group_rmse_normalized": 0.237285595487526,
+    "share_of_score2": 0.08552480435789356
+   },
+   "2m_temperature": {
+    "group_rmse_normalized": 0.2740747632500028,
+    "share_of_score2": 0.11410047033655307
+   },
+   "mean_sea_level_pressure": {
+    "group_rmse_normalized": 0.23427701479898874,
+    "share_of_score2": 0.08336978901790261
+   },
+   "geopotential": {
+    "group_rmse_normalized": 0.25436641535051474,
+    "share_of_score2": 0.09828084433672371
+   },
+   "u_component_of_wind": {
+    "group_rmse_normalized": 0.26092958787230386,
+    "share_of_score2": 0.10341796697530005
+   },
+   "v_component_of_wind": {
+    "group_rmse_normalized": 0.25574690144232254,
+    "share_of_score2": 0.09935050995347804
+   },
+   "temperature": {
+    "group_rmse_normalized": 0.25288254478926553,
+    "share_of_score2": 0.09713752769848084
+   },
+   "specific_humidity": {
+    "group_rmse_normalized": 0.27291966334419016,
+    "share_of_score2": 0.11314073432892147
+   },
+   "vertical_velocity": {
+    "group_rmse_normalized": 0.279591263185261,
+    "share_of_score2": 0.11873985980539728
+   }
+  },
+  "legacy_nc30_s43": {
+   "10m_u_component_of_wind": {
+    "group_rmse_normalized": 0.23934763330311581,
+    "share_of_score2": 0.08695594569391903
+   },
+   "10m_v_component_of_wind": {
+    "group_rmse_normalized": 0.2375016196898118,
+    "share_of_score2": 0.08561979016320284
+   },
+   "2m_temperature": {
+    "group_rmse_normalized": 0.2741719866809864,
+    "share_of_score2": 0.11410039967466469
+   },
+   "mean_sea_level_pressure": {
+    "group_rmse_normalized": 0.23436098276926037,
+    "share_of_score2": 0.08337035076112448
+   },
+   "geopotential": {
+    "group_rmse_normalized": 0.25448067308415717,
+    "share_of_score2": 0.0982993434688996
+   },
+   "u_component_of_wind": {
+    "group_rmse_normalized": 0.2609967195168323,
+    "share_of_score2": 0.10339775398375475
+   },
+   "v_component_of_wind": {
+    "group_rmse_normalized": 0.25576091210384166,
+    "share_of_score2": 0.09929087817119608
+   },
+   "temperature": {
+    "group_rmse_normalized": 0.25291164218890705,
+    "share_of_score2": 0.09709092768788405
+   },
+   "specific_humidity": {
+    "group_rmse_normalized": 0.2731034530735652,
+    "share_of_score2": 0.1132127631744849
+   },
+   "vertical_velocity": {
+    "group_rmse_normalized": 0.27959863608749835,
+    "share_of_score2": 0.11866184722086956
+   }
+  }
+ },
+ "strata": {
+  "pressure_levels": {
+   "50": {
+    "A_s42": 0.16833245018244894,
+    "A_s43": 0.1684241372023103,
+    "P_s42": 0.17035017681388598,
+    "S_s42": 0.16957251543139543,
+    "S_s43": 0.16962675639508298,
+    "T_s42": 0.16996153667820627,
+    "background": 0.17276431686394406
+   },
+   "100": {
+    "A_s42": 0.17797940903594361,
+    "A_s43": 0.17803932551728904,
+    "P_s42": 0.18023053225301333,
+    "S_s42": 0.1791814831936375,
+    "S_s43": 0.17909545249465822,
+    "T_s42": 0.1796312323313054,
+    "background": 0.18337533616780696
+   },
+   "150": {
+    "A_s42": 0.17356136599384497,
+    "A_s43": 0.17368151349547867,
+    "P_s42": 0.17645299410554224,
+    "S_s42": 0.17506693229285974,
+    "S_s43": 0.17498931535099216,
+    "T_s42": 0.175982498278981,
+    "background": 0.18198098291280806
+   },
+   "200": {
+    "A_s42": 0.16789503762503186,
+    "A_s43": 0.1680215930963402,
+    "P_s42": 0.17076927176927056,
+    "S_s42": 0.16933718696681613,
+    "S_s43": 0.16940704490655512,
+    "T_s42": 0.17033601991836125,
+    "background": 0.17732997774176038
+   },
+   "250": {
+    "A_s42": 0.16805057486111505,
+    "A_s43": 0.16823449417337252,
+    "P_s42": 0.17106800760818466,
+    "S_s42": 0.16941651784983852,
+    "S_s43": 0.16943074247306916,
+    "T_s42": 0.17036498910563744,
+    "background": 0.17760496283776828
+   },
+   "300": {
+    "A_s42": 0.1713990833242883,
+    "A_s43": 0.1715575866806438,
+    "P_s42": 0.1742294946551432,
+    "S_s42": 0.1725584740634173,
+    "S_s43": 0.1724832587132435,
+    "T_s42": 0.17342824477154367,
+    "background": 0.17966325260443797
+   },
+   "400": {
+    "A_s42": 0.1832168894650376,
+    "A_s43": 0.18334013163537033,
+    "P_s42": 0.18609511845652424,
+    "S_s42": 0.18419532947554282,
+    "S_s43": 0.1841526192333894,
+    "T_s42": 0.18516159662674544,
+    "background": 0.19182391008934802
+   },
+   "500": {
+    "A_s42": 0.18648124316721143,
+    "A_s43": 0.18661105484238732,
+    "P_s42": 0.18942759204120024,
+    "S_s42": 0.18738663625786953,
+    "S_s43": 0.18731504725558246,
+    "T_s42": 0.18837388439039163,
+    "background": 0.19555377394985238
+   },
+   "600": {
+    "A_s42": 0.18544964787849458,
+    "A_s43": 0.1855627021918437,
+    "P_s42": 0.18837913394406722,
+    "S_s42": 0.186182365593723,
+    "S_s43": 0.1861089454281465,
+    "T_s42": 0.1872407190127028,
+    "background": 0.1953626173652152
+   },
+   "700": {
+    "A_s42": 0.18284202197413593,
+    "A_s43": 0.18293164357833175,
+    "P_s42": 0.18558137898239363,
+    "S_s42": 0.18328512744217373,
+    "S_s43": 0.1832307975988231,
+    "T_s42": 0.18438837954654563,
+    "background": 0.19430534180372108
+   },
+   "850": {
+    "A_s42": 0.1754154541972761,
+    "A_s43": 0.1754840014503762,
+    "P_s42": 0.17759458215464305,
+    "S_s42": 0.17510795237389673,
+    "S_s43": 0.1750779694710388,
+    "T_s42": 0.17659163580580087,
+    "background": 0.1916751624057837
+   },
+   "925": {
+    "A_s42": 0.17265855325946436,
+    "A_s43": 0.17266598828114454,
+    "P_s42": 0.1744144113347798,
+    "S_s42": 0.17180704398526014,
+    "S_s43": 0.17186213710549766,
+    "T_s42": 0.1735143218235754,
+    "background": 0.19793734466859308
+   },
+   "1000": {
+    "A_s42": 0.1749773075009056,
+    "A_s43": 0.17507174654188656,
+    "P_s42": 0.1763144676317296,
+    "S_s42": 0.1734289742571858,
+    "S_s43": 0.17344958073588018,
+    "T_s42": 0.17633213070252127,
+    "background": 0.2375937561311819
+   }
+  },
+  "phase": {
+   "00Z": {
+    "A_s42": 0.9129249166101077,
+    "A_s43": 0.9129443869276634,
+    "P_s42": 0.9188118346945161,
+    "S_s42": 0.9156562822219306,
+    "S_s43": 0.9161823460375306,
+    "T_s42": 0.9186339445200865,
+    "background": 0.9808836712164842
+   },
+   "06Z": {
+    "A_s42": 0.6597089146127377,
+    "A_s43": 0.6603305555971241,
+    "P_s42": 0.6746422897419475,
+    "S_s42": 0.6600976711788934,
+    "S_s43": 0.6600334694382419,
+    "T_s42": 0.6671432824382039,
+    "background": 0.7651924347415527
+   },
+   "12Z": {
+    "A_s42": 0.9149677797767777,
+    "A_s43": 0.9151240608192364,
+    "P_s42": 0.9205226365577587,
+    "S_s42": 0.9197364513337718,
+    "S_s43": 0.9197897298448968,
+    "T_s42": 0.9230167458290356,
+    "background": 0.986869601866129
+   },
+   "18Z": {
+    "A_s42": 0.67214200253122,
+    "A_s43": 0.6727212373948455,
+    "P_s42": 0.6865854150245195,
+    "S_s42": 0.6716787162435128,
+    "S_s43": 0.6732440161848173,
+    "T_s42": 0.6798134852923521,
+    "background": 0.789812414951339
+   }
+  },
+  "strata": {
+   "land": {
+    "A_s42": 0.9040802015487313,
+    "A_s43": 0.9043791303241464,
+    "P_s42": 0.9127679323111193,
+    "S_s42": 0.9095699983654294,
+    "S_s43": 0.9109993093551384,
+    "T_s42": 0.9142296443175271,
+    "background": 1.0485769089242325
+   },
+   "ocean": {
+    "A_s42": 0.7534873016817917,
+    "A_s43": 0.7537898342532126,
+    "P_s42": 0.7632910666445969,
+    "S_s42": 0.7539994656137137,
+    "S_s43": 0.7540213867241168,
+    "T_s42": 0.7591196680990154,
+    "background": 0.8125569171414716
+   },
+   "high_terrain": {
+    "A_s42": 0.966453773554489,
+    "A_s43": 0.9662138577426559,
+    "P_s42": 0.9754205122408696,
+    "S_s42": 0.9868633091454599,
+    "S_s43": 0.9853749382939305,
+    "T_s42": 0.993616604291052,
+    "background": 1.3004636466286281
+   },
+   "low_terrain": {
+    "A_s42": 0.7914383044018435,
+    "A_s43": 0.7917680197535164,
+    "P_s42": 0.8008785036929196,
+    "S_s42": 0.7925728549773526,
+    "S_s43": 0.793162064464005,
+    "T_s42": 0.7974305792422622,
+    "background": 0.863914281224864
+   }
+  }
+ },
+ "curves": {
+  "T_s42": [
+   {
+    "epoch": 0,
+    "score": 0.886759197942642,
+    "t2m": 0.42980787711049595
+   },
+   {
+    "epoch": 1,
+    "score": 0.8389867599129577,
+    "t2m": 0.39112054997865525,
+    "train_loss_mean": 0.7185455798817268,
+    "clip_fraction": 0.9947536496350365,
+    "epoch_wall_seconds": 46.5184006690979
+   },
+   {
+    "epoch": 2,
+    "score": 0.8320654088582629,
+    "t2m": 0.3861420248305681,
+    "train_loss_mean": 0.694739144574171,
+    "clip_fraction": 0.9803832116788321,
+    "epoch_wall_seconds": 46.81889462471008
+   },
+   {
+    "epoch": 3,
+    "score": 0.8281333319099556,
+    "t2m": 0.3852974478747518,
+    "train_loss_mean": 0.6858657162881245,
+    "clip_fraction": 0.9776459854014599,
+    "epoch_wall_seconds": 46.538259506225586
+   },
+   {
+    "epoch": 4,
+    "score": 0.8256721182584605,
+    "t2m": 0.3841648490595629,
+    "train_loss_mean": 0.6810093130780398,
+    "clip_fraction": 0.9726277372262774,
+    "epoch_wall_seconds": 45.94188976287842
+   },
+   {
+    "epoch": 5,
+    "score": 0.8269303966016988,
+    "t2m": 0.38564741653393664,
+    "train_loss_mean": 0.6773473524427327,
+    "clip_fraction": 0.9760492700729927,
+    "epoch_wall_seconds": 45.53529477119446
+   },
+   {
+    "epoch": 6,
+    "score": 0.8227177130884517,
+    "t2m": 0.38082648053933654,
+    "train_loss_mean": 0.6747544219880535,
+    "clip_fraction": 0.9614507299270073,
+    "epoch_wall_seconds": 46.66325497627258
+   },
+   {
+    "epoch": 7,
+    "score": 0.8214520285701372,
+    "t2m": 0.3806622990005142,
+    "train_loss_mean": 0.6724211285774507,
+    "clip_fraction": 0.9621350364963503,
+    "epoch_wall_seconds": 46.65927457809448
+   },
+   {
+    "epoch": 8,
+    "score": 0.8223155768000129,
+    "t2m": 0.38053809503415525,
+    "train_loss_mean": 0.670336545710146,
+    "clip_fraction": 0.9598540145985401,
+    "epoch_wall_seconds": 46.74384379386902
+   },
+   {
+    "epoch": 9,
+    "score": 0.8214324215465163,
+    "t2m": 0.38075187393892673,
+    "train_loss_mean": 0.6683649607478593,
+    "clip_fraction": 0.957344890510949,
+    "epoch_wall_seconds": 46.56117367744446
+   },
+   {
+    "epoch": 10,
+    "score": 0.8197302789966824,
+    "t2m": 0.3787354636864221,
+    "train_loss_mean": 0.6667029101224821,
+    "clip_fraction": 0.948905109489051,
+    "epoch_wall_seconds": 45.284438133239746
+   },
+   {
+    "epoch": 11,
+    "score": 0.8181901791148648,
+    "t2m": 0.37772750495521273,
+    "train_loss_mean": 0.664945862106435,
+    "clip_fraction": 0.9416058394160584,
+    "epoch_wall_seconds": 47.19728183746338
+   },
+   {
+    "epoch": 12,
+    "score": 0.8171681411147461,
+    "t2m": 0.3774825691734293,
+    "train_loss_mean": 0.6632736575769356,
+    "clip_fraction": 0.9352189781021898,
+    "epoch_wall_seconds": 45.87013840675354
+   },
+   {
+    "epoch": 13,
+    "score": 0.8157438617266245,
+    "t2m": 0.3766816254437505,
+    "train_loss_mean": 0.6616836073230544,
+    "clip_fraction": 0.9304288321167883,
+    "epoch_wall_seconds": 47.02536368370056
+   },
+   {
+    "epoch": 14,
+    "score": 0.8158743640311142,
+    "t2m": 0.3779947261252657,
+    "train_loss_mean": 0.6600192172357636,
+    "clip_fraction": 0.9201642335766423,
+    "epoch_wall_seconds": 46.019062995910645
+   },
+   {
+    "epoch": 15,
+    "score": 0.8146952055831105,
+    "t2m": 0.3765666518488916,
+    "train_loss_mean": 0.6584388400312432,
+    "clip_fraction": 0.9078467153284672,
+    "epoch_wall_seconds": 46.78179883956909
+   },
+   {
+    "epoch": 16,
+    "score": 0.8134289358152026,
+    "t2m": 0.37559161305619615,
+    "train_loss_mean": 0.65686878500112,
+    "clip_fraction": 0.8898266423357665,
+    "epoch_wall_seconds": 46.778674840927124
+   },
+   {
+    "epoch": 17,
+    "score": 0.812761430175397,
+    "t2m": 0.37525885973344775,
+    "train_loss_mean": 0.6553295472582435,
+    "clip_fraction": 0.8861770072992701,
+    "epoch_wall_seconds": 46.49627637863159
+   },
+   {
+    "epoch": 18,
+    "score": 0.8119885151496404,
+    "t2m": 0.37511180162751623,
+    "train_loss_mean": 0.6537337717634156,
+    "clip_fraction": 0.8624543795620438,
+    "epoch_wall_seconds": 46.674665451049805
+   },
+   {
+    "epoch": 19,
+    "score": 0.8112605128615579,
+    "t2m": 0.3747579566486054,
+    "train_loss_mean": 0.6522879077896585,
+    "clip_fraction": 0.8531021897810219,
+    "epoch_wall_seconds": 47.567561864852905
+   },
+   {
+    "epoch": 20,
+    "score": 0.8110447360458248,
+    "t2m": 0.37406753155421707,
+    "train_loss_mean": 0.6509441075860148,
+    "clip_fraction": 0.8401003649635036,
+    "epoch_wall_seconds": 46.95814490318298
+   },
+   {
+    "epoch": 21,
+    "score": 0.809698278566539,
+    "t2m": 0.3741134297648399,
+    "train_loss_mean": 0.6494808712647888,
+    "clip_fraction": 0.8236770072992701,
+    "epoch_wall_seconds": 45.912431716918945
+   },
+   {
+    "epoch": 22,
+    "score": 0.8099926617361243,
+    "t2m": 0.37347727601699054,
+    "train_loss_mean": 0.6481267021370739,
+    "clip_fraction": 0.8150091240875912,
+    "epoch_wall_seconds": 45.389732837677
+   },
+   {
+    "epoch": 23,
+    "score": 0.8087186555796408,
+    "t2m": 0.3733585181090967,
+    "train_loss_mean": 0.6469212885347814,
+    "clip_fraction": 0.7992700729927007,
+    "epoch_wall_seconds": 47.062020778656006
+   },
+   {
+    "epoch": 24,
+    "score": 0.8083960506556283,
+    "t2m": 0.37326535881533746,
+    "train_loss_mean": 0.6457832121990458,
+    "clip_fraction": 0.7853558394160584,
+    "epoch_wall_seconds": 46.36671471595764
+   },
+   {
+    "epoch": 25,
+    "score": 0.8077282160760211,
+    "t2m": 0.37316327380488284,
+    "train_loss_mean": 0.6446784423446678,
+    "clip_fraction": 0.7858120437956204,
+    "epoch_wall_seconds": 45.9670135974884
+   },
+   {
+    "epoch": 26,
+    "score": 0.8076411781527856,
+    "t2m": 0.3731255332727312,
+    "train_loss_mean": 0.643759782507635,
+    "clip_fraction": 0.7773722627737226,
+    "epoch_wall_seconds": 46.292389154434204
+   },
+   {
+    "epoch": 27,
+    "score": 0.806873893680922,
+    "t2m": 0.37242233658550306,
+    "train_loss_mean": 0.6429487238740073,
+    "clip_fraction": 0.7741788321167883,
+    "epoch_wall_seconds": 46.781089305877686
+   },
+   {
+    "epoch": 28,
+    "score": 0.8069370309852388,
+    "t2m": 0.3727967992359935,
+    "train_loss_mean": 0.6422954690336746,
+    "clip_fraction": 0.7826186131386861,
+    "epoch_wall_seconds": 46.08032250404358
+   },
+   {
+    "epoch": 29,
+    "score": 0.8070336492424376,
+    "t2m": 0.3727676705632819,
+    "train_loss_mean": 0.6418140981767844,
+    "clip_fraction": 0.7755474452554745,
+    "epoch_wall_seconds": 46.05506110191345
+   },
+   {
+    "epoch": 30,
+    "score": 0.8067023570055303,
+    "t2m": 0.3725633177314677,
+    "train_loss_mean": 0.6415044553713859,
+    "clip_fraction": 0.7896897810218978,
+    "epoch_wall_seconds": 46.2810537815094
+   }
+  ],
+  "S_s42": [
+   {
+    "epoch": 0,
+    "score": 0.886759197942642,
+    "t2m": 0.42980787711049595
+   },
+   {
+    "epoch": 1,
+    "score": 0.8367349106215323,
+    "t2m": 0.39168119506630833,
+    "train_loss_mean": 0.7146327481163244,
+    "clip_fraction": 0.9986313868613139,
+    "epoch_wall_seconds": 111.92182230949402
+   },
+   {
+    "epoch": 2,
+    "score": 0.8270943914818647,
+    "t2m": 0.3841380969264292,
+    "train_loss_mean": 0.6880422997879829,
+    "clip_fraction": 0.9913321167883211,
+    "epoch_wall_seconds": 113.60541033744812
+   },
+   {
+    "epoch": 3,
+    "score": 0.8228668120670988,
+    "t2m": 0.3815605404300245,
+    "train_loss_mean": 0.6767789280776234,
+    "clip_fraction": 0.989963503649635,
+    "epoch_wall_seconds": 110.6440761089325
+   },
+   {
+    "epoch": 4,
+    "score": 0.8193363944235296,
+    "t2m": 0.38137386184684247,
+    "train_loss_mean": 0.6709413272158725,
+    "clip_fraction": 0.9888229927007299,
+    "epoch_wall_seconds": 113.20516538619995
+   },
+   {
+    "epoch": 5,
+    "score": 0.8216418356601333,
+    "t2m": 0.38231365100537307,
+    "train_loss_mean": 0.666687498691689,
+    "clip_fraction": 0.9860857664233577,
+    "epoch_wall_seconds": 110.59290528297424
+   },
+   {
+    "epoch": 6,
+    "score": 0.8172433062165723,
+    "t2m": 0.37748871972586284,
+    "train_loss_mean": 0.6634344527919362,
+    "clip_fraction": 0.979470802919708,
+    "epoch_wall_seconds": 110.53658032417297
+   },
+   {
+    "epoch": 7,
+    "score": 0.8156058210224971,
+    "t2m": 0.3771383728687801,
+    "train_loss_mean": 0.6604245588536898,
+    "clip_fraction": 0.9808394160583942,
+    "epoch_wall_seconds": 110.30941390991211
+   },
+   {
+    "epoch": 8,
+    "score": 0.8155136601407339,
+    "t2m": 0.3763437898758672,
+    "train_loss_mean": 0.6578925071610477,
+    "clip_fraction": 0.9778740875912408,
+    "epoch_wall_seconds": 111.06184077262878
+   },
+   {
+    "epoch": 9,
+    "score": 0.814505012832814,
+    "t2m": 0.3772080381736252,
+    "train_loss_mean": 0.6550596454418707,
+    "clip_fraction": 0.96875,
+    "epoch_wall_seconds": 111.0343132019043
+   },
+   {
+    "epoch": 10,
+    "score": 0.8124297995198245,
+    "t2m": 0.3752946518864485,
+    "train_loss_mean": 0.6528308799177626,
+    "clip_fraction": 0.9657846715328468,
+    "epoch_wall_seconds": 110.88234210014343
+   },
+   {
+    "epoch": 11,
+    "score": 0.8119093831877843,
+    "t2m": 0.3750255584265068,
+    "train_loss_mean": 0.650323872318505,
+    "clip_fraction": 0.9607664233576643,
+    "epoch_wall_seconds": 111.49178886413574
+   },
+   {
+    "epoch": 12,
+    "score": 0.8100628713289444,
+    "t2m": 0.3735896322745259,
+    "train_loss_mean": 0.6479616350881809,
+    "clip_fraction": 0.9500456204379562,
+    "epoch_wall_seconds": 110.51170206069946
+   },
+   {
+    "epoch": 13,
+    "score": 0.8089135962756925,
+    "t2m": 0.37322719839767793,
+    "train_loss_mean": 0.645590358128241,
+    "clip_fraction": 0.9450273722627737,
+    "epoch_wall_seconds": 111.33143758773804
+   },
+   {
+    "epoch": 14,
+    "score": 0.8080371113687821,
+    "t2m": 0.3745279008012533,
+    "train_loss_mean": 0.643059946161552,
+    "clip_fraction": 0.9322536496350365,
+    "epoch_wall_seconds": 111.20980143547058
+   },
+   {
+    "epoch": 15,
+    "score": 0.8069462587125715,
+    "t2m": 0.3725725905660286,
+    "train_loss_mean": 0.6406459742613191,
+    "clip_fraction": 0.9158302919708029,
+    "epoch_wall_seconds": 110.81797504425049
+   },
+   {
+    "epoch": 16,
+    "score": 0.8056793337037117,
+    "t2m": 0.3723475724677887,
+    "train_loss_mean": 0.6381370700270372,
+    "clip_fraction": 0.8950729927007299,
+    "epoch_wall_seconds": 111.42303538322449
+   },
+   {
+    "epoch": 17,
+    "score": 0.804835710102671,
+    "t2m": 0.3715151889692439,
+    "train_loss_mean": 0.6355344212280899,
+    "clip_fraction": 0.886405109489051,
+    "epoch_wall_seconds": 111.75069832801819
+   },
+   {
+    "epoch": 18,
+    "score": 0.8043386599111141,
+    "t2m": 0.3721126756889956,
+    "train_loss_mean": 0.6328851656689152,
+    "clip_fraction": 0.8483120437956204,
+    "epoch_wall_seconds": 111.01922130584717
+   },
+   {
+    "epoch": 19,
+    "score": 0.8034514660225665,
+    "t2m": 0.37223491099803063,
+    "train_loss_mean": 0.6302844332667054,
+    "clip_fraction": 0.8350821167883211,
+    "epoch_wall_seconds": 110.56930732727051
+   },
+   {
+    "epoch": 20,
+    "score": 0.8037480216053664,
+    "t2m": 0.37202355998909775,
+    "train_loss_mean": 0.6276589870235346,
+    "clip_fraction": 0.8182025547445255,
+    "epoch_wall_seconds": 111.22495579719543
+   },
+   {
+    "epoch": 21,
+    "score": 0.8024146439025545,
+    "t2m": 0.3729133348293354,
+    "train_loss_mean": 0.6249058737970181,
+    "clip_fraction": 0.7935675182481752,
+    "epoch_wall_seconds": 111.04626774787903
+   },
+   {
+    "epoch": 22,
+    "score": 0.8030953762971502,
+    "t2m": 0.3731515956447302,
+    "train_loss_mean": 0.6221311437237981,
+    "clip_fraction": 0.7709854014598541,
+    "epoch_wall_seconds": 110.18856835365295
+   },
+   {
+    "epoch": 23,
+    "score": 0.8017516449055246,
+    "t2m": 0.3733830490103867,
+    "train_loss_mean": 0.6194920342850642,
+    "clip_fraction": 0.7547901459854015,
+    "epoch_wall_seconds": 110.60144305229187
+   },
+   {
+    "epoch": 24,
+    "score": 0.8022247858271955,
+    "t2m": 0.3741327031315753,
+    "train_loss_mean": 0.6169117445221347,
+    "clip_fraction": 0.7267335766423357,
+    "epoch_wall_seconds": 113.09158062934875
+   },
+   {
+    "epoch": 25,
+    "score": 0.8019258629289431,
+    "t2m": 0.37549615309132817,
+    "train_loss_mean": 0.6144085573440377,
+    "clip_fraction": 0.7281021897810219,
+    "epoch_wall_seconds": 112.5730369091034
+   },
+   {
+    "epoch": 26,
+    "score": 0.8023654520530789,
+    "t2m": 0.37707488692961516,
+    "train_loss_mean": 0.6121986925425212,
+    "clip_fraction": 0.7162408759124088,
+    "epoch_wall_seconds": 116.17974472045898
+   },
+   {
+    "epoch": 27,
+    "score": 0.8020020115533127,
+    "t2m": 0.376870658467815,
+    "train_loss_mean": 0.6102377841602603,
+    "clip_fraction": 0.7048357664233577,
+    "epoch_wall_seconds": 110.66206073760986
+   },
+   {
+    "epoch": 28,
+    "score": 0.8023903722192847,
+    "t2m": 0.37817310392436204,
+    "train_loss_mean": 0.6086238124849697,
+    "clip_fraction": 0.7103102189781022,
+    "epoch_wall_seconds": 110.92818117141724
+   },
+   {
+    "epoch": 29,
+    "score": 0.8031207306647987,
+    "t2m": 0.38001621247264805,
+    "train_loss_mean": 0.6073748496204724,
+    "clip_fraction": 0.7023266423357665,
+    "epoch_wall_seconds": 111.63496112823486
+   },
+   {
+    "epoch": 30,
+    "score": 0.8028657118439804,
+    "t2m": 0.3796311325276135,
+    "train_loss_mean": 0.6065298215125816,
+    "clip_fraction": 0.7135036496350365,
+    "epoch_wall_seconds": 111.12146520614624
+   }
+  ],
+  "S_s43": [
+   {
+    "epoch": 0,
+    "score": 0.886759197942642,
+    "t2m": 0.42980787711049595
+   },
+   {
+    "epoch": 1,
+    "score": 0.8364831483148245,
+    "t2m": 0.3895196431007458,
+    "train_loss_mean": 0.7143663780315079,
+    "clip_fraction": 0.9990875912408759,
+    "epoch_wall_seconds": 108.83790707588196
+   },
+   {
+    "epoch": 2,
+    "score": 0.8265565375950311,
+    "t2m": 0.3833867737607602,
+    "train_loss_mean": 0.6874083698842756,
+    "clip_fraction": 0.9942974452554745,
+    "epoch_wall_seconds": 110.67216849327087
+   },
+   {
+    "epoch": 3,
+    "score": 0.8218414537796653,
+    "t2m": 0.38210502987936634,
+    "train_loss_mean": 0.6768290415528591,
+    "clip_fraction": 0.9883667883211679,
+    "epoch_wall_seconds": 110.8105263710022
+   },
+   {
+    "epoch": 4,
+    "score": 0.8223667128898874,
+    "t2m": 0.3831389562311462,
+    "train_loss_mean": 0.670855951916943,
+    "clip_fraction": 0.9890510948905109,
+    "epoch_wall_seconds": 110.79113698005676
+   },
+   {
+    "epoch": 5,
+    "score": 0.8190514861029753,
+    "t2m": 0.37809987171317977,
+    "train_loss_mean": 0.6667928478687349,
+    "clip_fraction": 0.9799270072992701,
+    "epoch_wall_seconds": 111.21281862258911
+   },
+   {
+    "epoch": 6,
+    "score": 0.8165966214320431,
+    "t2m": 0.37774150816526453,
+    "train_loss_mean": 0.6633958102537006,
+    "clip_fraction": 0.978786496350365,
+    "epoch_wall_seconds": 111.33577871322632
+   },
+   {
+    "epoch": 7,
+    "score": 0.8163035759159457,
+    "t2m": 0.3773882097259673,
+    "train_loss_mean": 0.6604455589609098,
+    "clip_fraction": 0.9778740875912408,
+    "epoch_wall_seconds": 109.7288715839386
+   },
+   {
+    "epoch": 8,
+    "score": 0.8161101361171401,
+    "t2m": 0.3775383265698671,
+    "train_loss_mean": 0.6575974537889018,
+    "clip_fraction": 0.9708029197080292,
+    "epoch_wall_seconds": 110.3018229007721
+   },
+   {
+    "epoch": 9,
+    "score": 0.8142600641753593,
+    "t2m": 0.3755014974235238,
+    "train_loss_mean": 0.6552366099870988,
+    "clip_fraction": 0.9726277372262774,
+    "epoch_wall_seconds": 112.17616963386536
+   },
+   {
+    "epoch": 10,
+    "score": 0.8120444796515881,
+    "t2m": 0.37533420525501476,
+    "train_loss_mean": 0.6527530241105026,
+    "clip_fraction": 0.9623631386861314,
+    "epoch_wall_seconds": 110.82739973068237
+   },
+   {
+    "epoch": 11,
+    "score": 0.8107299182714938,
+    "t2m": 0.373708787552272,
+    "train_loss_mean": 0.6503242953564891,
+    "clip_fraction": 0.9557481751824818,
+    "epoch_wall_seconds": 109.99469590187073
+   },
+   {
+    "epoch": 12,
+    "score": 0.8097561731681459,
+    "t2m": 0.3736053343631285,
+    "train_loss_mean": 0.6479602735421627,
+    "clip_fraction": 0.9500456204379562,
+    "epoch_wall_seconds": 114.67933201789856
+   },
+   {
+    "epoch": 13,
+    "score": 0.8090434885323321,
+    "t2m": 0.3746934438930701,
+    "train_loss_mean": 0.6454520803760656,
+    "clip_fraction": 0.9370437956204379,
+    "epoch_wall_seconds": 110.05232119560242
+   },
+   {
+    "epoch": 14,
+    "score": 0.8081551259814607,
+    "t2m": 0.373305043108199,
+    "train_loss_mean": 0.6430195496234037,
+    "clip_fraction": 0.9231295620437956,
+    "epoch_wall_seconds": 109.9537672996521
+   },
+   {
+    "epoch": 15,
+    "score": 0.8069001308104427,
+    "t2m": 0.3729501298415603,
+    "train_loss_mean": 0.6405253619173147,
+    "clip_fraction": 0.906021897810219,
+    "epoch_wall_seconds": 112.32528138160706
+   },
+   {
+    "epoch": 16,
+    "score": 0.8058367111188888,
+    "t2m": 0.37216055883652377,
+    "train_loss_mean": 0.6379934935456645,
+    "clip_fraction": 0.8984945255474452,
+    "epoch_wall_seconds": 111.09678840637207
+   },
+   {
+    "epoch": 17,
+    "score": 0.8053512223786403,
+    "t2m": 0.37258423867279583,
+    "train_loss_mean": 0.6353313796915603,
+    "clip_fraction": 0.8688412408759124,
+    "epoch_wall_seconds": 109.9696683883667
+   },
+   {
+    "epoch": 18,
+    "score": 0.8043484295969158,
+    "t2m": 0.37251416708910967,
+    "train_loss_mean": 0.6327282988473121,
+    "clip_fraction": 0.8567518248175182,
+    "epoch_wall_seconds": 110.99071550369263
+   },
+   {
+    "epoch": 19,
+    "score": 0.804471462395232,
+    "t2m": 0.3722974787638362,
+    "train_loss_mean": 0.6301278480852064,
+    "clip_fraction": 0.8359945255474452,
+    "epoch_wall_seconds": 109.63424968719482
+   },
+   {
+    "epoch": 20,
+    "score": 0.8030358131065289,
+    "t2m": 0.3730216852708217,
+    "train_loss_mean": 0.6273629454365612,
+    "clip_fraction": 0.8145529197080292,
+    "epoch_wall_seconds": 111.09984350204468
+   },
+   {
+    "epoch": 21,
+    "score": 0.8035461726434305,
+    "t2m": 0.37359574414298846,
+    "train_loss_mean": 0.6245415133498881,
+    "clip_fraction": 0.7874087591240876,
+    "epoch_wall_seconds": 110.85879874229431
+   },
+   {
+    "epoch": 22,
+    "score": 0.8023270167681117,
+    "t2m": 0.3735409254461846,
+    "train_loss_mean": 0.6218109242074246,
+    "clip_fraction": 0.7716697080291971,
+    "epoch_wall_seconds": 113.08539772033691
+   },
+   {
+    "epoch": 23,
+    "score": 0.8027196515975689,
+    "t2m": 0.3743336539625231,
+    "train_loss_mean": 0.6190861674623876,
+    "clip_fraction": 0.7447536496350365,
+    "epoch_wall_seconds": 111.5086669921875
+   },
+   {
+    "epoch": 24,
+    "score": 0.8022320307159155,
+    "t2m": 0.37567580450400134,
+    "train_loss_mean": 0.6164144583821406,
+    "clip_fraction": 0.7388229927007299,
+    "epoch_wall_seconds": 110.41206455230713
+   },
+   {
+    "epoch": 25,
+    "score": 0.8025332550171409,
+    "t2m": 0.37639269539771947,
+    "train_loss_mean": 0.6139365430567821,
+    "clip_fraction": 0.7219434306569343,
+    "epoch_wall_seconds": 111.31087517738342
+   },
+   {
+    "epoch": 26,
+    "score": 0.8022608733800894,
+    "t2m": 0.37666450209568203,
+    "train_loss_mean": 0.6116776097103627,
+    "clip_fraction": 0.7091697080291971,
+    "epoch_wall_seconds": 110.39575433731079
+   },
+   {
+    "epoch": 27,
+    "score": 0.8027131733755393,
+    "t2m": 0.37906388353515486,
+    "train_loss_mean": 0.6097219265847854,
+    "clip_fraction": 0.7052919708029197,
+    "epoch_wall_seconds": 112.41924571990967
+   },
+   {
+    "epoch": 28,
+    "score": 0.803097971098562,
+    "t2m": 0.3797536671137503,
+    "train_loss_mean": 0.6081041425711264,
+    "clip_fraction": 0.6945711678832117,
+    "epoch_wall_seconds": 111.62697911262512
+   },
+   {
+    "epoch": 29,
+    "score": 0.8028933935727315,
+    "t2m": 0.3796883545520664,
+    "train_loss_mean": 0.6068711490268364,
+    "clip_fraction": 0.7043795620437956,
+    "epoch_wall_seconds": 112.61509704589844
+   },
+   {
+    "epoch": 30,
+    "score": 0.8035461074287578,
+    "t2m": 0.38114620303886787,
+    "train_loss_mean": 0.6060141524653474,
+    "clip_fraction": 0.7057481751824818,
+    "epoch_wall_seconds": 113.92706608772278
+   }
+  ],
+  "A_s42": [
+   {
+    "epoch": 0,
+    "score": 0.886759197942642,
+    "t2m": 0.42980787711049595
+   },
+   {
+    "epoch": 1,
+    "score": 0.830321652485383,
+    "t2m": 0.3874284831620307,
+    "train_loss_mean": 0.7187704437745422,
+    "clip_fraction": 0.49224452554744524,
+    "epoch_wall_seconds": 518.1032166481018
+   },
+   {
+    "epoch": 2,
+    "score": 0.818873273920331,
+    "t2m": 0.3811862766311703,
+    "train_loss_mean": 0.6755191115254577,
+    "clip_fraction": 0.364735401459854,
+    "epoch_wall_seconds": 520.7242193222046
+   },
+   {
+    "epoch": 3,
+    "score": 0.8117934716090112,
+    "t2m": 0.37699365635889376,
+    "train_loss_mean": 0.6592156409972558,
+    "clip_fraction": 0.34420620437956206,
+    "epoch_wall_seconds": 520.338098526001
+   },
+   {
+    "epoch": 4,
+    "score": 0.8081647004936707,
+    "t2m": 0.37636837476496826,
+    "train_loss_mean": 0.6498517440360067,
+    "clip_fraction": 0.3270985401459854,
+    "epoch_wall_seconds": 519.8384215831757
+   },
+   {
+    "epoch": 5,
+    "score": 0.8068677981634717,
+    "t2m": 0.3761149726066644,
+    "train_loss_mean": 0.6432869146394469,
+    "clip_fraction": 0.3152372262773723,
+    "epoch_wall_seconds": 520.8060357570648
+   },
+   {
+    "epoch": 6,
+    "score": 0.8039335599811336,
+    "t2m": 0.37340091296271466,
+    "train_loss_mean": 0.6381983530578496,
+    "clip_fraction": 0.2976733576642336,
+    "epoch_wall_seconds": 523.8929491043091
+   },
+   {
+    "epoch": 7,
+    "score": 0.802845362363814,
+    "t2m": 0.3745820033971163,
+    "train_loss_mean": 0.6337969626102896,
+    "clip_fraction": 0.28718065693430656,
+    "epoch_wall_seconds": 521.5874345302582
+   },
+   {
+    "epoch": 8,
+    "score": 0.8011958420558188,
+    "t2m": 0.37219032306743094,
+    "train_loss_mean": 0.6300305735020741,
+    "clip_fraction": 0.2887773722627737,
+    "epoch_wall_seconds": 519.5363867282867
+   },
+   {
+    "epoch": 9,
+    "score": 0.8018782250270863,
+    "t2m": 0.374230682818714,
+    "train_loss_mean": 0.6264669911419279,
+    "clip_fraction": 0.2744069343065693,
+    "epoch_wall_seconds": 519.0039446353912
+   },
+   {
+    "epoch": 10,
+    "score": 0.8005386993977985,
+    "t2m": 0.3718308813029153,
+    "train_loss_mean": 0.6231863824310746,
+    "clip_fraction": 0.2552463503649635,
+    "epoch_wall_seconds": 520.2645921707153
+   },
+   {
+    "epoch": 11,
+    "score": 0.7996231401390617,
+    "t2m": 0.37172513495982834,
+    "train_loss_mean": 0.6199135134458869,
+    "clip_fraction": 0.260720802919708,
+    "epoch_wall_seconds": 520.0282652378082
+   },
+   {
+    "epoch": 12,
+    "score": 0.8001902272567635,
+    "t2m": 0.37390118504989134,
+    "train_loss_mean": 0.6167478921150205,
+    "clip_fraction": 0.23768248175182483,
+    "epoch_wall_seconds": 520.2708139419556
+   },
+   {
+    "epoch": 13,
+    "score": 0.8000177752073889,
+    "t2m": 0.372938980277435,
+    "train_loss_mean": 0.6134313062907462,
+    "clip_fraction": 0.23699817518248176,
+    "epoch_wall_seconds": 520.9846665859222
+   },
+   {
+    "epoch": 14,
+    "score": 0.8007281568745971,
+    "t2m": 0.37575610964962775,
+    "train_loss_mean": 0.609960428894545,
+    "clip_fraction": 0.229242700729927,
+    "epoch_wall_seconds": 521.4582719802856
+   },
+   {
+    "epoch": 15,
+    "score": 0.8004155473829182,
+    "t2m": 0.3745950942905877,
+    "train_loss_mean": 0.6065204316056776,
+    "clip_fraction": 0.1959397810218978,
+    "epoch_wall_seconds": 520.6389832496643
+   },
+   {
+    "epoch": 16,
+    "score": 0.8012406758208453,
+    "t2m": 0.37582792849364405,
+    "train_loss_mean": 0.602920739265689,
+    "clip_fraction": 0.177007299270073,
+    "epoch_wall_seconds": 520.3092157840729
+   },
+   {
+    "epoch": 17,
+    "score": 0.8019214994513328,
+    "t2m": 0.3776390362169487,
+    "train_loss_mean": 0.5993137918684605,
+    "clip_fraction": 0.1635492700729927,
+    "epoch_wall_seconds": 520.4814658164978
+   },
+   {
+    "epoch": 18,
+    "score": 0.8036320247332507,
+    "t2m": 0.38057419172167745,
+    "train_loss_mean": 0.5956165764385658,
+    "clip_fraction": 0.14279197080291972,
+    "epoch_wall_seconds": 522.1799342632294
+   },
+   {
+    "epoch": 19,
+    "score": 0.8028150600732414,
+    "t2m": 0.37996403014177454,
+    "train_loss_mean": 0.5920078973047924,
+    "clip_fraction": 0.12066605839416059,
+    "epoch_wall_seconds": 521.6896629333496
+   },
+   {
+    "epoch": 20,
+    "score": 0.8052576510856867,
+    "t2m": 0.38297174644589793,
+    "train_loss_mean": 0.5885252264348695,
+    "clip_fraction": 0.09420620437956205,
+    "epoch_wall_seconds": 520.9953014850616
+   },
+   {
+    "epoch": 21,
+    "score": 0.8056732813791722,
+    "t2m": 0.3838877996858853,
+    "train_loss_mean": 0.585094149244854,
+    "clip_fraction": 0.07778284671532847,
+    "epoch_wall_seconds": 521.458545923233
+   },
+   {
+    "epoch": 22,
+    "score": 0.8066699673883697,
+    "t2m": 0.3871560398274664,
+    "train_loss_mean": 0.5819068836442528,
+    "clip_fraction": 0.06934306569343066,
+    "epoch_wall_seconds": 521.918571472168
+   },
+   {
+    "epoch": 23,
+    "score": 0.8070217279552906,
+    "t2m": 0.3867903434876364,
+    "train_loss_mean": 0.5789531885449143,
+    "clip_fraction": 0.04493613138686131,
+    "epoch_wall_seconds": 519.9716143608093
+   },
+   {
+    "epoch": 24,
+    "score": 0.8079245851190908,
+    "t2m": 0.38736126445877356,
+    "train_loss_mean": 0.5762687988008244,
+    "clip_fraction": 0.038777372262773724,
+    "epoch_wall_seconds": 520.1931204795837
+   },
+   {
+    "epoch": 25,
+    "score": 0.8092987526008419,
+    "t2m": 0.3905226024335931,
+    "train_loss_mean": 0.5738637017793138,
+    "clip_fraction": 0.030337591240875914,
+    "epoch_wall_seconds": 520.1791965961456
+   },
+   {
+    "epoch": 26,
+    "score": 0.8110473083734112,
+    "t2m": 0.3934968754398911,
+    "train_loss_mean": 0.5717935194091422,
+    "clip_fraction": 0.019616788321167884,
+    "epoch_wall_seconds": 520.2762720584869
+   },
+   {
+    "epoch": 27,
+    "score": 0.8112837629901435,
+    "t2m": 0.3932534677801708,
+    "train_loss_mean": 0.5700351443535981,
+    "clip_fraction": 0.015967153284671534,
+    "epoch_wall_seconds": 520.2813351154327
+   },
+   {
+    "epoch": 28,
+    "score": 0.8119442158314993,
+    "t2m": 0.3941438127436335,
+    "train_loss_mean": 0.5686515090701572,
+    "clip_fraction": 0.013686131386861315,
+    "epoch_wall_seconds": 519.6005556583405
+   },
+   {
+    "epoch": 29,
+    "score": 0.8121595194694958,
+    "t2m": 0.39485270320415905,
+    "train_loss_mean": 0.5675730101329132,
+    "clip_fraction": 0.00958029197080292,
+    "epoch_wall_seconds": 518.8362390995026
+   },
+   {
+    "epoch": 30,
+    "score": 0.81291937858002,
+    "t2m": 0.3961776595970043,
+    "train_loss_mean": 0.5668097926358128,
+    "clip_fraction": 0.01072080291970803,
+    "epoch_wall_seconds": 517.348771572113
+   }
+  ],
+  "A_s43": [
+   {
+    "epoch": 0,
+    "score": 0.886759197942642,
+    "t2m": 0.42980787711049595
+   },
+   {
+    "epoch": 1,
+    "score": 0.8311377075857441,
+    "t2m": 0.38834457036709863,
+    "train_loss_mean": 0.7193199873079349,
+    "clip_fraction": 0.48996350364963503,
+    "epoch_wall_seconds": 518.2280564308167
+   },
+   {
+    "epoch": 2,
+    "score": 0.8184467436163576,
+    "t2m": 0.3802890183285613,
+    "train_loss_mean": 0.6760788468005013,
+    "clip_fraction": 0.3715784671532847,
+    "epoch_wall_seconds": 520.788361787796
+   },
+   {
+    "epoch": 3,
+    "score": 0.8123326484910409,
+    "t2m": 0.3780688948077233,
+    "train_loss_mean": 0.6600044077928484,
+    "clip_fraction": 0.3572080291970803,
+    "epoch_wall_seconds": 518.9515461921692
+   },
+   {
+    "epoch": 4,
+    "score": 0.8094897960790595,
+    "t2m": 0.37712457996602133,
+    "train_loss_mean": 0.6505353781292691,
+    "clip_fraction": 0.3380474452554745,
+    "epoch_wall_seconds": 519.5758273601532
+   },
+   {
+    "epoch": 5,
+    "score": 0.8060346482200155,
+    "t2m": 0.3741042191050754,
+    "train_loss_mean": 0.6441146535459008,
+    "clip_fraction": 0.3216240875912409,
+    "epoch_wall_seconds": 519.3549628257751
+   },
+   {
+    "epoch": 6,
+    "score": 0.8044555334001472,
+    "t2m": 0.3747996044466531,
+    "train_loss_mean": 0.6388392099349277,
+    "clip_fraction": 0.3056569343065693,
+    "epoch_wall_seconds": 518.7895755767822
+   },
+   {
+    "epoch": 7,
+    "score": 0.8029001318781551,
+    "t2m": 0.37326579396220655,
+    "train_loss_mean": 0.6345433881574304,
+    "clip_fraction": 0.3001824817518248,
+    "epoch_wall_seconds": 517.6192755699158
+   },
+   {
+    "epoch": 8,
+    "score": 0.8028310551783056,
+    "t2m": 0.3750018067771744,
+    "train_loss_mean": 0.6306537741618435,
+    "clip_fraction": 0.29242700729927007,
+    "epoch_wall_seconds": 519.4058825969696
+   },
+   {
+    "epoch": 9,
+    "score": 0.8015484943466835,
+    "t2m": 0.37246595385375814,
+    "train_loss_mean": 0.627254174322053,
+    "clip_fraction": 0.2801094890510949,
+    "epoch_wall_seconds": 520.2135784626007
+   },
+   {
+    "epoch": 10,
+    "score": 0.7999234035534707,
+    "t2m": 0.3718573824745071,
+    "train_loss_mean": 0.6239659309482378,
+    "clip_fraction": 0.27235401459854014,
+    "epoch_wall_seconds": 519.168121099472
+   },
+   {
+    "epoch": 11,
+    "score": 0.8007753303268416,
+    "t2m": 0.3736340975784045,
+    "train_loss_mean": 0.6208151494268409,
+    "clip_fraction": 0.2563868613138686,
+    "epoch_wall_seconds": 521.4400560855865
+   },
+   {
+    "epoch": 12,
+    "score": 0.8002187694477775,
+    "t2m": 0.37211251518340577,
+    "train_loss_mean": 0.6176292096760913,
+    "clip_fraction": 0.2568430656934307,
+    "epoch_wall_seconds": 520.8905920982361
+   },
+   {
+    "epoch": 13,
+    "score": 0.7999481254007355,
+    "t2m": 0.3739081166649945,
+    "train_loss_mean": 0.614342531304888,
+    "clip_fraction": 0.2511405109489051,
+    "epoch_wall_seconds": 520.694938659668
+   },
+   {
+    "epoch": 14,
+    "score": 0.8001616402575682,
+    "t2m": 0.3740624523906779,
+    "train_loss_mean": 0.6110110174198329,
+    "clip_fraction": 0.21852189781021897,
+    "epoch_wall_seconds": 521.5175619125366
+   },
+   {
+    "epoch": 15,
+    "score": 0.8003775975328584,
+    "t2m": 0.374483577689379,
+    "train_loss_mean": 0.6075463148486548,
+    "clip_fraction": 0.21373175182481752,
+    "epoch_wall_seconds": 520.7489264011383
+   },
+   {
+    "epoch": 16,
+    "score": 0.801471248758704,
+    "t2m": 0.376002573065857,
+    "train_loss_mean": 0.6040052824864423,
+    "clip_fraction": 0.19343065693430658,
+    "epoch_wall_seconds": 521.1815359592438
+   },
+   {
+    "epoch": 17,
+    "score": 0.8023443833063789,
+    "t2m": 0.37823790498010634,
+    "train_loss_mean": 0.6003208627829152,
+    "clip_fraction": 0.17198905109489052,
+    "epoch_wall_seconds": 520.7011382579803
+   },
+   {
+    "epoch": 18,
+    "score": 0.8022237889982744,
+    "t2m": 0.3794587696293506,
+    "train_loss_mean": 0.596632784008164,
+    "clip_fraction": 0.1468978102189781,
+    "epoch_wall_seconds": 520.675131559372
+   },
+   {
+    "epoch": 19,
+    "score": 0.8052384794269192,
+    "t2m": 0.38197699396219964,
+    "train_loss_mean": 0.5930556597555205,
+    "clip_fraction": 0.14028284671532848,
+    "epoch_wall_seconds": 521.4774851799011
+   },
+   {
+    "epoch": 20,
+    "score": 0.8040966116845771,
+    "t2m": 0.38067112615881976,
+    "train_loss_mean": 0.5894867887883617,
+    "clip_fraction": 0.1051551094890511,
+    "epoch_wall_seconds": 518.9715437889099
+   },
+   {
+    "epoch": 21,
+    "score": 0.8052487184579382,
+    "t2m": 0.38382250446217353,
+    "train_loss_mean": 0.586069351517643,
+    "clip_fraction": 0.08895985401459854,
+    "epoch_wall_seconds": 518.61177277565
+   },
+   {
+    "epoch": 22,
+    "score": 0.805135726629294,
+    "t2m": 0.38362537089714677,
+    "train_loss_mean": 0.5828372756508688,
+    "clip_fraction": 0.0718521897810219,
+    "epoch_wall_seconds": 518.631117105484
+   },
+   {
+    "epoch": 23,
+    "score": 0.8070943232615501,
+    "t2m": 0.38590298030301057,
+    "train_loss_mean": 0.5798686646999125,
+    "clip_fraction": 0.058166058394160586,
+    "epoch_wall_seconds": 518.7636730670929
+   },
+   {
+    "epoch": 24,
+    "score": 0.8082477447628169,
+    "t2m": 0.38812426412624684,
+    "train_loss_mean": 0.5771131650170814,
+    "clip_fraction": 0.04356751824817518,
+    "epoch_wall_seconds": 517.4175443649292
+   },
+   {
+    "epoch": 25,
+    "score": 0.809884960841281,
+    "t2m": 0.3904536376443902,
+    "train_loss_mean": 0.5746890307968333,
+    "clip_fraction": 0.02874087591240876,
+    "epoch_wall_seconds": 520.8625359535217
+   },
+   {
+    "epoch": 26,
+    "score": 0.8103875923102496,
+    "t2m": 0.3901972725488345,
+    "train_loss_mean": 0.5725840067314188,
+    "clip_fraction": 0.025547445255474453,
+    "epoch_wall_seconds": 518.3269293308258
+   },
+   {
+    "epoch": 27,
+    "score": 0.8106716301231217,
+    "t2m": 0.3911625992624661,
+    "train_loss_mean": 0.5708428153727394,
+    "clip_fraction": 0.018704379562043797,
+    "epoch_wall_seconds": 521.349063873291
+   },
+   {
+    "epoch": 28,
+    "score": 0.811405083102867,
+    "t2m": 0.3929905112555464,
+    "train_loss_mean": 0.569416698415077,
+    "clip_fraction": 0.01322992700729927,
+    "epoch_wall_seconds": 520.7773942947388
+   },
+   {
+    "epoch": 29,
+    "score": 0.8120810928736996,
+    "t2m": 0.39402360046015594,
+    "train_loss_mean": 0.5683331420563542,
+    "clip_fraction": 0.014598540145985401,
+    "epoch_wall_seconds": 519.2408382892609
+   },
+   {
+    "epoch": 30,
+    "score": 0.8128230103863916,
+    "t2m": 0.39403778494421965,
+    "train_loss_mean": 0.5675463227378409,
+    "clip_fraction": 0.011633211678832116,
+    "epoch_wall_seconds": 519.1082944869995
+   }
+  ],
+  "P_s42": [
+   {
+    "epoch": 0,
+    "score": 0.886759197942642,
+    "t2m": 0.42980787711049595
+   },
+   {
+    "epoch": 1,
+    "score": 0.8364188163277578,
+    "t2m": 0.3881387643918231,
+    "train_loss_mean": 0.7260494035920196,
+    "clip_fraction": 0.5228102189781022,
+    "epoch_wall_seconds": 195.9190969467163
+   },
+   {
+    "epoch": 2,
+    "score": 0.8282555943069484,
+    "t2m": 0.38325111243517895,
+    "train_loss_mean": 0.6900651740848366,
+    "clip_fraction": 0.4051094890510949,
+    "epoch_wall_seconds": 199.3245885372162
+   },
+   {
+    "epoch": 3,
+    "score": 0.8222803877061303,
+    "t2m": 0.37953346928770487,
+    "train_loss_mean": 0.6763964570161417,
+    "clip_fraction": 0.39324817518248173,
+    "epoch_wall_seconds": 197.69869136810303
+   },
+   {
+    "epoch": 4,
+    "score": 0.8183938279184804,
+    "t2m": 0.3779639694806094,
+    "train_loss_mean": 0.6675726050225488,
+    "clip_fraction": 0.3813868613138686,
+    "epoch_wall_seconds": 197.3700041770935
+   },
+   {
+    "epoch": 5,
+    "score": 0.816281332479863,
+    "t2m": 0.3772662900040855,
+    "train_loss_mean": 0.6612183941786525,
+    "clip_fraction": 0.37636861313868614,
+    "epoch_wall_seconds": 197.91957068443298
+   },
+   {
+    "epoch": 6,
+    "score": 0.8139245035624506,
+    "t2m": 0.37470996903887677,
+    "train_loss_mean": 0.6562656255126217,
+    "clip_fraction": 0.3613138686131387,
+    "epoch_wall_seconds": 196.04096698760986
+   },
+   {
+    "epoch": 7,
+    "score": 0.8129318866543378,
+    "t2m": 0.3758516855925065,
+    "train_loss_mean": 0.6520774286566642,
+    "clip_fraction": 0.34534671532846717,
+    "epoch_wall_seconds": 195.76004099845886
+   },
+   {
+    "epoch": 8,
+    "score": 0.8116249406342466,
+    "t2m": 0.3740191421008452,
+    "train_loss_mean": 0.6485268850640876,
+    "clip_fraction": 0.3362226277372263,
+    "epoch_wall_seconds": 195.1758406162262
+   },
+   {
+    "epoch": 9,
+    "score": 0.8116457194115598,
+    "t2m": 0.3751593732163129,
+    "train_loss_mean": 0.6452209248486227,
+    "clip_fraction": 0.3239051094890511,
+    "epoch_wall_seconds": 198.55489325523376
+   },
+   {
+    "epoch": 10,
+    "score": 0.8103787442973818,
+    "t2m": 0.3735624122876487,
+    "train_loss_mean": 0.6422617010717845,
+    "clip_fraction": 0.30999087591240876,
+    "epoch_wall_seconds": 197.04038834571838
+   },
+   {
+    "epoch": 11,
+    "score": 0.8093909613003296,
+    "t2m": 0.37309414837210103,
+    "train_loss_mean": 0.6392997569356956,
+    "clip_fraction": 0.31227189781021897,
+    "epoch_wall_seconds": 194.88161253929138
+   },
+   {
+    "epoch": 12,
+    "score": 0.8099601652764759,
+    "t2m": 0.37455774484248056,
+    "train_loss_mean": 0.6364219875081721,
+    "clip_fraction": 0.29311131386861317,
+    "epoch_wall_seconds": 196.0115191936493
+   },
+   {
+    "epoch": 13,
+    "score": 0.8092299654330888,
+    "t2m": 0.373800262759292,
+    "train_loss_mean": 0.6334970451510735,
+    "clip_fraction": 0.26733576642335766,
+    "epoch_wall_seconds": 196.62313985824585
+   },
+   {
+    "epoch": 14,
+    "score": 0.8090301080958915,
+    "t2m": 0.37491884992745106,
+    "train_loss_mean": 0.6304472872756258,
+    "clip_fraction": 0.2645985401459854,
+    "epoch_wall_seconds": 195.86667013168335
+   },
+   {
+    "epoch": 15,
+    "score": 0.809143437130211,
+    "t2m": 0.3744802049410645,
+    "train_loss_mean": 0.6273724603786195,
+    "clip_fraction": 0.2303832116788321,
+    "epoch_wall_seconds": 199.14146852493286
+   },
+   {
+    "epoch": 16,
+    "score": 0.8094760730927332,
+    "t2m": 0.37519189187872753,
+    "train_loss_mean": 0.6241426018481381,
+    "clip_fraction": 0.20802919708029197,
+    "epoch_wall_seconds": 197.89205765724182
+   },
+   {
+    "epoch": 17,
+    "score": 0.8104256522830622,
+    "t2m": 0.3770054394547879,
+    "train_loss_mean": 0.6208765974241125,
+    "clip_fraction": 0.20027372262773724,
+    "epoch_wall_seconds": 194.42533922195435
+   },
+   {
+    "epoch": 18,
+    "score": 0.8112748744261316,
+    "t2m": 0.3782737686427564,
+    "train_loss_mean": 0.6175465343900732,
+    "clip_fraction": 0.17677919708029197,
+    "epoch_wall_seconds": 194.0174593925476
+   },
+   {
+    "epoch": 19,
+    "score": 0.8113193930461138,
+    "t2m": 0.3798501460421126,
+    "train_loss_mean": 0.6142609787860165,
+    "clip_fraction": 0.1334397810218978,
+    "epoch_wall_seconds": 198.1376404762268
+   },
+   {
+    "epoch": 20,
+    "score": 0.8128678473998385,
+    "t2m": 0.38083107894280077,
+    "train_loss_mean": 0.61105100269409,
+    "clip_fraction": 0.13047445255474452,
+    "epoch_wall_seconds": 197.72730374336243
+   },
+   {
+    "epoch": 21,
+    "score": 0.8125951020308035,
+    "t2m": 0.38108618071122535,
+    "train_loss_mean": 0.6079469924031274,
+    "clip_fraction": 0.10218978102189781,
+    "epoch_wall_seconds": 196.36842799186707
+   },
+   {
+    "epoch": 22,
+    "score": 0.8140009219914854,
+    "t2m": 0.38338059863943486,
+    "train_loss_mean": 0.6050232204397882,
+    "clip_fraction": 0.08918795620437957,
+    "epoch_wall_seconds": 198.82672238349915
+   },
+   {
+    "epoch": 23,
+    "score": 0.813934832577482,
+    "t2m": 0.3840495920430449,
+    "train_loss_mean": 0.6022890839304258,
+    "clip_fraction": 0.06067518248175183,
+    "epoch_wall_seconds": 199.41209959983826
+   },
+   {
+    "epoch": 24,
+    "score": 0.815424937266857,
+    "t2m": 0.3854286261352334,
+    "train_loss_mean": 0.5998481371011721,
+    "clip_fraction": 0.044023722627737225,
+    "epoch_wall_seconds": 197.82034420967102
+   },
+   {
+    "epoch": 25,
+    "score": 0.8164817315434892,
+    "t2m": 0.38750274413153785,
+    "train_loss_mean": 0.5976365134935745,
+    "clip_fraction": 0.03375912408759124,
+    "epoch_wall_seconds": 199.90074110031128
+   },
+   {
+    "epoch": 26,
+    "score": 0.8176775698473707,
+    "t2m": 0.38947153459376593,
+    "train_loss_mean": 0.5957449665632997,
+    "clip_fraction": 0.022582116788321168,
+    "epoch_wall_seconds": 199.23163223266602
+   },
+   {
+    "epoch": 27,
+    "score": 0.8174642739386305,
+    "t2m": 0.389054144006198,
+    "train_loss_mean": 0.5941505108205397,
+    "clip_fraction": 0.01437043795620438,
+    "epoch_wall_seconds": 198.17570090293884
+   },
+   {
+    "epoch": 28,
+    "score": 0.8180957487975065,
+    "t2m": 0.3899333245848814,
+    "train_loss_mean": 0.5928771263260367,
+    "clip_fraction": 0.012089416058394161,
+    "epoch_wall_seconds": 199.5604271888733
+   },
+   {
+    "epoch": 29,
+    "score": 0.8185257026605955,
+    "t2m": 0.3904306803175118,
+    "train_loss_mean": 0.5918936940984134,
+    "clip_fraction": 0.009352189781021899,
+    "epoch_wall_seconds": 196.6191110610962
+   },
+   {
+    "epoch": 30,
+    "score": 0.8192719389107723,
+    "t2m": 0.39204477358014983,
+    "train_loss_mean": 0.5911891782574736,
+    "clip_fraction": 0.006614963503649635,
+    "epoch_wall_seconds": 199.41133737564087
+   }
+  ]
+ },
+ "pressure_levels": null
+}

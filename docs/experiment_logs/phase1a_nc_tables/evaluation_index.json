@@ -1,0 +1,15 @@
+{
+  "evaluated": [
+    "background",
+    "legacy_nc30_s42",
+    "legacy_nc30_s43",
+    "T_s42",
+    "S_s42",
+    "S_s43",
+    "A_s42",
+    "A_s43",
+    "P_s42"
+  ],
+  "legacy_anchor_ok": true,
+  "generated": "2026-12-20T03:18:17"
+}

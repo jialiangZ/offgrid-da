@@ -1,0 +1,548 @@
+{
+ "L": "A",
+ "H": "S",
+ "r_percent": 0.27663198799005845,
+ "tolerance_percent": 0.1,
+ "same_direction_both_seeds": true,
+ "ci95_7day": [
+  0.2329630469316224,
+  0.3229943457970248
+ ],
+ "ci_lower_above_zero": true,
+ "status": "recommend",
+ "recommended": "A",
+ "reason": "r ≥ 0.10 %, both seeds favour L, 7-day circular-block 95 % lower bound > 0",
+ "review_flags": {
+  "trend": [],
+  "groups": [
+   "group 10m_u_component_of_wind: A worse than S by 1.08% (2-seed mean)",
+   "group 10m_v_component_of_wind: A worse than S by 1.09% (2-seed mean)"
+  ]
+ },
+ "needs_manual_review": true,
+ "frozen": false,
+ "decision": "candidate: A (both seeds kept); manual review required before any freeze",
+ "trend_detail": {
+  "42": {
+   "best_epoch": 11,
+   "best_at_last_epoch": false,
+   "rel_change_e27_e30": -0.0020160832306665203,
+   "train_val_gap_sqrt_loss_minus_score_e30": -0.06005166600641465,
+   "last_epoch_score": 0.81291937858002,
+   "last_epoch_train_loss_mean": 0.5668097926358128
+  },
+  "43": {
+   "best_epoch": 10,
+   "best_at_last_epoch": false,
+   "rel_change_e27_e30": -0.0026538245367524987,
+   "train_val_gap_sqrt_loss_minus_score_e30": -0.059466306866843066,
+   "last_epoch_score": 0.8128230103863916,
+   "last_epoch_train_loss_mean": 0.5675463227378409
+  }
+ },
+ "group_detail": {
+  "10m_u_component_of_wind": {
+   "recommended": 0.23725483910028689,
+   "other": 0.2347256575586953,
+   "relative_degradation": 0.010775053600432034
+  },
+  "10m_v_component_of_wind": {
+   "recommended": 0.23514850423473116,
+   "other": 0.23261493257955712,
+   "relative_degradation": 0.010891698254614527
+  },
+  "2m_temperature": {
+   "recommended": 0.27192590132391253,
+   "other": 0.2739285810394862,
+   "relative_degradation": -0.007310955680396787
+  },
+  "mean_sea_level_pressure": {
+   "recommended": 0.2248557397356043,
+   "other": 0.22974636766998854,
+   "relative_degradation": -0.021287074019856644
+  },
+  "geopotential": {
+   "recommended": 0.24583259941038446,
+   "other": 0.25036702363278024,
+   "relative_degradation": -0.018111108070871722
+  },
+  "u_component_of_wind": {
+   "recommended": 0.2587228604189102,
+   "other": 0.258779863266598,
+   "relative_degradation": -0.00022027543785009283
+  },
+  "v_component_of_wind": {
+   "recommended": 0.2533307295763839,
+   "other": 0.2536093823382428,
+   "relative_degradation": -0.0010987478431979149
+  },
+  "temperature": {
+   "recommended": 0.24865569752031436,
+   "other": 0.2506972048835425,
+   "relative_degradation": -0.008143319205240114
+  },
+  "specific_humidity": {
+   "recommended": 0.2697590007572189,
+   "other": 0.2705938007461144,
+   "relative_degradation": -0.0030850669401651103
+  },
+  "vertical_velocity": {
+   "recommended": 0.2782113517119149,
+   "other": 0.2759087923271514,
+   "relative_degradation": 0.008345364297174477
+  }
+ },
+ "finalists": [
+  "A",
+  "S"
+ ],
+ "finalist_scores": {
+  "A": {
+   "42": 0.7996231401390617,
+   "43": 0.7999234035534707
+  },
+  "S": {
+   "42": 0.8017516449055246,
+   "43": 0.8022320307159155
+  }
+ },
+ "bootstrap": {
+  "3": {
+   "L": "A",
+   "H": "S",
+   "block_days": 3,
+   "n_boot": 5000,
+   "r_point": 0.27663198799005845,
+   "r_per_seed": {
+    "42": 0.2654818084861921,
+    "43": 0.2877754906376168
+   },
+   "mean_score": {
+    "A": 0.7997732718462662,
+    "S": 0.80199183781072
+   },
+   "score": {
+    "A": {
+     "42": 0.7996231401390617,
+     "43": 0.7999234035534707
+    },
+    "S": {
+     "42": 0.8017516449055246,
+     "43": 0.8022320307159155
+    }
+   },
+   "ci95": [
+    0.24369838295041907,
+    0.30899955860443123
+   ],
+   "fraction_r_le_0": 0.0,
+   "ci95_mean_of_per_seed_r": [
+    0.24369484983537948,
+    0.3089961995568691
+   ],
+   "ci95_per_seed": {
+    "42": [
+     0.2305496287894707,
+     0.2990961641669425
+    ],
+    "43": [
+     0.25440483332204394,
+     0.319783916176864
+    ]
+   },
+   "definition": "per resample: scores recomputed from the resampled per-cycle SSE (cos-lat denominator resampled identically), averaged over the two seeds, then r = 100 (H − L) / H on the seed-averaged scores; per-seed r intervals reported separately"
+  },
+  "7": {
+   "L": "A",
+   "H": "S",
+   "block_days": 7,
+   "n_boot": 5000,
+   "r_point": 0.27663198799005845,
+   "r_per_seed": {
+    "42": 0.2654818084861921,
+    "43": 0.2877754906376168
+   },
+   "mean_score": {
+    "A": 0.7997732718462662,
+    "S": 0.80199183781072
+   },
+   "score": {
+    "A": {
+     "42": 0.7996231401390617,
+     "43": 0.7999234035534707
+    },
+    "S": {
+     "42": 0.8017516449055246,
+     "43": 0.8022320307159155
+    }
+   },
+   "ci95": [
+    0.2329630469316224,
+    0.3229943457970248
+   ],
+   "fraction_r_le_0": 0.0,
+   "ci95_mean_of_per_seed_r": [
+    0.232959423776224,
+    0.32299218384064343
+   ],
+   "ci95_per_seed": {
+    "42": [
+     0.21989171465713814,
+     0.3144386469675033
+    ],
+    "43": [
+     0.24436578877421433,
+     0.33346227596069916
+    ]
+   },
+   "definition": "per resample: scores recomputed from the resampled per-cycle SSE (cos-lat denominator resampled identically), averaged over the two seeds, then r = 100 (H − L) / H on the seed-averaged scores; per-seed r intervals reported separately"
+  },
+  "14": {
+   "L": "A",
+   "H": "S",
+   "block_days": 14,
+   "n_boot": 5000,
+   "r_point": 0.27663198799005845,
+   "r_per_seed": {
+    "42": 0.2654818084861921,
+    "43": 0.2877754906376168
+   },
+   "mean_score": {
+    "A": 0.7997732718462662,
+    "S": 0.80199183781072
+   },
+   "score": {
+    "A": {
+     "42": 0.7996231401390617,
+     "43": 0.7999234035534707
+    },
+    "S": {
+     "42": 0.8017516449055246,
+     "43": 0.8022320307159155
+    }
+   },
+   "ci95": [
+    0.21687410247398842,
+    0.3398270214472395
+   ],
+   "fraction_r_le_0": 0.0,
+   "ci95_mean_of_per_seed_r": [
+    0.21687063845217572,
+    0.33982482778447964
+   ],
+   "ci95_per_seed": {
+    "42": [
+     0.20297680030591325,
+     0.3296179668485278
+    ],
+    "43": [
+     0.22967349710796392,
+     0.35133209452834335
+    ]
+   },
+   "definition": "per resample: scores recomputed from the resampled per-cycle SSE (cos-lat denominator resampled identically), averaged over the two seeds, then r = 100 (H − L) / H on the seed-averaged scores; per-seed r intervals reported separately"
+  }
+ },
+ "costs_by_arm": {
+  "A": {
+   "latency_p50_ms": 29.43887226865627,
+   "peak_memory_MiB": 611.01220703125,
+   "parameters": 4209880,
+   "arm": "A"
+  },
+  "S": {
+   "latency_p50_ms": 8.365661255083978,
+   "peak_memory_MiB": 114.818359375,
+   "parameters": 4155154,
+   "arm": "S"
+  }
+ },
+ "costs_per_seed": {
+  "A_s42": {
+   "latency_p50_ms": 29.431195463985205,
+   "latency_p95_ms": 29.480490053538233,
+   "latency_mean_ms": 29.425533665926196,
+   "n": 200,
+   "warmup": 20,
+   "peak_memory_MiB_infer": 611.01220703125,
+   "parameters": 4209880,
+   "batch": 1,
+   "io": "resident input, no loader",
+   "device": {
+    "physical_index": 2,
+    "uuid": "58af6913-0511-7f0b-1223-acf1f3b49c98",
+    "name": "NVIDIA RTX PRO 6000 Blackwell Workstation Edition",
+    "memory_used_MiB_at_start": 573,
+    "memory_total_MiB": 97887,
+    "utilization_percent_at_start": 0,
+    "torch_cuda_version": "13.0",
+    "total_memory_GiB": 94.97
+   },
+   "ckpt_sha256": "304862e8ca726289f4866408ef5faa9eff4bd86b8e3984e17adafa65a3207284"
+  },
+  "A_s43": {
+   "latency_p50_ms": 29.446549073327333,
+   "latency_p95_ms": 29.48391124373302,
+   "latency_mean_ms": 29.44072552025318,
+   "n": 200,
+   "warmup": 20,
+   "peak_memory_MiB_infer": 611.01220703125,
+   "parameters": 4209880,
+   "batch": 1,
+   "io": "resident input, no loader",
+   "device": {
+    "physical_index": 2,
+    "uuid": "58af6913-0511-7f0b-1223-acf1f3b49c98",
+    "name": "NVIDIA RTX PRO 6000 Blackwell Workstation Edition",
+    "memory_used_MiB_at_start": 573,
+    "memory_total_MiB": 97887,
+    "utilization_percent_at_start": 0,
+    "torch_cuda_version": "13.0",
+    "total_memory_GiB": 94.97
+   },
+   "ckpt_sha256": "dbb27231c864d5591a25348a872fbd3681c61aa218e656843683e967c186d8b5"
+  },
+  "S_s42": {
+   "latency_p50_ms": 8.371534990146756,
+   "latency_p95_ms": 8.531625650357455,
+   "latency_mean_ms": 8.40149778407067,
+   "n": 200,
+   "warmup": 20,
+   "peak_memory_MiB_infer": 114.615234375,
+   "parameters": 4155154,
+   "batch": 1,
+   "io": "resident input, no loader",
+   "device": {
+    "physical_index": 2,
+    "uuid": "58af6913-0511-7f0b-1223-acf1f3b49c98",
+    "name": "NVIDIA RTX PRO 6000 Blackwell Workstation Edition",
+    "memory_used_MiB_at_start": 573,
+    "memory_total_MiB": 97887,
+    "utilization_percent_at_start": 0,
+    "torch_cuda_version": "13.0",
+    "total_memory_GiB": 94.97
+   },
+   "ckpt_sha256": "2601d982fa0eacbeb2c2d26c6a4f5b2473f9df1d9ee94383d0eca5d34de499bb"
+  },
+  "S_s43": {
+   "latency_p50_ms": 8.3597875200212,
+   "latency_p95_ms": 8.55543582001701,
+   "latency_mean_ms": 8.387063422123902,
+   "n": 200,
+   "warmup": 20,
+   "peak_memory_MiB_infer": 114.818359375,
+   "parameters": 4155154,
+   "batch": 1,
+   "io": "resident input, no loader",
+   "device": {
+    "physical_index": 2,
+    "uuid": "58af6913-0511-7f0b-1223-acf1f3b49c98",
+    "name": "NVIDIA RTX PRO 6000 Blackwell Workstation Edition",
+    "memory_used_MiB_at_start": 573,
+    "memory_total_MiB": 97887,
+    "utilization_percent_at_start": 0,
+    "torch_cuda_version": "13.0",
+    "total_memory_GiB": 94.97
+   },
+   "ckpt_sha256": "059fea62e8106f2289db6b4c31ef12a69f06924cc3c28982ac90f2d420a00286"
+  }
+ },
+ "group_diagnostics_2seed_mean": {
+  "A": {
+   "10m_u_component_of_wind": {
+    "mean": 0.23725483910028689,
+    "per_seed": {
+     "42": 0.23728783721380495,
+     "43": 0.23722184098676882
+    }
+   },
+   "10m_v_component_of_wind": {
+    "mean": 0.23514850423473116,
+    "per_seed": {
+     "42": 0.23510918285140397,
+     "43": 0.23518782561805834
+    }
+   },
+   "2m_temperature": {
+    "mean": 0.27192590132391253,
+    "per_seed": {
+     "42": 0.2718775388035685,
+     "43": 0.27197426384425655
+    }
+   },
+   "mean_sea_level_pressure": {
+    "mean": 0.2248557397356043,
+    "per_seed": {
+     "42": 0.2249209474511974,
+     "43": 0.22479053202001117
+    }
+   },
+   "geopotential": {
+    "mean": 0.24583259941038446,
+    "per_seed": {
+     "42": 0.2456914143023132,
+     "43": 0.24597378451845572
+    }
+   },
+   "u_component_of_wind": {
+    "mean": 0.2587228604189102,
+    "per_seed": {
+     "42": 0.25872246564737156,
+     "43": 0.2587232551904488
+    }
+   },
+   "v_component_of_wind": {
+    "mean": 0.2533307295763839,
+    "per_seed": {
+     "42": 0.2532809343783409,
+     "43": 0.25338052477442685
+    }
+   },
+   "temperature": {
+    "mean": 0.24865569752031436,
+    "per_seed": {
+     "42": 0.24858342278191534,
+     "43": 0.2487279722587134
+    }
+   },
+   "specific_humidity": {
+    "mean": 0.2697590007572189,
+    "per_seed": {
+     "42": 0.2696496239216171,
+     "43": 0.2698683775928207
+    }
+   },
+   "vertical_velocity": {
+    "mean": 0.2782113517119149,
+    "per_seed": {
+     "42": 0.2781205443900709,
+     "43": 0.2783021590337589
+    }
+   }
+  },
+  "S": {
+   "10m_u_component_of_wind": {
+    "mean": 0.2347256575586953,
+    "per_seed": {
+     "42": 0.23463827892854835,
+     "43": 0.23481303618884225
+    }
+   },
+   "10m_v_component_of_wind": {
+    "mean": 0.23261493257955712,
+    "per_seed": {
+     "42": 0.23265698204054736,
+     "43": 0.23257288311856686
+    }
+   },
+   "2m_temperature": {
+    "mean": 0.2739285810394862,
+    "per_seed": {
+     "42": 0.27309012721694653,
+     "43": 0.27476703486202586
+    }
+   },
+   "mean_sea_level_pressure": {
+    "mean": 0.22974636766998854,
+    "per_seed": {
+     "42": 0.22983320846650312,
+     "43": 0.22965952687347396
+    }
+   },
+   "geopotential": {
+    "mean": 0.25036702363278024,
+    "per_seed": {
+     "42": 0.2504294939683379,
+     "43": 0.25030455329722257
+    }
+   },
+   "u_component_of_wind": {
+    "mean": 0.258779863266598,
+    "per_seed": {
+     "42": 0.2587881548331763,
+     "43": 0.25877157170001974
+    }
+   },
+   "v_component_of_wind": {
+    "mean": 0.2536093823382428,
+    "per_seed": {
+     "42": 0.2536387337272062,
+     "43": 0.2535800309492795
+    }
+   },
+   "temperature": {
+    "mean": 0.2506972048835425,
+    "per_seed": {
+     "42": 0.25070336836011353,
+     "43": 0.25069104140697146
+    }
+   },
+   "specific_humidity": {
+    "mean": 0.2705938007461144,
+    "per_seed": {
+     "42": 0.27061083968567395,
+     "43": 0.27057676180655477
+    }
+   },
+   "vertical_velocity": {
+    "mean": 0.2759087923271514,
+    "per_seed": {
+     "42": 0.27589587227818735,
+     "43": 0.27592171237611546
+    }
+   }
+  }
+ },
+ "legacy_reference": {
+  "per_seed": {
+   "legacy_nc30_s42": {
+    "score": 0.8113819278589465,
+    "t2m_K": 0.374729294691015
+   },
+   "legacy_nc30_s43": {
+    "score": 0.8116700033374069,
+    "t2m_K": 0.37486222363087035
+   }
+  },
+  "mean_score": 0.8115259655981767
+ },
+ "all_candidates_below_legacy_reference": false,
+ "note_on_scope": "intervals reflect only the temporal sampling variability of the 2021 validation year; they do not cover model selection, screening or the seed population; 2022/2023 untouched; analysis field only (no forecast claim)",
+ "generated": "2026-12-20T03:18:48",
+ "git": {
+  "head": "a95f156640ae2757098a5226bda4faa17a74deee",
+  "dirty": true
+ },
+ "candidate_list": [
+  {
+   "arm": "A",
+   "seed": 42,
+   "checkpoint": "outputs/phase1a_nc_selection/20261219/runs/A/seed42/best.pt",
+   "sha256": "304862e8ca726289f4866408ef5faa9eff4bd86b8e3984e17adafa65a3207284",
+   "score": 0.7996231401390617
+  },
+  {
+   "arm": "A",
+   "seed": 43,
+   "checkpoint": "outputs/phase1a_nc_selection/20261219/runs/A/seed43/best.pt",
+   "sha256": "dbb27231c864d5591a25348a872fbd3681c61aa218e656843683e967c186d8b5",
+   "score": 0.7999234035534707
+  },
+  {
+   "arm": "S",
+   "seed": 42,
+   "checkpoint": "outputs/phase1a_nc_selection/20261219/runs/S/seed42/best.pt",
+   "sha256": "2601d982fa0eacbeb2c2d26c6a4f5b2473f9df1d9ee94383d0eca5d34de499bb",
+   "score": 0.8017516449055246
+  },
+  {
+   "arm": "S",
+   "seed": 43,
+   "checkpoint": "outputs/phase1a_nc_selection/20261219/runs/S/seed43/best.pt",
+   "sha256": "059fea62e8106f2289db6b4c31ef12a69f06924cc3c28982ac90f2d420a00286",
+   "score": 0.8022320307159155
+  }
+ ],
+ "default_nc_overwritten": false,
+ "phase1b_started": false
+}

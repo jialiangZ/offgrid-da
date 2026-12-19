@@ -40,5 +40,5 @@
  ],
  "rule": "ascending s42 2021 score; exact ties → lower latency, fewer parameters, ID order; only the two finalists get seed 43 (single-seed screening may miss good models)",
  "not_replaced_if_A_absent": true,
- "generated": "2026-12-19T22:31:42"
+ "generated": "2026-12-20T03:14:32"
 }

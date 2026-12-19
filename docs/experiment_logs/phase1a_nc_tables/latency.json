@@ -1,0 +1,137 @@
+{
+ "measured": "2026-12-20T03:18:44",
+ "runs": {
+  "T_s42": {
+   "latency_p50_ms": 2.302555018104613,
+   "latency_p95_ms": 2.3217830574139953,
+   "latency_mean_ms": 2.3005922720767558,
+   "n": 200,
+   "warmup": 20,
+   "peak_memory_MiB_infer": 72.10205078125,
+   "parameters": 1295058,
+   "batch": 1,
+   "io": "resident input, no loader",
+   "device": {
+    "physical_index": 2,
+    "uuid": "58af6913-0511-7f0b-1223-acf1f3b49c98",
+    "name": "NVIDIA RTX PRO 6000 Blackwell Workstation Edition",
+    "memory_used_MiB_at_start": 573,
+    "memory_total_MiB": 97887,
+    "utilization_percent_at_start": 0,
+    "torch_cuda_version": "13.0",
+    "total_memory_GiB": 94.97
+   },
+   "ckpt_sha256": "02451c09fc9beb9b5ec85bc5f74f1d8d8851389dd3cf471f63760f1976471272"
+  },
+  "S_s42": {
+   "latency_p50_ms": 8.371534990146756,
+   "latency_p95_ms": 8.531625650357455,
+   "latency_mean_ms": 8.40149778407067,
+   "n": 200,
+   "warmup": 20,
+   "peak_memory_MiB_infer": 114.615234375,
+   "parameters": 4155154,
+   "batch": 1,
+   "io": "resident input, no loader",
+   "device": {
+    "physical_index": 2,
+    "uuid": "58af6913-0511-7f0b-1223-acf1f3b49c98",
+    "name": "NVIDIA RTX PRO 6000 Blackwell Workstation Edition",
+    "memory_used_MiB_at_start": 573,
+    "memory_total_MiB": 97887,
+    "utilization_percent_at_start": 0,
+    "torch_cuda_version": "13.0",
+    "total_memory_GiB": 94.97
+   },
+   "ckpt_sha256": "2601d982fa0eacbeb2c2d26c6a4f5b2473f9df1d9ee94383d0eca5d34de499bb"
+  },
+  "S_s43": {
+   "latency_p50_ms": 8.3597875200212,
+   "latency_p95_ms": 8.55543582001701,
+   "latency_mean_ms": 8.387063422123902,
+   "n": 200,
+   "warmup": 20,
+   "peak_memory_MiB_infer": 114.818359375,
+   "parameters": 4155154,
+   "batch": 1,
+   "io": "resident input, no loader",
+   "device": {
+    "physical_index": 2,
+    "uuid": "58af6913-0511-7f0b-1223-acf1f3b49c98",
+    "name": "NVIDIA RTX PRO 6000 Blackwell Workstation Edition",
+    "memory_used_MiB_at_start": 573,
+    "memory_total_MiB": 97887,
+    "utilization_percent_at_start": 0,
+    "torch_cuda_version": "13.0",
+    "total_memory_GiB": 94.97
+   },
+   "ckpt_sha256": "059fea62e8106f2289db6b4c31ef12a69f06924cc3c28982ac90f2d420a00286"
+  },
+  "A_s42": {
+   "latency_p50_ms": 29.431195463985205,
+   "latency_p95_ms": 29.480490053538233,
+   "latency_mean_ms": 29.425533665926196,
+   "n": 200,
+   "warmup": 20,
+   "peak_memory_MiB_infer": 611.01220703125,
+   "parameters": 4209880,
+   "batch": 1,
+   "io": "resident input, no loader",
+   "device": {
+    "physical_index": 2,
+    "uuid": "58af6913-0511-7f0b-1223-acf1f3b49c98",
+    "name": "NVIDIA RTX PRO 6000 Blackwell Workstation Edition",
+    "memory_used_MiB_at_start": 573,
+    "memory_total_MiB": 97887,
+    "utilization_percent_at_start": 0,
+    "torch_cuda_version": "13.0",
+    "total_memory_GiB": 94.97
+   },
+   "ckpt_sha256": "304862e8ca726289f4866408ef5faa9eff4bd86b8e3984e17adafa65a3207284"
+  },
+  "A_s43": {
+   "latency_p50_ms": 29.446549073327333,
+   "latency_p95_ms": 29.48391124373302,
+   "latency_mean_ms": 29.44072552025318,
+   "n": 200,
+   "warmup": 20,
+   "peak_memory_MiB_infer": 611.01220703125,
+   "parameters": 4209880,
+   "batch": 1,
+   "io": "resident input, no loader",
+   "device": {
+    "physical_index": 2,
+    "uuid": "58af6913-0511-7f0b-1223-acf1f3b49c98",
+    "name": "NVIDIA RTX PRO 6000 Blackwell Workstation Edition",
+    "memory_used_MiB_at_start": 573,
+    "memory_total_MiB": 97887,
+    "utilization_percent_at_start": 0,
+    "torch_cuda_version": "13.0",
+    "total_memory_GiB": 94.97
+   },
+   "ckpt_sha256": "dbb27231c864d5591a25348a872fbd3681c61aa218e656843683e967c186d8b5"
+  },
+  "P_s42": {
+   "latency_p50_ms": 10.84302447270602,
+   "latency_p95_ms": 10.865164559800178,
+   "latency_mean_ms": 10.832359565538354,
+   "n": 200,
+   "warmup": 20,
+   "peak_memory_MiB_infer": 616.849609375,
+   "parameters": 4299736,
+   "batch": 1,
+   "io": "resident input, no loader",
+   "device": {
+    "physical_index": 2,
+    "uuid": "58af6913-0511-7f0b-1223-acf1f3b49c98",
+    "name": "NVIDIA RTX PRO 6000 Blackwell Workstation Edition",
+    "memory_used_MiB_at_start": 573,
+    "memory_total_MiB": 97887,
+    "utilization_percent_at_start": 0,
+    "torch_cuda_version": "13.0",
+    "total_memory_GiB": 94.97
+   },
+   "ckpt_sha256": "51cc105161aa60f00128ceb9f81ad5b31aaba043855e9308e70b0e26623338bf"
+  }
+ }
+}

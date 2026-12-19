@@ -1,0 +1,253 @@
+{
+ "pid": 1129688,
+ "gpus": [
+  2,
+  3
+ ],
+ "started": "2026-12-20T03:14:31",
+ "git": {
+  "head": "a95f156640ae2757098a5226bda4faa17a74deee",
+  "dirty": true
+ },
+ "phase": "done",
+ "budget_total_gpu_h_estimate": 13.021954597668215,
+ "restarts": [
+  {
+   "pid": 919885,
+   "started": "2026-12-19T17:07:19",
+   "finished": null,
+   "phase": "s43"
+  },
+  {
+   "pid": 1040265,
+   "started": "2026-12-19T22:31:42",
+   "finished": null,
+   "phase": "eval"
+  }
+ ],
+ "lanes_s42": {
+  "2": [
+   [
+    "A",
+    42
+   ],
+   [
+    "S",
+    42
+   ]
+  ],
+  "3": [
+   [
+    "P",
+    42
+   ],
+   [
+    "T",
+    42
+   ]
+  ]
+ },
+ "s42_rc": {
+  "A_s42": 0,
+  "S_s42": 0,
+  "P_s42": 0,
+  "T_s42": 0
+ },
+ "lanes_s43": {
+  "2": [
+   [
+    "A",
+    43
+   ]
+  ],
+  "3": [
+   [
+    "S",
+    43
+   ]
+  ]
+ },
+ "s43_rc": {
+  "A_s43": 0,
+  "S_s43": 0
+ },
+ "finished": "2026-12-20T03:19:07",
+ "jobs": [
+  {
+   "phase": "s42",
+   "arm": "A",
+   "seed": 42,
+   "gpu": 2,
+   "attempt": 1,
+   "rc": null,
+   "started": null,
+   "finished": null,
+   "log": null
+  },
+  {
+   "phase": "s42",
+   "arm": "P",
+   "seed": 42,
+   "gpu": 3,
+   "attempt": 1,
+   "rc": 0,
+   "started": "2026-12-19T17:07:19",
+   "finished": "2026-12-19T18:46:54",
+   "log": "outputs/phase1a_nc_selection/20261219/logs/P_s42.log"
+  },
+  {
+   "phase": "s42",
+   "arm": "T",
+   "seed": 42,
+   "gpu": 3,
+   "attempt": 1,
+   "rc": 0,
+   "started": "2026-12-19T18:46:54",
+   "finished": "2026-12-19T21:29:19",
+   "log": "outputs/phase1a_nc_selection/20261219/logs/T_s42.log"
+  },
+  {
+   "phase": "s42",
+   "arm": "S",
+   "seed": 42,
+   "gpu": 2,
+   "attempt": 1,
+   "rc": 0,
+   "started": "2026-12-19T21:29:19",
+   "finished": "2026-12-19T22:25:49",
+   "log": "outputs/phase1a_nc_selection/20261219/logs/S_s42.log"
+  },
+  {
+   "phase": "s42",
+   "arm": "A",
+   "seed": 42,
+   "gpu": 2,
+   "attempt": 1,
+   "rc": null,
+   "started": null,
+   "finished": null,
+   "log": null
+  },
+  {
+   "phase": "s42",
+   "arm": "P",
+   "seed": 42,
+   "gpu": 3,
+   "attempt": 1,
+   "rc": 0,
+   "started": null,
+   "finished": "2026-12-19T22:31:42",
+   "log": null
+  },
+  {
+   "phase": "s42",
+   "arm": "T",
+   "seed": 42,
+   "gpu": 3,
+   "attempt": 1,
+   "rc": null,
+   "started": null,
+   "finished": null,
+   "log": null
+  },
+  {
+   "phase": "s42",
+   "arm": "S",
+   "seed": 42,
+   "gpu": 2,
+   "attempt": 1,
+   "rc": 0,
+   "started": null,
+   "finished": "2026-12-19T22:31:42",
+   "log": null
+  },
+  {
+   "phase": "s43",
+   "arm": "A",
+   "seed": 43,
+   "gpu": 2,
+   "attempt": 1,
+   "rc": null,
+   "started": null,
+   "finished": null,
+   "log": null
+  },
+  {
+   "phase": "s43",
+   "arm": "S",
+   "seed": 43,
+   "gpu": 3,
+   "attempt": 1,
+   "rc": 0,
+   "started": "2026-12-19T22:31:42",
+   "finished": "2026-12-20T02:53:23",
+   "log": "outputs/phase1a_nc_selection/20261219/logs/A_s43.log"
+  },
+  {
+   "phase": "s42",
+   "arm": "A",
+   "seed": 42,
+   "gpu": 2,
+   "attempt": 1,
+   "rc": null,
+   "started": null,
+   "finished": null,
+   "log": null
+  },
+  {
+   "phase": "s42",
+   "arm": "P",
+   "seed": 42,
+   "gpu": 3,
+   "attempt": 1,
+   "rc": 0,
+   "started": null,
+   "finished": "2026-12-20T03:14:31",
+   "log": null
+  },
+  {
+   "phase": "s42",
+   "arm": "S",
+   "seed": 42,
+   "gpu": 2,
+   "attempt": 1,
+   "rc": 0,
+   "started": null,
+   "finished": "2026-12-20T03:14:31",
+   "log": null
+  },
+  {
+   "phase": "s42",
+   "arm": "T",
+   "seed": 42,
+   "gpu": 3,
+   "attempt": 1,
+   "rc": 0,
+   "started": null,
+   "finished": "2026-12-20T03:14:31",
+   "log": null
+  },
+  {
+   "phase": "s43",
+   "arm": "A",
+   "seed": 43,
+   "gpu": 2,
+   "attempt": 1,
+   "rc": null,
+   "started": null,
+   "finished": null,
+   "log": null
+  },
+  {
+   "phase": "s43",
+   "arm": "S",
+   "seed": 43,
+   "gpu": 3,
+   "attempt": 1,
+   "rc": 0,
+   "started": null,
+   "finished": "2026-12-20T03:14:32",
+   "log": null
+  }
+ ]
+}

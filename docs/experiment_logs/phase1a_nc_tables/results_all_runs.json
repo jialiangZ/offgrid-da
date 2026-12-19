@@ -8,6 +8,7 @@
   "parameters": 1295058,
   "wall_h": 0.3944483941131168,
   "compute_h": 0.28452433321327486,
+  "data_wait_s": 184.86262815142982,
   "peak_memory_MiB": 323.48974609375,
   "ms_per_step_compute": 7.788074814231977,
   "group_rmse_normalized": {
@@ -114,8 +115,22 @@
    "static_roll_sensitivity_normalized_last_state": 3.4782297611236572,
    "identity_at_init": true
   },
-  "device": 3,
+  "device": {
+   "physical_index": 3,
+   "uuid": "7f325da3-4c4e-9abc-9b82-13bd9b7dac72",
+   "name": "NVIDIA RTX PRO 6000 Blackwell Workstation Edition",
+   "memory_used_MiB_at_start": 573,
+   "memory_total_MiB": 97887,
+   "utilization_percent_at_start": 0,
+   "torch_cuda_version": "13.0",
+   "total_memory_GiB": 94.97
+  },
   "best_pt_sha256": "02451c09fc9beb9b5ec85bc5f74f1d8d8851389dd3cf471f63760f1976471272",
+  "config_sha256": "927258bc22e90ecfde86b1833e38381060c5cc3fb2b017bba11a5ac5487f3173",
+  "data_signature": {
+   "train": "356cf8a7ed74de96e9d35879123b70cb8663f1fc704c92354a06edf747c15b09",
+   "val": "d61c984e522fb27e5535aa8f3f6b935f4c9bbdaeeb47f9d15d78a25565044a2d"
+  },
   "validation_curve": [
    [
     0,
@@ -283,6 +298,7 @@
   "parameters": 4155154,
   "wall_h": 0.9405220336384243,
   "compute_h": 0.762300045422744,
+  "data_wait_s": 187.9720722057391,
   "peak_memory_MiB": 632.30126953125,
   "ms_per_step_compute": 20.865877155732043,
   "group_rmse_normalized": {
@@ -389,8 +405,22 @@
    "static_roll_sensitivity_normalized_last_state": 8.849737167358398,
    "identity_at_init": true
   },
-  "device": 2,
+  "device": {
+   "physical_index": 2,
+   "uuid": "58af6913-0511-7f0b-1223-acf1f3b49c98",
+   "name": "NVIDIA RTX PRO 6000 Blackwell Workstation Edition",
+   "memory_used_MiB_at_start": 573,
+   "memory_total_MiB": 97887,
+   "utilization_percent_at_start": 0,
+   "torch_cuda_version": "13.0",
+   "total_memory_GiB": 94.97
+  },
   "best_pt_sha256": "2601d982fa0eacbeb2c2d26c6a4f5b2473f9df1d9ee94383d0eca5d34de499bb",
+  "config_sha256": "d20251f5fcae2aa72380e629574ca875831540435dcf55af9c0694760a8b5cf2",
+  "data_signature": {
+   "train": "356cf8a7ed74de96e9d35879123b70cb8663f1fc704c92354a06edf747c15b09",
+   "val": "d61c984e522fb27e5535aa8f3f6b935f4c9bbdaeeb47f9d15d78a25565044a2d"
+  },
   "validation_curve": [
    [
     0,
@@ -558,6 +588,7 @@
   "parameters": 4155154,
   "wall_h": 0.9382016460100809,
   "compute_h": 0.7599137050696623,
+  "data_wait_s": 191.88967190717813,
   "peak_memory_MiB": 632.30126953125,
   "ms_per_step_compute": 20.800557620519953,
   "group_rmse_normalized": {
@@ -664,8 +695,22 @@
    "static_roll_sensitivity_normalized_last_state": 3.9441332817077637,
    "identity_at_init": true
   },
-  "device": 3,
+  "device": {
+   "physical_index": 3,
+   "uuid": "7f325da3-4c4e-9abc-9b82-13bd9b7dac72",
+   "name": "NVIDIA RTX PRO 6000 Blackwell Workstation Edition",
+   "memory_used_MiB_at_start": 573,
+   "memory_total_MiB": 97887,
+   "utilization_percent_at_start": 0,
+   "torch_cuda_version": "13.0",
+   "total_memory_GiB": 94.97
+  },
   "best_pt_sha256": "059fea62e8106f2289db6b4c31ef12a69f06924cc3c28982ac90f2d420a00286",
+  "config_sha256": "ef85537202f4968d206d6a9557d037007930aa3632669659159c133afdda6449",
+  "data_signature": {
+   "train": "356cf8a7ed74de96e9d35879123b70cb8663f1fc704c92354a06edf747c15b09",
+   "val": "d61c984e522fb27e5535aa8f3f6b935f4c9bbdaeeb47f9d15d78a25565044a2d"
+  },
   "validation_curve": [
    [
     0,
@@ -833,6 +878,7 @@
   "parameters": 4209880,
   "wall_h": 4.365605536765522,
   "compute_h": 3.9068625830002324,
+  "data_wait_s": 222.1194964934839,
   "peak_memory_MiB": 10915.701171875,
   "ms_per_step_compute": 106.9396692427071,
   "group_rmse_normalized": {
@@ -939,8 +985,22 @@
    "static_roll_sensitivity_normalized_last_state": 4.327301979064941,
    "identity_at_init": true
   },
-  "device": 2,
+  "device": {
+   "physical_index": 2,
+   "uuid": "58af6913-0511-7f0b-1223-acf1f3b49c98",
+   "name": "NVIDIA RTX PRO 6000 Blackwell Workstation Edition",
+   "memory_used_MiB_at_start": 573,
+   "memory_total_MiB": 97887,
+   "utilization_percent_at_start": 0,
+   "torch_cuda_version": "13.0",
+   "total_memory_GiB": 94.97
+  },
   "best_pt_sha256": "304862e8ca726289f4866408ef5faa9eff4bd86b8e3984e17adafa65a3207284",
+  "config_sha256": "ae0e245254f68e00243a777241ceccd2b10998d25791fcbeb39672adfd522165",
+  "data_signature": {
+   "train": "356cf8a7ed74de96e9d35879123b70cb8663f1fc704c92354a06edf747c15b09",
+   "val": "d61c984e522fb27e5535aa8f3f6b935f4c9bbdaeeb47f9d15d78a25565044a2d"
+  },
   "validation_curve": [
    [
     0,
@@ -1099,6 +1159,296 @@
    ]
   ]
  },
+ "A_s43": {
+  "score": 0.7999234035534707,
+  "t2m_K": 0.3718573824745071,
+  "best_epoch_1based": 10,
+  "last_score": 0.8128230103863916,
+  "steps": 131520,
+  "parameters": 4209880,
+  "wall_h": 4.360235040783882,
+  "compute_h": 3.9001896038627537,
+  "data_wait_s": 218.74399070860818,
+  "peak_memory_MiB": 10915.701171875,
+  "ms_per_step_compute": 106.75701470427245,
+  "group_rmse_normalized": {
+   "10m_u_component_of_wind": 0.23722184098676882,
+   "10m_v_component_of_wind": 0.23518782561805834,
+   "2m_temperature": 0.27197426384425655,
+   "mean_sea_level_pressure": 0.22479053202001117,
+   "geopotential": 0.24597378451845572,
+   "u_component_of_wind": 0.2587232551904488,
+   "v_component_of_wind": 0.25338052477442685,
+   "temperature": 0.2487279722587134,
+   "specific_humidity": 0.2698683775928207,
+   "vertical_velocity": 0.2783021590337589
+  },
+  "physical_rmse_by_channel": {
+   "10m_u_component_of_wind": 0.3399264581564701,
+   "10m_v_component_of_wind": 0.3489162761834767,
+   "2m_temperature": 0.3718573824745071,
+   "mean_sea_level_pressure": 22.04955067707442,
+   "geopotential@50hPa": 36.90699942904623,
+   "geopotential@100hPa": 27.8814280247276,
+   "geopotential@150hPa": 25.424418786606864,
+   "geopotential@200hPa": 24.179356730812252,
+   "geopotential@250hPa": 23.37607854268553,
+   "geopotential@300hPa": 22.36199409415538,
+   "geopotential@400hPa": 19.934946584554712,
+   "geopotential@500hPa": 18.004716445085677,
+   "geopotential@600hPa": 16.86700071815714,
+   "geopotential@700hPa": 16.38072979462733,
+   "geopotential@850hPa": 16.44140143808733,
+   "geopotential@925hPa": 16.808368873652896,
+   "geopotential@1000hPa": 17.713023870923248,
+   "u_component_of_wind@50hPa": 0.7895465854410658,
+   "u_component_of_wind@100hPa": 0.8766221287218955,
+   "u_component_of_wind@150hPa": 1.002218419252276,
+   "u_component_of_wind@200hPa": 0.980761966054364,
+   "u_component_of_wind@250hPa": 0.9589572184849225,
+   "u_component_of_wind@300hPa": 0.9269570062725045,
+   "u_component_of_wind@400hPa": 0.8226850545861636,
+   "u_component_of_wind@500hPa": 0.7142402021787421,
+   "u_component_of_wind@600hPa": 0.6500410592905045,
+   "u_component_of_wind@700hPa": 0.6177222131883442,
+   "u_component_of_wind@850hPa": 0.5512959240473133,
+   "u_component_of_wind@925hPa": 0.48976544741429123,
+   "u_component_of_wind@1000hPa": 0.3795563391946918,
+   "v_component_of_wind@50hPa": 0.780851038859537,
+   "v_component_of_wind@100hPa": 0.8703117501896465,
+   "v_component_of_wind@150hPa": 0.9856428214813359,
+   "v_component_of_wind@200hPa": 0.9710384659229336,
+   "v_component_of_wind@250hPa": 0.9633213008877908,
+   "v_component_of_wind@300hPa": 0.9439972943747251,
+   "v_component_of_wind@400hPa": 0.8425076297672728,
+   "v_component_of_wind@500hPa": 0.7271488179774702,
+   "v_component_of_wind@600hPa": 0.6577576123167111,
+   "v_component_of_wind@700hPa": 0.6227423464202225,
+   "v_component_of_wind@850hPa": 0.556014777873235,
+   "v_component_of_wind@925hPa": 0.49880246257191785,
+   "v_component_of_wind@1000hPa": 0.38897151991613066,
+   "temperature@50hPa": 0.43023196869786356,
+   "temperature@100hPa": 0.36870555183496295,
+   "temperature@150hPa": 0.27155173698206475,
+   "temperature@200hPa": 0.24943225369193858,
+   "temperature@250hPa": 0.22522333220052448,
+   "temperature@300hPa": 0.21032354456481747,
+   "temperature@400hPa": 0.20954278040636978,
+   "temperature@500hPa": 0.20709873130955592,
+   "temperature@600hPa": 0.21274254052430025,
+   "temperature@700hPa": 0.2252918112215531,
+   "temperature@850hPa": 0.28822672758561707,
+   "temperature@925hPa": 0.25820733741276936,
+   "temperature@1000hPa": 0.26183820734354796,
+   "specific_humidity@50hPa": 1.153651635332023e-08,
+   "specific_humidity@100hPa": 6.96882446853281e-08,
+   "specific_humidity@150hPa": 5.590855523305548e-07,
+   "specific_humidity@200hPa": 3.3113504033977336e-06,
+   "specific_humidity@250hPa": 1.1338302364734403e-05,
+   "specific_humidity@300hPa": 2.561152363236809e-05,
+   "specific_humidity@400hPa": 7.224069082976706e-05,
+   "specific_humidity@500hPa": 0.00013277311416544317,
+   "specific_humidity@600hPa": 0.00018931380722042156,
+   "specific_humidity@700hPa": 0.00025119042228489774,
+   "specific_humidity@850hPa": 0.00029902235318828095,
+   "specific_humidity@925hPa": 0.00024917640490710664,
+   "specific_humidity@1000hPa": 0.00019045837689153446,
+   "vertical_velocity@50hPa": 0.006636489177011852,
+   "vertical_velocity@100hPa": 0.012271037978103716,
+   "vertical_velocity@150hPa": 0.02384438210209343,
+   "vertical_velocity@200hPa": 0.036057632627930304,
+   "vertical_velocity@250hPa": 0.04709328608070436,
+   "vertical_velocity@300hPa": 0.05731186010383718,
+   "vertical_velocity@400hPa": 0.07133759574330562,
+   "vertical_velocity@500hPa": 0.07582380449218255,
+   "vertical_velocity@600hPa": 0.07765234986744186,
+   "vertical_velocity@700hPa": 0.07626939397892384,
+   "vertical_velocity@850hPa": 0.06027141186124575,
+   "vertical_velocity@925hPa": 0.04096397116505998,
+   "vertical_velocity@1000hPa": 0.017133987334904392
+  },
+  "checks": {
+   "observations_unused": true,
+   "checkpoint_reload_exact": true,
+   "output_finite": true,
+   "static_sensitivity_normalized_last_state": 7.909494400024414,
+   "static_roll_sensitivity_normalized_last_state": 3.7280616760253906,
+   "identity_at_init": true
+  },
+  "device": {
+   "physical_index": 2,
+   "uuid": "58af6913-0511-7f0b-1223-acf1f3b49c98",
+   "name": "NVIDIA RTX PRO 6000 Blackwell Workstation Edition",
+   "memory_used_MiB_at_start": 573,
+   "memory_total_MiB": 97887,
+   "utilization_percent_at_start": 0,
+   "torch_cuda_version": "13.0",
+   "total_memory_GiB": 94.97
+  },
+  "best_pt_sha256": "dbb27231c864d5591a25348a872fbd3681c61aa218e656843683e967c186d8b5",
+  "config_sha256": "c8b6ac649e35cca948d3cffe49aaa85ae5acd7a8b893a5829ee71c1b4ad88093",
+  "data_signature": {
+   "train": "356cf8a7ed74de96e9d35879123b70cb8663f1fc704c92354a06edf747c15b09",
+   "val": "d61c984e522fb27e5535aa8f3f6b935f4c9bbdaeeb47f9d15d78a25565044a2d"
+  },
+  "validation_curve": [
+   [
+    0,
+    0.886759197942642,
+    0.42980787711049595
+   ],
+   [
+    1,
+    0.8311377075857441,
+    0.38834457036709863
+   ],
+   [
+    2,
+    0.8184467436163576,
+    0.3802890183285613
+   ],
+   [
+    3,
+    0.8123326484910409,
+    0.3780688948077233
+   ],
+   [
+    4,
+    0.8094897960790595,
+    0.37712457996602133
+   ],
+   [
+    5,
+    0.8060346482200155,
+    0.3741042191050754
+   ],
+   [
+    6,
+    0.8044555334001472,
+    0.3747996044466531
+   ],
+   [
+    7,
+    0.8029001318781551,
+    0.37326579396220655
+   ],
+   [
+    8,
+    0.8028310551783056,
+    0.3750018067771744
+   ],
+   [
+    9,
+    0.8015484943466835,
+    0.37246595385375814
+   ],
+   [
+    10,
+    0.7999234035534707,
+    0.3718573824745071
+   ],
+   [
+    11,
+    0.8007753303268416,
+    0.3736340975784045
+   ],
+   [
+    12,
+    0.8002187694477775,
+    0.37211251518340577
+   ],
+   [
+    13,
+    0.7999481254007355,
+    0.3739081166649945
+   ],
+   [
+    14,
+    0.8001616402575682,
+    0.3740624523906779
+   ],
+   [
+    15,
+    0.8003775975328584,
+    0.374483577689379
+   ],
+   [
+    16,
+    0.801471248758704,
+    0.376002573065857
+   ],
+   [
+    17,
+    0.8023443833063789,
+    0.37823790498010634
+   ],
+   [
+    18,
+    0.8022237889982744,
+    0.3794587696293506
+   ],
+   [
+    19,
+    0.8052384794269192,
+    0.38197699396219964
+   ],
+   [
+    20,
+    0.8040966116845771,
+    0.38067112615881976
+   ],
+   [
+    21,
+    0.8052487184579382,
+    0.38382250446217353
+   ],
+   [
+    22,
+    0.805135726629294,
+    0.38362537089714677
+   ],
+   [
+    23,
+    0.8070943232615501,
+    0.38590298030301057
+   ],
+   [
+    24,
+    0.8082477447628169,
+    0.38812426412624684
+   ],
+   [
+    25,
+    0.809884960841281,
+    0.3904536376443902
+   ],
+   [
+    26,
+    0.8103875923102496,
+    0.3901972725488345
+   ],
+   [
+    27,
+    0.8106716301231217,
+    0.3911625992624661
+   ],
+   [
+    28,
+    0.811405083102867,
+    0.3929905112555464
+   ],
+   [
+    29,
+    0.8120810928736996,
+    0.39402360046015594
+   ],
+   [
+    30,
+    0.8128230103863916,
+    0.39403778494421965
+   ]
+  ]
+ },
  "P_s42": {
   "score": 0.8090301080958915,
   "t2m_K": 0.37491884992745106,
@@ -1108,6 +1458,7 @@
   "parameters": 4299736,
   "wall_h": 1.6586528038316304,
   "compute_h": 1.4410541491330757,
+  "data_wait_s": 203.46981272404082,
   "peak_memory_MiB": 4108.9853515625,
   "ms_per_step_compute": 39.44491284123382,
   "group_rmse_normalized": {
@@ -1214,8 +1565,22 @@
    "static_roll_sensitivity_normalized_last_state": 5.387975692749023,
    "identity_at_init": true
   },
-  "device": 3,
+  "device": {
+   "physical_index": 3,
+   "uuid": "7f325da3-4c4e-9abc-9b82-13bd9b7dac72",
+   "name": "NVIDIA RTX PRO 6000 Blackwell Workstation Edition",
+   "memory_used_MiB_at_start": 573,
+   "memory_total_MiB": 97887,
+   "utilization_percent_at_start": 0,
+   "torch_cuda_version": "13.0",
+   "total_memory_GiB": 94.97
+  },
   "best_pt_sha256": "51cc105161aa60f00128ceb9f81ad5b31aaba043855e9308e70b0e26623338bf",
+  "config_sha256": "a4fcd1ad716f562a3f2ab2c929e19456381c80998d5a835027a2264f118f2ac7",
+  "data_signature": {
+   "train": "356cf8a7ed74de96e9d35879123b70cb8663f1fc704c92354a06edf747c15b09",
+   "val": "d61c984e522fb27e5535aa8f3f6b935f4c9bbdaeeb47f9d15d78a25565044a2d"
+  },
   "validation_curve": [
    [
     0,
