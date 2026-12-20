@@ -1,19 +1,19 @@
 {
  "plan": {
-  "version": "E-v1",
+  "version": "E-v2",
   "path": "docs/DATASET_V2_PLAN_E.md",
   "sha": "b4eb73bb1add065691be60fda43879bde368f004",
   "file_sha256": "656d6489f4f6e6b655f9761ffbb40a63e6aadc7fc02fe350d01843200b4131fd",
   "plan_commit_is_ancestor": true
  },
- "run_id": "20261221",
- "git_head": "b4eb73bb1add065691be60fda43879bde368f004",
+ "run_id": "20261221b",
+ "git_head": "216bb6b41347ffd23be3b09b72e54f33405c5079",
  "git_dirty": true,
  "branch": "main",
  "active_calendar": {
-  "version": "E-v1.active",
+  "version": "E-v2.active",
   "parent_calendar_signature": "ab543db6723d97eb687224420475cbb80268e6ab0fef08286d4d21e3bb6a229b",
-  "signature": "8467e9246a481913d055604858a91534de2c931bb1e0b818044e8a84966257f3",
+  "signature": "45eba7152e0c7ddb01c1e98778ebf1f464f6f2e74cb930d8e0909c09022bff72",
   "n_cycles": 23376,
   "role_counts": {
    "nc_train": 14612,
@@ -30,18 +30,18 @@
   }
  },
  "storage": {
-  "run_dir": "/home/user/hdd/jialiang/offgrid-da/data/dataset_v2_plan_e/20261221",
-  "logical": "/home/user/ssd/jialiang/Projects/offgrid-da/outputs/dataset_v2_plan_e/20261221",
-  "resolved": "/home/user/hdd/jialiang/offgrid-da/data/dataset_v2_plan_e/20261221",
+  "run_dir": "/home/user/hdd/jialiang/offgrid-da/data/dataset_v2_plan_e/20261221b",
+  "logical": "/home/user/ssd/jialiang/Projects/offgrid-da/outputs/dataset_v2_plan_e/20261221b",
+  "resolved": "/home/user/hdd/jialiang/offgrid-da/data/dataset_v2_plan_e/20261221b",
   "device": {
    "exists": true,
-   "resolved": "/home/user/hdd/jialiang/offgrid-da/data/dataset_v2_plan_e/20261221",
+   "resolved": "/home/user/hdd/jialiang/offgrid-da/data/dataset_v2_plan_e/20261221b",
    "st_dev": 2048,
    "mount": "/home/user/hdd",
    "source": "/dev/sda",
    "fstype": "ext4"
   },
-  "hdd_free_TiB": 22.36
+  "hdd_free_TiB": 22.355
  },
  "gpu": [
   {
@@ -185,8 +185,18 @@
     3
    ]
   },
-  "recovery": "frames: prepare_aifs_inputs skips existing; backgrounds: run_aifs_background skips existing state_*.npz; every piece re-verified (sha + load) after any interruption; months isolated; nothing pruned before publish"
+  "recovery": "frames: prepare_aifs_inputs skips existing; backgrounds: run_aifs_background skips existing state_*.npz; every piece re-verified (sha + load) after any interruption; months isolated; nothing pruned before publish",
+  "e_v2": {
+   "plan": "docs/DATASET_V2_PLAN_E_D42_D53.md @ 216bb6b41347ffd23be3b09b72e54f33405c5079",
+   "calibration": "2019 months 1/4/7/10 days 5+20, 4 phases, 32 cycles, 96 new-new comparisons (E-v1 A0/A1/B0 forwards reused read-only); T[c,m] = 2 x linear quantile(0.999) of |bias|/rmse/P99/P99.9/max; zero -> strict zero",
+   "validation": "2020 months 1/4/7/10 days 5+20, 4 phases, 32 new cycles; A twice + restarted B once; 3 new-new + 3 new-old per cycle; main = |bias|, rmse, P99, P99.9 (one re-check per cycle); abs_max alarm only; new-old bias direction >= 30/32 -> drift review",
+   "release": "CALIBRATING -> LOCKED -> VALIDATED -> READY_FOR_D5; signature binds plan SHA, pipeline code, inputs manifest, thresholds, device env, validation / recompute / fault-injection / regression SHAs; no authority string, threshold file or old acceptance opens D5",
+   "d5": "serial: D5.0 (2008-01 only) -> D5.1 (download <= 1 month ahead, monthly) -> freeze (set-exact 120 manifests) -> prep2023 -> seal2023; supervisor = systemd user unit Restart=on-failure StartLimitBurst=3, single-instance lock, STOP-aware, BLOCKED never revived",
+   "budget": "E-v1 totals carried over (GPU 0.197 h); D4.2 extra GPU cap 1 h within the 36 h total; external 4 TiB incl. retries; HDD peak 1 TiB; NVMe 32 GiB",
+   "gpu_policy": "physical GPU 2 or 3 only, pinned by UUID, idle check before every launch; 1 heavy I/O path; <= 4 CPU workers"
+  },
+  "pipeline_code_sha256": "c9c8ed3c8808f053b403dfaf96fcc16ed7369831d2153f686abbfeed36bf4916"
  },
  "tmux_sessions": [],
- "at": "2026-12-21T00:49:27"
+ "at": "2026-12-21T02:13:29"
 }

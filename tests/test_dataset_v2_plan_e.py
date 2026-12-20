@@ -432,6 +432,10 @@ def test_d53_seal_closes_the_entry_and_negative_tests_hold(tmp_path, monkeypatch
     from offgrid_da.dataset_v2.plan_e import prep2023 as P, prep2023_cli as PC
     for name, val in (("P23", tmp_path / "prep2023"), ("V1ROOT", tmp_path / "prep2023/v1root"), ("NNJA_RAW", tmp_path / "prep2023/nnja"), ("METAR_CACHE", tmp_path / "prep2023/metar_cache")):
         monkeypatch.setattr(P, name, val)
+    from offgrid_da.dataset_v2.plan_e import release as REL
+    monkeypatch.setattr(REL, "REL_DIR", tmp_path / "release"); (tmp_path / "release").mkdir()          # E-v2: never touch the real release record from a test
+    monkeypatch.setattr(REL, "require_ready", lambda what="": {"signature": "test"})                      # E-v2 gating itself is tested in test_dataset_v2_plan_e_v2
+    monkeypatch.setattr(C, "RUN_DIR", tmp_path / "run"); (tmp_path / "run/freeze").mkdir(parents=True); (tmp_path / "run/freeze/NC_status.json").write_text(json.dumps({"status": "NC_READY"}))
     (P.P23 / "tables").mkdir(parents=True); (P.P23 / "tables/summary_2023.json").write_text("{}")
     (P.P23 / "OPEN").write_text("test"); P.require_open()                                      # E-v2: open only through the temporary authorisation marker
     with pytest.raises(PermissionError):

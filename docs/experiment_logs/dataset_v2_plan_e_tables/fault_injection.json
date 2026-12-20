@@ -1,0 +1,24 @@
+{
+ "generated": "2026-12-21T02:14:21",
+ "cases": {
+  "identity_failure_blocks": true,
+  "missing_pieces_block": true,
+  "nan_blocks": true,
+  "main_exceedance_without_recheck_is_not_pass": true,
+  "main_exceedance_cleared_by_recheck_passes_with_alarm": true,
+  "main_exceedance_persisting_after_recheck_fails": true,
+  "new_main_item_in_recheck_fails": true,
+  "abs_max_only_is_alarm_not_failure": true,
+  "fixed_position_recurrence_blocks": true,
+  "metric_grading_abs_max_never_main": true,
+  "strictly_greater_not_ge": true,
+  "zero_bound_is_strict": true,
+  "thresholds_cover_82x5_finite_nonnegative": true,
+  "negative_threshold_rejected": true,
+  "incomplete_coverage_rejected": true,
+  "nan_threshold_rejected": true,
+  "empty_calibration_rejected": true
+ },
+ "pass": true,
+ "n_cases": 17
+}

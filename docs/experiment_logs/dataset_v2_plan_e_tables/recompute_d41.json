@@ -1,0 +1,91 @@
+{
+ "generated": "2026-12-21T02:12:43",
+ "git_head": "216bb6b41347ffd23be3b09b72e54f33405c5079",
+ "source": "/home/user/hdd/jialiang/offgrid-da/data/dataset_v2_plan_e/20261221/calibration/calibration.json",
+ "source_sha256": "43e77d7e0e3ee997e08f7d793c25bb0e157e769e442dcf777e91a99d68345588",
+ "thresholds_e1_sha256": "f4e76665e175f40985b4bd1b1181b22830c60ec1908bbd35a30cc644dd5f9987",
+ "e1_reproduced": true,
+ "e1_counts": {
+  "validation_new_new": {
+   "pairs": 48,
+   "items": 19680,
+   "exceedances": 31,
+   "by_stat": {
+    "bias": 15,
+    "abs_max": 13,
+    "rmse": 3
+   },
+   "cycles_with_exceedance": 11,
+   "cycles_total": 16,
+   "q_100_items": 14,
+   "channel_metric_cells_exceeding": 15
+  },
+  "calibration_new_new_exceedances_vs_own_bound": 0,
+  "calibration_new_old": 36,
+  "validation_new_old": 55
+ },
+ "recheck_accounting": {
+  "triggers": 31,
+  "recheck_runs": 31,
+  "unique_cycles": 11,
+  "triggers_persisting_in_recheck": 8,
+  "additional_items_in_rechecks": 25,
+  "total_recheck_exceedances": 33,
+  "note": "E-v1 ran one re-check per trigger (31 runs on 11 cycles); '33' is the full rescan of the 31 re-check comparisons (8 persisted triggers + 25 items of the re-check pair itself), not a transformation of 31 into 33"
+ },
+ "e2_alternative_rules": {
+  "validation_new_new_comparisons": 48,
+  "calibration_day5_comparisons": 48,
+  "merged_comparisons": 96,
+  "rule": "T = 2 × linear quantile(0.999) of |bias| / rmse / P99 / P99.9 / max over the calibration comparisons; exceedance = strictly greater",
+  "day5_only_thresholds_on_2019_validation": {
+   "violations_cells": 3,
+   "of": 410,
+   "items": [
+    {
+     "channel": "q_100",
+     "stat": "bias",
+     "value": 2.920752259741342e-11,
+     "bound": 2.8628304882255712e-11
+    },
+    {
+     "channel": "q_100",
+     "stat": "abs_max",
+     "value": 7.682228897465393e-08,
+     "bound": 4.087790784979006e-08
+    },
+    {
+     "channel": "z_100",
+     "stat": "abs_max",
+     "value": 4.625,
+     "bound": 4.34228125
+    }
+   ]
+  },
+  "merged_thresholds_on_2019_validation": {
+   "violations_cells": 0,
+   "of": 410,
+   "items": []
+  },
+  "merged_thresholds_on_same_merged_data": {
+   "violations_cells": 0,
+   "of": 410,
+   "note": "zero on the data the thresholds were derived from proves nothing about generalisation"
+  },
+  "old_report_2_of_410_explanation": {
+   "recomputed_p99_x2_day5_only_abs_p99_cells": 0,
+   "channels": [],
+   "note": "the D4.1 report quoted 'P99.9×2 → 2/410' from an inline quick calculation that took a per-channel pandas quantile of the calibration pairs and compared it with the validation per-channel maximum; the exact E-v2 recomputation (absolute bias, linear quantile, strictly greater, all five metrics) is given above — the old figure is superseded and listed as an erratum"
+  },
+  "denominators": {
+   "channel_metric_cells": "82 channels × 5 metrics = 410 cells; a cell counts once if any pair exceeds (max over pairs)",
+   "per_pair_items": "48 validation pairs × 410 = 19,680 items (the 0.16 % figure)",
+   "cycles": "16 validation cycles; 11 had at least one exceedance"
+  }
+ },
+ "errata": [
+  "D4.1 report §0/§3: 'validation new-new exceedances 31 → 33 after re-check' must read: 31 triggers, 31 re-check runs; the re-check comparisons contain 33 exceedances (8 persisted triggers + 25 new items of the re-check pair)",
+  "D4.1 report §4 option 1 quoted 'P99.9×2 → 2/410': superseded by the exact recomputation in e2_alternative_rules"
+ ],
+ "status": "reproduced"
+}

@@ -196,7 +196,7 @@ def calibrate(run_dir: Path) -> dict:
            "q_100_field_std_by_cycle": q100_month, "q_100_noise_over_std": float(np.median([r["abs_max"] for rows in comps for r in rows if r["channel"] == "q_100"]) / np.median(list(q100_month.values()))),
            "new_old_reconciliation": "96 new-old pairs computed (information only)", "inputs_manifest_sha256": C.sha256_file(out / "inputs_manifest.json"), "calibration_script_sha256": th["calibration_script_sha256"]}
     C.atomic_json(out / "calibration_e2.json", doc)
-    REL.write({"state": "LOCKED", "inputs_manifest_sha256": doc["inputs_manifest_sha256"], "thresholds_sha256": th["sha256"], "device_env": {"gpu_uuid_validation": recA["env"]["cuda_visible_devices"], "aifs_venv": {k: recA["env"][k] for k in ("torch", "cuda", "anemoi_inference", "earthkit_regrid", "numpy", "allow_tf32_matmul", "allow_tf32_cudnn", "bf16_autocast")}, "weight_matrices": recA["weight_matrices"], "checkpoint_sha256": C.CKPT_SHA}})
+    REL.write({"state": "LOCKED", "inputs_manifest_sha256": doc["inputs_manifest_sha256"], "thresholds_sha256": C.sha256_file(out / "thresholds_e2.json"), "device_env": {"gpu_uuid_validation": recA["env"]["cuda_visible_devices"], "aifs_venv": {k: recA["env"][k] for k in ("torch", "cuda", "anemoi_inference", "earthkit_regrid", "numpy", "allow_tf32_matmul", "allow_tf32_cudnn", "bf16_autocast")}, "weight_matrices": recA["weight_matrices"], "checkpoint_sha256": C.CKPT_SHA}})
     C.ledger_add("note", stage="D4.2b-calibrated", thresholds_sha256=th["sha256"], n_comparisons=len(comps))
     return doc
 
@@ -374,14 +374,15 @@ def fault_injection(run_dir: Path) -> dict:
 
 
 # ---------------------------------------------------------------------------------------------- READY_FOR_D5
-def issue_ready(run_dir: Path, regression_json: Path) -> dict:
+def issue_ready(run_dir: Path, regression_json: Path, reissue: bool = False) -> dict:
     rec = REL.load(verify_bound=False)
-    if rec["state"] != "VALIDATED":
+    if rec["state"] != "VALIDATED" and not (reissue and rec["state"] == "READY_FOR_D5"):
         raise REL.ReleaseError(f"cannot issue READY_FOR_D5 from {rec['state']}")
     rc = C.read_json(run_dir / "d42a/recompute_d41.json"); fi = C.read_json(run_dir / "d42b/fault_injection.json"); reg = C.read_json(regression_json)
     if rc["status"] != "reproduced" or not fi["pass"] or not reg.get("passed") or reg.get("failed"):
         raise REL.ReleaseError(f"evidence incomplete: recompute={rc['status']} fault_injection={fi['pass']} regression={reg.get('passed')}")
     import shutil
     shutil.copyfile(regression_json, run_dir / "d42b/offline_regression.json")
-    REL.write({"state": "READY_FOR_D5", "recompute_sha256": C.sha256_file(run_dir / "d42a/recompute_d41.json"), "fault_injection_sha256": C.sha256_file(run_dir / "d42b/fault_injection.json"), "regression_sha256": C.sha256_file(run_dir / "d42b/offline_regression.json")})
+    REL.write({"state": "READY_FOR_D5", "recompute_sha256": C.sha256_file(run_dir / "d42a/recompute_d41.json"), "fault_injection_sha256": C.sha256_file(run_dir / "d42b/fault_injection.json"), "regression_sha256": C.sha256_file(run_dir / "d42b/offline_regression.json"),
+               "thresholds_sha256": C.sha256_file(run_dir / "calibration/thresholds_e2.json"), "inputs_manifest_sha256": C.sha256_file(run_dir / "calibration/inputs_manifest.json"), "validation_sha256": C.sha256_file(run_dir / "d42b/validation_2020.json")})   # every bound value is the FILE sha of the evidence on disk
     return REL.require_ready()

@@ -50,7 +50,18 @@ def write(record: dict) -> dict:
     cur = load(verify_bound=False) if (REL_DIR / "release.json").exists() else None
     new_state = record["state"]
     if cur is not None:
-        if new_state not in NEXT.get(cur["state"], ()):
+        if cur["state"] == "READY_FOR_D5" and new_state == "READY_FOR_D5":
+            # re-issue is allowed only for a record that was never usable (its own gate rejects it) and before any D5 artefact exists
+            try:
+                load(verify_bound=True)
+                raise ReleaseError("READY_FOR_D5 is valid — re-issue refused (use it; a code change needs a new D4.2 verdict)")
+            except ReleaseError as e:
+                if "is valid" in str(e):
+                    raise
+            if any((C.RUN_DIR / "frames").glob("*/done_*.json")) or any((C.RUN_DIR / "months").glob("*/PUBLISHED")):
+                raise ReleaseError("D5 artefacts already exist under the current record — re-issue refused")
+            record["superseded_signature"] = cur["signature"]; record["reissue_reason"] = record.get("reissue_reason", "binding corrected before first use")
+        elif new_state not in NEXT.get(cur["state"], ()):
             raise ReleaseError(f"illegal transition {cur['state']} → {new_state}")
     elif new_state != "CALIBRATING":
         raise ReleaseError("the first record must be CALIBRATING")

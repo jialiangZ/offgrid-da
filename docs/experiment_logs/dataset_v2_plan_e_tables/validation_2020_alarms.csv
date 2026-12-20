@@ -1,0 +1,2 @@
+sample_id,pair,channel,stat,value,bound,unit,lat,lon,neigh5_mean_abs,ref_std
+20200720T00Z,A0B,q_250,abs_max,4.808607627637684e-06,4.612668126355857e-06,kg/kg,31.5,75.0,6.014905193296726e-07,8.251564118069107e-05

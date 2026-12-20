@@ -157,7 +157,7 @@ def cmd_validate_2020(args):
 def cmd_issue_ready(args):
     C.ensure_run_root(create=True)
     from offgrid_da.dataset_v2.plan_e import calibration_v2 as CV
-    rec = CV.issue_ready(C.RUN_DIR, Path(args.regression)); print(json.dumps({"state": rec["state"], "signature": rec["signature"]}, indent=1)); return rec
+    rec = CV.issue_ready(C.RUN_DIR, Path(args.regression), reissue=args.reissue); print(json.dumps({"state": rec["state"], "signature": rec["signature"]}, indent=1)); return rec
 
 
 def cmd_supervisor(args):
@@ -192,15 +192,34 @@ def cmd_tables(args):
     import shutil
     dst = ROOT / "docs/experiment_logs/dataset_v2_plan_e_tables"; dst.mkdir(parents=True, exist_ok=True)
     R = C.RUN_DIR; copied = {}
-    for name, p in {"d0_protocol_registration.json": R / "d0_protocol_registration.json", "coverage_classes_by_year.csv": R / "d41/coverage_classes_by_year.csv", "coverage_classes_month_phase.csv": R / "d41/coverage_classes_month_phase.csv",
+    for name, p in {"d0_protocol_registration.json": R / "d0_protocol_registration.json", "release.json": R / "release/release.json", "supervisor_stage.json": R / "supervisor/stage.json", "supervisor_history.jsonl": R / "supervisor/history.jsonl",
+                    "recompute_d41.json": R / "d42a/recompute_d41.json", "pair_channel_stats_with_ids.csv": R / "d42a/pair_channel_stats_with_ids.csv", "e2_thresholds_day5_only_2019.json": R / "d42a/e2_thresholds_day5_only_2019.json", "e2_thresholds_merged_2019.json": R / "d42a/e2_thresholds_merged_2019.json",
+                    "calibration_e2.json": R / "calibration/calibration_e2.json", "thresholds_e2.json": R / "calibration/thresholds_e2.json", "calibration_e2_key_channels.csv": R / "calibration/calibration_e2_key_channels.csv", "inputs_manifest.json": R / "calibration/inputs_manifest.json",
+                    "validation_2020_summary.json": R / "d42b/validation_2020_summary.json", "validation_2020_cycles.csv": R / "d42b/validation_2020_cycles.csv", "validation_2020_alarms.csv": R / "d42b/validation_2020_alarms.csv", "validation_2020_new_old_bias_direction.csv": R / "d42b/validation_2020_new_old_bias_direction.csv",
+                    "fault_injection.json": R / "d42b/fault_injection.json", "offline_regression.json": R / "d42b/offline_regression.json", "acceptance_v2.json": R / "d50/acceptance_v2.json", "NC_status.json": R / "freeze/NC_status.json",
+                    "state_stats.json": R / "stats/state_stats.json", "loss_weights.json": R / "stats/loss_weights.json", "implementation_check.json": R / "stats/implementation_check.json",
+                    "summary_2023.json": R / "prep2023/tables/summary_2023.json", "subsets.json": R / "prep2023/tables/subsets.json", "cycles_2023_status.csv": R / "prep2023/tables/cycles_2023_status.csv", "by_season.csv": R / "prep2023/tables/by_season.csv", "by_month.csv": R / "prep2023/tables/by_month.csv", "by_phase.csv": R / "prep2023/tables/by_phase.csv",
+                    "backgrounds_manifest_2023.json": R / "prep2023/backgrounds_manifest.json", "era5_identity.json": R / "prep2023/era5_identity.json", "SEALED.json": R / "prep2023/SEALED.json", "backgrounds_manifest.json": R / "prep2023/backgrounds_manifest.json", "coverage_classes_by_year.csv": R / "d41/coverage_classes_by_year.csv", "coverage_classes_month_phase.csv": R / "d41/coverage_classes_month_phase.csv",
                     "coverage_classes.json": R / "d41/coverage_classes.json", "gap_categories.csv": R / "d41/gap_categories.csv", "v1_reconciliation_r5.json": R / "d41/v1_reconciliation_r5.json", "resource_plan_r6.json": R / "d41/resource_plan_r6.json",
                     "calibration_summary.json": R / "calibration/calibration_summary.json", "thresholds_locked_v1.json": R / "calibration/thresholds.json", "key_channels_by_pair.csv": R / "calibration/key_channels_by_pair.csv",
                     "new_old_bias_by_channel.csv": R / "calibration/new_old_bias_by_channel.csv", "pairs_overview.csv": R / "calibration/pairs_overview.csv", "channel_absmax_cal_vs_val.csv": R / "calibration/channel_absmax_cal_vs_val.csv",
                     "all_pair_channel_stats.csv": R / "calibration/all_pair_channel_stats.csv", "budget.json": R / "ledger/budget.json"}.items():
         if p.exists() and p.stat().st_size < 30 * 2 ** 20:
             shutil.copyfile(p, dst / name); copied[name] = p.stat().st_size
-    # compact calibration summary (records stripped of per-channel tables)
-    cal = C.read_json(R / "calibration/calibration.json")
+    # compact validation summary (records stripped) for the new run
+    vp = R / "d42b/validation_2020.json"
+    if vp.exists() and vp.stat().st_size < 200 * 2 ** 20:
+        v = C.read_json(vp); C.atomic_json(R / "d42b/validation_2020_summary.json", {k: x for k, x in v.items() if k != "records"}); shutil.copyfile(R / "d42b/validation_2020_summary.json", dst / "validation_2020_summary.json"); copied["validation_2020_summary.json"] = (R / "d42b/validation_2020_summary.json").stat().st_size
+    for extra in ("months", "d50", "d51", "stats/computation.json", "stats/implementation_check.json", "prep2023/tables/by_season_phase.csv", "prep2023/metar_fetch_summary.json", "prep2023/tables/coverage_classes_2023.csv"):
+        pass
+    # month summaries / manifests (small)
+    for mp in sorted((R / "months").glob("*/summary.json")):
+        if mp.stat().st_size < 2 ** 20:
+            shutil.copyfile(mp, dst / f"month_{mp.parent.name}_summary.json"); copied[f"month_{mp.parent.name}_summary.json"] = mp.stat().st_size
+    # compact calibration summary (records stripped of per-channel tables) — E-v1 layout
+    cal = C.read_json(R / "calibration/calibration.json") if (R / "calibration/calibration.json").exists() else None
+    if cal is None:
+        print(json.dumps({"dst": str(dst), "copied": copied}, indent=1)); return dst
     summ = {k: v for k, v in cal.items() if k not in ("records", "calibration_new_old_exceedances", "validation_new_old_exceedances", "thresholds", "rechecks")}
     summ["rechecks_compact"] = [{"sample_id": r["sample_id"], "trigger": r["trigger"], "n_exceedances_after_recheck": len(r["exceedances"])} for r in cal.get("rechecks", [])]
     summ["thresholds_channels_key"] = {c: cal["thresholds"]["channels"][c] for c in ("2t", "10u", "10v", "msl", "t_850", "u_500", "z_500", "q_850", "q_100", "w_500")}
@@ -211,10 +230,12 @@ def cmd_tables(args):
 
 def cmd_status(args):
     C.ensure_run_root(create=False)
+    from offgrid_da.dataset_v2.plan_e import release as REL, supervisor as SV
     st = M.all_months_status(); b = C.budget_snapshot()
     counts = {k: sum(1 for v in st.values() if v == k) for k in ("published", "failed", "generating", "downloaded", "pending")}
     cal = C.read_json(C.RUN_DIR / "calibration/calibration.json") if (C.RUN_DIR / "calibration/calibration.json").exists() else None
-    out = {"months": counts, "budget": b, "calibration": ({"verdict": cal["verdict"], "gpu_s": cal["gpu_seconds_this_calibration"]} if cal else None),
+    out = {"run_id": C.RUN_ID, "release_state": REL.state(), "supervisor_stage": (C.read_json(C.RUN_DIR / "supervisor/stage.json") if (C.RUN_DIR / "supervisor/stage.json").exists() else None), "blocked": C.blocked(), "stop": C.stop_requested(),
+           "months": counts, "budget": b, "calibration": ({"verdict": cal["verdict"], "gpu_s": cal["gpu_seconds_this_calibration"]} if cal else None),
            "last_events": [{k: v for k, v in e.items() if k in ("at", "event", "stage", "month", "bytes", "wall_s", "gpu_seconds", "objects")} for e in C.ledger_events()[-8:]],
            "not_published": [k for k, v in st.items() if v != "published"][:10]}
     print(json.dumps(out, indent=1, default=C._json_default)); return out
@@ -234,7 +255,7 @@ def main(argv=None):
     sub.add_parser("d42a").set_defaults(fn=cmd_d42a)
     sub.add_parser("calibrate-e2").set_defaults(fn=cmd_calibrate_e2)
     p = sub.add_parser("validate-2020"); p.add_argument("--gpu", type=int, default=3, choices=(2, 3)); p.set_defaults(fn=cmd_validate_2020)
-    p = sub.add_parser("issue-ready"); p.add_argument("--regression", required=True, help="offline regression summary json (passed=True, failed=0)"); p.set_defaults(fn=cmd_issue_ready)
+    p = sub.add_parser("issue-ready"); p.add_argument("--regression", required=True, help="offline regression summary json (passed=True, failed=0)"); p.add_argument("--reissue", action="store_true", help="correct the bindings of a READY record that its own gate rejects (no D5 artefact may exist)"); p.set_defaults(fn=cmd_issue_ready)
     p = sub.add_parser("supervisor"); p.add_argument("--run-id", required=True); p.add_argument("--gpu", type=int, default=3, choices=(2, 3)); p.set_defaults(fn=cmd_supervisor)
     p = sub.add_parser("d51-run"); p.add_argument("--gpu", type=int, default=3, choices=(2, 3)); p.set_defaults(fn=cmd_d51_run)
     p = sub.add_parser("ratify-thresholds"); p.add_argument("--file", default=None); p.add_argument("--authority", default=None); p.add_argument("--rule", default=None); p.set_defaults(fn=cmd_ratify)   # withdrawn: always refuses

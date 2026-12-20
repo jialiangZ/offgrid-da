@@ -370,3 +370,27 @@ def test_prep2023_entry_requires_temporary_authorisation_and_closes(run, monkeyp
     (P.P23 / "SEALED.json").write_text("{}")
     with pytest.raises(PermissionError):
         P.require_open()
+
+
+def test_release_reissue_only_for_unusable_record_and_before_d5_artefacts(run, monkeypatch):
+    monkeypatch.setattr(REL, "current_plan_sha_matches", lambda: True)
+    for f in REL.BOUND_FILES.values():
+        p = run / f; p.parent.mkdir(parents=True, exist_ok=True); p.write_text(json.dumps({"f": f}))
+    bound = {k: REL.file_sha(v) for k, v in REL.BOUND_FILES.items()}
+    REL.write({"state": "CALIBRATING"}); REL.write({"state": "LOCKED", "thresholds_sha256": bound["thresholds"], "inputs_manifest_sha256": bound["inputs_manifest"]}); REL.write({"state": "VALIDATED", "validation_sha256": bound["validation"]})
+    ready = {f"{k}_sha256": bound[k] for k in ("recompute", "fault_injection", "regression", "thresholds", "inputs_manifest", "validation")}
+    REL.write({"state": "READY_FOR_D5", **ready})
+    good = REL.require_ready()["signature"]
+    with pytest.raises(REL.ReleaseError):
+        REL.write({"state": "READY_FOR_D5", **ready})   # valid record → no re-issue
+    (run / "d42b/validation_2020.json").write_text(json.dumps({"f": "changed"}))                     # make it unusable (drift)
+    with pytest.raises(REL.ReleaseError):
+        REL.require_ready()
+    REL.write({"state": "READY_FOR_D5", **ready, "reissue_reason": "test correction"})
+    rec = REL.load(verify_bound=False); assert rec["superseded_signature"] == good and rec["reissue_reason"] == "test correction"
+    (run / "d42b/validation_2020.json").write_text(json.dumps({"f": "d42b/validation_2020.json"}))
+    assert REL.require_ready()["signature"] == rec["signature"]
+    (run / "frames/2008").mkdir(parents=True); (run / "frames/2008/done_2008-01.json").write_text("{}")   # D5 artefact exists
+    (run / "d42b/validation_2020.json").write_text(json.dumps({"f": "changed again"}))
+    with pytest.raises(REL.ReleaseError):
+        REL.write({"state": "READY_FOR_D5", **ready})   # re-issue refused once D5 started

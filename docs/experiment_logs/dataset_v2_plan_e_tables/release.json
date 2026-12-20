@@ -1,0 +1,71 @@
+{
+ "run_id": "20261221b",
+ "purpose": "E-v2 calibration (2019) + independent validation (2020) → D5 NC ten-year build + sealed 2023 preparation (no training, no scoring)",
+ "plan_sha": "216bb6b41347ffd23be3b09b72e54f33405c5079",
+ "e1_plan_sha": "b4eb73bb1add065691be60fda43879bde368f004",
+ "git_head_at_issue": "9737e79474806f1f25c18a4f74492c6a8e36c5ec",
+ "run_code_sha256": "fab0774cbbd9ee914fbe400159bdc9fd8dd1acfd3c29ba83413e60ee8f72a31b",
+ "signature": "50ff4ef10570ac61977bdbf2a4e376eebb9c9883504b952741d41f0c23042102",
+ "inputs_manifest_sha256": "bc02e96c4f31e98df58f7174d2c359fe2eb4fbf3fcb31f783ab90d43d5f79ba2",
+ "thresholds_sha256": "3cb5335943bd11c463756f64c8ac0d8523837fd461dd1f9d7395126455b031e8",
+ "device_env": {
+  "gpu_uuid_validation": "GPU-7f325da3-4c4e-9abc-9b82-13bd9b7dac72",
+  "aifs_venv": {
+   "torch": "2.8.0+cu128",
+   "cuda": "12.8",
+   "anemoi_inference": "0.6.3",
+   "earthkit_regrid": "0.4.0",
+   "numpy": "2.5.4",
+   "allow_tf32_matmul": false,
+   "allow_tf32_cudnn": true,
+   "bf16_autocast": true
+  },
+  "weight_matrices": {
+   "in_0p25_to_n320_linear": "7b6bbe377fac69c04f9b40fc54a854843ab69f0b26fde9e90ab105391a5d5e2f",
+   "out_n320_to_0p25_linear": "fd804ec56b77d83eb864bb05a258718346b821359820deceb5b2a4e4fa131ffe"
+  },
+  "checkpoint_sha256": "6acedcd2baee0e4a9ac6e8a9193b594247305801a26932aca5a3dee49ac3da8c",
+  "gpu_uuid_validation_2020": "GPU-7f325da3-4c4e-9abc-9b82-13bd9b7dac72",
+  "validation_gpu": {
+   "index": 3,
+   "uuid": "GPU-7f325da3-4c4e-9abc-9b82-13bd9b7dac72",
+   "name": "NVIDIA RTX PRO 6000 Blackwell Workstation Edition",
+   "memory_used_MiB": 15,
+   "utilization_pct": 0
+  }
+ },
+ "validation_sha256": "7d498571bd4e9ccd928d2410aaa9afac1e6fa3d10552f0d36dd975f57eff5d93",
+ "recompute_sha256": "37008f1f9e552d088786a7fe9d1f534e310b01f51101eb73da0bc01a96145bf2",
+ "fault_injection_sha256": "be1d8d806875f894763d01c845f95fca31cb8444d59c2b4ee1021e5a0d602bc5",
+ "regression_sha256": "15ef12092ac1ff3e3dda9a0f53930196e6a7a5ec8f1b7d7ba0c896972969125e",
+ "state": "READY_FOR_D5",
+ "superseded_signature": "fa7cb8a3e42fd079e139222a7bcc788c7cab3bc9c27ac44f198bc44bd4d7bae1",
+ "reissue_reason": "binding corrected before first use",
+ "history": [
+  {
+   "state": "CALIBRATING",
+   "at": "2026-12-21T02:13:40",
+   "git_head": "9737e79474806f1f25c18a4f74492c6a8e36c5ec"
+  },
+  {
+   "state": "LOCKED",
+   "at": "2026-12-21T02:14:21",
+   "git_head": "9737e79474806f1f25c18a4f74492c6a8e36c5ec"
+  },
+  {
+   "state": "VALIDATED",
+   "at": "2026-12-21T02:31:25",
+   "git_head": "9737e79474806f1f25c18a4f74492c6a8e36c5ec"
+  },
+  {
+   "state": "READY_FOR_D5",
+   "at": "2026-12-21T02:31:53",
+   "git_head": "9737e79474806f1f25c18a4f74492c6a8e36c5ec"
+  },
+  {
+   "state": "READY_FOR_D5",
+   "at": "2026-12-21T02:32:53",
+   "git_head": "9737e79474806f1f25c18a4f74492c6a8e36c5ec"
+  }
+ ]
+}
