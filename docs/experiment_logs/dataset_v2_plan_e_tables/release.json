@@ -3,9 +3,9 @@
  "purpose": "E-v2 calibration (2019) + independent validation (2020) → D5 NC ten-year build + sealed 2023 preparation (no training, no scoring)",
  "plan_sha": "216bb6b41347ffd23be3b09b72e54f33405c5079",
  "e1_plan_sha": "b4eb73bb1add065691be60fda43879bde368f004",
- "git_head_at_issue": "9737e79474806f1f25c18a4f74492c6a8e36c5ec",
- "run_code_sha256": "fab0774cbbd9ee914fbe400159bdc9fd8dd1acfd3c29ba83413e60ee8f72a31b",
- "signature": "50ff4ef10570ac61977bdbf2a4e376eebb9c9883504b952741d41f0c23042102",
+ "git_head_at_issue": "e6bd5f4e5e00c9cc2e1254f2ab8047b745fe6954",
+ "run_code_sha256": "3a22ac04dd4e2be0278d3d98097b55e511d3cbc5f09b7d7435fb56cff95749d1",
+ "signature": "6bf62b3cb464b2f0307fe345c584ec66e34b2b1c2b7b4680936c18dbbf8b8245",
  "inputs_manifest_sha256": "bc02e96c4f31e98df58f7174d2c359fe2eb4fbf3fcb31f783ab90d43d5f79ba2",
  "thresholds_sha256": "3cb5335943bd11c463756f64c8ac0d8523837fd461dd1f9d7395126455b031e8",
  "device_env": {
@@ -37,10 +37,10 @@
  "validation_sha256": "7d498571bd4e9ccd928d2410aaa9afac1e6fa3d10552f0d36dd975f57eff5d93",
  "recompute_sha256": "37008f1f9e552d088786a7fe9d1f534e310b01f51101eb73da0bc01a96145bf2",
  "fault_injection_sha256": "be1d8d806875f894763d01c845f95fca31cb8444d59c2b4ee1021e5a0d602bc5",
- "regression_sha256": "15ef12092ac1ff3e3dda9a0f53930196e6a7a5ec8f1b7d7ba0c896972969125e",
- "state": "READY_FOR_D5",
- "superseded_signature": "fa7cb8a3e42fd079e139222a7bcc788c7cab3bc9c27ac44f198bc44bd4d7bae1",
+ "regression_sha256": "9138dd8aeff30225575fd64717a9234ece19e6005528e8ea771a1da21b3bb21b",
+ "superseded_signature": "50ff4ef10570ac61977bdbf2a4e376eebb9c9883504b952741d41f0c23042102",
  "reissue_reason": "binding corrected before first use",
+ "state": "READY_FOR_D5",
  "history": [
   {
    "state": "CALIBRATING",
@@ -66,6 +66,11 @@
    "state": "READY_FOR_D5",
    "at": "2026-12-21T02:32:53",
    "git_head": "9737e79474806f1f25c18a4f74492c6a8e36c5ec"
+  },
+  {
+   "state": "READY_FOR_D5",
+   "at": "2026-12-21T02:48:01",
+   "git_head": "e6bd5f4e5e00c9cc2e1254f2ab8047b745fe6954"
   }
  ]
 }

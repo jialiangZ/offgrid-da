@@ -1,8 +1,8 @@
 {
- "generated": "2026-12-21T02:23:39",
- "cmd": ".venv/bin/python -m pytest tests -q -m 'not slow and not requires_gcs' -p no:cacheprovider (CUDA_VISIBLE_DEVICES=2, tmux plan_e_regr)",
- "tests": 410,
- "passed": 409,
+ "generated": "2026-12-21T02:48:00",
+ "cmd": ".venv/bin/python -m pytest tests -q -m 'not slow and not requires_gcs' -p no:cacheprovider (CUDA_VISIBLE_DEVICES=2, tmux plan_e_regr2; after the era5 directory fix)",
+ "tests": 411,
+ "passed": 410,
  "failed": 0,
  "skipped": 1,
  "skipped_names": [
@@ -14,9 +14,9 @@
  "deselected": 43,
  "mark": "not slow and not requires_gcs",
  "new_modules": {
-  "tests": 49,
+  "tests": 50,
   "failed": []
  },
- "wall_s": 424.6,
+ "wall_s": 424.0,
  "junit_xml": "outputs/dataset_v2_plan_e/20261221b/logs/pytest_full.xml (HDD)"
 }

@@ -1,0 +1,2 @@
+{"at": "2026-12-21T02:35:44", "stage": "d50_download", "status": "started", "git_head": "e6bd5f4e5e00c9cc2e1254f2ab8047b745fe6954", "run_id": "20261221b", "attempt": 1}
+{"at": "2026-12-21T02:37:44", "stage": "d50_download", "status": "retry", "git_head": "e6bd5f4e5e00c9cc2e1254f2ab8047b745fe6954", "run_id": "20261221b", "exit_code": 1, "attempt": 1}

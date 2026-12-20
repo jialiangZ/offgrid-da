@@ -26,6 +26,7 @@ def prep_module():
     if _MOD is None:
         spec = importlib.util.spec_from_file_location("prepare_era5_1998_2020", C.ERA5_SCRIPT); mod = importlib.util.module_from_spec(spec); spec.loader.exec_module(mod)
         mod.OUT = C.RUN_DIR / "era5/full"; mod.STAGE = C.RUN_DIR / "era5/staging"; mod.REPORT = C.RUN_DIR / "era5/prepare_report.json"
+        mod.OUT.mkdir(parents=True, exist_ok=True); mod.STAGE.mkdir(parents=True, exist_ok=True)       # the WB2 job() renames staging → full: both must exist
         _MOD = mod
     return _MOD
 
