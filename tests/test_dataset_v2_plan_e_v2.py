@@ -341,7 +341,7 @@ def test_supervisor_lock_is_single_instance(run):
 
 def test_supervisor_refuses_without_ready(run, monkeypatch):
     monkeypatch.setattr(C, "RUN_ID", "test_run")
-    assert SV.main("test_run") == 3                                                     # no release record → refused, no tmux launched
+    assert SV.main("test_run") == 0                                                     # no release record → deliberate refusal (exit 0: no systemd revival), no tmux launched
     assert SV.main("other_run") == 2
 
 
@@ -390,7 +390,7 @@ def test_release_reissue_only_for_unusable_record_and_before_d5_artefacts(run, m
     rec = REL.load(verify_bound=False); assert rec["superseded_signature"] == good and rec["reissue_reason"] == "test correction"
     (run / "d42b/validation_2020.json").write_text(json.dumps({"f": "d42b/validation_2020.json"}))
     assert REL.require_ready()["signature"] == rec["signature"]
-    (run / "frames/2008").mkdir(parents=True); (run / "frames/2008/done_2008-01.json").write_text("{}")   # D5 artefact exists
+    (run / "months/2008-02/raw").mkdir(parents=True); (run / "months/2008-02/raw/state_20080201T00.npz").write_text("x")   # D5 product exists
     (run / "d42b/validation_2020.json").write_text(json.dumps({"f": "changed again"}))
     with pytest.raises(REL.ReleaseError):
         REL.write({"state": "READY_FOR_D5", **ready})   # re-issue refused once D5 started

@@ -108,8 +108,8 @@ def cmd_month(args):
 
 def cmd_d50(args):
     C.ensure_run_root(create=False)
-    if not (C.RUN_DIR / "calibration/thresholds.json").exists():
-        raise SystemExit("locked thresholds missing — run `calibrate` first (D4.1 R2)")
+    from offgrid_da.dataset_v2.plan_e import release as REL
+    REL.require_ready("D5.0 pilot")                                     # E-v2: the only gate (thresholds_e2 is bound inside the record)
     acc = M.d50_pilot(gpu_index=args.gpu); print(json.dumps({k: v for k, v in acc.items() if k != "projections"}, indent=1, default=C._json_default)); return acc
 
 

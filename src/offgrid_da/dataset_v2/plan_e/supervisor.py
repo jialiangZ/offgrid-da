@@ -136,12 +136,13 @@ def main(run_id: str, gpu: int = 3) -> int:
         try:
             rec = REL.load(verify_bound=False)
         except REL.ReleaseError as e:
-            record(None, "refused", state="NONE", reason=str(e)[:200]); print(f"refused: {e}"); return 3
+            record(None, "refused", state="NONE", reason=str(e)[:200]); print(f"refused: {e}"); return 0      # deliberate refusal: no revival
         if rec["state"] != "READY_FOR_D5":
-            record(None, "refused", state=rec["state"]); print(f"refused: release state {rec['state']}"); return 3
+            record(None, "refused", state=rec["state"]); print(f"refused: release state {rec['state']}"); return 0
         launcher = Launcher(C.ROOT, C.REPO_PY, run_id, gpu)
         res = run_stages(launcher)
-        return 0 if res["status"] == "COMPLETE" else 1
+        # a deliberate stop (BLOCKED / FAILED after bounded retries) exits 0 so the user service does not revive it; only crashes are non-zero
+        return 0 if res["status"] in ("COMPLETE", "BLOCKED", "FAILED") else 1
     finally:
         try:
             fcntl.flock(lock, fcntl.LOCK_UN); lock.close()

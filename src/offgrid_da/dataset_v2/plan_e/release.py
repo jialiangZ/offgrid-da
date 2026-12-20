@@ -58,8 +58,9 @@ def write(record: dict) -> dict:
             except ReleaseError as e:
                 if "is valid" in str(e):
                     raise
-            if any((C.RUN_DIR / "frames").glob("*/done_*.json")) or any((C.RUN_DIR / "months").glob("*/PUBLISHED")):
-                raise ReleaseError("D5 artefacts already exist under the current record — re-issue refused")
+            # inputs already fetched (frames) are reversible and threshold-independent; D5 *products* (generated backgrounds / published months) are not
+            if any((C.RUN_DIR / "months").glob("*/PUBLISHED")) or any((C.RUN_DIR / "months").glob("*/raw/state_*.npz")):
+                raise ReleaseError("D5 products (generated backgrounds / published months) already exist under the current record — re-issue refused")
             record["superseded_signature"] = cur["signature"]; record["reissue_reason"] = record.get("reissue_reason", "binding corrected before first use")
         elif new_state not in NEXT.get(cur["state"], ()):
             raise ReleaseError(f"illegal transition {cur['state']} → {new_state}")
