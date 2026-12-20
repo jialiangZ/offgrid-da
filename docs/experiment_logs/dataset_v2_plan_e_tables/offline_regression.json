@@ -1,6 +1,6 @@
 {
- "generated": "2026-12-21T03:58:53",
- "cmd": ".venv/bin/python -m pytest tests -q -m 'not slow and not requires_gcs' -p no:cacheprovider (CUDA_VISIBLE_DEVICES=2, tmux plan_e_regr5; after the chain_signature fix)",
+ "generated": "2026-12-21T04:07:57",
+ "cmd": ".venv/bin/python -m pytest tests -q -m 'not slow and not requires_gcs' -p no:cacheprovider (CUDA_VISIBLE_DEVICES=2, tmux plan_e_regr6; after the D5.0 drill-order fix)",
  "tests": 412,
  "passed": 411,
  "failed": 0,
@@ -17,6 +17,6 @@
   "tests": 51,
   "failed": []
  },
- "wall_s": 370.6,
+ "wall_s": 417.5,
  "junit_xml": "outputs/dataset_v2_plan_e/20261221b/logs/pytest_full.xml (HDD)"
 }

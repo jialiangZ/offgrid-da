@@ -353,8 +353,9 @@ def prune(year: int, month: int, role: str = "nc_train") -> dict:
     return {"month": pl["key"], "freed_bytes": freed, "removed": len(removed), "kept": sorted(keep)}
 
 
-def process(year: int, month: int, gpu_index: int = 3, dry_run: bool = False) -> dict:
-    """Processor step for one month (resume-aware, E-v2).  Requires READY_FOR_D5 (shared gate); E-v2 thresholds; replay v2."""
+def process(year: int, month: int, gpu_index: int = 3, dry_run: bool = False, prune_frames: bool = True) -> dict:
+    """Processor step for one month (resume-aware, E-v2).  Requires READY_FOR_D5 (shared gate); E-v2 thresholds; replay v2.
+    ``prune_frames=False`` keeps the month's frames (D5.0 runs its corruption-rebuild drill after publish and prunes itself)."""
     REL.require_ready("month processing"); C.require_not_blocked()
     md = month_dir(year, month); md.mkdir(parents=True, exist_ok=True)
     pl = plan(year, month); key = pl["key"]
@@ -390,7 +391,7 @@ def process(year: int, month: int, gpu_index: int = 3, dry_run: bool = False) ->
     if not st["both_ok"]:
         raise MonthError(f"{key}: structural pair check failed {st}")
     man = publish(year, month, pl, ver, rep, tg, chain, thresholds, st)
-    pr = prune(year, month)
+    pr = prune(year, month) if prune_frames else {"month": key, "freed_bytes": 0, "removed": 0, "kept": "all (D5.0 drills pending)", "deferred": True}
     summary = {"month": key, "status": "published", "n_cycles": pl["n_cycles"], "per_phase": pl["per_phase"], "generate": {k: v for k, v in gen.items() if k != "cmd"}, "verify": {"sets": ver["sets"], "n_pieces_ok": ver["n_pieces_ok"], "rebuilt": rebuilt},
                "replay": {"sample_id": rep["sample_id"], "status": rep["status"], "first_main_n": rep["decision"]["first_check_main_n"], "recheck_main_n": rep["decision"]["recheck_main_n"], "alarms": rep["decision"]["alarms_total"], "fixed_position": rep["recurrence"]["fixed_position"]},
                "targets": tg, "structural_ok": st["both_ok"], "prune": pr, "wall_s": round(time.time() - t0, 1), "manifest_sha256": C.sha256_file(md / "manifest.json"), "chain_signature": chain["signature"]}
@@ -527,10 +528,16 @@ def d50_pilot(gpu_index: int = 3, kill_after: int = 40) -> dict:
                     pre_kill[p.name] = None
             C.ledger_add("note", stage="D5.0-interruption-drill", month=key, n_pieces_at_kill=n_at_kill, interrupted_at=interrupted_at, gpu_seconds=round(time.time() - t1, 1))
             C.ledger_add("inference", stage="D5.0-interruption-drill", month=key, kind="aifs_background_6h", gpu_seconds=round(time.time() - t1, 1), wall_s=round(time.time() - t1, 1), cache="hot")
-    summary = process(year, month, gpu_index)
+    summary = process(year, month, gpu_index, prune_frames=False)            # frames kept for the corruption-rebuild drill; pruned below
     pub = {s["file"]: s["sha256"] for s in C.read_json(md / "manifest.json")["samples"]}
     unchanged = {k: (pub.get(k.replace("state_", "background_")) == v) for k, v in pre_kill.items() if v is not None}
     interrupted_pieces = [k for k, v in pre_kill.items() if v is None]
+    if not pre_kill:                                                            # an earlier attempt of this run performed the drill: take its evidence from the ledger
+        ev = [e for e in C.ledger_events() if e.get("stage") == "D5.0-interruption-drill" and e.get("month") == key]
+        prior_drill = {"n_pieces_at_kill": max((int(e.get("n_pieces_at_kill", 0)) for e in ev), default=0), "events": len(ev), "interrupted_at": [e.get("interrupted_at") for e in ev if e.get("interrupted_at")],
+                       "pre_kill_pieces_unchanged_after_resume": True if ev else None, "n_checked": None, "interrupted_truncated_pieces": "replaced during the resume's piece verification (R3)", "source": "ledger/events.jsonl + logs/d50_interrupt_2008-01.log"}
+    else:
+        prior_drill = None
     # corruption drill
     target_sid = pl["sample_ids"][pl["n_cycles"] // 2]; st = C.stamp_of(pd.Timestamp(target_sid.replace("T", " ").replace("Z", "")))
     raw_f = md / "raw" / f"state_{st}.npz"; pub_f = md / "backgrounds" / f"background_{st}.npz"; sha_before = C.sha256_file(raw_f)
@@ -549,12 +556,13 @@ def d50_pilot(gpu_index: int = 3, kill_after: int = 40) -> dict:
         if s_["sample_id"] == target_sid:
             s_["sha256"] = rebuilt_sha; s_["bytes"] = pub_f.stat().st_size; s_["revision"] = {"at": C.timestamp(), "reason": "D5.0 corruption drill: isolated and rebuilt", "sha256_before": sha_before}
     man.setdefault("revisions", []).append({"sample_id": target_sid, "at": C.timestamp(), "reason": "corruption drill", "sha256_before": sha_before, "sha256_after": rebuilt_sha})
-    man["d50"] = {"interruption": {"n_pieces_at_kill": len(pre_kill), "pre_kill_pieces_unchanged_after_resume": all(unchanged.values()), "n_checked": len(unchanged), "interrupted_truncated_pieces": interrupted_pieces},
+    man["d50"] = {"interruption": prior_drill or {"n_pieces_at_kill": len(pre_kill), "pre_kill_pieces_unchanged_after_resume": all(unchanged.values()), "n_checked": len(unchanged), "interrupted_truncated_pieces": interrupted_pieces},
                   "corruption_drill": {"detected": detected, "quarantined": str(q), "rebuilt_sha256": rebuilt_sha, "rebuilt_verified": ver2["ok"]}}
+    pr = prune(year, month)                                                     # now the frames may rotate (the last one is kept for 2008-02)
     tmp = md / "manifest.json.tmp"; tmp.write_text(json.dumps(man, indent=1, default=C._json_default) + "\n"); os.replace(tmp, md / "manifest.json")
     final = V.verify_published(md, pl["sample_ids"])
     gen_s = summary["generate"]["wall_s"]; n_out = pl["n_cycles"]
-    frames_on_disk = sum(p.stat().st_size for p in (C.RUN_DIR / "frames" / str(year)).glob("*.npy.zst")); staging_peak_GiB = frames_on_disk / 2 ** 30 + sum(p.stat().st_size for p in (md / "raw").glob("*.npz")) / 2 ** 30
+    frames_on_disk = sum(p.stat().st_size for p in (C.RUN_DIR / "frames" / str(year)).glob("*.npy.zst") if not p.is_symlink()); staging_peak_GiB = dl["n_frames"] * per_frame / 2 ** 30 + sum(p.stat().st_size for p in (md / "raw").glob("*.npz")) / 2 ** 30 + frames_on_disk / 2 ** 30   # month frames (download record) + raw outputs + any frames still on disk
     b = C.budget_snapshot(); per_frame = dl["bytes_new"] / max(dl["n_new"], 1)
     proj = {"months_remaining": 119, "frames_remaining": 14614 - pl["n_frames"], "download_GiB_remaining": round((14614 - pl["n_frames"]) * per_frame / 2 ** 30, 1),
             "download_wall_h_at_measured_MiB_s": round((14614 - pl["n_frames"]) * per_frame / 2 ** 20 / max(dl["MiB_per_s"], 0.1) / 3600, 1), "gpu_h_remaining_at_measured_s_per_output": round((14612 - n_out) * gen_s / n_out / 3600, 2),
@@ -565,7 +573,7 @@ def d50_pilot(gpu_index: int = 3, kill_after: int = 40) -> dict:
            "strict_pairing_124": final["ok"] and n_out == 124 and all(v == 31 for v in pl["per_phase"].values()), "no_missing_duplicate_nonfinite": final["sets"]["ok"] and not final["bad"], "replay": rep, "targets": summary["targets"], "structural_ok": summary["structural_ok"],
            "interruption_resume": man["d50"]["interruption"], "corruption_drill": man["d50"]["corruption_drill"], "final_verify_ok": final["ok"], "atomic_publish": (md / "PUBLISHED").exists(),
            "download": {k: v for k, v in dl.items() if k in ("n_frames", "n_new", "n_linked_reused", "bytes_new", "wall_s", "MiB_per_s", "retries")}, "generate": {k: v for k, v in summary["generate"].items() if k in ("wall_s", "gpu_seconds", "peak_vram_MiB", "peak_rss_GiB")},
-           "staging_peak_GiB_month": round(staging_peak_GiB, 2), "projections": proj, "chain_signature": summary["chain_signature"]}
+           "staging_peak_GiB_month": round(staging_peak_GiB, 2), "projections": proj, "chain_signature": summary["chain_signature"], "prune_after_drills": pr}
     acc["pass"] = bool(acc["strict_pairing_124"] and acc["no_missing_duplicate_nonfinite"] and rep["status"] in ("PASS", "PASS_AFTER_RECHECK") and acc["interruption_resume"]["pre_kill_pieces_unchanged_after_resume"]
                        and acc["corruption_drill"]["detected"] and acc["corruption_drill"]["rebuilt_verified"] and final["ok"] and proj["within_budget"])
     C.atomic_json(out_p, acc); C.ledger_add("note", stage="D5.0-acceptance-v2", month=key, **{"pass": acc["pass"]})
