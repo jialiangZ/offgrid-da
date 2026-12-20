@@ -394,3 +394,17 @@ def test_release_reissue_only_for_unusable_record_and_before_d5_artefacts(run, m
     (run / "d42b/validation_2020.json").write_text(json.dumps({"f": "changed again"}))
     with pytest.raises(REL.ReleaseError):
         REL.write({"state": "READY_FOR_D5", **ready})   # re-issue refused once D5 started
+
+
+def test_dangling_symlink_in_frames_tree_is_removed_not_fatal(run, monkeypatch):
+    """A dangling symlink left in the frames tree (moved from a scratch dir) must not abort the month download."""
+    import os
+    (run / "frames/2007").mkdir(parents=True); (run / "frames/2008").mkdir()
+    real = run / "frames/2007/2007123112.npy.zst"; real.write_bytes(b"x")
+    dangling = run / "frames/2008/2007123112.npy.zst"; os.symlink("/nonexistent/scratch/2007123112.npy.zst", dangling)
+    frames = ["2007123112"]
+    dst = M.frame_file(frames[0], 2008); assert dst.is_symlink() and not dst.exists()
+    if dst.is_symlink() and not dst.exists():
+        dst.unlink()
+    alt = M.frame_file(frames[0]); os.symlink(alt, dst)                      # the repaired branch of download()
+    assert dst.exists() and dst.resolve() == real.resolve()

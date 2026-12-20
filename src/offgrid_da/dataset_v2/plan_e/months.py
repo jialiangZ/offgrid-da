@@ -127,10 +127,14 @@ def download(year: int, month: int, workers: int = DOWNLOAD_WORKERS, dry_run: bo
     # make frames living in another year directory visible to the script's skip-existing check (same stamp, target dir of --year)
     for f in frames:
         dst = frame_file(f, year)
+        if dst.is_symlink() and not dst.exists():
+            dst.unlink()                                                    # dangling link (e.g. moved from a scratch tree) — never a frame
         if not dst.exists():
             alt = frame_file(f)
-            if alt.exists():
-                dst.parent.mkdir(parents=True, exist_ok=True); os.symlink(alt, dst)
+            if alt.exists() and alt.resolve() != dst.resolve():
+                dst.parent.mkdir(parents=True, exist_ok=True)
+                if not dst.is_symlink() and not dst.exists():
+                    os.symlink(alt, dst)
     t0 = time.time(); retries = 0
     cmd = [str(C.REPO_PY), str(C.PREPARE_SCRIPT), "--year", str(year), "--start", _iso_from_stamp(frames[0]), "--end", _iso_from_stamp(_add6(frames[-1])), "--data-root", str(C.RUN_DIR / "frames"), "--workers", str(workers)]
     for attempt in range(3):

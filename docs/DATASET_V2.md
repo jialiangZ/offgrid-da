@@ -1,6 +1,6 @@
-# Dataset V2 — 使用说明（方案 E，E-v1）
+# Dataset V2 — 使用说明（方案 E-v2：D4.2 独立验证 + D5 自动构建）
 
-> 版本 `E-v1` ｜ 计划 [`DATASET_V2_PLAN_E.md`](DATASET_V2_PLAN_E.md) @ `b4eb73b`（接续 [C+ 计划](DATASET_V2_CPLUS_PLAN.md) @ `ffb17d8` 与 [D0–D4 审计](experiment_logs/2026-12-20_dataset_v2_cplus_数据可用性与扩充成本审计报告.md)）｜ 报告 [`experiment_logs/2026-12-21_dataset_v2_cplus_方案E数据构建与冻结报告.md`](experiment_logs/2026-12-21_dataset_v2_cplus_方案E数据构建与冻结报告.md) ｜ 小表 [`experiment_logs/dataset_v2_plan_e_tables/`](experiment_logs/dataset_v2_plan_e_tables/)
+> 版本 `E-v2` ｜ 计划 [`DATASET_V2_PLAN_E_D42_D53.md`](DATASET_V2_PLAN_E_D42_D53.md) @ `216bb6b`（Issue #6；沿用 [`DATASET_V2_PLAN_E.md`](DATASET_V2_PLAN_E.md) @ `b4eb73b` 第 1、3–6 节与 R1、R3–R7；[C+ 计划](DATASET_V2_CPLUS_PLAN.md) @ `ffb17d8`）｜ 报告 [`experiment_logs/2026-12-21_dataset_v2_cplus_方案E复核与构建报告.md`](experiment_logs/2026-12-21_dataset_v2_cplus_方案E复核与构建报告.md)（E-v1 D4.1 报告 [`…方案E数据构建与冻结报告.md`](experiment_logs/2026-12-21_dataset_v2_cplus_方案E数据构建与冻结报告.md)）｜ 小表 [`experiment_logs/dataset_v2_plan_e_tables/`](experiment_logs/dataset_v2_plan_e_tables/)
 
 本页回答"怎么用、现在到哪"。路径相对仓库根；`outputs/` 不入库，HDD 大文件以清单 sha 核对。
 
@@ -8,16 +8,19 @@
 
 | 阶段 | 状态 |
 |---|---|
-| D4.1 R1–R7 | **完成**：逐通道验收、32 周期校准协议与执行、缺件拒绝、覆盖分类、V1 对账勘误、资源账本、权限绑定；测试 27 项 |
-| R2 校准判定 | **FAIL（门禁）**：身份项全部通过、无系统偏差、环境一致；但锁定阈值规则（校准集新-新上界 ×1.5）在独立验证集上有 31 项超限（19,680 个统计量的 0.16 %），同输入复核后仍 33 项 → **批量发布停止**，阈值规则提交研究端修订（报告 §4） |
-| D5.0 / D5.1 / D5.2 / D5.3 | **未启动**（等待阈值批准；续跑点见 §5） |
+| D4.1（E-v1） | 完成；R2 校准 FAIL 记录保留（`20261221/`，只读），不追认 |
+| D4.2a 复算 | 完成：31/19,680、36、55 全部重现；复核账目 31 次 = 8 持续 + 25 新增 = 33（全量重扫）；替代规则 3/410（仅 5 日）与 0/410（合并）精确重算，旧 2/410 勘误 |
+| D4.2b E-v2 | **VALIDATED**：2019 年 96 比较锁定阈值（`T = 2 × linear quantile(0.999)`，零→严格零）；2020 年 32 新周期首检主判据零超限、1 项 abs_max 报警、无漂移；合成故障 17/17；离线回归 410 过 |
+| 放行 | **READY_FOR_D5**（签名 `6bf62b3c…`，绑定计划/代码/输入/阈值/设备/证据 sha）；`ratify-thresholds` 已撤回 |
+| D5.0–D5.3 | 由串行监督服务自动执行（见报告 §5 逐阶段状态）；运行根 `outputs/dataset_v2_plan_e/20261221b/` |
 
 ## 2. 分区与访问
 
 - 可信日历：C+ 签名日历 `outputs/dataset_v2_cplus/20261220/split_calendar.json`（26,300 周期，签名 `ab543db6…`，加载时验证）；活动视图 2008–2023 共 23,376 周期（四相位各 5,844），签名 `8467e924…`。
 - 角色：2008–2017 nc_train，2018–2020 da_train，2021 validation，2022 historical（仅元数据），2023 primary_test（仅隔离制备，评分封存）；2024–2025 不在活动清单。
 - **唯一读取入口**：`offgrid_da.dataset_v2.plan_e.binding.Binding(purpose)`。调用方只给 sample_id 与制品类型；角色、规范路径、签名全部由可信日历 + 已发布清单解析；打开前检查角色/用途白名单、跨年依赖白名单（仅 2008←2007、2023←2022 首 12 h）、符号链接逃逸、未发布/过期 sha；打开后核对内嵌时间与内容 sha。**禁止凭调用方日期放行**。
-- 用途：`nc_fit`（仅 2008–2017 背景+目标）、`nc_prep`（月构建）、`replay_2019` / `calibration_2019`、`prep2023`（材料化/解码/完整性，禁止误差与新息统计）、`loader_nc`、`metadata`；`loader_test` 不授予任何访问。
+- 用途：`nc_fit`（仅 2008–2017 背景+目标）、`nc_prep`（月构建）、`replay_2019` / `calibration_2019`（E-v1）、`prep2023`（材料化/解码/完整性，禁止误差与新息统计；需 READY + NC_READY + 临时 OPEN 标记，任何退出即关闭）、`loader_nc`、`metadata`；`loader_test` 不授予任何访问。
+- **放行门禁**：`release.require_ready()` 是 CLI、库、恢复与自动队列共用的唯一检查——放行记录签名绑定 E-v2 计划 SHA、流水线代码 sha、输入清单、阈值、设备环境、状态与独立验证/复算/故障注入/离线回归证据 sha；任一漂移即拒绝（需新 D4.2 裁决）。
 
 ## 3. 产物与加载器（冻结后生效）
 
@@ -29,21 +32,19 @@
 ## 4. 命令
 
 ```
-.venv/bin/python scripts/dataset_v2_plan_e.py d0            # 协议登记（环境、存储、GPU、日历、链 SHA）
-.venv/bin/python scripts/dataset_v2_plan_e.py d41           # R4 覆盖分类 + R5 对账 + R6 资源计划
-.venv/bin/python scripts/dataset_v2_plan_e.py calibrate --gpu 3      # R2（tmux）
-.venv/bin/python scripts/dataset_v2_plan_e.py ratify-thresholds --file <json> --authority "<Issue/commit>"   # 研究端批准阈值修订
-tmux new-session -d -s plan_e_dl  'cd <仓库> && .venv/bin/python scripts/dataset_v2_plan_e.py download-loop'
-tmux new-session -d -s plan_e_d50 'cd <仓库> && .venv/bin/python scripts/dataset_v2_plan_e.py d50 --gpu 3'
-tmux new-session -d -s plan_e_proc 'cd <仓库> && .venv/bin/python scripts/dataset_v2_plan_e.py process-loop --from 2008-02'
-systemd-run --user --unit=plan_e_watchdog --property=Restart=always bash scripts/dataset_v2_plan_e_watchdog.sh   # 看门狗：按序维持以上三个会话
-.venv/bin/python scripts/dataset_v2_plan_e.py status        # 月份状态、预算、账本
-.venv/bin/python scripts/dataset_v2_plan_e.py freeze        # D5.2：统计、冻结、重载测试
-.venv/bin/python scripts/dataset_v2_plan_e.py prep2023 --i-accept-prep-only [--step ...]   # D5.3（封存后拒绝）
-.venv/bin/python scripts/dataset_v2_plan_e.py seal2023
+OFFGRID_DA_PLAN_E_RUN_ID=20261221b .venv/bin/python scripts/dataset_v2_plan_e.py d0                  # 协议登记（新运行根）
+.venv/bin/python scripts/dataset_v2_plan_e.py d42a                                               # D4.1 复算（只读 20261221/）
+.venv/bin/python scripts/dataset_v2_plan_e.py calibrate-e2                                       # E-v2 阈值锁定 + 合成故障
+tmux new-session -d -s plan_e_val20 'cd <仓库> && .venv/bin/python scripts/dataset_v2_plan_e.py validate-2020 --gpu 3'
+.venv/bin/python scripts/dataset_v2_plan_e.py issue-ready --regression <离线回归 json>              # READY_FOR_D5（唯一放行入口）
+systemd-run --user --unit=plan_e_supervisor --property=Restart=on-failure --property=StartLimitIntervalSec=3600 --property=StartLimitBurst=3 \
+    --property=WorkingDirectory=<仓库> --setenv=OFFGRID_DA_PLAN_E_RUN_ID=20261221b bash scripts/dataset_v2_plan_e_supervisor.sh   # 串行 D5.0→D5.3
+.venv/bin/python scripts/dataset_v2_plan_e.py status                                             # 放行状态、阶段、预算、账本
+.venv/bin/python scripts/dataset_v2_plan_e.py export-tables
+# 暂停：touch outputs/dataset_v2_plan_e/20261221b/STOP（安全边界暂停，移除后恢复）；阻断：BLOCKED_* 需人工清除；旧 E-v1 看门狗与 ratify-thresholds 已废弃
 ```
 
-恢复：帧按"已存在即跳过"、背景按"已存在即跳过"续跑；任何中断后每件重新 sha + 加载校验（无账本 sha 的文件视为未验证）；月份隔离；`STOP` 文件暂停（看门狗不再重启会话）。
+恢复：监督服务重启后先核对证据，已完成阶段跳过；帧按"已存在即跳过"、背景按"已存在即跳过"续跑；任何中断后每件重新 sha + 加载校验（无账本 sha 的文件视为未验证）；月份失败至多重试 2 次后 `BLOCKED_PROCESS`（不复活）；下载领先处理 ≤ 1 月；`STOP` 在安全边界暂停。
 
 ## 5. 不做的事
 

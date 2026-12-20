@@ -1,5 +1,7 @@
 # dataset_v2_cplus ｜ 方案 E 数据构建与冻结报告（D4.1 完成；D5.0–D5.3 未启动——R2 门禁停止）
 
+> **后续（2026-12-21，E-v2）**：本报告的 R2 判定、复核计数（"31 → 33"）与替代规则数字（"2/410"）由 [方案 E-v2 复核与构建报告](2026-12-21_dataset_v2_cplus_方案E复核与构建报告.md) 复算并勘误（§D4.2a）；原 FAIL 记录与阈值保留只读，不追认。
+
 | 项 | 值 |
 |---|---|
 | 实验 ID | `dataset_v2_cplus`（Dataset V2，方案 E-v1；计划 [`docs/DATASET_V2_PLAN_E.md`](../DATASET_V2_PLAN_E.md) @ `b4eb73b`，Issue #5；接续 C+ D0–D4 [审计报告](2026-12-20_dataset_v2_cplus_数据可用性与扩充成本审计报告.md)） |
