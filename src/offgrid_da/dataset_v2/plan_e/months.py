@@ -412,15 +412,21 @@ def downloader_loop(months: list[tuple[int, int]], workers: int = DOWNLOAD_WORKE
     out = []
     for i, (y, m) in enumerate(months):
         C.wait_while_stopped(what=f"downloader before {C.month_key(y, m)}"); C.require_not_blocked()
-        if i > 0 and prefetch_months >= 0:
-            prev = month_dir(*months[i - 1]); t0 = time.time()
-            while not ((prev / "PUBLISHED").exists() and C.read_json(prev / "manifest.json").get("status") == "published"):
-                if (prev / "FAILED").exists() or C.blocked():
+        # prefetch limit: month i may be fetched while month i−1 is being processed, but month i−2 must already be published
+        # (download leads the processor by at most one month; a failed / blocked previous month stops the downloader)
+        if i >= 2 and prefetch_months >= 0:
+            gate = month_dir(*months[i - 2]); t0 = time.time()
+            while not ((gate / "PUBLISHED").exists() and C.read_json(gate / "manifest.json").get("status") == "published"):
+                if (gate / "FAILED").exists() or C.blocked():
                     out.append({"month": C.month_key(y, m), "status": "stopped_previous_month_failed"}); return out
-                C.wait_while_stopped(what=f"downloader waiting for {prev.name}")
+                C.wait_while_stopped(what=f"downloader waiting for {gate.name} (prefetch limit)")
                 if time.time() - t0 > 14 * 24 * 3600:
                     out.append({"month": C.month_key(y, m), "status": "timeout_waiting_previous_month"}); return out
                 time.sleep(60)
+        if i >= 1 and prefetch_months >= 0:
+            prev = month_dir(*months[i - 1])
+            if (prev / "FAILED").exists() or C.blocked():
+                out.append({"month": C.month_key(y, m), "status": "stopped_previous_month_failed"}); return out
         if m == 1:
             C.check_budget(planned_transfer_bytes=0)
             e = era5.ensure_year(y)

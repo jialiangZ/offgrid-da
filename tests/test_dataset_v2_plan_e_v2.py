@@ -213,12 +213,13 @@ def test_downloader_prefetch_limit_waits_for_previous_month(run, monkeypatch):
     monkeypatch.setattr(M.era5, "ensure_year", lambda y: {"bytes_new": 0})
     for (y, m) in C.NC_MONTHS[:3]:
         M.month_dir(y, m).mkdir(parents=True, exist_ok=True)
-    # month 1 published, month 2 not → the downloader may fetch 1 and 2 (lead ≤ 1) then must stop at 3
+    # month 1 published, month 2 not → the downloader may fetch 1, 2 AND 3 (prefetch: month 3 needs month 1 published, i.e. download
+    # runs while month 2 is being processed) but must stop at month 4 (needs month 2 published)
     (M.month_dir(2008, 1) / "PUBLISHED").write_text("x"); (M.month_dir(2008, 1) / "manifest.json").write_text(json.dumps({"status": "published"}))
     monkeypatch.setattr(M.time, "sleep", lambda s: (_ for _ in ()).throw(TimeoutError()))
-    with pytest.raises(TimeoutError):                                                       # month 3 blocks waiting for month 2's publication → the wait loop is entered (never downloads)
-        M.downloader_loop([(2008, 1), (2008, 2), (2008, 3)], prefetch_months=1)
-    assert calls == [(2008, 1), (2008, 2)]
+    with pytest.raises(TimeoutError):                                                       # month 4 blocks waiting for month 2's publication → the wait loop is entered (never downloads)
+        M.downloader_loop([(2008, 1), (2008, 2), (2008, 3), (2008, 4)], prefetch_months=1)
+    assert calls == [(2008, 1), (2008, 2), (2008, 3)]
 
 
 def test_downloader_stops_when_previous_month_failed(run, monkeypatch):

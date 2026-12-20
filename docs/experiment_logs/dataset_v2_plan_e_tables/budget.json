@@ -1,17 +1,17 @@
 {
- "transfer_TiB": 0.0608,
- "transfer_GiB": 62.24,
+ "transfer_TiB": 0.1027,
+ "transfer_GiB": 105.19,
  "transfer_limit_TiB": 4.0,
- "transfer_bytes_incl_retries": 66825689886,
+ "transfer_bytes_incl_retries": 112941589847,
  "transfer_retry_bytes": 0,
- "gpu_hours": 0.567,
+ "gpu_hours": 0.689,
  "gpu_limit_hours": 36.0,
- "hdd_on_disk_TiB": 0.0379,
- "hdd_peak_TiB": 0.0379,
+ "hdd_on_disk_TiB": 0.0389,
+ "hdd_peak_TiB": 0.0389,
  "hdd_peak_limit_TiB": 1.0,
  "nvme_temp_GiB": 0.0,
- "hdd_on_disk_bytes": 41628682851,
- "hdd_peak_bytes": 41671490692,
+ "hdd_on_disk_bytes": 42808929539,
+ "hdd_peak_bytes": 42808929539,
  "carried_over_e_v1": {
   "gpu_hours": 0.197,
   "transfer_bytes": 0,
@@ -19,19 +19,19 @@
  },
  "by_event": {
   "download": {
-   "n": 8,
-   "bytes": 66825689886,
-   "wall_s": 2416.6,
+   "n": 10,
+   "bytes": 112941589847,
+   "wall_s": 4392.6,
    "gpu_seconds": 0.0
   },
   "note": {
-   "n": 42,
+   "n": 44,
    "bytes": 0,
    "wall_s": 0.0,
    "gpu_seconds": 1009.8
   },
   "storage": {
-   "n": 10,
+   "n": 13,
    "bytes": 0,
    "wall_s": 0.0,
    "gpu_seconds": 0.0
@@ -43,41 +43,41 @@
    "gpu_seconds": 1572.97
   },
   "inference": {
-   "n": 9,
+   "n": 11,
    "bytes": 0,
-   "wall_s": 456.90000000000003,
-   "gpu_seconds": 456.90000000000003
+   "wall_s": 884.2,
+   "gpu_seconds": 884.2
   },
   "replay": {
-   "n": 1,
+   "n": 2,
    "bytes": 0,
-   "wall_s": 10.35,
-   "gpu_seconds": 10.35
+   "wall_s": 21.71,
+   "gpu_seconds": 21.71
   },
   "publish": {
-   "n": 4,
-   "bytes": 4084148841,
+   "n": 5,
+   "bytes": 5040209107,
    "wall_s": 0.0,
    "gpu_seconds": 0.0
   },
   "prune": {
-   "n": 1,
-   "bytes": -25647157218,
+   "n": 3,
+   "bytes": -75243381349,
    "wall_s": 0.0,
    "gpu_seconds": 0.0
   }
  },
- "n_events": 139,
- "at": "2026-12-21T05:10:15",
+ "n_events": 152,
+ "at": "2026-12-21T06:24:16",
  "last_event": {
-  "at": "2026-12-21T05:10:15",
+  "at": "2026-12-21T06:24:16",
   "event": "storage",
-  "git_head": "863c8f5d6c3813fd03f95f767b484b635e83c8a5",
-  "pid": 1972768,
-  "on_disk_bytes": 41671490692,
-  "transfer_TiB": 0.0608,
-  "gpu_hours": 0.567,
-  "stage": "D5.1-month",
-  "month": "2008-01"
+  "git_head": "f26ad10c37b8c7bb91b2d33d2af2493398c52899",
+  "pid": 2028779,
+  "on_disk_bytes": 42771002320,
+  "transfer_TiB": 0.1027,
+  "gpu_hours": 0.689,
+  "stage": "D5.1-download",
+  "month": "2008-03"
  }
 }

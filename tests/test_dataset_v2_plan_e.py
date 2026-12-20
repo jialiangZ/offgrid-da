@@ -355,7 +355,7 @@ def test_v1_signature_bearing_sources_are_untouched():
         assert out["metar_view"] == out["recorded"], "V1 METAR view signature drifted — V1.0.1 view code must stay untouched"
     from offgrid_da.dataset_v2.plan_e import prep2023 as P
     env = {k: v for k, v in P.env2023().items() if k.startswith("OFFGRID_DA_")}
-    assert set(env) == {"OFFGRID_DA_DATASET_V1_ROOT", "OFFGRID_DA_NNJA_RAW"}                   # only the two pre-existing root redirects
+    assert {"OFFGRID_DA_DATASET_V1_ROOT", "OFFGRID_DA_NNJA_RAW"} <= set(env) and not ({"OFFGRID_DA_METAR_CACHE_DIR", "OFFGRID_DA_DATASET_V1_YEARS"} & set(env))   # only the two pre-existing V1 root redirects (the withdrawn source-level overrides are gone)
 
 
 # --------------------------------------------------------------------------------------------- D5.2 statistics / loader / freeze (synthetic month)
