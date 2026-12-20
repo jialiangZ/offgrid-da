@@ -390,10 +390,18 @@ def test_release_reissue_only_for_unusable_record_and_before_d5_artefacts(run, m
     rec = REL.load(verify_bound=False); assert rec["superseded_signature"] == good and rec["reissue_reason"] == "test correction"
     (run / "d42b/validation_2020.json").write_text(json.dumps({"f": "d42b/validation_2020.json"}))
     assert REL.require_ready()["signature"] == rec["signature"]
-    (run / "months/2008-02").mkdir(parents=True); (run / "months/2008-02/PUBLISHED").write_text("x")   # D5 product (published month) exists
+    (run / "months/2008-02").mkdir(parents=True); (run / "months/2008-02/PUBLISHED").write_text("x")   # a published month that does NOT verify (no manifest)
     (run / "d42b/validation_2020.json").write_text(json.dumps({"f": "changed again"}))
     with pytest.raises(REL.ReleaseError):
-        REL.write({"state": "READY_FOR_D5", **ready})   # re-issue refused once D5 started
+        REL.write({"state": "READY_FOR_D5", **ready})   # re-issue refused while a published month fails verification
+    # a published month that verifies set-exactly (synthetic) allows the re-issue and is recorded as re-verified
+    md = run / "months/2008-02"; a = _state(5); (md / "backgrounds").mkdir(exist_ok=True)
+    samples = []
+    for sid in M.plan(2008, 2)["sample_ids"]:
+        st = C.stamp_of(pd.Timestamp(sid.replace("T", " ").replace("Z", ""))); f = md / "backgrounds" / f"background_{st}.npz"; _write(f, a); samples.append({"sample_id": sid, "file": f.name, "sha256": V.sha256(f)})
+    (md / "manifest.json").write_text(json.dumps({"status": "published", "samples": samples}))
+    REL.write({"state": "READY_FOR_D5", **ready})
+    assert REL.load(verify_bound=False)["reverified_published_months"] == ["2008-02"]
 
 
 def test_dangling_symlink_in_frames_tree_is_removed_not_fatal(run, monkeypatch):

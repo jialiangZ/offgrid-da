@@ -94,8 +94,8 @@ def cmd_download_loop(args):
 
 def cmd_process_loop(args):
     C.ensure_run_root(create=False); months = _months(args.from_, args.to)
-    if not (C.RUN_DIR / "calibration/thresholds.json").exists():
-        raise SystemExit("locked thresholds missing — run `calibrate` first (D4.1 R2)")
+    from offgrid_da.dataset_v2.plan_e import release as REL
+    REL.require_ready("D5.1 processing loop")                              # E-v2: the only gate (thresholds_e2 is bound inside the record)
     stop = C.RUN_DIR / "STOP" if args.stop_file is None else Path(args.stop_file)
     out = M.processor_loop(months, gpu_index=args.gpu, stop_file=stop)
     print(json.dumps(out, indent=1, default=C._json_default)); return out

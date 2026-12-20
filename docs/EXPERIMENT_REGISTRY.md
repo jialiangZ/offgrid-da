@@ -700,3 +700,17 @@
 **产物**：`outputs/dataset_v2_plan_e/20261221/`（HDD：`d0_protocol_registration.json`、`d41/`、`calibration/`、`ledger/`、`logs/`）；`docs/experiment_logs/2026-12-21_dataset_v2_cplus_方案E数据构建与冻结报告.md`；`docs/DATASET_V2.md`；小表 `docs/experiment_logs/dataset_v2_plan_e_tables/`；代码 `src/offgrid_da/dataset_v2/plan_e/`、`scripts/dataset_v2_plan_e{,_forward}.py`、`scripts/dataset_v2_plan_e_watchdog.sh`、`src/offgrid_da/dataset_v2/audit.py`（R4 列修复）；测试 `tests/test_dataset_v2_plan_e.py`（27）。
 
 **待决 / 下一步**：研究端裁定阈值修订规则（推荐：校准+验证合并新-新分布 P99.9×2，月度回放以 bias/rmse 为主判据、abs_max 仅报警）。批准后一条命令启动看门狗自动完成 D5.0–D5.3。
+
+## 阶段 16：Dataset V2 方案 E-v2——D4.2 独立验证与 D5.0–D5.3 自动构建（dataset_v2_cplus，2026-12-21，D4.2 / D5）
+
+**动机**：研究端以 E-v2（计划 `docs/DATASET_V2_PLAN_E_D42_D53.md` @ `216bb6b`，Issue #6）替代 E-v1 的 R2 校准、判断、复核与调度规则：先可复现地复算 D4.1，修复复核计数与授权机制，锁定 E-v2 阈值并以 2020 年 32 个新周期独立验证；通过后以签名绑定的放行记录自动开启 D5.0 首月试点 → 十年构建 → 统计冻结 → 2023 制备 → 封存，长作业由仅监督的用户服务按串行状态机驱动。保留原 FAIL、原阈值、旧权重与 V1.0.1。
+
+**做法**：新模块 `recompute_d41`（原件复算）、`calibration_v2`（E-v2 阈值 `2 × linear quantile(0.999)`，主判据 |bias|/rmse/P99/P99.9，abs_max 仅报警，每周期至多一次新进程复核，新旧偏差方向 ≥30/32 触发漂移复核，合成故障门禁）、`release`（CALIBRATING→LOCKED→VALIDATED→READY_FOR_D5，签名绑定计划/代码/输入/阈值/设备/证据 sha，`require_ready()` 为唯一门禁，`ratify-thresholds` 撤回）、`supervisor` + `scripts/dataset_v2_plan_e_supervisor.sh`（systemd 用户单元 Restart=on-failure，StartLimitBurst=3；tmux 阶段；单实例锁；STOP 安全边界暂停；BLOCKED 不复活；下载领先 ≤1 月；有限重试）；`months` 的回放 v2、D5.0 演练顺序与无效发布月重开；`prep2023` 的隔离子进程（V1 根目录断言）与临时授权标记。
+
+**结论**：
+- **D4.2a**：验证新-新 31/19,680（bias 15 / rmse 3 / max 13；11/16 周期；q_100 14）、校准新旧 36、验证新旧 55 全部重现；复核 31 触发 = 31 次复核（11 周期），8 持续 + 25 新增 = 33 为全量重扫；替代规则精确值 3/410（仅 5 日）与 0/410（合并，不证泛化）；旧"2/410"与"31→33"勘误。
+- **D4.2b**：阈值锁定（96 比较）；2020 独立验证 **VALIDATED**（32/32 周期，39,360 项主判据零超限，1 项 abs_max 报警，无漂移，GPU 0.24 h）；合成故障 17/17；离线回归 413 过 → READY_FOR_D5（签名 `63f9941d…`）。九次重签全部源于工程缺陷修正（ERA5 目录、悬空符号链接、d50 旧阈值检查、监督退出码、链签名常量、演练顺序、子集时间戳、METAR 视图隔离、预测变量顺序），均在任何月份发布之前，记录与账本完整。
+- **D5.0**：2008-01 PASS（124/124、中断与损坏演练、回放 PASS、原子发布）；余下 119 月预测在预算内（传输 ≈3.1 TiB、GPU ≈16 h）。
+- **D5.1–D5.3**：由监督服务自动执行；状态与数字见报告 §5（随构建更新）。D6 未启动。
+
+**产物**：`outputs/dataset_v2_plan_e/20261221b/`（HDD）；`docs/experiment_logs/2026-12-21_dataset_v2_cplus_方案E复核与构建报告.md`；`docs/DATASET_V2.md`（E-v2 状态与命令）；小表 `docs/experiment_logs/dataset_v2_plan_e_tables/`；代码与测试如上。

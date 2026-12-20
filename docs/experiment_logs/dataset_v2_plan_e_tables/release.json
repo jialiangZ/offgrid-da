@@ -3,9 +3,9 @@
  "purpose": "E-v2 calibration (2019) + independent validation (2020) → D5 NC ten-year build + sealed 2023 preparation (no training, no scoring)",
  "plan_sha": "216bb6b41347ffd23be3b09b72e54f33405c5079",
  "e1_plan_sha": "b4eb73bb1add065691be60fda43879bde368f004",
- "git_head_at_issue": "863c8f5d6c3813fd03f95f767b484b635e83c8a5",
- "run_code_sha256": "e646cb0a659e319d9d84809ca89dc6923b22f33021fd6be85e72a57d0fd557e5",
- "signature": "63f9941d43a98c2622399ffd88d8d3ad1cd78da5c0fa09626538535c6eac3bd6",
+ "git_head_at_issue": "6c386455aae4b84da58fece6b17f150375ec9419",
+ "run_code_sha256": "58489b29d6f54ee1b6bc7292a88424d9215bda612051107072249b09522370e1",
+ "signature": "4bbb0c6054cec84f7484dbbbb42093a3db9ffc41aecdd6c73cca62772c538eef",
  "inputs_manifest_sha256": "bc02e96c4f31e98df58f7174d2c359fe2eb4fbf3fcb31f783ab90d43d5f79ba2",
  "thresholds_sha256": "3cb5335943bd11c463756f64c8ac0d8523837fd461dd1f9d7395126455b031e8",
  "device_env": {
@@ -37,10 +37,13 @@
  "validation_sha256": "7d498571bd4e9ccd928d2410aaa9afac1e6fa3d10552f0d36dd975f57eff5d93",
  "recompute_sha256": "37008f1f9e552d088786a7fe9d1f534e310b01f51101eb73da0bc01a96145bf2",
  "fault_injection_sha256": "be1d8d806875f894763d01c845f95fca31cb8444d59c2b4ee1021e5a0d602bc5",
- "regression_sha256": "9bb666dbe4c409df2af68ae7e86093d835f07f2b6dde0c59c311eb9fc1dfdbbd",
- "superseded_signature": "eb5501ce835e58e8f177fd8e9bf2f5348cfe9ca20497f4c8eb337da462a0cc0d",
+ "regression_sha256": "07bf8ab3f64d654d80f4e27dbce6d72cfdc0fc97ad5e4360c863e5cb927062e2",
+ "superseded_signature": "63f9941d43a98c2622399ffd88d8d3ad1cd78da5c0fa09626538535c6eac3bd6",
  "reissue_reason": "binding corrected before first use",
  "state": "READY_FOR_D5",
+ "reverified_published_months": [
+  "2008-01"
+ ],
  "history": [
   {
    "state": "CALIBRATING",
@@ -101,6 +104,11 @@
    "state": "READY_FOR_D5",
    "at": "2026-12-21T04:44:43",
    "git_head": "863c8f5d6c3813fd03f95f767b484b635e83c8a5"
+  },
+  {
+   "state": "READY_FOR_D5",
+   "at": "2026-12-21T05:42:50",
+   "git_head": "6c386455aae4b84da58fece6b17f150375ec9419"
   }
  ]
 }

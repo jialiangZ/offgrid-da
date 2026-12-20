@@ -58,9 +58,21 @@ def write(record: dict) -> dict:
             except ReleaseError as e:
                 if "is valid" in str(e):
                     raise
-            # inputs already fetched (frames) are reversible and threshold-independent; D5 *products* (generated backgrounds / published months) are not
-            if any((C.RUN_DIR / "months").glob("*/PUBLISHED")):
-                raise ReleaseError("D5 products (published months) already exist under the current record — re-issue refused; unpublished raw scratch files are re-verified piece by piece (R3) before any publish")
+            # Inputs already fetched (frames) are reversible and threshold-independent.  Published months may exist only if every one of them
+            # re-verifies (set-exact IDs + per-file sha + load) under the current code: the re-issue then records them as re-verified; an
+            # invalid month (corrupt / missing piece) blocks the re-issue until it is repaired or its marker removed.
+            published = sorted((C.RUN_DIR / "months").glob("*/PUBLISHED"))
+            if published:
+                from . import months as M, verify as V
+                bad = {}
+                for mk in published:
+                    md = mk.parent; y, m = int(md.name[:4]), int(md.name[5:7])
+                    v = V.verify_published(md, M.plan(y, m)["sample_ids"])
+                    if not v["ok"]:
+                        bad[md.name] = {"sets": v.get("sets"), "reason": v.get("reason"), "n_bad": len(v.get("bad", []))}
+                if bad:
+                    raise ReleaseError(f"published months fail verification — re-issue refused until repaired: {bad}")
+                record["reverified_published_months"] = [mk.parent.name for mk in published]
             record["superseded_signature"] = cur["signature"]; record["reissue_reason"] = record.get("reissue_reason", "binding corrected before first use")
         elif new_state not in NEXT.get(cur["state"], ()):
             raise ReleaseError(f"illegal transition {cur['state']} → {new_state}")

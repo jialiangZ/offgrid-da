@@ -158,7 +158,7 @@ def freeze(dry_run: bool = False) -> dict:
         prev_last = fr[-1]
     out.update({"n_samples": len(samples), "per_phase": per_phase, "expected_cycles": 14612, "expected_per_phase": 3653, "counts_ok": len(samples) == 14612 and all(v == 3653 for v in per_phase.values()),
                 "ids_unique": len(set(samples)) == len(samples), "cross_month_frame_continuity": continuity_ok, "month_manifest_sha256": manifest_shas,
-                "active_calendar_signature": C.active_calendar()["signature"], "thresholds_sha256": C.read_json(C.RUN_DIR / "calibration/thresholds.json")["sha256"] if (C.RUN_DIR / "calibration/thresholds.json").exists() else None})
+                "active_calendar_signature": C.active_calendar()["signature"], "thresholds_e2_sha256": C.read_json(C.RUN_DIR / "calibration/thresholds_e2.json")["sha256"] if (C.RUN_DIR / "calibration/thresholds_e2.json").exists() else None, "release_signature": REL.require_ready()["signature"]})
     complete = ready and out["counts_ok"] and out["ids_unique"] and continuity_ok
     if not complete:
         out["status"] = "NC_INCOMPLETE"; out["reason"] = "months not all published / counts / continuity"; out["release_signature"] = REL.require_ready()["signature"]; C.atomic_json(C.RUN_DIR / "freeze/NC_status.json", out); return out
