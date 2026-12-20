@@ -302,8 +302,9 @@ def structural_pair_check(year: int, month: int, v: pd.Timestamp, role: str = "n
 def chain_signature() -> dict:
     cal = C.read_json(C.RUN_DIR / "calibration/calibration.json") if (C.RUN_DIR / "calibration/calibration.json").exists() else None
     wm = (cal["records"][0]["env_A"] and C.read_json(C.RUN_DIR / "calibration" / cal["records"][0]["sample_id"] / "A_record.json")["weight_matrices"]) if cal else {}
-    d = {"old_chain_sha256": C.sha256_file(C.OLD_CHAIN), "prepare_script_sha256": C.sha256_file(C.PREPARE_SCRIPT), "forward_script_sha256": C.sha256_file(C.FORWARD) if (C.ROOT / "scripts/dataset_v2_plan_e_forward.py").exists() else None,
-         "checkpoint_sha256": C.sha256_file(C.AIFS_CKPT) if C.AIFS_CKPT.exists() else C.CKPT_SHA, "weight_matrices": wm, "aifs_venv": (cal["env_A_first"] if cal else C.env_versions().get("aifs_venv"))}
+    fwd = C.ROOT / "scripts/dataset_v2_plan_e_forward.py"
+    d = {"old_chain_sha256": C.sha256_file(C.OLD_CHAIN), "prepare_script_sha256": C.sha256_file(C.PREPARE_SCRIPT), "forward_script_sha256": C.sha256_file(fwd) if fwd.exists() else None,
+         "checkpoint_sha256": C.sha256_file(C.AIFS_CKPT) if C.AIFS_CKPT.exists() else C.CKPT_SHA, "weight_matrices": wm, "aifs_venv": (cal["env_A_first"] if cal else C.read_json(C.RUN_DIR / "calibration/inputs_manifest.json").get("env_A") if (C.RUN_DIR / "calibration/inputs_manifest.json").exists() else C.env_versions().get("aifs_venv"))}
     d["signature"] = C.sha256_text(json.dumps(d, sort_keys=True))
     return d
 

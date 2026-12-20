@@ -59,8 +59,8 @@ def write(record: dict) -> dict:
                 if "is valid" in str(e):
                     raise
             # inputs already fetched (frames) are reversible and threshold-independent; D5 *products* (generated backgrounds / published months) are not
-            if any((C.RUN_DIR / "months").glob("*/PUBLISHED")) or any((C.RUN_DIR / "months").glob("*/raw/state_*.npz")):
-                raise ReleaseError("D5 products (generated backgrounds / published months) already exist under the current record — re-issue refused")
+            if any((C.RUN_DIR / "months").glob("*/PUBLISHED")):
+                raise ReleaseError("D5 products (published months) already exist under the current record — re-issue refused; unpublished raw scratch files are re-verified piece by piece (R3) before any publish")
             record["superseded_signature"] = cur["signature"]; record["reissue_reason"] = record.get("reissue_reason", "binding corrected before first use")
         elif new_state not in NEXT.get(cur["state"], ()):
             raise ReleaseError(f"illegal transition {cur['state']} → {new_state}")

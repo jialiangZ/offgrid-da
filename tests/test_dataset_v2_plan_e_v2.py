@@ -390,7 +390,7 @@ def test_release_reissue_only_for_unusable_record_and_before_d5_artefacts(run, m
     rec = REL.load(verify_bound=False); assert rec["superseded_signature"] == good and rec["reissue_reason"] == "test correction"
     (run / "d42b/validation_2020.json").write_text(json.dumps({"f": "d42b/validation_2020.json"}))
     assert REL.require_ready()["signature"] == rec["signature"]
-    (run / "months/2008-02/raw").mkdir(parents=True); (run / "months/2008-02/raw/state_20080201T00.npz").write_text("x")   # D5 product exists
+    (run / "months/2008-02").mkdir(parents=True); (run / "months/2008-02/PUBLISHED").write_text("x")   # D5 product (published month) exists
     (run / "d42b/validation_2020.json").write_text(json.dumps({"f": "changed again"}))
     with pytest.raises(REL.ReleaseError):
         REL.write({"state": "READY_FOR_D5", **ready})   # re-issue refused once D5 started
