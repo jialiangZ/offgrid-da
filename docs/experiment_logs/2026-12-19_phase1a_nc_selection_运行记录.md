@@ -1,5 +1,7 @@
 # phase1a_nc_selection ｜ Phase 1A 四种静态背景订正网络选择 ｜ 运行记录
 
+> **勘误指引（2026-12-20，phase1a_1_nc_audit）**：§6.1 "A s42 … 末轮 T2M 0.3941 K" 应为 **0.396178 K**（0.3941 属 s43）；其余数字经 F2 与原始产物逐项核对一致。原文保留，更正表与复核见 [2026-12-20_phase1a_1_nc_audit_修复与复核报告.md](2026-12-20_phase1a_1_nc_audit_修复与复核报告.md) §4.2。
+
 | 项 | 值 |
 |---|---|
 | 实验 ID | `phase1a_nc_selection`（Phase 1A） |

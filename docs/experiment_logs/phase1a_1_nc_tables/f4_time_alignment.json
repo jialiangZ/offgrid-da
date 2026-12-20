@@ -1,0 +1,3821 @@
+{
+  "generated": "2026-12-20T14:53:57",
+  "git": {
+    "head": "ce9b9ac4acf2e27e30042b746f2967025fbdbeca",
+    "dirty": true
+  },
+  "source": "/home/user/ssd/jialiang/offgrid-da/outputs/phase1a_nc_selection/20261219",
+  "n_cycles": 1460,
+  "background_manifest": {
+    "path": "/home/user/ssd/jialiang/Projects/offgrid-da/outputs/single_da_12_aifs_background/backgrounds/manifest.json",
+    "sha256": "a9ba025acb4b1d7e69c53d3b19f05b592c33f2cd89d4cc3b5b93815d7205550d",
+    "lead_hours": 6,
+    "init_history": "ARCO t-6h,t -> AIFS -> valid t+6h",
+    "checkpoint_sha256": "6acedcd2baee0e4a9ac6e8a9193b594247305801a26932aca5a3dee49ac3da8c",
+    "downscale": "N320 -> 0.25 deg -> 7x7 box average -> 240x121 (boxavg convention)",
+    "channel_names_equal_CHANNELS": true,
+    "surface_units": [
+      "m/s",
+      "m/s",
+      "K",
+      "Pa"
+    ],
+    "level_units": [
+      "m2/s2",
+      "m/s",
+      "m/s",
+      "K",
+      "kg/kg",
+      "Pa/s"
+    ],
+    "n_samples": 5844,
+    "complete": true
+  },
+  "per_cycle_join": {
+    "n": 1460,
+    "failures": 0,
+    "examples_failed": [],
+    "cross_day_cycles (init on previous UTC date)": 365,
+    "cross_month_cycles": 12,
+    "cross_year_cycles (2021-01-01 00Z: init 2020-12-31 18Z)": 1,
+    "boundary_cycles": {
+      "2021-01-01T00:00:00": {
+        "valid": "2021-01-01T00:00:00",
+        "hour": 0,
+        "availability_hour": 0,
+        "availability_init": "2020-12-31T18:00:00+00:00",
+        "manifest_present": true,
+        "manifest_init": "2020-12-31T18:00:00Z",
+        "init_is_valid_minus_6h": true,
+        "manifest_file_name_consistent": true,
+        "manifest_sha_equals_availability": true,
+        "record_present": true,
+        "record_hour_consistent": true,
+        "init": "2020-12-31T18:00:00",
+        "arco_frames": [
+          "2020-12-31T12:00:00",
+          "2020-12-31T18:00:00"
+        ],
+        "arco_shards_exist": [
+          true,
+          true
+        ],
+        "era5_file_expected": "era5_240_2021_0h.nc",
+        "era5_file_availability": "era5_240_2021_0h.nc",
+        "era5_file_consistent": true,
+        "era5_in_file_by_year_of_valid_not_init": true,
+        "cache_key": "20210101T00"
+      },
+      "2021-02-01T00:00:00": {
+        "valid": "2021-02-01T00:00:00",
+        "hour": 0,
+        "availability_hour": 0,
+        "availability_init": "2021-01-31T18:00:00+00:00",
+        "manifest_present": true,
+        "manifest_init": "2021-01-31T18:00:00Z",
+        "init_is_valid_minus_6h": true,
+        "manifest_file_name_consistent": true,
+        "manifest_sha_equals_availability": true,
+        "record_present": true,
+        "record_hour_consistent": true,
+        "init": "2021-01-31T18:00:00",
+        "arco_frames": [
+          "2021-01-31T12:00:00",
+          "2021-01-31T18:00:00"
+        ],
+        "arco_shards_exist": [
+          true,
+          true
+        ],
+        "era5_file_expected": "era5_240_2021_0h.nc",
+        "era5_file_availability": "era5_240_2021_0h.nc",
+        "era5_file_consistent": true,
+        "era5_in_file_by_year_of_valid_not_init": true,
+        "cache_key": "20210201T00"
+      },
+      "2021-03-01T00:00:00": {
+        "valid": "2021-03-01T00:00:00",
+        "hour": 0,
+        "availability_hour": 0,
+        "availability_init": "2021-02-28T18:00:00+00:00",
+        "manifest_present": true,
+        "manifest_init": "2021-02-28T18:00:00Z",
+        "init_is_valid_minus_6h": true,
+        "manifest_file_name_consistent": true,
+        "manifest_sha_equals_availability": true,
+        "record_present": true,
+        "record_hour_consistent": true,
+        "init": "2021-02-28T18:00:00",
+        "arco_frames": [
+          "2021-02-28T12:00:00",
+          "2021-02-28T18:00:00"
+        ],
+        "arco_shards_exist": [
+          true,
+          true
+        ],
+        "era5_file_expected": "era5_240_2021_0h.nc",
+        "era5_file_availability": "era5_240_2021_0h.nc",
+        "era5_file_consistent": true,
+        "era5_in_file_by_year_of_valid_not_init": true,
+        "cache_key": "20210301T00"
+      },
+      "2021-04-01T00:00:00": {
+        "valid": "2021-04-01T00:00:00",
+        "hour": 0,
+        "availability_hour": 0,
+        "availability_init": "2021-03-31T18:00:00+00:00",
+        "manifest_present": true,
+        "manifest_init": "2021-03-31T18:00:00Z",
+        "init_is_valid_minus_6h": true,
+        "manifest_file_name_consistent": true,
+        "manifest_sha_equals_availability": true,
+        "record_present": true,
+        "record_hour_consistent": true,
+        "init": "2021-03-31T18:00:00",
+        "arco_frames": [
+          "2021-03-31T12:00:00",
+          "2021-03-31T18:00:00"
+        ],
+        "arco_shards_exist": [
+          true,
+          true
+        ],
+        "era5_file_expected": "era5_240_2021_0h.nc",
+        "era5_file_availability": "era5_240_2021_0h.nc",
+        "era5_file_consistent": true,
+        "era5_in_file_by_year_of_valid_not_init": true,
+        "cache_key": "20210401T00"
+      },
+      "2021-05-01T00:00:00": {
+        "valid": "2021-05-01T00:00:00",
+        "hour": 0,
+        "availability_hour": 0,
+        "availability_init": "2021-04-30T18:00:00+00:00",
+        "manifest_present": true,
+        "manifest_init": "2021-04-30T18:00:00Z",
+        "init_is_valid_minus_6h": true,
+        "manifest_file_name_consistent": true,
+        "manifest_sha_equals_availability": true,
+        "record_present": true,
+        "record_hour_consistent": true,
+        "init": "2021-04-30T18:00:00",
+        "arco_frames": [
+          "2021-04-30T12:00:00",
+          "2021-04-30T18:00:00"
+        ],
+        "arco_shards_exist": [
+          true,
+          true
+        ],
+        "era5_file_expected": "era5_240_2021_0h.nc",
+        "era5_file_availability": "era5_240_2021_0h.nc",
+        "era5_file_consistent": true,
+        "era5_in_file_by_year_of_valid_not_init": true,
+        "cache_key": "20210501T00"
+      },
+      "2021-06-01T00:00:00": {
+        "valid": "2021-06-01T00:00:00",
+        "hour": 0,
+        "availability_hour": 0,
+        "availability_init": "2021-05-31T18:00:00+00:00",
+        "manifest_present": true,
+        "manifest_init": "2021-05-31T18:00:00Z",
+        "init_is_valid_minus_6h": true,
+        "manifest_file_name_consistent": true,
+        "manifest_sha_equals_availability": true,
+        "record_present": true,
+        "record_hour_consistent": true,
+        "init": "2021-05-31T18:00:00",
+        "arco_frames": [
+          "2021-05-31T12:00:00",
+          "2021-05-31T18:00:00"
+        ],
+        "arco_shards_exist": [
+          true,
+          true
+        ],
+        "era5_file_expected": "era5_240_2021_0h.nc",
+        "era5_file_availability": "era5_240_2021_0h.nc",
+        "era5_file_consistent": true,
+        "era5_in_file_by_year_of_valid_not_init": true,
+        "cache_key": "20210601T00"
+      },
+      "2021-07-01T00:00:00": {
+        "valid": "2021-07-01T00:00:00",
+        "hour": 0,
+        "availability_hour": 0,
+        "availability_init": "2021-06-30T18:00:00+00:00",
+        "manifest_present": true,
+        "manifest_init": "2021-06-30T18:00:00Z",
+        "init_is_valid_minus_6h": true,
+        "manifest_file_name_consistent": true,
+        "manifest_sha_equals_availability": true,
+        "record_present": true,
+        "record_hour_consistent": true,
+        "init": "2021-06-30T18:00:00",
+        "arco_frames": [
+          "2021-06-30T12:00:00",
+          "2021-06-30T18:00:00"
+        ],
+        "arco_shards_exist": [
+          true,
+          true
+        ],
+        "era5_file_expected": "era5_240_2021_0h.nc",
+        "era5_file_availability": "era5_240_2021_0h.nc",
+        "era5_file_consistent": true,
+        "era5_in_file_by_year_of_valid_not_init": true,
+        "cache_key": "20210701T00"
+      },
+      "2021-08-01T00:00:00": {
+        "valid": "2021-08-01T00:00:00",
+        "hour": 0,
+        "availability_hour": 0,
+        "availability_init": "2021-07-31T18:00:00+00:00",
+        "manifest_present": true,
+        "manifest_init": "2021-07-31T18:00:00Z",
+        "init_is_valid_minus_6h": true,
+        "manifest_file_name_consistent": true,
+        "manifest_sha_equals_availability": true,
+        "record_present": true,
+        "record_hour_consistent": true,
+        "init": "2021-07-31T18:00:00",
+        "arco_frames": [
+          "2021-07-31T12:00:00",
+          "2021-07-31T18:00:00"
+        ],
+        "arco_shards_exist": [
+          true,
+          true
+        ],
+        "era5_file_expected": "era5_240_2021_0h.nc",
+        "era5_file_availability": "era5_240_2021_0h.nc",
+        "era5_file_consistent": true,
+        "era5_in_file_by_year_of_valid_not_init": true,
+        "cache_key": "20210801T00"
+      },
+      "2021-09-01T00:00:00": {
+        "valid": "2021-09-01T00:00:00",
+        "hour": 0,
+        "availability_hour": 0,
+        "availability_init": "2021-08-31T18:00:00+00:00",
+        "manifest_present": true,
+        "manifest_init": "2021-08-31T18:00:00Z",
+        "init_is_valid_minus_6h": true,
+        "manifest_file_name_consistent": true,
+        "manifest_sha_equals_availability": true,
+        "record_present": true,
+        "record_hour_consistent": true,
+        "init": "2021-08-31T18:00:00",
+        "arco_frames": [
+          "2021-08-31T12:00:00",
+          "2021-08-31T18:00:00"
+        ],
+        "arco_shards_exist": [
+          true,
+          true
+        ],
+        "era5_file_expected": "era5_240_2021_0h.nc",
+        "era5_file_availability": "era5_240_2021_0h.nc",
+        "era5_file_consistent": true,
+        "era5_in_file_by_year_of_valid_not_init": true,
+        "cache_key": "20210901T00"
+      },
+      "2021-10-01T00:00:00": {
+        "valid": "2021-10-01T00:00:00",
+        "hour": 0,
+        "availability_hour": 0,
+        "availability_init": "2021-09-30T18:00:00+00:00",
+        "manifest_present": true,
+        "manifest_init": "2021-09-30T18:00:00Z",
+        "init_is_valid_minus_6h": true,
+        "manifest_file_name_consistent": true,
+        "manifest_sha_equals_availability": true,
+        "record_present": true,
+        "record_hour_consistent": true,
+        "init": "2021-09-30T18:00:00",
+        "arco_frames": [
+          "2021-09-30T12:00:00",
+          "2021-09-30T18:00:00"
+        ],
+        "arco_shards_exist": [
+          true,
+          true
+        ],
+        "era5_file_expected": "era5_240_2021_0h.nc",
+        "era5_file_availability": "era5_240_2021_0h.nc",
+        "era5_file_consistent": true,
+        "era5_in_file_by_year_of_valid_not_init": true,
+        "cache_key": "20211001T00"
+      },
+      "2021-11-01T00:00:00": {
+        "valid": "2021-11-01T00:00:00",
+        "hour": 0,
+        "availability_hour": 0,
+        "availability_init": "2021-10-31T18:00:00+00:00",
+        "manifest_present": true,
+        "manifest_init": "2021-10-31T18:00:00Z",
+        "init_is_valid_minus_6h": true,
+        "manifest_file_name_consistent": true,
+        "manifest_sha_equals_availability": true,
+        "record_present": true,
+        "record_hour_consistent": true,
+        "init": "2021-10-31T18:00:00",
+        "arco_frames": [
+          "2021-10-31T12:00:00",
+          "2021-10-31T18:00:00"
+        ],
+        "arco_shards_exist": [
+          true,
+          true
+        ],
+        "era5_file_expected": "era5_240_2021_0h.nc",
+        "era5_file_availability": "era5_240_2021_0h.nc",
+        "era5_file_consistent": true,
+        "era5_in_file_by_year_of_valid_not_init": true,
+        "cache_key": "20211101T00"
+      },
+      "2021-12-01T00:00:00": {
+        "valid": "2021-12-01T00:00:00",
+        "hour": 0,
+        "availability_hour": 0,
+        "availability_init": "2021-11-30T18:00:00+00:00",
+        "manifest_present": true,
+        "manifest_init": "2021-11-30T18:00:00Z",
+        "init_is_valid_minus_6h": true,
+        "manifest_file_name_consistent": true,
+        "manifest_sha_equals_availability": true,
+        "record_present": true,
+        "record_hour_consistent": true,
+        "init": "2021-11-30T18:00:00",
+        "arco_frames": [
+          "2021-11-30T12:00:00",
+          "2021-11-30T18:00:00"
+        ],
+        "arco_shards_exist": [
+          true,
+          true
+        ],
+        "era5_file_expected": "era5_240_2021_0h.nc",
+        "era5_file_availability": "era5_240_2021_0h.nc",
+        "era5_file_consistent": true,
+        "era5_in_file_by_year_of_valid_not_init": true,
+        "cache_key": "20211201T00"
+      },
+      "2021-12-31T18:00:00": {
+        "valid": "2021-12-31T18:00:00",
+        "hour": 18,
+        "availability_hour": 18,
+        "availability_init": "2021-12-31T12:00:00+00:00",
+        "manifest_present": true,
+        "manifest_init": "2021-12-31T12:00:00Z",
+        "init_is_valid_minus_6h": true,
+        "manifest_file_name_consistent": true,
+        "manifest_sha_equals_availability": true,
+        "record_present": true,
+        "record_hour_consistent": true,
+        "init": "2021-12-31T12:00:00",
+        "arco_frames": [
+          "2021-12-31T06:00:00",
+          "2021-12-31T12:00:00"
+        ],
+        "arco_shards_exist": [
+          true,
+          true
+        ],
+        "era5_file_expected": "era5_240_2021_18h.nc",
+        "era5_file_availability": "era5_240_2021_18h.nc",
+        "era5_file_consistent": true,
+        "era5_in_file_by_year_of_valid_not_init": true,
+        "cache_key": "20211231T18"
+      }
+    },
+    "all_2021_frames_in_2021_input_dir": true
+  },
+  "era5_files": {
+    "0": {
+      "file": "era5_240_2021_0h.nc",
+      "sha256": "f2e4cbc0b6421721ede3f7e2e67f1412f855aab093d1ecd850e4d94db47c35a5",
+      "bytes": 3476696559,
+      "n_times": 365,
+      "unique": true,
+      "first": "2021-01-01T00:00:00",
+      "last": "2021-12-31T00:00:00",
+      "all_hour": true,
+      "all_year_2021": true,
+      "time_encoding_units": "hours since 1959-01-01",
+      "time_attrs": {},
+      "time_tz_attr": null,
+      "lat_first_last": [
+        -90.0,
+        90.0
+      ],
+      "lat_ascending_in_file": true,
+      "lon_first_last": [
+        0.0,
+        358.5
+      ],
+      "level": [
+        50,
+        100,
+        150,
+        200,
+        250,
+        300,
+        400,
+        500,
+        600,
+        700,
+        850,
+        925,
+        1000
+      ],
+      "data_vars": [
+        "10m_u_component_of_wind",
+        "10m_v_component_of_wind",
+        "2m_temperature",
+        "mean_sea_level_pressure",
+        "geopotential",
+        "u_component_of_wind",
+        "v_component_of_wind",
+        "temperature",
+        "specific_humidity",
+        "vertical_velocity"
+      ],
+      "var_units_attrs": {
+        "10m_u_component_of_wind": {
+          "long_name": "10 metre U wind component",
+          "short_name": "u10",
+          "units": "m s**-1"
+        },
+        "10m_v_component_of_wind": {
+          "long_name": "10 metre V wind component",
+          "short_name": "v10",
+          "units": "m s**-1"
+        },
+        "2m_temperature": {
+          "long_name": "2 metre temperature",
+          "short_name": "t2m",
+          "units": "K"
+        },
+        "mean_sea_level_pressure": {
+          "long_name": "Mean sea level pressure",
+          "short_name": "msl",
+          "standard_name": "air_pressure_at_mean_sea_level",
+          "units": "Pa"
+        },
+        "geopotential": {
+          "long_name": "Geopotential",
+          "short_name": "z",
+          "standard_name": "geopotential",
+          "units": "m**2 s**-2"
+        },
+        "u_component_of_wind": {
+          "long_name": "U component of wind",
+          "short_name": "u",
+          "standard_name": "eastward_wind",
+          "units": "m s**-1"
+        },
+        "v_component_of_wind": {
+          "long_name": "V component of wind",
+          "short_name": "v",
+          "standard_name": "northward_wind",
+          "units": "m s**-1"
+        },
+        "temperature": {
+          "long_name": "Temperature",
+          "short_name": "t",
+          "standard_name": "air_temperature",
+          "units": "K"
+        },
+        "specific_humidity": {
+          "long_name": "Specific humidity",
+          "short_name": "q",
+          "standard_name": "specific_humidity",
+          "units": "kg kg**-1"
+        },
+        "vertical_velocity": {
+          "long_name": "Vertical velocity",
+          "short_name": "w",
+          "standard_name": "lagrangian_tendency_of_air_pressure",
+          "units": "Pa s**-1"
+        }
+      },
+      "expected_times_present": true,
+      "level_equals_PRESSURE": true,
+      "vars_order_equals_SURFACE_LEVEL": true
+    },
+    "6": {
+      "file": "era5_240_2021_6h.nc",
+      "sha256": "ce6ae572eee59121f823936abda7ac298ba4dd67de3c9d34f0eb681ed9c4b419",
+      "bytes": 3476696559,
+      "n_times": 365,
+      "unique": true,
+      "first": "2021-01-01T06:00:00",
+      "last": "2021-12-31T06:00:00",
+      "all_hour": true,
+      "all_year_2021": true,
+      "time_encoding_units": "hours since 1959-01-01",
+      "time_attrs": {},
+      "time_tz_attr": null,
+      "lat_first_last": [
+        -90.0,
+        90.0
+      ],
+      "lat_ascending_in_file": true,
+      "lon_first_last": [
+        0.0,
+        358.5
+      ],
+      "level": [
+        50,
+        100,
+        150,
+        200,
+        250,
+        300,
+        400,
+        500,
+        600,
+        700,
+        850,
+        925,
+        1000
+      ],
+      "data_vars": [
+        "10m_u_component_of_wind",
+        "10m_v_component_of_wind",
+        "2m_temperature",
+        "mean_sea_level_pressure",
+        "geopotential",
+        "u_component_of_wind",
+        "v_component_of_wind",
+        "temperature",
+        "specific_humidity",
+        "vertical_velocity"
+      ],
+      "var_units_attrs": {
+        "10m_u_component_of_wind": {
+          "long_name": "10 metre U wind component",
+          "short_name": "u10",
+          "units": "m s**-1"
+        },
+        "10m_v_component_of_wind": {
+          "long_name": "10 metre V wind component",
+          "short_name": "v10",
+          "units": "m s**-1"
+        },
+        "2m_temperature": {
+          "long_name": "2 metre temperature",
+          "short_name": "t2m",
+          "units": "K"
+        },
+        "mean_sea_level_pressure": {
+          "long_name": "Mean sea level pressure",
+          "short_name": "msl",
+          "standard_name": "air_pressure_at_mean_sea_level",
+          "units": "Pa"
+        },
+        "geopotential": {
+          "long_name": "Geopotential",
+          "short_name": "z",
+          "standard_name": "geopotential",
+          "units": "m**2 s**-2"
+        },
+        "u_component_of_wind": {
+          "long_name": "U component of wind",
+          "short_name": "u",
+          "standard_name": "eastward_wind",
+          "units": "m s**-1"
+        },
+        "v_component_of_wind": {
+          "long_name": "V component of wind",
+          "short_name": "v",
+          "standard_name": "northward_wind",
+          "units": "m s**-1"
+        },
+        "temperature": {
+          "long_name": "Temperature",
+          "short_name": "t",
+          "standard_name": "air_temperature",
+          "units": "K"
+        },
+        "specific_humidity": {
+          "long_name": "Specific humidity",
+          "short_name": "q",
+          "standard_name": "specific_humidity",
+          "units": "kg kg**-1"
+        },
+        "vertical_velocity": {
+          "long_name": "Vertical velocity",
+          "short_name": "w",
+          "standard_name": "lagrangian_tendency_of_air_pressure",
+          "units": "Pa s**-1"
+        }
+      },
+      "expected_times_present": true,
+      "level_equals_PRESSURE": true,
+      "vars_order_equals_SURFACE_LEVEL": true
+    },
+    "12": {
+      "file": "era5_240_2021_12h.nc",
+      "sha256": "a1cca074da9a428cae251baa9b84b993c8d335ef14c89a8c59d176eaca5cd9d2",
+      "bytes": 3476696559,
+      "n_times": 365,
+      "unique": true,
+      "first": "2021-01-01T12:00:00",
+      "last": "2021-12-31T12:00:00",
+      "all_hour": true,
+      "all_year_2021": true,
+      "time_encoding_units": "hours since 1959-01-01",
+      "time_attrs": {},
+      "time_tz_attr": null,
+      "lat_first_last": [
+        -90.0,
+        90.0
+      ],
+      "lat_ascending_in_file": true,
+      "lon_first_last": [
+        0.0,
+        358.5
+      ],
+      "level": [
+        50,
+        100,
+        150,
+        200,
+        250,
+        300,
+        400,
+        500,
+        600,
+        700,
+        850,
+        925,
+        1000
+      ],
+      "data_vars": [
+        "10m_u_component_of_wind",
+        "10m_v_component_of_wind",
+        "2m_temperature",
+        "mean_sea_level_pressure",
+        "geopotential",
+        "u_component_of_wind",
+        "v_component_of_wind",
+        "temperature",
+        "specific_humidity",
+        "vertical_velocity"
+      ],
+      "var_units_attrs": {
+        "10m_u_component_of_wind": {
+          "long_name": "10 metre U wind component",
+          "short_name": "u10",
+          "units": "m s**-1"
+        },
+        "10m_v_component_of_wind": {
+          "long_name": "10 metre V wind component",
+          "short_name": "v10",
+          "units": "m s**-1"
+        },
+        "2m_temperature": {
+          "long_name": "2 metre temperature",
+          "short_name": "t2m",
+          "units": "K"
+        },
+        "mean_sea_level_pressure": {
+          "long_name": "Mean sea level pressure",
+          "short_name": "msl",
+          "standard_name": "air_pressure_at_mean_sea_level",
+          "units": "Pa"
+        },
+        "geopotential": {
+          "long_name": "Geopotential",
+          "short_name": "z",
+          "standard_name": "geopotential",
+          "units": "m**2 s**-2"
+        },
+        "u_component_of_wind": {
+          "long_name": "U component of wind",
+          "short_name": "u",
+          "standard_name": "eastward_wind",
+          "units": "m s**-1"
+        },
+        "v_component_of_wind": {
+          "long_name": "V component of wind",
+          "short_name": "v",
+          "standard_name": "northward_wind",
+          "units": "m s**-1"
+        },
+        "temperature": {
+          "long_name": "Temperature",
+          "short_name": "t",
+          "standard_name": "air_temperature",
+          "units": "K"
+        },
+        "specific_humidity": {
+          "long_name": "Specific humidity",
+          "short_name": "q",
+          "standard_name": "specific_humidity",
+          "units": "kg kg**-1"
+        },
+        "vertical_velocity": {
+          "long_name": "Vertical velocity",
+          "short_name": "w",
+          "standard_name": "lagrangian_tendency_of_air_pressure",
+          "units": "Pa s**-1"
+        }
+      },
+      "expected_times_present": true,
+      "level_equals_PRESSURE": true,
+      "vars_order_equals_SURFACE_LEVEL": true
+    },
+    "18": {
+      "file": "era5_240_2021_18h.nc",
+      "sha256": "19d38bbc94d41d5d1f884d14be654ff5894914aae8f0b199ee4a53e20617de59",
+      "bytes": 3476696559,
+      "n_times": 365,
+      "unique": true,
+      "first": "2021-01-01T18:00:00",
+      "last": "2021-12-31T18:00:00",
+      "all_hour": true,
+      "all_year_2021": true,
+      "time_encoding_units": "hours since 1959-01-01",
+      "time_attrs": {},
+      "time_tz_attr": null,
+      "lat_first_last": [
+        -90.0,
+        90.0
+      ],
+      "lat_ascending_in_file": true,
+      "lon_first_last": [
+        0.0,
+        358.5
+      ],
+      "level": [
+        50,
+        100,
+        150,
+        200,
+        250,
+        300,
+        400,
+        500,
+        600,
+        700,
+        850,
+        925,
+        1000
+      ],
+      "data_vars": [
+        "10m_u_component_of_wind",
+        "10m_v_component_of_wind",
+        "2m_temperature",
+        "mean_sea_level_pressure",
+        "geopotential",
+        "u_component_of_wind",
+        "v_component_of_wind",
+        "temperature",
+        "specific_humidity",
+        "vertical_velocity"
+      ],
+      "var_units_attrs": {
+        "10m_u_component_of_wind": {
+          "long_name": "10 metre U wind component",
+          "short_name": "u10",
+          "units": "m s**-1"
+        },
+        "10m_v_component_of_wind": {
+          "long_name": "10 metre V wind component",
+          "short_name": "v10",
+          "units": "m s**-1"
+        },
+        "2m_temperature": {
+          "long_name": "2 metre temperature",
+          "short_name": "t2m",
+          "units": "K"
+        },
+        "mean_sea_level_pressure": {
+          "long_name": "Mean sea level pressure",
+          "short_name": "msl",
+          "standard_name": "air_pressure_at_mean_sea_level",
+          "units": "Pa"
+        },
+        "geopotential": {
+          "long_name": "Geopotential",
+          "short_name": "z",
+          "standard_name": "geopotential",
+          "units": "m**2 s**-2"
+        },
+        "u_component_of_wind": {
+          "long_name": "U component of wind",
+          "short_name": "u",
+          "standard_name": "eastward_wind",
+          "units": "m s**-1"
+        },
+        "v_component_of_wind": {
+          "long_name": "V component of wind",
+          "short_name": "v",
+          "standard_name": "northward_wind",
+          "units": "m s**-1"
+        },
+        "temperature": {
+          "long_name": "Temperature",
+          "short_name": "t",
+          "standard_name": "air_temperature",
+          "units": "K"
+        },
+        "specific_humidity": {
+          "long_name": "Specific humidity",
+          "short_name": "q",
+          "standard_name": "specific_humidity",
+          "units": "kg kg**-1"
+        },
+        "vertical_velocity": {
+          "long_name": "Vertical velocity",
+          "short_name": "w",
+          "standard_name": "lagrangian_tendency_of_air_pressure",
+          "units": "Pa s**-1"
+        }
+      },
+      "expected_times_present": true,
+      "level_equals_PRESSURE": true,
+      "vars_order_equals_SURFACE_LEVEL": true
+    }
+  },
+  "units": {
+    "era5_variable_units": {
+      "10m_u_component_of_wind": "m s**-1",
+      "10m_v_component_of_wind": "m s**-1",
+      "2m_temperature": "K",
+      "mean_sea_level_pressure": "Pa",
+      "geopotential": "m**2 s**-2",
+      "u_component_of_wind": "m s**-1",
+      "v_component_of_wind": "m s**-1",
+      "temperature": "K",
+      "specific_humidity": "kg kg**-1",
+      "vertical_velocity": "Pa s**-1"
+    },
+    "manifest_surface_units": [
+      "m/s",
+      "m/s",
+      "K",
+      "Pa"
+    ],
+    "manifest_level_units": [
+      "m2/s2",
+      "m/s",
+      "m/s",
+      "K",
+      "kg/kg",
+      "Pa/s"
+    ],
+    "era5_surface_units_match_manifest": true,
+    "era5_level_units_match_manifest": true,
+    "background_npz_has_units": false,
+    "note": "ERA5 NetCDF variables carry units attributes (checked above); the background npz carries none — its units come from the manifest (same list) and the physical ranges of the deep subset"
+  },
+  "cache": {
+    "signature_equals_direct": true,
+    "n": 1460,
+    "complete": true,
+    "keys_equal_valid_stamps": true,
+    "key_convention": "cache/val/<YYYYMMDDTHH>.npy = valid time stamp (availability order); [2, 82, 121, 240] float32 (background_normalized, target_normalized)"
+  },
+  "deep_subset": {
+    "n": 50,
+    "rows": [
+      {
+        "valid": "2021-01-01T00:00:00",
+        "init": "2020-12-31T18:00:00Z",
+        "file": "background_20210101T00.npz",
+        "sha256_matches_manifest": true,
+        "npz_keys": [
+          "latitude",
+          "level",
+          "longitude",
+          "pressure_hpa",
+          "surface"
+        ],
+        "npz_time_fields_absent": true,
+        "lat_90_to_-90": true,
+        "lon_0_to_358.5": true,
+        "pressure_equals": true,
+        "cache_bitwise_equal_direct": true,
+        "cache_file_sha_equals_manifest": true,
+        "era5_time_exact_single_match": true,
+        "era5_sel_equals_isel_bitwise": true,
+        "era5_sorted_lat_equals_background_lat": true,
+        "era5_lat_max_abs_diff_vs_background": 4.263256414560601e-14,
+        "era5_file": "era5_240_2021_0h.nc",
+        "era5_reference_year_hour": [
+          2021,
+          0
+        ],
+        "physical_ranges": {
+          "t2m_K": [
+            224.94107055664062,
+            309.1494445800781
+          ],
+          "mslp_Pa": [
+            92792.125,
+            104955.5390625
+          ],
+          "u10_ms": [
+            -19.454975128173828,
+            23.159337997436523
+          ],
+          "bg_t2m_K": [
+            224.9621124267578,
+            308.9424133300781
+          ],
+          "bg_mslp_Pa": [
+            92796.3125,
+            104917.1015625
+          ]
+        },
+        "arco_shards": [
+          "2020123112.npy.zst",
+          "2020123118.npy.zst"
+        ],
+        "arco_shards_exist": [
+          true,
+          true
+        ]
+      },
+      {
+        "valid": "2021-01-01T06:00:00",
+        "init": "2021-01-01T00:00:00Z",
+        "file": "background_20210101T06.npz",
+        "sha256_matches_manifest": true,
+        "npz_keys": [
+          "latitude",
+          "level",
+          "longitude",
+          "pressure_hpa",
+          "surface"
+        ],
+        "npz_time_fields_absent": true,
+        "lat_90_to_-90": true,
+        "lon_0_to_358.5": true,
+        "pressure_equals": true,
+        "cache_bitwise_equal_direct": true,
+        "cache_file_sha_equals_manifest": true,
+        "era5_time_exact_single_match": true,
+        "era5_sel_equals_isel_bitwise": true,
+        "era5_sorted_lat_equals_background_lat": true,
+        "era5_lat_max_abs_diff_vs_background": 4.263256414560601e-14,
+        "era5_file": "era5_240_2021_6h.nc",
+        "era5_reference_year_hour": [
+          2021,
+          6
+        ],
+        "physical_ranges": {
+          "t2m_K": [
+            227.62075805664062,
+            315.3539123535156
+          ],
+          "mslp_Pa": [
+            92843.0,
+            104964.9140625
+          ],
+          "u10_ms": [
+            -18.49336814880371,
+            22.67251968383789
+          ],
+          "bg_t2m_K": [
+            227.93084716796875,
+            315.3032531738281
+          ],
+          "bg_mslp_Pa": [
+            92909.609375,
+            104926.7109375
+          ]
+        },
+        "arco_shards": [
+          "2020123118.npy.zst",
+          "2021010100.npy.zst"
+        ],
+        "arco_shards_exist": [
+          true,
+          true
+        ]
+      },
+      {
+        "valid": "2021-01-01T12:00:00",
+        "init": "2021-01-01T06:00:00Z",
+        "file": "background_20210101T12.npz",
+        "sha256_matches_manifest": true,
+        "npz_keys": [
+          "latitude",
+          "level",
+          "longitude",
+          "pressure_hpa",
+          "surface"
+        ],
+        "npz_time_fields_absent": true,
+        "lat_90_to_-90": true,
+        "lon_0_to_358.5": true,
+        "pressure_equals": true,
+        "cache_bitwise_equal_direct": true,
+        "cache_file_sha_equals_manifest": true,
+        "era5_time_exact_single_match": true,
+        "era5_sel_equals_isel_bitwise": true,
+        "era5_sorted_lat_equals_background_lat": true,
+        "era5_lat_max_abs_diff_vs_background": 4.263256414560601e-14,
+        "era5_file": "era5_240_2021_12h.nc",
+        "era5_reference_year_hour": [
+          2021,
+          12
+        ],
+        "physical_ranges": {
+          "t2m_K": [
+            224.60609436035156,
+            310.7573547363281
+          ],
+          "mslp_Pa": [
+            93087.3984375,
+            105092.4296875
+          ],
+          "u10_ms": [
+            -18.14558982849121,
+            22.028770446777344
+          ],
+          "bg_t2m_K": [
+            225.95799255371094,
+            310.6757507324219
+          ],
+          "bg_mslp_Pa": [
+            93069.8671875,
+            105070.8515625
+          ]
+        },
+        "arco_shards": [
+          "2021010100.npy.zst",
+          "2021010106.npy.zst"
+        ],
+        "arco_shards_exist": [
+          true,
+          true
+        ]
+      },
+      {
+        "valid": "2021-01-01T18:00:00",
+        "init": "2021-01-01T12:00:00Z",
+        "file": "background_20210101T18.npz",
+        "sha256_matches_manifest": true,
+        "npz_keys": [
+          "latitude",
+          "level",
+          "longitude",
+          "pressure_hpa",
+          "surface"
+        ],
+        "npz_time_fields_absent": true,
+        "lat_90_to_-90": true,
+        "lon_0_to_358.5": true,
+        "pressure_equals": true,
+        "cache_bitwise_equal_direct": true,
+        "cache_file_sha_equals_manifest": true,
+        "era5_time_exact_single_match": true,
+        "era5_sel_equals_isel_bitwise": true,
+        "era5_sorted_lat_equals_background_lat": true,
+        "era5_lat_max_abs_diff_vs_background": 4.263256414560601e-14,
+        "era5_file": "era5_240_2021_18h.nc",
+        "era5_reference_year_hour": [
+          2021,
+          18
+        ],
+        "physical_ranges": {
+          "t2m_K": [
+            223.31106567382812,
+            311.0037841796875
+          ],
+          "mslp_Pa": [
+            93400.421875,
+            105276.4609375
+          ],
+          "u10_ms": [
+            -16.05707359313965,
+            22.03676414489746
+          ],
+          "bg_t2m_K": [
+            224.88096618652344,
+            310.3381042480469
+          ],
+          "bg_mslp_Pa": [
+            93443.4296875,
+            105273.1171875
+          ]
+        },
+        "arco_shards": [
+          "2021010106.npy.zst",
+          "2021010112.npy.zst"
+        ],
+        "arco_shards_exist": [
+          true,
+          true
+        ]
+      },
+      {
+        "valid": "2021-02-01T00:00:00",
+        "init": "2021-01-31T18:00:00Z",
+        "file": "background_20210201T00.npz",
+        "sha256_matches_manifest": true,
+        "npz_keys": [
+          "latitude",
+          "level",
+          "longitude",
+          "pressure_hpa",
+          "surface"
+        ],
+        "npz_time_fields_absent": true,
+        "lat_90_to_-90": true,
+        "lon_0_to_358.5": true,
+        "pressure_equals": true,
+        "cache_bitwise_equal_direct": true,
+        "cache_file_sha_equals_manifest": true,
+        "era5_time_exact_single_match": true,
+        "era5_sel_equals_isel_bitwise": true,
+        "era5_sorted_lat_equals_background_lat": true,
+        "era5_lat_max_abs_diff_vs_background": 4.263256414560601e-14,
+        "era5_file": "era5_240_2021_0h.nc",
+        "era5_reference_year_hour": [
+          2021,
+          0
+        ],
+        "physical_ranges": {
+          "t2m_K": [
+            219.1129913330078,
+            310.8594055175781
+          ],
+          "mslp_Pa": [
+            94521.3515625,
+            105511.7890625
+          ],
+          "u10_ms": [
+            -21.406694412231445,
+            19.293367385864258
+          ],
+          "bg_t2m_K": [
+            222.23228454589844,
+            310.71783447265625
+          ],
+          "bg_mslp_Pa": [
+            94564.3125,
+            105515.8984375
+          ]
+        },
+        "arco_shards": [
+          "2021013112.npy.zst",
+          "2021013118.npy.zst"
+        ],
+        "arco_shards_exist": [
+          true,
+          true
+        ]
+      },
+      {
+        "valid": "2021-02-01T06:00:00",
+        "init": "2021-02-01T00:00:00Z",
+        "file": "background_20210201T06.npz",
+        "sha256_matches_manifest": true,
+        "npz_keys": [
+          "latitude",
+          "level",
+          "longitude",
+          "pressure_hpa",
+          "surface"
+        ],
+        "npz_time_fields_absent": true,
+        "lat_90_to_-90": true,
+        "lon_0_to_358.5": true,
+        "pressure_equals": true,
+        "cache_bitwise_equal_direct": true,
+        "cache_file_sha_equals_manifest": true,
+        "era5_time_exact_single_match": true,
+        "era5_sel_equals_isel_bitwise": true,
+        "era5_sorted_lat_equals_background_lat": true,
+        "era5_lat_max_abs_diff_vs_background": 4.263256414560601e-14,
+        "era5_file": "era5_240_2021_6h.nc",
+        "era5_reference_year_hour": [
+          2021,
+          6
+        ],
+        "physical_ranges": {
+          "t2m_K": [
+            224.15048217773438,
+            315.5423583984375
+          ],
+          "mslp_Pa": [
+            94907.4765625,
+            105610.6796875
+          ],
+          "u10_ms": [
+            -21.378149032592773,
+            21.32588005065918
+          ],
+          "bg_t2m_K": [
+            224.38438415527344,
+            315.3570861816406
+          ],
+          "bg_mslp_Pa": [
+            94950.9453125,
+            105573.421875
+          ]
+        },
+        "arco_shards": [
+          "2021013118.npy.zst",
+          "2021020100.npy.zst"
+        ],
+        "arco_shards_exist": [
+          true,
+          true
+        ]
+      },
+      {
+        "valid": "2021-02-01T12:00:00",
+        "init": "2021-02-01T06:00:00Z",
+        "file": "background_20210201T12.npz",
+        "sha256_matches_manifest": true,
+        "npz_keys": [
+          "latitude",
+          "level",
+          "longitude",
+          "pressure_hpa",
+          "surface"
+        ],
+        "npz_time_fields_absent": true,
+        "lat_90_to_-90": true,
+        "lon_0_to_358.5": true,
+        "pressure_equals": true,
+        "cache_bitwise_equal_direct": true,
+        "cache_file_sha_equals_manifest": true,
+        "era5_time_exact_single_match": true,
+        "era5_sel_equals_isel_bitwise": true,
+        "era5_sorted_lat_equals_background_lat": true,
+        "era5_lat_max_abs_diff_vs_background": 4.263256414560601e-14,
+        "era5_file": "era5_240_2021_12h.nc",
+        "era5_reference_year_hour": [
+          2021,
+          12
+        ],
+        "physical_ranges": {
+          "t2m_K": [
+            220.3932647705078,
+            312.3269958496094
+          ],
+          "mslp_Pa": [
+            95271.5859375,
+            105769.3984375
+          ],
+          "u10_ms": [
+            -20.65974998474121,
+            22.563419342041016
+          ],
+          "bg_t2m_K": [
+            222.95181274414062,
+            312.3128662109375
+          ],
+          "bg_mslp_Pa": [
+            95321.71875,
+            105839.4609375
+          ]
+        },
+        "arco_shards": [
+          "2021020100.npy.zst",
+          "2021020106.npy.zst"
+        ],
+        "arco_shards_exist": [
+          true,
+          true
+        ]
+      },
+      {
+        "valid": "2021-02-01T18:00:00",
+        "init": "2021-02-01T12:00:00Z",
+        "file": "background_20210201T18.npz",
+        "sha256_matches_manifest": true,
+        "npz_keys": [
+          "latitude",
+          "level",
+          "longitude",
+          "pressure_hpa",
+          "surface"
+        ],
+        "npz_time_fields_absent": true,
+        "lat_90_to_-90": true,
+        "lon_0_to_358.5": true,
+        "pressure_equals": true,
+        "cache_bitwise_equal_direct": true,
+        "cache_file_sha_equals_manifest": true,
+        "era5_time_exact_single_match": true,
+        "era5_sel_equals_isel_bitwise": true,
+        "era5_sorted_lat_equals_background_lat": true,
+        "era5_lat_max_abs_diff_vs_background": 4.263256414560601e-14,
+        "era5_file": "era5_240_2021_18h.nc",
+        "era5_reference_year_hour": [
+          2021,
+          18
+        ],
+        "physical_ranges": {
+          "t2m_K": [
+            220.36294555664062,
+            310.14312744140625
+          ],
+          "mslp_Pa": [
+            95178.3984375,
+            105883.7578125
+          ],
+          "u10_ms": [
+            -20.867225646972656,
+            22.608692169189453
+          ],
+          "bg_t2m_K": [
+            221.90097045898438,
+            309.8992919921875
+          ],
+          "bg_mslp_Pa": [
+            95165.703125,
+            105868.65625
+          ]
+        },
+        "arco_shards": [
+          "2021020106.npy.zst",
+          "2021020112.npy.zst"
+        ],
+        "arco_shards_exist": [
+          true,
+          true
+        ]
+      },
+      {
+        "valid": "2021-03-01T00:00:00",
+        "init": "2021-02-28T18:00:00Z",
+        "file": "background_20210301T00.npz",
+        "sha256_matches_manifest": true,
+        "npz_keys": [
+          "latitude",
+          "level",
+          "longitude",
+          "pressure_hpa",
+          "surface"
+        ],
+        "npz_time_fields_absent": true,
+        "lat_90_to_-90": true,
+        "lon_0_to_358.5": true,
+        "pressure_equals": true,
+        "cache_bitwise_equal_direct": true,
+        "cache_file_sha_equals_manifest": true,
+        "era5_time_exact_single_match": true,
+        "era5_sel_equals_isel_bitwise": true,
+        "era5_sorted_lat_equals_background_lat": true,
+        "era5_lat_max_abs_diff_vs_background": 4.263256414560601e-14,
+        "era5_file": "era5_240_2021_0h.nc",
+        "era5_reference_year_hour": [
+          2021,
+          0
+        ],
+        "physical_ranges": {
+          "t2m_K": [
+            215.36373901367188,
+            307.1590881347656
+          ],
+          "mslp_Pa": [
+            94881.1328125,
+            104356.640625
+          ],
+          "u10_ms": [
+            -22.723466873168945,
+            25.011585235595703
+          ],
+          "bg_t2m_K": [
+            216.18601989746094,
+            306.5088195800781
+          ],
+          "bg_mslp_Pa": [
+            94985.7265625,
+            104347.5859375
+          ]
+        },
+        "arco_shards": [
+          "2021022812.npy.zst",
+          "2021022818.npy.zst"
+        ],
+        "arco_shards_exist": [
+          true,
+          true
+        ]
+      },
+      {
+        "valid": "2021-03-01T06:00:00",
+        "init": "2021-03-01T00:00:00Z",
+        "file": "background_20210301T06.npz",
+        "sha256_matches_manifest": true,
+        "npz_keys": [
+          "latitude",
+          "level",
+          "longitude",
+          "pressure_hpa",
+          "surface"
+        ],
+        "npz_time_fields_absent": true,
+        "lat_90_to_-90": true,
+        "lon_0_to_358.5": true,
+        "pressure_equals": true,
+        "cache_bitwise_equal_direct": true,
+        "cache_file_sha_equals_manifest": true,
+        "era5_time_exact_single_match": true,
+        "era5_sel_equals_isel_bitwise": true,
+        "era5_sorted_lat_equals_background_lat": true,
+        "era5_lat_max_abs_diff_vs_background": 4.263256414560601e-14,
+        "era5_file": "era5_240_2021_6h.nc",
+        "era5_reference_year_hour": [
+          2021,
+          6
+        ],
+        "physical_ranges": {
+          "t2m_K": [
+            219.87796020507812,
+            314.4213562011719
+          ],
+          "mslp_Pa": [
+            95190.8671875,
+            104400.4921875
+          ],
+          "u10_ms": [
+            -20.22232437133789,
+            23.49151039123535
+          ],
+          "bg_t2m_K": [
+            219.9182586669922,
+            313.893310546875
+          ],
+          "bg_mslp_Pa": [
+            95228.2578125,
+            104427.84375
+          ]
+        },
+        "arco_shards": [
+          "2021022818.npy.zst",
+          "2021030100.npy.zst"
+        ],
+        "arco_shards_exist": [
+          true,
+          true
+        ]
+      },
+      {
+        "valid": "2021-03-01T12:00:00",
+        "init": "2021-03-01T06:00:00Z",
+        "file": "background_20210301T12.npz",
+        "sha256_matches_manifest": true,
+        "npz_keys": [
+          "latitude",
+          "level",
+          "longitude",
+          "pressure_hpa",
+          "surface"
+        ],
+        "npz_time_fields_absent": true,
+        "lat_90_to_-90": true,
+        "lon_0_to_358.5": true,
+        "pressure_equals": true,
+        "cache_bitwise_equal_direct": true,
+        "cache_file_sha_equals_manifest": true,
+        "era5_time_exact_single_match": true,
+        "era5_sel_equals_isel_bitwise": true,
+        "era5_sorted_lat_equals_background_lat": true,
+        "era5_lat_max_abs_diff_vs_background": 4.263256414560601e-14,
+        "era5_file": "era5_240_2021_12h.nc",
+        "era5_reference_year_hour": [
+          2021,
+          12
+        ],
+        "physical_ranges": {
+          "t2m_K": [
+            219.41229248046875,
+            314.2774353027344
+          ],
+          "mslp_Pa": [
+            94873.375,
+            104307.953125
+          ],
+          "u10_ms": [
+            -21.440292358398438,
+            23.422815322875977
+          ],
+          "bg_t2m_K": [
+            219.39675903320312,
+            313.7791442871094
+          ],
+          "bg_mslp_Pa": [
+            94858.953125,
+            104302.796875
+          ]
+        },
+        "arco_shards": [
+          "2021030100.npy.zst",
+          "2021030106.npy.zst"
+        ],
+        "arco_shards_exist": [
+          true,
+          true
+        ]
+      },
+      {
+        "valid": "2021-03-01T18:00:00",
+        "init": "2021-03-01T12:00:00Z",
+        "file": "background_20210301T18.npz",
+        "sha256_matches_manifest": true,
+        "npz_keys": [
+          "latitude",
+          "level",
+          "longitude",
+          "pressure_hpa",
+          "surface"
+        ],
+        "npz_time_fields_absent": true,
+        "lat_90_to_-90": true,
+        "lon_0_to_358.5": true,
+        "pressure_equals": true,
+        "cache_bitwise_equal_direct": true,
+        "cache_file_sha_equals_manifest": true,
+        "era5_time_exact_single_match": true,
+        "era5_sel_equals_isel_bitwise": true,
+        "era5_sorted_lat_equals_background_lat": true,
+        "era5_lat_max_abs_diff_vs_background": 4.263256414560601e-14,
+        "era5_file": "era5_240_2021_18h.nc",
+        "era5_reference_year_hour": [
+          2021,
+          18
+        ],
+        "physical_ranges": {
+          "t2m_K": [
+            215.4668731689453,
+            311.79656982421875
+          ],
+          "mslp_Pa": [
+            94729.390625,
+            104262.4453125
+          ],
+          "u10_ms": [
+            -21.077220916748047,
+            21.608112335205078
+          ],
+          "bg_t2m_K": [
+            215.89328002929688,
+            311.26385498046875
+          ],
+          "bg_mslp_Pa": [
+            94764.234375,
+            104261.6640625
+          ]
+        },
+        "arco_shards": [
+          "2021030106.npy.zst",
+          "2021030112.npy.zst"
+        ],
+        "arco_shards_exist": [
+          true,
+          true
+        ]
+      },
+      {
+        "valid": "2021-04-01T00:00:00",
+        "init": "2021-03-31T18:00:00Z",
+        "file": "background_20210401T00.npz",
+        "sha256_matches_manifest": true,
+        "npz_keys": [
+          "latitude",
+          "level",
+          "longitude",
+          "pressure_hpa",
+          "surface"
+        ],
+        "npz_time_fields_absent": true,
+        "lat_90_to_-90": true,
+        "lon_0_to_358.5": true,
+        "pressure_equals": true,
+        "cache_bitwise_equal_direct": true,
+        "cache_file_sha_equals_manifest": true,
+        "era5_time_exact_single_match": true,
+        "era5_sel_equals_isel_bitwise": true,
+        "era5_sorted_lat_equals_background_lat": true,
+        "era5_lat_max_abs_diff_vs_background": 4.263256414560601e-14,
+        "era5_file": "era5_240_2021_0h.nc",
+        "era5_reference_year_hour": [
+          2021,
+          0
+        ],
+        "physical_ranges": {
+          "t2m_K": [
+            212.04505920410156,
+            306.3775634765625
+          ],
+          "mslp_Pa": [
+            94053.890625,
+            104638.1015625
+          ],
+          "u10_ms": [
+            -19.379776000976562,
+            20.608966827392578
+          ],
+          "bg_t2m_K": [
+            212.18482971191406,
+            305.8072204589844
+          ],
+          "bg_mslp_Pa": [
+            94048.953125,
+            104618.640625
+          ]
+        },
+        "arco_shards": [
+          "2021033112.npy.zst",
+          "2021033118.npy.zst"
+        ],
+        "arco_shards_exist": [
+          true,
+          true
+        ]
+      },
+      {
+        "valid": "2021-04-01T06:00:00",
+        "init": "2021-04-01T00:00:00Z",
+        "file": "background_20210401T06.npz",
+        "sha256_matches_manifest": true,
+        "npz_keys": [
+          "latitude",
+          "level",
+          "longitude",
+          "pressure_hpa",
+          "surface"
+        ],
+        "npz_time_fields_absent": true,
+        "lat_90_to_-90": true,
+        "lon_0_to_358.5": true,
+        "pressure_equals": true,
+        "cache_bitwise_equal_direct": true,
+        "cache_file_sha_equals_manifest": true,
+        "era5_time_exact_single_match": true,
+        "era5_sel_equals_isel_bitwise": true,
+        "era5_sorted_lat_equals_background_lat": true,
+        "era5_lat_max_abs_diff_vs_background": 4.263256414560601e-14,
+        "era5_file": "era5_240_2021_6h.nc",
+        "era5_reference_year_hour": [
+          2021,
+          6
+        ],
+        "physical_ranges": {
+          "t2m_K": [
+            211.65740966796875,
+            311.9178161621094
+          ],
+          "mslp_Pa": [
+            94444.3125,
+            104436.71875
+          ],
+          "u10_ms": [
+            -20.359054565429688,
+            19.76261329650879
+          ],
+          "bg_t2m_K": [
+            212.432373046875,
+            311.57916259765625
+          ],
+          "bg_mslp_Pa": [
+            94482.6875,
+            104467.5
+          ]
+        },
+        "arco_shards": [
+          "2021033118.npy.zst",
+          "2021040100.npy.zst"
+        ],
+        "arco_shards_exist": [
+          true,
+          true
+        ]
+      },
+      {
+        "valid": "2021-04-01T12:00:00",
+        "init": "2021-04-01T06:00:00Z",
+        "file": "background_20210401T12.npz",
+        "sha256_matches_manifest": true,
+        "npz_keys": [
+          "latitude",
+          "level",
+          "longitude",
+          "pressure_hpa",
+          "surface"
+        ],
+        "npz_time_fields_absent": true,
+        "lat_90_to_-90": true,
+        "lon_0_to_358.5": true,
+        "pressure_equals": true,
+        "cache_bitwise_equal_direct": true,
+        "cache_file_sha_equals_manifest": true,
+        "era5_time_exact_single_match": true,
+        "era5_sel_equals_isel_bitwise": true,
+        "era5_sorted_lat_equals_background_lat": true,
+        "era5_lat_max_abs_diff_vs_background": 4.263256414560601e-14,
+        "era5_file": "era5_240_2021_12h.nc",
+        "era5_reference_year_hour": [
+          2021,
+          12
+        ],
+        "physical_ranges": {
+          "t2m_K": [
+            210.05274963378906,
+            314.8919982910156
+          ],
+          "mslp_Pa": [
+            94957.9453125,
+            104379.4921875
+          ],
+          "u10_ms": [
+            -18.084701538085938,
+            19.59379005432129
+          ],
+          "bg_t2m_K": [
+            212.09938049316406,
+            314.7059631347656
+          ],
+          "bg_mslp_Pa": [
+            94956.4375,
+            104365.4375
+          ]
+        },
+        "arco_shards": [
+          "2021040100.npy.zst",
+          "2021040106.npy.zst"
+        ],
+        "arco_shards_exist": [
+          true,
+          true
+        ]
+      },
+      {
+        "valid": "2021-04-01T18:00:00",
+        "init": "2021-04-01T12:00:00Z",
+        "file": "background_20210401T18.npz",
+        "sha256_matches_manifest": true,
+        "npz_keys": [
+          "latitude",
+          "level",
+          "longitude",
+          "pressure_hpa",
+          "surface"
+        ],
+        "npz_time_fields_absent": true,
+        "lat_90_to_-90": true,
+        "lon_0_to_358.5": true,
+        "pressure_equals": true,
+        "cache_bitwise_equal_direct": true,
+        "cache_file_sha_equals_manifest": true,
+        "era5_time_exact_single_match": true,
+        "era5_sel_equals_isel_bitwise": true,
+        "era5_sorted_lat_equals_background_lat": true,
+        "era5_lat_max_abs_diff_vs_background": 4.263256414560601e-14,
+        "era5_file": "era5_240_2021_18h.nc",
+        "era5_reference_year_hour": [
+          2021,
+          18
+        ],
+        "physical_ranges": {
+          "t2m_K": [
+            212.06520080566406,
+            316.04193115234375
+          ],
+          "mslp_Pa": [
+            95311.65625,
+            104246.375
+          ],
+          "u10_ms": [
+            -15.608442306518555,
+            19.686471939086914
+          ],
+          "bg_t2m_K": [
+            212.70663452148438,
+            316.070068359375
+          ],
+          "bg_mslp_Pa": [
+            95347.3671875,
+            104249.484375
+          ]
+        },
+        "arco_shards": [
+          "2021040106.npy.zst",
+          "2021040112.npy.zst"
+        ],
+        "arco_shards_exist": [
+          true,
+          true
+        ]
+      },
+      {
+        "valid": "2021-05-01T00:00:00",
+        "init": "2021-04-30T18:00:00Z",
+        "file": "background_20210501T00.npz",
+        "sha256_matches_manifest": true,
+        "npz_keys": [
+          "latitude",
+          "level",
+          "longitude",
+          "pressure_hpa",
+          "surface"
+        ],
+        "npz_time_fields_absent": true,
+        "lat_90_to_-90": true,
+        "lon_0_to_358.5": true,
+        "pressure_equals": true,
+        "cache_bitwise_equal_direct": true,
+        "cache_file_sha_equals_manifest": true,
+        "era5_time_exact_single_match": true,
+        "era5_sel_equals_isel_bitwise": true,
+        "era5_sorted_lat_equals_background_lat": true,
+        "era5_lat_max_abs_diff_vs_background": 4.263256414560601e-14,
+        "era5_file": "era5_240_2021_0h.nc",
+        "era5_reference_year_hour": [
+          2021,
+          0
+        ],
+        "physical_ranges": {
+          "t2m_K": [
+            204.02716064453125,
+            312.2731628417969
+          ],
+          "mslp_Pa": [
+            94427.015625,
+            104642.1484375
+          ],
+          "u10_ms": [
+            -22.006855010986328,
+            21.74296760559082
+          ],
+          "bg_t2m_K": [
+            204.99356079101562,
+            311.39208984375
+          ],
+          "bg_mslp_Pa": [
+            94472.8046875,
+            104595.59375
+          ]
+        },
+        "arco_shards": [
+          "2021043012.npy.zst",
+          "2021043018.npy.zst"
+        ],
+        "arco_shards_exist": [
+          true,
+          true
+        ]
+      },
+      {
+        "valid": "2021-05-01T06:00:00",
+        "init": "2021-05-01T00:00:00Z",
+        "file": "background_20210501T06.npz",
+        "sha256_matches_manifest": true,
+        "npz_keys": [
+          "latitude",
+          "level",
+          "longitude",
+          "pressure_hpa",
+          "surface"
+        ],
+        "npz_time_fields_absent": true,
+        "lat_90_to_-90": true,
+        "lon_0_to_358.5": true,
+        "pressure_equals": true,
+        "cache_bitwise_equal_direct": true,
+        "cache_file_sha_equals_manifest": true,
+        "era5_time_exact_single_match": true,
+        "era5_sel_equals_isel_bitwise": true,
+        "era5_sorted_lat_equals_background_lat": true,
+        "era5_lat_max_abs_diff_vs_background": 4.263256414560601e-14,
+        "era5_file": "era5_240_2021_6h.nc",
+        "era5_reference_year_hour": [
+          2021,
+          6
+        ],
+        "physical_ranges": {
+          "t2m_K": [
+            203.77227783203125,
+            312.37322998046875
+          ],
+          "mslp_Pa": [
+            94440.2734375,
+            104505.7734375
+          ],
+          "u10_ms": [
+            -24.159700393676758,
+            21.700794219970703
+          ],
+          "bg_t2m_K": [
+            204.51666259765625,
+            312.858154296875
+          ],
+          "bg_mslp_Pa": [
+            94529.140625,
+            104536.0
+          ]
+        },
+        "arco_shards": [
+          "2021043018.npy.zst",
+          "2021050100.npy.zst"
+        ],
+        "arco_shards_exist": [
+          true,
+          true
+        ]
+      },
+      {
+        "valid": "2021-05-01T12:00:00",
+        "init": "2021-05-01T06:00:00Z",
+        "file": "background_20210501T12.npz",
+        "sha256_matches_manifest": true,
+        "npz_keys": [
+          "latitude",
+          "level",
+          "longitude",
+          "pressure_hpa",
+          "surface"
+        ],
+        "npz_time_fields_absent": true,
+        "lat_90_to_-90": true,
+        "lon_0_to_358.5": true,
+        "pressure_equals": true,
+        "cache_bitwise_equal_direct": true,
+        "cache_file_sha_equals_manifest": true,
+        "era5_time_exact_single_match": true,
+        "era5_sel_equals_isel_bitwise": true,
+        "era5_sorted_lat_equals_background_lat": true,
+        "era5_lat_max_abs_diff_vs_background": 4.263256414560601e-14,
+        "era5_file": "era5_240_2021_12h.nc",
+        "era5_reference_year_hour": [
+          2021,
+          12
+        ],
+        "physical_ranges": {
+          "t2m_K": [
+            204.21173095703125,
+            315.5776672363281
+          ],
+          "mslp_Pa": [
+            94546.640625,
+            104453.6171875
+          ],
+          "u10_ms": [
+            -26.981502532958984,
+            20.3917293548584
+          ],
+          "bg_t2m_K": [
+            204.39515686035156,
+            316.3493957519531
+          ],
+          "bg_mslp_Pa": [
+            94505.2578125,
+            104380.4921875
+          ]
+        },
+        "arco_shards": [
+          "2021050100.npy.zst",
+          "2021050106.npy.zst"
+        ],
+        "arco_shards_exist": [
+          true,
+          true
+        ]
+      },
+      {
+        "valid": "2021-05-01T18:00:00",
+        "init": "2021-05-01T12:00:00Z",
+        "file": "background_20210501T18.npz",
+        "sha256_matches_manifest": true,
+        "npz_keys": [
+          "latitude",
+          "level",
+          "longitude",
+          "pressure_hpa",
+          "surface"
+        ],
+        "npz_time_fields_absent": true,
+        "lat_90_to_-90": true,
+        "lon_0_to_358.5": true,
+        "pressure_equals": true,
+        "cache_bitwise_equal_direct": true,
+        "cache_file_sha_equals_manifest": true,
+        "era5_time_exact_single_match": true,
+        "era5_sel_equals_isel_bitwise": true,
+        "era5_sorted_lat_equals_background_lat": true,
+        "era5_lat_max_abs_diff_vs_background": 4.263256414560601e-14,
+        "era5_file": "era5_240_2021_18h.nc",
+        "era5_reference_year_hour": [
+          2021,
+          18
+        ],
+        "physical_ranges": {
+          "t2m_K": [
+            206.22280883789062,
+            316.2730712890625
+          ],
+          "mslp_Pa": [
+            94579.3515625,
+            104114.1953125
+          ],
+          "u10_ms": [
+            -25.476192474365234,
+            20.69241714477539
+          ],
+          "bg_t2m_K": [
+            206.34536743164062,
+            315.7248840332031
+          ],
+          "bg_mslp_Pa": [
+            94606.1875,
+            104065.3046875
+          ]
+        },
+        "arco_shards": [
+          "2021050106.npy.zst",
+          "2021050112.npy.zst"
+        ],
+        "arco_shards_exist": [
+          true,
+          true
+        ]
+      },
+      {
+        "valid": "2021-06-01T00:00:00",
+        "init": "2021-05-31T18:00:00Z",
+        "file": "background_20210601T00.npz",
+        "sha256_matches_manifest": true,
+        "npz_keys": [
+          "latitude",
+          "level",
+          "longitude",
+          "pressure_hpa",
+          "surface"
+        ],
+        "npz_time_fields_absent": true,
+        "lat_90_to_-90": true,
+        "lon_0_to_358.5": true,
+        "pressure_equals": true,
+        "cache_bitwise_equal_direct": true,
+        "cache_file_sha_equals_manifest": true,
+        "era5_time_exact_single_match": true,
+        "era5_sel_equals_isel_bitwise": true,
+        "era5_sorted_lat_equals_background_lat": true,
+        "era5_lat_max_abs_diff_vs_background": 4.263256414560601e-14,
+        "era5_file": "era5_240_2021_0h.nc",
+        "era5_reference_year_hour": [
+          2021,
+          0
+        ],
+        "physical_ranges": {
+          "t2m_K": [
+            204.77871704101562,
+            312.23736572265625
+          ],
+          "mslp_Pa": [
+            95723.78125,
+            103628.6875
+          ],
+          "u10_ms": [
+            -18.548067092895508,
+            21.0511474609375
+          ],
+          "bg_t2m_K": [
+            204.6654815673828,
+            312.0990295410156
+          ],
+          "bg_mslp_Pa": [
+            95728.1328125,
+            103636.6953125
+          ]
+        },
+        "arco_shards": [
+          "2021053112.npy.zst",
+          "2021053118.npy.zst"
+        ],
+        "arco_shards_exist": [
+          true,
+          true
+        ]
+      },
+      {
+        "valid": "2021-06-01T06:00:00",
+        "init": "2021-06-01T00:00:00Z",
+        "file": "background_20210601T06.npz",
+        "sha256_matches_manifest": true,
+        "npz_keys": [
+          "latitude",
+          "level",
+          "longitude",
+          "pressure_hpa",
+          "surface"
+        ],
+        "npz_time_fields_absent": true,
+        "lat_90_to_-90": true,
+        "lon_0_to_358.5": true,
+        "pressure_equals": true,
+        "cache_bitwise_equal_direct": true,
+        "cache_file_sha_equals_manifest": true,
+        "era5_time_exact_single_match": true,
+        "era5_sel_equals_isel_bitwise": true,
+        "era5_sorted_lat_equals_background_lat": true,
+        "era5_lat_max_abs_diff_vs_background": 4.263256414560601e-14,
+        "era5_file": "era5_240_2021_6h.nc",
+        "era5_reference_year_hour": [
+          2021,
+          6
+        ],
+        "physical_ranges": {
+          "t2m_K": [
+            203.845947265625,
+            315.7548522949219
+          ],
+          "mslp_Pa": [
+            95739.609375,
+            103378.34375
+          ],
+          "u10_ms": [
+            -18.10747718811035,
+            21.283222198486328
+          ],
+          "bg_t2m_K": [
+            204.32371520996094,
+            314.2830810546875
+          ],
+          "bg_mslp_Pa": [
+            95749.015625,
+            103413.5390625
+          ]
+        },
+        "arco_shards": [
+          "2021053118.npy.zst",
+          "2021060100.npy.zst"
+        ],
+        "arco_shards_exist": [
+          true,
+          true
+        ]
+      },
+      {
+        "valid": "2021-06-01T12:00:00",
+        "init": "2021-06-01T06:00:00Z",
+        "file": "background_20210601T12.npz",
+        "sha256_matches_manifest": true,
+        "npz_keys": [
+          "latitude",
+          "level",
+          "longitude",
+          "pressure_hpa",
+          "surface"
+        ],
+        "npz_time_fields_absent": true,
+        "lat_90_to_-90": true,
+        "lon_0_to_358.5": true,
+        "pressure_equals": true,
+        "cache_bitwise_equal_direct": true,
+        "cache_file_sha_equals_manifest": true,
+        "era5_time_exact_single_match": true,
+        "era5_sel_equals_isel_bitwise": true,
+        "era5_sorted_lat_equals_background_lat": true,
+        "era5_lat_max_abs_diff_vs_background": 4.263256414560601e-14,
+        "era5_file": "era5_240_2021_12h.nc",
+        "era5_reference_year_hour": [
+          2021,
+          12
+        ],
+        "physical_ranges": {
+          "t2m_K": [
+            203.65573120117188,
+            319.4367370605469
+          ],
+          "mslp_Pa": [
+            95866.953125,
+            103412.65625
+          ],
+          "u10_ms": [
+            -17.532024383544922,
+            20.1787166595459
+          ],
+          "bg_t2m_K": [
+            204.53387451171875,
+            319.3935241699219
+          ],
+          "bg_mslp_Pa": [
+            95890.28125,
+            103374.296875
+          ]
+        },
+        "arco_shards": [
+          "2021060100.npy.zst",
+          "2021060106.npy.zst"
+        ],
+        "arco_shards_exist": [
+          true,
+          true
+        ]
+      },
+      {
+        "valid": "2021-06-01T18:00:00",
+        "init": "2021-06-01T12:00:00Z",
+        "file": "background_20210601T18.npz",
+        "sha256_matches_manifest": true,
+        "npz_keys": [
+          "latitude",
+          "level",
+          "longitude",
+          "pressure_hpa",
+          "surface"
+        ],
+        "npz_time_fields_absent": true,
+        "lat_90_to_-90": true,
+        "lon_0_to_358.5": true,
+        "pressure_equals": true,
+        "cache_bitwise_equal_direct": true,
+        "cache_file_sha_equals_manifest": true,
+        "era5_time_exact_single_match": true,
+        "era5_sel_equals_isel_bitwise": true,
+        "era5_sorted_lat_equals_background_lat": true,
+        "era5_lat_max_abs_diff_vs_background": 4.263256414560601e-14,
+        "era5_file": "era5_240_2021_18h.nc",
+        "era5_reference_year_hour": [
+          2021,
+          18
+        ],
+        "physical_ranges": {
+          "t2m_K": [
+            202.2499237060547,
+            317.930419921875
+          ],
+          "mslp_Pa": [
+            95273.390625,
+            103424.625
+          ],
+          "u10_ms": [
+            -15.547435760498047,
+            24.98167610168457
+          ],
+          "bg_t2m_K": [
+            202.82769775390625,
+            318.3601379394531
+          ],
+          "bg_mslp_Pa": [
+            95265.9609375,
+            103466.3203125
+          ]
+        },
+        "arco_shards": [
+          "2021060106.npy.zst",
+          "2021060112.npy.zst"
+        ],
+        "arco_shards_exist": [
+          true,
+          true
+        ]
+      },
+      {
+        "valid": "2021-06-15T06:00:00",
+        "init": "2021-06-15T00:00:00Z",
+        "file": "background_20210615T06.npz",
+        "sha256_matches_manifest": true,
+        "npz_keys": [
+          "latitude",
+          "level",
+          "longitude",
+          "pressure_hpa",
+          "surface"
+        ],
+        "npz_time_fields_absent": true,
+        "lat_90_to_-90": true,
+        "lon_0_to_358.5": true,
+        "pressure_equals": true,
+        "cache_bitwise_equal_direct": true,
+        "cache_file_sha_equals_manifest": true,
+        "era5_time_exact_single_match": true,
+        "era5_sel_equals_isel_bitwise": true,
+        "era5_sorted_lat_equals_background_lat": true,
+        "era5_lat_max_abs_diff_vs_background": 4.263256414560601e-14,
+        "era5_file": "era5_240_2021_6h.nc",
+        "era5_reference_year_hour": [
+          2021,
+          6
+        ],
+        "physical_ranges": {
+          "t2m_K": [
+            196.6928253173828,
+            314.6080322265625
+          ],
+          "mslp_Pa": [
+            94578.1796875,
+            103492.2734375
+          ],
+          "u10_ms": [
+            -22.68316078186035,
+            20.73744773864746
+          ],
+          "bg_t2m_K": [
+            197.70030212402344,
+            314.39013671875
+          ],
+          "bg_mslp_Pa": [
+            94565.34375,
+            103437.4609375
+          ]
+        },
+        "arco_shards": [
+          "2021061418.npy.zst",
+          "2021061500.npy.zst"
+        ],
+        "arco_shards_exist": [
+          true,
+          true
+        ]
+      },
+      {
+        "valid": "2021-07-01T00:00:00",
+        "init": "2021-06-30T18:00:00Z",
+        "file": "background_20210701T00.npz",
+        "sha256_matches_manifest": true,
+        "npz_keys": [
+          "latitude",
+          "level",
+          "longitude",
+          "pressure_hpa",
+          "surface"
+        ],
+        "npz_time_fields_absent": true,
+        "lat_90_to_-90": true,
+        "lon_0_to_358.5": true,
+        "pressure_equals": true,
+        "cache_bitwise_equal_direct": true,
+        "cache_file_sha_equals_manifest": true,
+        "era5_time_exact_single_match": true,
+        "era5_sel_equals_isel_bitwise": true,
+        "era5_sorted_lat_equals_background_lat": true,
+        "era5_lat_max_abs_diff_vs_background": 4.263256414560601e-14,
+        "era5_file": "era5_240_2021_0h.nc",
+        "era5_reference_year_hour": [
+          2021,
+          0
+        ],
+        "physical_ranges": {
+          "t2m_K": [
+            202.31097412109375,
+            315.5655212402344
+          ],
+          "mslp_Pa": [
+            94596.484375,
+            103852.6328125
+          ],
+          "u10_ms": [
+            -16.61018180847168,
+            19.96414566040039
+          ],
+          "bg_t2m_K": [
+            203.58958435058594,
+            314.929443359375
+          ],
+          "bg_mslp_Pa": [
+            94625.6796875,
+            103796.1640625
+          ]
+        },
+        "arco_shards": [
+          "2021063012.npy.zst",
+          "2021063018.npy.zst"
+        ],
+        "arco_shards_exist": [
+          true,
+          true
+        ]
+      },
+      {
+        "valid": "2021-07-01T06:00:00",
+        "init": "2021-07-01T00:00:00Z",
+        "file": "background_20210701T06.npz",
+        "sha256_matches_manifest": true,
+        "npz_keys": [
+          "latitude",
+          "level",
+          "longitude",
+          "pressure_hpa",
+          "surface"
+        ],
+        "npz_time_fields_absent": true,
+        "lat_90_to_-90": true,
+        "lon_0_to_358.5": true,
+        "pressure_equals": true,
+        "cache_bitwise_equal_direct": true,
+        "cache_file_sha_equals_manifest": true,
+        "era5_time_exact_single_match": true,
+        "era5_sel_equals_isel_bitwise": true,
+        "era5_sorted_lat_equals_background_lat": true,
+        "era5_lat_max_abs_diff_vs_background": 4.263256414560601e-14,
+        "era5_file": "era5_240_2021_6h.nc",
+        "era5_reference_year_hour": [
+          2021,
+          6
+        ],
+        "physical_ranges": {
+          "t2m_K": [
+            200.55599975585938,
+            320.6916198730469
+          ],
+          "mslp_Pa": [
+            94432.34375,
+            103845.3125
+          ],
+          "u10_ms": [
+            -20.23714256286621,
+            18.795848846435547
+          ],
+          "bg_t2m_K": [
+            202.51589965820312,
+            318.3120422363281
+          ],
+          "bg_mslp_Pa": [
+            94490.0625,
+            103837.1953125
+          ]
+        },
+        "arco_shards": [
+          "2021063018.npy.zst",
+          "2021070100.npy.zst"
+        ],
+        "arco_shards_exist": [
+          true,
+          true
+        ]
+      },
+      {
+        "valid": "2021-07-01T12:00:00",
+        "init": "2021-07-01T06:00:00Z",
+        "file": "background_20210701T12.npz",
+        "sha256_matches_manifest": true,
+        "npz_keys": [
+          "latitude",
+          "level",
+          "longitude",
+          "pressure_hpa",
+          "surface"
+        ],
+        "npz_time_fields_absent": true,
+        "lat_90_to_-90": true,
+        "lon_0_to_358.5": true,
+        "pressure_equals": true,
+        "cache_bitwise_equal_direct": true,
+        "cache_file_sha_equals_manifest": true,
+        "era5_time_exact_single_match": true,
+        "era5_sel_equals_isel_bitwise": true,
+        "era5_sorted_lat_equals_background_lat": true,
+        "era5_lat_max_abs_diff_vs_background": 4.263256414560601e-14,
+        "era5_file": "era5_240_2021_12h.nc",
+        "era5_reference_year_hour": [
+          2021,
+          12
+        ],
+        "physical_ranges": {
+          "t2m_K": [
+            203.3910675048828,
+            323.3250732421875
+          ],
+          "mslp_Pa": [
+            94396.484375,
+            103953.578125
+          ],
+          "u10_ms": [
+            -22.177997589111328,
+            20.71454429626465
+          ],
+          "bg_t2m_K": [
+            201.6458740234375,
+            323.83441162109375
+          ],
+          "bg_mslp_Pa": [
+            94399.6484375,
+            103949.6953125
+          ]
+        },
+        "arco_shards": [
+          "2021070100.npy.zst",
+          "2021070106.npy.zst"
+        ],
+        "arco_shards_exist": [
+          true,
+          true
+        ]
+      },
+      {
+        "valid": "2021-07-01T18:00:00",
+        "init": "2021-07-01T12:00:00Z",
+        "file": "background_20210701T18.npz",
+        "sha256_matches_manifest": true,
+        "npz_keys": [
+          "latitude",
+          "level",
+          "longitude",
+          "pressure_hpa",
+          "surface"
+        ],
+        "npz_time_fields_absent": true,
+        "lat_90_to_-90": true,
+        "lon_0_to_358.5": true,
+        "pressure_equals": true,
+        "cache_bitwise_equal_direct": true,
+        "cache_file_sha_equals_manifest": true,
+        "era5_time_exact_single_match": true,
+        "era5_sel_equals_isel_bitwise": true,
+        "era5_sorted_lat_equals_background_lat": true,
+        "era5_lat_max_abs_diff_vs_background": 4.263256414560601e-14,
+        "era5_file": "era5_240_2021_18h.nc",
+        "era5_reference_year_hour": [
+          2021,
+          18
+        ],
+        "physical_ranges": {
+          "t2m_K": [
+            200.8277587890625,
+            319.83807373046875
+          ],
+          "mslp_Pa": [
+            94442.46875,
+            103949.09375
+          ],
+          "u10_ms": [
+            -24.736024856567383,
+            20.448726654052734
+          ],
+          "bg_t2m_K": [
+            202.04315185546875,
+            319.6922302246094
+          ],
+          "bg_mslp_Pa": [
+            94515.34375,
+            103963.015625
+          ]
+        },
+        "arco_shards": [
+          "2021070106.npy.zst",
+          "2021070112.npy.zst"
+        ],
+        "arco_shards_exist": [
+          true,
+          true
+        ]
+      },
+      {
+        "valid": "2021-08-01T00:00:00",
+        "init": "2021-07-31T18:00:00Z",
+        "file": "background_20210801T00.npz",
+        "sha256_matches_manifest": true,
+        "npz_keys": [
+          "latitude",
+          "level",
+          "longitude",
+          "pressure_hpa",
+          "surface"
+        ],
+        "npz_time_fields_absent": true,
+        "lat_90_to_-90": true,
+        "lon_0_to_358.5": true,
+        "pressure_equals": true,
+        "cache_bitwise_equal_direct": true,
+        "cache_file_sha_equals_manifest": true,
+        "era5_time_exact_single_match": true,
+        "era5_sel_equals_isel_bitwise": true,
+        "era5_sorted_lat_equals_background_lat": true,
+        "era5_lat_max_abs_diff_vs_background": 4.263256414560601e-14,
+        "era5_file": "era5_240_2021_0h.nc",
+        "era5_reference_year_hour": [
+          2021,
+          0
+        ],
+        "physical_ranges": {
+          "t2m_K": [
+            202.5651397705078,
+            312.4997863769531
+          ],
+          "mslp_Pa": [
+            95031.2421875,
+            103684.390625
+          ],
+          "u10_ms": [
+            -23.711462020874023,
+            21.134082794189453
+          ],
+          "bg_t2m_K": [
+            202.41354370117188,
+            311.7297058105469
+          ],
+          "bg_mslp_Pa": [
+            95079.40625,
+            103672.671875
+          ]
+        },
+        "arco_shards": [
+          "2021073112.npy.zst",
+          "2021073118.npy.zst"
+        ],
+        "arco_shards_exist": [
+          true,
+          true
+        ]
+      },
+      {
+        "valid": "2021-08-01T06:00:00",
+        "init": "2021-08-01T00:00:00Z",
+        "file": "background_20210801T06.npz",
+        "sha256_matches_manifest": true,
+        "npz_keys": [
+          "latitude",
+          "level",
+          "longitude",
+          "pressure_hpa",
+          "surface"
+        ],
+        "npz_time_fields_absent": true,
+        "lat_90_to_-90": true,
+        "lon_0_to_358.5": true,
+        "pressure_equals": true,
+        "cache_bitwise_equal_direct": true,
+        "cache_file_sha_equals_manifest": true,
+        "era5_time_exact_single_match": true,
+        "era5_sel_equals_isel_bitwise": true,
+        "era5_sorted_lat_equals_background_lat": true,
+        "era5_lat_max_abs_diff_vs_background": 4.263256414560601e-14,
+        "era5_file": "era5_240_2021_6h.nc",
+        "era5_reference_year_hour": [
+          2021,
+          6
+        ],
+        "physical_ranges": {
+          "t2m_K": [
+            203.10691833496094,
+            317.7626037597656
+          ],
+          "mslp_Pa": [
+            94811.328125,
+            103684.578125
+          ],
+          "u10_ms": [
+            -19.858230590820312,
+            20.77777862548828
+          ],
+          "bg_t2m_K": [
+            204.32427978515625,
+            314.5771789550781
+          ],
+          "bg_mslp_Pa": [
+            94791.296875,
+            103667.2734375
+          ]
+        },
+        "arco_shards": [
+          "2021073118.npy.zst",
+          "2021080100.npy.zst"
+        ],
+        "arco_shards_exist": [
+          true,
+          true
+        ]
+      },
+      {
+        "valid": "2021-08-01T12:00:00",
+        "init": "2021-08-01T06:00:00Z",
+        "file": "background_20210801T12.npz",
+        "sha256_matches_manifest": true,
+        "npz_keys": [
+          "latitude",
+          "level",
+          "longitude",
+          "pressure_hpa",
+          "surface"
+        ],
+        "npz_time_fields_absent": true,
+        "lat_90_to_-90": true,
+        "lon_0_to_358.5": true,
+        "pressure_equals": true,
+        "cache_bitwise_equal_direct": true,
+        "cache_file_sha_equals_manifest": true,
+        "era5_time_exact_single_match": true,
+        "era5_sel_equals_isel_bitwise": true,
+        "era5_sorted_lat_equals_background_lat": true,
+        "era5_lat_max_abs_diff_vs_background": 4.263256414560601e-14,
+        "era5_file": "era5_240_2021_12h.nc",
+        "era5_reference_year_hour": [
+          2021,
+          12
+        ],
+        "physical_ranges": {
+          "t2m_K": [
+            202.81060791015625,
+            320.4080505371094
+          ],
+          "mslp_Pa": [
+            94835.875,
+            103859.0546875
+          ],
+          "u10_ms": [
+            -19.517370223999023,
+            19.43248176574707
+          ],
+          "bg_t2m_K": [
+            203.85398864746094,
+            320.15289306640625
+          ],
+          "bg_mslp_Pa": [
+            94719.0390625,
+            103882.8984375
+          ]
+        },
+        "arco_shards": [
+          "2021080100.npy.zst",
+          "2021080106.npy.zst"
+        ],
+        "arco_shards_exist": [
+          true,
+          true
+        ]
+      },
+      {
+        "valid": "2021-08-01T18:00:00",
+        "init": "2021-08-01T12:00:00Z",
+        "file": "background_20210801T18.npz",
+        "sha256_matches_manifest": true,
+        "npz_keys": [
+          "latitude",
+          "level",
+          "longitude",
+          "pressure_hpa",
+          "surface"
+        ],
+        "npz_time_fields_absent": true,
+        "lat_90_to_-90": true,
+        "lon_0_to_358.5": true,
+        "pressure_equals": true,
+        "cache_bitwise_equal_direct": true,
+        "cache_file_sha_equals_manifest": true,
+        "era5_time_exact_single_match": true,
+        "era5_sel_equals_isel_bitwise": true,
+        "era5_sorted_lat_equals_background_lat": true,
+        "era5_lat_max_abs_diff_vs_background": 4.263256414560601e-14,
+        "era5_file": "era5_240_2021_18h.nc",
+        "era5_reference_year_hour": [
+          2021,
+          18
+        ],
+        "physical_ranges": {
+          "t2m_K": [
+            202.12025451660156,
+            318.0196533203125
+          ],
+          "mslp_Pa": [
+            94827.71875,
+            103768.2421875
+          ],
+          "u10_ms": [
+            -20.046863555908203,
+            18.6803035736084
+          ],
+          "bg_t2m_K": [
+            203.1585693359375,
+            318.0213623046875
+          ],
+          "bg_mslp_Pa": [
+            94860.4453125,
+            103770.703125
+          ]
+        },
+        "arco_shards": [
+          "2021080106.npy.zst",
+          "2021080112.npy.zst"
+        ],
+        "arco_shards_exist": [
+          true,
+          true
+        ]
+      },
+      {
+        "valid": "2021-09-01T00:00:00",
+        "init": "2021-08-31T18:00:00Z",
+        "file": "background_20210901T00.npz",
+        "sha256_matches_manifest": true,
+        "npz_keys": [
+          "latitude",
+          "level",
+          "longitude",
+          "pressure_hpa",
+          "surface"
+        ],
+        "npz_time_fields_absent": true,
+        "lat_90_to_-90": true,
+        "lon_0_to_358.5": true,
+        "pressure_equals": true,
+        "cache_bitwise_equal_direct": true,
+        "cache_file_sha_equals_manifest": true,
+        "era5_time_exact_single_match": true,
+        "era5_sel_equals_isel_bitwise": true,
+        "era5_sorted_lat_equals_background_lat": true,
+        "era5_lat_max_abs_diff_vs_background": 4.263256414560601e-14,
+        "era5_file": "era5_240_2021_0h.nc",
+        "era5_reference_year_hour": [
+          2021,
+          0
+        ],
+        "physical_ranges": {
+          "t2m_K": [
+            205.07801818847656,
+            310.44976806640625
+          ],
+          "mslp_Pa": [
+            93819.125,
+            103939.484375
+          ],
+          "u10_ms": [
+            -22.750045776367188,
+            21.607786178588867
+          ],
+          "bg_t2m_K": [
+            205.0851593017578,
+            310.7971496582031
+          ],
+          "bg_mslp_Pa": [
+            93736.0703125,
+            103937.265625
+          ]
+        },
+        "arco_shards": [
+          "2021083112.npy.zst",
+          "2021083118.npy.zst"
+        ],
+        "arco_shards_exist": [
+          true,
+          true
+        ]
+      },
+      {
+        "valid": "2021-09-01T06:00:00",
+        "init": "2021-09-01T00:00:00Z",
+        "file": "background_20210901T06.npz",
+        "sha256_matches_manifest": true,
+        "npz_keys": [
+          "latitude",
+          "level",
+          "longitude",
+          "pressure_hpa",
+          "surface"
+        ],
+        "npz_time_fields_absent": true,
+        "lat_90_to_-90": true,
+        "lon_0_to_358.5": true,
+        "pressure_equals": true,
+        "cache_bitwise_equal_direct": true,
+        "cache_file_sha_equals_manifest": true,
+        "era5_time_exact_single_match": true,
+        "era5_sel_equals_isel_bitwise": true,
+        "era5_sorted_lat_equals_background_lat": true,
+        "era5_lat_max_abs_diff_vs_background": 4.263256414560601e-14,
+        "era5_file": "era5_240_2021_6h.nc",
+        "era5_reference_year_hour": [
+          2021,
+          6
+        ],
+        "physical_ranges": {
+          "t2m_K": [
+            204.2179412841797,
+            317.2437744140625
+          ],
+          "mslp_Pa": [
+            94193.875,
+            103844.84375
+          ],
+          "u10_ms": [
+            -20.987884521484375,
+            23.399959564208984
+          ],
+          "bg_t2m_K": [
+            204.5363311767578,
+            314.4438781738281
+          ],
+          "bg_mslp_Pa": [
+            94238.09375,
+            103843.7265625
+          ]
+        },
+        "arco_shards": [
+          "2021083118.npy.zst",
+          "2021090100.npy.zst"
+        ],
+        "arco_shards_exist": [
+          true,
+          true
+        ]
+      },
+      {
+        "valid": "2021-09-01T12:00:00",
+        "init": "2021-09-01T06:00:00Z",
+        "file": "background_20210901T12.npz",
+        "sha256_matches_manifest": true,
+        "npz_keys": [
+          "latitude",
+          "level",
+          "longitude",
+          "pressure_hpa",
+          "surface"
+        ],
+        "npz_time_fields_absent": true,
+        "lat_90_to_-90": true,
+        "lon_0_to_358.5": true,
+        "pressure_equals": true,
+        "cache_bitwise_equal_direct": true,
+        "cache_file_sha_equals_manifest": true,
+        "era5_time_exact_single_match": true,
+        "era5_sel_equals_isel_bitwise": true,
+        "era5_sorted_lat_equals_background_lat": true,
+        "era5_lat_max_abs_diff_vs_background": 4.263256414560601e-14,
+        "era5_file": "era5_240_2021_12h.nc",
+        "era5_reference_year_hour": [
+          2021,
+          12
+        ],
+        "physical_ranges": {
+          "t2m_K": [
+            202.7298583984375,
+            319.5282287597656
+          ],
+          "mslp_Pa": [
+            94783.015625,
+            103898.28125
+          ],
+          "u10_ms": [
+            -19.127317428588867,
+            23.34401512145996
+          ],
+          "bg_t2m_K": [
+            204.11241149902344,
+            320.8529052734375
+          ],
+          "bg_mslp_Pa": [
+            94877.0703125,
+            103856.7890625
+          ]
+        },
+        "arco_shards": [
+          "2021090100.npy.zst",
+          "2021090106.npy.zst"
+        ],
+        "arco_shards_exist": [
+          true,
+          true
+        ]
+      },
+      {
+        "valid": "2021-09-01T18:00:00",
+        "init": "2021-09-01T12:00:00Z",
+        "file": "background_20210901T18.npz",
+        "sha256_matches_manifest": true,
+        "npz_keys": [
+          "latitude",
+          "level",
+          "longitude",
+          "pressure_hpa",
+          "surface"
+        ],
+        "npz_time_fields_absent": true,
+        "lat_90_to_-90": true,
+        "lon_0_to_358.5": true,
+        "pressure_equals": true,
+        "cache_bitwise_equal_direct": true,
+        "cache_file_sha_equals_manifest": true,
+        "era5_time_exact_single_match": true,
+        "era5_sel_equals_isel_bitwise": true,
+        "era5_sorted_lat_equals_background_lat": true,
+        "era5_lat_max_abs_diff_vs_background": 4.263256414560601e-14,
+        "era5_file": "era5_240_2021_18h.nc",
+        "era5_reference_year_hour": [
+          2021,
+          18
+        ],
+        "physical_ranges": {
+          "t2m_K": [
+            201.8502197265625,
+            317.17010498046875
+          ],
+          "mslp_Pa": [
+            94587.734375,
+            103922.484375
+          ],
+          "u10_ms": [
+            -17.030071258544922,
+            22.897653579711914
+          ],
+          "bg_t2m_K": [
+            203.205322265625,
+            317.5787658691406
+          ],
+          "bg_mslp_Pa": [
+            94695.8984375,
+            103836.2578125
+          ]
+        },
+        "arco_shards": [
+          "2021090106.npy.zst",
+          "2021090112.npy.zst"
+        ],
+        "arco_shards_exist": [
+          true,
+          true
+        ]
+      },
+      {
+        "valid": "2021-10-01T00:00:00",
+        "init": "2021-09-30T18:00:00Z",
+        "file": "background_20211001T00.npz",
+        "sha256_matches_manifest": true,
+        "npz_keys": [
+          "latitude",
+          "level",
+          "longitude",
+          "pressure_hpa",
+          "surface"
+        ],
+        "npz_time_fields_absent": true,
+        "lat_90_to_-90": true,
+        "lon_0_to_358.5": true,
+        "pressure_equals": true,
+        "cache_bitwise_equal_direct": true,
+        "cache_file_sha_equals_manifest": true,
+        "era5_time_exact_single_match": true,
+        "era5_sel_equals_isel_bitwise": true,
+        "era5_sorted_lat_equals_background_lat": true,
+        "era5_lat_max_abs_diff_vs_background": 4.263256414560601e-14,
+        "era5_file": "era5_240_2021_0h.nc",
+        "era5_reference_year_hour": [
+          2021,
+          0
+        ],
+        "physical_ranges": {
+          "t2m_K": [
+            202.1215057373047,
+            309.2348327636719
+          ],
+          "mslp_Pa": [
+            93611.859375,
+            103673.453125
+          ],
+          "u10_ms": [
+            -24.113353729248047,
+            22.080242156982422
+          ],
+          "bg_t2m_K": [
+            203.6770782470703,
+            307.59173583984375
+          ],
+          "bg_mslp_Pa": [
+            93669.15625,
+            103655.5703125
+          ]
+        },
+        "arco_shards": [
+          "2021093012.npy.zst",
+          "2021093018.npy.zst"
+        ],
+        "arco_shards_exist": [
+          true,
+          true
+        ]
+      },
+      {
+        "valid": "2021-10-01T06:00:00",
+        "init": "2021-10-01T00:00:00Z",
+        "file": "background_20211001T06.npz",
+        "sha256_matches_manifest": true,
+        "npz_keys": [
+          "latitude",
+          "level",
+          "longitude",
+          "pressure_hpa",
+          "surface"
+        ],
+        "npz_time_fields_absent": true,
+        "lat_90_to_-90": true,
+        "lon_0_to_358.5": true,
+        "pressure_equals": true,
+        "cache_bitwise_equal_direct": true,
+        "cache_file_sha_equals_manifest": true,
+        "era5_time_exact_single_match": true,
+        "era5_sel_equals_isel_bitwise": true,
+        "era5_sorted_lat_equals_background_lat": true,
+        "era5_lat_max_abs_diff_vs_background": 4.263256414560601e-14,
+        "era5_file": "era5_240_2021_6h.nc",
+        "era5_reference_year_hour": [
+          2021,
+          6
+        ],
+        "physical_ranges": {
+          "t2m_K": [
+            204.0421142578125,
+            312.91998291015625
+          ],
+          "mslp_Pa": [
+            93290.1875,
+            103682.0234375
+          ],
+          "u10_ms": [
+            -26.01236915588379,
+            22.920013427734375
+          ],
+          "bg_t2m_K": [
+            205.6377410888672,
+            312.47705078125
+          ],
+          "bg_mslp_Pa": [
+            93303.7421875,
+            103709.125
+          ]
+        },
+        "arco_shards": [
+          "2021093018.npy.zst",
+          "2021100100.npy.zst"
+        ],
+        "arco_shards_exist": [
+          true,
+          true
+        ]
+      },
+      {
+        "valid": "2021-10-01T12:00:00",
+        "init": "2021-10-01T06:00:00Z",
+        "file": "background_20211001T12.npz",
+        "sha256_matches_manifest": true,
+        "npz_keys": [
+          "latitude",
+          "level",
+          "longitude",
+          "pressure_hpa",
+          "surface"
+        ],
+        "npz_time_fields_absent": true,
+        "lat_90_to_-90": true,
+        "lon_0_to_358.5": true,
+        "pressure_equals": true,
+        "cache_bitwise_equal_direct": true,
+        "cache_file_sha_equals_manifest": true,
+        "era5_time_exact_single_match": true,
+        "era5_sel_equals_isel_bitwise": true,
+        "era5_sorted_lat_equals_background_lat": true,
+        "era5_lat_max_abs_diff_vs_background": 4.263256414560601e-14,
+        "era5_file": "era5_240_2021_12h.nc",
+        "era5_reference_year_hour": [
+          2021,
+          12
+        ],
+        "physical_ranges": {
+          "t2m_K": [
+            205.3949737548828,
+            315.08856201171875
+          ],
+          "mslp_Pa": [
+            93048.6953125,
+            103620.8203125
+          ],
+          "u10_ms": [
+            -24.858257293701172,
+            22.054405212402344
+          ],
+          "bg_t2m_K": [
+            206.10926818847656,
+            315.67767333984375
+          ],
+          "bg_mslp_Pa": [
+            93086.9296875,
+            103584.9765625
+          ]
+        },
+        "arco_shards": [
+          "2021100100.npy.zst",
+          "2021100106.npy.zst"
+        ],
+        "arco_shards_exist": [
+          true,
+          true
+        ]
+      },
+      {
+        "valid": "2021-10-01T18:00:00",
+        "init": "2021-10-01T12:00:00Z",
+        "file": "background_20211001T18.npz",
+        "sha256_matches_manifest": true,
+        "npz_keys": [
+          "latitude",
+          "level",
+          "longitude",
+          "pressure_hpa",
+          "surface"
+        ],
+        "npz_time_fields_absent": true,
+        "lat_90_to_-90": true,
+        "lon_0_to_358.5": true,
+        "pressure_equals": true,
+        "cache_bitwise_equal_direct": true,
+        "cache_file_sha_equals_manifest": true,
+        "era5_time_exact_single_match": true,
+        "era5_sel_equals_isel_bitwise": true,
+        "era5_sorted_lat_equals_background_lat": true,
+        "era5_lat_max_abs_diff_vs_background": 4.263256414560601e-14,
+        "era5_file": "era5_240_2021_18h.nc",
+        "era5_reference_year_hour": [
+          2021,
+          18
+        ],
+        "physical_ranges": {
+          "t2m_K": [
+            205.41505432128906,
+            314.00372314453125
+          ],
+          "mslp_Pa": [
+            92918.453125,
+            103657.15625
+          ],
+          "u10_ms": [
+            -28.775606155395508,
+            21.57199478149414
+          ],
+          "bg_t2m_K": [
+            206.73501586914062,
+            314.21697998046875
+          ],
+          "bg_mslp_Pa": [
+            92948.90625,
+            103663.046875
+          ]
+        },
+        "arco_shards": [
+          "2021100106.npy.zst",
+          "2021100112.npy.zst"
+        ],
+        "arco_shards_exist": [
+          true,
+          true
+        ]
+      },
+      {
+        "valid": "2021-11-01T00:00:00",
+        "init": "2021-10-31T18:00:00Z",
+        "file": "background_20211101T00.npz",
+        "sha256_matches_manifest": true,
+        "npz_keys": [
+          "latitude",
+          "level",
+          "longitude",
+          "pressure_hpa",
+          "surface"
+        ],
+        "npz_time_fields_absent": true,
+        "lat_90_to_-90": true,
+        "lon_0_to_358.5": true,
+        "pressure_equals": true,
+        "cache_bitwise_equal_direct": true,
+        "cache_file_sha_equals_manifest": true,
+        "era5_time_exact_single_match": true,
+        "era5_sel_equals_isel_bitwise": true,
+        "era5_sorted_lat_equals_background_lat": true,
+        "era5_lat_max_abs_diff_vs_background": 4.263256414560601e-14,
+        "era5_file": "era5_240_2021_0h.nc",
+        "era5_reference_year_hour": [
+          2021,
+          0
+        ],
+        "physical_ranges": {
+          "t2m_K": [
+            217.4357147216797,
+            307.5916442871094
+          ],
+          "mslp_Pa": [
+            94865.0625,
+            103646.8828125
+          ],
+          "u10_ms": [
+            -17.21708106994629,
+            19.202423095703125
+          ],
+          "bg_t2m_K": [
+            218.86874389648438,
+            306.5621032714844
+          ],
+          "bg_mslp_Pa": [
+            94871.2265625,
+            103550.7265625
+          ]
+        },
+        "arco_shards": [
+          "2021103112.npy.zst",
+          "2021103118.npy.zst"
+        ],
+        "arco_shards_exist": [
+          true,
+          true
+        ]
+      },
+      {
+        "valid": "2021-11-01T06:00:00",
+        "init": "2021-11-01T00:00:00Z",
+        "file": "background_20211101T06.npz",
+        "sha256_matches_manifest": true,
+        "npz_keys": [
+          "latitude",
+          "level",
+          "longitude",
+          "pressure_hpa",
+          "surface"
+        ],
+        "npz_time_fields_absent": true,
+        "lat_90_to_-90": true,
+        "lon_0_to_358.5": true,
+        "pressure_equals": true,
+        "cache_bitwise_equal_direct": true,
+        "cache_file_sha_equals_manifest": true,
+        "era5_time_exact_single_match": true,
+        "era5_sel_equals_isel_bitwise": true,
+        "era5_sorted_lat_equals_background_lat": true,
+        "era5_lat_max_abs_diff_vs_background": 4.263256414560601e-14,
+        "era5_file": "era5_240_2021_6h.nc",
+        "era5_reference_year_hour": [
+          2021,
+          6
+        ],
+        "physical_ranges": {
+          "t2m_K": [
+            223.86106872558594,
+            312.99603271484375
+          ],
+          "mslp_Pa": [
+            94628.984375,
+            103629.9140625
+          ],
+          "u10_ms": [
+            -16.83338737487793,
+            20.641130447387695
+          ],
+          "bg_t2m_K": [
+            222.4765625,
+            313.2840881347656
+          ],
+          "bg_mslp_Pa": [
+            94668.3984375,
+            103448.25
+          ]
+        },
+        "arco_shards": [
+          "2021103118.npy.zst",
+          "2021110100.npy.zst"
+        ],
+        "arco_shards_exist": [
+          true,
+          true
+        ]
+      },
+      {
+        "valid": "2021-11-01T12:00:00",
+        "init": "2021-11-01T06:00:00Z",
+        "file": "background_20211101T12.npz",
+        "sha256_matches_manifest": true,
+        "npz_keys": [
+          "latitude",
+          "level",
+          "longitude",
+          "pressure_hpa",
+          "surface"
+        ],
+        "npz_time_fields_absent": true,
+        "lat_90_to_-90": true,
+        "lon_0_to_358.5": true,
+        "pressure_equals": true,
+        "cache_bitwise_equal_direct": true,
+        "cache_file_sha_equals_manifest": true,
+        "era5_time_exact_single_match": true,
+        "era5_sel_equals_isel_bitwise": true,
+        "era5_sorted_lat_equals_background_lat": true,
+        "era5_lat_max_abs_diff_vs_background": 4.263256414560601e-14,
+        "era5_file": "era5_240_2021_12h.nc",
+        "era5_reference_year_hour": [
+          2021,
+          12
+        ],
+        "physical_ranges": {
+          "t2m_K": [
+            222.39474487304688,
+            314.5028381347656
+          ],
+          "mslp_Pa": [
+            94829.9921875,
+            103238.578125
+          ],
+          "u10_ms": [
+            -15.81163215637207,
+            20.878576278686523
+          ],
+          "bg_t2m_K": [
+            222.6775665283203,
+            314.3952941894531
+          ],
+          "bg_mslp_Pa": [
+            94777.5078125,
+            103239.640625
+          ]
+        },
+        "arco_shards": [
+          "2021110100.npy.zst",
+          "2021110106.npy.zst"
+        ],
+        "arco_shards_exist": [
+          true,
+          true
+        ]
+      },
+      {
+        "valid": "2021-11-01T18:00:00",
+        "init": "2021-11-01T12:00:00Z",
+        "file": "background_20211101T18.npz",
+        "sha256_matches_manifest": true,
+        "npz_keys": [
+          "latitude",
+          "level",
+          "longitude",
+          "pressure_hpa",
+          "surface"
+        ],
+        "npz_time_fields_absent": true,
+        "lat_90_to_-90": true,
+        "lon_0_to_358.5": true,
+        "pressure_equals": true,
+        "cache_bitwise_equal_direct": true,
+        "cache_file_sha_equals_manifest": true,
+        "era5_time_exact_single_match": true,
+        "era5_sel_equals_isel_bitwise": true,
+        "era5_sorted_lat_equals_background_lat": true,
+        "era5_lat_max_abs_diff_vs_background": 4.263256414560601e-14,
+        "era5_file": "era5_240_2021_18h.nc",
+        "era5_reference_year_hour": [
+          2021,
+          18
+        ],
+        "physical_ranges": {
+          "t2m_K": [
+            217.59927368164062,
+            311.05029296875
+          ],
+          "mslp_Pa": [
+            95328.3203125,
+            103547.6796875
+          ],
+          "u10_ms": [
+            -16.483354568481445,
+            19.748159408569336
+          ],
+          "bg_t2m_K": [
+            218.4608612060547,
+            310.9302062988281
+          ],
+          "bg_mslp_Pa": [
+            95343.1796875,
+            103328.6640625
+          ]
+        },
+        "arco_shards": [
+          "2021110106.npy.zst",
+          "2021110112.npy.zst"
+        ],
+        "arco_shards_exist": [
+          true,
+          true
+        ]
+      },
+      {
+        "valid": "2021-12-01T00:00:00",
+        "init": "2021-11-30T18:00:00Z",
+        "file": "background_20211201T00.npz",
+        "sha256_matches_manifest": true,
+        "npz_keys": [
+          "latitude",
+          "level",
+          "longitude",
+          "pressure_hpa",
+          "surface"
+        ],
+        "npz_time_fields_absent": true,
+        "lat_90_to_-90": true,
+        "lon_0_to_358.5": true,
+        "pressure_equals": true,
+        "cache_bitwise_equal_direct": true,
+        "cache_file_sha_equals_manifest": true,
+        "era5_time_exact_single_match": true,
+        "era5_sel_equals_isel_bitwise": true,
+        "era5_sorted_lat_equals_background_lat": true,
+        "era5_lat_max_abs_diff_vs_background": 4.263256414560601e-14,
+        "era5_file": "era5_240_2021_0h.nc",
+        "era5_reference_year_hour": [
+          2021,
+          0
+        ],
+        "physical_ranges": {
+          "t2m_K": [
+            226.12393188476562,
+            310.64715576171875
+          ],
+          "mslp_Pa": [
+            94787.25,
+            104213.1484375
+          ],
+          "u10_ms": [
+            -17.179779052734375,
+            19.437156677246094
+          ],
+          "bg_t2m_K": [
+            226.98097229003906,
+            309.875244140625
+          ],
+          "bg_mslp_Pa": [
+            94871.125,
+            104181.9921875
+          ]
+        },
+        "arco_shards": [
+          "2021113012.npy.zst",
+          "2021113018.npy.zst"
+        ],
+        "arco_shards_exist": [
+          true,
+          true
+        ]
+      },
+      {
+        "valid": "2021-12-01T06:00:00",
+        "init": "2021-12-01T00:00:00Z",
+        "file": "background_20211201T06.npz",
+        "sha256_matches_manifest": true,
+        "npz_keys": [
+          "latitude",
+          "level",
+          "longitude",
+          "pressure_hpa",
+          "surface"
+        ],
+        "npz_time_fields_absent": true,
+        "lat_90_to_-90": true,
+        "lon_0_to_358.5": true,
+        "pressure_equals": true,
+        "cache_bitwise_equal_direct": true,
+        "cache_file_sha_equals_manifest": true,
+        "era5_time_exact_single_match": true,
+        "era5_sel_equals_isel_bitwise": true,
+        "era5_sorted_lat_equals_background_lat": true,
+        "era5_lat_max_abs_diff_vs_background": 4.263256414560601e-14,
+        "era5_file": "era5_240_2021_6h.nc",
+        "era5_reference_year_hour": [
+          2021,
+          6
+        ],
+        "physical_ranges": {
+          "t2m_K": [
+            227.36036682128906,
+            315.52020263671875
+          ],
+          "mslp_Pa": [
+            94835.4375,
+            104172.140625
+          ],
+          "u10_ms": [
+            -18.050981521606445,
+            19.94556427001953
+          ],
+          "bg_t2m_K": [
+            228.0970458984375,
+            315.58050537109375
+          ],
+          "bg_mslp_Pa": [
+            94824.484375,
+            104227.9609375
+          ]
+        },
+        "arco_shards": [
+          "2021113018.npy.zst",
+          "2021120100.npy.zst"
+        ],
+        "arco_shards_exist": [
+          true,
+          true
+        ]
+      },
+      {
+        "valid": "2021-12-01T12:00:00",
+        "init": "2021-12-01T06:00:00Z",
+        "file": "background_20211201T12.npz",
+        "sha256_matches_manifest": true,
+        "npz_keys": [
+          "latitude",
+          "level",
+          "longitude",
+          "pressure_hpa",
+          "surface"
+        ],
+        "npz_time_fields_absent": true,
+        "lat_90_to_-90": true,
+        "lon_0_to_358.5": true,
+        "pressure_equals": true,
+        "cache_bitwise_equal_direct": true,
+        "cache_file_sha_equals_manifest": true,
+        "era5_time_exact_single_match": true,
+        "era5_sel_equals_isel_bitwise": true,
+        "era5_sorted_lat_equals_background_lat": true,
+        "era5_lat_max_abs_diff_vs_background": 4.263256414560601e-14,
+        "era5_file": "era5_240_2021_12h.nc",
+        "era5_reference_year_hour": [
+          2021,
+          12
+        ],
+        "physical_ranges": {
+          "t2m_K": [
+            225.24978637695312,
+            312.8621520996094
+          ],
+          "mslp_Pa": [
+            94908.984375,
+            104225.6484375
+          ],
+          "u10_ms": [
+            -18.30886459350586,
+            20.77837371826172
+          ],
+          "bg_t2m_K": [
+            226.40252685546875,
+            312.90228271484375
+          ],
+          "bg_mslp_Pa": [
+            94930.5390625,
+            104227.4609375
+          ]
+        },
+        "arco_shards": [
+          "2021120100.npy.zst",
+          "2021120106.npy.zst"
+        ],
+        "arco_shards_exist": [
+          true,
+          true
+        ]
+      },
+      {
+        "valid": "2021-12-01T18:00:00",
+        "init": "2021-12-01T12:00:00Z",
+        "file": "background_20211201T18.npz",
+        "sha256_matches_manifest": true,
+        "npz_keys": [
+          "latitude",
+          "level",
+          "longitude",
+          "pressure_hpa",
+          "surface"
+        ],
+        "npz_time_fields_absent": true,
+        "lat_90_to_-90": true,
+        "lon_0_to_358.5": true,
+        "pressure_equals": true,
+        "cache_bitwise_equal_direct": true,
+        "cache_file_sha_equals_manifest": true,
+        "era5_time_exact_single_match": true,
+        "era5_sel_equals_isel_bitwise": true,
+        "era5_sorted_lat_equals_background_lat": true,
+        "era5_lat_max_abs_diff_vs_background": 4.263256414560601e-14,
+        "era5_file": "era5_240_2021_18h.nc",
+        "era5_reference_year_hour": [
+          2021,
+          18
+        ],
+        "physical_ranges": {
+          "t2m_K": [
+            224.55494689941406,
+            310.4112243652344
+          ],
+          "mslp_Pa": [
+            94994.5859375,
+            104135.5234375
+          ],
+          "u10_ms": [
+            -20.78632164001465,
+            20.010425567626953
+          ],
+          "bg_t2m_K": [
+            226.87806701660156,
+            309.7264099121094
+          ],
+          "bg_mslp_Pa": [
+            95038.8828125,
+            104267.3046875
+          ]
+        },
+        "arco_shards": [
+          "2021120106.npy.zst",
+          "2021120112.npy.zst"
+        ],
+        "arco_shards_exist": [
+          true,
+          true
+        ]
+      },
+      {
+        "valid": "2021-12-31T18:00:00",
+        "init": "2021-12-31T12:00:00Z",
+        "file": "background_20211231T18.npz",
+        "sha256_matches_manifest": true,
+        "npz_keys": [
+          "latitude",
+          "level",
+          "longitude",
+          "pressure_hpa",
+          "surface"
+        ],
+        "npz_time_fields_absent": true,
+        "lat_90_to_-90": true,
+        "lon_0_to_358.5": true,
+        "pressure_equals": true,
+        "cache_bitwise_equal_direct": true,
+        "cache_file_sha_equals_manifest": true,
+        "era5_time_exact_single_match": true,
+        "era5_sel_equals_isel_bitwise": true,
+        "era5_sorted_lat_equals_background_lat": true,
+        "era5_lat_max_abs_diff_vs_background": 4.263256414560601e-14,
+        "era5_file": "era5_240_2021_18h.nc",
+        "era5_reference_year_hour": [
+          2021,
+          18
+        ],
+        "physical_ranges": {
+          "t2m_K": [
+            223.0377197265625,
+            315.59197998046875
+          ],
+          "mslp_Pa": [
+            96296.03125,
+            104203.59375
+          ],
+          "u10_ms": [
+            -17.099342346191406,
+            20.264177322387695
+          ],
+          "bg_t2m_K": [
+            223.48611450195312,
+            315.7061767578125
+          ],
+          "bg_mslp_Pa": [
+            96305.0390625,
+            104327.4296875
+          ]
+        },
+        "arco_shards": [
+          "2021123106.npy.zst",
+          "2021123112.npy.zst"
+        ],
+        "arco_shards_exist": [
+          true,
+          true
+        ]
+      }
+    ],
+    "all_pass": true
+  },
+  "background_sha256_all_cycles": {
+    "n": 1460,
+    "mismatches": [],
+    "seconds": 38.94344210624695,
+    "all_match": true
+  },
+  "evidence": {
+    "原始证明 (direct)": [
+      "manifest: init_utc == valid_utc − 6 h for every entry (arithmetic on manifest fields)",
+      "manifest per-file sha256 == sha256 of the file on disk (all 1,460 if hash_backgrounds, else deep subset)",
+      "availability.csv row ↔ manifest ↔ per-cycle record ↔ cache key: same valid stamp and hour for 1,460 cycles",
+      "background npz: latitude 90→−90, longitude 0→358.5, pressure_hpa == PRESSURE, shapes 4×1×121×240 / 6×13×121×240",
+      "ERA5: time coordinate unique, all 2021, hour == file hour; .sel(time=t) exact single match and bitwise equal to .isel at the searched index; sorted latitude equals background latitude",
+      "ERA5 variables' units attributes == manifest surface / level units",
+      "direct read (read_background / read_target → legacy_state) == compact cache bitwise (deep subset; 66 + 66 at build time)",
+      "AIFS input shards for t−12 h and t−6 h exist for every cycle",
+      "channel order: manifest channel_names == CHANNELS == ERA5 stacking order (surface 4 + 6 vars × 13 levels)"
+    ],
+    "推导 (derived)": [
+      "valid time of a background file: the npz carries no time fields; the file → valid_utc link is the manifest index (sha-pinned)",
+      "the two ARCO frames t−12 h / t−6 h are the contents of the shards with those stamps and were consumed by the generator: from run_aifs_background.py (cur = t_init, prev = t_init − 6 h, 6 h forecast valid at t_init + 6 h) + manifest init_history; the 2021 per-cycle generation log was not retained",
+      "lead = 6 h: manifest lead_hours and init_utc arithmetic",
+      "background units: the npz carries no units attribute; they follow the manifest units list, which equals the ERA5 variables' units attributes (checked) and Dataset V1 §3, supported by physical range checks in the deep subset"
+    ],
+    "无法证实 (not provable locally)": [
+      "that the AIFS checkpoint (sha 6acedcd2…) produced each field from exactly those two frames (no per-cycle 2021 generation log; backgrounds are not bit-reproducible across runs by design)",
+      "that the ARCO shards equal the current ARCO store (no download allowed; shard sha256 recorded for the t frames only)"
+    ]
+  },
+  "passed": true
+}

@@ -101,19 +101,32 @@ def write_report(lib) -> dict:
     for tag, lab in (("legacy_nc30_s42", "历史 Tiny NC30（10 ep→30 ep，无静态，零填充）s42"), ("legacy_nc30_s43", "历史 Tiny NC30 s43")):
         e = A["eval"].get(tag)
         if e:
-            wall = {"legacy_nc30_s42": "5.46", "legacy_nc30_s43": "3.77（搭车 DA 同卡）"}[tag]
-            out.append(f"| — | {lab}（参考，不参与排序） | {tag[-3:]} | {e.get('parameters', 1285842):,} | 30 | 30 | {e['score']:.6f} | {e['t2m_K']:.6f} | {wall}（Step 8.5 记录） | 310 | — | — | — | — |")
+            wall = {"legacy_nc30_s42": "5.46", "legacy_nc30_s43": "3.77，搭车 DA 同卡"}[tag]
+            # phase1a_1_nc_audit F2: best epoch from the legacy run's own ledger / checkpoint (the historical table hard-coded 30 for both seeds)
+            legacy_dir = {"legacy_nc30_s42": lib.LEGACY_TINY_NC30_S42, "legacy_nc30_s43": lib.LEGACY_TINY_NC30_S43}[tag]
+            best_ep, best_src = None, "unknown"
+            try:
+                import torch
+                ck = torch.load(legacy_dir / "best.pt", map_location="cpu", weights_only=False)
+                best_ep = int(ck["best_step"]) // lib.TRAIN_CYCLES if ck.get("best_step") else None; best_src = "best.pt best_step // 4384"
+            except Exception:  # noqa: BLE001
+                ep_rows = lib.load_jsonl(legacy_dir / "epochs.jsonl")
+                if ep_rows:
+                    best_ep = int(min(ep_rows, key=lambda r: (r["validation_score"], r["epoch"]))["epoch"]) + 1; best_src = "epochs.jsonl"
+            out.append(f"| — | {lab}（参考，不参与排序） | {tag[-3:]} | {e.get('parameters', 1285842):,} | {best_ep if best_ep is not None else '—'} | 30 | {e['score']:.6f} | {e['t2m_K']:.6f} | {wall}（Step 8.5 记录） | 310 | — | — | — | — |")
     out.append("\nGPU·h = 墙钟小时（单卡）；训练 ms/步不含数据等待。推理延迟：单卡 batch 1、常驻输入、预热 20 次后同步计时 200 次，不含 I/O。\n")
     # ---- selection -----------------------------------------------------------------------------------------------------
     sel = A["selection"]
     if sel:
         out.append("## 4. 阶段 1 筛选（s42）\n")
         if sel["status"] == "complete":
-            out.append("| 名次 | ID | s42 score | T2M | 参数 | 最佳轮 | 冒烟推理 ms | 入围 |")
+            out.append("| 名次 | ID | s42 score | T2M | 参数 | 最佳轮 | batch-1 推理 p50 ms | 入围 |")
             out.append("|---:|---|---:|---:|---:|---:|---:|---|")
             for i, r in enumerate(sel["ranked"]):
-                out.append(f"| {i + 1} | {r['arm']} | {r['score']:.6f} | {r['t2m_K']:.6f} | {r['parameters']:,} | {r['best_epoch']} | {r['latency_p50_ms']:.2f} | {'✅ s43' if r['arm'] in sel['finalists'] else '—'} |")
-            out.append(f"\n规则：{sel['rule']}。\n")
+                lat_v = r.get("latency_p50_ms")
+                lat_s = f"{lat_v:.2f}" if isinstance(lat_v, (int, float)) else "—"
+                out.append(f"| {i + 1} | {r['arm']} | {r['score']:.6f} | {r['t2m_K']:.6f} | {r['parameters']:,} | {r['best_epoch']} | {lat_s}{'' if r.get('latency_source', '').startswith('batch-1') else '（原记录为冒烟 batch-8，见勘误）'} | {'✅ s43' if r['arm'] in sel['finalists'] else '—'} |")
+            out.append(f"\n规则：{sel['rule']}。{sel.get('latency_note', '历史 selection_stage1.json 的 latency_p50_ms 字段实为冒烟 batch-8 计时（phase1a_1_nc_audit F1 勘误：同分判据应为 batch-1 p50；本次无同分，排名不变）')}。\n")
         else:
             out.append(f"状态：{sel['status']}，缺臂 {sel.get('missing_arms')} —— **缺臂不宣布胜者**。\n")
     # ---- decision ----------------------------------------------------------------------------------------------------------
@@ -142,7 +155,13 @@ def write_report(lib) -> dict:
                 out.append(f"- seed {s}：最佳轮 {d['best_epoch']}（末轮？{d['best_at_last_epoch']}），第 27→30 轮 score 相对变化 {d['rel_change_e27_e30']:+.4%}，末轮 sqrt(train loss) − val score = {d['train_val_gap_sqrt_loss_minus_score_e30']:+.5f}")
             out.append("逐组相对另一入围者（两种子均值，归一化组 RMSE）：" + "；".join(f"{g} {d['relative_degradation']:+.3%}" for g, d in dec["group_detail"].items()))
         lg = dec["legacy_reference"]
-        out.append(f"\n历史参考：Tiny NC30 两种子均值 score {lg['mean_score']:.6f}（s42 {lg['per_seed']['legacy_nc30_s42']['score']:.6f} / s43 {lg['per_seed']['legacy_nc30_s43']['score']:.6f}）；入围者均落后于该参考：{dec['all_candidates_below_legacy_reference']}。{dec['note_on_scope']}")
+        verdict = dec.get("all_complete_candidates_behind_legacy", dec.get("all_candidates_below_legacy_reference"))
+        verdict_txt = {True: "是（所有完整候选均分均严格大于历史双种子均分）", False: "否（至少一个完整候选优于历史双种子均分）"}.get(verdict, f"未知（{verdict}）")
+        if "candidates_vs_legacy" in dec:
+            cv = dec["candidates_vs_legacy"]; verdict_txt += f"；范围 {cv['complete_candidates']}，缺种子候选 {cv['incomplete_candidates'] or '无'}，min 候选均分 {cv['min_candidate_mean']:.6f} vs 历史 {cv['legacy_mean']:.6f}"
+        elif "all_candidates_below_legacy_reference" in dec:
+            verdict_txt += "（历史 decision.json 字段名 all_candidates_below_legacy_reference 实为 max(入围均分) > 历史均分；本数据 max 与 min 判定一致，均为 False；phase1a_1_nc_audit F1 更正为 min 判定）"
+        out.append(f"\n历史参考：Tiny NC30 两种子均值 score {lg['mean_score']:.6f}（s42 {lg['per_seed']['legacy_nc30_s42']['score']:.6f} / s43 {lg['per_seed']['legacy_nc30_s43']['score']:.6f}）；所有候选均落后于该参考：{verdict_txt}。{dec['note_on_scope']}")
         out.append("\n候选清单（保留两种子；默认 NC 未覆盖，Phase 1B 未启动）：\n")
         out.append("| ID | seed | score | checkpoint | sha256 |")
         out.append("|---|---:|---:|---|---|")
@@ -156,7 +175,8 @@ def write_report(lib) -> dict:
     if arms_done:
         out.append("## 6. 附表 A ｜ 十组诊断与 82 通道物理 RMSE（best checkpoint，2021 全年）\n")
         groups = list(next(iter(ev.values()))["group_diagnostics"].keys())
-        out.append("十组诊断 = 组内冻结权重归一化 MSE 的加权均值再开方（归一化单位，与 score² 贡献分开）：\n")
+        out.append("十组诊断语义（phase1a_1_nc_audit F2 更正）：`group_rmse_normalized` = **组贡献平方根 sqrt(Σ_ch w·MSE)**（冻结权重加权和的开方，是 score² 的组贡献，不是加权均值；十组的平方和 = score²）；"
+                   "括号内为 score² 份额 Σw·MSE / score²。组内归一化 RMSE sqrt(Σw·MSE / Σw) 见 `group_metrics_v2`；两者的同组相对变化相同，因此 >1 % 复核标志不变。\n")
         out.append("| 组 | " + " | ".join(arms_done) + " | 背景 |")
         out.append("|---|" + "---:|" * (len(arms_done) + 1))
         for g in groups:

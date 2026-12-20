@@ -25,6 +25,7 @@ import time
 from pathlib import Path
 
 import numpy as np
+import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(ROOT / "src"), str(ROOT / "scripts")]
@@ -523,24 +524,41 @@ def rc_is_oom(arm: str, seed: int) -> bool:
 
 
 def stage_select1(args) -> dict:
+    """Stage 1 (plan §4.1): ascending s42 score; exact ties → lower batch-1 inference latency, fewer parameters, ID order.  phase1a_1_nc_audit
+    F1: the tie-break latency is the real batch-1 p50 (``summary/latency.json`` when it exists, otherwise the smoke batch-1 timing); the
+    smoke batch-8 timing is carried separately (``latency_p50_ms_batch8_smoke``) and never enters the sort key.  The historical
+    selection_stage1.json / ranking are not re-written (no tie occurred; batch-8 vs batch-1 ordering is the same)."""
+    import phase1a_1_audit_lib as alib
     rows = []
     for arm in lib.ARMS:
         r = lib.result_summary(arm, lib.SEED_SCREEN)
         lat = lib.SMOKE / f"{arm}_s42" / "smoke.json"
         if r is None:
             rows.append({"arm": arm, "complete": False}); continue
-        r["latency_p50_ms"] = json.loads(lat.read_text())["infer_ms_batch8"] if lat.exists() else float("inf")
         r["complete"] = True
         rows.append(r)
+    lat_path = lib.SUMMARY / "latency.json"
+    latency_runs = json.loads(lat_path.read_text())["runs"] if lat_path.exists() else {}
+    batch1 = {r["arm"]: latency_runs[f"{r['arm']}_s42"]["latency_p50_ms"] for r in rows if r.get("complete") and f"{r['arm']}_s42" in latency_runs}
+    smoke = {}
+    for r in rows:
+        p = lib.SMOKE / f"{r['arm']}_s42" / "smoke.json"
+        if p.exists():
+            s = json.loads(p.read_text()); smoke[r["arm"]] = s
+    batch1_fallback = {a: s["infer_ms_batch1"] for a, s in smoke.items() if a not in batch1}
+    batch8 = {a: s["infer_ms_batch8"] for a, s in smoke.items()}
     complete = [r for r in rows if r.get("complete")]
     if len(complete) < len(lib.ARMS):
         missing = [r["arm"] for r in rows if not r.get("complete")]
         sel = {"status": "incomplete", "missing_arms": missing, "finalists": None, "rule": "no winner is announced with a missing arm"}
         lib.atomic_json(lib.SUMMARY / "selection_stage1.json", sel); print(json.dumps(sel)); return sel
+    complete = alib.screen_rows_with_latency(complete, {**batch1_fallback, **batch1}, batch8)
+    for r in complete:
+        r["latency_source"] = "batch-1 p50 (summary/latency.json)" if r["arm"] in batch1 else ("batch-1 smoke timing (infer_ms_batch1)" if r["arm"] in batch1_fallback else "missing")
     ranked = lib.rank_screen(complete)
-    sel = {"status": "complete", "ranked": [{k: r[k] for k in ("arm", "score", "t2m_K", "parameters", "best_epoch", "latency_p50_ms")} for r in ranked], "finalists": [r["arm"] for r in ranked[:2]],
-           "rule": "ascending s42 2021 score; exact ties → lower latency, fewer parameters, ID order; only the two finalists get seed 43 (single-seed screening may miss good models)",
-           "not_replaced_if_A_absent": True, "generated": lib.now()}
+    sel = {"status": "complete", "ranked": [{k: r.get(k) for k in ("arm", "score", "t2m_K", "parameters", "best_epoch", "latency_p50_ms", "latency_source", "latency_p50_ms_batch8_smoke")} for r in ranked], "finalists": [r["arm"] for r in ranked[:2]],
+           "rule": "ascending s42 2021 score; exact ties → lower batch-1 p50 inference latency, fewer parameters, ID order; only the two finalists get seed 43 (single-seed screening may miss good models)",
+           "not_replaced_if_A_absent": True, "latency_note": "tie-break uses the real batch-1 p50; the smoke batch-8 timing is reported separately and does not enter the ranking", "generated": lib.now()}
     lib.atomic_json(lib.SUMMARY / "selection_stage1.json", sel)
     print(json.dumps(sel, indent=1)); return sel
 
@@ -651,8 +669,11 @@ def _eval_worker(args):
     with (lib.EVAL / f"per_cycle_{name}.jsonl").open("w") as f:
         for r in per:
             f.write(json.dumps(r) + "\n")
+    import phase1a_1_audit_lib as alib
+    sse_tot = np.sum([r["sse"] for r in per], 0)
     out = {"name": name, **model_info, "score": res["score"], "t2m_K": res["physical_rmse_by_channel"]["2m_temperature"], "cycles": res["cycles"], "denominator": res["denominator"],
-           "group_weighted_mse": res["group_weighted_mse"], "group_fraction": res["group_fraction"], "group_diagnostics": lib.group_diagnostics(np.sum([r["sse"] for r in per], 0), res["denominator"], np.asarray(stats["loss_weights"])),
+           "group_weighted_mse": res["group_weighted_mse"], "group_fraction": res["group_fraction"], "group_diagnostics": lib.group_diagnostics(sse_tot, res["denominator"], np.asarray(stats["loss_weights"])),
+           "group_metrics_v2": alib.group_metrics(sse_tot, res["denominator"], stats["loss_weights"]),   # phase1a_1_nc_audit F2: explicit contribution-sqrt / normalised-RMSE / share semantics
            "physical_rmse_by_channel": res["physical_rmse_by_channel"], "baseline0_score": res["baseline0_score"], "data_signature": ds.signature, "device": dev, "cache": bool(args.cache), "finished": lib.now(),
            "per_cycle_file": str((lib.EVAL / f"per_cycle_{name}.jsonl").relative_to(ROOT))}
     lib.atomic_json(lib.EVAL / f"summary_{name}.json", out)
@@ -744,73 +765,85 @@ def _load_per_cycle(name: str):
 
 
 def _day_matrix(recs: list[dict]):
-    days = sorted({r["valid_time"][:10] for r in recs})
-    dmap = {d: i for i, d in enumerate(days)}
-    day_of_cycle = np.array([dmap[r["valid_time"][:10]] for r in recs])
-    den_by_day = np.zeros(len(days)); np.add.at(den_by_day, day_of_cycle, [r["den"] for r in recs])
+    """Day mapping of one model's per-cycle records.  phase1a_1_nc_audit F1: the axis is first validated against the frozen 2021 six-hourly
+    UTC axis (sorted / unique / four phases per day / hour field consistent; missing, duplicated or shifted cycles raise) and the mapping
+    is built from the validated axis — never from a date set, an intersection or another arm's mapping."""
+    import phase1a_1_audit_lib as alib
+    ax = alib.validate_time_axis([r["valid_time"] for r in recs], [r.get("hour") for r in recs])
+    if not ax["ok"]:
+        raise SystemExit(f"per-cycle time axis invalid: {ax['failures']}")
+    times = [pd.Timestamp(r["valid_time"]) for r in recs]
+    days, day_of_cycle, den_by_day = alib.day_axis(times, [r["den"] for r in recs])
     return days, day_of_cycle, den_by_day
 
 
+def decide_core(records_by_model: dict, latency_runs: dict, group_rmse_by_model: dict, history_by_model: dict, legacy_scores: dict, candidate_scores: dict,
+                weights, seeds=(42, 43), n_boot: int | None = None) -> dict:
+    """Pure stage-2 decision (plan §4) on already loaded inputs — used by ``stage_decide`` and by the phase1a_1_nc_audit recomputation
+    (which never writes into the mother run directory).  ``records_by_model``: {name: per-cycle records} for background, the two finalists
+    × two seeds; ``latency_runs`` / ``group_rmse_by_model`` {name: …}; ``history_by_model`` {(arm, seed): ledger rows}; ``legacy_scores``
+    {seed: score}; ``candidate_scores`` {arm: {seed: score}} of every candidate with a result.  The per-cycle records of all models are
+    aligned on the frozen axis with full checks (``phase1a_1_audit_lib.align_records``)."""
+    import phase1a_1_audit_lib as alib
+    fins = sorted({n.split("_s")[0] for n in records_by_model if n != "background"})
+    if len(fins) != 2:
+        raise ValueError(f"exactly two finalists expected, got {fins}")
+    aligned = alib.align_records(records_by_model)                        # raises PairedDataError listing every failure
+    sse_by_model = {(a, s): aligned["sse"][f"{a}_s{s}"] for a in fins for s in seeds}
+    rec = alib.recompute_decision_from_models(sse_by_model, aligned["den"], aligned["day_of_cycle"], np.asarray(weights), seeds=seeds, n_boot=n_boot)
+    boot = rec["bootstrap"]
+    costs_by_arm = {arm: {"latency_p50_ms": float(np.mean([latency_runs[lib.run_name(arm, s)]["latency_p50_ms"] for s in seeds])), "peak_memory_MiB": max(latency_runs[lib.run_name(arm, s)]["peak_memory_MiB_infer"] for s in seeds),
+                           "parameters": latency_runs[lib.run_name(arm, 42)]["parameters"], "arm": arm} for arm in fins}
+    costs = {f"{arm}_s{s}": latency_runs[lib.run_name(arm, s)] for arm in fins for s in seeds}
+    groups = {arm: {g: {"mean": float(np.mean([group_rmse_by_model[lib.run_name(arm, s)][g] for s in seeds])), "per_seed": {str(s): group_rmse_by_model[lib.run_name(arm, s)][g] for s in seeds}} for g in group_rmse_by_model[lib.run_name(arm, seeds[0])]} for arm in fins}
+    final_scores = {arm: {str(s): rec["scores"][f"{arm}_s{s}"] for s in seeds} for arm in fins}
+    dec = lib.decide(final_scores, costs_by_arm, boot["7"], {}, {})
+    if dec.get("recommended"):
+        trend = lib.trend_review({s: history_by_model[(dec["recommended"], s)] for s in seeds})
+        grp = lib.group_review(groups, dec["recommended"], dec["H"] if dec["recommended"] == dec["L"] else dec["L"])
+        dec = lib.decide(final_scores, costs_by_arm, boot["7"], trend, grp)
+        dec["trend_detail"] = trend["detail"]; dec["group_detail"] = grp["detail"]
+    legacy_mean = float(np.mean([legacy_scores[s] for s in seeds])) if all(s in legacy_scores for s in seeds) else None
+    verdict = alib.candidates_vs_legacy(candidate_scores, legacy_scores, required_seeds=seeds)
+    dec.update(finalists=fins, finalist_scores=final_scores, bootstrap=boot, costs_by_arm=costs_by_arm, costs_per_seed=costs, group_diagnostics_2seed_mean=groups,
+               legacy_reference={"per_seed": {f"legacy_nc30_s{s}": {"score": v} for s, v in legacy_scores.items()}, "mean_score": legacy_mean},
+               all_complete_candidates_behind_legacy=verdict["verdict_all_complete_candidates_behind_legacy"], candidates_vs_legacy=verdict,
+               note_on_scope="intervals reflect only the temporal sampling variability of the 2021 validation year; they do not cover model selection, screening or the seed population; 2022/2023 untouched; analysis field only (no forecast claim)",
+               paired_checks=aligned["checks"], generated=lib.now(), git=git_state())
+    return dec
+
+
 def stage_decide(args):
+    import phase1a_1_audit_lib as alib
     sel = json.loads((lib.SUMMARY / "selection_stage1.json").read_text())
     if sel["status"] != "complete":
         raise SystemExit("stage-1 selection incomplete")
     fins = sel["finalists"]
     stats = lib.loss_statistics(); weights = np.asarray(stats["loss_weights"])
     lat = json.loads((lib.SUMMARY / "latency.json").read_text())["runs"]
-    sse, per_seed_score, groups, hist, costs = {}, {}, {}, {}, {}
-    days = None
+    records = {"background": _load_per_cycle("background")}
+    group_rmse, hist = {}, {}
     for arm in fins:
-        sse[arm] = {}
-        per_seed_score[arm] = {}
-        gm = {}
         for seed in (lib.SEED_SCREEN, lib.SEED_CONFIRM):
             name = lib.run_name(arm, seed)
-            recs = _load_per_cycle(name)
-            d, day_of_cycle, den_by_day = _day_matrix(recs)
-            if days is None:
-                days = d
-            if d != days:
-                raise SystemExit("cycle lists differ between finalists")
-            sse[arm][seed] = np.array([r["sse"] for r in recs])
-            per_seed_score[arm][seed] = scores_from_records(recs, weights)
+            records[name] = _load_per_cycle(name)
             s = json.loads((lib.EVAL / f"summary_{name}.json").read_text())
-            gm[seed] = {g: v["group_rmse_normalized"] for g, v in s["group_diagnostics"].items()}
+            group_rmse[name] = {g: v["group_rmse_normalized"] for g, v in s["group_diagnostics"].items()}
             hist[(arm, seed)] = lib.load_jsonl(lib.run_dir(arm, seed) / "epochs.jsonl")
-            costs[f"{arm}_s{seed}"] = lat[name]
-        groups[arm] = {g: {"mean": float(np.mean([gm[s][g] for s in gm])), "per_seed": {str(s): gm[s][g] for s in gm}} for g in gm[seed]}
-    costs_by_arm = {arm: {"latency_p50_ms": float(np.mean([lat[lib.run_name(arm, s)]["latency_p50_ms"] for s in (42, 43)])), "peak_memory_MiB": max(lat[lib.run_name(arm, s)]["peak_memory_MiB_infer"] for s in (42, 43)),
-                          "parameters": lat[lib.run_name(arm, 42)]["parameters"], "arm": arm} for arm in fins}
-    final_scores = {arm: {str(s): per_seed_score[arm][s] for s in (42, 43)} for arm in fins}
-    boot = {str(L): lib.bootstrap_relative(sse, den_by_day, day_of_cycle, weights, (42, 43), L) for L in lib.BOOT_BLOCKS_SENSITIVITY}
-    dec = lib.decide(final_scores, costs_by_arm, boot[str(lib.BOOT_BLOCK)], {}, {})
-    if dec.get("recommended"):
-        trend = lib.trend_review({s: hist[(dec["recommended"], s)] for s in (42, 43)})
-        grp = lib.group_review({a: groups[a] for a in fins}, dec["recommended"], dec["H"] if dec["recommended"] == dec["L"] else dec["L"])
-        dec = lib.decide(final_scores, costs_by_arm, boot[str(lib.BOOT_BLOCK)], trend, grp)
-        dec["trend_detail"] = trend["detail"]; dec["group_detail"] = grp["detail"]
-    # legacy comparison (reference only)
     legacy = {}
     for tag in ("legacy_nc30_s42", "legacy_nc30_s43"):
         p = lib.EVAL / f"summary_{tag}.json"
         if p.exists():
-            s = json.loads(p.read_text()); legacy[tag] = {"score": s["score"], "t2m_K": s["t2m_K"]}
-    legacy_mean = float(np.mean([v["score"] for v in legacy.values()])) if legacy else None
-    dec.update(finalists=fins, finalist_scores=final_scores, bootstrap=boot, costs_by_arm=costs_by_arm, costs_per_seed=costs, group_diagnostics_2seed_mean=groups,
-               legacy_reference={"per_seed": legacy, "mean_score": legacy_mean}, all_candidates_below_legacy_reference=bool(legacy_mean is not None and max(np.mean(list(final_scores[a].values())) for a in fins) > legacy_mean),
-               note_on_scope="intervals reflect only the temporal sampling variability of the 2021 validation year; they do not cover model selection, screening or the seed population; 2022/2023 untouched; analysis field only (no forecast claim)",
-               generated=lib.now(), git=git_state())
+            legacy[int(tag[-2:])] = json.loads(p.read_text())["score"]
+    candidate_scores = {arm: {s: r["score"] for s in (42, 43) if (r := lib.result_summary(arm, s)) is not None} for arm in lib.ARMS}
+    candidate_scores = {a: v for a, v in candidate_scores.items() if v}
+    dec = decide_core(records, lat, group_rmse, hist, legacy, candidate_scores, weights)
     def _rel(p):
         return str(p.relative_to(ROOT)) if ROOT in Path(p).parents else str(p)
-    dec["candidate_list"] = [{"arm": a, "seed": s, "checkpoint": _rel(lib.run_dir(a, s) / "best.pt"), "sha256": lib.sha256_file(lib.run_dir(a, s) / "best.pt") if (lib.run_dir(a, s) / "best.pt").exists() else None, "score": per_seed_score[a][s]} for a in fins for s in (42, 43)]
+    dec["candidate_list"] = [{"arm": a, "seed": s, "checkpoint": _rel(lib.run_dir(a, s) / "best.pt"), "sha256": lib.sha256_file(lib.run_dir(a, s) / "best.pt") if (lib.run_dir(a, s) / "best.pt").exists() else None, "score": dec["finalist_scores"][a][str(s)]} for a in fins for s in (42, 43)]
     dec["default_nc_overwritten"] = False; dec["phase1b_started"] = False
     lib.atomic_json(lib.SUMMARY / "decision.json", dec)
-    print(json.dumps({k: dec[k] for k in ("L", "H", "r_percent", "ci95_7day", "same_direction_both_seeds", "status", "recommended", "decision", "needs_manual_review", "review_flags", "all_candidates_below_legacy_reference")}, indent=1, default=str))
-
-
-def scores_from_records(recs: list[dict], weights: np.ndarray) -> float:
-    sse = np.sum([r["sse"] for r in recs], 0); den = sum(r["den"] for r in recs)
-    return lib.scores_from_sse(sse, den, weights)
+    print(json.dumps({k: dec[k] for k in ("L", "H", "r_percent", "ci95_7day", "same_direction_both_seeds", "status", "recommended", "decision", "needs_manual_review", "review_flags", "all_complete_candidates_behind_legacy")}, indent=1, default=str))
 
 
 def stage_report(args):

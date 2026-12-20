@@ -632,3 +632,21 @@
 **产物**：`outputs/phase1a_nc_selection/20261219/`（`preflight/`、`cache/`、`smoke/`、`profile/`、`runs/<ID>/seed<seed>/`、`evaluation/`、`summary/`）；代码 `src/offgrid_da/models/nc_static.py`、`scripts/{phase1a_nc_lib,phase1a_nc_train,run_phase1a_nc,phase1a_report}.py`、`scripts/launch_phase1a_nc.sh`；测试 `tests/test_phase1a_nc.py`；记录 `experiment_logs/2026-12-19_phase1a_nc_selection_{预注册记录,运行记录}.md`、`2026-12-20_phase1a_nc_selection_结果报告.md`、小表 `experiment_logs/phase1a_nc_tables/`；提交 `ccc056c`（预注册）→ `629c49a`（驱动修复）→ `a95f156`（中途）→ 结果提交。
 
 **待决 / 下一步**：停止于 Phase 1A。研究端需人工复核 A 的两组近地面风退化与后期过拟合，再决定是否以 A（或 S 作为低成本备选）冻结为后续 DA 的背景订正基线；若需要可重复、稳定的 A，可考虑以最佳轮附近日程或正则化重跑（另立实验）。
+
+## 阶段 12：Phase 1A.1 背景订正基线修复、复核与条件冻结（phase1a_1_nc_audit，2026-12-20，F1–F7）
+
+**动机**：研究端在 Phase 1A 结果报告中发现若干转录/语义问题并要求在冻结候选前完成配对安全、指标语义、权重重载、时间对齐、地下气压层敏感性与近地面风复核（`docs/PHASE1A_1_NC_AUDIT_PLAN.md` @ `ce9b9ac`）。原选型不重开；只读母实验产物；新增推理仅限四个入围权重各一次 2021 全年 NC 验证。
+
+**做法**：新建独立审计入口（`scripts/run_phase1a_1_audit.py`，拒绝源/输出路径重叠）与纯函数库（`scripts/phase1a_1_audit_lib.py`）；修改母实验驱动的 `_day_matrix` / `stage_decide`（拆出 `decide_core`，严格时间轴对齐，min 判定，batch-1 延迟）、报告脚本（历史最佳轮读 ledger、语义文字）、训练脚本（last/best 重载检查命名与可测函数）。F1 用母实验同一 bootstrap 复算；F2 由原始产物生成六次训练表并逐项核对 docs 副本；F3 两次独立构建 + 48 周期逐位重放；F4 逐周期联查 + 全量 sha + ERA5 精确选择 + 直读对账 + 相位分解；F5 盘点 ps → 0.25° ARCO/ERA5 sp 经 `box7_stride6`（对静态源逐位复现）重映射 → 逐通道分母掩码评分与同步重采样 bootstrap；F6 U10/V10 物理与矢量风 RMSE、21 个分区×相位、MSE 差精确分解；F7 条件登记。18 项新测试；全套 310 过。
+
+**结论**：
+- **原选型结论可复现**：43 个决策字段逐位相同；`decide_core` 重跑 17 字段相同；阶段 1 排名不变。"所有候选均落后历史" min 判定 False（A、S 均优于历史）；T/P 缺 s43 标未知。
+- **勘误**：A s42 末轮 T2M 0.396178 K；S s43 末轮 0.803546；历史 NC30 s43 最佳轮 29；组 RMSE 为贡献平方根 sqrt(Σw·MSE)（加权均值另列，相对变化相同 → 复核标志不变）；阶段 1 延迟字段原为 batch-8。原文保留并加指引。
+- **重载与对齐**：四个 best.pt SHA 链一致、两次独立构建逐位相同、与历史 SSE 逐位相同；1,460 周期时间轴 0 失败、1,460 背景 sha 全匹配、ERA5 `.sel` = `.isel` 逐位；相位优势 00Z +0.326 % / 12Z +0.513 %，06Z/18Z ≈ 0；00Z+12Z 占净改善 99.29 %（成因未明，不归因同化机制）。
+- **地下层敏感性**：掩码后 A 0.7977 / 0.7980，S 0.7997 / 0.8002，r = +0.267 %（逐种子 +0.255 / +0.279，7 日 [+0.226, +0.310]）；A 优势 95.9 % 与地下格点无关；10 m 风标志不变；高地总分 NA（925/1000 hPa 全地下）逐层报告。
+- **近地面风**：U10 +1.078 %、V10 +1.089 % 复现；A 两分量优于背景 11 %；退化 84–86 % 来自海洋、72 % 来自 06Z/18Z（海洋×06Z/18Z +3.1–3.4 %，00Z/12Z +0.4 %，高地×12Z A 更好）——与总体优势的相位结构互补，描述性。
+- **登记**：F7 条件全部满足 → A 两种子（sha `304862e8…` / `dbb27231…`）登记为固定研究候选、S（`2601d982…` / `059fea62…`）为固定对照；不复制权重、不覆盖默认 NC；`needs_manual_review = true` 永久保留，研究端决定是否接受风场代价。
+
+**产物**：`outputs/phase1a_1_nc_audit/20261220/`（f1–f7 JSON、`f5_ps/`、`f5f6_per_cycle.jsonl`、`report_tables.md`、`logs/`）；`docs/experiment_logs/2026-12-20_phase1a_1_nc_audit_修复与复核报告.md`；小表 `docs/experiment_logs/phase1a_1_nc_tables/`；代码与测试见上。
+
+**待决 / 下一步**：停止于本次复核；研究端决定是否以 A（研究候选身份）或 S（低成本对照）作为后续 DA 的背景订正基线；Phase 1B 未启动。

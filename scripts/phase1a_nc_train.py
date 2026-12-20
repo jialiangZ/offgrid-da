@@ -30,6 +30,47 @@ from error_balanced import balanced_loss  # noqa: E402
 import phase1a_nc_lib as lib  # noqa: E402
 
 
+def reload_checks(model, output_dir: Path, x: torch.Tensor, g: torch.Tensor, build_clone, best_loader, strict: bool = True) -> dict:
+    """End-of-training reload checks (phase1a_1_nc_audit F3 naming).  ``model`` is in the trained *last* state; ``last.pt`` is reloaded into a
+    freshly built clone and must reproduce the in-memory output bitwise (``last_checkpoint_reload_exact``); then ``best_loader(ckpt)`` puts
+    ``model`` into the selected state, ``best.pt`` is reloaded into another fresh clone and must reproduce it bitwise
+    (``best_checkpoint_reload_exact``), and analysis must equal xb + increment exactly.  ``strict`` raises on any mismatch.  No training
+    is involved, so the function is unit-tested on CPU with a tiny model."""
+    output_dir = Path(output_dir)
+    g1 = g.expand(x.shape[0], -1, -1, -1)
+    with torch.inference_mode():
+        model.eval()
+        out = model(x, g1)["analysis"]
+        out_zero_static = model(x, torch.zeros_like(g1))["analysis"]
+        out_shifted_static = model(x, torch.roll(g1, 60, dims=-1))["analysis"]
+        clone = build_clone()
+        clone.load_state_dict(torch.load(output_dir / "last.pt", map_location="cpu", weights_only=False)["model"], strict=True)
+        clone.eval()
+        out_clone = clone(x, g1)["analysis"]
+        last_exact = bool(torch.equal(out_clone, out)); last_diff = float((out_clone - out).abs().max())
+        best_ckpt = torch.load(output_dir / "best.pt", map_location="cpu", weights_only=False)
+        best_loader(best_ckpt)                                           # model ← selected state (strict load, eval)
+        o_best = model(x, g1)
+        clone2 = build_clone()
+        clone2.load_state_dict(best_ckpt["model"], strict=True)
+        clone2.eval()
+        out_best_clone = clone2(x, g1)["analysis"]
+        best_exact = bool(torch.equal(out_best_clone, o_best["analysis"])); best_diff = float((out_best_clone - o_best["analysis"]).abs().max())
+        add_exact = bool(torch.equal(o_best["analysis"], x + o_best["increment"]))
+    hist0 = lib.load_jsonl(output_dir / "validation.jsonl")[0]
+    checks = {"observations_unused": True,
+              "last_checkpoint_reload_exact": last_exact, "best_checkpoint_reload_exact": best_exact, "checkpoint_reload_exact": last_exact,   # legacy alias (measured last.pt only)
+              "output_finite": bool(torch.isfinite(out).all()), "best_output_finite": bool(torch.isfinite(o_best["analysis"]).all()),
+              "analysis_equals_xb_plus_increment_exact_best": add_exact,
+              "static_sensitivity_normalized_last_state": float((out - out_zero_static).abs().max()), "static_roll_sensitivity_normalized_last_state": float((out - out_shifted_static).abs().max()),
+              "identity_at_init": bool(abs(hist0["score"] - hist0["baseline0_score"]) == 0.),
+              "last_reload_max_abs_diff": last_diff, "best_reload_max_abs_diff": best_diff, "best_step_in_checkpoint": best_ckpt.get("step"), "best_epoch_in_checkpoint_0based": best_ckpt.get("best_epoch"),
+              "checks_semantics": "last_checkpoint_reload_exact: fresh clone reloaded from last.pt reproduces the in-memory last state bitwise; best_checkpoint_reload_exact: fresh clone reloaded from best.pt reproduces the in-memory selected state bitwise; the historical key checkpoint_reload_exact measured last.pt only and is kept as an alias"}
+    if strict and not (last_exact and best_exact and add_exact):
+        raise RuntimeError(f"checkpoint reload check failed: {checks}")
+    return checks
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--config", type=Path, required=True)
@@ -206,22 +247,14 @@ def main():
     if lib.load_jsonl(args.output / "validation.jsonl")[-1]["step"] != step:
         validate(epoch=step // batches_per_epoch if step % batches_per_epoch == 0 else None)
     save("last.pt")
-    # ---- checks on the trained (last) state: static response, exact reload --------------------------------------------------------
+    # ---- checks on the trained (last) state and on the selected (best) checkpoint --------------------------------
+    # phase1a_1_nc_audit F3: the historical key ``checkpoint_reload_exact`` measured the reload of **last.pt** only; it is now named
+    # ``last_checkpoint_reload_exact`` (old key kept as an alias with the same value) and the selected ``best.pt`` gets its own check.
     model.eval()
     first_batch = next(iter(val_loader))
     x = first_batch["background_normalized"].to(device)
-    with torch.inference_mode():
-        out = model(x, g_static.expand(x.shape[0], -1, -1, -1))["analysis"]
-        out_zero_static = model(x, torch.zeros_like(g_static).expand(x.shape[0], -1, -1, -1))["analysis"]
-        out_shifted_static = model(x, torch.roll(g_static, 60, dims=-1).expand(x.shape[0], -1, -1, -1))["analysis"]
-        static_sensitivity = float((out - out_zero_static).abs().max())
-        clone = lib.make_model(arm, seed, checkpoint_blocks=args.checkpoint_blocks).to(device)
-        clone.load_state_dict(torch.load(args.output / "last.pt", map_location="cpu", weights_only=False)["model"], strict=True)
-        clone.eval()
-        torch.testing.assert_close(clone(x, g_static.expand(x.shape[0], -1, -1, -1))["analysis"], out, rtol=0, atol=0)
-    checks = {"observations_unused": True, "checkpoint_reload_exact": True, "output_finite": bool(torch.isfinite(out).all()),
-              "static_sensitivity_normalized_last_state": static_sensitivity, "static_roll_sensitivity_normalized_last_state": float((out - out_shifted_static).abs().max()),
-              "identity_at_init": bool(abs(lib.load_jsonl(args.output / "validation.jsonl")[0]["score"] - lib.load_jsonl(args.output / "validation.jsonl")[0]["baseline0_score"]) == 0.)}
+    checks = reload_checks(model, args.output, x, g_static, lambda: lib.make_model(arm, seed, checkpoint_blocks=args.checkpoint_blocks).to(device),
+                           best_loader=lambda ck: (model.load_state_dict(ck["model"], strict=True), model.eval()))
     best_ckpt = torch.load(args.output / "best.pt", map_location="cpu", weights_only=False)
     model.load_state_dict(best_ckpt["model"], strict=True)
     selected = lib.evaluate(model, val_loader, device, stats)

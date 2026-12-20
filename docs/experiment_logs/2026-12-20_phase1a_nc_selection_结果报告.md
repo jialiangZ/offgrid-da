@@ -1,5 +1,7 @@
 # phase1a_nc_selection ｜ Phase 1A 四种静态背景订正网络选择 ｜ 结果报告
 
+> **勘误指引（2026-12-20，phase1a_1_nc_audit）**：§3 主表 S s43 "末轮 score 0.803470" 应为 **0.803546**；§5.1 / 附表的组 RMSE 实为**组贡献平方根** sqrt(Σw·MSE)（非加权均值）；§4 阶段 1 延迟字段原为冒烟 batch-8（同分判据应为 batch-1 p50，排名不变）；decision.json 字段 `all_candidates_below_legacy_reference` 实为 max 判定（正确为 min，本数据值不变）；§5 的机制解释均为假设。原文保留，见 [2026-12-20_phase1a_1_nc_audit_修复与复核报告.md](2026-12-20_phase1a_1_nc_audit_修复与复核报告.md) §4.2；更正后的脚本表 `phase1a_1_nc_tables/report_tables.md`。
+
 | 项 | 值 |
 |---|---|
 | 实验 ID | `phase1a_nc_selection`（Phase 1A） |

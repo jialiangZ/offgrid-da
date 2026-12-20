@@ -1,0 +1,1609 @@
+{
+  "generated": "2026-12-20T15:01:07",
+  "git": {
+    "head": "ce9b9ac4acf2e27e30042b746f2967025fbdbeca",
+    "dirty": true
+  },
+  "source": "/home/user/ssd/jialiang/offgrid-da/outputs/phase1a_nc_selection/20261219",
+  "definition": "valid level: p_hPa×100 ≤ ps_Pa (1.5° ps = box7_stride6 of ARCO/ERA5 0.25° sp at valid time t); only the 78 upper-air channels are masked; per channel Σ cosφ·mask·err² / Σ cosφ·mask pooled over cycles, then sqrt(Σ w·MSE) with the frozen weights; zero denominator → NA and the total is withheld",
+  "ps": {
+    "source": "outputs/phase1a_1_nc_audit/<run>/f5_ps_manifest.json",
+    "n_cycles": 1460,
+    "ps_pa_min_over_year": 51946.14453125,
+    "ps_pa_max_over_year": 106801.828125
+  },
+  "strata_den": {
+    "land": 5262.75125272572,
+    "ocean": 13070.851058587432,
+    "high_terrain": 776.0256552547216,
+    "low_terrain": 17557.57665605843
+  },
+  "strata_area_shares": {
+    "land": 0.2870549431138238,
+    "ocean": 0.7129450408906919,
+    "high_terrain": 0.04232805041063598,
+    "low_terrain": 0.9576719335938797
+  },
+  "strata_den_correction": "cos-lat areas recomputed from the static masks; the per-cycle file stored raw cell counts for strata_den (strata_mask_den / strata_frac_den were cos-lat weighted and are unchanged)",
+  "strata_den_check_vs_mother_tables": {},
+  "replay_unmasked": {
+    "forward_replay_ok": true,
+    "annual_score_abs_diff": {
+      "background": 0.0,
+      "A_s42": 0.0,
+      "A_s43": 0.0,
+      "S_s42": 0.0,
+      "S_s43": 0.0
+    },
+    "per_cycle_bitwise": {
+      "background": 1460,
+      "A_s42": 1460,
+      "A_s43": 1460,
+      "S_s42": 1460,
+      "S_s43": 1460
+    },
+    "n_cycles": 1460
+  },
+  "global": {
+    "background": {
+      "unmasked_score": 0.886759197942642,
+      "masked_score": 0.8728608519205626,
+      "complete": true,
+      "na_channels": [],
+      "relative_change_masked_vs_unmasked": -0.015673190708734408
+    },
+    "A_s42": {
+      "unmasked_score": 0.7996231401390617,
+      "masked_score": 0.7976764087821309,
+      "complete": true,
+      "na_channels": [],
+      "relative_change_masked_vs_unmasked": -0.002434561056590012
+    },
+    "A_s43": {
+      "unmasked_score": 0.7999234035534707,
+      "masked_score": 0.7979894652134004,
+      "complete": true,
+      "na_channels": [],
+      "relative_change_masked_vs_unmasked": -0.0024176544047582738
+    },
+    "S_s42": {
+      "unmasked_score": 0.8017516449055246,
+      "masked_score": 0.7997121202836743,
+      "complete": true,
+      "na_channels": [],
+      "relative_change_masked_vs_unmasked": -0.0025438359058067572
+    },
+    "S_s43": {
+      "unmasked_score": 0.8022320307159155,
+      "masked_score": 0.8002204248268993,
+      "complete": true,
+      "na_channels": [],
+      "relative_change_masked_vs_unmasked": -0.002507511308444177
+    }
+  },
+  "unmasked_equals_main_table": true,
+  "per_level_valid_area": {
+    "50": {
+      "grid_cell_fraction_mean": 1.0,
+      "grid_cell_fraction_min": 1.0,
+      "grid_cell_fraction_max": 1.0,
+      "cos_lat_area_fraction_mean": 1.0,
+      "cos_lat_area_fraction_min": 1.0
+    },
+    "100": {
+      "grid_cell_fraction_mean": 1.0,
+      "grid_cell_fraction_min": 1.0,
+      "grid_cell_fraction_max": 1.0,
+      "cos_lat_area_fraction_mean": 1.0,
+      "cos_lat_area_fraction_min": 1.0
+    },
+    "150": {
+      "grid_cell_fraction_mean": 1.0,
+      "grid_cell_fraction_min": 1.0,
+      "grid_cell_fraction_max": 1.0,
+      "cos_lat_area_fraction_mean": 1.0,
+      "cos_lat_area_fraction_min": 1.0
+    },
+    "200": {
+      "grid_cell_fraction_mean": 1.0,
+      "grid_cell_fraction_min": 1.0,
+      "grid_cell_fraction_max": 1.0,
+      "cos_lat_area_fraction_mean": 1.0,
+      "cos_lat_area_fraction_min": 1.0
+    },
+    "250": {
+      "grid_cell_fraction_mean": 1.0,
+      "grid_cell_fraction_min": 1.0,
+      "grid_cell_fraction_max": 1.0,
+      "cos_lat_area_fraction_mean": 1.0,
+      "cos_lat_area_fraction_min": 1.0
+    },
+    "300": {
+      "grid_cell_fraction_mean": 1.0,
+      "grid_cell_fraction_min": 1.0,
+      "grid_cell_fraction_max": 1.0,
+      "cos_lat_area_fraction_mean": 1.0,
+      "cos_lat_area_fraction_min": 1.0
+    },
+    "400": {
+      "grid_cell_fraction_mean": 1.0,
+      "grid_cell_fraction_min": 1.0,
+      "grid_cell_fraction_max": 1.0,
+      "cos_lat_area_fraction_mean": 1.0,
+      "cos_lat_area_fraction_min": 1.0
+    },
+    "500": {
+      "grid_cell_fraction_mean": 1.0,
+      "grid_cell_fraction_min": 1.0,
+      "grid_cell_fraction_max": 1.0,
+      "cos_lat_area_fraction_mean": 1.0,
+      "cos_lat_area_fraction_min": 1.0
+    },
+    "600": {
+      "grid_cell_fraction_mean": 0.9955190526057587,
+      "grid_cell_fraction_min": 0.9914256198347108,
+      "grid_cell_fraction_max": 0.9974862258953168,
+      "cos_lat_area_fraction_mean": 0.9963569494339939,
+      "cos_lat_area_fraction_min": 0.9951845561415613
+    },
+    "700": {
+      "grid_cell_fraction_mean": 0.9447589059964527,
+      "grid_cell_fraction_min": 0.937465564738292,
+      "grid_cell_fraction_max": 0.9570247933884297,
+      "cos_lat_area_fraction_mean": 0.9832392652970067,
+      "cos_lat_area_fraction_min": 0.9817892196664051
+    },
+    "850": {
+      "grid_cell_fraction_mean": 0.8935087880674742,
+      "grid_cell_fraction_min": 0.8911845730027548,
+      "grid_cell_fraction_max": 0.8959710743801653,
+      "cos_lat_area_fraction_mean": 0.9558035371972918,
+      "cos_lat_area_fraction_min": 0.9542207017019658
+    },
+    "925": {
+      "grid_cell_fraction_mean": 0.8439522481980454,
+      "grid_cell_fraction_min": 0.8396005509641873,
+      "grid_cell_fraction_max": 0.8472107438016528,
+      "cos_lat_area_fraction_mean": 0.9054425483238301,
+      "cos_lat_area_fraction_min": 0.9029690065844
+    },
+    "1000": {
+      "grid_cell_fraction_mean": 0.5641921157402167,
+      "grid_cell_fraction_min": 0.49700413223140494,
+      "grid_cell_fraction_max": 0.6025826446280992,
+      "cos_lat_area_fraction_mean": 0.6496919287263538,
+      "cos_lat_area_fraction_min": 0.6222467589909962
+    }
+  },
+  "groups": {
+    "background": {
+      "unmasked": {
+        "10m_u_component_of_wind": 0.26811490880283734,
+        "10m_v_component_of_wind": 0.2643599226397117,
+        "2m_temperature": 0.3143589087668677,
+        "mean_sea_level_pressure": 0.2656331809731441,
+        "geopotential": 0.27259673529773915,
+        "u_component_of_wind": 0.27002702144529483,
+        "v_component_of_wind": 0.2633470138035403,
+        "temperature": 0.2612891020008955,
+        "specific_humidity": 0.289471369610841,
+        "vertical_velocity": 0.3264149215749592
+      },
+      "masked": {
+        "10m_u_component_of_wind": 1387.1432045205229,
+        "10m_v_component_of_wind": 1367.716073211392,
+        "2m_temperature": 1626.395287093535,
+        "mean_sea_level_pressure": 1374.3035160832046,
+        "geopotential": 1358.8106987588437,
+        "u_component_of_wind": 1376.8173675176972,
+        "v_component_of_wind": 1344.2580422175108,
+        "temperature": 1296.480367671831,
+        "specific_humidity": 1461.639119268415,
+        "vertical_velocity": 1487.554578083573
+      },
+      "masked_vs_unmasked_rel": {
+        "10m_u_component_of_wind": 5172.689186902252,
+        "10m_v_component_of_wind": 5172.689186902251,
+        "2m_temperature": 5172.689186902253,
+        "mean_sea_level_pressure": 5172.689186902252,
+        "geopotential": 4983.6917545608385,
+        "u_component_of_wind": 5097.813297085635,
+        "v_component_of_wind": 5103.51219021736,
+        "temperature": 4960.861622791246,
+        "specific_humidity": 5048.339149614038,
+        "vertical_velocity": 4556.250541446112
+      }
+    },
+    "A_s42": {
+      "unmasked": {
+        "10m_u_component_of_wind": 0.23728783721380495,
+        "10m_v_component_of_wind": 0.23510918285140397,
+        "2m_temperature": 0.2718775388035685,
+        "mean_sea_level_pressure": 0.2249209474511974,
+        "geopotential": 0.2456914143023132,
+        "u_component_of_wind": 0.25872246564737156,
+        "v_component_of_wind": 0.2532809343783409,
+        "temperature": 0.24858342278191534,
+        "specific_humidity": 0.2696496239216171,
+        "vertical_velocity": 0.2781205443900709
+      },
+      "masked": {
+        "10m_u_component_of_wind": 1227.6535175764843,
+        "10m_v_component_of_wind": 1216.3818370597332,
+        "2m_temperature": 1406.60988266962,
+        "mean_sea_level_pressure": 1163.6710737360697,
+        "geopotential": 1235.8400993387363,
+        "u_component_of_wind": 1323.5286973195314,
+        "v_component_of_wind": 1296.4824364717072,
+        "temperature": 1247.0821986051583,
+        "specific_humidity": 1367.8466367459764,
+        "vertical_velocity": 1394.3831501498366
+      },
+      "masked_vs_unmasked_rel": {
+        "10m_u_component_of_wind": 5172.689186902251,
+        "10m_v_component_of_wind": 5172.689186902253,
+        "2m_temperature": 5172.689186902252,
+        "mean_sea_level_pressure": 5172.689186902253,
+        "geopotential": 5029.050003367582,
+        "u_component_of_wind": 5114.63112236047,
+        "v_component_of_wind": 5117.7525806228805,
+        "temperature": 5015.755279370482,
+        "specific_humidity": 5071.6814184008945,
+        "vertical_velocity": 5012.59276858807
+      }
+    },
+    "A_s43": {
+      "unmasked": {
+        "10m_u_component_of_wind": 0.23722184098676882,
+        "10m_v_component_of_wind": 0.23518782561805834,
+        "2m_temperature": 0.27197426384425655,
+        "mean_sea_level_pressure": 0.22479053202001117,
+        "geopotential": 0.24597378451845572,
+        "u_component_of_wind": 0.2587232551904488,
+        "v_component_of_wind": 0.25338052477442685,
+        "temperature": 0.2487279722587134,
+        "specific_humidity": 0.2698683775928207,
+        "vertical_velocity": 0.2783021590337589
+      },
+      "masked": {
+        "10m_u_component_of_wind": 1227.3120736102912,
+        "10m_v_component_of_wind": 1216.7887102912007,
+        "2m_temperature": 1407.11030796673,
+        "mean_sea_level_pressure": 1162.9963448299363,
+        "geopotential": 1237.3118021398031,
+        "u_component_of_wind": 1323.501714983617,
+        "v_component_of_wind": 1296.965581526463,
+        "temperature": 1247.7173870955583,
+        "specific_humidity": 1368.8946030082395,
+        "vertical_velocity": 1395.6701762274713
+      },
+      "masked_vs_unmasked_rel": {
+        "10m_u_component_of_wind": 5172.689186902252,
+        "10m_v_component_of_wind": 5172.689186902251,
+        "2m_temperature": 5172.689186902251,
+        "mean_sea_level_pressure": 5172.689186902252,
+        "geopotential": 5029.258832509714,
+        "u_component_of_wind": 5114.511220703272,
+        "v_component_of_wind": 5117.64746780003,
+        "temperature": 5015.393515232578,
+        "specific_humidity": 5071.452783162455,
+        "vertical_velocity": 5013.94555799753
+      }
+    },
+    "S_s42": {
+      "unmasked": {
+        "10m_u_component_of_wind": 0.23463827892854835,
+        "10m_v_component_of_wind": 0.23265698204054736,
+        "2m_temperature": 0.27309012721694653,
+        "mean_sea_level_pressure": 0.22983320846650312,
+        "geopotential": 0.2504294939683379,
+        "u_component_of_wind": 0.2587881548331763,
+        "v_component_of_wind": 0.2536387337272062,
+        "temperature": 0.25070336836011353,
+        "specific_humidity": 0.27061083968567395,
+        "vertical_velocity": 0.27589587227818735
+      },
+      "masked": {
+        "10m_u_component_of_wind": 1213.945526525985,
+        "10m_v_component_of_wind": 1203.6949122404912,
+        "2m_temperature": 1412.8834382320767,
+        "mean_sea_level_pressure": 1189.0855854341985,
+        "geopotential": 1259.2272163437488,
+        "u_component_of_wind": 1324.1387423519452,
+        "v_component_of_wind": 1298.536742004716,
+        "temperature": 1256.6882879570105,
+        "specific_humidity": 1373.3930834523183,
+        "vertical_velocity": 1385.3245406552921
+      },
+      "masked_vs_unmasked_rel": {
+        "10m_u_component_of_wind": 5172.689186902252,
+        "10m_v_component_of_wind": 5172.689186902252,
+        "2m_temperature": 5172.689186902252,
+        "mean_sea_level_pressure": 5172.689186902253,
+        "geopotential": 5027.270418111991,
+        "u_component_of_wind": 5115.689916528561,
+        "v_component_of_wind": 5118.631071022928,
+        "temperature": 5011.650193641944,
+        "specific_humidity": 5074.159166009658,
+        "vertical_velocity": 5020.186178742325
+      }
+    },
+    "S_s43": {
+      "unmasked": {
+        "10m_u_component_of_wind": 0.23481303618884225,
+        "10m_v_component_of_wind": 0.23257288311856686,
+        "2m_temperature": 0.27476703486202586,
+        "mean_sea_level_pressure": 0.22965952687347396,
+        "geopotential": 0.25030455329722257,
+        "u_component_of_wind": 0.25877157170001974,
+        "v_component_of_wind": 0.2535800309492795,
+        "temperature": 0.25069104140697146,
+        "specific_humidity": 0.27057676180655477,
+        "vertical_velocity": 0.27592171237611546
+      },
+      "masked": {
+        "10m_u_component_of_wind": 1214.8496662739003,
+        "10m_v_component_of_wind": 1203.2598105572108,
+        "2m_temperature": 1421.5592371828575,
+        "mean_sea_level_pressure": 1188.1870108543794,
+        "geopotential": 1258.764597967695,
+        "u_component_of_wind": 1324.0357140711715,
+        "v_component_of_wind": 1298.2115886285424,
+        "temperature": 1256.696876950289,
+        "specific_humidity": 1373.3411401063204,
+        "vertical_velocity": 1385.4095471154537
+      },
+      "masked_vs_unmasked_rel": {
+        "10m_u_component_of_wind": 5172.689186902252,
+        "10m_v_component_of_wind": 5172.689186902253,
+        "2m_temperature": 5172.689186902253,
+        "mean_sea_level_pressure": 5172.689186902252,
+        "geopotential": 5027.9320804843,
+        "u_component_of_wind": 5115.619671058985,
+        "v_component_of_wind": 5118.533993937432,
+        "temperature": 5011.930936411761,
+        "specific_humidity": 5074.606385917843,
+        "vertical_velocity": 5020.024025927213
+      }
+    }
+  },
+  "A_vs_S_groups": {
+    "10m_u_component_of_wind": {
+      "rel_change_unmasked": 0.010775053600432034,
+      "rel_change_masked": 0.010775053600431924,
+      "flag_gt_1pct_unmasked": true,
+      "flag_gt_1pct_masked": true
+    },
+    "10m_v_component_of_wind": {
+      "rel_change_unmasked": 0.010891698254614527,
+      "rel_change_masked": 0.010891698254614505,
+      "flag_gt_1pct_unmasked": true,
+      "flag_gt_1pct_masked": true
+    },
+    "2m_temperature": {
+      "rel_change_unmasked": -0.007310955680396787,
+      "rel_change_masked": -0.007310955680397061,
+      "flag_gt_1pct_unmasked": false,
+      "flag_gt_1pct_masked": false
+    },
+    "mean_sea_level_pressure": {
+      "rel_change_unmasked": -0.021287074019856644,
+      "rel_change_masked": -0.021287074019856786,
+      "flag_gt_1pct_unmasked": false,
+      "flag_gt_1pct_masked": false
+    },
+    "geopotential": {
+      "rel_change_unmasked": -0.018111108070871722,
+      "rel_change_masked": -0.01780780722878002,
+      "flag_gt_1pct_unmasked": false,
+      "flag_gt_1pct_masked": false
+    },
+    "u_component_of_wind": {
+      "rel_change_unmasked": -0.00022027543785009283,
+      "rel_change_masked": -0.0004320123688201579,
+      "flag_gt_1pct_unmasked": false,
+      "flag_gt_1pct_masked": false
+    },
+    "v_component_of_wind": {
+      "rel_change_unmasked": -0.0010987478431979149,
+      "rel_change_masked": -0.001270940505152204,
+      "flag_gt_1pct_unmasked": false,
+      "flag_gt_1pct_masked": false
+    },
+    "temperature": {
+      "rel_change_unmasked": -0.008143319205240114,
+      "rel_change_masked": -0.007394640290744543,
+      "flag_gt_1pct_unmasked": false,
+      "flag_gt_1pct_masked": false
+    },
+    "specific_humidity": {
+      "rel_change_unmasked": -0.0030850669401651103,
+      "rel_change_masked": -0.003638132775538761,
+      "flag_gt_1pct_unmasked": false,
+      "flag_gt_1pct_masked": false
+    },
+    "vertical_velocity": {
+      "rel_change_unmasked": 0.008345364297174477,
+      "rel_change_masked": 0.006972606534792294,
+      "flag_gt_1pct_unmasked": false,
+      "flag_gt_1pct_masked": false
+    }
+  },
+  "review_flags_under_mask": [
+    "10m_u_component_of_wind",
+    "10m_v_component_of_wind"
+  ],
+  "A_vs_S_masked_bootstrap": {
+    "3": {
+      "L": "A",
+      "H": "S",
+      "block_days": 3,
+      "n_boot": 5000,
+      "r_point": 0.26667818765741846,
+      "r_per_seed": {
+        "42": 0.254555539413528,
+        "43": 0.27879313552655605
+      },
+      "mean_score": {
+        "A": 0.7978329369977657,
+        "S": 0.7999662725552867
+      },
+      "score": {
+        "A": {
+          "42": 0.7976764087821309,
+          "43": 0.7979894652134004
+        },
+        "S": {
+          "42": 0.7997121202836743,
+          "43": 0.8002204248268993
+        }
+      },
+      "ci95": [
+        0.23544174214126412,
+        0.29715764109815485
+      ],
+      "fraction_r_le_0": 0.0,
+      "fraction_r_ge_0": 1.0,
+      "ci95_mean_of_per_seed_r": [
+        0.2354398517569735,
+        0.29715631180412233
+      ],
+      "ci95_per_seed": {
+        "42": [
+          0.22162354755688943,
+          0.2862272223751168
+        ],
+        "43": [
+          0.24708527175273262,
+          0.3093165337113936
+        ]
+      },
+      "definition": "per resample: per-channel MSE = Σ resampled masked SSE / Σ resampled masked denominators (same day indices for every arm, seed and channel), frozen-weight aggregate, seeds averaged, r = 100 (H − L) / H"
+    },
+    "7": {
+      "L": "A",
+      "H": "S",
+      "block_days": 7,
+      "n_boot": 5000,
+      "r_point": 0.26667818765741846,
+      "r_per_seed": {
+        "42": 0.254555539413528,
+        "43": 0.27879313552655605
+      },
+      "mean_score": {
+        "A": 0.7978329369977657,
+        "S": 0.7999662725552867
+      },
+      "score": {
+        "A": {
+          "42": 0.7976764087821309,
+          "43": 0.7979894652134004
+        },
+        "S": {
+          "42": 0.7997121202836743,
+          "43": 0.8002204248268993
+        }
+      },
+      "ci95": [
+        0.22607119200107356,
+        0.30989966349990905
+      ],
+      "fraction_r_le_0": 0.0,
+      "fraction_r_ge_0": 1.0,
+      "ci95_mean_of_per_seed_r": [
+        0.22606658396763638,
+        0.3098943208545604
+      ],
+      "ci95_per_seed": {
+        "42": [
+          0.21205996573277625,
+          0.2999135239555984
+        ],
+        "43": [
+          0.2380868645446436,
+          0.3212539825314475
+        ]
+      },
+      "definition": "per resample: per-channel MSE = Σ resampled masked SSE / Σ resampled masked denominators (same day indices for every arm, seed and channel), frozen-weight aggregate, seeds averaged, r = 100 (H − L) / H"
+    },
+    "14": {
+      "L": "A",
+      "H": "S",
+      "block_days": 14,
+      "n_boot": 5000,
+      "r_point": 0.26667818765741846,
+      "r_per_seed": {
+        "42": 0.254555539413528,
+        "43": 0.27879313552655605
+      },
+      "mean_score": {
+        "A": 0.7978329369977657,
+        "S": 0.7999662725552867
+      },
+      "score": {
+        "A": {
+          "42": 0.7976764087821309,
+          "43": 0.7979894652134004
+        },
+        "S": {
+          "42": 0.7997121202836743,
+          "43": 0.8002204248268993
+        }
+      },
+      "ci95": [
+        0.21198817774926293,
+        0.3250290710141685
+      ],
+      "fraction_r_le_0": 0.0,
+      "fraction_r_ge_0": 1.0,
+      "ci95_mean_of_per_seed_r": [
+        0.21198280660628468,
+        0.3250294142340763
+      ],
+      "ci95_per_seed": {
+        "42": [
+          0.19735581980767297,
+          0.31367018263123186
+        ],
+        "43": [
+          0.22415022047862784,
+          0.33736478530907227
+        ]
+      },
+      "definition": "per resample: per-channel MSE = Σ resampled masked SSE / Σ resampled masked denominators (same day indices for every arm, seed and channel), frozen-weight aggregate, seeds averaged, r = 100 (H − L) / H"
+    }
+  },
+  "A_vs_S_unmasked_bootstrap_channel_den": {
+    "3": {
+      "L": "A",
+      "H": "S",
+      "block_days": 3,
+      "n_boot": 5000,
+      "r_point": 0.27663198799005845,
+      "r_per_seed": {
+        "42": 0.2654818084861921,
+        "43": 0.2877754906376168
+      },
+      "mean_score": {
+        "A": 0.7997732718462662,
+        "S": 0.80199183781072
+      },
+      "score": {
+        "A": {
+          "42": 0.7996231401390617,
+          "43": 0.7999234035534707
+        },
+        "S": {
+          "42": 0.8017516449055246,
+          "43": 0.8022320307159155
+        }
+      },
+      "ci95": [
+        0.24369838295041907,
+        0.30899955860443123
+      ],
+      "fraction_r_le_0": 0.0,
+      "fraction_r_ge_0": 1.0,
+      "ci95_mean_of_per_seed_r": [
+        0.24369484983537948,
+        0.3089961995568691
+      ],
+      "ci95_per_seed": {
+        "42": [
+          0.2305496287894707,
+          0.2990961641669425
+        ],
+        "43": [
+          0.25440483332204394,
+          0.319783916176864
+        ]
+      },
+      "definition": "per resample: per-channel MSE = Σ resampled masked SSE / Σ resampled masked denominators (same day indices for every arm, seed and channel), frozen-weight aggregate, seeds averaged, r = 100 (H − L) / H"
+    },
+    "7": {
+      "L": "A",
+      "H": "S",
+      "block_days": 7,
+      "n_boot": 5000,
+      "r_point": 0.27663198799005845,
+      "r_per_seed": {
+        "42": 0.2654818084861921,
+        "43": 0.2877754906376168
+      },
+      "mean_score": {
+        "A": 0.7997732718462662,
+        "S": 0.80199183781072
+      },
+      "score": {
+        "A": {
+          "42": 0.7996231401390617,
+          "43": 0.7999234035534707
+        },
+        "S": {
+          "42": 0.8017516449055246,
+          "43": 0.8022320307159155
+        }
+      },
+      "ci95": [
+        0.2329630469316224,
+        0.3229943457970248
+      ],
+      "fraction_r_le_0": 0.0,
+      "fraction_r_ge_0": 1.0,
+      "ci95_mean_of_per_seed_r": [
+        0.232959423776224,
+        0.32299218384064343
+      ],
+      "ci95_per_seed": {
+        "42": [
+          0.21989171465713814,
+          0.3144386469675033
+        ],
+        "43": [
+          0.24436578877421433,
+          0.33346227596069916
+        ]
+      },
+      "definition": "per resample: per-channel MSE = Σ resampled masked SSE / Σ resampled masked denominators (same day indices for every arm, seed and channel), frozen-weight aggregate, seeds averaged, r = 100 (H − L) / H"
+    },
+    "14": {
+      "L": "A",
+      "H": "S",
+      "block_days": 14,
+      "n_boot": 5000,
+      "r_point": 0.27663198799005845,
+      "r_per_seed": {
+        "42": 0.2654818084861921,
+        "43": 0.2877754906376168
+      },
+      "mean_score": {
+        "A": 0.7997732718462662,
+        "S": 0.80199183781072
+      },
+      "score": {
+        "A": {
+          "42": 0.7996231401390617,
+          "43": 0.7999234035534707
+        },
+        "S": {
+          "42": 0.8017516449055246,
+          "43": 0.8022320307159155
+        }
+      },
+      "ci95": [
+        0.21687410247398842,
+        0.3398270214472395
+      ],
+      "fraction_r_le_0": 0.0,
+      "fraction_r_ge_0": 1.0,
+      "ci95_mean_of_per_seed_r": [
+        0.21687063845217572,
+        0.33982482778447964
+      ],
+      "ci95_per_seed": {
+        "42": [
+          0.20297680030591325,
+          0.3296179668485278
+        ],
+        "43": [
+          0.22967349710796392,
+          0.35133209452834335
+        ]
+      },
+      "definition": "per resample: per-channel MSE = Σ resampled masked SSE / Σ resampled masked denominators (same day indices for every arm, seed and channel), frozen-weight aggregate, seeds averaged, r = 100 (H − L) / H"
+    }
+  },
+  "masked_decision_conditions": {
+    "r_percent_2seed": 0.26667818765741846,
+    "r_per_seed": {
+      "42": 0.254555539413528,
+      "43": 0.27879313552655605
+    },
+    "both_seeds_favour_A": true,
+    "ci95_7day": [
+      0.22607119200107356,
+      0.30989966349990905
+    ],
+    "ci_lower_above_zero": true,
+    "unmasked_r_percent_2seed": 0.27663198799005845,
+    "masked_vs_unmasked_r_shift": -0.009953800332639984
+  },
+  "masked_vs_unmasked_bootstrap_consistency": {
+    "unmasked_channel_den_r_equals_original": true,
+    "unmasked_channel_den_ci_equals_original": true
+  },
+  "strata": {
+    "high_terrain": {
+      "n_cycles": 1460,
+      "area_share": 0.04232805041063598,
+      "unmasked": {
+        "background": 1.3004636593265662,
+        "A_s42": 0.9664537829911005,
+        "A_s43": 0.9662138671769248,
+        "S_s42": 0.9868633187813536,
+        "S_s43": 0.9853749479152913
+      },
+      "masked": {
+        "background": {
+          "score": null,
+          "complete": false,
+          "na_channels": [
+            "geopotential@925hPa",
+            "geopotential@1000hPa",
+            "u_component_of_wind@925hPa",
+            "u_component_of_wind@1000hPa",
+            "v_component_of_wind@925hPa",
+            "v_component_of_wind@1000hPa",
+            "temperature@925hPa",
+            "temperature@1000hPa",
+            "specific_humidity@925hPa",
+            "specific_humidity@1000hPa",
+            "vertical_velocity@925hPa",
+            "vertical_velocity@1000hPa"
+          ],
+          "na_levels": [
+            "1000hPa",
+            "925hPa"
+          ]
+        },
+        "A_s42": {
+          "score": null,
+          "complete": false,
+          "na_channels": [
+            "geopotential@925hPa",
+            "geopotential@1000hPa",
+            "u_component_of_wind@925hPa",
+            "u_component_of_wind@1000hPa",
+            "v_component_of_wind@925hPa",
+            "v_component_of_wind@1000hPa",
+            "temperature@925hPa",
+            "temperature@1000hPa",
+            "specific_humidity@925hPa",
+            "specific_humidity@1000hPa",
+            "vertical_velocity@925hPa",
+            "vertical_velocity@1000hPa"
+          ],
+          "na_levels": [
+            "1000hPa",
+            "925hPa"
+          ]
+        },
+        "A_s43": {
+          "score": null,
+          "complete": false,
+          "na_channels": [
+            "geopotential@925hPa",
+            "geopotential@1000hPa",
+            "u_component_of_wind@925hPa",
+            "u_component_of_wind@1000hPa",
+            "v_component_of_wind@925hPa",
+            "v_component_of_wind@1000hPa",
+            "temperature@925hPa",
+            "temperature@1000hPa",
+            "specific_humidity@925hPa",
+            "specific_humidity@1000hPa",
+            "vertical_velocity@925hPa",
+            "vertical_velocity@1000hPa"
+          ],
+          "na_levels": [
+            "1000hPa",
+            "925hPa"
+          ]
+        },
+        "S_s42": {
+          "score": null,
+          "complete": false,
+          "na_channels": [
+            "geopotential@925hPa",
+            "geopotential@1000hPa",
+            "u_component_of_wind@925hPa",
+            "u_component_of_wind@1000hPa",
+            "v_component_of_wind@925hPa",
+            "v_component_of_wind@1000hPa",
+            "temperature@925hPa",
+            "temperature@1000hPa",
+            "specific_humidity@925hPa",
+            "specific_humidity@1000hPa",
+            "vertical_velocity@925hPa",
+            "vertical_velocity@1000hPa"
+          ],
+          "na_levels": [
+            "1000hPa",
+            "925hPa"
+          ]
+        },
+        "S_s43": {
+          "score": null,
+          "complete": false,
+          "na_channels": [
+            "geopotential@925hPa",
+            "geopotential@1000hPa",
+            "u_component_of_wind@925hPa",
+            "u_component_of_wind@1000hPa",
+            "v_component_of_wind@925hPa",
+            "v_component_of_wind@1000hPa",
+            "temperature@925hPa",
+            "temperature@1000hPa",
+            "specific_humidity@925hPa",
+            "specific_humidity@1000hPa",
+            "vertical_velocity@925hPa",
+            "vertical_velocity@1000hPa"
+          ],
+          "na_levels": [
+            "1000hPa",
+            "925hPa"
+          ]
+        }
+      },
+      "masked_per_level": {
+        "50": {
+          "background": 0.19554357165025643,
+          "A_s42": 0.18941656070435722,
+          "A_s43": 0.18934591346931473,
+          "S_s42": 0.19040538295310255,
+          "S_s43": 0.1903661875079368,
+          "valid_area_fraction": 1.0000000195283247
+        },
+        "100": {
+          "background": 0.19358652888835978,
+          "A_s42": 0.18594222883991413,
+          "A_s43": 0.1860788339193998,
+          "S_s42": 0.1878181276469299,
+          "S_s43": 0.18765918445839583,
+          "valid_area_fraction": 1.0000000195283247
+        },
+        "150": {
+          "background": 0.1913170152742787,
+          "A_s42": 0.17635955112672905,
+          "A_s43": 0.17645107468296378,
+          "S_s42": 0.1796351313431155,
+          "S_s43": 0.17885139860475815,
+          "valid_area_fraction": 1.0000000195283247
+        },
+        "200": {
+          "background": 0.17958994874901524,
+          "A_s42": 0.16797797943953022,
+          "A_s43": 0.16810958002498197,
+          "S_s42": 0.1705639219589368,
+          "S_s43": 0.1703487514995346,
+          "valid_area_fraction": 1.0000000195283247
+        },
+        "250": {
+          "background": 0.18027701023705645,
+          "A_s42": 0.16990801627908386,
+          "A_s43": 0.17013855387195917,
+          "S_s42": 0.1722698249236948,
+          "S_s43": 0.17218348498065134,
+          "valid_area_fraction": 1.0000000195283247
+        },
+        "300": {
+          "background": 0.18627010808865346,
+          "A_s42": 0.17703963989479185,
+          "A_s43": 0.17717387814327362,
+          "S_s42": 0.17921710999154386,
+          "S_s43": 0.1790926164072213,
+          "valid_area_fraction": 1.0000000195283247
+        },
+        "400": {
+          "background": 0.1980171937278004,
+          "A_s42": 0.1876772974617409,
+          "A_s43": 0.18756452770100732,
+          "S_s42": 0.1900217185165628,
+          "S_s43": 0.18990950678686022,
+          "valid_area_fraction": 1.0000000195283247
+        },
+        "500": {
+          "background": 0.20223295657942686,
+          "A_s42": 0.18821312895007564,
+          "A_s43": 0.18814192639123986,
+          "S_s42": 0.1907968548412676,
+          "S_s43": 0.1908247398464535,
+          "valid_area_fraction": 1.0000000195283247
+        },
+        "600": {
+          "background": 0.20755690025682624,
+          "A_s42": 0.18837609225539617,
+          "A_s43": 0.18836762968946286,
+          "S_s42": 0.19205361871627813,
+          "S_s43": 0.191885071425199,
+          "valid_area_fraction": 0.9139329663410433
+        },
+        "700": {
+          "background": 0.21909018220290655,
+          "A_s42": 0.1904979558635132,
+          "A_s43": 0.19053641289864764,
+          "S_s42": 0.19240445604652254,
+          "S_s43": 0.19229817988598574,
+          "valid_area_fraction": 0.6040277377815201
+        },
+        "850": {
+          "background": 0.21098196933954655,
+          "A_s42": 0.15408849845276387,
+          "A_s43": 0.15304873003214653,
+          "S_s42": 0.15039451846202015,
+          "S_s43": 0.150336845346398,
+          "valid_area_fraction": 0.016171302785108175
+        },
+        "925": "NA (level fully underground in this stratum for at least one channel)",
+        "1000": "NA (level fully underground in this stratum for at least one channel)"
+      }
+    },
+    "low_terrain": {
+      "n_cycles": 1460,
+      "area_share": 0.9576719335938797,
+      "unmasked": {
+        "background": 0.8639142880667786,
+        "A_s42": 0.7914383106697725,
+        "A_s43": 0.7917680260240566,
+        "S_s42": 0.7925728612542668,
+        "S_s43": 0.7931620707455856
+      },
+      "masked": {
+        "background": {
+          "score": 0.856186187154053,
+          "complete": true,
+          "na_channels": [],
+          "na_levels": []
+        },
+        "A_s42": {
+          "score": 0.7895658931544878,
+          "complete": true,
+          "na_channels": [],
+          "na_levels": []
+        },
+        "A_s43": {
+          "score": 0.7899035091134695,
+          "complete": true,
+          "na_channels": [],
+          "na_levels": []
+        },
+        "S_s42": {
+          "score": 0.7907490163449739,
+          "complete": true,
+          "na_channels": [],
+          "na_levels": []
+        },
+        "S_s43": {
+          "score": 0.7913437886651206,
+          "complete": true,
+          "na_channels": [],
+          "na_levels": []
+        }
+      },
+      "masked_per_level": {
+        "50": {
+          "background": 0.17168776930338836,
+          "A_s42": 0.16733926441723374,
+          "A_s43": 0.16743910240900664,
+          "S_s42": 0.16859233068833063,
+          "S_s43": 0.16865125348690316,
+          "valid_area_fraction": 1.000000015839337
+        },
+        "100": {
+          "background": 0.18291085848959804,
+          "A_s42": 0.17761922356399637,
+          "A_s43": 0.17767559372783714,
+          "S_s42": 0.17879012577677406,
+          "S_s43": 0.17870747521197045,
+          "valid_area_fraction": 1.000000015839337
+        },
+        "150": {
+          "background": 0.1815572624770327,
+          "A_s42": 0.1734366474970386,
+          "A_s43": 0.1735580820643831,
+          "S_s42": 0.17486226895324805,
+          "S_s43": 0.17481664660515073,
+          "valid_area_fraction": 1.000000015839337
+        },
+        "200": {
+          "background": 0.17722942447982065,
+          "A_s42": 0.16789137074212598,
+          "A_s43": 0.16801770310718667,
+          "S_s42": 0.1692827614823847,
+          "S_s43": 0.16936530167750416,
+          "valid_area_fraction": 1.000000015839337
+        },
+        "250": {
+          "background": 0.17748593297007786,
+          "A_s42": 0.16796800399630024,
+          "A_s43": 0.16814983927925453,
+          "S_s42": 0.1692892950377226,
+          "S_s43": 0.16930804146733355,
+          "valid_area_fraction": 1.000000015839337
+        },
+        "300": {
+          "background": 0.1793656210706212,
+          "A_s42": 0.17114548709458446,
+          "A_s43": 0.17130510373361574,
+          "S_s42": 0.17225823017662814,
+          "S_s43": 0.17218527797627556,
+          "valid_area_fraction": 1.000000015839337
+        },
+        "400": {
+          "background": 0.1915455528059418,
+          "A_s42": 0.1830172357889061,
+          "A_s43": 0.1831511695143167,
+          "S_s42": 0.18393355055858154,
+          "S_s43": 0.18389401231164001,
+          "valid_area_fraction": 1.000000015839337
+        },
+        "500": {
+          "background": 0.19525328900751018,
+          "A_s42": 0.18640432439376906,
+          "A_s43": 0.1865431020869475,
+          "S_s42": 0.1872344750163781,
+          "S_s43": 0.18715840391779212,
+          "valid_area_fraction": 1.000000015839337
+        },
+        "600": {
+          "background": 0.19461716797755052,
+          "A_s42": 0.185307478009832,
+          "A_s43": 0.18542636812808638,
+          "S_s42": 0.18590881002559068,
+          "S_s43": 0.18583512201171296,
+          "valid_area_fraction": 1.000000015839337
+        },
+        "700": {
+          "background": 0.1932715551987295,
+          "A_s42": 0.18307207223609392,
+          "A_s43": 0.18316205462610993,
+          "S_s42": 0.18331534377508216,
+          "S_s43": 0.18326469539444873,
+          "valid_area_fraction": 1.000000015839337
+        },
+        "850": {
+          "background": 0.1906594046423167,
+          "A_s42": 0.17650460927803063,
+          "A_s43": 0.17657659207835635,
+          "S_s42": 0.175978998119583,
+          "S_s43": 0.17597785519749057,
+          "valid_area_fraction": 0.9973342686294447
+        },
+        "925": {
+          "background": 0.19144085493787308,
+          "A_s42": 0.17349769904190546,
+          "A_s43": 0.17351301447034417,
+          "S_s42": 0.1724469742464223,
+          "S_s43": 0.172537275390889,
+          "valid_area_fraction": 0.9454621322418345
+        },
+        "1000": {
+          "background": 0.18740216816933472,
+          "A_s42": 0.16337366977639167,
+          "A_s43": 0.16352187989026765,
+          "S_s42": 0.16187337276124994,
+          "S_s43": 0.16196078995751492,
+          "valid_area_fraction": 0.6784076111411543
+        }
+      },
+      "A_vs_S_masked_bootstrap": {
+        "7": {
+          "L": "A",
+          "H": "S",
+          "block_days": 7,
+          "n_boot": 5000,
+          "r_point": 0.1658185116466982,
+          "r_per_seed": {
+            "42": 0.1496205706274224,
+            "43": 0.18200427832770188
+          },
+          "mean_score": {
+            "A": 0.7897347011339786,
+            "S": 0.7910464025050472
+          },
+          "score": {
+            "A": {
+              "42": 0.7895658931544878,
+              "43": 0.7899035091134695
+            },
+            "S": {
+              "42": 0.7907490163449739,
+              "43": 0.7913437886651206
+            }
+          },
+          "ci95": [
+            0.1353012974854984,
+            0.19736052489530295
+          ],
+          "fraction_r_le_0": 0.0,
+          "fraction_r_ge_0": 1.0,
+          "ci95_mean_of_per_seed_r": [
+            0.1352958905304498,
+            0.19735360220493126
+          ],
+          "ci95_per_seed": {
+            "42": [
+              0.11810959672861202,
+              0.18285901134968272
+            ],
+            "43": [
+              0.15023917142224685,
+              0.21459883404181995
+            ]
+          },
+          "definition": "per resample: per-channel MSE = Σ resampled masked SSE / Σ resampled masked denominators (same day indices for every arm, seed and channel), frozen-weight aggregate, seeds averaged, r = 100 (H − L) / H"
+        }
+      }
+    },
+    "land": {
+      "n_cycles": 1460,
+      "area_share": 0.2870549431138238,
+      "unmasked": {
+        "background": 1.0485769178222715,
+        "A_s42": 0.9040802092205966,
+        "A_s43": 0.9043791379985484,
+        "S_s42": 0.9095700060838802,
+        "S_s43": 0.910999317085718
+      },
+      "masked": {
+        "background": {
+          "score": 1.0124444997827327,
+          "complete": true,
+          "na_channels": [],
+          "na_levels": []
+        },
+        "A_s42": {
+          "score": 0.9031653875661821,
+          "complete": true,
+          "na_channels": [],
+          "na_levels": []
+        },
+        "A_s43": {
+          "score": 0.903492438639633,
+          "complete": true,
+          "na_channels": [],
+          "na_levels": []
+        },
+        "S_s42": {
+          "score": 0.9084972606424634,
+          "complete": true,
+          "na_channels": [],
+          "na_levels": []
+        },
+        "S_s43": {
+          "score": 0.909979338608758,
+          "complete": true,
+          "na_channels": [],
+          "na_levels": []
+        }
+      },
+      "masked_per_level": {
+        "50": {
+          "background": 0.18412973368664656,
+          "A_s42": 0.1792569038426067,
+          "A_s43": 0.17939337933757604,
+          "S_s42": 0.18043927370606594,
+          "S_s43": 0.1804367400719897,
+          "valid_area_fraction": 1.0000000169716476
+        },
+        "100": {
+          "background": 0.2000171829740939,
+          "A_s42": 0.19338173432625316,
+          "A_s43": 0.19353368028527582,
+          "S_s42": 0.19465038301251966,
+          "S_s43": 0.19453289112074382,
+          "valid_area_fraction": 1.0000000169716476
+        },
+        "150": {
+          "background": 0.19315317065645832,
+          "A_s42": 0.18279726042597913,
+          "A_s43": 0.18292846707074933,
+          "S_s42": 0.1846615620934326,
+          "S_s43": 0.18447146515469062,
+          "valid_area_fraction": 1.0000000169716476
+        },
+        "200": {
+          "background": 0.18308498754765776,
+          "A_s42": 0.1728980071224176,
+          "A_s43": 0.17304875144208903,
+          "S_s42": 0.17448227094035293,
+          "S_s43": 0.17449636109844605,
+          "valid_area_fraction": 1.0000000169716476
+        },
+        "250": {
+          "background": 0.18335442701976565,
+          "A_s42": 0.17366620679292522,
+          "A_s43": 0.17386165055840053,
+          "S_s42": 0.17510982934326383,
+          "S_s43": 0.17511642987899292,
+          "valid_area_fraction": 1.0000000169716476
+        },
+        "300": {
+          "background": 0.18753505490616126,
+          "A_s42": 0.17919618540690416,
+          "A_s43": 0.17939712800564966,
+          "S_s42": 0.18063104576876926,
+          "S_s43": 0.18053097857362227,
+          "valid_area_fraction": 1.0000000169716476
+        },
+        "400": {
+          "background": 0.19877007680318667,
+          "A_s42": 0.19027359898975613,
+          "A_s43": 0.19040381574893417,
+          "S_s42": 0.19170949197740422,
+          "S_s43": 0.19163833142398964,
+          "valid_area_fraction": 1.0000000169716476
+        },
+        "500": {
+          "background": 0.20520396657996987,
+          "A_s42": 0.1959625638838353,
+          "A_s43": 0.19612210229186894,
+          "S_s42": 0.19732385583946893,
+          "S_s43": 0.19727931646174005,
+          "valid_area_fraction": 1.0000000169716476
+        },
+        "600": {
+          "background": 0.20692270348240785,
+          "A_s42": 0.19653195452729091,
+          "A_s43": 0.19664829038337733,
+          "S_s42": 0.19775289109739336,
+          "S_s43": 0.1976868746240268,
+          "valid_area_fraction": 0.9873088905744214
+        },
+        "700": {
+          "background": 0.20908913233279147,
+          "A_s42": 0.1963359664605218,
+          "A_s43": 0.19644767827967116,
+          "S_s42": 0.19668971362766685,
+          "S_s43": 0.19668025219735508,
+          "valid_area_fraction": 0.9416114223660942
+        },
+        "850": {
+          "background": 0.20167614465535694,
+          "A_s42": 0.18370934969312475,
+          "A_s43": 0.18366117087770822,
+          "S_s42": 0.18283344209578478,
+          "S_s43": 0.18287637956214514,
+          "valid_area_fraction": 0.8460348480625609
+        },
+        "925": {
+          "background": 0.2087053312795306,
+          "A_s42": 0.18728244861938953,
+          "A_s43": 0.18728526309351978,
+          "S_s42": 0.18595954041253795,
+          "S_s43": 0.18603387351156248,
+          "valid_area_fraction": 0.6712836452134137
+        },
+        "1000": {
+          "background": 0.2045543855729417,
+          "A_s42": 0.18353801093692412,
+          "A_s43": 0.18369506946388042,
+          "S_s42": 0.18244777833728806,
+          "S_s43": 0.18237928619849583,
+          "valid_area_fraction": 0.11984610197401585
+        }
+      },
+      "A_vs_S_masked_bootstrap": {
+        "7": {
+          "L": "A",
+          "H": "S",
+          "block_days": 7,
+          "n_boot": 5000,
+          "r_point": 0.6499271450769701,
+          "r_per_seed": {
+            "42": 0.5868892848956636,
+            "43": 0.7128623358682663
+          },
+          "mean_score": {
+            "A": 0.9033289131029076,
+            "S": 0.9092382996256108
+          },
+          "score": {
+            "A": {
+              "42": 0.9031653875661821,
+              "43": 0.903492438639633
+            },
+            "S": {
+              "42": 0.9084972606424634,
+              "43": 0.909979338608758
+            }
+          },
+          "ci95": [
+            0.5977525966291917,
+            0.7047053911822652
+          ],
+          "fraction_r_le_0": 0.0,
+          "fraction_r_ge_0": 1.0,
+          "ci95_mean_of_per_seed_r": [
+            0.5976854736739765,
+            0.7046440465889219
+          ],
+          "ci95_per_seed": {
+            "42": [
+              0.5276411573568415,
+              0.6486537489549673
+            ],
+            "43": [
+              0.6606212629787237,
+              0.7652714921808275
+            ]
+          },
+          "definition": "per resample: per-channel MSE = Σ resampled masked SSE / Σ resampled masked denominators (same day indices for every arm, seed and channel), frozen-weight aggregate, seeds averaged, r = 100 (H − L) / H"
+        }
+      }
+    },
+    "ocean": {
+      "n_cycles": 1460,
+      "area_share": 0.7129450408906919,
+      "unmasked": {
+        "background": 0.8125569234804106,
+        "A_s42": 0.7534873075599154,
+        "A_s43": 0.7537898401336965,
+        "S_s42": 0.753999471495833,
+        "S_s43": 0.7540213926064071
+      },
+      "masked": {
+        "background": {
+          "score": 0.8121636784149,
+          "complete": true,
+          "na_channels": [],
+          "na_levels": []
+        },
+        "A_s42": {
+          "score": 0.7532795077021265,
+          "complete": true,
+          "na_channels": [],
+          "na_levels": []
+        },
+        "A_s43": {
+          "score": 0.7535867831318795,
+          "complete": true,
+          "na_channels": [],
+          "na_levels": []
+        },
+        "S_s42": {
+          "score": 0.7537300438942316,
+          "complete": true,
+          "na_channels": [],
+          "na_levels": []
+        },
+        "S_s43": {
+          "score": 0.7537552407702433,
+          "complete": true,
+          "na_channels": [],
+          "na_levels": []
+        }
+      },
+      "masked_per_level": {
+        "50": {
+          "background": 0.1679712197988649,
+          "A_s42": 0.1637282124358174,
+          "A_s43": 0.16380026823766664,
+          "S_s42": 0.16499523435791005,
+          "S_s43": 0.16507453416310475,
+          "valid_area_fraction": 1.0000000156024493
+        },
+        "100": {
+          "background": 0.17623158882860698,
+          "A_s42": 0.17138751924256462,
+          "A_s43": 0.17140574957922503,
+          "S_s42": 0.17256208419834315,
+          "S_s43": 0.17249014623343217,
+          "valid_area_fraction": 1.0000000156024493
+        },
+        "150": {
+          "background": 0.17728400066349023,
+          "A_s42": 0.16970081532806527,
+          "A_s43": 0.1698162668319591,
+          "S_s42": 0.17105192087670024,
+          "S_s43": 0.17102310619007816,
+          "valid_area_fraction": 1.0000000156024493
+        },
+        "200": {
+          "background": 0.17495937740970555,
+          "A_s42": 0.1658380661547577,
+          "A_s43": 0.16595449958684613,
+          "S_s42": 0.16722091319718702,
+          "S_s43": 0.16731421297141455,
+          "valid_area_fraction": 1.0000000156024493
+        },
+        "250": {
+          "background": 0.17523678270896642,
+          "A_s42": 0.16573581847239474,
+          "A_s43": 0.16591493519867212,
+          "S_s42": 0.16706942953290493,
+          "S_s43": 0.1670868761452051,
+          "valid_area_fraction": 1.0000000156024493
+        },
+        "300": {
+          "background": 0.17639464183097556,
+          "A_s42": 0.1681576589698302,
+          "A_s43": 0.16829804725059727,
+          "S_s42": 0.1691994735148641,
+          "S_s43": 0.1691348912518697,
+          "valid_area_fraction": 1.0000000156024493
+        },
+        "400": {
+          "background": 0.18895506716302546,
+          "A_s42": 0.18029765503070952,
+          "A_s43": 0.18041798691541341,
+          "S_s42": 0.18108185788757966,
+          "S_s43": 0.1810512530482004,
+          "valid_area_fraction": 1.0000000156024493
+        },
+        "500": {
+          "background": 0.19153104528242917,
+          "A_s42": 0.18252473518985216,
+          "A_s43": 0.18264179474144981,
+          "S_s42": 0.18323347384817706,
+          "S_s43": 0.18315009531302331,
+          "valid_area_fraction": 1.0000000156024493
+        },
+        "600": {
+          "background": 0.19024718645138236,
+          "A_s42": 0.18082400272496027,
+          "A_s43": 0.1809369235368749,
+          "S_s42": 0.18133316162754906,
+          "S_s43": 0.1812506156207551,
+          "valid_area_fraction": 1.0000000156024493
+        },
+        "700": {
+          "background": 0.18794364994731316,
+          "A_s42": 0.17806446877247892,
+          "A_s43": 0.1781435146885438,
+          "S_s42": 0.1783259684805791,
+          "S_s43": 0.17825587216491665,
+          "valid_area_fraction": 1.0000000156024493
+        },
+        "850": {
+          "background": 0.18677929683408845,
+          "A_s42": 0.1739618166173443,
+          "A_s43": 0.17407609035960717,
+          "S_s42": 0.17355920435651906,
+          "S_s43": 0.17354219341241778,
+          "valid_area_fraction": 1.0000000156024493
+        },
+        "925": {
+          "background": 0.18649905826042965,
+          "A_s42": 0.16957859911064613,
+          "A_s43": 0.1695976642507727,
+          "S_s42": 0.16860791344070591,
+          "S_s43": 0.16870307488616412,
+          "valid_area_fraction": 0.9997225856896466
+        },
+        "1000": {
+          "background": 0.18639655762927257,
+          "A_s42": 0.1621722351263026,
+          "A_s43": 0.16231995292989349,
+          "S_s42": 0.16064523906731737,
+          "S_s43": 0.16074259376861902,
+          "valid_area_fraction": 0.8630251666707714
+        }
+      },
+      "A_vs_S_masked_bootstrap": {
+        "7": {
+          "L": "A",
+          "H": "S",
+          "block_days": 7,
+          "n_boot": 5000,
+          "r_point": 0.041061351428487616,
+          "r_per_seed": {
+            "42": 0.059774211702821975,
+            "43": 0.022349116696231977
+          },
+          "mean_score": {
+            "A": 0.753433145417003,
+            "S": 0.7537426423322374
+          },
+          "score": {
+            "A": {
+              "42": 0.7532795077021265,
+              "43": 0.7535867831318795
+            },
+            "S": {
+              "42": 0.7537300438942316,
+              "43": 0.7537552407702433
+            }
+          },
+          "ci95": [
+            0.0013768002524389559,
+            0.08166432823400727
+          ],
+          "fraction_r_le_0": 0.0206,
+          "fraction_r_ge_0": 0.9794,
+          "ci95_mean_of_per_seed_r": [
+            0.0013776436648360244,
+            0.08166457818406618
+          ],
+          "ci95_per_seed": {
+            "42": [
+              0.021208931170101305,
+              0.10027213469668754
+            ],
+            "43": [
+              -0.020722766536881872,
+              0.06533402578164109
+            ]
+          },
+          "definition": "per resample: per-channel MSE = Σ resampled masked SSE / Σ resampled masked denominators (same day indices for every arm, seed and channel), frozen-weight aggregate, seeds averaged, r = 100 (H − L) / H"
+        }
+      }
+    }
+  },
+  "fractional_variant": {
+    "scores": {
+      "background": 0.8736344688331423,
+      "A_s42": 0.7978754671642966,
+      "A_s43": 0.7981873226560118,
+      "S_s42": 0.799897459894252,
+      "S_s43": 0.8004046117640679
+    },
+    "complete": true,
+    "A_vs_S": {
+      "7": {
+        "L": "A",
+        "H": "S",
+        "block_days": 7,
+        "n_boot": 5000,
+        "r_point": 0.264905102173523,
+        "r_per_seed": {
+          "42": 0.252781491545518,
+          "43": 0.27702103104693965
+        },
+        "mean_score": {
+          "A": 0.7980313949101542,
+          "S": 0.8001510358291599
+        },
+        "score": {
+          "A": {
+            "42": 0.7978754671642966,
+            "43": 0.7981873226560118
+          },
+          "S": {
+            "42": 0.799897459894252,
+            "43": 0.8004046117640679
+          }
+        },
+        "ci95": [
+          0.22437297749615276,
+          0.3080773057583371
+        ],
+        "fraction_r_le_0": 0.0,
+        "fraction_r_ge_0": 1.0,
+        "ci95_mean_of_per_seed_r": [
+          0.22436757278194613,
+          0.3080719435002219
+        ],
+        "ci95_per_seed": {
+          "42": [
+            0.21028460586253248,
+            0.2980903307992286
+          ],
+          "43": [
+            0.2363523886382966,
+            0.3194635140857132
+          ]
+        },
+        "definition": "per resample: per-channel MSE = Σ resampled masked SSE / Σ resampled masked denominators (same day indices for every arm, seed and channel), frozen-weight aggregate, seeds averaged, r = 100 (H − L) / H"
+      }
+    },
+    "note": "mask = box-mean fraction of 0.25° cells with p ≤ sp (soft mask); pre-specified definition is the binary 1.5° mask above"
+  },
+  "advantage_decomposition": {
+    "delta_score2_A_minus_S_unmasked": -0.003553656708436992,
+    "delta_score2_A_minus_S_masked": -0.0034086819598135865,
+    "note": "if the masked Δ equals the unmasked Δ the A advantage does not depend on underground cells; both are 2-seed means of score²"
+  },
+  "passed": true,
+  "complete": true
+}

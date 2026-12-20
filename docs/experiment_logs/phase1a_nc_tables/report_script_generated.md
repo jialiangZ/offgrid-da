@@ -1,5 +1,7 @@
 # Phase 1A ｜ 四种静态背景订正网络选择 ｜ 机器表格（脚本生成 2026-12-20T03:24:36）
 
+> **勘误指引（2026-12-20，phase1a_1_nc_audit）**：§3 历史 Tiny NC30 s43 最佳轮应为 **29**（本表原硬编码 30；`phase1a_report.py` 已改为读 ledger）；§4 "冒烟推理 ms" 实为 batch-8 计时（同分判据应为 batch-1 p50，排名不变）；§6 组 RMSE 实为组贡献平方根（非加权均值）；"入围者均落后于该参考" 字段公式已更正（值不变）。本文件为历史快照不改写；更正表见 `phase1a_1_nc_tables/report_tables.md`。
+
 实验 ID `phase1a_nc_selection` ｜ 运行目录 `outputs/phase1a_nc_selection/20261219/` ｜ 计划 `docs/PHASE1A_NC_SELECTION_PLAN.md` @ 2a3af4b ｜ git `2a3af4b52d6cd959d11f89853b9633aa4f2e74ad`
 
 所有数字由 `scripts/run_phase1a_nc.py --stage report` 从运行目录的产物渲染；人工叙事见 `docs/experiment_logs/2026-12-19_phase1a_nc_selection_*.md`。

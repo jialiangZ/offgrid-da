@@ -1,0 +1,294 @@
+{
+  "generated": "2026-12-20T15:13:11",
+  "git": {
+    "head": "ce9b9ac4acf2e27e30042b746f2967025fbdbeca",
+    "dirty": true
+  },
+  "plan": "docs/PHASE1A_1_NC_AUDIT_PLAN.md @ ce9b9ac §F7",
+  "status_by_task": {
+    "F1": true,
+    "F2": true,
+    "F3": true,
+    "F4": true,
+    "F5": true,
+    "F6": true
+  },
+  "freeze_conditions": {
+    "F1_to_F4_pass_and_selection_reproducible": true,
+    "F5_complete": true,
+    "F5_masked_A_better_than_S_both_seeds": true,
+    "F5_masked_ci95_lower_above_zero": true,
+    "F6_complete": true,
+    "F6_A_both_wind_components_better_than_background_2seed": true
+  },
+  "freeze_conditions_met": true,
+  "registration": "research-candidate identity only: weights are sealed by SHA-256 in this registry; this is NOT an approved default baseline, NOT a forecast validation, NOT an independent-year validation; the online / repository default NC is untouched; Phase 1B not started",
+  "decision": "candidate A registered (two seeds sealed) with S as control; needs_manual_review stays true (10 m wind cost vs S); research side decides whether to accept the trade-off",
+  "needs_manual_review": true,
+  "review_flags_original": {
+    "trend": [],
+    "groups": [
+      "group 10m_u_component_of_wind: A worse than S by 1.08% (2-seed mean)",
+      "group 10m_v_component_of_wind: A worse than S by 1.09% (2-seed mean)"
+    ]
+  },
+  "candidates": [
+    {
+      "arm": "A",
+      "seed": 42,
+      "role": "candidate",
+      "checkpoint": "/home/user/ssd/jialiang/offgrid-da/outputs/phase1a_nc_selection/20261219/runs/A/seed42/best.pt",
+      "sha256": "304862e8ca726289f4866408ef5faa9eff4bd86b8e3984e17adafa65a3207284",
+      "bytes": 50837977,
+      "config_sha256": "ae0e245254f68e00243a777241ceccd2b10998d25791fcbeb39672adfd522165",
+      "data_signature_val": "d61c984e522fb27e5535aa8f3f6b935f4c9bbdaeeb47f9d15d78a25565044a2d",
+      "data_signature_train": "356cf8a7ed74de96e9d35879123b70cb8663f1fc704c92354a06edf747c15b09",
+      "static_standardized_sha256": "a2e859ac23d0f0dc6158501a5e8a73470e5af365e800d445d639d8d3374ca705",
+      "normalization_sha256": "2c434e6505384f4aa51705e76d5e1b592a0728fe74ac140747058f74b3057f7d",
+      "loss_weights_sha256": "bc2acdee1f2b9536bacbc90a27a741f82feffe1d794e832512ae30eabd18dbea",
+      "best_step": 48224,
+      "best_epoch_1based": 11,
+      "parameters": 4209880,
+      "model_config": {
+        "d": 96,
+        "heads": 4,
+        "n_enc": 3,
+        "n_coarse": 3,
+        "n_dec": 3,
+        "mlp_ratio": 4,
+        "window_fine": [
+          6,
+          8
+        ],
+        "window_coarse": [
+          6,
+          10
+        ]
+      },
+      "selection_metric": "2021 full-year 82-channel da_09 frozen-weight cos-lat pooled RMSE (lowest checkpoint)",
+      "score_2021": 0.7996231401390617,
+      "t2m_K_2021": 0.37172513495982834,
+      "review_status": "needs_manual_review = true (10 m u/v wind groups +1.08 / +1.09 % vs S); late overfitting noted; not frozen as default",
+      "reload_audit": true,
+      "original_decision": "outputs/phase1a_nc_selection/20261219/summary/decision.json",
+      "registered": "20261220",
+      "registration_kind": "research candidate identity (SHA-sealed); not a default baseline"
+    },
+    {
+      "arm": "A",
+      "seed": 43,
+      "role": "candidate",
+      "checkpoint": "/home/user/ssd/jialiang/offgrid-da/outputs/phase1a_nc_selection/20261219/runs/A/seed43/best.pt",
+      "sha256": "dbb27231c864d5591a25348a872fbd3681c61aa218e656843683e967c186d8b5",
+      "bytes": 50837913,
+      "config_sha256": "c8b6ac649e35cca948d3cffe49aaa85ae5acd7a8b893a5829ee71c1b4ad88093",
+      "data_signature_val": "d61c984e522fb27e5535aa8f3f6b935f4c9bbdaeeb47f9d15d78a25565044a2d",
+      "data_signature_train": "356cf8a7ed74de96e9d35879123b70cb8663f1fc704c92354a06edf747c15b09",
+      "static_standardized_sha256": "a2e859ac23d0f0dc6158501a5e8a73470e5af365e800d445d639d8d3374ca705",
+      "normalization_sha256": "2c434e6505384f4aa51705e76d5e1b592a0728fe74ac140747058f74b3057f7d",
+      "loss_weights_sha256": "bc2acdee1f2b9536bacbc90a27a741f82feffe1d794e832512ae30eabd18dbea",
+      "best_step": 43840,
+      "best_epoch_1based": 10,
+      "parameters": 4209880,
+      "model_config": {
+        "d": 96,
+        "heads": 4,
+        "n_enc": 3,
+        "n_coarse": 3,
+        "n_dec": 3,
+        "mlp_ratio": 4,
+        "window_fine": [
+          6,
+          8
+        ],
+        "window_coarse": [
+          6,
+          10
+        ]
+      },
+      "selection_metric": "2021 full-year 82-channel da_09 frozen-weight cos-lat pooled RMSE (lowest checkpoint)",
+      "score_2021": 0.7999234035534707,
+      "t2m_K_2021": 0.3718573824745071,
+      "review_status": "needs_manual_review = true (10 m u/v wind groups +1.08 / +1.09 % vs S); late overfitting noted; not frozen as default",
+      "reload_audit": true,
+      "original_decision": "outputs/phase1a_nc_selection/20261219/summary/decision.json",
+      "registered": "20261220",
+      "registration_kind": "research candidate identity (SHA-sealed); not a default baseline"
+    }
+  ],
+  "control": [
+    {
+      "arm": "S",
+      "seed": 42,
+      "role": "control",
+      "checkpoint": "/home/user/ssd/jialiang/offgrid-da/outputs/phase1a_nc_selection/20261219/runs/S/seed42/best.pt",
+      "sha256": "2601d982fa0eacbeb2c2d26c6a4f5b2473f9df1d9ee94383d0eca5d34de499bb",
+      "bytes": 49909851,
+      "config_sha256": "d20251f5fcae2aa72380e629574ca875831540435dcf55af9c0694760a8b5cf2",
+      "data_signature_val": "d61c984e522fb27e5535aa8f3f6b935f4c9bbdaeeb47f9d15d78a25565044a2d",
+      "data_signature_train": "356cf8a7ed74de96e9d35879123b70cb8663f1fc704c92354a06edf747c15b09",
+      "static_standardized_sha256": "a2e859ac23d0f0dc6158501a5e8a73470e5af365e800d445d639d8d3374ca705",
+      "normalization_sha256": "2c434e6505384f4aa51705e76d5e1b592a0728fe74ac140747058f74b3057f7d",
+      "loss_weights_sha256": "bc2acdee1f2b9536bacbc90a27a741f82feffe1d794e832512ae30eabd18dbea",
+      "best_step": 100832,
+      "best_epoch_1based": 23,
+      "parameters": 4155154,
+      "model_config": {
+        "dim": 192,
+        "depth": 6
+      },
+      "selection_metric": "2021 full-year 82-channel da_09 frozen-weight cos-lat pooled RMSE (lowest checkpoint)",
+      "score_2021": 0.8017516449055246,
+      "t2m_K_2021": 0.3733830490103867,
+      "review_status": "needs_manual_review = true (10 m u/v wind groups +1.08 / +1.09 % vs S); late overfitting noted; not frozen as default",
+      "reload_audit": true,
+      "original_decision": "outputs/phase1a_nc_selection/20261219/summary/decision.json",
+      "registered": "20261220",
+      "registration_kind": "research candidate identity (SHA-sealed); not a default baseline"
+    },
+    {
+      "arm": "S",
+      "seed": 43,
+      "role": "control",
+      "checkpoint": "/home/user/ssd/jialiang/offgrid-da/outputs/phase1a_nc_selection/20261219/runs/S/seed43/best.pt",
+      "sha256": "059fea62e8106f2289db6b4c31ef12a69f06924cc3c28982ac90f2d420a00286",
+      "bytes": 49909787,
+      "config_sha256": "ef85537202f4968d206d6a9557d037007930aa3632669659159c133afdda6449",
+      "data_signature_val": "d61c984e522fb27e5535aa8f3f6b935f4c9bbdaeeb47f9d15d78a25565044a2d",
+      "data_signature_train": "356cf8a7ed74de96e9d35879123b70cb8663f1fc704c92354a06edf747c15b09",
+      "static_standardized_sha256": "a2e859ac23d0f0dc6158501a5e8a73470e5af365e800d445d639d8d3374ca705",
+      "normalization_sha256": "2c434e6505384f4aa51705e76d5e1b592a0728fe74ac140747058f74b3057f7d",
+      "loss_weights_sha256": "bc2acdee1f2b9536bacbc90a27a741f82feffe1d794e832512ae30eabd18dbea",
+      "best_step": 105216,
+      "best_epoch_1based": 24,
+      "parameters": 4155154,
+      "model_config": {
+        "dim": 192,
+        "depth": 6
+      },
+      "selection_metric": "2021 full-year 82-channel da_09 frozen-weight cos-lat pooled RMSE (lowest checkpoint)",
+      "score_2021": 0.8022320307159155,
+      "t2m_K_2021": 0.37567580450400134,
+      "review_status": "needs_manual_review = true (10 m u/v wind groups +1.08 / +1.09 % vs S); late overfitting noted; not frozen as default",
+      "reload_audit": true,
+      "original_decision": "outputs/phase1a_nc_selection/20261219/summary/decision.json",
+      "registered": "20261220",
+      "registration_kind": "research candidate identity (SHA-sealed); not a default baseline"
+    }
+  ],
+  "wind_cost_vs_S": {
+    "u_abs_ms": 0.003624184518135898,
+    "v_abs_ms": 0.0037587166131759497,
+    "vector_abs_ms": 0.005221278620456793,
+    "u_rel_pct": 1.077505360043185,
+    "v_rel_pct": 1.0891698254614335,
+    "vector_rel_pct": 1.0834848284221765
+  },
+  "wind_cost_vs_S_paired_7day": {
+    "u": {
+      "degradation_pct": 1.0775053600432085,
+      "ci95_7day": [
+        1.0358344219174727,
+        1.118323634025488
+      ],
+      "degradation_per_seed_pct": {
+        "42": 1.1292097339596645,
+        "43": 1.0258394665913537
+      },
+      "ci95_per_seed": {
+        "42": [
+          1.0847525271345213,
+          1.1716579172904122
+        ],
+        "43": [
+          0.9776909591182112,
+          1.072254738537704
+        ]
+      },
+      "fraction_degradation_le_0": 0.0,
+      "rmse_A_2seed": 0.3399737427227115,
+      "rmse_S_2seed": 0.33634955820457557,
+      "L_is": "S",
+      "H_is": "A"
+    },
+    "v": {
+      "degradation_pct": 1.089169825461312,
+      "ci95_7day": [
+        1.0458916179627173,
+        1.130572772567253
+      ],
+      "degradation_per_seed_pct": {
+        "42": 1.0539983753545006,
+        "43": 1.1243539936503115
+      },
+      "ci95_per_seed": {
+        "42": [
+          1.01029478697558,
+          1.0974659702080536
+        ],
+        "43": [
+          1.0760436008147185,
+          1.1724042872226423
+        ]
+      },
+      "fraction_degradation_le_0": 0.0,
+      "rmse_A_2seed": 0.3488579403805546,
+      "rmse_S_2seed": 0.3450992237673791,
+      "L_is": "S",
+      "H_is": "A"
+    },
+    "vector": {
+      "degradation_pct": 1.0834848284221184,
+      "ci95_7day": [
+        1.0457005780237536,
+        1.1196887101533999
+      ],
+      "degradation_per_seed_pct": {
+        "42": 1.0906247199866552,
+        "43": 1.076346202582567
+      },
+      "ci95_per_seed": {
+        "42": [
+          1.052804023299183,
+          1.1277513679080287
+        ],
+        "43": [
+          1.0334677306828155,
+          1.118434535712926
+        ]
+      },
+      "fraction_degradation_le_0": 0.0,
+      "rmse_A_2seed": 0.48711806974214455,
+      "rmse_S_2seed": 0.48189679112168804,
+      "L_is": "S",
+      "H_is": "A"
+    }
+  },
+  "masked_sensitivity_summary": {
+    "r_percent_2seed": 0.26667818765741846,
+    "r_per_seed": {
+      "42": 0.254555539413528,
+      "43": 0.27879313552655605
+    },
+    "ci95_7day": [
+      0.22607119200107356,
+      0.30989966349990905
+    ],
+    "masked_vs_unmasked_r_shift": -0.009953800332639984
+  },
+  "original_decision_link": "docs/experiment_logs/phase1a_nc_tables/decision.json (server copy outputs/phase1a_nc_selection/20261219/summary/decision.json, unchanged)",
+  "limitations": [
+    "validation year 2021 used for model selection; two seeds; intervals cover temporal sampling of 2021 only",
+    "A late overfitting under the unified 30-epoch recipe (best epoch 10–11, last +1.6–1.7 %)",
+    "A inference 29.4 ms vs S 8.4 ms (3.5×), training memory 10.9 GB vs 0.63 GB",
+    "no forecast / cycling / observation-update evidence (Phase 1B not started)",
+    "static-input net contribution not isolated (T vs legacy NC30 differs in input and boundary)"
+  ],
+  "not_done": [
+    "no weight copied",
+    "default NC not overwritten",
+    "original decision.json / thresholds / review flags unchanged",
+    "Phase 1B not started",
+    "S not promoted (no automatic re-selection)"
+  ]
+}
