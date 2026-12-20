@@ -171,39 +171,52 @@ def metar_fetch(workers: int = 4) -> dict:
 
 
 def metar_view(workers: int = 4) -> dict:
-    """Unchanged V1.0.1 METAR view builder (``metar_view._worker`` = ``build_cycle`` + npz write) run in this process with the module-level
-    cache directory pointed at the isolated 2023 partition cache (threads share the patched global; a spawn pool would not) and the
-    manifest written in the same format as ``metar_view.run``.  No V1 source file is modified."""
-    from ..obs_time import metar_timeline as mt
-    from ..dataset_v1 import metar_view as MV
-    mt.CACHE_DIR = METAR_CACHE; METAR_CACHE.mkdir(parents=True, exist_ok=True)
+    """Unchanged V1.0.1 METAR view builder (``metar_view._worker`` = ``build_cycle`` + npz write) in an ISOLATED SUBPROCESS whose
+    ``OFFGRID_DA_DATASET_V1_ROOT`` is the prep2023 root (so ``CYCLES``/``METAR_DIR`` never point at the frozen V1.0.1 tree) and whose
+    METAR partition cache is the isolated 2023 cache (module attribute set in that process; a thread pool shares it — a spawn pool
+    would not).  The manifest is written in the same format as ``metar_view.run``.  No V1 source file is modified."""
+    code = f"""
+import json, time, pandas as pd
+from concurrent.futures import ThreadPoolExecutor
+from offgrid_da.obs_time import metar_timeline as mt
+from offgrid_da.dataset_v1 import metar_view as MV
+from offgrid_da.dataset_v1.common import storage_guard, OUT
+import offgrid_da.dataset_v2.plan_e.common as C
+assert str(OUT) == {str(V1ROOT)!r}, ('isolated root mismatch', OUT)
+mt.CACHE_DIR = C.Path({str(METAR_CACHE)!r}); storage_guard()
+sig = MV.signature(); t0 = time.time()
+days = sorted({{pd.Timestamp(c["valid_utc"].replace("Z", "")).normalize() for c in C.active_calendar()["cycles"] if c["year"] == {YEAR}}})
+missing = mt.missing_partitions([s for d in days for c in pd.date_range(d, periods=4, freq="6h") for s in mt.history_stamps(c, MV.WINDOW_H)])
+rows = []; station_roles = {{}}; n = 0
+with ThreadPoolExecutor(max_workers={workers}) as ex:
+    for s_, r, st in ex.map(lambda d: MV._worker(d, sig), [d.isoformat() for d in days]):
+        assert s_ == sig; rows.extend(r)
+        for k, v in st.items():
+            station_roles.setdefault(k, set()).add(v)
+        n += 1
+        if n % 100 == 0: print(f"metar view 2023: {{n}}/{{len(days)}} days {{time.time() - t0:.0f}}s", flush=True)
+rows.sort(key=lambda r: r["valid"])
+built = [r for r in rows if r["status"] == "ok"]; problems = [r for r in rows if r["status"] not in ("ok", "cached")]
+sdf = pd.DataFrame([{{"station": k, "roles": "|".join(sorted(v)), "role": sorted(v)[0] if len(v) == 1 else "mixed"}} for k, v in station_roles.items()])
+MV.METAR_DIR.mkdir(parents=True, exist_ok=True); sdf.to_csv(MV.METAR_DIR / "stations.csv", index=False)
+man = {{"generated": C.timestamp(), "git_head": C.git_head(), "signature": sig, "schema": MV.SCHEMA_VERSION, "window_h": MV.WINDOW_H, "latency_min": MV.LATENCY_MIN, "years": [{YEAR}],
+       "cycles_expected": len(days) * 4, "cycles_built_this_run": len(built), "cycles_cached": sum(1 for r in rows if r["status"] == "cached"), "problems": problems,
+       "missing_partitions": [m.isoformat() for m in missing], "elapsed_seconds": round(time.time() - t0, 1), "bytes_this_run": int(sum(r.get("bytes", 0) for r in built)),
+       "alias_excluded_from_input": sorted(MV.load_exclusion()[0]), "stations": {{"n": int(len(sdf)), "n_context": int((sdf.role == "context").sum()), "n_heldout": int((sdf.role == "heldout").sum()), "n_mixed": int((sdf.role == "mixed").sum())}},
+       "visibility": "timeObs in (t-W, t], timeReceived <= t+30 min; latest per (station, variable, hourly bin); first transmission wins; split station_role 20%/seed 42; aliases excluded at view level (flag)",
+       "sealed": "prep2023 — materials only, scoring sealed", "runner": "plan_e.prep2023.metar_view (unchanged metar_view._worker in an isolated subprocess, in-process cache-dir redirection)", "isolated_root": str(OUT)}}
+C.atomic_json(MV.METAR_DIR / "manifest.json", {{**man, "cycles_detail": built}})
+print("PREP2023_METAR_VIEW_DONE", json.dumps({{"built": len(built), "problems": len(problems), "missing_partitions": len(missing), "root": str(OUT)}}))
+"""
     V1ROOT.mkdir(parents=True, exist_ok=True); (V1ROOT / ".storage_device").write_text(json.dumps({"root": str(V1ROOT), "purpose": "prep2023 isolated V1.0.1 code reuse", "at": C.timestamp()}) + "\n")
-    from ..dataset_v1.common import storage_guard; storage_guard()
-    sig = MV.signature(); t0 = time.time()
-    days = sorted({pd.Timestamp(c["valid_utc"].replace("Z", "")).normalize() for c in C.active_calendar()["cycles"] if c["year"] == YEAR})
-    missing = mt.missing_partitions([s for d in days for c in pd.date_range(d, periods=4, freq="6h") for s in mt.history_stamps(c, MV.WINDOW_H)])
-    rows = []; station_roles = {}; n = 0
-    from concurrent.futures import ThreadPoolExecutor
-    with ThreadPoolExecutor(max_workers=workers) as ex:
-        for s_, r, st in ex.map(lambda d: MV._worker(d, sig), [d.isoformat() for d in days]):
-            assert s_ == sig; rows.extend(r)
-            for k, v in st.items():
-                station_roles.setdefault(k, set()).add(v)
-            n += 1
-            if n % 200 == 0:
-                print(f"metar view 2023: {n}/{len(days)} days {time.time() - t0:.0f}s", flush=True)
-    rows.sort(key=lambda r: r["valid"])
-    built = [r for r in rows if r["status"] == "ok"]; problems = [r for r in rows if r["status"] not in ("ok", "cached")]
-    sdf = pd.DataFrame([{"station": k, "roles": "|".join(sorted(v)), "role": sorted(v)[0] if len(v) == 1 else "mixed"} for k, v in station_roles.items()])
-    MV.METAR_DIR.mkdir(parents=True, exist_ok=True); sdf.to_csv(MV.METAR_DIR / "stations.csv", index=False)
-    man = {"generated": C.timestamp(), "git_head": C.git_head(), "signature": sig, "schema": MV.SCHEMA_VERSION, "window_h": MV.WINDOW_H, "latency_min": MV.LATENCY_MIN, "years": [YEAR],
-           "cycles_expected": len(days) * 4, "cycles_built_this_run": len(built), "cycles_cached": sum(1 for r in rows if r["status"] == "cached"), "problems": problems,
-           "missing_partitions": [m.isoformat() for m in missing], "elapsed_seconds": round(time.time() - t0, 1), "bytes_this_run": int(sum(r.get("bytes", 0) for r in built)),
-           "alias_excluded_from_input": sorted(MV.load_exclusion()[0]), "stations": {"n": int(len(sdf)), "n_context": int((sdf.role == "context").sum()), "n_heldout": int((sdf.role == "heldout").sum()), "n_mixed": int((sdf.role == "mixed").sum())},
-           "visibility": "timeObs in (t-W, t], timeReceived <= t+30 min; latest per (station, variable, hourly bin); first transmission wins; split station_role 20%/seed 42; aliases excluded at view level (flag)",
-           "sealed": "prep2023 — materials only, scoring sealed", "runner": "plan_e.prep2023.metar_view (unchanged metar_view._worker, in-process cache-dir redirection)"}
-    C.atomic_json(MV.METAR_DIR / "manifest.json", {**man, "cycles_detail": built})
-    C.ledger_add("note", stage="D5.3-metar-view", cycles=len(built), problems=len(problems), signature=sig[:16])
+    log = C.RUN_DIR / "logs/prep2023_metar_view.log"
+    with log.open("a") as f:
+        f.write(f"\n### {C.timestamp()} metar_view 2023 (isolated subprocess, workers={workers})\n"); f.flush()
+        p = subprocess.run([str(C.REPO_PY), "-c", code], cwd=str(C.ROOT), env=env2023(), stdout=f, stderr=subprocess.STDOUT)
+    if p.returncode != 0 or "PREP2023_METAR_VIEW_DONE" not in log.read_text(errors="replace").split("### ")[-1]:
+        raise RuntimeError(f"metar_view failed rc={p.returncode}; see {log}")
+    man = C.read_json(V1ROOT / "cycles/metar/manifest.json")
+    C.ledger_add("note", stage="D5.3-metar-view", cycles=man["cycles_built_this_run"], problems=len(man["problems"]), signature=man["signature"][:16], isolated_root=str(V1ROOT))
     return man
 
 

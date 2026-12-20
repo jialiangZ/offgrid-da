@@ -4,14 +4,14 @@
  "transfer_limit_TiB": 4.0,
  "transfer_bytes_incl_retries": 41178532668,
  "transfer_retry_bytes": 0,
- "gpu_hours": 0.437,
+ "gpu_hours": 0.556,
  "gpu_limit_hours": 36.0,
- "hdd_on_disk_TiB": 0.0363,
- "hdd_peak_TiB": 0.0363,
+ "hdd_on_disk_TiB": 0.0373,
+ "hdd_peak_TiB": 0.0373,
  "hdd_peak_limit_TiB": 1.0,
  "nvme_temp_GiB": 0.0,
- "hdd_on_disk_bytes": 39966207323,
- "hdd_peak_bytes": 39966207323,
+ "hdd_on_disk_bytes": 40995606318,
+ "hdd_peak_bytes": 40995606318,
  "carried_over_e_v1": {
   "gpu_hours": 0.197,
   "transfer_bytes": 0,
@@ -25,13 +25,13 @@
    "gpu_seconds": 0.0
   },
   "note": {
-   "n": 29,
+   "n": 35,
    "bytes": 0,
    "wall_s": 0.0,
-   "gpu_seconds": 863.8
+   "gpu_seconds": 1009.3
   },
   "storage": {
-   "n": 5,
+   "n": 6,
    "bytes": 0,
    "wall_s": 0.0,
    "gpu_seconds": 0.0
@@ -41,19 +41,37 @@
    "bytes": 0,
    "wall_s": 0.0,
    "gpu_seconds": 1572.97
+  },
+  "inference": {
+   "n": 3,
+   "bytes": 0,
+   "wall_s": 417.40000000000003,
+   "gpu_seconds": 417.40000000000003
+  },
+  "replay": {
+   "n": 1,
+   "bytes": 0,
+   "wall_s": 10.35,
+   "gpu_seconds": 10.35
+  },
+  "publish": {
+   "n": 1,
+   "bytes": 1021037163,
+   "wall_s": 0.0,
+   "gpu_seconds": 0.0
   }
  },
- "n_events": 105,
- "at": "2026-12-21T03:26:22",
+ "n_events": 117,
+ "at": "2026-12-21T04:08:09",
  "last_event": {
-  "at": "2026-12-21T03:26:22",
+  "at": "2026-12-21T04:08:09",
   "event": "storage",
-  "git_head": "4797fd0e344e2e08f4f9e8d3a798934598399748",
-  "pid": 1780672,
-  "on_disk_bytes": 39912272088,
+  "git_head": "e4268df1758a8054794debf284c8d783b1bd070b",
+  "pid": 1864566,
+  "on_disk_bytes": 41011783716,
   "transfer_TiB": 0.0375,
-  "gpu_hours": 0.437,
-  "stage": "D5.1-download",
+  "gpu_hours": 0.556,
+  "stage": "D5.1-month",
   "month": "2008-01"
  }
 }

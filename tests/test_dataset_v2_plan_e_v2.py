@@ -408,3 +408,29 @@ def test_dangling_symlink_in_frames_tree_is_removed_not_fatal(run, monkeypatch):
         dst.unlink()
     alt = M.frame_file(frames[0]); os.symlink(alt, dst)                      # the repaired branch of download()
     assert dst.exists() and dst.resolve() == real.resolve()
+
+
+def test_process_reopens_an_invalid_published_month_and_subset_stamps_accept_both_forms(run, monkeypatch):
+    """A published month whose piece verification fails is re-opened (PUBLISHED removed) and rebuilt instead of being trusted."""
+    rel = {"signature": "test"}; monkeypatch.setattr(REL, "require_ready", lambda what="": rel); monkeypatch.setattr(C, "require_not_blocked", lambda: None)
+    ids = ["20080101T00Z", "20080101T06Z"]; md = M.month_dir(2008, 1); (md / "backgrounds").mkdir(parents=True); (md / "raw").mkdir()
+    (run / "frames/2008").mkdir(parents=True); (run / "frames/2008/done_2008-01.json").write_text("{}")
+    C.atomic_json(run / "calibration/thresholds_e2.json", CV.thresholds_from_rows([_rows() for _ in range(96)]))
+    a = np.zeros((82, 121, 240), np.float32)
+    samples = []
+    for sid in ids:
+        f = md / "backgrounds" / f"background_{sid.replace('Z', '')}.npz"
+        if sid != ids[1]:
+            np.savez_compressed(f, surface=a[:4, None], level=a[4:].reshape(6, 13, 121, 240), latitude=np.linspace(90, -90, 121), longitude=np.arange(240) * 1.5, pressure_hpa=np.array(C.PRESSURES))
+        samples.append({"sample_id": sid, "file": f.name, "sha256": "0" * 64, "valid_utc": "x"})
+    (md / "manifest.json").write_text(json.dumps({"status": "published", "samples": samples})); (md / "PUBLISHED").write_text("x")
+    monkeypatch.setattr(M, "wait_for_gpu", lambda preferred, timeout_s=0: {"index": 3, "uuid": "x"})
+    monkeypatch.setattr(M, "generate", lambda y, m, gpu, subset_stamps=None, role="nc_train": {"wall_s": 1.0, "cmd": "", "exit_code": 0})
+    assert M._iso_from_stamp("20080101T06".replace("T", "")) == "2008-01-01T06"                     # subset stamps: both forms accepted by generate()
+    monkeypatch.setattr(M.V, "verify_month_pieces", lambda md_, ids_, quarantine=None: {"ok": True, "sets": {"ok": True}, "n_pieces_ok": 2, "bad_pieces": [], "ledger": ""})
+    monkeypatch.setattr(M, "replay", lambda y, m, gpu, th: {"sample_id": ids[0], "status": "PASS", "raw_sha256": "r", "thresholds_sha256": "x", "decision": {"pass": True, "first_check_main_n": 0, "recheck_main_n": 0, "alarms_total": 0}, "recurrence": {"fixed_position": False}})
+    monkeypatch.setattr(M, "targets_present", lambda y, m, ids_: {"ok": True, "missing": []}); monkeypatch.setattr(M, "structural_pair_check", lambda y, m, v, role="nc_train": {"both_ok": True})
+    monkeypatch.setattr(M, "chain_signature", lambda: {"signature": "s"}); monkeypatch.setattr(M, "publish", lambda y, m, pl, ver, rep, tg, chain, th, st: ((md / "PUBLISHED").write_text("x"), {"samples": []})[1]); monkeypatch.setattr(M, "prune", lambda y, m, role="nc_train": {"freed_bytes": 0})
+    monkeypatch.setattr(C, "storage_checkpoint", lambda **k: None)
+    out = M.process(2008, 1, prune_frames=False)
+    assert out["status"] == "published" and (md / "PUBLISHED").exists() and any(e.get("stage") == "D5.1-month-reopened" for e in C.ledger_events())   # invalid published month → re-opened, rebuilt, re-published

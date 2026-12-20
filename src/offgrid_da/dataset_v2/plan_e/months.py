@@ -216,8 +216,8 @@ def generate(year: int, month: int, gpu: dict, subset_stamps: list[str] | None =
     else:
         in_dir = md / "rebuild_inputs" / str(year); in_dir.mkdir(parents=True, exist_ok=True)
         (md / "rebuild_inputs" / "constants_0p25.npy.zst").unlink(missing_ok=True); os.symlink(C.CONSTANTS, md / "rebuild_inputs" / "constants_0p25.npy.zst")
-        for s in subset_stamps:                                           # frames of the target cycles: t−12 h and t−6 h
-            t = pd.Timestamp(_iso_from_stamp(s))
+        for s in subset_stamps:                                           # frames of the target cycles: t−12 h and t−6 h (stamp form YYYYMMDDHH or YYYYMMDDTHH)
+            t = pd.Timestamp(_iso_from_stamp(s.replace("T", "")))
             for off in (12, 6):
                 fst = C.frame_stamp(t - pd.Timedelta(hours=off)); dst = in_dir / f"{fst}.npy.zst"; dst.unlink(missing_ok=True)
                 src = Path(frames_ledger().get(fst, {}).get("path") or frame_file(fst)); os.symlink(src, dst)
@@ -366,8 +366,11 @@ def process(year: int, month: int, gpu_index: int = 3, dry_run: bool = False, pr
         raise MonthError(f"{key}: frames not downloaded (no marker)")
     if (md / "PUBLISHED").exists() and C.read_json(md / "manifest.json").get("status") == "published":
         pv = V.verify_published(md, pl["sample_ids"])
-        state["published"] = pv; C.atomic_json(state_p, state)
-        return {"month": key, "status": "published", "verify": pv}
+        if pv["ok"]:
+            state["published"] = pv; C.atomic_json(state_p, state)
+            return {"month": key, "status": "published", "verify": pv}
+        (md / "PUBLISHED").unlink(); state["reopened"] = pv; C.atomic_json(state_p, state)      # invalid (missing / corrupt piece): re-open and rebuild, never trusted
+        C.ledger_add("note", stage="D5.1-month-reopened", month=key, bad=pv["bad"][:5], sets=pv["sets"])
     gpu = wait_for_gpu(gpu_index); t0 = time.time()
     gen = generate(year, month, gpu)
     ver = V.verify_month_pieces(md, pl["sample_ids"], quarantine=C.RUN_DIR / "quarantine")
