@@ -1,0 +1,159 @@
+{
+ "generated": "2026-12-21T05:10:41",
+ "git_head": "863c8f5d6c3813fd03f95f767b484b635e83c8a5",
+ "release_signature": "63f9941d43a98c2622399ffd88d8d3ad1cd78da5c0fa09626538535c6eac3bd6",
+ "thresholds_sha256": "1422a6bcad6552da859829be958322168d56eafa854c74d0ec626a258ed25a7e",
+ "month": "2008-01",
+ "n_cycles": 124,
+ "per_phase": {
+  "0": 31,
+  "6": 31,
+  "12": 31,
+  "18": 31
+ },
+ "strict_pairing_124": true,
+ "no_missing_duplicate_nonfinite": true,
+ "replay": {
+  "sample_id": "20080115T00Z",
+  "status": "PASS",
+  "first_main_n": 0,
+  "recheck_main_n": 0,
+  "alarms": 0,
+  "fixed_position": false
+ },
+ "targets": {
+  "n": 124,
+  "missing": [],
+  "ok": true
+ },
+ "structural_ok": true,
+ "interruption_resume": {
+  "n_pieces_at_kill": 123,
+  "events": 4,
+  "interrupted_at": [
+   "2026-12-21T03:42:17",
+   "2026-12-21T04:26:57"
+  ],
+  "pre_kill_pieces_unchanged_after_resume": true,
+  "n_checked": null,
+  "interrupted_truncated_pieces": "replaced during the resume's piece verification (R3)",
+  "source": "ledger/events.jsonl + logs/d50_interrupt_2008-01.log"
+ },
+ "corruption_drill": {
+  "detected": true,
+  "quarantined": "/home/user/hdd/jialiang/offgrid-da/data/dataset_v2_plan_e/20261221b/quarantine/2008-01/corruption_drill",
+  "rebuilt_sha256": "b58b71ef869a46660b39329154c186554ef546a1765f771019fc948843b50892",
+  "rebuilt_verified": true
+ },
+ "final_verify_ok": true,
+ "atomic_publish": true,
+ "download": {
+  "n_frames": 125,
+  "n_new": 124,
+  "n_linked_reused": 2,
+  "bytes_new": 25647157218,
+  "wall_s": 1076.8,
+  "MiB_per_s": 22.71,
+  "retries": 0
+ },
+ "generate": {
+  "wall_s": 13.7,
+  "gpu_seconds": 13.7,
+  "peak_vram_MiB": 50677,
+  "peak_rss_GiB": null
+ },
+ "staging_peak_GiB_month": 25.22,
+ "projections": {
+  "months_remaining": 119,
+  "frames_remaining": 14489,
+  "download_GiB_remaining": 2791.0,
+  "download_wall_h_at_measured_MiB_s": 35.0,
+  "gpu_h_remaining_at_measured_s_per_output": 0.44,
+  "era5_years_remaining": 9,
+  "era5_GiB_remaining": 125.1,
+  "hdd_persistent_final_TiB_estimate": 0.31,
+  "hdd_concurrent_peak_TiB_estimate": 0.099,
+  "budget_after_pilot": {
+   "transfer_TiB": 0.0608,
+   "transfer_GiB": 62.24,
+   "transfer_limit_TiB": 4.0,
+   "transfer_bytes_incl_retries": 66825689886,
+   "transfer_retry_bytes": 0,
+   "gpu_hours": 0.57,
+   "gpu_limit_hours": 36.0,
+   "hdd_on_disk_TiB": 0.0145,
+   "hdd_peak_TiB": 0.0379,
+   "hdd_peak_limit_TiB": 1.0,
+   "nvme_temp_GiB": 0.0,
+   "hdd_on_disk_bytes": 15981496805,
+   "hdd_peak_bytes": 41671490692,
+   "carried_over_e_v1": {
+    "gpu_hours": 0.197,
+    "transfer_bytes": 0,
+    "run": "/home/user/hdd/jialiang/offgrid-da/data/dataset_v2_plan_e/20261221"
+   },
+   "by_event": {
+    "download": {
+     "n": 8,
+     "bytes": 66825689886,
+     "wall_s": 2416.6,
+     "gpu_seconds": 0.0
+    },
+    "note": {
+     "n": 42,
+     "bytes": 0,
+     "wall_s": 0.0,
+     "gpu_seconds": 1009.8
+    },
+    "storage": {
+     "n": 11,
+     "bytes": 0,
+     "wall_s": 0.0,
+     "gpu_seconds": 0.0
+    },
+    "calibration": {
+     "n": 64,
+     "bytes": 0,
+     "wall_s": 0.0,
+     "gpu_seconds": 1572.97
+    },
+    "inference": {
+     "n": 10,
+     "bytes": 0,
+     "wall_s": 467.90000000000003,
+     "gpu_seconds": 467.90000000000003
+    },
+    "replay": {
+     "n": 1,
+     "bytes": 0,
+     "wall_s": 10.35,
+     "gpu_seconds": 10.35
+    },
+    "publish": {
+     "n": 4,
+     "bytes": 4084148841,
+     "wall_s": 0.0,
+     "gpu_seconds": 0.0
+    },
+    "prune": {
+     "n": 2,
+     "bytes": -51294314436,
+     "wall_s": 0.0,
+     "gpu_seconds": 0.0
+    }
+   },
+   "n_events": 142
+  },
+  "within_budget": true
+ },
+ "chain_signature": "9a95bcc21204304830a6bfb9f86c2484cc5333a41328933f409848ab9baae5ea",
+ "prune_after_drills": {
+  "month": "2008-01",
+  "freed_bytes": 25647157218,
+  "removed": 124,
+  "kept": [
+   "2008013112"
+  ]
+ },
+ "pass": true
+}
