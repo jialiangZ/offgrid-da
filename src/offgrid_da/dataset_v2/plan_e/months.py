@@ -28,6 +28,8 @@ import pandas as pd
 from . import common as C
 from . import era5, verify as V, compare as CMP, calibrate as CAL
 from .binding import Binding
+from . import release as REL
+from . import calibration_v2 as CV
 from ..pilot import VramSampler, _parse_time_v
 from ..pilot import structural_checks
 
@@ -244,32 +246,36 @@ def replay_cycle(year: int, month: int) -> tuple[str, pd.Timestamp]:
 
 
 def replay(year: int, month: int, gpu: dict, thresholds: dict) -> dict:
+    """E-v2 monthly replay: the generated raw file is the fixed reference; one independent replay (new process) is compared on all channels
+    and metrics; a main-criterion exceedance (strictly greater) triggers exactly one more replay; abs_max exceedances are alarms with
+    grid coordinates.  The reference is never regenerated to pass.  Attempt dirs are never overwritten."""
     md = month_dir(year, month); sid, v = replay_cycle(year, month)
-    raw_file = md / "raw" / f"state_{C.stamp_of(v)}.npz"
-    raw_sha = C.sha256_file(raw_file)
+    raw_file = md / "raw" / f"state_{C.stamp_of(v)}.npz"; raw_sha = C.sha256_file(raw_file)
     rp = md / "replay" / f"{sid}.json"
     if rp.exists():
         rec = C.read_json(rp)
-        if rec.get("raw_sha256") == raw_sha and rec.get("thresholds_sha256") == thresholds["sha256"] and rec.get("status") == "ok":
+        if rec.get("raw_sha256") == raw_sha and rec.get("thresholds_sha256") == thresholds["sha256"] and rec.get("status") in ("PASS", "PASS_AFTER_RECHECK"):
             return rec
-    out = md / "replay" / sid; out.mkdir(parents=True, exist_ok=True)
+    base = md / "replay" / sid; base.mkdir(parents=True, exist_ok=True)
     frames = [C.frame_stamp(v - pd.Timedelta(hours=12)), C.frame_stamp(v - pd.Timedelta(hours=6))]
     log = C.RUN_DIR / "logs" / f"replay_{C.month_key(year, month)}.log"
-    recA = CAL.run_forward(md / "inputs" / str(year), frames, out, 1, "P", gpu["uuid"], log)
-    exp = {"sample_id": sid, "valid_utc": v.strftime("%Y-%m-%dT%H:%M:%SZ"), "aifs_frames": frames, "checkpoint_sha256": C.CKPT_SHA, "weight_matrices": recA["weight_matrices"], "channel_order": C.CHANNELS_SHORT, "units": C.CHANNEL_UNITS, "shapes": [82, 121, 240]}
-    comp = CMP.compare_states(out / "P0.npz", raw_file, exp, recA); exc = CMP.exceedances(comp, thresholds)
-    C.ledger_add("replay", stage="D5.1-replay", month=C.month_key(year, month), sample_id=sid, gpu_seconds=recA["wall_s"], wall_s=recA["wall_s"], gpu_uuid=gpu["uuid"], cache="warm")
-    res = {"sample_id": sid, "valid_utc": exp["valid_utc"], "frames": frames, "frame_sha256": recA["frame_sha256"], "raw_sha256": raw_sha, "thresholds_sha256": thresholds["sha256"], "forward_record": recA,
-           "identity_all": comp["identity_all"], "identity_failures": {k: v for k, v in comp["identity"].items() if not v and k != "all"}, "exceedances": exc,
-           "key_channels": {ch: next({st: r[st] for st in C.STATS} for r in comp["per_channel"] if r["channel"] == ch) for ch in ("2t", "10u", "10v", "msl", "t_850", "u_500", "z_500", "q_850", "w_500")},
-           "by_unit_reporting_only": comp["by_unit_reporting_only"], "status": "ok" if comp["identity_all"] and not exc else "exceeded"}
-    if res["status"] == "exceeded":                                   # exactly one same-input re-check; record kept; thresholds untouched
-        recR = CAL.run_forward(md / "inputs" / str(year), frames, out, 1, "Q", gpu["uuid"], log)
-        comp2 = CMP.compare_states(out / "Q0.npz", raw_file, exp, recR); exc2 = CMP.exceedances(comp2, thresholds)
-        res["recheck"] = {"exceedances": exc2, "identity_all": comp2["identity_all"]}; res["status"] = "ok" if comp2["identity_all"] and not exc2 else "exceeded_after_recheck"
+    def one(label):
+        d = CV._attempt_dir(base, label); rec = CAL.run_forward(md / "inputs" / str(year), frames, d, 1, label, gpu["uuid"], log)
+        exp = {"sample_id": sid, "valid_utc": v.strftime("%Y-%m-%dT%H:%M:%SZ"), "aifs_frames": frames, "checkpoint_sha256": C.CKPT_SHA, "weight_matrices": rec["weight_matrices"], "channel_order": C.CHANNELS_SHORT, "units": C.CHANNEL_UNITS, "shapes": [82, 121, 240]}
+        comp = CMP.compare_states(d / f"{label}0.npz", raw_file, exp, rec); rows, meta = CV.field_rows(d / f"{label}0.npz", raw_file)
+        ident = comp["identity_all"] and all(meta.values()); ex = CV.exceedances(rows, thresholds)
+        C.ledger_add("replay", stage="D5.1-replay", month=C.month_key(year, month), sample_id=sid, label=label, gpu_seconds=rec["wall_s"], wall_s=rec["wall_s"], gpu_uuid=gpu["uuid"], cache="warm")
+        return {"label": label, "identity_ok": ident, "identity_failures": {k: v for k, v in comp["identity"].items() if not v and k != "all"}, "first": ex, "key_channels": {ch: next({st: r[st] for st in CV.METRICS} for r in rows if r["channel"] == ch) for ch in ("2t", "10u", "10v", "msl", "t_850", "u_500", "z_500", "q_850", "q_100", "w_500")}, "forward_record": {k: rec[k] for k in ("env", "frame_sha256", "forward_seconds", "weight_matrices")}}
+    P = one("P"); alarms = [dict(a, pair="P") for a in P["first"]["alarm"]]
+    R = None
+    if P["first"]["main"]:
+        R = one("Q"); alarms += [dict(a, pair="Q") for a in R["first"]["alarm"]]
+    rec_ = CV.recurrence_of(alarms)
+    dec = CV.decide_cycle(P["first"], ({"main": R["first"]["main"], "alarm": R["first"]["alarm"]} if R else None), P["identity_ok"] and (R is None or R["identity_ok"]), complete=True, alarms=alarms, recurrence=rec_)
+    res = {"sample_id": sid, "valid_utc": v.strftime("%Y-%m-%dT%H:%M:%SZ"), "frames": frames, "raw_sha256": raw_sha, "thresholds_sha256": thresholds["sha256"], "rule": thresholds["rule"], "first_replay": P, "second_replay": R, "alarms": alarms, "recurrence": rec_,
+           "status": dec["status"], "decision": dec, "note": "reference = the generated file (never regenerated); abs_max alarms never fail a month; fixed-position recurrence blocks"}
     C.atomic_json(rp, res)
     return res
-
 
 def targets_present(year: int, month: int, sample_ids: list[str]) -> dict:
     ti = era5.time_index(year); missing = []
@@ -343,11 +349,12 @@ def prune(year: int, month: int, role: str = "nc_train") -> dict:
 
 
 def process(year: int, month: int, gpu_index: int = 3, dry_run: bool = False) -> dict:
-    """Processor step for one month (resume-aware).  Returns the month summary; raises MonthError on a hard failure (month isolated)."""
+    """Processor step for one month (resume-aware, E-v2).  Requires READY_FOR_D5 (shared gate); E-v2 thresholds; replay v2."""
+    REL.require_ready("month processing"); C.require_not_blocked()
     md = month_dir(year, month); md.mkdir(parents=True, exist_ok=True)
     pl = plan(year, month); key = pl["key"]
     state_p = md / "state.json"; state = C.read_json(state_p) if state_p.exists() else {}
-    thresholds = C.read_json(C.RUN_DIR / "calibration/thresholds.json")
+    thresholds = C.read_json(C.RUN_DIR / "calibration/thresholds_e2.json"); CV.validate_thresholds(thresholds)
     marker = C.RUN_DIR / "frames" / str(year) / f"done_{key}.json"
     if not marker.exists():
         raise MonthError(f"{key}: frames not downloaded (no marker)")
@@ -355,8 +362,7 @@ def process(year: int, month: int, gpu_index: int = 3, dry_run: bool = False) ->
         pv = V.verify_published(md, pl["sample_ids"])
         state["published"] = pv; C.atomic_json(state_p, state)
         return {"month": key, "status": "published", "verify": pv}
-    gpu = wait_for_gpu(gpu_index)
-    t0 = time.time()
+    gpu = wait_for_gpu(gpu_index); t0 = time.time()
     gen = generate(year, month, gpu)
     ver = V.verify_month_pieces(md, pl["sample_ids"], quarantine=C.RUN_DIR / "quarantine")
     rebuilt = []
@@ -369,9 +375,9 @@ def process(year: int, month: int, gpu_index: int = 3, dry_run: bool = False) ->
         raise MonthError(f"{key}: piece verification failed after rebuild: {json.dumps(ver['sets'])[:300]} bad={ver['bad_pieces'][:3]}")
     chain = chain_signature()
     rep = replay(year, month, gpu, thresholds)
-    if rep["status"] != "ok":
-        state["replay_failed"] = rep; C.atomic_json(state_p, state)
-        raise MonthError(f"{key}: replay {rep['status']} ({len(rep['exceedances'])} exceedances) — month isolated, not published")
+    if not rep["decision"]["pass"]:
+        state["replay_failed"] = {k: v for k, v in rep.items() if k not in ("first_replay", "second_replay")}; C.atomic_json(state_p, state)
+        raise MonthError(f"{key}: replay {rep['status']} — month isolated, not published")
     tg = targets_present(year, month, pl["sample_ids"])
     if not tg["ok"]:
         raise MonthError(f"{key}: ERA5 targets missing for {len(tg['missing'])} cycles")
@@ -381,19 +387,30 @@ def process(year: int, month: int, gpu_index: int = 3, dry_run: bool = False) ->
     man = publish(year, month, pl, ver, rep, tg, chain, thresholds, st)
     pr = prune(year, month)
     summary = {"month": key, "status": "published", "n_cycles": pl["n_cycles"], "per_phase": pl["per_phase"], "generate": {k: v for k, v in gen.items() if k != "cmd"}, "verify": {"sets": ver["sets"], "n_pieces_ok": ver["n_pieces_ok"], "rebuilt": rebuilt},
-               "replay": {"sample_id": rep["sample_id"], "status": rep["status"], "identity_all": rep["identity_all"], "n_exceedances": len(rep["exceedances"])}, "targets": tg, "structural_ok": st["both_ok"],
-               "prune": pr, "wall_s": round(time.time() - t0, 1), "manifest_sha256": C.sha256_file(md / "manifest.json"), "chain_signature": chain["signature"]}
+               "replay": {"sample_id": rep["sample_id"], "status": rep["status"], "first_main_n": rep["decision"]["first_check_main_n"], "recheck_main_n": rep["decision"]["recheck_main_n"], "alarms": rep["decision"]["alarms_total"], "fixed_position": rep["recurrence"]["fixed_position"]},
+               "targets": tg, "structural_ok": st["both_ok"], "prune": pr, "wall_s": round(time.time() - t0, 1), "manifest_sha256": C.sha256_file(md / "manifest.json"), "chain_signature": chain["signature"]}
     C.atomic_json(md / "summary.json", summary); state.clear(); C.atomic_json(state_p, state)
     C.storage_checkpoint(stage="D5.1-month", month=key)
     return summary
 
-
 # ---------------------------------------------------------------------------------------------- loops (driver)
-def downloader_loop(months: list[tuple[int, int]], workers: int = DOWNLOAD_WORKERS, stop_file: Path | None = None) -> list[dict]:
+def downloader_loop(months: list[tuple[int, int]], workers: int = DOWNLOAD_WORKERS, stop_file: Path | None = None, prefetch_months: int = 1) -> list[dict]:
+    """Frames + ERA5 per month.  Download leads the processor by at most ``prefetch_months`` months (waits for the previous month's
+    PUBLISHED marker; a FAILED / BLOCKED month stops the downloader).  STOP pauses at the month boundary; BLOCKED files are never
+    bypassed."""
+    REL.require_ready("frame download")
     out = []
-    for (y, m) in months:
-        if stop_file and stop_file.exists():
-            out.append({"month": C.month_key(y, m), "status": "stopped"}); break
+    for i, (y, m) in enumerate(months):
+        C.wait_while_stopped(what=f"downloader before {C.month_key(y, m)}"); C.require_not_blocked()
+        if i > 0 and prefetch_months >= 0:
+            prev = month_dir(*months[i - 1]); t0 = time.time()
+            while not ((prev / "PUBLISHED").exists() and C.read_json(prev / "manifest.json").get("status") == "published"):
+                if (prev / "FAILED").exists() or C.blocked():
+                    out.append({"month": C.month_key(y, m), "status": "stopped_previous_month_failed"}); return out
+                C.wait_while_stopped(what=f"downloader waiting for {prev.name}")
+                if time.time() - t0 > 14 * 24 * 3600:
+                    out.append({"month": C.month_key(y, m), "status": "timeout_waiting_previous_month"}); return out
+                time.sleep(60)
         if m == 1:
             C.check_budget(planned_transfer_bytes=0)
             e = era5.ensure_year(y)
@@ -404,28 +421,34 @@ def downloader_loop(months: list[tuple[int, int]], workers: int = DOWNLOAD_WORKE
         C.storage_checkpoint(stage="D5.1-download", month=C.month_key(y, m))
     return out
 
-
-def processor_loop(months: list[tuple[int, int]], gpu_index: int = 3, stop_file: Path | None = None, wait_marker_s: int = 7 * 24 * 3600) -> list[dict]:
-    out = []
+def processor_loop(months: list[tuple[int, int]], gpu_index: int = 3, stop_file: Path | None = None, wait_marker_s: int = 14 * 24 * 3600, max_retries: int = 2) -> list[dict]:
+    """Month by month: wait for the download marker (STOP-aware), process (resume-aware), publish.  A failed month is retried at most
+    ``max_retries`` times after a cool-down; if it still fails the chain is BLOCKED (no infinite retry, no auto-revive) and the loop exits
+    with a non-zero status."""
+    REL.require_ready("month processing loop")
+    out = []; attempts: dict[str, int] = {}
     for (y, m) in months:
-        if stop_file and stop_file.exists():
-            out.append({"month": C.month_key(y, m), "status": "stopped"}); break
-        marker = C.RUN_DIR / "frames" / str(y) / f"done_{C.month_key(y, m)}.json"
-        t0 = time.time()
+        key = C.month_key(y, m); marker = C.RUN_DIR / "frames" / str(y) / f"done_{key}.json"; t0 = time.time()
         while not marker.exists():
+            C.wait_while_stopped(what=f"processor waiting for {key} marker")
+            if C.blocked():
+                out.append({"month": key, "status": "blocked"}); return out
             if time.time() - t0 > wait_marker_s:
-                out.append({"month": C.month_key(y, m), "status": "marker_timeout"}); return out
+                out.append({"month": key, "status": "marker_timeout"}); return out
             time.sleep(60)
-        try:
-            r = process(y, m, gpu_index)
-        except MonthError as e:
-            md = month_dir(y, m); (md / "FAILED").write_text(f"{C.timestamp()} {e}\n")
-            out.append({"month": C.month_key(y, m), "status": "failed", "error": str(e)[:500]})
-            C.ledger_add("note", stage="D5.1-month-failed", month=C.month_key(y, m), error=str(e)[:500])
-            continue
-        out.append(r)
+        C.wait_while_stopped(what=f"processor before {key}"); C.require_not_blocked()
+        while True:
+            try:
+                r = process(y, m, gpu_index); out.append(r); break
+            except MonthError as e:
+                md = month_dir(y, m); md.mkdir(parents=True, exist_ok=True); attempts[key] = attempts.get(key, 0) + 1
+                (md / "FAILED").write_text(f"{C.timestamp()} attempt {attempts[key]} {e}\n")
+                C.ledger_add("note", stage="D5.1-month-failed", month=key, attempt=attempts[key], error=str(e)[:500])
+                if attempts[key] > max_retries:
+                    out.append({"month": key, "status": "failed", "error": str(e)[:500]}); C.mark_blocked("BLOCKED_PROCESS", f"{key} failed {attempts[key]} times: {str(e)[:300]}"); return out
+                C.ledger_add("note", stage="D5.1-month-retry", month=key, attempt=attempts[key], cooldown_s=300); time.sleep(300)
+                (md / "FAILED").unlink(missing_ok=True)
     return out
-
 
 def all_months_status() -> dict:
     res = {}
@@ -450,23 +473,26 @@ def _sha_map(md: Path) -> dict:
 
 
 def d50_pilot(gpu_index: int = 3, kill_after: int = 40) -> dict:
-    """D5.0: 2008-01 — 124/124 strict pairing; simulated interruption (chain killed after ≥ ``kill_after`` outputs) → resume → SHAs of the
-    pre-interruption pieces unchanged; corrupted piece isolated and rebuilt; sampled replay under the locked thresholds; atomic publish;
-    download volume, staging peak, throughput and the projected cost of the remaining 119 months."""
+    """D5.0 (E-v2): 2008-01 only — 124/124 strict pairing; interruption drill (chain killed after ≥ ``kill_after`` pieces, SIGTERM to the
+    process group) → resume through the normal path → every pre-interruption piece byte-identical; corruption drill (one published piece
+    flipped → detected → quarantined → rebuilt → re-verified → re-published with a revision record); E-v2 replay with the generated file as
+    the fixed reference; atomic publish; download volume, staging peak, throughput and the projected cost of the remaining 119 months.
+    Writes ``d50/acceptance_v2.json`` bound to the release signature and the thresholds sha.  No download is started here."""
+    rel = REL.require_ready("D5.0 pilot"); C.require_not_blocked()
     year, month = 2008, 1; key = C.month_key(year, month); md = month_dir(year, month); md.mkdir(parents=True, exist_ok=True)
-    out_p = C.RUN_DIR / "d50/acceptance.json"
-    if out_p.exists() and C.read_json(out_p).get("pass"):
+    out_p = C.RUN_DIR / "d50/acceptance_v2.json"
+    if out_p.exists() and C.read_json(out_p).get("pass") and C.read_json(out_p).get("release_signature") == rel["signature"]:
         return C.read_json(out_p)
-    marker = C.RUN_DIR / "frames" / str(year) / f"done_{key}.json"
-    t0 = time.time()
+    marker = C.RUN_DIR / "frames" / str(year) / f"done_{key}.json"; t0 = time.time()
     while not marker.exists():
-        if time.time() - t0 > 12 * 3600:
-            raise MonthError("2008-01 frames not downloaded within 12 h")
+        C.wait_while_stopped(what="D5.0 waiting for the 2008-01 download marker")
+        if C.blocked():
+            raise MonthError("blocked while waiting for the 2008-01 frames")
+        if time.time() - t0 > 24 * 3600:
+            raise MonthError("2008-01 frames not downloaded within 24 h")
         time.sleep(60)
-    dl = C.read_json(marker); pl = plan(year, month); thresholds = C.read_json(C.RUN_DIR / "calibration/thresholds.json")
-    gpu = wait_for_gpu(gpu_index)
-    in_dir = stage(year, month); out_dir = md / "raw"; out_dir.mkdir(exist_ok=True)
-    # ---- drill 1: interruption — start the chain, kill it once enough pieces exist, resume through the normal processor path
+    dl = C.read_json(marker); pl = plan(year, month); thresholds = C.read_json(C.RUN_DIR / "calibration/thresholds_e2.json"); CV.validate_thresholds(thresholds)
+    gpu = wait_for_gpu(gpu_index); in_dir = stage(year, month); out_dir = md / "raw"; out_dir.mkdir(exist_ok=True)
     pre_kill = {}
     if not (md / "PUBLISHED").exists() and len(list(out_dir.glob("state_*.npz"))) < pl["n_cycles"]:
         cmd = [str(C.AIFS_VENV_PY), str(C.OLD_CHAIN), "--inputs", str(in_dir), "--out", str(out_dir), "--device", "cuda"]
@@ -479,38 +505,31 @@ def d50_pilot(gpu_index: int = 3, kill_after: int = 40) -> dict:
                 n = len(list(out_dir.glob("state_*.npz")))
                 if n >= kill_after:
                     break
-                if n == last:
-                    stall += 1
-                else:
-                    stall = 0
-                last = n
+                stall = stall + 1 if n == last else 0; last = n
                 if stall > 60:
                     break
                 time.sleep(5)
-            os.killpg(os.getpgid(pr.pid), 15)                                    # SIGTERM to the whole process group (simulated session loss)
+            os.killpg(os.getpgid(pr.pid), 15)
             try:
                 pr.wait(timeout=120)
             except subprocess.TimeoutExpired:
                 os.killpg(os.getpgid(pr.pid), 9); pr.wait()
             interrupted_at = C.timestamp(); n_at_kill = len(list(out_dir.glob("state_*.npz")))
-            # record every complete-looking piece right after the kill (an interrupted savez leaves a truncated file: no sha yet)
             for p in sorted(out_dir.glob("state_*.npz")):
                 try:
                     pre_kill[p.name] = C.sha256_file(p)
                 except OSError:
                     pre_kill[p.name] = None
-            C.ledger_add("note", stage="D5.0-interruption-drill", month=key, n_pieces_at_kill=n_at_kill, interrupted_at=interrupted_at, wall_s=round(time.time() - t1, 1), gpu_seconds=round(time.time() - t1, 1))
-    # ---- normal processing path (resume): generate skips existing, verify re-hashes and loads EVERY piece, quarantines + rebuilds bad ones
+            C.ledger_add("note", stage="D5.0-interruption-drill", month=key, n_pieces_at_kill=n_at_kill, interrupted_at=interrupted_at, gpu_seconds=round(time.time() - t1, 1))
+            C.ledger_add("inference", stage="D5.0-interruption-drill", month=key, kind="aifs_background_6h", gpu_seconds=round(time.time() - t1, 1), wall_s=round(time.time() - t1, 1), cache="hot")
     summary = process(year, month, gpu_index)
-    # ---- check: every piece that was complete before the kill is byte-identical after resume (R3: pieces without a ledger sha are re-verified)
     pub = {s["file"]: s["sha256"] for s in C.read_json(md / "manifest.json")["samples"]}
     unchanged = {k: (pub.get(k.replace("state_", "background_")) == v) for k, v in pre_kill.items() if v is not None}
     interrupted_pieces = [k for k, v in pre_kill.items() if v is None]
-    # ---- drill 2: corrupt one published piece → detected → isolated (quarantine) → rebuilt (single-cycle chain) → re-verified → re-published (revision recorded)
+    # corruption drill
     target_sid = pl["sample_ids"][pl["n_cycles"] // 2]; st = C.stamp_of(pd.Timestamp(target_sid.replace("T", " ").replace("Z", "")))
-    raw_f = md / "raw" / f"state_{st}.npz"; pub_f = md / "backgrounds" / f"background_{st}.npz"
-    sha_before = C.sha256_file(raw_f)
-    with open(pub_f, "r+b") as fh:                                               # hardlink → corrupts the inode behind both names
+    raw_f = md / "raw" / f"state_{st}.npz"; pub_f = md / "backgrounds" / f"background_{st}.npz"; sha_before = C.sha256_file(raw_f)
+    with open(pub_f, "r+b") as fh:
         fh.seek(-256, os.SEEK_END); b = fh.read(1); fh.seek(-256, os.SEEK_END); fh.write(bytes([b[0] ^ 0xFF]))
     det = V.verify_published(md, pl["sample_ids"]); detected = (not det["ok"]) and any(d["sample_id"] == target_sid for d in det["bad"])
     q = C.RUN_DIR / "quarantine" / key / "corruption_drill"; q.mkdir(parents=True, exist_ok=True)
@@ -518,31 +537,31 @@ def d50_pilot(gpu_index: int = 3, kill_after: int = 40) -> dict:
         if p.exists():
             shutil.move(str(p), str(q / p.name))
     led = C.read_json(md / "raw/sha.json"); led.pop(raw_f.name, None); C.atomic_json(md / "raw/sha.json", led)
-    generate(year, month, gpu, subset_stamps=[st])                               # single-cycle rebuild (frames t−12 h / t−6 h)
-    ver2 = V.verify_month_pieces(md, pl["sample_ids"], quarantine=C.RUN_DIR / "quarantine")
+    generate(year, month, gpu, subset_stamps=[st]); ver2 = V.verify_month_pieces(md, pl["sample_ids"], quarantine=C.RUN_DIR / "quarantine")
     rebuilt_sha = C.sha256_file(raw_f); os.link(raw_f, pub_f)
     man = C.read_json(md / "manifest.json")
-    for s in man["samples"]:
-        if s["sample_id"] == target_sid:
-            s["sha256"] = rebuilt_sha; s["bytes"] = pub_f.stat().st_size; s["revision"] = {"at": C.timestamp(), "reason": "D5.0 corruption drill: isolated and rebuilt", "sha256_before": sha_before}
+    for s_ in man["samples"]:
+        if s_["sample_id"] == target_sid:
+            s_["sha256"] = rebuilt_sha; s_["bytes"] = pub_f.stat().st_size; s_["revision"] = {"at": C.timestamp(), "reason": "D5.0 corruption drill: isolated and rebuilt", "sha256_before": sha_before}
     man.setdefault("revisions", []).append({"sample_id": target_sid, "at": C.timestamp(), "reason": "corruption drill", "sha256_before": sha_before, "sha256_after": rebuilt_sha})
     man["d50"] = {"interruption": {"n_pieces_at_kill": len(pre_kill), "pre_kill_pieces_unchanged_after_resume": all(unchanged.values()), "n_checked": len(unchanged), "interrupted_truncated_pieces": interrupted_pieces},
                   "corruption_drill": {"detected": detected, "quarantined": str(q), "rebuilt_sha256": rebuilt_sha, "rebuilt_verified": ver2["ok"]}}
     tmp = md / "manifest.json.tmp"; tmp.write_text(json.dumps(man, indent=1, default=C._json_default) + "\n"); os.replace(tmp, md / "manifest.json")
     final = V.verify_published(md, pl["sample_ids"])
-    # ---- projections for the remaining 119 months from this month's measurements
-    gen_s = summary["generate"]["wall_s"]; n_out = pl["n_cycles"]; dl_GiB = dl["bytes_new"] / 2 ** 30
+    gen_s = summary["generate"]["wall_s"]; n_out = pl["n_cycles"]
     frames_on_disk = sum(p.stat().st_size for p in (C.RUN_DIR / "frames" / str(year)).glob("*.npy.zst")); staging_peak_GiB = frames_on_disk / 2 ** 30 + sum(p.stat().st_size for p in (md / "raw").glob("*.npz")) / 2 ** 30
-    b = C.budget_snapshot()
-    proj = {"months_remaining": 119, "frames_per_month_mean": round(14614 / 120, 1), "download_GiB_remaining": round((14614 - pl["n_frames"]) * (dl["bytes_new"] / max(dl["n_new"], 1)) / 2 ** 30, 1),
-            "download_wall_h_at_measured_MiB_s": round((14614 - pl["n_frames"]) * (dl["bytes_new"] / max(dl["n_new"], 1)) / 2 ** 20 / max(dl["MiB_per_s"], 0.1) / 3600, 1),
-            "gpu_h_remaining_at_measured_s_per_output": round((14612 - n_out) * gen_s / n_out / 3600, 2), "era5_years_remaining": 9, "era5_GiB_remaining": round(9 * 13.9, 1),
-            "hdd_resident_final_TiB_estimate": round((14612 * 8.23 / 2 ** 20 + 10 * 13.9 / 2 ** 10 + 1.0) , 2), "budget_after_pilot": b}
-    acc = {"generated": C.timestamp(), "git_head": C.git_head(), "month": key, "n_cycles": n_out, "per_phase": pl["per_phase"], "strict_pairing_124": final["ok"] and n_out == 124 and all(v == 31 for v in pl["per_phase"].values()),
-           "no_missing_duplicate_nonfinite": final["sets"]["ok"] and not final["bad"], "replay": summary["replay"], "targets": summary["targets"], "structural_ok": summary["structural_ok"],
+    b = C.budget_snapshot(); per_frame = dl["bytes_new"] / max(dl["n_new"], 1)
+    proj = {"months_remaining": 119, "frames_remaining": 14614 - pl["n_frames"], "download_GiB_remaining": round((14614 - pl["n_frames"]) * per_frame / 2 ** 30, 1),
+            "download_wall_h_at_measured_MiB_s": round((14614 - pl["n_frames"]) * per_frame / 2 ** 20 / max(dl["MiB_per_s"], 0.1) / 3600, 1), "gpu_h_remaining_at_measured_s_per_output": round((14612 - n_out) * gen_s / n_out / 3600, 2),
+            "era5_years_remaining": 9, "era5_GiB_remaining": round(9 * 13.9, 1), "hdd_persistent_final_TiB_estimate": round((14612 + 1460) * 8.23 / 2 ** 20 + 10 * 13.9 / 1024 + 0.05, 2),
+            "hdd_concurrent_peak_TiB_estimate": round(staging_peak_GiB / 1024 * 2 + 0.05, 3), "budget_after_pilot": b, "within_budget": b["transfer_TiB"] + (14614 - pl["n_frames"]) * per_frame / 2 ** 40 + 0.13 + 0.32 < 4.0 and b["gpu_hours"] + (14612 - n_out) * gen_s / n_out / 3600 + 1.8 < 36}
+    rep = summary["replay"]
+    acc = {"generated": C.timestamp(), "git_head": C.git_head(), "release_signature": rel["signature"], "thresholds_sha256": thresholds["sha256"], "month": key, "n_cycles": n_out, "per_phase": pl["per_phase"],
+           "strict_pairing_124": final["ok"] and n_out == 124 and all(v == 31 for v in pl["per_phase"].values()), "no_missing_duplicate_nonfinite": final["sets"]["ok"] and not final["bad"], "replay": rep, "targets": summary["targets"], "structural_ok": summary["structural_ok"],
            "interruption_resume": man["d50"]["interruption"], "corruption_drill": man["d50"]["corruption_drill"], "final_verify_ok": final["ok"], "atomic_publish": (md / "PUBLISHED").exists(),
            "download": {k: v for k, v in dl.items() if k in ("n_frames", "n_new", "n_linked_reused", "bytes_new", "wall_s", "MiB_per_s", "retries")}, "generate": {k: v for k, v in summary["generate"].items() if k in ("wall_s", "gpu_seconds", "peak_vram_MiB", "peak_rss_GiB")},
-           "staging_peak_GiB_month": round(staging_peak_GiB, 2), "projections": proj, "chain_signature": summary["chain_signature"], "thresholds_sha256": thresholds["sha256"]}
-    acc["pass"] = bool(acc["strict_pairing_124"] and acc["no_missing_duplicate_nonfinite"] and acc["replay"]["status"] == "ok" and acc["interruption_resume"]["pre_kill_pieces_unchanged_after_resume"] and acc["corruption_drill"]["detected"] and acc["corruption_drill"]["rebuilt_verified"] and final["ok"])
-    C.atomic_json(out_p, acc); C.ledger_add("note", stage="D5.0-acceptance", month=key, **{"pass": acc["pass"]})
+           "staging_peak_GiB_month": round(staging_peak_GiB, 2), "projections": proj, "chain_signature": summary["chain_signature"]}
+    acc["pass"] = bool(acc["strict_pairing_124"] and acc["no_missing_duplicate_nonfinite"] and rep["status"] in ("PASS", "PASS_AFTER_RECHECK") and acc["interruption_resume"]["pre_kill_pieces_unchanged_after_resume"]
+                       and acc["corruption_drill"]["detected"] and acc["corruption_drill"]["rebuilt_verified"] and final["ok"] and proj["within_budget"])
+    C.atomic_json(out_p, acc); C.ledger_add("note", stage="D5.0-acceptance-v2", month=key, **{"pass": acc["pass"]})
     return acc

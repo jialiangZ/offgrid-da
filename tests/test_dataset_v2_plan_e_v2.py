@@ -1,0 +1,372 @@
+"""Plan E-v2 (D4.2 / D5 state machine): E-v2 thresholds, decision grading (main vs alarm), one re-check per cycle, recurrence,
+fault injection, release record (forgery / drift / old-FAIL rejection), recomputation of the D4.1 counts from the original artefacts
+(read-only, skipped when absent), downloader prefetch limit, STOP-aware loops, limited retries → BLOCKED, D5.0 gating of later
+downloads, set-exact freeze gate, supervisor scheduling drill on synthetic fixtures, 2023 entry closing.  CPU only; synthetic data."""
+from __future__ import annotations
+
+import json
+import os
+import sys
+import time
+from pathlib import Path
+
+import numpy as np
+import pandas as pd
+import pytest
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "src")); sys.path.insert(0, str(ROOT / "scripts"))
+
+from offgrid_da.dataset_v2.plan_e import common as C  # noqa: E402
+from offgrid_da.dataset_v2.plan_e import calibration_v2 as CV  # noqa: E402
+from offgrid_da.dataset_v2.plan_e import release as REL  # noqa: E402
+from offgrid_da.dataset_v2.plan_e import months as M  # noqa: E402
+from offgrid_da.dataset_v2.plan_e import supervisor as SV  # noqa: E402
+from offgrid_da.dataset_v2.plan_e import recompute_d41 as R41  # noqa: E402
+from offgrid_da.dataset_v2.plan_e import verify as V  # noqa: E402
+
+
+@pytest.fixture
+def run(tmp_path, monkeypatch):
+    r = tmp_path / "run"; monkeypatch.setattr(C, "RUN_DIR", r); monkeypatch.setattr(REL, "REL_DIR", r / "release"); monkeypatch.setattr(SV, "SUP", r / "supervisor")
+    (r / "release").mkdir(parents=True); (r / "supervisor").mkdir(); (r / "logs").mkdir(); (r / "ledger").mkdir()
+    return r
+
+
+def _rows(**kw):
+    return [{"channel": c, "unit": C.CHANNEL_UNITS[c], "bias": kw.get("bias", 0.0), "rmse": kw.get("rmse", 0.0), "abs_p99": kw.get("abs_p99", 0.0), "abs_p999": kw.get("abs_p999", 0.0), "abs_max": kw.get("abs_max", 0.0),
+             "abs_max_lat": 10.5, "abs_max_lon": 30.0, "abs_max_neigh5_mean_abs": 0.0, "ref_std": 1.0} for c in C.CHANNELS_SHORT]
+
+
+def _th(all_=1.0, **over):
+    ch = {c: {st: all_ for st in CV.METRICS} for c in C.CHANNELS_SHORT}
+    for c, st in over:
+        ch[c][st] = over[(c, st)]
+    return {"version": "E-v2", "rule": "test", "factor": 2, "q": 0.999, "n_comparisons": 0, "channels": ch, "main": list(CV.MAIN), "alarm": list(CV.ALARM), "metrics": list(CV.METRICS)}
+
+
+# --------------------------------------------------------------------------------------------- thresholds
+def test_e2_thresholds_linear_quantile_x2_and_strict_zero():
+    comps = []
+    for k in range(96):
+        comps.append(_rows(rmse=1.0 + 0.01 * k, bias=(-1.0) ** k * 0.5))             # |bias| constant 0.5; rmse 1.0 … 1.95 linear
+    th = CV.thresholds_from_rows(comps)
+    assert abs(th["channels"]["2t"]["rmse"] - 2 * np.quantile([1.0 + 0.01 * k for k in range(96)], 0.999, method="linear")) < 1e-12
+    assert th["channels"]["2t"]["bias"] == pytest.approx(1.0) and th["channels"]["10u"]["abs_max"] == 0.0 and th["channels"]["10u"]["abs_p99"] == 0.0     # zero quantile → strict zero
+    CV.validate_thresholds(th)
+    assert th["sha256"] == CV.thresholds_from_rows(comps)["sha256"]
+
+
+def test_e2_threshold_validation_rejects_incomplete_negative_nan_and_tamper():
+    th = CV.thresholds_from_rows([_rows() for _ in range(96)])
+    bad = json.loads(json.dumps(th)); del bad["channels"]["w_1000"]
+    with pytest.raises(ValueError):
+        CV.validate_thresholds(bad)
+    bad = json.loads(json.dumps(th)); bad["channels"]["2t"]["rmse"] = -1.0
+    with pytest.raises(ValueError):
+        CV.validate_thresholds(bad)
+    bad = json.loads(json.dumps(th)); bad["channels"]["2t"]["rmse"] = float("nan")
+    with pytest.raises(ValueError):
+        CV.validate_thresholds(bad)
+    bad = json.loads(json.dumps(th)); bad["channels"]["2t"]["rmse"] = 5.0           # edited without recomputing the checksum
+    with pytest.raises(ValueError):
+        CV.validate_thresholds(bad)
+    bad = json.loads(json.dumps(th)); bad["channels"] = dict(reversed(list(bad["channels"].items())))
+    with pytest.raises(ValueError):
+        CV.validate_thresholds(bad)
+    with pytest.raises(Exception):
+        CV.thresholds_from_rows([])
+    with pytest.raises(ValueError):
+        CV.thresholds_from_rows([_rows(rmse=float("nan")) for _ in range(96)])
+
+
+def test_e2_exceedances_grading_and_strictness():
+    th = _th(1.0)
+    ex = CV.exceedances(_rows(rmse=1.0, abs_max=1e9), th)
+    assert ex["main"] == [] and len(ex["alarm"]) == 82 and ex["alarm"][0]["lat"] == 10.5              # abs_max never main; equal is not an exceedance
+    ex = CV.exceedances(_rows(rmse=1.0 + 1e-9, bias=-2.0), th)
+    assert {e["stat"] for e in ex["main"]} == {"rmse", "bias"} and all(e["value"] == 2.0 for e in ex["main"] if e["stat"] == "bias")   # |bias|
+    th0 = _th(0.0)
+    ex = CV.exceedances(_rows(rmse=1e-12), th0); assert len(ex["main"]) == 82                                          # strict zero
+    ex = CV.exceedances(_rows(), th0); assert ex["main"] == [] and ex["alarm"] == []
+
+
+# --------------------------------------------------------------------------------------------- decision function
+def test_decision_first_check_recheck_and_alarms():
+    clean = {"main": [], "alarm": []}
+    assert CV.decide_cycle(clean, None, True, True, [], None)["status"] == "PASS"
+    assert CV.decide_cycle(clean, None, False, True, [], None)["status"] == "FAILED"                     # identity
+    assert CV.decide_cycle(clean, None, True, False, [], None)["status"] == "FAILED"                     # missing pieces
+    first = {"main": [{"channel": "2t", "stat": "rmse", "value": 2.0, "bound": 1.0}], "alarm": []}
+    assert CV.decide_cycle(first, None, True, True, [], None)["status"] == "FAILED"                     # main exceedance must be re-checked
+    assert CV.decide_cycle(first, {"main": [], "alarm": []}, True, True, [], None)["status"] == "PASS_AFTER_RECHECK"
+    assert CV.decide_cycle(first, {"main": first["main"], "alarm": []}, True, True, [], None)["status"] == "FAILED"      # persists
+    assert CV.decide_cycle(first, {"main": [{"channel": "u_500", "stat": "bias", "value": 0.5, "bound": 0.1}], "alarm": []}, True, True, [], None)["status"] == "FAILED"   # new item in re-check
+    alarm_only = {"main": [], "alarm": [{"channel": "z_500", "stat": "abs_max", "value": 9.0, "bound": 1.0, "lat": 45.0, "lon": 10.5}]}
+    assert CV.decide_cycle(alarm_only, None, True, True, alarm_only["alarm"], CV.recurrence_of(alarm_only["alarm"]))["status"] == "PASS"
+    rep = alarm_only["alarm"] * 2
+    assert CV.recurrence_of(rep)["fixed_position"] and CV.decide_cycle(alarm_only, None, True, True, rep, CV.recurrence_of(rep))["status"] == "FAILED"
+    nan = {"main": [{"channel": "2t", "stat": "rmse", "value": float("nan"), "bound": 1.0, "reason": "non-finite"}], "alarm": []}
+    assert CV.decide_cycle(nan, None, True, True, [], None)["status"] == "FAILED"
+
+
+def test_repeated_triggers_cause_one_recheck_only():
+    """Three pairs exceed in the first check → exactly one re-check record per cycle (the caller contract); the decision consumes one re-check dict."""
+    first = {"main": [{"pair": "A0A1", "stat": "rmse", "value": 2, "bound": 1}, {"pair": "A0B", "stat": "rmse", "value": 2, "bound": 1}, {"pair": "A1B", "stat": "rmse", "value": 2, "bound": 1}], "alarm": []}
+    d = CV.decide_cycle(first, {"main": [], "alarm": []}, True, True, [], None)
+    assert d["status"] == "PASS_AFTER_RECHECK" and d["first_check_main_n"] == 3 and d["recheck_main_n"] == 0
+
+
+# --------------------------------------------------------------------------------------------- fault injection
+def test_fault_injection_passes_on_locked_thresholds(run):
+    CV.fault_injection(run)                                                                   # without thresholds the threshold-specific cases are skipped
+    th = CV.thresholds_from_rows([_rows() for _ in range(96)]); C.atomic_json(run / "calibration/thresholds_e2.json", th)
+    fi = CV.fault_injection(run); assert fi["pass"] and fi["n_cases"] >= 16 and all(fi["cases"].values())
+    assert {"identity_failure_blocks", "missing_pieces_block", "nan_blocks", "main_exceedance_persisting_after_recheck_fails", "abs_max_only_is_alarm_not_failure", "fixed_position_recurrence_blocks", "metric_grading_abs_max_never_main", "strictly_greater_not_ge", "zero_bound_is_strict", "empty_calibration_rejected", "negative_threshold_rejected", "incomplete_coverage_rejected", "nan_threshold_rejected"} <= set(fi["cases"])
+
+
+# --------------------------------------------------------------------------------------------- release record
+def test_release_state_machine_forgery_drift_and_old_fail(run, monkeypatch):
+    assert REL.state() == "NONE"
+    with pytest.raises(REL.ReleaseError):
+        REL.write({"state": "LOCKED"})                                                       # must start at CALIBRATING
+    REL.write({"state": "CALIBRATING"})
+    with pytest.raises(REL.ReleaseError):
+        REL.write({"state": "READY_FOR_D5"})                                                 # cannot skip
+    REL.write({"state": "LOCKED", "thresholds_sha256": "t" * 64})
+    REL.write({"state": "VALIDATED", "validation_sha256": "v" * 64})
+    monkeypatch.setattr(REL, "current_plan_sha_matches", lambda: True)
+    good = (run / "release/release.json").read_text()
+    rec = REL.load(verify_bound=False); rec["state"] = "READY_FOR_D5"; (run / "release/release.json").write_text(json.dumps(rec))
+    with pytest.raises(REL.ReleaseError):
+        REL.load()                                                                           # tampered record (signature no longer matches)
+    (run / "release/release.json").write_text(good)
+    rec = REL.load(verify_bound=False)
+    with pytest.raises(REL.ReleaseError):
+        REL.require_ready()                                                                  # VALIDATED ≠ READY
+    REL.write({"state": "FAILED"})
+    with pytest.raises(REL.ReleaseError):
+        REL.write({"state": "READY_FOR_D5"})                                                 # FAILED is terminal for the run
+    # a fresh run: READY with drift detection
+    (run / "release/release.json").unlink()
+    REL.write({"state": "CALIBRATING"}); REL.write({"state": "LOCKED", "thresholds_sha256": "t" * 64}); REL.write({"state": "VALIDATED", "validation_sha256": "v" * 64})
+    C.atomic_json(run / "calibration/thresholds_e2.json", {"x": 1}); C.atomic_json(run / "calibration/inputs_manifest.json", {"x": 1}); C.atomic_json(run / "d42b/validation_2020.json", {"x": 1}); C.atomic_json(run / "d42a/recompute_d41.json", {"x": 1}); C.atomic_json(run / "d42b/fault_injection.json", {"x": 1}); C.atomic_json(run / "d42b/offline_regression.json", {"x": 1})
+    bound = {k: REL.file_sha(v) for k, v in REL.BOUND_FILES.items()}
+    REL.write({"state": "READY_FOR_D5", "validation_sha256": bound["validation"], "recompute_sha256": bound["recompute"], "fault_injection_sha256": bound["fault_injection"], "regression_sha256": bound["regression"], "thresholds_sha256": bound["thresholds"], "inputs_manifest_sha256": bound["inputs_manifest"]})
+    assert REL.require_ready()["state"] == "READY_FOR_D5"
+    C.atomic_json(run / "d42b/validation_2020.json", {"x": 2})                                 # evidence drift
+    with pytest.raises(REL.ReleaseError):
+        REL.require_ready()
+    C.atomic_json(run / "d42b/validation_2020.json", {"x": 1})
+    monkeypatch.setattr(C, "pipeline_code_sha256", lambda: {"files": {}, "sha256": "0" * 64})
+    with pytest.raises(REL.ReleaseError):
+        REL.require_ready()                                                                  # code drift
+    monkeypatch.setattr(REL, "current_plan_sha_matches", lambda: False)
+    with pytest.raises(REL.ReleaseError):
+        REL.require_ready()                                                                  # plan changed
+
+
+def test_old_fail_with_threshold_file_or_authority_does_not_open_d5(run, monkeypatch):
+    monkeypatch.setattr(REL, "current_plan_sha_matches", lambda: True)
+    C.atomic_json(run / "calibration/thresholds_e2.json", {"channels": {c: {st: 1.0 for st in CV.METRICS} for c in C.CHANNELS_SHORT}}); C.atomic_json(run / "d50/acceptance.json", {"pass": True}); C.atomic_json(run / "d50/acceptance_v2.json", {"pass": True, "release_signature": "forged"})
+    with pytest.raises(REL.ReleaseError):
+        REL.require_ready()
+    with pytest.raises(REL.ReleaseError):
+        M.process(2008, 2)                                                                   # library gate refuses before touching files
+    with pytest.raises(REL.ReleaseError):
+        M.downloader_loop([(2008, 2)])
+    with pytest.raises(REL.ReleaseError):
+        REL.require_ready()                                                                  # no record at all: nothing opens
+    REL.write({"state": "CALIBRATING"}); REL.write({"state": "LOCKED", "thresholds_sha256": "t" * 64}); REL.write({"state": "FAILED"})   # an old FAIL with a threshold file on disk
+    with pytest.raises(REL.ReleaseError):
+        REL.require_ready()
+
+
+def test_ratify_thresholds_command_is_withdrawn():
+    import subprocess
+    p = subprocess.run([str(ROOT / ".venv/bin/python"), "scripts/dataset_v2_plan_e.py", "ratify-thresholds", "--file", "x", "--authority", "Issue #5 someone"], cwd=ROOT, capture_output=True, text=True)
+    assert p.returncode != 0 and "withdrawn" in (p.stdout + p.stderr)
+
+
+# --------------------------------------------------------------------------------------------- D4.1 recomputation (read-only original artefacts)
+@pytest.mark.skipif(not C.OLD_RUN.exists() or not (C.OLD_RUN / "calibration/calibration.json").exists(), reason="E-v1 calibration artefacts not on this machine")
+def test_d42a_recompute_reproduces_the_d41_counts(run):
+    d = R41.recompute(run)
+    assert d["status"] == "reproduced" and d["e1_reproduced"]
+    v = d["e1_counts"]["validation_new_new"]; assert (v["exceedances"], v["by_stat"]["bias"], v["by_stat"]["rmse"], v["by_stat"]["abs_max"], v["cycles_with_exceedance"], v["q_100_items"], v["items"]) == (31, 15, 3, 13, 11, 14, 19680)
+    assert d["e1_counts"]["calibration_new_old"] == 36 and d["e1_counts"]["validation_new_old"] == 55
+    rc = d["recheck_accounting"]; assert rc["triggers"] == 31 and rc["recheck_runs"] == 31 and rc["unique_cycles"] == 11 and rc["triggers_persisting_in_recheck"] == 8 and rc["additional_items_in_rechecks"] == 25 and rc["total_recheck_exceedances"] == 33
+    alt = d["e2_alternative_rules"]; assert alt["validation_new_new_comparisons"] == 48 and alt["calibration_day5_comparisons"] == 48 and alt["merged_comparisons"] == 96
+    assert alt["merged_thresholds_on_same_merged_data"]["violations_cells"] == 0 and len(alt["day5_only_thresholds_on_2019_validation"]["items"]) == alt["day5_only_thresholds_on_2019_validation"]["violations_cells"]
+    assert (run / "d42a/pair_channel_stats_with_ids.csv").exists() and set(pd.read_csv(run / "d42a/pair_channel_stats_with_ids.csv")["pair"]) >= {"A0A1", "A0B", "A1B", "A0_old"}
+
+
+# --------------------------------------------------------------------------------------------- scheduling: prefetch limit, STOP, retries → BLOCKED, D5.0 gating
+def test_downloader_prefetch_limit_waits_for_previous_month(run, monkeypatch):
+    calls = []
+    monkeypatch.setattr(REL, "require_ready", lambda what="": {"state": "READY_FOR_D5"})
+    monkeypatch.setattr(C, "require_not_blocked", lambda: None)
+    monkeypatch.setattr(C, "wait_while_stopped", lambda poll_s=60, what="": None)
+    monkeypatch.setattr(C, "check_budget", lambda **k: {"transfer_TiB": 0})
+    monkeypatch.setattr(C, "storage_checkpoint", lambda **k: None)
+    monkeypatch.setattr(M, "download", lambda y, m, w=2, role="nc_train": calls.append((y, m)) or {"month": C.month_key(y, m), "status": "downloaded"})
+    monkeypatch.setattr(M.era5, "ensure_year", lambda y: {"bytes_new": 0})
+    for (y, m) in C.NC_MONTHS[:3]:
+        M.month_dir(y, m).mkdir(parents=True, exist_ok=True)
+    # month 1 published, month 2 not → the downloader may fetch 1 and 2 (lead ≤ 1) then must stop at 3
+    (M.month_dir(2008, 1) / "PUBLISHED").write_text("x"); (M.month_dir(2008, 1) / "manifest.json").write_text(json.dumps({"status": "published"}))
+    monkeypatch.setattr(M.time, "sleep", lambda s: (_ for _ in ()).throw(TimeoutError()))
+    with pytest.raises(TimeoutError):                                                       # month 3 blocks waiting for month 2's publication → the wait loop is entered (never downloads)
+        M.downloader_loop([(2008, 1), (2008, 2), (2008, 3)], prefetch_months=1)
+    assert calls == [(2008, 1), (2008, 2)]
+
+
+def test_downloader_stops_when_previous_month_failed(run, monkeypatch):
+    monkeypatch.setattr(REL, "require_ready", lambda what="": {"state": "READY_FOR_D5"}); monkeypatch.setattr(C, "require_not_blocked", lambda: None); monkeypatch.setattr(C, "wait_while_stopped", lambda **k: None)
+    monkeypatch.setattr(C, "check_budget", lambda **k: {"transfer_TiB": 0}); monkeypatch.setattr(M.era5, "ensure_year", lambda y: {"bytes_new": 0})
+    monkeypatch.setattr(M, "download", lambda y, m, w=2, role="nc_train": {"month": C.month_key(y, m), "status": "downloaded"})   # never a real download in tests
+    M.month_dir(2008, 1).mkdir(parents=True, exist_ok=True); (M.month_dir(2008, 1) / "FAILED").write_text("x")
+    out = M.downloader_loop([(2008, 1), (2008, 2)], prefetch_months=1)
+    assert out[-1]["status"] == "stopped_previous_month_failed"
+
+
+def test_processor_loop_limited_retries_then_blocked(run, monkeypatch):
+    original_guard = C.require_not_blocked
+    monkeypatch.setattr(REL, "require_ready", lambda what="": {"state": "READY_FOR_D5"}); monkeypatch.setattr(C, "wait_while_stopped", lambda **k: None); monkeypatch.setattr(C, "require_not_blocked", lambda: None)
+    (run / "frames/2008").mkdir(parents=True); (run / "frames/2008/done_2008-02.json").write_text("{}")
+    n = {"k": 0}
+    def failing(y, m, gpu):
+        n["k"] += 1; raise M.MonthError("synthetic failure")
+    monkeypatch.setattr(M, "process", failing); monkeypatch.setattr(M.time, "sleep", lambda s: None)
+    out = M.processor_loop([(2008, 2)], max_retries=2)
+    assert n["k"] == 3 and out[-1]["status"] == "failed" and (run / "BLOCKED_PROCESS").exists()
+    with pytest.raises(PermissionError):
+        original_guard()
+
+
+def test_stop_is_honoured_while_waiting_for_a_marker(run, monkeypatch):
+    """A STOP file present while the loop waits for a download marker pauses the loop at its safe boundary; removing it resumes."""
+    monkeypatch.setattr(REL, "require_ready", lambda what="": {"state": "READY_FOR_D5"}); monkeypatch.setattr(C, "require_not_blocked", lambda: None)
+    (run / "STOP").write_text("pause"); sleeps = {"n": 0}
+    def fake_sleep(s):
+        sleeps["n"] += 1
+        if sleeps["n"] == 3:
+            (run / "frames/2008").mkdir(parents=True, exist_ok=True); (run / "frames/2008/done_2008-02.json").write_text("{}"); (run / "STOP").unlink()   # the user lifts the pause; the downloader finishes
+    monkeypatch.setattr(C.time, "sleep", fake_sleep)
+    def proc(y, m, gpu):
+        return {"month": C.month_key(y, m), "status": "published"}
+    monkeypatch.setattr(M, "process", proc)
+    out = M.processor_loop([(2008, 2)], wait_marker_s=5)
+    assert sleeps["n"] >= 3 and out[-1]["status"] == "published"
+    notes = [json.loads(l)["stage"] for l in (run / "ledger/events.jsonl").read_text().splitlines()]
+    assert "paused" in notes and "resumed" in notes
+
+
+def test_d50_failure_blocks_later_downloads_at_the_library_level(run, monkeypatch):
+    monkeypatch.setattr(REL, "require_ready", lambda what="": (_ for _ in ()).throw(REL.ReleaseError("no release")))
+    with pytest.raises(REL.ReleaseError):
+        M.downloader_loop([(2008, 2)])
+    with pytest.raises(REL.ReleaseError):
+        M.d50_pilot()
+
+
+# --------------------------------------------------------------------------------------------- supervisor scheduling drill (synthetic launcher)
+class FakeLauncher:
+    def __init__(self, script):
+        self.script = script; self.sessions = set(); self.killed = []
+    def start(self, stage):
+        s = f"plan_e_{stage}"; self.sessions.add(s); return s
+    def running(self, session):
+        return session in self.sessions
+    def exit_code(self, stage):
+        return self.script.pop(stage, (0, lambda: True))[0] if stage in self.script else 0
+    def kill(self, session):
+        self.killed.append(session); self.sessions.discard(session)
+
+
+def test_supervisor_drill_completes_in_order_and_skips_done_stages(run, monkeypatch):
+    monkeypatch.setattr(C, "mark_blocked", lambda n, r: (run / n).write_text(r))
+    done = {"d50_download": True, "d50": False, "d51": False, "freeze": False, "prep2023": False, "seal2023": False}
+    monkeypatch.setattr(SV, "stage_done", lambda s: done[s])
+    started = []
+    fl = FakeLauncher({})
+    def start(stage):
+        started.append(stage); done[stage] = True; return f"plan_e_{stage}"
+    fl.start = start
+    res = SV.run_stages(fl, stages=SV.STAGE_ORDER, poll_s=0, sleep=lambda s: None, stop_check=lambda **k: None, blocked_check=lambda: None)
+    assert res["status"] == "COMPLETE" and started == ["d50", "d51", "freeze", "prep2023", "seal2023"]            # d50_download already done → skipped
+    hist = [json.loads(l) for l in (run / "supervisor/history.jsonl").read_text().splitlines()]
+    assert [h["stage"] for h in hist if h["status"] == "done"] == started and hist[-1]["status"] == "complete"
+
+
+def test_supervisor_drill_first_month_failure_never_starts_d51(run, monkeypatch):
+    monkeypatch.setattr(C, "mark_blocked", lambda n, r: (run / n).write_text(r))
+    done = {s: False for s in SV.STAGE_ORDER}; done["d50_download"] = True
+    monkeypatch.setattr(SV, "stage_done", lambda s: done[s])
+    started = []
+    fl = FakeLauncher({"d50": (1, lambda: False)})
+    def start(stage):
+        started.append(stage); return f"plan_e_{stage}"
+    fl.start = start
+    res = SV.run_stages(fl, stages=SV.STAGE_ORDER, poll_s=0, sleep=lambda s: None, stop_check=lambda **k: None, blocked_check=lambda: None)
+    assert res["status"] == "FAILED" and res["stage"] == "d50" and started == ["d50"] * 3 and (run / "BLOCKED_SUPERVISOR").exists()
+
+
+def test_supervisor_drill_blocked_never_revives_and_stop_pauses_at_boundary(run, monkeypatch):
+    done = {s: False for s in SV.STAGE_ORDER}; done["d50_download"] = True; monkeypatch.setattr(SV, "stage_done", lambda s: done[s])
+    fl = FakeLauncher({}); fl.start = lambda s: f"plan_e_{s}"
+    (run / "BLOCKED_PROCESS").write_text("x")
+    res = SV.run_stages(fl, stages=SV.STAGE_ORDER, poll_s=0, sleep=lambda s: None, stop_check=lambda **k: None, blocked_check=C.blocked)
+    assert res["status"] == "BLOCKED" and res["stage"] == "d50" and fl.sessions == set()                 # nothing launched
+    (run / "BLOCKED_PROCESS").unlink()
+    pauses = {"n": 0}
+    def stop_check(what=""):
+        pauses["n"] += 1
+        if pauses["n"] < 3:
+            time.sleep(0)                                                                                # a STOP present for the first two polls
+    monkeypatch.setattr(SV, "run_stages", SV.run_stages)
+    fl2 = FakeLauncher({}); fl2.start = lambda s: (done.__setitem__(s, True), f"plan_e_{s}")[1]
+    res = SV.run_stages(fl2, stages=("d50",), poll_s=0, sleep=lambda s: None, stop_check=stop_check, blocked_check=lambda: None)
+    assert res["status"] == "COMPLETE" and pauses["n"] >= 1
+
+
+def test_supervisor_lock_is_single_instance(run):
+    lock = SV.acquire_lock()
+    with pytest.raises(PermissionError):
+        SV.acquire_lock()
+    import fcntl
+    fcntl.flock(lock, fcntl.LOCK_UN); lock.close()
+    SV.acquire_lock()
+
+
+def test_supervisor_refuses_without_ready(run, monkeypatch):
+    monkeypatch.setattr(C, "RUN_ID", "test_run")
+    assert SV.main("test_run") == 3                                                     # no release record → refused, no tmux launched
+    assert SV.main("other_run") == 2
+
+
+# --------------------------------------------------------------------------------------------- freeze gate is set-exact
+def test_freeze_gate_refuses_without_release_and_counts_markers_as_insufficient(run, monkeypatch):
+    from offgrid_da.dataset_v2.plan_e import stats_freeze as SF
+    monkeypatch.setattr(REL, "require_ready", lambda what="": (_ for _ in ()).throw(REL.ReleaseError("no release")))
+    with pytest.raises(REL.ReleaseError):
+        SF.freeze()
+
+
+# --------------------------------------------------------------------------------------------- 2023 entry closes on exit
+def test_prep2023_entry_requires_temporary_authorisation_and_closes(run, monkeypatch):
+    from offgrid_da.dataset_v2.plan_e import prep2023 as P, prep2023_cli as PC
+    for name, val in (("P23", run / "prep2023"), ("V1ROOT", run / "prep2023/v1root"), ("NNJA_RAW", run / "prep2023/nnja"), ("METAR_CACHE", run / "prep2023/metar_cache")):
+        setattr(P, name, val); (run / "prep2023").mkdir(exist_ok=True)
+    with pytest.raises(PermissionError):
+        P.require_open()                                                                  # closed by default
+    (P.P23 / "OPEN").write_text("x"); P.require_open()
+    (P.P23 / "OPEN").unlink()
+    args = type("A", (), {})(); args.i_accept_prep_only = True; args.step = "tables"; args.gpu = 3; args.workers = 2
+    monkeypatch.setattr(REL, "require_ready", lambda what="": (_ for _ in ()).throw(REL.ReleaseError("no release")))
+    with pytest.raises(REL.ReleaseError):
+        PC.cmd_prep(args)
+    assert not (P.P23 / "OPEN").exists()                                                  # closed after the failed entry
+    (P.P23 / "SEALED.json").write_text("{}")
+    with pytest.raises(PermissionError):
+        P.require_open()

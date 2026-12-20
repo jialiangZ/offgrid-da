@@ -20,14 +20,18 @@ ROOT = Path(__file__).resolve().parents[4]
 if str(ROOT / "src") not in sys.path:
     sys.path.insert(0, str(ROOT / "src"))
 
-PLAN_VERSION = "E-v1"
+PLAN_VERSION = "E-v2"                                                # D4.2 / D5 execution rules (docs/DATASET_V2_PLAN_E_D42_D53.md); E-v1 sections 1, 3–6 and R1, R3–R7 still apply
 PLAN_PATH = "docs/DATASET_V2_PLAN_E.md"
 PLAN_SHA = "b4eb73bb1add065691be60fda43879bde368f004"
+E2_PLAN_PATH = "docs/DATASET_V2_PLAN_E_D42_D53.md"
+E2_PLAN_SHA = "216bb6b41347ffd23be3b09b72e54f33405c5079"            # method authorisation for the D4.2 calibration / validation rules
 EXP_ID = "dataset_v2_cplus"
-RUN_ID = os.environ.get("OFFGRID_DA_PLAN_E_RUN_ID", "20261221")
+RUN_ID = os.environ.get("OFFGRID_DA_PLAN_E_RUN_ID", "20261221b")   # new run root; the E-v1 run 20261221 is read-only
+READ_ONLY_RUN_IDS = ("20261221",)
 
 HDD_MOUNT = Path("/home/user/hdd")
 HDD_ROOT = HDD_MOUNT / "jialiang/offgrid-da/data/dataset_v2_plan_e"
+OLD_RUN = HDD_ROOT / "20261221"                                       # E-v1 run (D4.1): read-only, reused for the 2019 calibration artefacts and the carried-over budget
 LOGICAL_ROOT = ROOT / "outputs/dataset_v2_plan_e"
 RUN_DIR = HDD_ROOT / RUN_ID
 LOGICAL_RUN_DIR = LOGICAL_ROOT / RUN_ID
@@ -199,8 +203,10 @@ def env_versions() -> dict:
 def ensure_run_root(create: bool = True) -> dict:
     from ...dataset_v1.storage import assert_hdd_mounted, StorageError
     assert_hdd_mounted()
+    if RUN_ID in READ_ONLY_RUN_IDS:
+        raise StorageError(f"run {RUN_ID} is the read-only E-v1 run — new work must use a new run id (OFFGRID_DA_PLAN_E_RUN_ID)")
     if create:
-        for d in ("calibration", "frames", "months", "era5", "stats", "freeze", "prep2023", "logs", "ledger", "quarantine"):
+        for d in ("calibration", "frames", "months", "era5", "stats", "freeze", "prep2023", "logs", "ledger", "quarantine", "d42a", "d42b", "release", "supervisor"):
             (RUN_DIR / d).mkdir(parents=True, exist_ok=True)
         HDD_ROOT.mkdir(parents=True, exist_ok=True)
     if create and not LOGICAL_ROOT.exists() and not LOGICAL_ROOT.is_symlink():
@@ -274,10 +280,16 @@ def on_disk_bytes(root: Path) -> int:
     return total
 
 
+def old_run_events() -> list[dict]:
+    p = OLD_RUN / "ledger/events.jsonl"
+    return [json.loads(l) for l in p.read_text().splitlines() if l.strip()] if p.exists() else []
+
+
 def budget_snapshot(measure_disk: bool = True) -> dict:
     """Real consumption: transfer bytes (download events, incl. retries), GPU seconds (inference / replay / calibration events),
-    HDD peak (max of on-disk measurements recorded at checkpoints), NVMe temp (always 0 by design)."""
-    ev = ledger_events()
+    HDD peak (max of on-disk measurements recorded at checkpoints), NVMe temp (always 0 by design).  The E-v1 total is not reset:
+    the read-only run's events are carried over (``carried_over``)."""
+    ev = ledger_events() + old_run_events()
     transfer = sum(int(e.get("bytes", 0)) for e in ev if e.get("event") == "download" and e.get("direction", "in") == "in")
     transfer_retries = sum(int(e.get("bytes", 0)) for e in ev if e.get("event") == "download" and int(e.get("retries", 0) or 0) > 0)
     gpu = sum(float(e.get("gpu_seconds", 0) or 0) for e in ev if e.get("event") in ("inference", "replay", "calibration"))
@@ -291,6 +303,7 @@ def budget_snapshot(measure_disk: bool = True) -> dict:
     return {"transfer_TiB": round(transfer / BUDGET_TiB, 4), "transfer_GiB": round(transfer / 2 ** 30, 2), "transfer_limit_TiB": BUDGET["external_transfer_TiB"],
             "transfer_bytes_incl_retries": transfer, "transfer_retry_bytes": transfer_retries, "gpu_hours": round(gpu / 3600, 3), "gpu_limit_hours": BUDGET["gpu_hours"],
             "hdd_on_disk_TiB": round(cur / BUDGET_TiB, 4), "hdd_peak_TiB": round(hdd_peak / BUDGET_TiB, 4), "hdd_peak_limit_TiB": BUDGET["hdd_peak_TiB"], "nvme_temp_GiB": 0.0, "hdd_on_disk_bytes": int(cur), "hdd_peak_bytes": int(hdd_peak),
+            "carried_over_e_v1": {"gpu_hours": round(sum(float(e.get("gpu_seconds", 0) or 0) for e in old_run_events()) / 3600, 4), "transfer_bytes": sum(int(e.get("bytes", 0) or 0) for e in old_run_events() if e.get("event") == "download"), "run": str(OLD_RUN)},
             "by_event": by_event, "n_events": len(ev)}
 
 
@@ -334,3 +347,52 @@ def active_calendar(cal: dict | None = None) -> dict:
         counts[c["role"]] = counts.get(c["role"], 0) + 1
     return {"version": f"{PLAN_VERSION}.active", "parent_calendar_signature": cal["signature"], "signature": sig, "n_cycles": len(cyc), "role_counts": counts,
             "per_phase": {str(h): sum(1 for c in cyc if c["hour"] == h) for h in (0, 6, 12, 18)}, "cycles": cyc}
+
+
+# ---------------------------------------------------------------------------------------------- E-v2: STOP / BLOCKED / code signature
+def stop_requested() -> bool:
+    return (RUN_DIR / "STOP").exists()
+
+
+def blocked() -> str | None:
+    for name in ("BLOCKED", "BLOCKED_DOWNLOAD", "BLOCKED_PROCESS", "BLOCKED_D50", "BLOCKED_SUPERVISOR"):
+        if (RUN_DIR / name).exists():
+            return name
+    return None
+
+
+def wait_while_stopped(poll_s: int = 60, what: str = "") -> None:
+    """Pause at a safe boundary while a STOP file exists (paused tasks stay paused until the user removes it)."""
+    t0 = time.time(); announced = False
+    while stop_requested():
+        if not announced:
+            ledger_add("note", stage="paused", what=what); announced = True; print(f"STOP present — paused ({what})", flush=True)
+        time.sleep(poll_s)
+    if announced:
+        ledger_add("note", stage="resumed", what=what, paused_s=round(time.time() - t0, 1))
+
+
+def mark_blocked(name: str, reason: str) -> None:
+    (RUN_DIR / name).write_text(f"{timestamp()} {reason}\n"); ledger_add("note", stage="blocked", name=name, reason=reason[:500])
+
+
+PIPELINE_CODE_FILES = [ROOT / "src/offgrid_da/dataset_v2/plan_e" / f"{n}.py" for n in ("common", "binding", "compare", "verify", "coverage", "era5", "months", "calibration_v2", "release", "loader", "stats_freeze", "prep2023", "supervisor", "recompute_d41")] + \
+                      [ROOT / "scripts/dataset_v2_plan_e.py", ROOT / "scripts/dataset_v2_plan_e_forward.py", ROOT / "scripts/dataset_v2_plan_e_supervisor.sh"]
+
+
+def pipeline_code_sha256() -> dict:
+    """Signature of the pipeline implementation (every module the D5 pipeline executes); bound into the release record so that any later
+    code change (签名漂移) invalidates READY_FOR_D5 until a new D4.2 verdict is issued."""
+    import hashlib
+    files = {}
+    h = hashlib.sha256()
+    for p in sorted(PIPELINE_CODE_FILES):
+        if p.exists():
+            d = hashlib.sha256(p.read_bytes()).hexdigest(); files[str(p.relative_to(ROOT))] = d; h.update(d.encode())
+    return {"files": files, "sha256": h.hexdigest()}
+
+
+def require_not_blocked() -> None:
+    b = blocked()
+    if b:
+        raise PermissionError(f"{b} present — the affected chain stays stopped until the user clears it ({(RUN_DIR / b).read_text()[:200]})")

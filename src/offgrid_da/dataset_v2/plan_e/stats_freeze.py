@@ -28,6 +28,8 @@ from . import compare as CMP
 from . import era5 as E5
 from .binding import Binding, RoleError
 from ..access import assert_fit_scope, round_trip_check
+from . import verify as V2
+from . import release as REL
 
 N_LON = 240
 
@@ -120,10 +122,19 @@ def implementation_check(binding: Binding | None, n_sample: int = 48, seed: int 
 
 
 def all_published() -> dict:
-    st = {}
+    """Set-exact verification of every month manifest against the calendar (PUBLISHED markers alone never count)."""
+    from . import months as M
+    st = {}; bad = {}
     for (y, m) in C.NC_MONTHS:
-        md = C.RUN_DIR / "months" / C.month_key(y, m); mp = md / "manifest.json"
-        st[C.month_key(y, m)] = "published" if (mp.exists() and C.read_json(mp).get("status") == "published" and (md / "PUBLISHED").exists()) else ("failed" if (md / "FAILED").exists() else "missing")
+        k = C.month_key(y, m); md = M.month_dir(y, m); mp = md / "manifest.json"
+        if not (mp.exists() and C.read_json(mp).get("status") == "published" and (md / "PUBLISHED").exists()):
+            st[k] = "failed" if (md / "FAILED").exists() else "missing"; continue
+        v = V2.verify_published(md, M.plan(y, m)["sample_ids"])
+        st[k] = "published" if v["ok"] else "published_but_invalid"
+        if not v["ok"]:
+            bad[k] = {"sets": v["sets"], "n_bad": len(v["bad"])}
+    if bad:
+        C.atomic_json(C.RUN_DIR / "freeze/invalid_months.json", bad)
     return st
 
 
@@ -131,6 +142,7 @@ def freeze(dry_run: bool = False) -> dict:
     """Version manifest for the NC decade: every month published, 14,612 pairs (3,653 per phase), cross-month continuity of frames,
     statistics + weights written, loader + reload test in a fresh process; marks NC_READY or NC_INCOMPLETE."""
     from . import months as M
+    REL.require_ready("NC statistics / freeze"); C.require_not_blocked()
     st = all_published(); ready = all(v == "published" for v in st.values())
     out = {"version": C.PLAN_VERSION, "generated": C.timestamp(), "git_head": C.git_head(), "months": st, "n_months_published": sum(1 for v in st.values() if v == "published")}
     samples = []; per_phase = {0: 0, 6: 0, 12: 0, 18: 0}; manifest_shas = {}; continuity_ok = True; prev_last = None
@@ -149,7 +161,7 @@ def freeze(dry_run: bool = False) -> dict:
                 "active_calendar_signature": C.active_calendar()["signature"], "thresholds_sha256": C.read_json(C.RUN_DIR / "calibration/thresholds.json")["sha256"] if (C.RUN_DIR / "calibration/thresholds.json").exists() else None})
     complete = ready and out["counts_ok"] and out["ids_unique"] and continuity_ok
     if not complete:
-        out["status"] = "NC_INCOMPLETE"; out["reason"] = "months not all published / counts / continuity"; C.atomic_json(C.RUN_DIR / "freeze/NC_status.json", out); return out
+        out["status"] = "NC_INCOMPLETE"; out["reason"] = "months not all published / counts / continuity"; out["release_signature"] = REL.require_ready()["signature"]; C.atomic_json(C.RUN_DIR / "freeze/NC_status.json", out); return out
     if dry_run:
         out["status"] = "NC_COMPLETE_stats_pending"; return out
     stats_dir = C.RUN_DIR / "stats"; stats_dir.mkdir(exist_ok=True)
@@ -159,6 +171,7 @@ def freeze(dry_run: bool = False) -> dict:
     impl = implementation_check(n_sample=48); C.atomic_json(stats_dir / "implementation_check.json", impl)
     eb = comp["loss_weights"]["reconciliation"]
     ok = bool(impl.get("ok") and eb["weights_bitwise"] and eb["scale_bitwise"] and eb["groups_equal_0p1"] and comp["unit_round_trip_max_abs_error"] < 1e-9)
+    out["release_signature"] = REL.require_ready()["signature"]
     out.update({"status": "NC_READY" if ok else "NC_INCOMPLETE", "stats": {"state_stats_sha256": comp["state_stats"]["sha256"], "loss_weights_sha256": comp["loss_weights"]["sha256"], "train_cycles": comp["state_stats"]["train_cycles"], "fit_years": comp["state_stats"]["fit_years"],
                "baseline_score": eb["baseline_score"], "reconciliation": eb, "implementation_check": impl, "unit_round_trip_max_abs_error": comp["unit_round_trip_max_abs_error"]},
                "loader": {"module": "offgrid_da.dataset_v2.plan_e.loader", "entry": "load_nc_stats()", "signature": comp["state_stats"]["sha256"] + comp["loss_weights"]["sha256"]}})

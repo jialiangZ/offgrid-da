@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import os
 
 from . import common as C
 from . import prep2023 as P
@@ -26,7 +27,20 @@ def _summary(d: dict) -> dict:
 def cmd_prep(args):
     if not args.i_accept_prep_only:
         raise SystemExit("refusing: pass --i-accept-prep-only (materials only; scoring stays sealed)")
-    P.require_open(); C.ensure_run_root(create=False)
+    from . import release as REL, stats_freeze as SF
+    REL.require_ready("prep2023")                                   # D5.3 opens only after D4.2 READY_FOR_D5 …
+    st = SF.all_published()
+    if not (C.RUN_DIR / "freeze/NC_status.json").exists() or C.read_json(C.RUN_DIR / "freeze/NC_status.json").get("status") != "NC_READY":
+        raise SystemExit("refusing: D5.3 requires NC_READY (D5.2 freeze) first")
+    P.require_open(); C.ensure_run_root(create=False); C.require_not_blocked()
+    (P.P23 / "OPEN").write_text(f"{C.timestamp()} pid={os.getpid()} steps={args.step}\n")      # temporary authorisation, closed below on any exit
+    try:
+        return _prep_steps(args)
+    finally:
+        (P.P23 / "OPEN").unlink(missing_ok=True); C.ledger_add("note", stage="D5.3-entry-closed", sealed=P.sealed())
+
+
+def _prep_steps(args):
     steps = STEPS if args.step == "all" else (args.step,)
     out = {}
     for st in steps:

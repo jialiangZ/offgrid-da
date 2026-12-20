@@ -50,12 +50,16 @@ def sealed() -> bool:
 
 
 def require_open() -> None:
+    """Temporary authorisation exists only while a ``prep2023`` invocation is running (OPEN marker written by the CLI, removed on any exit)."""
     if sealed():
         raise PermissionError("prep2023 is SEALED — the preparation entry is closed (default sealing); nothing can be materialised here any more")
+    if not (P23 / "OPEN").exists():
+        raise PermissionError("prep2023 entry is closed — run only through `prep2023 --i-accept-prep-only` (temporary authorisation)")
 
 
 # ---------------------------------------------------------------------------------------------- backgrounds
 def backgrounds(gpu_index: int = 3) -> dict:
+    require_open()
     """Monthly: download frames (Jan reuses the local 2022-12-31 12/18 UTC pair) → chain → R3 verify (quarantine + rebuild) → structural
     checks → month manifest → prune.  No replay-vs-target, no scoring."""
     from ..pilot import structural_checks
@@ -306,12 +310,16 @@ def tables() -> dict:
             stream = {"aircraft": "aircar", "drifter": "sfcshp"}[src]
             arch = [any(k.endswith(f"gdas.{e:%Y%m%d}.t{e.hour:02d}z.{stream}.bufr_d.nr") for k in listed[stream]) or (e.year == 2022 and True) for e in ends]
             r[f"{src}_d4_listing"] = "complete" if all(arch) else ("partial" if any(arch) else "fully_missing")
+            r[f"{src}_download_status"] = None
             dl = [any(k.endswith(f"gdas.{e:%Y%m%d}.t{e.hour:02d}z.{stream}.bufr_d.nr") and ledger.get(k, {}).get("status") not in (None, "failed") for k in ledger) or (e.year == 2022) for e in ends]
-            r[f"{src}_download"] = "complete" if all(dl) else ("partial" if any(dl) else "none")
+            r[f"{src}_download"] = "complete" if all(dl) else ("partial" if any(dl) else "none"); r[f"{src}_download_status"] = r[f"{src}_download"]
             vp = V1ROOT / "cycles" / src / "2023" / f"{C.stamp_of(v)}.npz"; fv = _funnel(vp)
             r[f"{src}_view_status"] = fv.get("status") or ("present" if vp.exists() else "not_built")
             r[f"{src}_tokens"] = fv.get("n_tokens"); r[f"{src}_records"] = fv.get("n_raw_rows")
             r[f"{src}_missing_reason"] = ("ok" if fv.get("status") == "ok" else ("archive_gap" if fv.get("status") in ("partial_archive", "archive_missing") else (fv.get("status") or "not_built")))
+        r["source_gap_aircar"] = r["aircraft_d4_listing"] != "complete"                     # archive gap = absent from the listing (source), never a transfer / decode problem
+        r["transfer_or_decode_failure_aircar"] = bool(r["aircraft_d4_listing"] == "complete" and (r["aircar_download"] != "complete" or r["aircraft_view_status"] not in ("ok",)))
+        r["transfer_or_decode_failure_drifter"] = bool(r["drifter_d4_listing"] == "complete" and (r["drifter_download"] != "complete" or r["drifter_view_status"] not in ("ok",)))
         r["complete"] = bool(r["background_present"] and r["era5_present"] and r["metar_view_present"] and r["aircraft_view_status"] == "ok" and r["drifter_view_status"] == "ok")
         r["complete_without_acars"] = bool(r["background_present"] and r["era5_present"] and r["metar_view_present"] and r["drifter_view_status"] == "ok")
         r["non_complete"] = not r["complete"]
@@ -335,6 +343,9 @@ def tables() -> dict:
              "matches_plan_anchor": bool((df["aircraft_d4_listing"] == "complete").sum() == 1095 and (df["aircraft_d4_listing"] == "partial").sum() == 10 and (df["aircraft_d4_listing"] == "fully_missing").sum() == 355 and ((df["aircraft_d4_listing"] == "fully_missing") & df["month"].isin([4, 5, 6])).sum() == 349),
              "rule": "archive gaps are source gaps (objects absent from the S3 listing); they are not business stoppages; download failures / undecoded / unverifiable sources are recorded separately and never masquerade as archive gaps"}
     summary = {"generated": C.timestamp(), "git_head": C.git_head(), "year": YEAR, "theoretical": len(df), "complete": len(comp), "non_complete": len(nonc), "complete_without_acars": len(cwa),
+               "source_gap_aircar_cycles": int(df["source_gap_aircar"].sum()), "transfer_or_decode_failure_cycles": {"aircar": int(df["transfer_or_decode_failure_aircar"].sum()), "drifter": int(df["transfer_or_decode_failure_drifter"].sum()),
+               "note": "transfer / decode / verification failures are counted here and never masquerade as source gaps; the historical listing 1,095 complete / 10 partial / 355 fully missing is kept as the anchor"},
+               "entry_open_marker_present": (P23 / "OPEN").exists(),
                "backgrounds": int(df["background_present"].sum()), "era5": int(df["era5_present"].sum()), "metar_view": int(df["metar_view_present"].sum()), "aircraft_view_ok": int((df["aircraft_view_status"] == "ok").sum()), "drifter_view_ok": int((df["drifter_view_status"] == "ok").sum()),
                "aircraft_missing_reasons": df["aircraft_missing_reason"].value_counts().to_dict(), "drifter_missing_reasons": df["drifter_missing_reason"].value_counts().to_dict(), "metar_missing_reasons": df["metar_missing_reason"].value_counts().to_dict(),
                "anchor_2023_aircar": anchor, "scoring_sealed": True, "no_error_metrics_computed": True}

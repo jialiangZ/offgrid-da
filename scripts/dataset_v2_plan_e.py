@@ -49,7 +49,15 @@ def cmd_d0(args):
             "protocol": {"calibration": {"year": 2019, "months": CAL.CAL_MONTHS, "calibration_day": CAL.CAL_DAY, "validation_day": CAL.VAL_DAY, "phases": CAL.PHASES, "cycles": [c["sample_id"] for c in CAL.protocol_cycles()]},
                          "tolerance_algorithm": "per channel × statistic (bias, rmse, |Δ| P99, P99.9, max; cos-lat area weights; physical units): calibration new-new upper bound × 1.5; zero → strict equality; locked (sha) before validation; new-old listed separately",
                          "replay_sample": "15th of each month, phase rotating with the month index", "gpu_policy": "physical GPU 2 or 3 only, pinned by UUID, idle check before every launch",
-                         "resource_caps": C.BUDGET, "recovery": "frames: prepare_aifs_inputs skips existing; backgrounds: run_aifs_background skips existing state_*.npz; every piece re-verified (sha + load) after any interruption; months isolated; nothing pruned before publish"},
+                         "resource_caps": C.BUDGET, "recovery": "frames: prepare_aifs_inputs skips existing; backgrounds: run_aifs_background skips existing state_*.npz; every piece re-verified (sha + load) after any interruption; months isolated; nothing pruned before publish",
+                         "e_v2": {"plan": f"{C.E2_PLAN_PATH} @ {C.E2_PLAN_SHA}",
+                                  "calibration": "2019 months 1/4/7/10 days 5+20, 4 phases, 32 cycles, 96 new-new comparisons (E-v1 A0/A1/B0 forwards reused read-only); T[c,m] = 2 x linear quantile(0.999) of |bias|/rmse/P99/P99.9/max; zero -> strict zero",
+                                  "validation": "2020 months 1/4/7/10 days 5+20, 4 phases, 32 new cycles; A twice + restarted B once; 3 new-new + 3 new-old per cycle; main = |bias|, rmse, P99, P99.9 (one re-check per cycle); abs_max alarm only; new-old bias direction >= 30/32 -> drift review",
+                                  "release": "CALIBRATING -> LOCKED -> VALIDATED -> READY_FOR_D5; signature binds plan SHA, pipeline code, inputs manifest, thresholds, device env, validation / recompute / fault-injection / regression SHAs; no authority string, threshold file or old acceptance opens D5",
+                                  "d5": "serial: D5.0 (2008-01 only) -> D5.1 (download <= 1 month ahead, monthly) -> freeze (set-exact 120 manifests) -> prep2023 -> seal2023; supervisor = systemd user unit Restart=on-failure StartLimitBurst=3, single-instance lock, STOP-aware, BLOCKED never revived",
+                                  "budget": "E-v1 totals carried over (GPU 0.197 h); D4.2 extra GPU cap 1 h within the 36 h total; external 4 TiB incl. retries; HDD peak 1 TiB; NVMe 32 GiB",
+                                  "gpu_policy": "physical GPU 2 or 3 only, pinned by UUID, idle check before every launch; 1 heavy I/O path; <= 4 CPU workers"},
+                         "pipeline_code_sha256": C.pipeline_code_sha256()["sha256"]},
             "tmux_sessions": C.tmux_sessions() if hasattr(C, "tmux_sessions") else [], "at": C.timestamp()}
     C.atomic_json(C.RUN_DIR / "d0_protocol_registration.json", snap)
     C.ledger_add("note", stage="D0-protocol-registration", git_head=head, run_id=C.RUN_ID, plan_sha=C.PLAN_SHA)
@@ -106,7 +114,63 @@ def cmd_d50(args):
 
 
 def cmd_ratify(args):
-    """Research end only: replace the locked calibration thresholds with a ratified revision (the original is kept as thresholds_locked_v1.json)."""
+    raise SystemExit("ratify-thresholds is withdrawn (E-v2): thresholds are issued only by the D4.2b calibration and a READY_FOR_D5 release record; no authority string can open D5")
+
+
+def _withdrawn(args):
+    raise SystemExit("withdrawn (E-v2)")
+
+
+def cmd_d42a(args):
+    C.ensure_run_root(create=True)
+    from offgrid_da.dataset_v2.plan_e import recompute_d41 as R41
+    d = R41.recompute(C.RUN_DIR); print(json.dumps({k: v for k, v in d.items() if k != "e2_alternative_rules"}, indent=1, ensure_ascii=False)[:3000])
+    print(json.dumps({k: v for k, v in d["e2_alternative_rules"].items() if k not in ("day5_only_thresholds_on_2019_validation", "merged_thresholds_on_2019_validation", "merged_thresholds_on_same_merged_data")}, indent=1)[:2000])
+    print("day5-only → validation:", d["e2_alternative_rules"]["day5_only_thresholds_on_2019_validation"]["violations_cells"], "/410 ; merged → validation:", d["e2_alternative_rules"]["merged_thresholds_on_2019_validation"]["violations_cells"], "/410 ; merged → same data:", d["e2_alternative_rules"]["merged_thresholds_on_same_merged_data"]["violations_cells"])
+    if d["status"] != "reproduced":
+        raise SystemExit(2)
+    return d
+
+
+def cmd_calibrate_e2(args):
+    C.ensure_run_root(create=True)
+    from offgrid_da.dataset_v2.plan_e import calibration_v2 as CV, release as REL
+    if REL.state() == "NONE":
+        REL.write({"state": "CALIBRATING"})
+    d = CV.calibrate(C.RUN_DIR); fi = CV.fault_injection(C.RUN_DIR)
+    print(json.dumps({"state": REL.state(), "thresholds_sha256": d["thresholds_sha256"], "n_comparisons": d["n_comparisons"], "key": d["key_channel_thresholds"], "q_100_noise_over_std": d["q_100_noise_over_std"], "fault_injection": fi}, indent=1)[:3500])
+    if not fi["pass"]:
+        raise SystemExit(2)
+    return d
+
+
+def cmd_validate_2020(args):
+    C.ensure_run_root(create=True)
+    from offgrid_da.dataset_v2.plan_e import calibration_v2 as CV
+    d = CV.validate(C.RUN_DIR, gpu_index=args.gpu)
+    print(json.dumps({k: v for k, v in d.items() if k not in ("records", "new_old")}, indent=1, default=C._json_default)[:4000]); print("new-old drift channels:", d["new_old"]["drift_channels_ge_30_of_32"])
+    if d["verdict"] != "VALIDATED":
+        raise SystemExit(2)
+    return d
+
+
+def cmd_issue_ready(args):
+    C.ensure_run_root(create=True)
+    from offgrid_da.dataset_v2.plan_e import calibration_v2 as CV
+    rec = CV.issue_ready(C.RUN_DIR, Path(args.regression)); print(json.dumps({"state": rec["state"], "signature": rec["signature"]}, indent=1)); return rec
+
+
+def cmd_supervisor(args):
+    from offgrid_da.dataset_v2.plan_e import supervisor as SV
+    sys.exit(SV.main(args.run_id, gpu=args.gpu))
+
+
+def cmd_d51_run(args):
+    from offgrid_da.dataset_v2.plan_e import supervisor as SV
+    C.ensure_run_root(create=True); sys.exit(SV.d51_run(gpu_index=args.gpu))
+
+
+def cmd_ratify_withdrawn(args):
     import shutil
     from offgrid_da.dataset_v2.plan_e import compare as CMP
     C.ensure_run_root(create=False)
@@ -167,7 +231,13 @@ def main(argv=None):
     p = sub.add_parser("month"); p.add_argument("--year", type=int, required=True); p.add_argument("--month", type=int, required=True); p.add_argument("--gpu", type=int, default=3, choices=(2, 3)); p.set_defaults(fn=cmd_month)
     p = sub.add_parser("d50"); p.add_argument("--gpu", type=int, default=3, choices=(2, 3)); p.set_defaults(fn=cmd_d50)
     sub.add_parser("status").set_defaults(fn=cmd_status)
-    p = sub.add_parser("ratify-thresholds"); p.add_argument("--file", required=True); p.add_argument("--authority", required=True, help="e.g. 'Issue #5 comment <url> / commit <sha>'"); p.add_argument("--rule", default=None); p.set_defaults(fn=cmd_ratify)
+    sub.add_parser("d42a").set_defaults(fn=cmd_d42a)
+    sub.add_parser("calibrate-e2").set_defaults(fn=cmd_calibrate_e2)
+    p = sub.add_parser("validate-2020"); p.add_argument("--gpu", type=int, default=3, choices=(2, 3)); p.set_defaults(fn=cmd_validate_2020)
+    p = sub.add_parser("issue-ready"); p.add_argument("--regression", required=True, help="offline regression summary json (passed=True, failed=0)"); p.set_defaults(fn=cmd_issue_ready)
+    p = sub.add_parser("supervisor"); p.add_argument("--run-id", required=True); p.add_argument("--gpu", type=int, default=3, choices=(2, 3)); p.set_defaults(fn=cmd_supervisor)
+    p = sub.add_parser("d51-run"); p.add_argument("--gpu", type=int, default=3, choices=(2, 3)); p.set_defaults(fn=cmd_d51_run)
+    p = sub.add_parser("ratify-thresholds"); p.add_argument("--file", default=None); p.add_argument("--authority", default=None); p.add_argument("--rule", default=None); p.set_defaults(fn=cmd_ratify)   # withdrawn: always refuses
     sub.add_parser("export-tables").set_defaults(fn=cmd_tables)
     for mod_name in ("stats_freeze", "prep2023_cli"):
         try:

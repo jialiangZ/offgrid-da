@@ -202,8 +202,8 @@ def test_r6_ledger_and_budget_guard(tmp_path, monkeypatch):
     monkeypatch.setattr(C, "RUN_DIR", tmp_path / "run"); (tmp_path / "run/ledger").mkdir(parents=True)
     C.ledger_add("download", bytes=2 ** 30, retries=0, month="2008-01"); C.ledger_add("download", bytes=2 ** 30, retries=2, month="2008-02")
     C.ledger_add("inference", gpu_seconds=1800.0, wall_s=1800.0); C.ledger_add("replay", gpu_seconds=60.0)
-    b = C.budget_snapshot(measure_disk=False)
-    assert b["transfer_GiB"] == 2.0 and b["transfer_retry_bytes"] == 2 ** 30 and abs(b["gpu_hours"] - 1860 / 3600) < 1e-3 and b["by_event"]["download"]["n"] == 2
+    b = C.budget_snapshot(measure_disk=False); carried = b["carried_over_e_v1"]
+    assert b["transfer_GiB"] == 2.0 and b["transfer_retry_bytes"] == 2 ** 30 and abs((b["gpu_hours"] - carried["gpu_hours"]) - 1860 / 3600) < 1e-3 and b["by_event"]["download"]["n"] == 2   # E-v2: the E-v1 total is carried over
     assert C.check_budget(0, 0)["transfer_TiB"] < 0.01
     with pytest.raises(PermissionError):
         C.check_budget(planned_transfer_bytes=int(4.1 * 2 ** 40))
@@ -422,6 +422,8 @@ def test_d52_loader_verifies_signature_and_refuses_unfrozen_or_other_years(tmp_p
 def test_d52_freeze_requires_all_months(tmp_path, monkeypatch):
     from offgrid_da.dataset_v2.plan_e import stats_freeze as SF
     monkeypatch.setattr(C, "RUN_DIR", tmp_path / "run"); (tmp_path / "run/freeze").mkdir(parents=True)
+    from offgrid_da.dataset_v2.plan_e import release as REL
+    monkeypatch.setattr(REL, "require_ready", lambda what="": {"signature": "test"})                    # E-v2: freeze requires READY_FOR_D5 (tested in test_dataset_v2_plan_e_v2)
     r = SF.freeze(); assert r["status"] == "NC_INCOMPLETE" and r["n_months_published"] == 0 and r["months"]["2008-01"] == "missing"
 
 
@@ -431,7 +433,10 @@ def test_d53_seal_closes_the_entry_and_negative_tests_hold(tmp_path, monkeypatch
     for name, val in (("P23", tmp_path / "prep2023"), ("V1ROOT", tmp_path / "prep2023/v1root"), ("NNJA_RAW", tmp_path / "prep2023/nnja"), ("METAR_CACHE", tmp_path / "prep2023/metar_cache")):
         monkeypatch.setattr(P, name, val)
     (P.P23 / "tables").mkdir(parents=True); (P.P23 / "tables/summary_2023.json").write_text("{}")
-    P.require_open()                                                                            # open before sealing
+    (P.P23 / "OPEN").write_text("test"); P.require_open()                                      # E-v2: open only through the temporary authorisation marker
+    with pytest.raises(PermissionError):
+        (P.P23 / "OPEN").unlink(); P.require_open()                                            # closed by default
+    (P.P23 / "OPEN").write_text("test")
     d = P.seal(); assert (P.P23 / "SEALED.json").exists() and "tables/summary_2023.json" in d["files"]
     with pytest.raises(PermissionError):
         P.require_open()
