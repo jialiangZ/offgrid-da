@@ -1,0 +1,37 @@
+{
+  "idempotent_rerun_tables_identical": {
+    "availability_by_year.csv": true,
+    "availability.csv": true,
+    "missing.csv": true,
+    "split_manifest.csv": true,
+    "lineage.csv": true
+  },
+  "calendar_signature": "ab543db6723d97eb687224420475cbb80268e6ab0fef08286d4d21e3bb6a229b",
+  "manifest_calendar_signature": "ab543db6723d97eb687224420475cbb80268e6ab0fef08286d4d21e3bb6a229b",
+  "manifest_signature": "ab543db6723d97eb687224420475cbb80268e6ab0fef08286d4d21e3bb6a229b",
+  "git_modified_tracked_files": [],
+  "git_untracked_new": [
+    "docs/experiment_logs/dataset_v2_cplus_tables/",
+    "scripts/dataset_v2_cplus.py",
+    "scripts/dataset_v2_cplus_determinism.py",
+    "scripts/dataset_v2_cplus_stage_profile.py",
+    "src/offgrid_da/dataset_v2/",
+    "tests/test_dataset_v2_cplus.py"
+  ],
+  "read_only_inputs_touched_today": {
+    "aifs_inputs": [],
+    "aifs_bg_dirs": [],
+    "dataset_v1": [],
+    "era5_1p5": [],
+    "nnja": [],
+    "assembled_da12": []
+  },
+  "n_touched": {
+    "aifs_inputs": 0,
+    "aifs_bg_dirs": 0,
+    "dataset_v1": 0,
+    "era5_1p5": 0,
+    "nnja": 0,
+    "assembled_da12": 0
+  }
+}

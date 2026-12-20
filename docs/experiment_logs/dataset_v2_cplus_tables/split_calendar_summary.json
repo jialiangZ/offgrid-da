@@ -1,0 +1,153 @@
+{
+  "experiment": "dataset_v2_cplus",
+  "kind": "split_calendar",
+  "version": "cplus_v1.calendar",
+  "plan": {
+    "path": "docs/DATASET_V2_CPLUS_PLAN.md",
+    "sha": "ffb17d84ff26bdad86f62e7145d90e0a1e11a956"
+  },
+  "generated": "2026-12-20T21:44:59",
+  "git_head": "ffb17d84ff26bdad86f62e7145d90e0a1e11a956",
+  "roles": {
+    "nc_train": {
+      "years": [
+        2008,
+        2017
+      ],
+      "cycles": 14612,
+      "numeric_access_this_round": true
+    },
+    "da_train": {
+      "years": [
+        2018,
+        2020
+      ],
+      "cycles": 4384,
+      "numeric_access_this_round": true
+    },
+    "validation": {
+      "years": [
+        2021,
+        2021
+      ],
+      "cycles": 1460,
+      "numeric_access_this_round": true
+    },
+    "historical": {
+      "years": [
+        2022,
+        2022
+      ],
+      "cycles": 1460,
+      "numeric_access_this_round": false
+    },
+    "primary_test": {
+      "years": [
+        2023,
+        2023
+      ],
+      "cycles": 1460,
+      "numeric_access_this_round": false
+    },
+    "secondary_test": {
+      "years": [
+        2024,
+        2024
+      ],
+      "cycles": 1464,
+      "numeric_access_this_round": false
+    },
+    "extended_test": {
+      "years": [
+        2025,
+        2025
+      ],
+      "cycles": 1460,
+      "numeric_access_this_round": false
+    }
+  },
+  "year_of_role": {
+    "2008": "nc_train",
+    "2009": "nc_train",
+    "2010": "nc_train",
+    "2011": "nc_train",
+    "2012": "nc_train",
+    "2013": "nc_train",
+    "2014": "nc_train",
+    "2015": "nc_train",
+    "2016": "nc_train",
+    "2017": "nc_train",
+    "2018": "da_train",
+    "2019": "da_train",
+    "2020": "da_train",
+    "2021": "validation",
+    "2022": "historical",
+    "2023": "primary_test",
+    "2024": "secondary_test",
+    "2025": "extended_test"
+  },
+  "conventions": {
+    "valid_time": "UTC; cycles 00/06/12/18; year = UTC valid-time year; [Jan-1 00Z, next Jan-1 00Z)",
+    "aifs_background": "valid t uses 0.25deg frames t-12h and t-6h, advanced 6h from t-6h; first cycle needs 2007-12-31 12/18 UTC",
+    "observations": "window (t-6h, t] lower open (V1.0.1); receipt <= t+30min (equality allowed); hourly history is context only and may cross 1 January",
+    "forecast": "grouped by initial year; valid time and its role recorded; training/tuning labels must stay in the partition"
+  },
+  "verification": {
+    "ok": true,
+    "problems": [],
+    "n": 26300,
+    "role_counts": {
+      "nc_train": 14612,
+      "da_train": 4384,
+      "validation": 1460,
+      "historical": 1460,
+      "primary_test": 1460,
+      "secondary_test": 1464,
+      "extended_test": 1460
+    },
+    "theory": {
+      "nc_train": 14612,
+      "da_train": 4384,
+      "validation": 1460,
+      "historical": 1460,
+      "primary_test": 1460,
+      "secondary_test": 1464,
+      "extended_test": 1460
+    },
+    "theory_total": 26300,
+    "first": "2008-01-01T00:00:00Z",
+    "last": "2025-12-31T18:00:00Z",
+    "per_role_spans": {
+      "nc_train": [
+        "2008-01-01T00:00:00Z",
+        "2017-12-31T18:00:00Z"
+      ],
+      "da_train": [
+        "2018-01-01T00:00:00Z",
+        "2020-12-31T18:00:00Z"
+      ],
+      "validation": [
+        "2021-01-01T00:00:00Z",
+        "2021-12-31T18:00:00Z"
+      ],
+      "historical": [
+        "2022-01-01T00:00:00Z",
+        "2022-12-31T18:00:00Z"
+      ],
+      "primary_test": [
+        "2023-01-01T00:00:00Z",
+        "2023-12-31T18:00:00Z"
+      ],
+      "secondary_test": [
+        "2024-01-01T00:00:00Z",
+        "2024-12-31T18:00:00Z"
+      ],
+      "extended_test": [
+        "2025-01-01T00:00:00Z",
+        "2025-12-31T18:00:00Z"
+      ]
+    }
+  },
+  "signature": "ab543db6723d97eb687224420475cbb80268e6ab0fef08286d4d21e3bb6a229b",
+  "n_cycles": 26300
+}

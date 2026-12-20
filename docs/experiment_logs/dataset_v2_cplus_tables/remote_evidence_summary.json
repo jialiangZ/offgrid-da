@@ -1,0 +1,427 @@
+{
+  "probed": true,
+  "reused_from": null,
+  "wb2_era5": {
+    "2008": {
+      "store": "gs://weatherbench2/datasets/era5/1959-2022-6h-240x121_equiangular_with_poles_conservative.zarr",
+      "first": "1959-01-02T00:00:00",
+      "last": "2021-12-31T18:00:00",
+      "n": 92040
+    },
+    "2022": {
+      "store": "gs://weatherbench2/datasets/era5/1959-2023_01_10-6h-240x121_equiangular_with_poles_conservative.zarr",
+      "first": "1959-01-01T00:00:00",
+      "last": "2023-01-10T18:00:00",
+      "n": 93544
+    }
+  },
+  "nnja": {
+    "aircar/2023": {
+      "objects": 1100,
+      "bytes": 15007910712,
+      "pages": 2,
+      "cycles": 1100,
+      "inventory_v1_cycles_present": 1100,
+      "inventory_v1_objects": 1100
+    },
+    "aircar/2024": {
+      "objects": 1349,
+      "bytes": 19635999960,
+      "pages": 2,
+      "cycles": 1349
+    },
+    "aircar/2025": {
+      "objects": 1420,
+      "bytes": 25983259808,
+      "pages": 2,
+      "cycles": 1420
+    },
+    "sfcshp/2023": {
+      "objects": 1460,
+      "bytes": 14593473384,
+      "pages": 2,
+      "cycles": 1460,
+      "inventory_v1_cycles_present": 1460,
+      "inventory_v1_objects": 1460
+    },
+    "sfcshp/2024": {
+      "objects": 1464,
+      "bytes": 14741963920,
+      "pages": 2,
+      "cycles": 1464
+    },
+    "sfcshp/2025": {
+      "objects": 1460,
+      "bytes": 14925334072,
+      "pages": 2,
+      "cycles": 1460
+    }
+  },
+  "wb2_metar": {
+    "layout": "metar-timeObs-by-hour_2001-07-01T00_2024-01-01T00",
+    "layouts_visible": null,
+    "head_2023": {
+      "probed": 8760,
+      "200": 8760,
+      "404": 0,
+      "other": 0,
+      "first_404": null
+    },
+    "head_2024_2025": {
+      "probed": 96,
+      "200": 0,
+      "404": 96,
+      "other": 0
+    }
+  },
+  "arco": {
+    "store": "gs://gcp-public-data-arco-era5/ar/full_37-1h-0p25deg-chunk-1.zarr-v3",
+    "attrs": {
+      "valid_time_start": "1940-01-01",
+      "last_updated": "2026-12-20 02:56:33.835242+00:00",
+      "valid_time_stop": "2026-09-30",
+      "valid_time_stop_era5t": "2026-12-14"
+    },
+    "channels": {
+      "2t": {
+        "arco_variable": "2m_temperature",
+        "units": "K",
+        "long_name": "2 metre temperature",
+        "dtype": "<f4",
+        "chunks": [
+          1,
+          721,
+          1440
+        ],
+        "shape": [
+          1323648,
+          721,
+          1440
+        ]
+      },
+      "10u": {
+        "arco_variable": "10m_u_component_of_wind",
+        "units": "m s**-1",
+        "long_name": "10 metre U wind component",
+        "dtype": "<f4",
+        "chunks": [
+          1,
+          721,
+          1440
+        ],
+        "shape": [
+          1323648,
+          721,
+          1440
+        ]
+      },
+      "10v": {
+        "arco_variable": "10m_v_component_of_wind",
+        "units": "m s**-1",
+        "long_name": "10 metre V wind component",
+        "dtype": "<f4",
+        "chunks": [
+          1,
+          721,
+          1440
+        ],
+        "shape": [
+          1323648,
+          721,
+          1440
+        ]
+      },
+      "2d": {
+        "arco_variable": "2m_dewpoint_temperature",
+        "units": "K",
+        "long_name": "2 metre dewpoint temperature",
+        "dtype": "<f4",
+        "chunks": [
+          1,
+          721,
+          1440
+        ],
+        "shape": [
+          1323648,
+          721,
+          1440
+        ]
+      },
+      "msl": {
+        "arco_variable": "mean_sea_level_pressure",
+        "units": "Pa",
+        "long_name": "Mean sea level pressure",
+        "dtype": "<f4",
+        "chunks": [
+          1,
+          721,
+          1440
+        ],
+        "shape": [
+          1323648,
+          721,
+          1440
+        ]
+      },
+      "sp": {
+        "arco_variable": "surface_pressure",
+        "units": "Pa",
+        "long_name": "Surface pressure",
+        "dtype": "<f4",
+        "chunks": [
+          1,
+          721,
+          1440
+        ],
+        "shape": [
+          1323648,
+          721,
+          1440
+        ]
+      },
+      "skt": {
+        "arco_variable": "skin_temperature",
+        "units": "K",
+        "long_name": "Skin temperature",
+        "dtype": "<f4",
+        "chunks": [
+          1,
+          721,
+          1440
+        ],
+        "shape": [
+          1323648,
+          721,
+          1440
+        ]
+      },
+      "tcw": {
+        "arco_variable": "total_column_water_vapour",
+        "units": "kg m**-2",
+        "long_name": "Total column vertically-integrated water vapour",
+        "dtype": "<f4",
+        "chunks": [
+          1,
+          721,
+          1440
+        ],
+        "shape": [
+          1323648,
+          721,
+          1440
+        ]
+      },
+      "stl1": {
+        "arco_variable": "soil_temperature_level_1",
+        "units": "K",
+        "long_name": "Soil temperature level 1",
+        "dtype": "<f4",
+        "chunks": [
+          1,
+          721,
+          1440
+        ],
+        "shape": [
+          1323648,
+          721,
+          1440
+        ]
+      },
+      "stl2": {
+        "arco_variable": "soil_temperature_level_2",
+        "units": "K",
+        "long_name": "Soil temperature level 2",
+        "dtype": "<f4",
+        "chunks": [
+          1,
+          721,
+          1440
+        ],
+        "shape": [
+          1323648,
+          721,
+          1440
+        ]
+      },
+      "swvl1": {
+        "arco_variable": "volumetric_soil_water_layer_1",
+        "units": "m**3 m**-3",
+        "long_name": "Volumetric soil water layer 1",
+        "dtype": "<f4",
+        "chunks": [
+          1,
+          721,
+          1440
+        ],
+        "shape": [
+          1323648,
+          721,
+          1440
+        ]
+      },
+      "swvl2": {
+        "arco_variable": "volumetric_soil_water_layer_2",
+        "units": "m**3 m**-3",
+        "long_name": "Volumetric soil water layer 2",
+        "dtype": "<f4",
+        "chunks": [
+          1,
+          721,
+          1440
+        ],
+        "shape": [
+          1323648,
+          721,
+          1440
+        ]
+      },
+      "u": {
+        "arco_variable": "u_component_of_wind",
+        "units": "m s**-1",
+        "long_name": "U component of wind",
+        "dtype": "<f4",
+        "chunks": [
+          1,
+          37,
+          721,
+          1440
+        ],
+        "shape": [
+          1323648,
+          37,
+          721,
+          1440
+        ]
+      },
+      "v": {
+        "arco_variable": "v_component_of_wind",
+        "units": "m s**-1",
+        "long_name": "V component of wind",
+        "dtype": "<f4",
+        "chunks": [
+          1,
+          37,
+          721,
+          1440
+        ],
+        "shape": [
+          1323648,
+          37,
+          721,
+          1440
+        ]
+      },
+      "t": {
+        "arco_variable": "temperature",
+        "units": "K",
+        "long_name": "Temperature",
+        "dtype": "<f4",
+        "chunks": [
+          1,
+          37,
+          721,
+          1440
+        ],
+        "shape": [
+          1323648,
+          37,
+          721,
+          1440
+        ]
+      },
+      "w": {
+        "arco_variable": "vertical_velocity",
+        "units": "Pa s**-1",
+        "long_name": "Vertical velocity",
+        "dtype": "<f4",
+        "chunks": [
+          1,
+          37,
+          721,
+          1440
+        ],
+        "shape": [
+          1323648,
+          37,
+          721,
+          1440
+        ]
+      },
+      "z": {
+        "arco_variable": "geopotential",
+        "units": "m**2 s**-2",
+        "long_name": "Geopotential",
+        "dtype": "<f4",
+        "chunks": [
+          1,
+          37,
+          721,
+          1440
+        ],
+        "shape": [
+          1323648,
+          37,
+          721,
+          1440
+        ]
+      },
+      "q": {
+        "arco_variable": "specific_humidity",
+        "units": "kg kg**-1",
+        "long_name": "Specific humidity",
+        "dtype": "<f4",
+        "chunks": [
+          1,
+          37,
+          721,
+          1440
+        ],
+        "shape": [
+          1323648,
+          37,
+          721,
+          1440
+        ]
+      }
+    },
+    "level_units": "Hectopascal(hPa)",
+    "time": {
+      "units": "hours since 1900-01-01 00:00:00",
+      "shape": [
+        1323648
+      ],
+      "chunks": [
+        67706
+      ]
+    },
+    "n_channels_checked": 18,
+    "all_units_present": true,
+    "time_coord": {
+      "first": "1900-01-01T00:00:00",
+      "last": "2050-12-31T23:00:00",
+      "n": 1323648,
+      "step": "0 days 01:00:00",
+      "note": "the time coordinate is a fixed hourly template (1900–2050); data validity is given by the store attributes valid_time_start / valid_time_stop (ERA5) and valid_time_stop_era5t (preliminary ERA5T) — both recorded under attrs"
+    },
+    "validity_covers_2008_2025": true
+  },
+  "probed_at": "2026-12-20T21:59:29",
+  "n_arco_time_6h": 220608,
+  "n_wb2_era5_times": {
+    "2008": 92040,
+    "2022": 93544
+  },
+  "n_nnja_objects": {
+    "aircar": {
+      "2023": 1100,
+      "2024": 1349,
+      "2025": 1420
+    },
+    "sfcshp": {
+      "2023": 1460,
+      "2024": 1464,
+      "2025": 1460
+    }
+  },
+  "n_metar_2023_ok_hours": 8760
+}

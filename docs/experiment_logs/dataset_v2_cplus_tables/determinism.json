@@ -1,0 +1,151 @@
+{
+ "stamps": [
+  "2019011418",
+  "2019011500"
+ ],
+ "n_runs": 3,
+ "gpu": "NVIDIA RTX PRO 6000 Blackwell Workstation Edition",
+ "torch": "2.8.0+cu128",
+ "cuda": "12.8",
+ "cublas_workspace_config": ":4096:8",
+ "allow_tf32_matmul": false,
+ "allow_tf32_cudnn": true,
+ "model_load_s": 0.0,
+ "env": {
+  "CUDA_VISIBLE_DEVICES": "GPU-7f325da3-4c4e-9abc-9b82-13bd9b7dac72",
+  "NVIDIA_TF32_OVERRIDE": null,
+  "TORCH_CUDNN_V8_API_ENABLED": null,
+  "CUBLAS_WORKSPACE_CONFIG": ":4096:8"
+ },
+ "run_times_s": [
+  5.3,
+  1.27,
+  1.25
+ ],
+ "pairwise_bf16_default": {
+  "0-1": {
+   "bitwise": false,
+   "max_abs": 3.1875,
+   "mean_abs": 0.022723012158032803,
+   "max_abs_over_ref_std": 0.16302892652576884,
+   "per_group_max_abs": {
+    "10u": 0.03675079345703125,
+    "10v": 0.04964637756347656,
+    "2t": 0.047637939453125,
+    "msl": 3.1875,
+    "z": 2.46875,
+    "u": 0.11162635684013367,
+    "v": 0.14803504943847656,
+    "t": 0.063873291015625,
+    "q": 2.8111040592193604e-05,
+    "w": 0.013031363487243652
+   },
+   "rms": 0.07123990850540642
+  },
+  "0-2": {
+   "bitwise": false,
+   "max_abs": 2.3828125,
+   "mean_abs": 0.023089531365566025,
+   "max_abs_over_ref_std": 0.12225547090573058,
+   "per_group_max_abs": {
+    "10u": 0.03996086120605469,
+    "10v": 0.05699443817138672,
+    "2t": 0.043701171875,
+    "msl": 2.3828125,
+    "z": 2.1015625,
+    "u": 0.12609386444091797,
+    "v": 0.12558937072753906,
+    "t": 0.061492919921875,
+    "q": 3.369525074958801e-05,
+    "w": 0.01594686508178711
+   },
+   "rms": 0.07185961937737581
+  },
+  "1-2": {
+   "bitwise": false,
+   "max_abs": 2.859375,
+   "mean_abs": 0.022474994831754552,
+   "max_abs_over_ref_std": 0.09389403069281049,
+   "per_group_max_abs": {
+    "10u": 0.04365730285644531,
+    "10v": 0.039609670639038086,
+    "2t": 0.022705078125,
+    "msl": 2.859375,
+    "z": 2.125732421875,
+    "u": 0.1218719482421875,
+    "v": 0.11696434020996094,
+    "t": 0.03265380859375,
+    "q": 2.8738286346197128e-05,
+    "w": 0.012528061866760254
+   },
+   "rms": 0.06919704197724012
+  }
+ },
+ "deterministic_mode": {
+  "ok": false,
+  "error": "OutOfMemoryError('CUDA out of memory. Tried to allocate 37.22 GiB. GPU 0 has a total capacity of 94.97 GiB of which 11.76 GiB is free. Including non-PyTorch memory, this process has 83.18 GiB memory in use. Of the allocated memory 66.39 GiB is allocated by PyTorch, and 16.11 GiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://",
+  "settings": "torch.use_deterministic_algorithms(True) + CUBLAS_WORKSPACE_CONFIG=:4096:8"
+ },
+ "replay_new_vs_old": {
+  "bitwise": false,
+  "max_abs": 2.515625,
+  "mean_abs": 0.02734508642050153,
+  "max_abs_over_ref_std": 0.18018887134378747,
+  "per_group_max_abs": {
+   "10u": 0.060329437255859375,
+   "10v": 0.06884050369262695,
+   "2t": 0.0318603515625,
+   "msl": 2.390625,
+   "z": 2.515625,
+   "u": 0.13544082641601562,
+   "v": 0.1718425750732422,
+   "t": 0.0326080322265625,
+   "q": 5.455315113067627e-05,
+   "w": 0.01768040657043457
+  },
+  "rms": 0.0834229891472821
+ },
+ "replay_new_vs_run0": {
+  "bitwise": false,
+  "max_abs": 1.890625,
+  "mean_abs": 0.023036597284414595,
+  "max_abs_over_ref_std": 0.13532197988152814,
+  "per_group_max_abs": {
+   "10u": 0.03896808624267578,
+   "10v": 0.043248653411865234,
+   "2t": 0.0406494140625,
+   "msl": 1.890625,
+   "z": 1.8359375,
+   "u": 0.08393096923828125,
+   "v": 0.12495613098144531,
+   "t": 0.056671142578125,
+   "q": 3.345613367855549e-05,
+   "w": 0.015139102935791016
+  },
+  "rms": 0.07069604792518189
+ },
+ "replay_old_vs_run0": {
+  "bitwise": false,
+  "max_abs": 2.1640625,
+  "mean_abs": 0.02668512085398167,
+  "max_abs_over_ref_std": 0.16885060906786917,
+  "per_group_max_abs": {
+   "10u": 0.057938575744628906,
+   "10v": 0.06457805633544922,
+   "2t": 0.04290771484375,
+   "msl": 2.1171875,
+   "z": 2.1640625,
+   "u": 0.1247100830078125,
+   "v": 0.1502835750579834,
+   "t": 0.048797607421875,
+   "q": 4.830397665500641e-05,
+   "w": 0.013580083847045898
+  },
+  "rms": 0.08099773413742864
+ },
+ "verdict": {
+  "replay_diff_within_run_to_run_noise": true,
+  "ratio_replay_max_over_max_pairwise": 0.7892156862745098,
+  "note": "regrid weights identical (earthkit cache files unchanged since 2026-12-10/11); differences originate in the bf16 autocast forward"
+ }
+}

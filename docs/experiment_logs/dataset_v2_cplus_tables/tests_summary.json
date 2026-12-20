@@ -1,0 +1,38 @@
+{
+  "generated": "2026-12-20T22:29:51",
+  "git_head": "ffb17d84ff26bdad86f62e7145d90e0a1e11a956",
+  "cmd": [
+    "/home/user/ssd/jialiang/Projects/offgrid-da/.venv/bin/python",
+    "-m",
+    "pytest",
+    "tests",
+    "-q",
+    "-m",
+    "not slow and not requires_gcs",
+    "--junitxml=/home/user/ssd/jialiang/Projects/offgrid-da/outputs/dataset_v2_cplus/20261220/d4/pytest_full.xml",
+    "-p",
+    "no:cacheprovider"
+  ],
+  "mark": "not slow and not requires_gcs",
+  "exit_code": 0,
+  "wall_s": 390.3,
+  "tests": 361,
+  "passed": 360,
+  "failed": 0,
+  "skipped": 1,
+  "skipped_names": [
+    "test_device_guard_accepts_single_allowed_card"
+  ],
+  "new_module": {
+    "tests": 35,
+    "failed": []
+  },
+  "log": "/home/user/ssd/jialiang/Projects/offgrid-da/outputs/dataset_v2_cplus/20261220/d4/pytest_full.log",
+  "xml": "/home/user/ssd/jialiang/Projects/offgrid-da/outputs/dataset_v2_cplus/20261220/d4/pytest_full.xml",
+  "final_rerun_new_module_after_last_code_edit": {
+    "tests": 35,
+    "passed": 35,
+    "failed": 0,
+    "note": "tests/test_dataset_v2_cplus.py re-run after the final edits to audit/cost/readiness (not imported by the test module); full-suite numbers above were produced before those edits"
+  }
+}

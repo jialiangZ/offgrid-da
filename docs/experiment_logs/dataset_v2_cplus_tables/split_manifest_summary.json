@@ -1,0 +1,392 @@
+{
+  "experiment": "dataset_v2_cplus",
+  "kind": "split_manifest",
+  "version": "cplus_v1.manifest",
+  "plan": {
+    "path": "docs/DATASET_V2_CPLUS_PLAN.md",
+    "sha": "ffb17d84ff26bdad86f62e7145d90e0a1e11a956"
+  },
+  "generated": "2026-12-20T22:31:21",
+  "git_head": "ffb17d84ff26bdad86f62e7145d90e0a1e11a956",
+  "roles": {
+    "nc_train": {
+      "years": [
+        2008,
+        2017
+      ],
+      "cycles": 14612,
+      "numeric_access_this_round": true
+    },
+    "da_train": {
+      "years": [
+        2018,
+        2020
+      ],
+      "cycles": 4384,
+      "numeric_access_this_round": true
+    },
+    "validation": {
+      "years": [
+        2021,
+        2021
+      ],
+      "cycles": 1460,
+      "numeric_access_this_round": true
+    },
+    "historical": {
+      "years": [
+        2022,
+        2022
+      ],
+      "cycles": 1460,
+      "numeric_access_this_round": false
+    },
+    "primary_test": {
+      "years": [
+        2023,
+        2023
+      ],
+      "cycles": 1460,
+      "numeric_access_this_round": false
+    },
+    "secondary_test": {
+      "years": [
+        2024,
+        2024
+      ],
+      "cycles": 1464,
+      "numeric_access_this_round": false
+    },
+    "extended_test": {
+      "years": [
+        2025,
+        2025
+      ],
+      "cycles": 1460,
+      "numeric_access_this_round": false
+    }
+  },
+  "year_of_role": {
+    "2008": "nc_train",
+    "2009": "nc_train",
+    "2010": "nc_train",
+    "2011": "nc_train",
+    "2012": "nc_train",
+    "2013": "nc_train",
+    "2014": "nc_train",
+    "2015": "nc_train",
+    "2016": "nc_train",
+    "2017": "nc_train",
+    "2018": "da_train",
+    "2019": "da_train",
+    "2020": "da_train",
+    "2021": "validation",
+    "2022": "historical",
+    "2023": "primary_test",
+    "2024": "secondary_test",
+    "2025": "extended_test"
+  },
+  "conventions": {
+    "valid_time": "UTC; cycles 00/06/12/18; year = UTC valid-time year; [Jan-1 00Z, next Jan-1 00Z)",
+    "aifs_background": "valid t uses 0.25deg frames t-12h and t-6h, advanced 6h from t-6h; first cycle needs 2007-12-31 12/18 UTC",
+    "observations": "window (t-6h, t] lower open (V1.0.1); receipt <= t+30min (equality allowed); hourly history is context only and may cross 1 January",
+    "forecast": "grouped by initial year; valid time and its role recorded; training/tuning labels must stay in the partition"
+  },
+  "verification": {
+    "ok": true,
+    "problems": [],
+    "n": 26300,
+    "role_counts": {
+      "nc_train": 14612,
+      "da_train": 4384,
+      "validation": 1460,
+      "historical": 1460,
+      "primary_test": 1460,
+      "secondary_test": 1464,
+      "extended_test": 1460
+    },
+    "theory": {
+      "nc_train": 14612,
+      "da_train": 4384,
+      "validation": 1460,
+      "historical": 1460,
+      "primary_test": 1460,
+      "secondary_test": 1464,
+      "extended_test": 1460
+    },
+    "theory_total": 26300,
+    "first": "2008-01-01T00:00:00Z",
+    "last": "2025-12-31T18:00:00Z",
+    "per_role_spans": {
+      "nc_train": [
+        "2008-01-01T00:00:00Z",
+        "2017-12-31T18:00:00Z"
+      ],
+      "da_train": [
+        "2018-01-01T00:00:00Z",
+        "2020-12-31T18:00:00Z"
+      ],
+      "validation": [
+        "2021-01-01T00:00:00Z",
+        "2021-12-31T18:00:00Z"
+      ],
+      "historical": [
+        "2022-01-01T00:00:00Z",
+        "2022-12-31T18:00:00Z"
+      ],
+      "primary_test": [
+        "2023-01-01T00:00:00Z",
+        "2023-12-31T18:00:00Z"
+      ],
+      "secondary_test": [
+        "2024-01-01T00:00:00Z",
+        "2024-12-31T18:00:00Z"
+      ],
+      "extended_test": [
+        "2025-01-01T00:00:00Z",
+        "2025-12-31T18:00:00Z"
+      ]
+    }
+  },
+  "signature": "ab543db6723d97eb687224420475cbb80268e6ab0fef08286d4d21e3bb6a229b",
+  "n_cycles": 26300,
+  "calendar_signature": "ab543db6723d97eb687224420475cbb80268e6ab0fef08286d4d21e3bb6a229b",
+  "status_legend": {
+    "ok": "file present and registered with a verified sha",
+    "local": "file present (listing)",
+    "listed": "remote object listed (metadata only)",
+    "reused": "existing local artefact reused",
+    "invariant": "time-invariant asset",
+    "not_downloaded": "source has it, nothing local",
+    "absent": "no local artefact",
+    "remote_missing": "not listed on the source",
+    "unknown": "cannot be decided from metadata",
+    "not_required": "not needed for this role"
+  },
+  "summary": {
+    "nc_train": {
+      "cycles": 14612,
+      "aifs_input_t-12h": {
+        "listed": 14612
+      },
+      "aifs_input_t-6h": {
+        "listed": 14612
+      },
+      "aifs_background": {
+        "not_downloaded": 14612
+      },
+      "era5_1p5": {
+        "listed": 13152,
+        "reused": 1460
+      },
+      "static": {
+        "invariant": 14612
+      },
+      "aifs_checkpoint": {
+        "invariant": 14612
+      },
+      "pair_ok": 0
+    },
+    "da_train": {
+      "cycles": 4384,
+      "aifs_input_t-12h": {
+        "local": 4384
+      },
+      "aifs_input_t-6h": {
+        "local": 4384
+      },
+      "aifs_background": {
+        "ok": 4384
+      },
+      "era5_1p5": {
+        "reused": 4384
+      },
+      "metar": {
+        "local": 4384
+      },
+      "aircar": {
+        "local": 4352,
+        "partial_listed": 22,
+        "remote_missing": 10
+      },
+      "sfcshp": {
+        "local": 4384
+      },
+      "static": {
+        "invariant": 4384
+      },
+      "aifs_checkpoint": {
+        "invariant": 4384
+      },
+      "pair_ok": 4384
+    },
+    "validation": {
+      "cycles": 1460,
+      "aifs_input_t-12h": {
+        "local": 1460
+      },
+      "aifs_input_t-6h": {
+        "local": 1460
+      },
+      "aifs_background": {
+        "ok": 1460
+      },
+      "era5_1p5": {
+        "reused": 1460
+      },
+      "metar": {
+        "local": 1460
+      },
+      "aircar": {
+        "local": 1424,
+        "partial_listed": 8,
+        "remote_missing": 28
+      },
+      "sfcshp": {
+        "local": 1460
+      },
+      "static": {
+        "invariant": 1460
+      },
+      "aifs_checkpoint": {
+        "invariant": 1460
+      },
+      "pair_ok": 1460
+    },
+    "historical": {
+      "cycles": 1460,
+      "aifs_input_t-12h": {
+        "local": 1460
+      },
+      "aifs_input_t-6h": {
+        "local": 1460
+      },
+      "aifs_background": {
+        "ok": 1460
+      },
+      "era5_1p5": {
+        "reused": 1460
+      },
+      "metar": {
+        "local": 1460
+      },
+      "aircar": {
+        "local": 1337,
+        "partial_listed": 4,
+        "remote_missing": 119
+      },
+      "sfcshp": {
+        "local": 1460
+      },
+      "static": {
+        "invariant": 1460
+      },
+      "aifs_checkpoint": {
+        "invariant": 1460
+      },
+      "pair_ok": 1460
+    },
+    "primary_test": {
+      "cycles": 1460,
+      "aifs_input_t-12h": {
+        "listed": 1459,
+        "local": 1
+      },
+      "aifs_input_t-6h": {
+        "listed": 1459,
+        "local": 1
+      },
+      "aifs_background": {
+        "not_downloaded": 1459,
+        "ok": 1
+      },
+      "era5_1p5": {
+        "reused": 1460
+      },
+      "metar": {
+        "listed": 1460
+      },
+      "aircar": {
+        "listed": 1095,
+        "partial_listed": 10,
+        "remote_missing": 355
+      },
+      "sfcshp": {
+        "listed": 1460
+      },
+      "static": {
+        "invariant": 1460
+      },
+      "aifs_checkpoint": {
+        "invariant": 1460
+      },
+      "pair_ok": 1
+    },
+    "secondary_test": {
+      "cycles": 1464,
+      "aifs_input_t-12h": {
+        "listed": 1464
+      },
+      "aifs_input_t-6h": {
+        "listed": 1464
+      },
+      "aifs_background": {
+        "not_downloaded": 1464
+      },
+      "era5_1p5": {
+        "listed_regrid_required": 1464
+      },
+      "metar": {
+        "remote_missing": 1464
+      },
+      "aircar": {
+        "listed": 1325,
+        "partial_listed": 48,
+        "remote_missing": 91
+      },
+      "sfcshp": {
+        "listed": 1464
+      },
+      "static": {
+        "invariant": 1464
+      },
+      "aifs_checkpoint": {
+        "invariant": 1464
+      },
+      "pair_ok": 0
+    },
+    "extended_test": {
+      "cycles": 1460,
+      "aifs_input_t-12h": {
+        "listed": 1460
+      },
+      "aifs_input_t-6h": {
+        "listed": 1460
+      },
+      "aifs_background": {
+        "not_downloaded": 1460
+      },
+      "era5_1p5": {
+        "listed_regrid_required": 1460
+      },
+      "metar": {
+        "remote_missing": 1460
+      },
+      "aircar": {
+        "listed": 1410,
+        "partial_listed": 20,
+        "remote_missing": 30
+      },
+      "sfcshp": {
+        "listed": 1460
+      },
+      "static": {
+        "invariant": 1460
+      },
+      "aifs_checkpoint": {
+        "invariant": 1460
+      },
+      "pair_ok": 0
+    }
+  }
+}

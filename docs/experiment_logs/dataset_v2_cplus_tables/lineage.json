@@ -1,0 +1,354 @@
+{
+  "experiment": "dataset_v2_cplus",
+  "generated": "2026-12-20T22:30:57",
+  "git_head": "ffb17d84ff26bdad86f62e7145d90e0a1e11a956",
+  "plan_sha": "ffb17d84ff26bdad86f62e7145d90e0a1e11a956",
+  "fit_scopes": {
+    "nc": [
+      2008,
+      2017
+    ],
+    "da": [
+      2018,
+      2020
+    ],
+    "selection": [
+      2021,
+      2021
+    ]
+  },
+  "rule": "NC data-driven statistics: fit only on 2008–2017. DA-specific statistics: fit only on 2018–2020 (against the frozen new NC). Old 2018–2020 input statistics and da_09 weights: historical diagnosis only.",
+  "components": [
+    {
+      "component": "aifs_single_1_1_checkpoint",
+      "kind": "forecast model weights",
+      "path": "/home/user/ssd/jialiang/Projects/offgrid-da/experiments/aifs-background/v1.1/aifs-single-mse-1.1.ckpt",
+      "fit_years": "through 2022 (pretraining + fine-tuning; ECMWF AIFS 1.1 §2–3)",
+      "nc_fit": "n/a (external model, disclosed)",
+      "da_fit": "n/a (external model, disclosed)",
+      "selection": "n/a (external model, disclosed)",
+      "source_version": "ecmwf/aifs-single-1.1 @ HF; sha256 6acedcd2baee0e4a9ac6e8a9193b594247305801a26932aca5a3dee49ac3da8c",
+      "license": "ECMWF AIFS weights — CC BY 4.0 per model card; ECMWF licence terms recorded in P0_NOTES",
+      "note": "Used only as the +6 h background generator (same chain for every role). AIFS itself saw 2008–2022 in training → 2023–2025 are out-of-sample for AIFS; 2008–2022 in-window (disclosed, plan §1). Not a fit input of NC/DA."
+    },
+    {
+      "component": "regrid_input_0p25_to_n320",
+      "kind": "operator",
+      "path": "earthkit-regrid db",
+      "fit_years": null,
+      "nc_fit": "invariant",
+      "da_fit": "invariant",
+      "selection": "invariant",
+      "source_version": "earthkit.regrid 0.4.0, linear, (0.25,0.25)->N320",
+      "license": "Apache-2.0 (earthkit)",
+      "note": "Fixed interpolation weights; version pinned by the AIFS venv."
+    },
+    {
+      "component": "regrid_output_n320_to_1p5",
+      "kind": "operator",
+      "path": "experiments/aifs-background/run_aifs_background.py::box7_stride6",
+      "fit_years": null,
+      "nc_fit": "invariant",
+      "da_fit": "invariant",
+      "selection": "invariant",
+      "source_version": "N320->0.25 linear + 7x7 box mean, stride 6 (era5_240 area-average convention)",
+      "license": "internal",
+      "note": "Fixed; verified bit-for-bit in the D3 replay."
+    },
+    {
+      "component": "legacy_state_stats_da12",
+      "kind": "state normalisation",
+      "path": "/home/user/ssd/jialiang/Projects/offgrid-da/outputs/single_da_12_aifs_background/normalization.json",
+      "fit_years": [
+        2018,
+        2019,
+        2020
+      ],
+      "nc_fit": "INADMISSIBLE (historical only)",
+      "da_fit": "admissible",
+      "selection": "INADMISSIBLE (historical only)",
+      "source_version": "prepare_full_state_input.py (82 ch moments)",
+      "license": "internal",
+      "note": "Fitted on 2018–2020 AIFS backgrounds. Not admissible for the C+ NC fit or selection; for the DA fit the years match but the background (frozen new NC) differs → refit.",
+      "sha256": "2c434e6505384f4aa51705e76d5e1b592a0728fe74ac140747058f74b3057f7d"
+    },
+    {
+      "component": "legacy_loss_weights_da09",
+      "kind": "loss weights",
+      "path": "/home/user/ssd/jialiang/Projects/offgrid-da/outputs/single_da_09_full82_loss_balanced/loss_statistics.json",
+      "fit_years": [
+        2018,
+        2019,
+        2020
+      ],
+      "nc_fit": "INADMISSIBLE (historical only)",
+      "da_fit": "admissible",
+      "selection": "INADMISSIBLE (historical only)",
+      "source_version": "error-balanced v1; data_signature 614c6fff9cd7cd464bdab0fe187098856e66886d17ea918ec1eb82dc3b62cb04",
+      "license": "internal",
+      "note": "Frozen da_09 weights (2018–2020). Not admissible for NC fit/selection; DA must re-estimate the same formula on 2018–2020 errors against the new NC (access.refit_loss_weights).",
+      "sha256": "bb22d6060334db7a03d5c5bdc12c82fcf5df3a19968bbc4b7955b86eb0143657"
+    },
+    {
+      "component": "v1_obs_moments_stats",
+      "kind": "observation statistics",
+      "path": "/home/user/ssd/jialiang/Projects/offgrid-da/outputs/dataset_v1/stats/751b74641d13ff68672da1078afed854113f6da839a56e44ce768b5f91d55b58",
+      "fit_years": [
+        2018,
+        2019,
+        2020
+      ],
+      "nc_fit": "INADMISSIBLE (historical only)",
+      "da_fit": "admissible",
+      "selection": "INADMISSIBLE (historical only)",
+      "source_version": "dataset_v1.stats signature 751b74641d13ff68",
+      "license": "internal",
+      "note": "Fitted on 2018–2020 train cycles (background = AIFS +6h). DA-only: years match, background changes → refit against the frozen new NC; never for NC."
+    },
+    {
+      "component": "phase1a_A_s42_best",
+      "kind": "legacy NC weights",
+      "path": "/home/user/ssd/jialiang/Projects/offgrid-da/outputs/phase1a_nc_selection/runs/A/s42/best.pt",
+      "fit_years": [
+        2018,
+        2019,
+        2020
+      ],
+      "nc_fit": "INADMISSIBLE (historical only)",
+      "da_fit": "admissible",
+      "selection": "INADMISSIBLE (historical only)",
+      "source_version": "sha256 MISSING",
+      "license": "internal",
+      "note": "Research candidate / control of Phase 1A (AIFS background, 2018–2020). Historical reference only — not used to initialise the C+ NC (plan preamble)."
+    },
+    {
+      "component": "phase1a_S_s42_best",
+      "kind": "legacy NC weights",
+      "path": "/home/user/ssd/jialiang/Projects/offgrid-da/outputs/phase1a_nc_selection/runs/S/s42/best.pt",
+      "fit_years": [
+        2018,
+        2019,
+        2020
+      ],
+      "nc_fit": "INADMISSIBLE (historical only)",
+      "da_fit": "admissible",
+      "selection": "INADMISSIBLE (historical only)",
+      "source_version": "sha256 MISSING",
+      "license": "internal",
+      "note": "Research candidate / control of Phase 1A (AIFS background, 2018–2020). Historical reference only — not used to initialise the C+ NC (plan preamble)."
+    },
+    {
+      "component": "h6_s42_best",
+      "kind": "legacy DA weights",
+      "path": "/home/user/ssd/jialiang/Projects/offgrid-da/outputs/obs_time_pilot/runs/h6/seed42/best.pt",
+      "fit_years": [
+        2018,
+        2019,
+        2020
+      ],
+      "nc_fit": "INADMISSIBLE (historical only)",
+      "da_fit": "admissible",
+      "selection": "INADMISSIBLE (historical only)",
+      "source_version": "sha256 3b91b5004e29e8c6d0ee38458843aed97a874aead941e13b31c0a496e1e96bc5",
+      "license": "internal",
+      "note": "Historical DA line; never used for C+."
+    },
+    {
+      "component": "da12_s42_da_best",
+      "kind": "legacy DA weights",
+      "path": "/home/user/ssd/jialiang/Projects/offgrid-da/outputs/single_da_12_aifs_background/seed42/da/formal/best.pt",
+      "fit_years": [
+        2018,
+        2019,
+        2020
+      ],
+      "nc_fit": "INADMISSIBLE (historical only)",
+      "da_fit": "admissible",
+      "selection": "INADMISSIBLE (historical only)",
+      "source_version": "sha256 83de2f014b03615be88ad155932b0da4af01c6e42fb0263c548e177008090ee7",
+      "license": "internal",
+      "note": "Historical DA line; never used for C+."
+    },
+    {
+      "component": "static_1p5",
+      "kind": "static fields",
+      "path": "/home/user/ssd/jialiang/Projects/offgrid-da/outputs/dataset_v1/static/static_1p5.npz",
+      "fit_years": null,
+      "nc_fit": "invariant",
+      "da_fit": "invariant",
+      "selection": "invariant",
+      "source_version": "sha256 42db637869a95a0624867f30b077a5bb8a69ea5d9fbf7489da80a689a43922c9",
+      "license": "Copernicus ERA5 (open data)",
+      "note": "Time-invariant (lsm, orography, geometry). Same file for all roles."
+    },
+    {
+      "component": "metar_station_split",
+      "kind": "station split",
+      "path": "offgrid_da.data.stations.station_role",
+      "fit_years": null,
+      "nc_fit": "invariant",
+      "da_fit": "invariant",
+      "selection": "invariant",
+      "source_version": "20 % held-out, seed 42; 7 alias groups",
+      "license": "internal",
+      "note": "Station-level, time-independent → reusable for every role; held-out stations never enter any fit."
+    },
+    {
+      "component": "obs_operator_qc_chains",
+      "kind": "operator / QC",
+      "path": "offgrid_da.dataset_v1.{operator,views,metar_view}",
+      "fit_years": null,
+      "nc_fit": "invariant",
+      "da_fit": "invariant",
+      "selection": "invariant",
+      "source_version": "V1.0.1 rules (window (t−6h,t], receipt ≤ t+30 min, dedup keys, IOB* drifting-buoy family)",
+      "license": "internal",
+      "note": "Rule-based; no fitted quantity."
+    },
+    {
+      "component": "arco_era5_v3",
+      "kind": "reanalysis 0.25° (AIFS inputs)",
+      "path": "gs://gcp-public-data-arco-era5/ar/full_37-1h-0p25deg-chunk-1.zarr-v3",
+      "fit_years": null,
+      "nc_fit": "invariant",
+      "da_fit": "invariant",
+      "selection": "invariant",
+      "source_version": {
+        "valid_time_start": "1940-01-01",
+        "last_updated": "2026-12-20 02:56:33.835242+00:00",
+        "valid_time_stop": "2026-09-30",
+        "valid_time_stop_era5t": "2026-12-14"
+      },
+      "license": "Copernicus ERA5 — open data (GCP public dataset)",
+      "note": "Time index / chunking / units from .zmetadata; the 90 AIFS input channels are all present (audit.channels)."
+    },
+    {
+      "component": "wb2_era5_conservative_1p5",
+      "kind": "reanalysis 1.5° (targets 2008–2022)",
+      "path": "gs://weatherbench2/datasets/era5/1959-{2022,2023_01_10}-6h-240x121_equiangular_with_poles_conservative.zarr",
+      "fit_years": null,
+      "nc_fit": "invariant",
+      "da_fit": "invariant",
+      "selection": "invariant",
+      "source_version": {
+        "2008": {
+          "store": "gs://weatherbench2/datasets/era5/1959-2022-6h-240x121_equiangular_with_poles_conservative.zarr",
+          "first": "1959-01-02T00:00:00",
+          "last": "2021-12-31T18:00:00",
+          "n": 92040
+        },
+        "2022": {
+          "store": "gs://weatherbench2/datasets/era5/1959-2023_01_10-6h-240x121_equiangular_with_poles_conservative.zarr",
+          "first": "1959-01-01T00:00:00",
+          "last": "2023-01-10T18:00:00",
+          "n": 93544
+        }
+      },
+      "license": "Copernicus ERA5 — open data (WeatherBench2)",
+      "note": "Two vintages: …1959-2022 covers 2008–2021 (time axis ends 2021-12-31T18); …1959-2023_01_10 covers 2022. 2023–2025 only through the ARCO first-order conservative regrid (prepare_era5_2023_arco.py, validated on 2022)."
+    },
+    {
+      "component": "nnja_convbufr",
+      "kind": "observations (ACARS / drifting buoys)",
+      "path": "s3://noaa-reanalyses-pds/observations/reanalysis/conv/convbufr/{aircar,sfcshp}",
+      "fit_years": null,
+      "nc_fit": "invariant",
+      "da_fit": "invariant",
+      "selection": "invariant",
+      "source_version": {
+        "aircar/2023": {
+          "objects": 1100,
+          "bytes": 15007910712,
+          "pages": 2,
+          "cycles": 1100,
+          "inventory_v1_cycles_present": 1100,
+          "inventory_v1_objects": 1100
+        },
+        "aircar/2024": {
+          "objects": 1349,
+          "bytes": 19635999960,
+          "pages": 2,
+          "cycles": 1349
+        },
+        "aircar/2025": {
+          "objects": 1420,
+          "bytes": 25983259808,
+          "pages": 2,
+          "cycles": 1420
+        },
+        "sfcshp/2023": {
+          "objects": 1460,
+          "bytes": 14593473384,
+          "pages": 2,
+          "cycles": 1460,
+          "inventory_v1_cycles_present": 1460,
+          "inventory_v1_objects": 1460
+        },
+        "sfcshp/2024": {
+          "objects": 1464,
+          "bytes": 14741963920,
+          "pages": 2,
+          "cycles": 1464
+        },
+        "sfcshp/2025": {
+          "objects": 1460,
+          "bytes": 14925334072,
+          "pages": 2,
+          "cycles": 1460
+        }
+      },
+      "license": "NOAA/NCEP NNJA — U.S. Government work (public domain)",
+      "note": "Listings 2018–2025 (fresh ListObjectsV2 for 2023–2025); archive gaps recorded per cycle in missing.csv."
+    },
+    {
+      "component": "wb2_metar_madis_hourly",
+      "kind": "observations (METAR)",
+      "path": "gs://weatherbench2/datasets/metar/metar-timeObs-by-hour_2001-07-01T00_2024-01-01T00",
+      "fit_years": null,
+      "nc_fit": "invariant",
+      "da_fit": "invariant",
+      "selection": "invariant",
+      "source_version": {
+        "layout": "metar-timeObs-by-hour_2001-07-01T00_2024-01-01T00",
+        "layouts_visible": null,
+        "head_2023": {
+          "probed": 8760,
+          "200": 8760,
+          "404": 0,
+          "other": 0,
+          "first_404": null
+        },
+        "head_2024_2025": {
+          "probed": 96,
+          "200": 0,
+          "404": 96,
+          "other": 0
+        }
+      },
+      "license": "NOAA MADIS public data via WeatherBench2",
+      "note": "Hourly partitions 2001-07-01 → 2024-01-01T00. 2023 listed; 2024–2025 absent from this layout (UNKNOWN alternative)."
+    },
+    {
+      "component": "external_healda_v2",
+      "kind": "external model card (reference)",
+      "path": "https://huggingface.co/nvidia/healda-v2",
+      "fit_years": "2025+ out-of-sample per model card",
+      "nc_fit": "n/a (external model, disclosed)",
+      "da_fit": "n/a (external model, disclosed)",
+      "selection": "n/a (external model, disclosed)",
+      "source_version": "HealDA v2",
+      "license": "NVIDIA (model card)",
+      "note": "Candidate external comparison on extended_test only; inputs contain METAR → evaluate on held-out stations."
+    }
+  ],
+  "refit_interfaces": {
+    "loss_weights": "offgrid_da.dataset_v2.access.refit_loss_weights(mse_by_cycle, model='nc'|'da') — same formula as scripts/error_balanced.fit_weights, signed with fit years; assert_stats_header rejects unsigned (legacy) headers",
+    "state_stats": "compute 82-ch moments over the fit-scope backgrounds only; header {fit_years, fit_years_signature, split_version} required",
+    "reconciliation": "access.reconcile_scales(new, old) → per-channel std ratio and mean shift; access.score_under_scale reports physical RMSE under each scale — diagnostic only",
+    "units": "access.normalize / denormalize / round_trip_check at the model boundary (physical units ↔ normalised)"
+  },
+  "assets_table_v1": {
+    "path": "/home/user/ssd/jialiang/Projects/offgrid-da/outputs/dataset_v1/audit/assets.csv",
+    "n": 23
+  }
+}

@@ -1,0 +1,668 @@
+{
+  "generated": "2026-12-20T22:23:10",
+  "git_head": "ffb17d84ff26bdad86f62e7145d90e0a1e11a956",
+  "measured": {
+    "download": [
+      {
+        "at": "2026-12-20T22:16:10",
+        "stage": "download",
+        "status": "ok",
+        "git_head": "ffb17d84ff26bdad86f62e7145d90e0a1e11a956",
+        "pilot": "y2008",
+        "exit_code": 0,
+        "wall_s": 59.3,
+        "shards_requested": [
+          "2007123112",
+          "2007123118",
+          "2008010100",
+          "2008010106",
+          "2008010112"
+        ],
+        "shards_new": [
+          "2007123112.npy.zst",
+          "2007123118.npy.zst",
+          "2008010100.npy.zst",
+          "2008010106.npy.zst",
+          "2008010112.npy.zst"
+        ],
+        "bytes_new": 1039384263,
+        "MiB_per_s": 16.7,
+        "workers": 2,
+        "log": "/home/user/ssd/jialiang/Projects/offgrid-da/outputs/dataset_v2_cplus/20261220/pilot/logs/download_y2008.log"
+      },
+      {
+        "at": "2026-12-20T22:17:32",
+        "stage": "download",
+        "status": "ok",
+        "git_head": "ffb17d84ff26bdad86f62e7145d90e0a1e11a956",
+        "pilot": "y2012",
+        "exit_code": 0,
+        "wall_s": 62.3,
+        "shards_requested": [
+          "2012022812",
+          "2012022818",
+          "2012022900",
+          "2012022906",
+          "2012022912"
+        ],
+        "shards_new": [
+          "2012022812.npy.zst",
+          "2012022818.npy.zst",
+          "2012022900.npy.zst",
+          "2012022906.npy.zst",
+          "2012022912.npy.zst"
+        ],
+        "bytes_new": 1046022822,
+        "MiB_per_s": 16.02,
+        "workers": 2,
+        "log": "/home/user/ssd/jialiang/Projects/offgrid-da/outputs/dataset_v2_cplus/20261220/pilot/logs/download_y2012.log"
+      },
+      {
+        "at": "2026-12-20T22:18:42",
+        "stage": "download",
+        "status": "ok",
+        "git_head": "ffb17d84ff26bdad86f62e7145d90e0a1e11a956",
+        "pilot": "y2017",
+        "exit_code": 0,
+        "wall_s": 49.2,
+        "shards_requested": [
+          "2017123012",
+          "2017123018",
+          "2017123100",
+          "2017123106"
+        ],
+        "shards_new": [
+          "2017123012.npy.zst",
+          "2017123018.npy.zst",
+          "2017123100.npy.zst",
+          "2017123106.npy.zst"
+        ],
+        "bytes_new": 834190747,
+        "MiB_per_s": 16.18,
+        "workers": 2,
+        "log": "/home/user/ssd/jialiang/Projects/offgrid-da/outputs/dataset_v2_cplus/20261220/pilot/logs/download_y2017.log"
+      }
+    ],
+    "chain": [
+      {
+        "at": "2026-12-20T22:14:57",
+        "stage": "chain",
+        "status": "ok",
+        "git_head": "ffb17d84ff26bdad86f62e7145d90e0a1e11a956",
+        "pilot": "replay_2019",
+        "cwd": "/home/user/ssd/jialiang/Projects/offgrid-da/experiments/aifs-background",
+        "gpu_uuid": "GPU-7f325da3-4c4e-9abc-9b82-13bd9b7dac72",
+        "gpu_index_physical": 3,
+        "exit_code": 0,
+        "wall_s": 23.1,
+        "gpu_seconds": 23.1,
+        "gpu_hours": 0.0064,
+        "peak_rss_GiB": null,
+        "peak_vram_MiB": 50677,
+        "vram_samples": 41,
+        "n_outputs": 5,
+        "outputs": [
+          "state_20190115T00.npz",
+          "state_20190115T06.npz",
+          "state_20190115T12.npz",
+          "state_20190115T18.npz",
+          "state_20190116T00.npz"
+        ],
+        "output_bytes": 41125254,
+        "user_s": 27.28,
+        "sys_s": 6.34,
+        "log": "/home/user/ssd/jialiang/Projects/offgrid-da/outputs/dataset_v2_cplus/20261220/pilot/logs/chain_replay_2019.log",
+        "seconds_per_output": 4.6,
+        "cache_state": "shards read from the HDD array for the first time in this run (cold page cache for these files); constants reused (HDD)"
+      },
+      {
+        "at": "2026-12-20T22:16:30",
+        "stage": "chain",
+        "status": "ok",
+        "git_head": "ffb17d84ff26bdad86f62e7145d90e0a1e11a956",
+        "pilot": "y2008",
+        "cwd": "/home/user/ssd/jialiang/Projects/offgrid-da/experiments/aifs-background",
+        "gpu_uuid": "GPU-7f325da3-4c4e-9abc-9b82-13bd9b7dac72",
+        "gpu_index_physical": 3,
+        "exit_code": 0,
+        "wall_s": 19.4,
+        "gpu_seconds": 19.4,
+        "gpu_hours": 0.0054,
+        "peak_rss_GiB": null,
+        "peak_vram_MiB": 50677,
+        "vram_samples": 34,
+        "n_outputs": 4,
+        "outputs": [
+          "state_20080101T00.npz",
+          "state_20080101T06.npz",
+          "state_20080101T12.npz",
+          "state_20080101T18.npz"
+        ],
+        "output_bytes": 32975076,
+        "user_s": 25.02,
+        "sys_s": 5.0,
+        "log": "/home/user/ssd/jialiang/Projects/offgrid-da/outputs/dataset_v2_cplus/20261220/pilot/logs/chain_y2008.log",
+        "seconds_per_output": 4.9,
+        "cache_state": "shards read from the HDD array for the first time in this run (cold page cache for these files); constants reused (HDD)"
+      },
+      {
+        "at": "2026-12-20T22:17:52",
+        "stage": "chain",
+        "status": "ok",
+        "git_head": "ffb17d84ff26bdad86f62e7145d90e0a1e11a956",
+        "pilot": "y2012",
+        "cwd": "/home/user/ssd/jialiang/Projects/offgrid-da/experiments/aifs-background",
+        "gpu_uuid": "GPU-7f325da3-4c4e-9abc-9b82-13bd9b7dac72",
+        "gpu_index_physical": 3,
+        "exit_code": 0,
+        "wall_s": 20.0,
+        "gpu_seconds": 20.0,
+        "gpu_hours": 0.0056,
+        "peak_rss_GiB": null,
+        "peak_vram_MiB": 50677,
+        "vram_samples": 35,
+        "n_outputs": 4,
+        "outputs": [
+          "state_20120229T00.npz",
+          "state_20120229T06.npz",
+          "state_20120229T12.npz",
+          "state_20120229T18.npz"
+        ],
+        "output_bytes": 32938514,
+        "user_s": 25.08,
+        "sys_s": 5.55,
+        "log": "/home/user/ssd/jialiang/Projects/offgrid-da/outputs/dataset_v2_cplus/20261220/pilot/logs/chain_y2012.log",
+        "seconds_per_output": 5.0,
+        "cache_state": "shards read from the HDD array for the first time in this run (cold page cache for these files); constants reused (HDD)"
+      },
+      {
+        "at": "2026-12-20T22:19:02",
+        "stage": "chain",
+        "status": "ok",
+        "git_head": "ffb17d84ff26bdad86f62e7145d90e0a1e11a956",
+        "pilot": "y2017",
+        "cwd": "/home/user/ssd/jialiang/Projects/offgrid-da/experiments/aifs-background",
+        "gpu_uuid": "GPU-7f325da3-4c4e-9abc-9b82-13bd9b7dac72",
+        "gpu_index_physical": 3,
+        "exit_code": 0,
+        "wall_s": 20.4,
+        "gpu_seconds": 20.4,
+        "gpu_hours": 0.0057,
+        "peak_rss_GiB": null,
+        "peak_vram_MiB": 50677,
+        "vram_samples": 36,
+        "n_outputs": 4,
+        "outputs": [
+          "state_20171231T00.npz",
+          "state_20171231T06.npz",
+          "state_20171231T12.npz",
+          "state_20171231T18.npz"
+        ],
+        "output_bytes": 32879424,
+        "user_s": 25.06,
+        "sys_s": 5.48,
+        "log": "/home/user/ssd/jialiang/Projects/offgrid-da/outputs/dataset_v2_cplus/20261220/pilot/logs/chain_y2017.log",
+        "seconds_per_output": 5.1,
+        "cache_state": "shards read from the HDD array for the first time in this run (cold page cache for these files); constants reused (HDD)"
+      }
+    ],
+    "shard_bytes": {
+      "n_local": 7314,
+      "mean": 206854253.95269346,
+      "min": 200052083,
+      "max": 212453578
+    },
+    "stage_profile": {
+      "device": "cuda",
+      "stamps": [
+        "2019011418",
+        "2019011500"
+      ],
+      "torch": "2.8.0+cu128",
+      "gpu": "NVIDIA RTX PRO 6000 Blackwell Workstation Edition",
+      "regrid_matrix_load_s": 0.146,
+      "model_load_s": 0.0,
+      "pass1_cold": {
+        "zstd_load_t-6h_s": 0.43,
+        "bytes_t-6h": 207689936,
+        "zstd_load_t_s": 0.44,
+        "bytes_t": 206474279,
+        "regrid_in_s": 0.45,
+        "inference_s": 4.62,
+        "peak_vram_MiB": 34177,
+        "regrid_out_box_s": 0.48,
+        "write_s": 0.29,
+        "write_bytes": 8228070,
+        "total_s": 7.12,
+        "pass": "cold"
+      },
+      "pass2_warm": {
+        "zstd_load_t-6h_s": 0.28,
+        "bytes_t-6h": 207689936,
+        "zstd_load_t_s": 0.28,
+        "bytes_t": 206474279,
+        "regrid_in_s": 0.43,
+        "inference_s": 0.57,
+        "peak_vram_MiB": 34177,
+        "regrid_out_box_s": 0.48,
+        "write_s": 0.29,
+        "write_bytes": 8227439,
+        "total_s": 2.62,
+        "pass": "warm"
+      },
+      "replay_consistency": {
+        "bitwise_equal_cold_vs_warm": false
+      },
+      "note": "timing only; cold = first read of these shards in this process (HDD, page cache not pre-warmed by this process), warm = second read",
+      "gpu_index_physical": 3,
+      "gpu_uuid": "GPU-7f325da3-4c4e-9abc-9b82-13bd9b7dac72"
+    },
+    "download_MiB_per_s_at_workers": {
+      "2": 16.3
+    },
+    "download_bytes_per_shard_measured": 208542702.0,
+    "seconds_per_output_measured": 4.88,
+    "outputs_per_h_measured": 738.0,
+    "peak_rss_GiB": 0,
+    "peak_vram_MiB": 50677,
+    "model_overhead_s_first_run": -1.2999999999999972,
+    "stage_seconds": {
+      "pass1_cold": {
+        "zstd_load_t-6h_s": 0.43,
+        "zstd_load_t_s": 0.44,
+        "regrid_in_s": 0.45,
+        "inference_s": 4.62,
+        "regrid_out_box_s": 0.48,
+        "write_s": 0.29,
+        "total_s": 7.12
+      },
+      "pass2_warm": {
+        "zstd_load_t-6h_s": 0.28,
+        "zstd_load_t_s": 0.28,
+        "regrid_in_s": 0.43,
+        "inference_s": 0.57,
+        "regrid_out_box_s": 0.48,
+        "write_s": 0.29,
+        "total_s": 2.62
+      }
+    },
+    "model_load_s": 0.0,
+    "write_bytes_per_output": 8228070
+  },
+  "historical_at_scale_this_host": {
+    "bg_gen_outputs_per_h": {
+      "2018": {
+        "n": 73,
+        "first": 936.0,
+        "last": 869.0,
+        "min": 860.0,
+        "max": 936.0
+      },
+      "2019": {
+        "n": 73,
+        "first": 969.0,
+        "last": 940.0,
+        "min": 928.0,
+        "max": 969.0
+      },
+      "2020": {
+        "n": 73,
+        "first": 999.0,
+        "last": 923.0,
+        "min": 889.0,
+        "max": 999.0
+      },
+      "2021": {
+        "n": 73,
+        "first": 982.0,
+        "last": 876.0,
+        "min": 862.0,
+        "max": 992.0
+      },
+      "2022": {
+        "n": 73,
+        "first": 961.0,
+        "last": 936.0,
+        "min": 907.0,
+        "max": 966.0
+      }
+    },
+    "fetch_shards_per_h": {
+      "2018": {
+        "n": 14,
+        "min": 60.0,
+        "max": 277.0,
+        "workers": 12,
+        "proxy_cap_MiB_s": 30
+      },
+      "2019": {
+        "n": 14,
+        "min": 252.0,
+        "max": 279.0,
+        "workers": 12,
+        "proxy_cap_MiB_s": 30
+      },
+      "2020": {
+        "n": 13,
+        "min": 213.0,
+        "max": 279.0,
+        "workers": 12,
+        "proxy_cap_MiB_s": 30
+      },
+      "2021": {
+        "n": 14,
+        "min": 251.0,
+        "max": 274.0,
+        "workers": 12,
+        "proxy_cap_MiB_s": 30
+      },
+      "2022": {
+        "n": 14,
+        "min": 251.0,
+        "max": 275.0,
+        "workers": 12,
+        "proxy_cap_MiB_s": 30
+      }
+    },
+    "era5_1p5_bytes_per_year": {
+      "2023": 13906763976,
+      "2020": 13944886748,
+      "2021": 13906786236,
+      "2018": 13906786236,
+      "2019": 13906786236,
+      "2017": 13906786236,
+      "2022": 13906786236
+    },
+    "v1_decode": {
+      "objects": 14436,
+      "rows": 1009839483,
+      "decode_seconds_sum": 872382.6299999999,
+      "canonical_bytes": 23134100972,
+      "years": 5,
+      "cpu_hours_per_year": 48.5,
+      "canonical_GiB_per_year": 4.31,
+      "raw_GiB_per_year": 23.3
+    },
+    "source": "/home/user/ssd/jialiang/Projects/offgrid-da/outputs/data_rebuild_1p5"
+  },
+  "extrapolated": {
+    "nc_decade_2008_2017": {
+      "label": "NC ten years 2008–2017 (nc_train)",
+      "cycles": 14612,
+      "new_shards": 14614,
+      "reused_shards_not_charged": 0,
+      "backgrounds": 14612,
+      "measured_inputs": {
+        "shard_bytes_mean": 208542702.0,
+        "seconds_per_output": 4.88,
+        "download_MiB_per_s_2_workers": 16.3,
+        "historical_bg_outputs_per_h": [
+          869.0,
+          940.0,
+          923.0,
+          876.0,
+          936.0
+        ],
+        "historical_fetch_shards_per_h_12w": 279.0,
+        "era5_1p5_bytes_per_year": 13912225986.285715,
+        "v1_decode_cpu_h_per_year": 48.5
+      },
+      "extrapolated": {
+        "external_traffic_GiB": 2967.9,
+        "of_which": {
+          "aifs_inputs_GiB": 2838.3,
+          "era5_1p5_GiB": 129.6,
+          "nnja_GiB": 0.0,
+          "metar_GiB": 0.0
+        },
+        "shard_bytes_measured_GiB": 0.1942,
+        "seconds_per_output_measured": 4.88,
+        "uplink_MiB_per_s_measured_2w": 16.3,
+        "hdd_resident_keep_inputs_TiB": 3.01,
+        "hdd_resident_transient_inputs_TiB": 0.24,
+        "staging_peak_per_month_GiB": 25.7,
+        "gpu_hours_bg_gen_measured_small_batch": 19.81,
+        "gpu_hours_bg_gen_at_hist_rate": 16.81,
+        "download_wall_h": {
+          "download_2_workers": 49.5,
+          "download_12_workers_proxy30": 52.4,
+          "gpu_bg_gen_measured_small_batch": 19.8,
+          "gpu_bg_gen_historical_rate": 16.8,
+          "nnja_decode_cpu_serial": 0,
+          "nnja_decode_wall_8_workers": 0
+        },
+        "nnja_decode_cpu_h": 0,
+        "bottleneck": "download_12_workers_proxy30",
+        "era5_mode": "WB2 conservative zarr (…1959-2022) download",
+        "obs_status": "none (no observations)",
+        "aircar_cycles_listed": null,
+        "metar_hours_listed": 0
+      },
+      "confidence": "measured-chain extrapolation (shard size, s/output, fetch rate measured on this host); 2024–2025 ERA5/METAR rows are order-of-magnitude with stated assumptions"
+    },
+    "primary_test_2023": {
+      "label": "Primary test 2023",
+      "cycles": 1460,
+      "new_shards": 1460,
+      "reused_shards_not_charged": 2,
+      "backgrounds": 1460,
+      "measured_inputs": {
+        "shard_bytes_mean": 208542702.0,
+        "seconds_per_output": 4.88,
+        "download_MiB_per_s_2_workers": 16.3,
+        "historical_bg_outputs_per_h": [
+          869.0,
+          940.0,
+          923.0,
+          876.0,
+          936.0
+        ],
+        "historical_fetch_shards_per_h_12w": 279.0,
+        "era5_1p5_bytes_per_year": 13912225986.285715,
+        "v1_decode_cpu_h_per_year": 48.5
+      },
+      "extrapolated": {
+        "external_traffic_GiB": 313.5,
+        "of_which": {
+          "aifs_inputs_GiB": 283.6,
+          "era5_1p5_GiB": 0.0,
+          "nnja_GiB": 27.6,
+          "metar_GiB": 2.4
+        },
+        "shard_bytes_measured_GiB": 0.1942,
+        "seconds_per_output_measured": 4.88,
+        "uplink_MiB_per_s_measured_2w": 16.3,
+        "hdd_resident_keep_inputs_TiB": 0.32,
+        "hdd_resident_transient_inputs_TiB": 0.05,
+        "staging_peak_per_month_GiB": 24.6,
+        "gpu_hours_bg_gen_measured_small_batch": 1.98,
+        "gpu_hours_bg_gen_at_hist_rate": 1.68,
+        "download_wall_h": {
+          "download_2_workers": 4.9,
+          "download_12_workers_proxy30": 5.2,
+          "gpu_bg_gen_measured_small_batch": 2.0,
+          "gpu_bg_gen_historical_rate": 1.7,
+          "nnja_decode_cpu_serial": 57.4,
+          "nnja_decode_wall_8_workers": 7.2
+        },
+        "nnja_decode_cpu_h": 57.4,
+        "bottleneck": "nnja_decode_cpu_serial",
+        "era5_mode": "local era5_240_2023 reused (ARCO regrid, validated 2026-12-12)",
+        "obs_status": "aircar + sfcshp + METAR (WB2 layout covers 2023)",
+        "aircar_cycles_listed": 1095,
+        "metar_hours_listed": 8760
+      },
+      "confidence": "measured-chain extrapolation (shard size, s/output, fetch rate measured on this host); 2024–2025 ERA5/METAR rows are order-of-magnitude with stated assumptions"
+    },
+    "secondary_test_2024": {
+      "label": "Secondary test 2024",
+      "cycles": 1464,
+      "new_shards": 1466,
+      "reused_shards_not_charged": 0,
+      "backgrounds": 1464,
+      "measured_inputs": {
+        "shard_bytes_mean": 208542702.0,
+        "seconds_per_output": 4.88,
+        "download_MiB_per_s_2_workers": 16.3,
+        "historical_bg_outputs_per_h": [
+          869.0,
+          940.0,
+          923.0,
+          876.0,
+          936.0
+        ],
+        "historical_fetch_shards_per_h_12w": 279.0,
+        "era5_1p5_bytes_per_year": 13912225986.285715,
+        "v1_decode_cpu_h_per_year": 48.5
+      },
+      "extrapolated": {
+        "external_traffic_GiB": 329.7,
+        "of_which": {
+          "aifs_inputs_GiB": 284.7,
+          "era5_1p5_GiB": 13.0,
+          "nnja_GiB": 32.0,
+          "metar_GiB": 0.0
+        },
+        "shard_bytes_measured_GiB": 0.1942,
+        "seconds_per_output_measured": 4.88,
+        "uplink_MiB_per_s_measured_2w": 16.3,
+        "hdd_resident_keep_inputs_TiB": 0.34,
+        "hdd_resident_transient_inputs_TiB": 0.06,
+        "staging_peak_per_month_GiB": 25.7,
+        "gpu_hours_bg_gen_measured_small_batch": 1.98,
+        "gpu_hours_bg_gen_at_hist_rate": 1.68,
+        "download_wall_h": {
+          "download_2_workers": 5.0,
+          "download_12_workers_proxy30": 5.3,
+          "gpu_bg_gen_measured_small_batch": 2.0,
+          "gpu_bg_gen_historical_rate": 1.7,
+          "nnja_decode_cpu_serial": 66.7,
+          "nnja_decode_wall_8_workers": 8.3
+        },
+        "nnja_decode_cpu_h": 66.7,
+        "bottleneck": "nnja_decode_cpu_serial",
+        "era5_mode": "ARCO 0.25° present; WB2 conservative ends 2023-01-10 → first-order conservative regrid as for 2023 (validate) OR derive from the local 0.25° shards (0 extra traffic, needs equivalence check)",
+        "obs_status": "aircar + sfcshp listed; METAR UNKNOWN (WB2 layout ends 2024-01-01T00; no alternative assessed)",
+        "aircar_cycles_listed": 1325,
+        "metar_hours_listed": 0
+      },
+      "confidence": "measured-chain extrapolation (shard size, s/output, fetch rate measured on this host); 2024–2025 ERA5/METAR rows are order-of-magnitude with stated assumptions"
+    },
+    "extended_test_2025": {
+      "label": "Extended test 2025",
+      "cycles": 1460,
+      "new_shards": 1460,
+      "reused_shards_not_charged": 2,
+      "backgrounds": 1460,
+      "measured_inputs": {
+        "shard_bytes_mean": 208542702.0,
+        "seconds_per_output": 4.88,
+        "download_MiB_per_s_2_workers": 16.3,
+        "historical_bg_outputs_per_h": [
+          869.0,
+          940.0,
+          923.0,
+          876.0,
+          936.0
+        ],
+        "historical_fetch_shards_per_h_12w": 279.0,
+        "era5_1p5_bytes_per_year": 13912225986.285715,
+        "v1_decode_cpu_h_per_year": 48.5
+      },
+      "extrapolated": {
+        "external_traffic_GiB": 334.6,
+        "of_which": {
+          "aifs_inputs_GiB": 283.6,
+          "era5_1p5_GiB": 13.0,
+          "nnja_GiB": 38.1,
+          "metar_GiB": 0.0
+        },
+        "shard_bytes_measured_GiB": 0.1942,
+        "seconds_per_output_measured": 4.88,
+        "uplink_MiB_per_s_measured_2w": 16.3,
+        "hdd_resident_keep_inputs_TiB": 0.35,
+        "hdd_resident_transient_inputs_TiB": 0.07,
+        "staging_peak_per_month_GiB": 25.6,
+        "gpu_hours_bg_gen_measured_small_batch": 1.98,
+        "gpu_hours_bg_gen_at_hist_rate": 1.68,
+        "download_wall_h": {
+          "download_2_workers": 4.9,
+          "download_12_workers_proxy30": 5.2,
+          "gpu_bg_gen_measured_small_batch": 2.0,
+          "gpu_bg_gen_historical_rate": 1.7,
+          "nnja_decode_cpu_serial": 79.4,
+          "nnja_decode_wall_8_workers": 9.9
+        },
+        "nnja_decode_cpu_h": 79.4,
+        "bottleneck": "nnja_decode_cpu_serial",
+        "era5_mode": "as 2024",
+        "obs_status": "aircar + sfcshp listed; METAR UNKNOWN (as 2024); 2024-12-31 12/18 shards assumed already fetched by the 2024 batch",
+        "aircar_cycles_listed": 1410,
+        "metar_hours_listed": 0
+      },
+      "confidence": "measured-chain extrapolation (shard size, s/output, fetch rate measured on this host); 2024–2025 ERA5/METAR rows are order-of-magnitude with stated assumptions"
+    }
+  },
+  "totals": {
+    "external_traffic_GiB": 3945.7,
+    "gpu_hours_measured_small_batch": 25.75,
+    "gpu_hours_at_hist_rate": 21.85,
+    "hdd_resident_transient_TiB": 0.42,
+    "hdd_resident_keep_TiB": 4.02
+  },
+  "stage_breakdown_seconds": {
+    "pass1_cold": {
+      "zstd_load_t-6h_s": 0.43,
+      "zstd_load_t_s": 0.44,
+      "regrid_in_s": 0.45,
+      "inference_s": 4.62,
+      "regrid_out_box_s": 0.48,
+      "write_s": 0.29,
+      "total_s": 7.12
+    },
+    "pass2_warm": {
+      "zstd_load_t-6h_s": 0.28,
+      "zstd_load_t_s": 0.28,
+      "regrid_in_s": 0.43,
+      "inference_s": 0.57,
+      "regrid_out_box_s": 0.48,
+      "write_s": 0.29,
+      "total_s": 2.62
+    }
+  },
+  "notes": [
+    "measured = this pilot (2 download workers, GPU pinned by UUID, HDD read); extrapolated = per-batch arithmetic from measured unit sizes plus historical at-scale rates (12 workers through the 30 MiB/s proxy)",
+    "reused artefacts are not charged: ERA5 2023 (local), 2022-12-31 12/18 shards (2022 dir) for 2023 backgrounds, 2017-12-31 12/18 shards (2018 dir) for the last 2017 backgrounds, 2018–2022 inputs",
+    "AIFS inputs dominate: ≈ 0.2 GiB per 6-hourly frame; one frame serves two consecutive backgrounds (t−6 h of one, t−12 h of the next) — counted once",
+    "uplink-bound: 2 workers today (16.2 MiB/s) ≈ the 2026-12-11 12-worker proxy-capped run (279 shards/h ≈ 16.1 MiB/s) → the ≈130 Mbit/s uplink, not the worker count, sets the download wall time",
+    "GPU wall: measured small-batch 4.6–5.0 s/output (model load amortised over 4–5 outputs) vs 869–999 outputs/h at scale on 2026-12-11 → both columns given",
+    "NNJA decode: V1 measured 872,383 s for 14,436 objects (≈48.5 CPU·h per year, serial sum); wall time depends on the worker count (8 workers shown)",
+    "2024–2025 ERA5 1.5°: WB2 conservative ends 2023-01-10; the ARCO path either re-reads ≈ 60/90 of the shard bytes remotely or derives from the local shards (0 extra traffic, equivalence to be validated) — CONDITIONAL",
+    "2024–2025 METAR: no source in the WB2 layout (HEAD 404); cost UNKNOWN until an alternative (MADIS / Iowa State) is assessed",
+    "HDD array ≈ 50 MiB/s sequential: background writes (8.2 MB × cycles) are negligible; the staging peak assumes one monthly batch kept on disk before publication",
+    "this round's pilot used ≈ 1 GPU-minute; the 1 GPU·h cap was never approached"
+  ],
+  "this_round": {
+    "pilot_budget": {
+      "external_transfer_bytes": 2919597832,
+      "external_transfer_GiB": 2.719,
+      "external_transfer_limit_GiB": 16.0,
+      "new_data_on_disk_bytes": 3059709242,
+      "new_data_GiB": 2.85,
+      "new_data_limit_GiB": 32.0,
+      "gpu_seconds": 92.64,
+      "gpu_hours": 0.0257,
+      "gpu_limit_hours": 1.0,
+      "gpus_used": 1,
+      "cpu_workers_max": 4
+    },
+    "budget_caps": {
+      "external_transfer_GiB": 16.0,
+      "new_data_peak_GiB": 32.0,
+      "gpu_hours": 1.0,
+      "gpus": 1,
+      "heavy_io_jobs": 1,
+      "cpu_workers": 4
+    }
+  }
+}

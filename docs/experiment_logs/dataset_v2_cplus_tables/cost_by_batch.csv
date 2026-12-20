@@ -1,0 +1,5 @@
+batch,cycles,new_shards,backgrounds,tr_aifs_inputs_GiB,tr_era5_1p5_GiB,tr_nnja_GiB,tr_metar_GiB,traffic_GiB,resident_keep_TiB,resident_transient_TiB,staging_peak_month_GiB,gpu_h_measured,gpu_h_hist_rate,download_h_2w,download_h_12w,decode_cpu_h,decode_wall_h_8w,bottleneck
+nc_decade_2008_2017,14612,14614,14612,2838.3,129.6,0.0,0.0,2967.9,3.01,0.24,25.7,19.81,16.81,49.5,52.4,0.0,0.0,download_12_workers_proxy30
+primary_test_2023,1460,1460,1460,283.6,0.0,27.6,2.4,313.5,0.32,0.05,24.6,1.98,1.68,4.9,5.2,57.4,7.2,nnja_decode_cpu_serial
+secondary_test_2024,1464,1466,1464,284.7,13.0,32.0,0.0,329.7,0.34,0.06,25.7,1.98,1.68,5.0,5.3,66.7,8.3,nnja_decode_cpu_serial
+extended_test_2025,1460,1460,1460,283.6,13.0,38.1,0.0,334.6,0.35,0.07,25.6,1.98,1.68,4.9,5.2,79.4,9.9,nnja_decode_cpu_serial

@@ -1,0 +1,45 @@
+{
+  "device": "cuda",
+  "stamps": [
+    "2019011418",
+    "2019011500"
+  ],
+  "torch": "2.8.0+cu128",
+  "gpu": "NVIDIA RTX PRO 6000 Blackwell Workstation Edition",
+  "regrid_matrix_load_s": 0.146,
+  "model_load_s": 0.0,
+  "pass1_cold": {
+    "zstd_load_t-6h_s": 0.43,
+    "bytes_t-6h": 207689936,
+    "zstd_load_t_s": 0.44,
+    "bytes_t": 206474279,
+    "regrid_in_s": 0.45,
+    "inference_s": 4.62,
+    "peak_vram_MiB": 34177,
+    "regrid_out_box_s": 0.48,
+    "write_s": 0.29,
+    "write_bytes": 8228070,
+    "total_s": 7.12,
+    "pass": "cold"
+  },
+  "pass2_warm": {
+    "zstd_load_t-6h_s": 0.28,
+    "bytes_t-6h": 207689936,
+    "zstd_load_t_s": 0.28,
+    "bytes_t": 206474279,
+    "regrid_in_s": 0.43,
+    "inference_s": 0.57,
+    "peak_vram_MiB": 34177,
+    "regrid_out_box_s": 0.48,
+    "write_s": 0.29,
+    "write_bytes": 8227439,
+    "total_s": 2.62,
+    "pass": "warm"
+  },
+  "replay_consistency": {
+    "bitwise_equal_cold_vs_warm": false
+  },
+  "note": "timing only; cold = first read of these shards in this process (HDD, page cache not pre-warmed by this process), warm = second read",
+  "gpu_index_physical": 3,
+  "gpu_uuid": "GPU-7f325da3-4c4e-9abc-9b82-13bd9b7dac72"
+}

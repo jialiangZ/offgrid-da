@@ -1,0 +1,122 @@
+{
+  "experiment": "dataset_v2_cplus",
+  "run_id": "20261220",
+  "generated": "2026-12-20T21:44:35",
+  "git_head": "ffb17d84ff26bdad86f62e7145d90e0a1e11a956",
+  "git_dirty": true,
+  "branch": "main",
+  "plan": {
+    "path": "docs/DATASET_V2_CPLUS_PLAN.md",
+    "file_sha256": "71739bf62fb8754a6b68c71c0a20a10c03e33a4715c5c5c690ba4f5cbb649e13",
+    "last_commit": "ffb17d84ff26bdad86f62e7145d90e0a1e11a956",
+    "expected_plan_sha": "ffb17d84ff26bdad86f62e7145d90e0a1e11a956",
+    "plan_commit_is_ancestor_of_HEAD": true
+  },
+  "storage": {
+    "logical": "/home/user/ssd/jialiang/Projects/offgrid-da/outputs/dataset_v2_cplus",
+    "resolved": "/home/user/hdd/jialiang/offgrid-da/data/dataset_v2_cplus",
+    "run_dir": "/home/user/ssd/jialiang/Projects/offgrid-da/outputs/dataset_v2_cplus/20261220",
+    "device": {
+      "exists": true,
+      "resolved": "/home/user/hdd/jialiang/offgrid-da/data/dataset_v2_cplus/20261220",
+      "st_dev": 2048,
+      "mount": "/home/user/hdd",
+      "source": "/dev/sda",
+      "fstype": "ext4"
+    },
+    "free": {
+      "free_bytes": 24587846823936,
+      "free_GiB": 22899.2
+    },
+    "marker": {
+      "root": "/home/user/hdd/jialiang/offgrid-da/data/dataset_v2_cplus",
+      "resolved": "/home/user/hdd/jialiang/offgrid-da/data/dataset_v2_cplus",
+      "st_dev": 2048,
+      "source": "/dev/sda",
+      "mount": "/home/user/hdd",
+      "written": "2026-12-20T21:44:33",
+      "git_head": "ffb17d84ff26bdad86f62e7145d90e0a1e11a956"
+    }
+  },
+  "gpu": [
+    {
+      "index": 0,
+      "uuid": "GPU-fa1ade55-b4bb-af7c-1698-5d2d9d8eadd9",
+      "name": "NVIDIA RTX PRO 6000 Blackwell Workstation Edition",
+      "memory_used_MiB": 15,
+      "memory_total_MiB": 97887,
+      "utilization_pct": 0
+    },
+    {
+      "index": 1,
+      "uuid": "GPU-5e147699-b743-6f35-ab7c-41ed59781114",
+      "name": "NVIDIA RTX PRO 6000 Blackwell Workstation Edition",
+      "memory_used_MiB": 15,
+      "memory_total_MiB": 97887,
+      "utilization_pct": 0
+    },
+    {
+      "index": 2,
+      "uuid": "GPU-58af6913-0511-7f0b-1223-acf1f3b49c98",
+      "name": "NVIDIA RTX PRO 6000 Blackwell Workstation Edition",
+      "memory_used_MiB": 15,
+      "memory_total_MiB": 97887,
+      "utilization_pct": 0
+    },
+    {
+      "index": 3,
+      "uuid": "GPU-7f325da3-4c4e-9abc-9b82-13bd9b7dac72",
+      "name": "NVIDIA RTX PRO 6000 Blackwell Workstation Edition",
+      "memory_used_MiB": 15,
+      "memory_total_MiB": 97887,
+      "utilization_pct": 0
+    }
+  ],
+  "gpu_allowed": [
+    {
+      "index": 2,
+      "uuid": "GPU-58af6913-0511-7f0b-1223-acf1f3b49c98",
+      "name": "NVIDIA RTX PRO 6000 Blackwell Workstation Edition",
+      "memory_used_MiB": 15,
+      "memory_total_MiB": 97887,
+      "utilization_pct": 0
+    },
+    {
+      "index": 3,
+      "uuid": "GPU-7f325da3-4c4e-9abc-9b82-13bd9b7dac72",
+      "name": "NVIDIA RTX PRO 6000 Blackwell Workstation Edition",
+      "memory_used_MiB": 15,
+      "memory_total_MiB": 97887,
+      "utilization_pct": 0
+    }
+  ],
+  "env": {
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "pandas": "3.1.2",
+    "xarray": "2026.12.0",
+    "zarr": "3.4.2",
+    "torch": "2.13.0+cu130",
+    "aifs_venv_error": "CalledProcessError(1, ['/home/user/ssd/jialiang/offgrid-da/venv-aifs-v1.1/bin/python', '-c', \"import json,torch,anemoi.inference,earthkit.regrid,numpy,zstandard;print(json.dumps({'torch':torch.__version__,'anemoi_inference':anemoi.inference.__version__,'earthkit_regrid':earthkit.regrid.__version__,'numpy':numpy.__version__,'zstandard':zstandard.__version__,'cuda':torch.version.cuda,'bf16':torch.cuda.is_bf16_supported()}))\"])"
+  },
+  "tmux_sessions": [],
+  "budget": {
+    "external_transfer_GiB": 16.0,
+    "new_data_peak_GiB": 32.0,
+    "gpu_hours": 1.0,
+    "gpus": 1,
+    "heavy_io_jobs": 1,
+    "cpu_workers": 4
+  },
+  "read_only_inputs": {
+    "aifs_data": "/home/user/ssd/jialiang/Projects/offgrid-da/experiments/aifs-background/data",
+    "aifs_inputs": "/home/user/ssd/jialiang/Projects/offgrid-da/experiments/aifs-background/data/aifs_inputs",
+    "era5_1p5": "/home/user/ssd/jialiang/Projects/offgrid-da/experiments/archesweather-reproduction/data/era5_240/full",
+    "dataset_v1": "/home/user/ssd/jialiang/Projects/offgrid-da/outputs/dataset_v1"
+  },
+  "host": {
+    "hostname": "user-Rack-Server",
+    "cpus": 128,
+    "mem_GiB": 219.9
+  }
+}

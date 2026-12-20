@@ -666,3 +666,21 @@
 **产物**：`outputs/phase1a_2_nc_fix_overfit/20261220/`（r1/r2/r3r4、固定方向重算 f4–f7 + 影子决策、`d1_literature/`、`d2_curves/analysis`、`d2_replay/`、d3、d4、`report_tables.md`、`figures/`）；`docs/experiment_logs/2026-12-20_phase1a_2_nc_fix_overfit_修复与过拟合调查报告.md`；小表 `docs/experiment_logs/phase1a_2_tables/`；代码 `scripts/{phase1a_2_lib,run_phase1a_2_overfit}.py`。
 
 **待决 / 下一步**：停止于研究端复核；研究端决定是否启动 D4 预案（EMA + COS15 / DropPath s42 筛选）。默认 NC 未改、候选登记未改、风场复核标志未关闭、Phase 1B 未启动。
+
+## 阶段 14：Dataset V2 C+ 年份隔离分区、数据可用性审计与成本试点（dataset_v2_cplus，2026-12-20，D0–D4）
+
+**动机**：研究端正式采用方案 C+（计划 `docs/DATASET_V2_CPLUS_PLAN.md` @ `ffb17d8`，Issue #4）：背景订正网络与观测更新网络的训练年份完全分离（NC 2008–2017 / DA 2018–2020 / 验证 2021 / 历史 2022 / 主测 2023 / 次测 2024 / 扩展测 2025）。本轮只做 D0–D4：固化分区与防泄漏、清点 2008–2017 与 2023–2025 的数据覆盖、受限回放与旧年份试点、成本估算；2022–2025 仅元数据。
+
+**做法**：新包 `src/offgrid_da/dataset_v2/`（`split` 纯日历 + 签名；`access` 默认拒绝、封存年在 open 之前拦截、拟合范围与缓存签名；`manifest` 日历 → 逐周期源状态；`audit` 年 × 月 × 相位 × 源清单，远程仅 ListObjectsV2 / HEAD / Zarr 元数据与时间坐标，证据缓存可零流量重跑；`lineage` 每个数据驱动成分的拟合年份与可接受性；`pilot` 以符号链接暂存调用**未修改**的旧链 `run_aifs_background.py`，GPU 3 按 UUID 钉卡；`cost` / `readiness`）。输出独立置于 HDD `outputs/dataset_v2_cplus/20261220/`（设备标记 + realpath 守卫）。
+
+**结论**：
+- **分区**：26,300 周期（14,612 + 4,384 + 1,460 + 1,460 + 1,460 + 1,464 + 1,460），唯一 / 6 h 连续 / 互斥，签名 `ab543db6…`；AIFS 帧 t−12 h / t−6 h，首周期需 2007-12-31 12/18 UTC；观测窗 (t−6 h, t]、到报 ≤ t+30 min 含等号；预报按起报年分组并报告跨分区分母（2025 年 +240 h 需 2026 参考场 400 条，只列不取）。
+- **覆盖**：2008–2017 ARCO 两帧 14,612/14,612 登记（18 变量单位齐；ERA5 有效至 2026-09-30）；ERA5 1.5° 由 WB2 `…1959-2022` 覆盖 2008–2021（本地仅 2017）；2018–2022 与 V1 `availability.csv` 逐项一致；2023 METAR 8,760/8,760 在源、sfcshp 1,460/1,460、aircar 1,095 ok + **355 源缺档**；**2024/2025 METAR 无可核实来源**（WB2/MADIS 布局止于 2024-01-01T00，96/96 HEAD 404）；2024/2025 ERA5 1.5° 仅 ARCO 0.25°（重网格待验证）；aircar 2024/2025 缺档 139/50。
+- **回放非逐位，已定位**：2019-01-15 四相位 + 1 额外周期 82 通道均不逐位（T2M max 0.032 K / 均值 0.0017 K，msl 3.2 Pa，风 0.07 m/s）；同进程同输入 bf16 连续 3 次前向两两亦不逐位，与新 vs 旧同量级（比值 0.79）；重网格权重未变；确定性模式 OOM → 生产链固有 bf16 运行间噪声，D5 验收须改为噪声包络容差 + sha 账本（待研究端批准）。
+- **旧年份**：2008-01-01 / 2012-02-29 / 2017-12-31 共 12 个 +6 h 背景全部生成，结构检查 12/12（极点 / 接缝诊断与 2019 参考一致）。
+- **成本**：十年 NC 外部 ≈2.97 TiB、HDD 常驻 3.01 TiB（或帧暂存 0.24 TiB）、GPU 16.8–19.8 h、瓶颈为上行链路 ≈16 MiB/s；2023/2024/2025 各 ≈313/330/335 GiB、≈1.7–2.0 GPU·h、瓶颈 NNJA 解码 CPU 57–79 CPU·h；METAR 2024–2025 成本 UNKNOWN。本轮消耗外部 2.76 GiB / 新数据 2.85 GiB / GPU 0.030 h / 元数据 37.4 MiB。
+- **就绪**：NC 十年 CONDITIONAL（容差 + 数据未下载）、2023 CONDITIONAL（缺档处置 + 未解码）、2024/2025 BLOCKED（METAR 来源不可核实；背景侧 CONDITIONAL）。测试 360 过 / 1 跳过 / 43 取消选择；幂等重跑逐字节一致；tracked 文件零改动；封存年数值零读取。一次 tmux 服务器随 OpenCode 重启被杀的中断已记录并恢复。
+
+**产物**：`outputs/dataset_v2_cplus/20261220/`（HDD：`split_calendar.*`、`audit/`、`pilot/`、`cost/`、`d4/`、`logs/`）；`docs/experiment_logs/2026-12-20_dataset_v2_cplus_数据可用性与扩充成本审计报告.md`；小表 `docs/experiment_logs/dataset_v2_cplus_tables/`；代码 `src/offgrid_da/dataset_v2/`、`scripts/dataset_v2_cplus{,_stage_profile,_determinism}.py`；测试 `tests/test_dataset_v2_cplus.py`（35）。
+
+**待决 / 下一步**：停止于 D4（研究端复核）。待决：D5 容差批准、aircar 2023 缺档处置、METAR 2024–2025 替代源、ERA5 1.5° 2024–2025 重网格验证。未启动 D5、未批量下载、未训练、默认 NC 未改。

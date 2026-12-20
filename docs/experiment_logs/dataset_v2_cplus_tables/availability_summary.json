@@ -1,0 +1,878 @@
+{
+  "experiment": "dataset_v2_cplus",
+  "generated": "2026-12-20T22:31:23",
+  "git_head": "ffb17d84ff26bdad86f62e7145d90e0a1e11a956",
+  "plan_sha": "ffb17d84ff26bdad86f62e7145d90e0a1e11a956",
+  "access_policy": {
+    "purpose": "D2 audit: listings / manifests / coordinates only",
+    "numeric_roles": [],
+    "metadata_roles": "all",
+    "split_signature": null
+  },
+  "role_counts": {
+    "nc_train": {
+      "cycles": 14612,
+      "aifs_input_t-12h": {
+        "listed": 14612
+      },
+      "aifs_input_t-6h": {
+        "listed": 14612
+      },
+      "aifs_background": {
+        "not_downloaded": 14612
+      },
+      "era5_1p5": {
+        "listed": 13152,
+        "reused": 1460
+      },
+      "static": {
+        "invariant": 14612
+      },
+      "aifs_checkpoint": {
+        "invariant": 14612
+      },
+      "pair_ok": 0
+    },
+    "da_train": {
+      "cycles": 4384,
+      "aifs_input_t-12h": {
+        "local": 4384
+      },
+      "aifs_input_t-6h": {
+        "local": 4384
+      },
+      "aifs_background": {
+        "ok": 4384
+      },
+      "era5_1p5": {
+        "reused": 4384
+      },
+      "metar": {
+        "local": 4384
+      },
+      "aircar": {
+        "local": 4352,
+        "partial_listed": 22,
+        "remote_missing": 10
+      },
+      "sfcshp": {
+        "local": 4384
+      },
+      "static": {
+        "invariant": 4384
+      },
+      "aifs_checkpoint": {
+        "invariant": 4384
+      },
+      "pair_ok": 4384
+    },
+    "validation": {
+      "cycles": 1460,
+      "aifs_input_t-12h": {
+        "local": 1460
+      },
+      "aifs_input_t-6h": {
+        "local": 1460
+      },
+      "aifs_background": {
+        "ok": 1460
+      },
+      "era5_1p5": {
+        "reused": 1460
+      },
+      "metar": {
+        "local": 1460
+      },
+      "aircar": {
+        "local": 1424,
+        "partial_listed": 8,
+        "remote_missing": 28
+      },
+      "sfcshp": {
+        "local": 1460
+      },
+      "static": {
+        "invariant": 1460
+      },
+      "aifs_checkpoint": {
+        "invariant": 1460
+      },
+      "pair_ok": 1460
+    },
+    "historical": {
+      "cycles": 1460,
+      "aifs_input_t-12h": {
+        "local": 1460
+      },
+      "aifs_input_t-6h": {
+        "local": 1460
+      },
+      "aifs_background": {
+        "ok": 1460
+      },
+      "era5_1p5": {
+        "reused": 1460
+      },
+      "metar": {
+        "local": 1460
+      },
+      "aircar": {
+        "local": 1337,
+        "partial_listed": 4,
+        "remote_missing": 119
+      },
+      "sfcshp": {
+        "local": 1460
+      },
+      "static": {
+        "invariant": 1460
+      },
+      "aifs_checkpoint": {
+        "invariant": 1460
+      },
+      "pair_ok": 1460
+    },
+    "primary_test": {
+      "cycles": 1460,
+      "aifs_input_t-12h": {
+        "listed": 1459,
+        "local": 1
+      },
+      "aifs_input_t-6h": {
+        "listed": 1459,
+        "local": 1
+      },
+      "aifs_background": {
+        "not_downloaded": 1459,
+        "ok": 1
+      },
+      "era5_1p5": {
+        "reused": 1460
+      },
+      "metar": {
+        "listed": 1460
+      },
+      "aircar": {
+        "listed": 1095,
+        "partial_listed": 10,
+        "remote_missing": 355
+      },
+      "sfcshp": {
+        "listed": 1460
+      },
+      "static": {
+        "invariant": 1460
+      },
+      "aifs_checkpoint": {
+        "invariant": 1460
+      },
+      "pair_ok": 1
+    },
+    "secondary_test": {
+      "cycles": 1464,
+      "aifs_input_t-12h": {
+        "listed": 1464
+      },
+      "aifs_input_t-6h": {
+        "listed": 1464
+      },
+      "aifs_background": {
+        "not_downloaded": 1464
+      },
+      "era5_1p5": {
+        "listed_regrid_required": 1464
+      },
+      "metar": {
+        "remote_missing": 1464
+      },
+      "aircar": {
+        "listed": 1325,
+        "partial_listed": 48,
+        "remote_missing": 91
+      },
+      "sfcshp": {
+        "listed": 1464
+      },
+      "static": {
+        "invariant": 1464
+      },
+      "aifs_checkpoint": {
+        "invariant": 1464
+      },
+      "pair_ok": 0
+    },
+    "extended_test": {
+      "cycles": 1460,
+      "aifs_input_t-12h": {
+        "listed": 1460
+      },
+      "aifs_input_t-6h": {
+        "listed": 1460
+      },
+      "aifs_background": {
+        "not_downloaded": 1460
+      },
+      "era5_1p5": {
+        "listed_regrid_required": 1460
+      },
+      "metar": {
+        "remote_missing": 1460
+      },
+      "aircar": {
+        "listed": 1410,
+        "partial_listed": 20,
+        "remote_missing": 30
+      },
+      "sfcshp": {
+        "listed": 1460
+      },
+      "static": {
+        "invariant": 1460
+      },
+      "aifs_checkpoint": {
+        "invariant": 1460
+      },
+      "pair_ok": 0
+    }
+  },
+  "gaps": {
+    "2018": {
+      "cycles_with_gap": 9,
+      "by_source": {
+        "aircar": 9
+      },
+      "role": "da_train",
+      "note": "aifs_background not_downloaded is expected for every not-yet-generated year and is not counted as a gap; see role_counts for per-source status"
+    },
+    "2020": {
+      "cycles_with_gap": 23,
+      "by_source": {
+        "aircar": 23
+      },
+      "role": "da_train",
+      "note": "aifs_background not_downloaded is expected for every not-yet-generated year and is not counted as a gap; see role_counts for per-source status"
+    },
+    "2021": {
+      "cycles_with_gap": 36,
+      "by_source": {
+        "aircar": 36
+      },
+      "role": "validation",
+      "note": "aifs_background not_downloaded is expected for every not-yet-generated year and is not counted as a gap; see role_counts for per-source status"
+    },
+    "2022": {
+      "cycles_with_gap": 123,
+      "by_source": {
+        "aircar": 123
+      },
+      "role": "historical",
+      "note": "aifs_background not_downloaded is expected for every not-yet-generated year and is not counted as a gap; see role_counts for per-source status"
+    },
+    "2023": {
+      "cycles_with_gap": 365,
+      "by_source": {
+        "aircar": 365
+      },
+      "role": "primary_test",
+      "note": "aifs_background not_downloaded is expected for every not-yet-generated year and is not counted as a gap; see role_counts for per-source status"
+    },
+    "2024": {
+      "cycles_with_gap": 1464,
+      "by_source": {
+        "era5_1p5": 1464,
+        "metar": 1464,
+        "aircar": 139
+      },
+      "role": "secondary_test",
+      "note": "aifs_background not_downloaded is expected for every not-yet-generated year and is not counted as a gap; see role_counts for per-source status"
+    },
+    "2025": {
+      "cycles_with_gap": 1460,
+      "by_source": {
+        "era5_1p5": 1460,
+        "metar": 1460,
+        "aircar": 50
+      },
+      "role": "extended_test",
+      "note": "aifs_background not_downloaded is expected for every not-yet-generated year and is not counted as a gap; see role_counts for per-source status"
+    }
+  },
+  "local": {
+    "aifs_inputs_shards": 7306,
+    "aifs_inputs_years": [
+      "2018",
+      "2019",
+      "2020",
+      "2021",
+      "2022"
+    ],
+    "background_manifests": {
+      "train_val_2018_2021": [
+        "/home/user/ssd/jialiang/Projects/offgrid-da/outputs/single_da_12_aifs_background/backgrounds/manifest.json",
+        "a9ba025acb4b1d7e69c53d3b19f05b592c33f2cd89d4cc3b5b93815d7205550d"
+      ],
+      "2022": [
+        "/home/user/ssd/jialiang/Projects/offgrid-da/experiments/aifs-background/data/bg_aifs_2022/manifest.json",
+        "9058cb634161d6634313bce305cd1495a8410fe4dbb6d0416568d14a5438a12f"
+      ]
+    },
+    "era5_1p5_files": {
+      "2017": [
+        0,
+        6,
+        12,
+        18
+      ],
+      "2018": [
+        0,
+        6,
+        12,
+        18
+      ],
+      "2019": [
+        0,
+        6,
+        12,
+        18
+      ],
+      "2020": [
+        0,
+        6,
+        12,
+        18
+      ],
+      "2021": [
+        0,
+        6,
+        12,
+        18
+      ],
+      "2022": [
+        0,
+        6,
+        12,
+        18
+      ],
+      "2023": [
+        0,
+        6,
+        12,
+        18
+      ]
+    },
+    "era5_1p5_bytes": {
+      "2017": 13906786236,
+      "2018": 13906786236,
+      "2019": 13906786236,
+      "2020": 13944886748,
+      "2021": 13906786236,
+      "2022": 13906786236,
+      "2023": 13906763976
+    },
+    "nnja_local_objects": {
+      "aircar": 7131,
+      "sfcshp": 7305
+    },
+    "metar_local_partitions": 43848,
+    "static_sha256": "42db637869a95a0624867f30b077a5bb8a69ea5d9fbf7489da80a689a43922c9",
+    "static_manifest_sha256": "42db637869a95a0624867f30b077a5bb8a69ea5d9fbf7489da80a689a43922c9",
+    "aifs_checkpoint_sha256": "6acedcd2baee0e4a9ac6e8a9193b594247305801a26932aca5a3dee49ac3da8c",
+    "aifs_checkpoint_matches_manifests": true
+  },
+  "remote": {
+    "probed": false,
+    "reused_from": "/home/user/ssd/jialiang/Projects/offgrid-da/outputs/dataset_v2_cplus/20261220/audit/remote_evidence.json",
+    "wb2_era5": {
+      "2008": {
+        "store": "gs://weatherbench2/datasets/era5/1959-2022-6h-240x121_equiangular_with_poles_conservative.zarr",
+        "first": "1959-01-02T00:00:00",
+        "last": "2021-12-31T18:00:00",
+        "n": 92040
+      },
+      "2022": {
+        "store": "gs://weatherbench2/datasets/era5/1959-2023_01_10-6h-240x121_equiangular_with_poles_conservative.zarr",
+        "first": "1959-01-01T00:00:00",
+        "last": "2023-01-10T18:00:00",
+        "n": 93544
+      }
+    },
+    "nnja": {
+      "aircar/2023": {
+        "objects": 1100,
+        "bytes": 15007910712,
+        "pages": 2,
+        "cycles": 1100,
+        "inventory_v1_cycles_present": 1100,
+        "inventory_v1_objects": 1100
+      },
+      "aircar/2024": {
+        "objects": 1349,
+        "bytes": 19635999960,
+        "pages": 2,
+        "cycles": 1349
+      },
+      "aircar/2025": {
+        "objects": 1420,
+        "bytes": 25983259808,
+        "pages": 2,
+        "cycles": 1420
+      },
+      "sfcshp/2023": {
+        "objects": 1460,
+        "bytes": 14593473384,
+        "pages": 2,
+        "cycles": 1460,
+        "inventory_v1_cycles_present": 1460,
+        "inventory_v1_objects": 1460
+      },
+      "sfcshp/2024": {
+        "objects": 1464,
+        "bytes": 14741963920,
+        "pages": 2,
+        "cycles": 1464
+      },
+      "sfcshp/2025": {
+        "objects": 1460,
+        "bytes": 14925334072,
+        "pages": 2,
+        "cycles": 1460
+      }
+    },
+    "wb2_metar": {
+      "layout": "metar-timeObs-by-hour_2001-07-01T00_2024-01-01T00",
+      "layouts_visible": null,
+      "head_2023": {
+        "probed": 8760,
+        "200": 8760,
+        "404": 0,
+        "other": 0,
+        "first_404": null
+      },
+      "head_2024_2025": {
+        "probed": 96,
+        "200": 0,
+        "404": 96,
+        "other": 0
+      }
+    },
+    "arco": {
+      "store": "gs://gcp-public-data-arco-era5/ar/full_37-1h-0p25deg-chunk-1.zarr-v3",
+      "attrs": {
+        "valid_time_start": "1940-01-01",
+        "last_updated": "2026-12-20 02:56:33.835242+00:00",
+        "valid_time_stop": "2026-09-30",
+        "valid_time_stop_era5t": "2026-12-14"
+      },
+      "channels": {
+        "2t": {
+          "arco_variable": "2m_temperature",
+          "units": "K",
+          "long_name": "2 metre temperature",
+          "dtype": "<f4",
+          "chunks": [
+            1,
+            721,
+            1440
+          ],
+          "shape": [
+            1323648,
+            721,
+            1440
+          ]
+        },
+        "10u": {
+          "arco_variable": "10m_u_component_of_wind",
+          "units": "m s**-1",
+          "long_name": "10 metre U wind component",
+          "dtype": "<f4",
+          "chunks": [
+            1,
+            721,
+            1440
+          ],
+          "shape": [
+            1323648,
+            721,
+            1440
+          ]
+        },
+        "10v": {
+          "arco_variable": "10m_v_component_of_wind",
+          "units": "m s**-1",
+          "long_name": "10 metre V wind component",
+          "dtype": "<f4",
+          "chunks": [
+            1,
+            721,
+            1440
+          ],
+          "shape": [
+            1323648,
+            721,
+            1440
+          ]
+        },
+        "2d": {
+          "arco_variable": "2m_dewpoint_temperature",
+          "units": "K",
+          "long_name": "2 metre dewpoint temperature",
+          "dtype": "<f4",
+          "chunks": [
+            1,
+            721,
+            1440
+          ],
+          "shape": [
+            1323648,
+            721,
+            1440
+          ]
+        },
+        "msl": {
+          "arco_variable": "mean_sea_level_pressure",
+          "units": "Pa",
+          "long_name": "Mean sea level pressure",
+          "dtype": "<f4",
+          "chunks": [
+            1,
+            721,
+            1440
+          ],
+          "shape": [
+            1323648,
+            721,
+            1440
+          ]
+        },
+        "sp": {
+          "arco_variable": "surface_pressure",
+          "units": "Pa",
+          "long_name": "Surface pressure",
+          "dtype": "<f4",
+          "chunks": [
+            1,
+            721,
+            1440
+          ],
+          "shape": [
+            1323648,
+            721,
+            1440
+          ]
+        },
+        "skt": {
+          "arco_variable": "skin_temperature",
+          "units": "K",
+          "long_name": "Skin temperature",
+          "dtype": "<f4",
+          "chunks": [
+            1,
+            721,
+            1440
+          ],
+          "shape": [
+            1323648,
+            721,
+            1440
+          ]
+        },
+        "tcw": {
+          "arco_variable": "total_column_water_vapour",
+          "units": "kg m**-2",
+          "long_name": "Total column vertically-integrated water vapour",
+          "dtype": "<f4",
+          "chunks": [
+            1,
+            721,
+            1440
+          ],
+          "shape": [
+            1323648,
+            721,
+            1440
+          ]
+        },
+        "stl1": {
+          "arco_variable": "soil_temperature_level_1",
+          "units": "K",
+          "long_name": "Soil temperature level 1",
+          "dtype": "<f4",
+          "chunks": [
+            1,
+            721,
+            1440
+          ],
+          "shape": [
+            1323648,
+            721,
+            1440
+          ]
+        },
+        "stl2": {
+          "arco_variable": "soil_temperature_level_2",
+          "units": "K",
+          "long_name": "Soil temperature level 2",
+          "dtype": "<f4",
+          "chunks": [
+            1,
+            721,
+            1440
+          ],
+          "shape": [
+            1323648,
+            721,
+            1440
+          ]
+        },
+        "swvl1": {
+          "arco_variable": "volumetric_soil_water_layer_1",
+          "units": "m**3 m**-3",
+          "long_name": "Volumetric soil water layer 1",
+          "dtype": "<f4",
+          "chunks": [
+            1,
+            721,
+            1440
+          ],
+          "shape": [
+            1323648,
+            721,
+            1440
+          ]
+        },
+        "swvl2": {
+          "arco_variable": "volumetric_soil_water_layer_2",
+          "units": "m**3 m**-3",
+          "long_name": "Volumetric soil water layer 2",
+          "dtype": "<f4",
+          "chunks": [
+            1,
+            721,
+            1440
+          ],
+          "shape": [
+            1323648,
+            721,
+            1440
+          ]
+        },
+        "u": {
+          "arco_variable": "u_component_of_wind",
+          "units": "m s**-1",
+          "long_name": "U component of wind",
+          "dtype": "<f4",
+          "chunks": [
+            1,
+            37,
+            721,
+            1440
+          ],
+          "shape": [
+            1323648,
+            37,
+            721,
+            1440
+          ]
+        },
+        "v": {
+          "arco_variable": "v_component_of_wind",
+          "units": "m s**-1",
+          "long_name": "V component of wind",
+          "dtype": "<f4",
+          "chunks": [
+            1,
+            37,
+            721,
+            1440
+          ],
+          "shape": [
+            1323648,
+            37,
+            721,
+            1440
+          ]
+        },
+        "t": {
+          "arco_variable": "temperature",
+          "units": "K",
+          "long_name": "Temperature",
+          "dtype": "<f4",
+          "chunks": [
+            1,
+            37,
+            721,
+            1440
+          ],
+          "shape": [
+            1323648,
+            37,
+            721,
+            1440
+          ]
+        },
+        "w": {
+          "arco_variable": "vertical_velocity",
+          "units": "Pa s**-1",
+          "long_name": "Vertical velocity",
+          "dtype": "<f4",
+          "chunks": [
+            1,
+            37,
+            721,
+            1440
+          ],
+          "shape": [
+            1323648,
+            37,
+            721,
+            1440
+          ]
+        },
+        "z": {
+          "arco_variable": "geopotential",
+          "units": "m**2 s**-2",
+          "long_name": "Geopotential",
+          "dtype": "<f4",
+          "chunks": [
+            1,
+            37,
+            721,
+            1440
+          ],
+          "shape": [
+            1323648,
+            37,
+            721,
+            1440
+          ]
+        },
+        "q": {
+          "arco_variable": "specific_humidity",
+          "units": "kg kg**-1",
+          "long_name": "Specific humidity",
+          "dtype": "<f4",
+          "chunks": [
+            1,
+            37,
+            721,
+            1440
+          ],
+          "shape": [
+            1323648,
+            37,
+            721,
+            1440
+          ]
+        }
+      },
+      "level_units": "Hectopascal(hPa)",
+      "time": {
+        "units": "hours since 1900-01-01 00:00:00",
+        "shape": [
+          1323648
+        ],
+        "chunks": [
+          67706
+        ]
+      },
+      "n_channels_checked": 18,
+      "all_units_present": true,
+      "time_coord": {
+        "first": "1900-01-01T00:00:00",
+        "last": "2050-12-31T23:00:00",
+        "n": 1323648,
+        "step": "0 days 01:00:00",
+        "note": "the time coordinate is a fixed hourly template (1900–2050); data validity is given by the store attributes valid_time_start / valid_time_stop (ERA5) and valid_time_stop_era5t (preliminary ERA5T) — both recorded under attrs"
+      },
+      "validity_covers_2008_2025": true
+    },
+    "probed_at": "2026-12-20T21:59:29"
+  },
+  "v1_cross_check": {
+    "2018": {
+      "v1_background_present": 1460,
+      "v2_background_ok": 1460,
+      "v1_era5_present": 1460,
+      "v2_era5_reused": 1460,
+      "v1_metar_ok": 1460,
+      "v2_metar_local": 1460,
+      "v1_aircraft_ok": 1451,
+      "v2_aircar_local": 1451,
+      "v1_drifter_ok": 1460,
+      "v2_sfcshp_local": 1460
+    },
+    "2019": {
+      "v1_background_present": 1460,
+      "v2_background_ok": 1460,
+      "v1_era5_present": 1460,
+      "v2_era5_reused": 1460,
+      "v1_metar_ok": 1460,
+      "v2_metar_local": 1460,
+      "v1_aircraft_ok": 1460,
+      "v2_aircar_local": 1460,
+      "v1_drifter_ok": 1460,
+      "v2_sfcshp_local": 1460
+    },
+    "2020": {
+      "v1_background_present": 1464,
+      "v2_background_ok": 1464,
+      "v1_era5_present": 1464,
+      "v2_era5_reused": 1464,
+      "v1_metar_ok": 1464,
+      "v2_metar_local": 1464,
+      "v1_aircraft_ok": 1441,
+      "v2_aircar_local": 1441,
+      "v1_drifter_ok": 1464,
+      "v2_sfcshp_local": 1464
+    },
+    "2021": {
+      "v1_background_present": 1460,
+      "v2_background_ok": 1460,
+      "v1_era5_present": 1460,
+      "v2_era5_reused": 1460,
+      "v1_metar_ok": 1460,
+      "v2_metar_local": 1460,
+      "v1_aircraft_ok": 1424,
+      "v2_aircar_local": 1424,
+      "v1_drifter_ok": 1460,
+      "v2_sfcshp_local": 1460
+    },
+    "2022": {
+      "v1_background_present": 1460,
+      "v2_background_ok": 1460,
+      "v1_era5_present": 1460,
+      "v2_era5_reused": 1460,
+      "v1_metar_ok": 1460,
+      "v2_metar_local": 1460,
+      "v1_aircraft_ok": 1337,
+      "v2_aircar_local": 1337,
+      "v1_drifter_ok": 1460,
+      "v2_sfcshp_local": 1460
+    },
+    "2023": {
+      "v1_background_present": 1,
+      "v2_background_ok": 1,
+      "v1_era5_present": 1460,
+      "v2_era5_reused": 1460,
+      "v1_metar_ok": 0,
+      "v2_metar_local": 0,
+      "v1_aircraft_ok": 0,
+      "v2_aircar_local": 0,
+      "v1_drifter_ok": 0,
+      "v2_sfcshp_local": 0
+    }
+  },
+  "traffic_metadata": {
+    "bytes": 0,
+    "MiB": 0.0,
+    "requests": 0,
+    "by_kind_MiB": {}
+  },
+  "remote_evidence_full": "/home/user/ssd/jialiang/Projects/offgrid-da/outputs/dataset_v2_cplus/20261220/audit/remote_evidence.json",
+  "notes": [
+    "directory / object presence is not valid coverage; values were not decoded for any year",
+    "2022–2025: listings, manifests, Zarr metadata and time coordinates only",
+    "ERA5 1.5° 2024–2025 exists only as ARCO 0.25° (listed_regrid_required): the 2023 first-order conservative regrid must be validated for those years before use",
+    "METAR 2024–2025: the WB2/MADIS hourly layout ends 2024-01-01T00; no alternative source assessed in this round (UNKNOWN)"
+  ]
+}

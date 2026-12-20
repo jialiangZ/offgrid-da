@@ -1,0 +1,334 @@
+{
+  "generated": "2026-12-20T21:45:05",
+  "git_head": "ffb17d84ff26bdad86f62e7145d90e0a1e11a956",
+  "rule": "grouped by initial year; labels must stay in the partition; dropped leads reported per year",
+  "per_year": {
+    "2008": {
+      "max_lead_h": 240,
+      "per_init_year": {
+        "2008": {
+          "inits": 732,
+          "records": 29280,
+          "label_in_partition": 28880,
+          "dropped_cross_partition": 400,
+          "reference_years_needed": [
+            2008,
+            2009
+          ]
+        }
+      },
+      "total_records": 29280,
+      "total_dropped_cross_partition": 400
+    },
+    "2009": {
+      "max_lead_h": 240,
+      "per_init_year": {
+        "2009": {
+          "inits": 730,
+          "records": 29200,
+          "label_in_partition": 28800,
+          "dropped_cross_partition": 400,
+          "reference_years_needed": [
+            2009,
+            2010
+          ]
+        }
+      },
+      "total_records": 29200,
+      "total_dropped_cross_partition": 400
+    },
+    "2010": {
+      "max_lead_h": 240,
+      "per_init_year": {
+        "2010": {
+          "inits": 730,
+          "records": 29200,
+          "label_in_partition": 28800,
+          "dropped_cross_partition": 400,
+          "reference_years_needed": [
+            2010,
+            2011
+          ]
+        }
+      },
+      "total_records": 29200,
+      "total_dropped_cross_partition": 400
+    },
+    "2011": {
+      "max_lead_h": 240,
+      "per_init_year": {
+        "2011": {
+          "inits": 730,
+          "records": 29200,
+          "label_in_partition": 28800,
+          "dropped_cross_partition": 400,
+          "reference_years_needed": [
+            2011,
+            2012
+          ]
+        }
+      },
+      "total_records": 29200,
+      "total_dropped_cross_partition": 400
+    },
+    "2012": {
+      "max_lead_h": 240,
+      "per_init_year": {
+        "2012": {
+          "inits": 732,
+          "records": 29280,
+          "label_in_partition": 28880,
+          "dropped_cross_partition": 400,
+          "reference_years_needed": [
+            2012,
+            2013
+          ]
+        }
+      },
+      "total_records": 29280,
+      "total_dropped_cross_partition": 400
+    },
+    "2013": {
+      "max_lead_h": 240,
+      "per_init_year": {
+        "2013": {
+          "inits": 730,
+          "records": 29200,
+          "label_in_partition": 28800,
+          "dropped_cross_partition": 400,
+          "reference_years_needed": [
+            2013,
+            2014
+          ]
+        }
+      },
+      "total_records": 29200,
+      "total_dropped_cross_partition": 400
+    },
+    "2014": {
+      "max_lead_h": 240,
+      "per_init_year": {
+        "2014": {
+          "inits": 730,
+          "records": 29200,
+          "label_in_partition": 28800,
+          "dropped_cross_partition": 400,
+          "reference_years_needed": [
+            2014,
+            2015
+          ]
+        }
+      },
+      "total_records": 29200,
+      "total_dropped_cross_partition": 400
+    },
+    "2015": {
+      "max_lead_h": 240,
+      "per_init_year": {
+        "2015": {
+          "inits": 730,
+          "records": 29200,
+          "label_in_partition": 28800,
+          "dropped_cross_partition": 400,
+          "reference_years_needed": [
+            2015,
+            2016
+          ]
+        }
+      },
+      "total_records": 29200,
+      "total_dropped_cross_partition": 400
+    },
+    "2016": {
+      "max_lead_h": 240,
+      "per_init_year": {
+        "2016": {
+          "inits": 732,
+          "records": 29280,
+          "label_in_partition": 28880,
+          "dropped_cross_partition": 400,
+          "reference_years_needed": [
+            2016,
+            2017
+          ]
+        }
+      },
+      "total_records": 29280,
+      "total_dropped_cross_partition": 400
+    },
+    "2017": {
+      "max_lead_h": 240,
+      "per_init_year": {
+        "2017": {
+          "inits": 730,
+          "records": 29200,
+          "label_in_partition": 28800,
+          "dropped_cross_partition": 400,
+          "reference_years_needed": [
+            2017,
+            2018
+          ]
+        }
+      },
+      "total_records": 29200,
+      "total_dropped_cross_partition": 400
+    },
+    "2018": {
+      "max_lead_h": 240,
+      "per_init_year": {
+        "2018": {
+          "inits": 730,
+          "records": 29200,
+          "label_in_partition": 28800,
+          "dropped_cross_partition": 400,
+          "reference_years_needed": [
+            2018,
+            2019
+          ]
+        }
+      },
+      "total_records": 29200,
+      "total_dropped_cross_partition": 400
+    },
+    "2019": {
+      "max_lead_h": 240,
+      "per_init_year": {
+        "2019": {
+          "inits": 730,
+          "records": 29200,
+          "label_in_partition": 28800,
+          "dropped_cross_partition": 400,
+          "reference_years_needed": [
+            2019,
+            2020
+          ]
+        }
+      },
+      "total_records": 29200,
+      "total_dropped_cross_partition": 400
+    },
+    "2020": {
+      "max_lead_h": 240,
+      "per_init_year": {
+        "2020": {
+          "inits": 732,
+          "records": 29280,
+          "label_in_partition": 28880,
+          "dropped_cross_partition": 400,
+          "reference_years_needed": [
+            2020,
+            2021
+          ]
+        }
+      },
+      "total_records": 29280,
+      "total_dropped_cross_partition": 400
+    },
+    "2021": {
+      "max_lead_h": 240,
+      "per_init_year": {
+        "2021": {
+          "inits": 730,
+          "records": 29200,
+          "label_in_partition": 28800,
+          "dropped_cross_partition": 400,
+          "reference_years_needed": [
+            2021,
+            2022
+          ]
+        }
+      },
+      "total_records": 29200,
+      "total_dropped_cross_partition": 400
+    },
+    "2022": {
+      "max_lead_h": 240,
+      "per_init_year": {
+        "2022": {
+          "inits": 730,
+          "records": 29200,
+          "label_in_partition": 28800,
+          "dropped_cross_partition": 400,
+          "reference_years_needed": [
+            2022,
+            2023
+          ]
+        }
+      },
+      "total_records": 29200,
+      "total_dropped_cross_partition": 400
+    },
+    "2023": {
+      "max_lead_h": 240,
+      "per_init_year": {
+        "2023": {
+          "inits": 730,
+          "records": 29200,
+          "label_in_partition": 28800,
+          "dropped_cross_partition": 400,
+          "reference_years_needed": [
+            2023,
+            2024
+          ]
+        }
+      },
+      "total_records": 29200,
+      "total_dropped_cross_partition": 400
+    },
+    "2024": {
+      "max_lead_h": 240,
+      "per_init_year": {
+        "2024": {
+          "inits": 732,
+          "records": 29280,
+          "label_in_partition": 28880,
+          "dropped_cross_partition": 400,
+          "reference_years_needed": [
+            2024,
+            2025
+          ]
+        }
+      },
+      "total_records": 29280,
+      "total_dropped_cross_partition": 400
+    },
+    "2025": {
+      "max_lead_h": 240,
+      "per_init_year": {
+        "2025": {
+          "inits": 730,
+          "records": 29200,
+          "label_in_partition": 28800,
+          "dropped_cross_partition": 400,
+          "reference_years_needed": [
+            2025,
+            2026
+          ]
+        }
+      },
+      "total_records": 29200,
+      "total_dropped_cross_partition": 400
+    }
+  },
+  "reference_years_needed_total": [
+    2008,
+    2009,
+    2010,
+    2011,
+    2012,
+    2013,
+    2014,
+    2015,
+    2016,
+    2017,
+    2018,
+    2019,
+    2020,
+    2021,
+    2022,
+    2023,
+    2024,
+    2025,
+    2026
+  ]
+}

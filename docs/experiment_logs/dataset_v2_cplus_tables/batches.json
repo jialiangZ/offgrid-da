@@ -1,0 +1,88 @@
+{
+  "generated": "2026-12-20T22:30:58",
+  "git_head": "ffb17d84ff26bdad86f62e7145d90e0a1e11a956",
+  "note": "D5 execution list — not executed in this round",
+  "batches": [
+    {
+      "batch": "nc_2008_2017_inputs_monthly",
+      "scope": "ARCO 0.25° frames for 2008–2017 (14,614 unique shards), monthly batches; inputs transient or kept (decision)",
+      "prereq": "research end confirms READY_FOR_PREP; disk ≥ staging peak",
+      "steps": [
+        "prepare_aifs_inputs.py --year Y --start/--end per month (idempotent)",
+        "shard sha ledger",
+        "verify finiteness + channel order on a sample per month"
+      ],
+      "budget_cap_per_month": {
+        "external_transfer_GiB": 24.6,
+        "staging_GiB": 25.7
+      },
+      "stop": "any shard non-finite / sha mismatch / transfer cap hit"
+    },
+    {
+      "batch": "nc_2008_2017_era5_monthly",
+      "scope": "WB2 conservative 1.5° 2008–2017 (era5_240_<Y>_<h>h.nc), 13.9 GB/year",
+      "prereq": "WB2 …1959-2022 vintage listed 1959→2021-12-31T18",
+      "steps": [
+        "prepare_era5 scripts (existing) with --years",
+        "validate time axis + grid vs 2018 shards"
+      ],
+      "budget_cap_per_year_GiB": 13.9,
+      "stop": "grid/time mismatch vs existing shards"
+    },
+    {
+      "batch": "nc_2008_2017_backgrounds_monthly",
+      "scope": "+6 h AIFS backgrounds 14,612; run_aifs_background.py unmodified, GPU 2/3 pinned",
+      "prereq": "inputs batch verified",
+      "steps": [
+        "chain per month",
+        "structural checks (lat/lon/pressure/poles/seam)",
+        "sha ledger → assembled manifest"
+      ],
+      "budget_cap": {
+        "gpu_hours_total": null,
+        "gpu_hours_per_month": 0.13
+      },
+      "stop": "structural check fails; > 2 GPUs; HDD not mounted"
+    },
+    {
+      "batch": "test_2023_prep",
+      "scope": "inputs 1460 new shards + backgrounds 1460 + NNJA 2023 (aircar 14.0 GiB / sfcshp 13.6 GiB) + METAR 2023 (8,760 partitions ≈ 2.4 GiB)",
+      "prereq": "research end accepts aircar archive gaps (355 cycles) handling; sealed-year protocol for decode",
+      "steps": [
+        "inputs + chain",
+        "NNJA download → canonical → views (V1.0.1 code)",
+        "METAR partitions → hourly view"
+      ],
+      "budget_cap": {
+        "external_transfer_GiB": 313.5,
+        "gpu_hours": null
+      },
+      "stop": "decode errors > 0; receipt field missing; product family change"
+    },
+    {
+      "batch": "test_2024_2025_background_prep",
+      "scope": "inputs + backgrounds for 2024/2025 (background side only)",
+      "prereq": "ERA5 1.5° regrid path validated for 2024 ( CONDITIONAL )",
+      "steps": [
+        "inputs + chain",
+        "ERA5 1.5° via prepare_era5_2023_arco method, validated on 2023 first"
+      ],
+      "budget_cap": {
+        "external_transfer_GiB": 664.3
+      },
+      "stop": "regrid validation fails"
+    },
+    {
+      "batch": "test_2024_2025_obs_source_assessment",
+      "scope": "identify an alternative METAR source for 2024–2025 (MADIS direct / Iowa State) — BLOCKED until then",
+      "prereq": "research end decision",
+      "steps": [
+        "metadata assessment of candidate sources (receipt field, report family, station IDs)"
+      ],
+      "budget_cap": {
+        "external_transfer_GiB": 2.0
+      },
+      "stop": "no source with verifiable receipt time"
+    }
+  ]
+}

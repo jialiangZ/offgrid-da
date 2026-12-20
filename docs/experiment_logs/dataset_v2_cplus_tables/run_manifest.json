@@ -1,0 +1,1199 @@
+{
+  "experiment": "dataset_v2_cplus",
+  "run_id": "20261220",
+  "generated": "2026-12-20T22:30:58",
+  "git_head_at_manifest": "ffb17d84ff26bdad86f62e7145d90e0a1e11a956",
+  "git_head_at_d0": "ffb17d84ff26bdad86f62e7145d90e0a1e11a956",
+  "plan": {
+    "path": "docs/DATASET_V2_CPLUS_PLAN.md",
+    "file_sha256": "71739bf62fb8754a6b68c71c0a20a10c03e33a4715c5c5c690ba4f5cbb649e13",
+    "last_commit": "ffb17d84ff26bdad86f62e7145d90e0a1e11a956",
+    "expected_plan_sha": "ffb17d84ff26bdad86f62e7145d90e0a1e11a956",
+    "plan_commit_is_ancestor_of_HEAD": true
+  },
+  "run_dir": "/home/user/ssd/jialiang/Projects/offgrid-da/outputs/dataset_v2_cplus/20261220",
+  "storage": {
+    "exists": true,
+    "resolved": "/home/user/hdd/jialiang/offgrid-da/data/dataset_v2_cplus/20261220",
+    "st_dev": 2048,
+    "mount": "/home/user/hdd",
+    "source": "/dev/sda",
+    "fstype": "ext4"
+  },
+  "budget_caps": {
+    "external_transfer_GiB": 16.0,
+    "new_data_peak_GiB": 32.0,
+    "gpu_hours": 1.0,
+    "gpus": 1,
+    "heavy_io_jobs": 1,
+    "cpu_workers": 4
+  },
+  "budget_consumed": {
+    "pilot": {
+      "external_transfer_bytes": 2919597832,
+      "external_transfer_GiB": 2.719,
+      "external_transfer_limit_GiB": 16.0,
+      "new_data_on_disk_bytes": 3059711450,
+      "new_data_GiB": 2.85,
+      "new_data_limit_GiB": 32.0,
+      "gpu_seconds": 108.74,
+      "gpu_hours": 0.0302,
+      "gpu_limit_hours": 1.0,
+      "gpus_used": 1,
+      "cpu_workers_max": 4
+    },
+    "audit_metadata_traffic_total_of_probing_runs": {
+      "bytes": 39243550,
+      "MiB": 37.43,
+      "probing_runs": 2,
+      "reused_runs_zero_traffic": 4
+    },
+    "gpu_seconds_total_including_probes": 108.7
+  },
+  "ledger": [
+    {
+      "at": "2026-12-20T21:44:35",
+      "stage": "d0",
+      "status": "ok",
+      "git_head": "ffb17d84ff26bdad86f62e7145d90e0a1e11a956",
+      "git_dirty": true,
+      "pid": 1491423,
+      "plan_commit": "ffb17d84ff26bdad86f62e7145d90e0a1e11a956",
+      "storage": "/home/user/hdd/jialiang/offgrid-da/data/dataset_v2_cplus"
+    },
+    {
+      "at": "2026-12-20T21:45:05",
+      "stage": "split",
+      "status": "ok",
+      "git_head": "ffb17d84ff26bdad86f62e7145d90e0a1e11a956",
+      "git_dirty": true,
+      "pid": 1491854,
+      "signature": "ab543db6723d97eb687224420475cbb80268e6ab0fef08286d4d21e3bb6a229b",
+      "n": 26300
+    },
+    {
+      "at": "2026-12-20T21:50:06",
+      "stage": "audit",
+      "status": "ok",
+      "git_head": "ffb17d84ff26bdad86f62e7145d90e0a1e11a956",
+      "git_dirty": true,
+      "pid": 1492055,
+      "wall_s": 292.5,
+      "traffic": {
+        "bytes": 19621775,
+        "MiB": 18.713,
+        "requests": 8873,
+        "by_kind_MiB": {
+          "arco_zmetadata": 0.127,
+          "arco_time_coordinate": 10.099,
+          "wb2_era5_time_coordinate": 1.416,
+          "nnja_list_aircar": 1.19,
+          "nnja_list_sfcshp": 1.557,
+          "wb2_metar_layout_list": 0.001,
+          "wb2_metar_head": 4.277,
+          "wb2_metar_head_error": 0.047
+        }
+      }
+    },
+    {
+      "at": "2026-12-20T21:50:06",
+      "stage": "lineage",
+      "status": "ok",
+      "git_head": "ffb17d84ff26bdad86f62e7145d90e0a1e11a956",
+      "git_dirty": true,
+      "pid": 1492055,
+      "json": "/home/user/ssd/jialiang/Projects/offgrid-da/outputs/dataset_v2_cplus/20261220/audit/lineage.json",
+      "csv": "/home/user/ssd/jialiang/Projects/offgrid-da/outputs/dataset_v2_cplus/20261220/audit/lineage.csv",
+      "n": 18,
+      "inadmissible_for_nc": [
+        "aifs_single_1_1_checkpoint",
+        "da12_s42_da_best",
+        "external_healda_v2",
+        "h6_s42_best",
+        "legacy_loss_weights_da09",
+        "legacy_state_stats_da12",
+        "phase1a_A_s42_best",
+        "phase1a_S_s42_best",
+        "v1_obs_moments_stats"
+      ]
+    },
+    {
+      "at": "2026-12-20T21:59:37",
+      "stage": "audit",
+      "status": "ok",
+      "git_head": "ffb17d84ff26bdad86f62e7145d90e0a1e11a956",
+      "git_dirty": true,
+      "pid": 1497522,
+      "wall_s": 287.7,
+      "traffic": {
+        "bytes": 19621775,
+        "MiB": 18.713,
+        "requests": 8873,
+        "by_kind_MiB": {
+          "arco_zmetadata": 0.127,
+          "arco_time_coordinate": 10.099,
+          "wb2_era5_time_coordinate": 1.416,
+          "nnja_list_aircar": 1.19,
+          "nnja_list_sfcshp": 1.557,
+          "wb2_metar_layout_list": 0.001,
+          "wb2_metar_head": 4.277,
+          "wb2_metar_head_error": 0.047
+        }
+      }
+    },
+    {
+      "at": "2026-12-20T21:59:37",
+      "stage": "lineage",
+      "status": "ok",
+      "git_head": "ffb17d84ff26bdad86f62e7145d90e0a1e11a956",
+      "git_dirty": true,
+      "pid": 1497522,
+      "json": "/home/user/ssd/jialiang/Projects/offgrid-da/outputs/dataset_v2_cplus/20261220/audit/lineage.json",
+      "csv": "/home/user/ssd/jialiang/Projects/offgrid-da/outputs/dataset_v2_cplus/20261220/audit/lineage.csv",
+      "n": 18,
+      "inadmissible_for_nc": [
+        "aifs_single_1_1_checkpoint",
+        "da12_s42_da_best",
+        "external_healda_v2",
+        "h6_s42_best",
+        "legacy_loss_weights_da09",
+        "legacy_state_stats_da12",
+        "phase1a_A_s42_best",
+        "phase1a_S_s42_best",
+        "v1_obs_moments_stats"
+      ]
+    },
+    {
+      "at": "2026-12-20T22:15:49",
+      "stage": "audit",
+      "status": "ok",
+      "git_head": "ffb17d84ff26bdad86f62e7145d90e0a1e11a956",
+      "git_dirty": true,
+      "pid": 1506827,
+      "wall_s": 6.0,
+      "traffic": {
+        "bytes": 0,
+        "MiB": 0.0,
+        "requests": 0,
+        "by_kind_MiB": {}
+      }
+    },
+    {
+      "at": "2026-12-20T22:15:49",
+      "stage": "lineage",
+      "status": "ok",
+      "git_head": "ffb17d84ff26bdad86f62e7145d90e0a1e11a956",
+      "git_dirty": true,
+      "pid": 1506827,
+      "json": "/home/user/ssd/jialiang/Projects/offgrid-da/outputs/dataset_v2_cplus/20261220/audit/lineage.json",
+      "csv": "/home/user/ssd/jialiang/Projects/offgrid-da/outputs/dataset_v2_cplus/20261220/audit/lineage.csv",
+      "n": 18,
+      "inadmissible_for_nc": [
+        "da12_s42_da_best",
+        "h6_s42_best",
+        "legacy_loss_weights_da09",
+        "legacy_state_stats_da12",
+        "phase1a_A_s42_best",
+        "phase1a_S_s42_best",
+        "v1_obs_moments_stats"
+      ]
+    },
+    {
+      "at": "2026-12-20T22:17:00",
+      "stage": "audit",
+      "status": "ok",
+      "git_head": "ffb17d84ff26bdad86f62e7145d90e0a1e11a956",
+      "git_dirty": true,
+      "pid": 1508312,
+      "wall_s": 6.0,
+      "traffic": {
+        "bytes": 0,
+        "MiB": 0.0,
+        "requests": 0,
+        "by_kind_MiB": {}
+      }
+    },
+    {
+      "at": "2026-12-20T22:17:00",
+      "stage": "lineage",
+      "status": "ok",
+      "git_head": "ffb17d84ff26bdad86f62e7145d90e0a1e11a956",
+      "git_dirty": true,
+      "pid": 1508312,
+      "json": "/home/user/ssd/jialiang/Projects/offgrid-da/outputs/dataset_v2_cplus/20261220/audit/lineage.json",
+      "csv": "/home/user/ssd/jialiang/Projects/offgrid-da/outputs/dataset_v2_cplus/20261220/audit/lineage.csv",
+      "n": 18,
+      "inadmissible_for_nc": [
+        "da12_s42_da_best",
+        "h6_s42_best",
+        "legacy_loss_weights_da09",
+        "legacy_state_stats_da12",
+        "phase1a_A_s42_best",
+        "phase1a_S_s42_best",
+        "v1_obs_moments_stats"
+      ]
+    },
+    {
+      "at": "2026-12-20T22:18:00",
+      "stage": "audit",
+      "status": "ok",
+      "git_head": "ffb17d84ff26bdad86f62e7145d90e0a1e11a956",
+      "git_dirty": true,
+      "pid": 1509333,
+      "wall_s": 6.1,
+      "traffic": {
+        "bytes": 0,
+        "MiB": 0.0,
+        "requests": 0,
+        "by_kind_MiB": {}
+      }
+    },
+    {
+      "at": "2026-12-20T22:18:00",
+      "stage": "lineage",
+      "status": "ok",
+      "git_head": "ffb17d84ff26bdad86f62e7145d90e0a1e11a956",
+      "git_dirty": true,
+      "pid": 1509333,
+      "json": "/home/user/ssd/jialiang/Projects/offgrid-da/outputs/dataset_v2_cplus/20261220/audit/lineage.json",
+      "csv": "/home/user/ssd/jialiang/Projects/offgrid-da/outputs/dataset_v2_cplus/20261220/audit/lineage.csv",
+      "n": 18,
+      "inadmissible_for_nc": [
+        "da12_s42_da_best",
+        "h6_s42_best",
+        "legacy_loss_weights_da09",
+        "legacy_state_stats_da12",
+        "phase1a_A_s42_best",
+        "phase1a_S_s42_best",
+        "v1_obs_moments_stats"
+      ]
+    },
+    {
+      "at": "2026-12-20T22:30:28",
+      "stage": "tables",
+      "status": "ok",
+      "git_head": "ffb17d84ff26bdad86f62e7145d90e0a1e11a956",
+      "git_dirty": true,
+      "pid": 1536933,
+      "n": 24,
+      "dst": "/home/user/ssd/jialiang/Projects/offgrid-da/docs/experiment_logs/dataset_v2_cplus_tables"
+    },
+    {
+      "at": "2026-12-20T22:30:57",
+      "stage": "audit",
+      "status": "ok",
+      "git_head": "ffb17d84ff26bdad86f62e7145d90e0a1e11a956",
+      "git_dirty": true,
+      "pid": 1537219,
+      "wall_s": 6.0,
+      "traffic": {
+        "bytes": 0,
+        "MiB": 0.0,
+        "requests": 0,
+        "by_kind_MiB": {}
+      }
+    },
+    {
+      "at": "2026-12-20T22:30:57",
+      "stage": "lineage",
+      "status": "ok",
+      "git_head": "ffb17d84ff26bdad86f62e7145d90e0a1e11a956",
+      "git_dirty": true,
+      "pid": 1537219,
+      "json": "/home/user/ssd/jialiang/Projects/offgrid-da/outputs/dataset_v2_cplus/20261220/audit/lineage.json",
+      "csv": "/home/user/ssd/jialiang/Projects/offgrid-da/outputs/dataset_v2_cplus/20261220/audit/lineage.csv",
+      "n": 18,
+      "inadmissible_for_nc": [
+        "da12_s42_da_best",
+        "h6_s42_best",
+        "legacy_loss_weights_da09",
+        "legacy_state_stats_da12",
+        "phase1a_A_s42_best",
+        "phase1a_S_s42_best",
+        "v1_obs_moments_stats"
+      ]
+    }
+  ],
+  "pilot_ledger": [
+    {
+      "at": "2026-12-20T21:49:35",
+      "stage": "stage",
+      "status": "ok",
+      "git_head": "ffb17d84ff26bdad86f62e7145d90e0a1e11a956",
+      "pilot": "replay_2019",
+      "name": "replay_2019",
+      "day": "2019-01-15",
+      "role": "da_train",
+      "year_dir": "2019",
+      "inputs_dir": "/home/user/ssd/jialiang/Projects/offgrid-da/outputs/dataset_v2_cplus/20261220/pilot/replay_2019/inputs/2019",
+      "out_dir": "/home/user/ssd/jialiang/Projects/offgrid-da/outputs/dataset_v2_cplus/20261220/pilot/replay_2019/out",
+      "to_download": [],
+      "expected_outputs": [
+        "state_20190115T00.npz",
+        "state_20190115T06.npz",
+        "state_20190115T12.npz",
+        "state_20190115T18.npz"
+      ],
+      "download_root": null
+    },
+    {
+      "at": "2026-12-20T22:01:50",
+      "stage": "stage",
+      "status": "ok",
+      "git_head": "ffb17d84ff26bdad86f62e7145d90e0a1e11a956",
+      "pilot": "replay_2019",
+      "name": "replay_2019",
+      "day": "2019-01-15",
+      "role": "da_train",
+      "year_dir": "2019",
+      "inputs_dir": "/home/user/ssd/jialiang/Projects/offgrid-da/outputs/dataset_v2_cplus/20261220/pilot/replay_2019/inputs/2019",
+      "out_dir": "/home/user/ssd/jialiang/Projects/offgrid-da/outputs/dataset_v2_cplus/20261220/pilot/replay_2019/out",
+      "to_download": [],
+      "expected_outputs": [
+        "state_20190115T00.npz",
+        "state_20190115T06.npz",
+        "state_20190115T12.npz",
+        "state_20190115T18.npz"
+      ],
+      "download_root": null
+    },
+    {
+      "at": "2026-12-20T22:01:50",
+      "stage": "stage",
+      "status": "ok",
+      "git_head": "ffb17d84ff26bdad86f62e7145d90e0a1e11a956",
+      "pilot": "replay_2019",
+      "name": "replay_2019",
+      "day": "2019-01-15",
+      "role": "da_train",
+      "year_dir": "2019",
+      "inputs_dir": "/home/user/ssd/jialiang/Projects/offgrid-da/outputs/dataset_v2_cplus/20261220/pilot/replay_2019/inputs/2019",
+      "out_dir": "/home/user/ssd/jialiang/Projects/offgrid-da/outputs/dataset_v2_cplus/20261220/pilot/replay_2019/out",
+      "to_download": [],
+      "expected_outputs": [
+        "state_20190115T00.npz",
+        "state_20190115T06.npz",
+        "state_20190115T12.npz",
+        "state_20190115T18.npz"
+      ],
+      "download_root": null
+    },
+    {
+      "at": "2026-12-20T22:14:34",
+      "stage": "chain",
+      "status": "interrupted",
+      "git_head": "ffb17d84ff26bdad86f62e7145d90e0a1e11a956",
+      "pilot": "replay_2019",
+      "note": "tmux server killed with the OpenCode server restart at ~22:02:40 after 4/5 outputs; no chain timing recorded; partial outputs removed and regenerated on resume",
+      "partial_outputs": {
+        "state_20190115T00.npz": "e36887a654afff3c",
+        "state_20190115T06.npz": "b80e325121f1a198",
+        "state_20190115T12.npz": "8047d83320670b07",
+        "state_20190115T18.npz": "33ecf59ad6436479"
+      },
+      "recovery": "run_aifs_background.py skips existing state_*.npz; outputs removed for a clean whole-chain timing; page cache for the 2019 shards is now warm"
+    },
+    {
+      "at": "2026-12-20T22:14:34",
+      "stage": "stage",
+      "status": "ok",
+      "git_head": "ffb17d84ff26bdad86f62e7145d90e0a1e11a956",
+      "pilot": "replay_2019",
+      "name": "replay_2019",
+      "day": "2019-01-15",
+      "role": "da_train",
+      "year_dir": "2019",
+      "inputs_dir": "/home/user/ssd/jialiang/Projects/offgrid-da/outputs/dataset_v2_cplus/20261220/pilot/replay_2019/inputs/2019",
+      "out_dir": "/home/user/ssd/jialiang/Projects/offgrid-da/outputs/dataset_v2_cplus/20261220/pilot/replay_2019/out",
+      "to_download": [],
+      "expected_outputs": [
+        "state_20190115T00.npz",
+        "state_20190115T06.npz",
+        "state_20190115T12.npz",
+        "state_20190115T18.npz"
+      ],
+      "download_root": null
+    },
+    {
+      "at": "2026-12-20T22:14:34",
+      "stage": "stage",
+      "status": "ok",
+      "git_head": "ffb17d84ff26bdad86f62e7145d90e0a1e11a956",
+      "pilot": "replay_2019",
+      "name": "replay_2019",
+      "day": "2019-01-15",
+      "role": "da_train",
+      "year_dir": "2019",
+      "inputs_dir": "/home/user/ssd/jialiang/Projects/offgrid-da/outputs/dataset_v2_cplus/20261220/pilot/replay_2019/inputs/2019",
+      "out_dir": "/home/user/ssd/jialiang/Projects/offgrid-da/outputs/dataset_v2_cplus/20261220/pilot/replay_2019/out",
+      "to_download": [],
+      "expected_outputs": [
+        "state_20190115T00.npz",
+        "state_20190115T06.npz",
+        "state_20190115T12.npz",
+        "state_20190115T18.npz"
+      ],
+      "download_root": null
+    },
+    {
+      "at": "2026-12-20T22:14:57",
+      "stage": "chain",
+      "status": "ok",
+      "git_head": "ffb17d84ff26bdad86f62e7145d90e0a1e11a956",
+      "pilot": "replay_2019",
+      "cwd": "/home/user/ssd/jialiang/Projects/offgrid-da/experiments/aifs-background",
+      "gpu_uuid": "GPU-7f325da3-4c4e-9abc-9b82-13bd9b7dac72",
+      "gpu_index_physical": 3,
+      "exit_code": 0,
+      "wall_s": 23.1,
+      "gpu_seconds": 23.1,
+      "gpu_hours": 0.0064,
+      "peak_rss_GiB": null,
+      "peak_vram_MiB": 50677,
+      "vram_samples": 41,
+      "n_outputs": 5,
+      "outputs": [
+        "state_20190115T00.npz",
+        "state_20190115T06.npz",
+        "state_20190115T12.npz",
+        "state_20190115T18.npz",
+        "state_20190116T00.npz"
+      ],
+      "output_bytes": 41125254,
+      "user_s": 27.28,
+      "sys_s": 6.34,
+      "log": "/home/user/ssd/jialiang/Projects/offgrid-da/outputs/dataset_v2_cplus/20261220/pilot/logs/chain_replay_2019.log",
+      "seconds_per_output": 4.6,
+      "cache_state": "shards read from the HDD array for the first time in this run (cold page cache for these files); constants reused (HDD)"
+    },
+    {
+      "at": "2026-12-20T22:14:58",
+      "stage": "compare",
+      "status": "ok",
+      "git_head": "ffb17d84ff26bdad86f62e7145d90e0a1e11a956",
+      "pilot": "replay_2019",
+      "n": 4,
+      "all_ok": false
+    },
+    {
+      "at": "2026-12-20T22:14:58",
+      "stage": "stage",
+      "status": "ok",
+      "git_head": "ffb17d84ff26bdad86f62e7145d90e0a1e11a956",
+      "pilot": "replay_2019",
+      "name": "replay_2019",
+      "day": "2019-01-15",
+      "role": "da_train",
+      "year_dir": "2019",
+      "inputs_dir": "/home/user/ssd/jialiang/Projects/offgrid-da/outputs/dataset_v2_cplus/20261220/pilot/replay_2019/inputs/2019",
+      "out_dir": "/home/user/ssd/jialiang/Projects/offgrid-da/outputs/dataset_v2_cplus/20261220/pilot/replay_2019/out",
+      "to_download": [],
+      "expected_outputs": [
+        "state_20190115T00.npz",
+        "state_20190115T06.npz",
+        "state_20190115T12.npz",
+        "state_20190115T18.npz"
+      ],
+      "download_root": null
+    },
+    {
+      "at": "2026-12-20T22:15:10",
+      "stage": "profile",
+      "status": "ok",
+      "git_head": "ffb17d84ff26bdad86f62e7145d90e0a1e11a956",
+      "gpu_seconds": 9.74,
+      "gpu_index": 3
+    },
+    {
+      "at": "2026-12-20T22:15:11",
+      "stage": "stage",
+      "status": "ok",
+      "git_head": "ffb17d84ff26bdad86f62e7145d90e0a1e11a956",
+      "pilot": "y2008",
+      "name": "y2008",
+      "day": "2008-01-01",
+      "role": "nc_train",
+      "year_dir": "2008",
+      "inputs_dir": "/home/user/ssd/jialiang/Projects/offgrid-da/outputs/dataset_v2_cplus/20261220/pilot/y2008/inputs/2008",
+      "out_dir": "/home/user/ssd/jialiang/Projects/offgrid-da/outputs/dataset_v2_cplus/20261220/pilot/y2008/out",
+      "to_download": [
+        "2007123112",
+        "2007123118",
+        "2008010100",
+        "2008010106",
+        "2008010112"
+      ],
+      "expected_outputs": [
+        "state_20080101T00.npz",
+        "state_20080101T06.npz",
+        "state_20080101T12.npz",
+        "state_20080101T18.npz"
+      ],
+      "download_root": null
+    },
+    {
+      "at": "2026-12-20T22:16:10",
+      "stage": "download",
+      "status": "ok",
+      "git_head": "ffb17d84ff26bdad86f62e7145d90e0a1e11a956",
+      "pilot": "y2008",
+      "exit_code": 0,
+      "wall_s": 59.3,
+      "shards_requested": [
+        "2007123112",
+        "2007123118",
+        "2008010100",
+        "2008010106",
+        "2008010112"
+      ],
+      "shards_new": [
+        "2007123112.npy.zst",
+        "2007123118.npy.zst",
+        "2008010100.npy.zst",
+        "2008010106.npy.zst",
+        "2008010112.npy.zst"
+      ],
+      "bytes_new": 1039384263,
+      "MiB_per_s": 16.7,
+      "workers": 2,
+      "log": "/home/user/ssd/jialiang/Projects/offgrid-da/outputs/dataset_v2_cplus/20261220/pilot/logs/download_y2008.log"
+    },
+    {
+      "at": "2026-12-20T22:16:10",
+      "stage": "stage",
+      "status": "ok",
+      "git_head": "ffb17d84ff26bdad86f62e7145d90e0a1e11a956",
+      "pilot": "y2008",
+      "name": "y2008",
+      "day": "2008-01-01",
+      "role": "nc_train",
+      "year_dir": "2008",
+      "inputs_dir": "/home/user/ssd/jialiang/Projects/offgrid-da/outputs/dataset_v2_cplus/20261220/pilot/y2008/inputs/2008",
+      "out_dir": "/home/user/ssd/jialiang/Projects/offgrid-da/outputs/dataset_v2_cplus/20261220/pilot/y2008/out",
+      "to_download": [],
+      "expected_outputs": [
+        "state_20080101T00.npz",
+        "state_20080101T06.npz",
+        "state_20080101T12.npz",
+        "state_20080101T18.npz"
+      ],
+      "download_root": null
+    },
+    {
+      "at": "2026-12-20T22:16:30",
+      "stage": "chain",
+      "status": "ok",
+      "git_head": "ffb17d84ff26bdad86f62e7145d90e0a1e11a956",
+      "pilot": "y2008",
+      "cwd": "/home/user/ssd/jialiang/Projects/offgrid-da/experiments/aifs-background",
+      "gpu_uuid": "GPU-7f325da3-4c4e-9abc-9b82-13bd9b7dac72",
+      "gpu_index_physical": 3,
+      "exit_code": 0,
+      "wall_s": 19.4,
+      "gpu_seconds": 19.4,
+      "gpu_hours": 0.0054,
+      "peak_rss_GiB": null,
+      "peak_vram_MiB": 50677,
+      "vram_samples": 34,
+      "n_outputs": 4,
+      "outputs": [
+        "state_20080101T00.npz",
+        "state_20080101T06.npz",
+        "state_20080101T12.npz",
+        "state_20080101T18.npz"
+      ],
+      "output_bytes": 32975076,
+      "user_s": 25.02,
+      "sys_s": 5.0,
+      "log": "/home/user/ssd/jialiang/Projects/offgrid-da/outputs/dataset_v2_cplus/20261220/pilot/logs/chain_y2008.log",
+      "seconds_per_output": 4.9,
+      "cache_state": "shards read from the HDD array for the first time in this run (cold page cache for these files); constants reused (HDD)"
+    },
+    {
+      "at": "2026-12-20T22:16:30",
+      "stage": "compare",
+      "status": "ok",
+      "git_head": "ffb17d84ff26bdad86f62e7145d90e0a1e11a956",
+      "pilot": "y2008",
+      "n": 4,
+      "all_ok": true
+    },
+    {
+      "at": "2026-12-20T22:16:30",
+      "stage": "stage",
+      "status": "ok",
+      "git_head": "ffb17d84ff26bdad86f62e7145d90e0a1e11a956",
+      "pilot": "y2012",
+      "name": "y2012",
+      "day": "2012-02-29",
+      "role": "nc_train",
+      "year_dir": "2012",
+      "inputs_dir": "/home/user/ssd/jialiang/Projects/offgrid-da/outputs/dataset_v2_cplus/20261220/pilot/y2012/inputs/2012",
+      "out_dir": "/home/user/ssd/jialiang/Projects/offgrid-da/outputs/dataset_v2_cplus/20261220/pilot/y2012/out",
+      "to_download": [
+        "2012022812",
+        "2012022818",
+        "2012022900",
+        "2012022906",
+        "2012022912"
+      ],
+      "expected_outputs": [
+        "state_20120229T00.npz",
+        "state_20120229T06.npz",
+        "state_20120229T12.npz",
+        "state_20120229T18.npz"
+      ],
+      "download_root": null
+    },
+    {
+      "at": "2026-12-20T22:17:32",
+      "stage": "download",
+      "status": "ok",
+      "git_head": "ffb17d84ff26bdad86f62e7145d90e0a1e11a956",
+      "pilot": "y2012",
+      "exit_code": 0,
+      "wall_s": 62.3,
+      "shards_requested": [
+        "2012022812",
+        "2012022818",
+        "2012022900",
+        "2012022906",
+        "2012022912"
+      ],
+      "shards_new": [
+        "2012022812.npy.zst",
+        "2012022818.npy.zst",
+        "2012022900.npy.zst",
+        "2012022906.npy.zst",
+        "2012022912.npy.zst"
+      ],
+      "bytes_new": 1046022822,
+      "MiB_per_s": 16.02,
+      "workers": 2,
+      "log": "/home/user/ssd/jialiang/Projects/offgrid-da/outputs/dataset_v2_cplus/20261220/pilot/logs/download_y2012.log"
+    },
+    {
+      "at": "2026-12-20T22:17:32",
+      "stage": "stage",
+      "status": "ok",
+      "git_head": "ffb17d84ff26bdad86f62e7145d90e0a1e11a956",
+      "pilot": "y2012",
+      "name": "y2012",
+      "day": "2012-02-29",
+      "role": "nc_train",
+      "year_dir": "2012",
+      "inputs_dir": "/home/user/ssd/jialiang/Projects/offgrid-da/outputs/dataset_v2_cplus/20261220/pilot/y2012/inputs/2012",
+      "out_dir": "/home/user/ssd/jialiang/Projects/offgrid-da/outputs/dataset_v2_cplus/20261220/pilot/y2012/out",
+      "to_download": [],
+      "expected_outputs": [
+        "state_20120229T00.npz",
+        "state_20120229T06.npz",
+        "state_20120229T12.npz",
+        "state_20120229T18.npz"
+      ],
+      "download_root": null
+    },
+    {
+      "at": "2026-12-20T22:17:52",
+      "stage": "chain",
+      "status": "ok",
+      "git_head": "ffb17d84ff26bdad86f62e7145d90e0a1e11a956",
+      "pilot": "y2012",
+      "cwd": "/home/user/ssd/jialiang/Projects/offgrid-da/experiments/aifs-background",
+      "gpu_uuid": "GPU-7f325da3-4c4e-9abc-9b82-13bd9b7dac72",
+      "gpu_index_physical": 3,
+      "exit_code": 0,
+      "wall_s": 20.0,
+      "gpu_seconds": 20.0,
+      "gpu_hours": 0.0056,
+      "peak_rss_GiB": null,
+      "peak_vram_MiB": 50677,
+      "vram_samples": 35,
+      "n_outputs": 4,
+      "outputs": [
+        "state_20120229T00.npz",
+        "state_20120229T06.npz",
+        "state_20120229T12.npz",
+        "state_20120229T18.npz"
+      ],
+      "output_bytes": 32938514,
+      "user_s": 25.08,
+      "sys_s": 5.55,
+      "log": "/home/user/ssd/jialiang/Projects/offgrid-da/outputs/dataset_v2_cplus/20261220/pilot/logs/chain_y2012.log",
+      "seconds_per_output": 5.0,
+      "cache_state": "shards read from the HDD array for the first time in this run (cold page cache for these files); constants reused (HDD)"
+    },
+    {
+      "at": "2026-12-20T22:17:52",
+      "stage": "compare",
+      "status": "ok",
+      "git_head": "ffb17d84ff26bdad86f62e7145d90e0a1e11a956",
+      "pilot": "y2012",
+      "n": 4,
+      "all_ok": true
+    },
+    {
+      "at": "2026-12-20T22:17:52",
+      "stage": "stage",
+      "status": "ok",
+      "git_head": "ffb17d84ff26bdad86f62e7145d90e0a1e11a956",
+      "pilot": "y2017",
+      "name": "y2017",
+      "day": "2017-12-31",
+      "role": "nc_train",
+      "year_dir": "2017",
+      "inputs_dir": "/home/user/ssd/jialiang/Projects/offgrid-da/outputs/dataset_v2_cplus/20261220/pilot/y2017/inputs/2017",
+      "out_dir": "/home/user/ssd/jialiang/Projects/offgrid-da/outputs/dataset_v2_cplus/20261220/pilot/y2017/out",
+      "to_download": [
+        "2017123012",
+        "2017123018",
+        "2017123100",
+        "2017123106"
+      ],
+      "expected_outputs": [
+        "state_20171231T00.npz",
+        "state_20171231T06.npz",
+        "state_20171231T12.npz",
+        "state_20171231T18.npz"
+      ],
+      "download_root": null
+    },
+    {
+      "at": "2026-12-20T22:18:42",
+      "stage": "download",
+      "status": "ok",
+      "git_head": "ffb17d84ff26bdad86f62e7145d90e0a1e11a956",
+      "pilot": "y2017",
+      "exit_code": 0,
+      "wall_s": 49.2,
+      "shards_requested": [
+        "2017123012",
+        "2017123018",
+        "2017123100",
+        "2017123106"
+      ],
+      "shards_new": [
+        "2017123012.npy.zst",
+        "2017123018.npy.zst",
+        "2017123100.npy.zst",
+        "2017123106.npy.zst"
+      ],
+      "bytes_new": 834190747,
+      "MiB_per_s": 16.18,
+      "workers": 2,
+      "log": "/home/user/ssd/jialiang/Projects/offgrid-da/outputs/dataset_v2_cplus/20261220/pilot/logs/download_y2017.log"
+    },
+    {
+      "at": "2026-12-20T22:18:42",
+      "stage": "stage",
+      "status": "ok",
+      "git_head": "ffb17d84ff26bdad86f62e7145d90e0a1e11a956",
+      "pilot": "y2017",
+      "name": "y2017",
+      "day": "2017-12-31",
+      "role": "nc_train",
+      "year_dir": "2017",
+      "inputs_dir": "/home/user/ssd/jialiang/Projects/offgrid-da/outputs/dataset_v2_cplus/20261220/pilot/y2017/inputs/2017",
+      "out_dir": "/home/user/ssd/jialiang/Projects/offgrid-da/outputs/dataset_v2_cplus/20261220/pilot/y2017/out",
+      "to_download": [],
+      "expected_outputs": [
+        "state_20171231T00.npz",
+        "state_20171231T06.npz",
+        "state_20171231T12.npz",
+        "state_20171231T18.npz"
+      ],
+      "download_root": null
+    },
+    {
+      "at": "2026-12-20T22:19:02",
+      "stage": "chain",
+      "status": "ok",
+      "git_head": "ffb17d84ff26bdad86f62e7145d90e0a1e11a956",
+      "pilot": "y2017",
+      "cwd": "/home/user/ssd/jialiang/Projects/offgrid-da/experiments/aifs-background",
+      "gpu_uuid": "GPU-7f325da3-4c4e-9abc-9b82-13bd9b7dac72",
+      "gpu_index_physical": 3,
+      "exit_code": 0,
+      "wall_s": 20.4,
+      "gpu_seconds": 20.4,
+      "gpu_hours": 0.0057,
+      "peak_rss_GiB": null,
+      "peak_vram_MiB": 50677,
+      "vram_samples": 36,
+      "n_outputs": 4,
+      "outputs": [
+        "state_20171231T00.npz",
+        "state_20171231T06.npz",
+        "state_20171231T12.npz",
+        "state_20171231T18.npz"
+      ],
+      "output_bytes": 32879424,
+      "user_s": 25.06,
+      "sys_s": 5.48,
+      "log": "/home/user/ssd/jialiang/Projects/offgrid-da/outputs/dataset_v2_cplus/20261220/pilot/logs/chain_y2017.log",
+      "seconds_per_output": 5.1,
+      "cache_state": "shards read from the HDD array for the first time in this run (cold page cache for these files); constants reused (HDD)"
+    },
+    {
+      "at": "2026-12-20T22:19:02",
+      "stage": "compare",
+      "status": "ok",
+      "git_head": "ffb17d84ff26bdad86f62e7145d90e0a1e11a956",
+      "pilot": "y2017",
+      "n": 4,
+      "all_ok": true
+    },
+    {
+      "at": "2026-12-20T22:30:27",
+      "stage": "determinism_probe",
+      "status": "ok",
+      "git_head": "ffb17d84ff26bdad86f62e7145d90e0a1e11a956",
+      "gpu_seconds": 16.1,
+      "gpu_index": 3,
+      "gpu_uuid": "GPU-7f325da3-4c4e-9abc-9b82-13bd9b7dac72",
+      "note": "3 bf16 runs + 2 deterministic-mode runs (OOM on the first deterministic forward after ~3 s); model load inside first run (5.3 s)"
+    }
+  ],
+  "failures_or_retries": [
+    {
+      "at": "2026-12-20T22:14:34",
+      "stage": "chain",
+      "status": "interrupted",
+      "git_head": "ffb17d84ff26bdad86f62e7145d90e0a1e11a956",
+      "pilot": "replay_2019",
+      "note": "tmux server killed with the OpenCode server restart at ~22:02:40 after 4/5 outputs; no chain timing recorded; partial outputs removed and regenerated on resume",
+      "partial_outputs": {
+        "state_20190115T00.npz": "e36887a654afff3c",
+        "state_20190115T06.npz": "b80e325121f1a198",
+        "state_20190115T12.npz": "8047d83320670b07",
+        "state_20190115T18.npz": "33ecf59ad6436479"
+      },
+      "recovery": "run_aifs_background.py skips existing state_*.npz; outputs removed for a clean whole-chain timing; page cache for the 2019 shards is now warm"
+    }
+  ],
+  "logs": {
+    "logs/audit.log": {
+      "bytes": 14704,
+      "commands": [],
+      "exit_codes": [
+        "0",
+        "0"
+      ],
+      "sha256": "2d401895d05d6b64bb6f243641b952b77a58ba09b1f8201c40c1d3baf5f30588"
+    },
+    "logs/pilot_driver.log": {
+      "bytes": 25790,
+      "commands": [
+        {
+          "at": "2026-12-20",
+          "cmd": "22:01:50 START pilot (GPU 3 pinned by UUID)"
+        },
+        {
+          "at": "2026-12-20",
+          "cmd": "22:14:34 START pilot (resume after tmux loss; GPU 3 pinned by UUID)"
+        },
+        {
+          "at": "2026-12-20",
+          "cmd": "22:19:03 END pilot"
+        }
+      ],
+      "exit_codes": [],
+      "sha256": "09eec6d0d9f811e725ce1c49b140f07cab50f3d0bbf932e91ea63f62a82bc01f"
+    },
+    "logs/run_tests_driver.log": {
+      "bytes": 886,
+      "commands": [],
+      "exit_codes": [
+        "0"
+      ],
+      "sha256": "a0b1e7062885264425abdeca035749ccbc526df3c5fa7b97cdb9f6e4e41d22bd"
+    },
+    "pilot/logs/chain_replay_2019.log": {
+      "bytes": 2569,
+      "commands": [
+        {
+          "at": "2026-12-20T22:01:51",
+          "cmd": "CUDA_VISIBLE_DEVICES=GPU-7f325da3-4c4e-9abc-9b82-13bd9b7dac72 (physical 3) cmd=/usr/bin/time -v /home/user/ssd/jialiang/offgrid-da/venv-aifs-v1.1/bin/python /home/user/ssd/jialiang/Projects/offgrid-da/experiments/aifs-background/run_aifs_background.py --inputs /home/user/ssd/jialiang/Projects/offgri"
+        },
+        {
+          "at": "2026-12-20T22:14:34",
+          "cmd": "CUDA_VISIBLE_DEVICES=GPU-7f325da3-4c4e-9abc-9b82-13bd9b7dac72 (physical 3) cmd=/usr/bin/time -v /home/user/ssd/jialiang/offgrid-da/venv-aifs-v1.1/bin/python /home/user/ssd/jialiang/Projects/offgrid-da/experiments/aifs-background/run_aifs_background.py --inputs /home/user/ssd/jialiang/Projects/offgri"
+        }
+      ],
+      "exit_codes": [
+        "0"
+      ],
+      "sha256": "7fd3c0209d2e40e723765a7a1a1d1e0c182ed3b3e3096fae93dfe98a0742ecea"
+    },
+    "pilot/logs/chain_y2008.log": {
+      "bytes": 1866,
+      "commands": [
+        {
+          "at": "2026-12-20T22:16:10",
+          "cmd": "CUDA_VISIBLE_DEVICES=GPU-7f325da3-4c4e-9abc-9b82-13bd9b7dac72 (physical 3) cmd=/usr/bin/time -v /home/user/ssd/jialiang/offgrid-da/venv-aifs-v1.1/bin/python /home/user/ssd/jialiang/Projects/offgrid-da/experiments/aifs-background/run_aifs_background.py --inputs /home/user/ssd/jialiang/Projects/offgri"
+        }
+      ],
+      "exit_codes": [
+        "0"
+      ],
+      "sha256": "03e803a13ec1ccc0752f30d08ee2f40fd3edd3ded6c1ab8e21c1d5ae95f35856"
+    },
+    "pilot/logs/chain_y2012.log": {
+      "bytes": 1866,
+      "commands": [
+        {
+          "at": "2026-12-20T22:17:32",
+          "cmd": "CUDA_VISIBLE_DEVICES=GPU-7f325da3-4c4e-9abc-9b82-13bd9b7dac72 (physical 3) cmd=/usr/bin/time -v /home/user/ssd/jialiang/offgrid-da/venv-aifs-v1.1/bin/python /home/user/ssd/jialiang/Projects/offgrid-da/experiments/aifs-background/run_aifs_background.py --inputs /home/user/ssd/jialiang/Projects/offgri"
+        }
+      ],
+      "exit_codes": [
+        "0"
+      ],
+      "sha256": "5f8cd21c511148378f6cd2249831af8b12e512c66f005ab70d6fea784517b62b"
+    },
+    "pilot/logs/chain_y2017.log": {
+      "bytes": 1871,
+      "commands": [
+        {
+          "at": "2026-12-20T22:18:42",
+          "cmd": "CUDA_VISIBLE_DEVICES=GPU-7f325da3-4c4e-9abc-9b82-13bd9b7dac72 (physical 3) cmd=/usr/bin/time -v /home/user/ssd/jialiang/offgrid-da/venv-aifs-v1.1/bin/python /home/user/ssd/jialiang/Projects/offgrid-da/experiments/aifs-background/run_aifs_background.py --inputs /home/user/ssd/jialiang/Projects/offgri"
+        }
+      ],
+      "exit_codes": [
+        "0"
+      ],
+      "sha256": "c2acc65403fb3ef78cb7a6c14a74aa9e6f30f8469ced138ad96c64ade5307050"
+    },
+    "pilot/logs/determinism.log": {
+      "bytes": 4519,
+      "commands": [],
+      "exit_codes": [
+        "0"
+      ],
+      "sha256": "c20659cb6af1b32aa763d5e037586cd1387c968ac693c12ada0744247f50707a"
+    },
+    "pilot/logs/download_y2008.log": {
+      "bytes": 518,
+      "commands": [
+        {
+          "at": "2026-12-20T22:15:11",
+          "cmd": "cmd=/home/user/ssd/jialiang/Projects/offgrid-da/.venv/bin/python /home/user/ssd/jialiang/Projects/offgrid-da/experiments/aifs-background/prepare_aifs_inputs.py --year 2008 --start 2007-12-31T12 --end 2008-01-01T18 --data-root /home/user/ssd/jialiang/Projects/offgrid-da/outputs/dataset_v2_cplus/20261"
+        }
+      ],
+      "exit_codes": [],
+      "sha256": "0b7e99a7c6f38eb7300ee84f37f8cdd0c5093ee09b391beb1d7c3717a0bc7b22"
+    },
+    "pilot/logs/download_y2012.log": {
+      "bytes": 518,
+      "commands": [
+        {
+          "at": "2026-12-20T22:16:30",
+          "cmd": "cmd=/home/user/ssd/jialiang/Projects/offgrid-da/.venv/bin/python /home/user/ssd/jialiang/Projects/offgrid-da/experiments/aifs-background/prepare_aifs_inputs.py --year 2012 --start 2012-02-28T12 --end 2012-02-29T18 --data-root /home/user/ssd/jialiang/Projects/offgrid-da/outputs/dataset_v2_cplus/20261"
+        }
+      ],
+      "exit_codes": [],
+      "sha256": "8a3cde69705c45cfb59316721127ad2ea309c17eaa46b444f35e9ea65ae15bc0"
+    },
+    "pilot/logs/download_y2017.log": {
+      "bytes": 518,
+      "commands": [
+        {
+          "at": "2026-12-20T22:17:52",
+          "cmd": "cmd=/home/user/ssd/jialiang/Projects/offgrid-da/.venv/bin/python /home/user/ssd/jialiang/Projects/offgrid-da/experiments/aifs-background/prepare_aifs_inputs.py --year 2017 --start 2017-12-30T12 --end 2017-12-31T12 --data-root /home/user/ssd/jialiang/Projects/offgrid-da/outputs/dataset_v2_cplus/20261"
+        }
+      ],
+      "exit_codes": [],
+      "sha256": "ea7d56bb4719b2058cd019c0ab95fecd106b8158dfbb232e0c5563d296750762"
+    },
+    "pilot/logs/stage_profile.log": {
+      "bytes": 1236,
+      "commands": [
+        {
+          "at": "2026-12-20T22:14:58",
+          "cmd": "CUDA_VISIBLE_DEVICES=GPU-7f325da3-4c4e-9abc-9b82-13bd9b7dac72"
+        }
+      ],
+      "exit_codes": [],
+      "sha256": "0975de6c2a251028df90106819c4648ea37f93151f0c0d6eede7adfca5d73aa8"
+    }
+  },
+  "artefacts": {
+    "audit/availability.csv": {
+      "bytes": 113573,
+      "sha256": "9e0146d125fcb8d3fc0b8a87ebac363073b9278c823cbc51cf7a3dc70a130b7a"
+    },
+    "audit/availability_by_year.csv": {
+      "bytes": 3814,
+      "sha256": "d131996e448c1e1f5a0e18cd3db4fb2b56d7e25ef788467e5e3092e653668a5e"
+    },
+    "audit/availability_summary.json": {
+      "bytes": 21010,
+      "sha256": "026f41aa8cc1f90fbb98244590eef654e89a8ddf0fdddcd9d7a9175f4e6778cc"
+    },
+    "audit/lineage.csv": {
+      "bytes": 8479,
+      "sha256": "2b70d52c0988ac8fc9594e97ac5de0f62cf458158fa42ad73bbceffe415a1fd8"
+    },
+    "audit/lineage.json": {
+      "bytes": 14571,
+      "sha256": "f42b0fe25d6f07220e7e72dd11cfcc6febfc30bccdac51e14d8fda272b50cc93"
+    },
+    "audit/missing.csv": {
+      "bytes": 1385691,
+      "sha256": "a0f8b9d7423533ad408fe297de906a21c0dafdf09e77b1dca1afe09f757e6f96"
+    },
+    "audit/remote_evidence.json": {
+      "bytes": 12984541,
+      "sha256": "c14f0fc3cf16cebf1f641df321e98234073634e2feb78c58157b3c69f5a680b0"
+    },
+    "audit/split_manifest.csv": {
+      "bytes": 5676701,
+      "sha256": "79c9f313d8947527f4cf7442da19fb0c83dca106ee14a0a9e7cec9a49485e44b"
+    },
+    "audit/split_manifest.json": {
+      "bytes": 46411551,
+      "sha256": "d7bc5376184ac87f4fe96efa56584c7169d5742abfe1b8b97a126cae00836967"
+    },
+    "audit/split_manifest.json.sha256": {
+      "bytes": 86,
+      "sha256": "d38224334e730189a6bfb4461b901cd349b23e801543d8888407e07642867c3d"
+    },
+    "cost/cost.json": {
+      "bytes": 23019,
+      "sha256": "3e5d0ea339a9c7bb3a196607a3e676550730c5bc974e176b83870c212c60e346"
+    },
+    "cost/cost_by_batch.csv": {
+      "bytes": 786,
+      "sha256": "f61ae516c595b8d2fa83ffcee9e83e3d8b290dd6e3792153199561fb91de2fc5"
+    },
+    "d0_environment.json": {
+      "bytes": 4332,
+      "sha256": "57034c584df9148bcf235a80271bfca92a7327ee2ce92cc97675ece50c1c0b80"
+    },
+    "d4/batches.json": {
+      "bytes": 3377,
+      "sha256": "a8439813eb841f41fb4d0968a4dec64f40567dc4eb835a7754461462a2f364fe"
+    },
+    "d4/readiness.json": {
+      "bytes": 8830,
+      "sha256": "64e00cd060efa6499920871f01d0c0da2348b12f5cb5f2dd9b032aee64e45340"
+    },
+    "d4/run_manifest.json": {
+      "bytes": 40026,
+      "sha256": "93fa5e05e5d709fd630e2f7c25b619541d08bb3e6fb4563a38a49351819fd42d"
+    },
+    "d4/tests_summary.json": {
+      "bytes": 922,
+      "sha256": "7412e1d4cbdf5fdb5ac1f83e17440c0362d88e441d4691012436716121f0e999"
+    },
+    "forecast_batch_denominators.json": {
+      "bytes": 7636,
+      "sha256": "33e3ee9f5fd4866e2303787e8387a443d8180027caf019acd32955469e4b5696"
+    },
+    "ledger.jsonl": {
+      "bytes": 6214,
+      "sha256": "21538e89b1343d676b2561bc732379b841b0f09cd13c638f30c6f3279c2dae52"
+    },
+    "pilot/determinism.json": {
+      "bytes": 4397,
+      "sha256": "755aef3a61da5719c9c9c64857b1e743a5cd385986961dc57391cf343501d4af"
+    },
+    "pilot/pilot_ledger.jsonl": {
+      "bytes": 14821,
+      "sha256": "dfb5d1f1342e81e4c803752806274d48c19ffac8757145abd11984279777cec1"
+    },
+    "pilot/pilot_summary.json": {
+      "bytes": 50012,
+      "sha256": "94b3d8d6652d19a6014042d5202b063bd4952fa3be689a8826e03ed2ae8ebaad"
+    },
+    "pilot/replay_2019/comparison.json": {
+      "bytes": 81030,
+      "sha256": "18f65ebf811821685f93a0b6937fe8a295520ddbf605481c99fdfd28eb3e2287"
+    },
+    "pilot/replay_2019/out/manifest.json": {
+      "bytes": 1712,
+      "sha256": "aa45d29ab9cce3734e3bfd121d9a18d8e9839a186632de838757489a169e3572"
+    },
+    "pilot/stage_profile.json": {
+      "bytes": 1186,
+      "sha256": "1895e6aed2ed6d57983690e699c9953a0f95cbf8219cd7bba8df343fe9a3749c"
+    },
+    "pilot/y2008/comparison.json": {
+      "bytes": 5383,
+      "sha256": "508a2322e97b0a08119977b4e3defe6be8b5fb9070be1d5175808d3cd2d80475"
+    },
+    "pilot/y2008/out/manifest.json": {
+      "bytes": 1708,
+      "sha256": "8b6c501c057705b1bcc003bac82ea37b8096f3c48ae3c260cecdba26e4caa0e8"
+    },
+    "pilot/y2012/comparison.json": {
+      "bytes": 5388,
+      "sha256": "dbec0207e4581906e3df016496d3c312ece675cb49dccaba66f69aee36695263"
+    },
+    "pilot/y2012/out/manifest.json": {
+      "bytes": 1708,
+      "sha256": "985a72e909d24a799914ef5135927e547f6f80facf41740750bebed1ad2b4024"
+    },
+    "pilot/y2017/comparison.json": {
+      "bytes": 5390,
+      "sha256": "c46ff966dc93b7978800a4ee99dfb887dd244b55ee9a7dc9aed4b5d1ecc425d5"
+    },
+    "pilot/y2017/out/manifest.json": {
+      "bytes": 1708,
+      "sha256": "d9a5b90f2b62e3287112744be8d72d4af861d37062007f7be27b6b787f3f0a36"
+    },
+    "split_calendar.csv": {
+      "bytes": 5733875,
+      "sha256": "0e27c7fb0244c6172c1a0ba820a96c8c3c09798be426af5dbcf33a1f85ba625b"
+    },
+    "split_calendar.json": {
+      "bytes": 15981327,
+      "sha256": "437f758242a02f5c8f2a1402342faa67ef362c74050dc88d494ca3081b648b8e"
+    },
+    "split_calendar.json.sha256": {
+      "bytes": 86,
+      "sha256": "e6442a35aedb92bcc3fe622d1a6e991369ae3fec9f4229037e8f4956e1ba2704"
+    }
+  },
+  "tests": {
+    "generated": "2026-12-20T22:29:51",
+    "git_head": "ffb17d84ff26bdad86f62e7145d90e0a1e11a956",
+    "cmd": [
+      "/home/user/ssd/jialiang/Projects/offgrid-da/.venv/bin/python",
+      "-m",
+      "pytest",
+      "tests",
+      "-q",
+      "-m",
+      "not slow and not requires_gcs",
+      "--junitxml=/home/user/ssd/jialiang/Projects/offgrid-da/outputs/dataset_v2_cplus/20261220/d4/pytest_full.xml",
+      "-p",
+      "no:cacheprovider"
+    ],
+    "mark": "not slow and not requires_gcs",
+    "exit_code": 0,
+    "wall_s": 390.3,
+    "tests": 361,
+    "passed": 360,
+    "failed": 0,
+    "skipped": 1,
+    "skipped_names": [
+      "test_device_guard_accepts_single_allowed_card"
+    ],
+    "new_module": {
+      "tests": 35,
+      "failed": []
+    },
+    "log": "/home/user/ssd/jialiang/Projects/offgrid-da/outputs/dataset_v2_cplus/20261220/d4/pytest_full.log",
+    "xml": "/home/user/ssd/jialiang/Projects/offgrid-da/outputs/dataset_v2_cplus/20261220/d4/pytest_full.xml"
+  },
+  "recovery": {
+    "audit": "idempotent: re-run `audit` (reuses audit/remote_evidence.json → zero traffic)",
+    "pilot_stage": "idempotent: symlinks recreated, existing outputs kept",
+    "pilot_download": "prepare_aifs_inputs.py skips existing shards (resume)",
+    "pilot_chain": "run_aifs_background.py skips existing state_*.npz (resume); GPU step must be re-launched in tmux with CUDA_VISIBLE_DEVICES=<uuid>",
+    "tests": "re-run `run-tests`",
+    "readiness": "re-run `readiness`"
+  },
+  "tmux_sessions_at_manifest": []
+}

@@ -1,0 +1,1500 @@
+{
+  "generated": "2026-12-20T22:30:27",
+  "git_head": "ffb17d84ff26bdad86f62e7145d90e0a1e11a956",
+  "tolerance": {
+    "bitwise": true,
+    "max_abs_diff": 0.0,
+    "rationale": "same host / venv / checkpoint as the 2026-12-11 generation; deviation is reported, not tolerated"
+  },
+  "budget": {
+    "external_transfer_bytes": 2919597832,
+    "external_transfer_GiB": 2.719,
+    "external_transfer_limit_GiB": 16.0,
+    "new_data_on_disk_bytes": 3059711450,
+    "new_data_GiB": 2.85,
+    "new_data_limit_GiB": 32.0,
+    "gpu_seconds": 108.74,
+    "gpu_hours": 0.0302,
+    "gpu_limit_hours": 1.0,
+    "gpus_used": 1,
+    "cpu_workers_max": 4
+  },
+  "stages": {
+    "stage": [
+      {
+        "at": "2026-12-20T21:49:35",
+        "stage": "stage",
+        "status": "ok",
+        "git_head": "ffb17d84ff26bdad86f62e7145d90e0a1e11a956",
+        "pilot": "replay_2019",
+        "name": "replay_2019",
+        "day": "2019-01-15",
+        "role": "da_train",
+        "year_dir": "2019",
+        "inputs_dir": "/home/user/ssd/jialiang/Projects/offgrid-da/outputs/dataset_v2_cplus/20261220/pilot/replay_2019/inputs/2019",
+        "out_dir": "/home/user/ssd/jialiang/Projects/offgrid-da/outputs/dataset_v2_cplus/20261220/pilot/replay_2019/out",
+        "to_download": [],
+        "expected_outputs": [
+          "state_20190115T00.npz",
+          "state_20190115T06.npz",
+          "state_20190115T12.npz",
+          "state_20190115T18.npz"
+        ],
+        "download_root": null
+      },
+      {
+        "at": "2026-12-20T22:01:50",
+        "stage": "stage",
+        "status": "ok",
+        "git_head": "ffb17d84ff26bdad86f62e7145d90e0a1e11a956",
+        "pilot": "replay_2019",
+        "name": "replay_2019",
+        "day": "2019-01-15",
+        "role": "da_train",
+        "year_dir": "2019",
+        "inputs_dir": "/home/user/ssd/jialiang/Projects/offgrid-da/outputs/dataset_v2_cplus/20261220/pilot/replay_2019/inputs/2019",
+        "out_dir": "/home/user/ssd/jialiang/Projects/offgrid-da/outputs/dataset_v2_cplus/20261220/pilot/replay_2019/out",
+        "to_download": [],
+        "expected_outputs": [
+          "state_20190115T00.npz",
+          "state_20190115T06.npz",
+          "state_20190115T12.npz",
+          "state_20190115T18.npz"
+        ],
+        "download_root": null
+      },
+      {
+        "at": "2026-12-20T22:01:50",
+        "stage": "stage",
+        "status": "ok",
+        "git_head": "ffb17d84ff26bdad86f62e7145d90e0a1e11a956",
+        "pilot": "replay_2019",
+        "name": "replay_2019",
+        "day": "2019-01-15",
+        "role": "da_train",
+        "year_dir": "2019",
+        "inputs_dir": "/home/user/ssd/jialiang/Projects/offgrid-da/outputs/dataset_v2_cplus/20261220/pilot/replay_2019/inputs/2019",
+        "out_dir": "/home/user/ssd/jialiang/Projects/offgrid-da/outputs/dataset_v2_cplus/20261220/pilot/replay_2019/out",
+        "to_download": [],
+        "expected_outputs": [
+          "state_20190115T00.npz",
+          "state_20190115T06.npz",
+          "state_20190115T12.npz",
+          "state_20190115T18.npz"
+        ],
+        "download_root": null
+      },
+      {
+        "at": "2026-12-20T22:14:34",
+        "stage": "stage",
+        "status": "ok",
+        "git_head": "ffb17d84ff26bdad86f62e7145d90e0a1e11a956",
+        "pilot": "replay_2019",
+        "name": "replay_2019",
+        "day": "2019-01-15",
+        "role": "da_train",
+        "year_dir": "2019",
+        "inputs_dir": "/home/user/ssd/jialiang/Projects/offgrid-da/outputs/dataset_v2_cplus/20261220/pilot/replay_2019/inputs/2019",
+        "out_dir": "/home/user/ssd/jialiang/Projects/offgrid-da/outputs/dataset_v2_cplus/20261220/pilot/replay_2019/out",
+        "to_download": [],
+        "expected_outputs": [
+          "state_20190115T00.npz",
+          "state_20190115T06.npz",
+          "state_20190115T12.npz",
+          "state_20190115T18.npz"
+        ],
+        "download_root": null
+      },
+      {
+        "at": "2026-12-20T22:14:34",
+        "stage": "stage",
+        "status": "ok",
+        "git_head": "ffb17d84ff26bdad86f62e7145d90e0a1e11a956",
+        "pilot": "replay_2019",
+        "name": "replay_2019",
+        "day": "2019-01-15",
+        "role": "da_train",
+        "year_dir": "2019",
+        "inputs_dir": "/home/user/ssd/jialiang/Projects/offgrid-da/outputs/dataset_v2_cplus/20261220/pilot/replay_2019/inputs/2019",
+        "out_dir": "/home/user/ssd/jialiang/Projects/offgrid-da/outputs/dataset_v2_cplus/20261220/pilot/replay_2019/out",
+        "to_download": [],
+        "expected_outputs": [
+          "state_20190115T00.npz",
+          "state_20190115T06.npz",
+          "state_20190115T12.npz",
+          "state_20190115T18.npz"
+        ],
+        "download_root": null
+      },
+      {
+        "at": "2026-12-20T22:14:58",
+        "stage": "stage",
+        "status": "ok",
+        "git_head": "ffb17d84ff26bdad86f62e7145d90e0a1e11a956",
+        "pilot": "replay_2019",
+        "name": "replay_2019",
+        "day": "2019-01-15",
+        "role": "da_train",
+        "year_dir": "2019",
+        "inputs_dir": "/home/user/ssd/jialiang/Projects/offgrid-da/outputs/dataset_v2_cplus/20261220/pilot/replay_2019/inputs/2019",
+        "out_dir": "/home/user/ssd/jialiang/Projects/offgrid-da/outputs/dataset_v2_cplus/20261220/pilot/replay_2019/out",
+        "to_download": [],
+        "expected_outputs": [
+          "state_20190115T00.npz",
+          "state_20190115T06.npz",
+          "state_20190115T12.npz",
+          "state_20190115T18.npz"
+        ],
+        "download_root": null
+      },
+      {
+        "at": "2026-12-20T22:15:11",
+        "stage": "stage",
+        "status": "ok",
+        "git_head": "ffb17d84ff26bdad86f62e7145d90e0a1e11a956",
+        "pilot": "y2008",
+        "name": "y2008",
+        "day": "2008-01-01",
+        "role": "nc_train",
+        "year_dir": "2008",
+        "inputs_dir": "/home/user/ssd/jialiang/Projects/offgrid-da/outputs/dataset_v2_cplus/20261220/pilot/y2008/inputs/2008",
+        "out_dir": "/home/user/ssd/jialiang/Projects/offgrid-da/outputs/dataset_v2_cplus/20261220/pilot/y2008/out",
+        "to_download": [
+          "2007123112",
+          "2007123118",
+          "2008010100",
+          "2008010106",
+          "2008010112"
+        ],
+        "expected_outputs": [
+          "state_20080101T00.npz",
+          "state_20080101T06.npz",
+          "state_20080101T12.npz",
+          "state_20080101T18.npz"
+        ],
+        "download_root": null
+      },
+      {
+        "at": "2026-12-20T22:16:10",
+        "stage": "stage",
+        "status": "ok",
+        "git_head": "ffb17d84ff26bdad86f62e7145d90e0a1e11a956",
+        "pilot": "y2008",
+        "name": "y2008",
+        "day": "2008-01-01",
+        "role": "nc_train",
+        "year_dir": "2008",
+        "inputs_dir": "/home/user/ssd/jialiang/Projects/offgrid-da/outputs/dataset_v2_cplus/20261220/pilot/y2008/inputs/2008",
+        "out_dir": "/home/user/ssd/jialiang/Projects/offgrid-da/outputs/dataset_v2_cplus/20261220/pilot/y2008/out",
+        "to_download": [],
+        "expected_outputs": [
+          "state_20080101T00.npz",
+          "state_20080101T06.npz",
+          "state_20080101T12.npz",
+          "state_20080101T18.npz"
+        ],
+        "download_root": null
+      },
+      {
+        "at": "2026-12-20T22:16:30",
+        "stage": "stage",
+        "status": "ok",
+        "git_head": "ffb17d84ff26bdad86f62e7145d90e0a1e11a956",
+        "pilot": "y2012",
+        "name": "y2012",
+        "day": "2012-02-29",
+        "role": "nc_train",
+        "year_dir": "2012",
+        "inputs_dir": "/home/user/ssd/jialiang/Projects/offgrid-da/outputs/dataset_v2_cplus/20261220/pilot/y2012/inputs/2012",
+        "out_dir": "/home/user/ssd/jialiang/Projects/offgrid-da/outputs/dataset_v2_cplus/20261220/pilot/y2012/out",
+        "to_download": [
+          "2012022812",
+          "2012022818",
+          "2012022900",
+          "2012022906",
+          "2012022912"
+        ],
+        "expected_outputs": [
+          "state_20120229T00.npz",
+          "state_20120229T06.npz",
+          "state_20120229T12.npz",
+          "state_20120229T18.npz"
+        ],
+        "download_root": null
+      },
+      {
+        "at": "2026-12-20T22:17:32",
+        "stage": "stage",
+        "status": "ok",
+        "git_head": "ffb17d84ff26bdad86f62e7145d90e0a1e11a956",
+        "pilot": "y2012",
+        "name": "y2012",
+        "day": "2012-02-29",
+        "role": "nc_train",
+        "year_dir": "2012",
+        "inputs_dir": "/home/user/ssd/jialiang/Projects/offgrid-da/outputs/dataset_v2_cplus/20261220/pilot/y2012/inputs/2012",
+        "out_dir": "/home/user/ssd/jialiang/Projects/offgrid-da/outputs/dataset_v2_cplus/20261220/pilot/y2012/out",
+        "to_download": [],
+        "expected_outputs": [
+          "state_20120229T00.npz",
+          "state_20120229T06.npz",
+          "state_20120229T12.npz",
+          "state_20120229T18.npz"
+        ],
+        "download_root": null
+      },
+      {
+        "at": "2026-12-20T22:17:52",
+        "stage": "stage",
+        "status": "ok",
+        "git_head": "ffb17d84ff26bdad86f62e7145d90e0a1e11a956",
+        "pilot": "y2017",
+        "name": "y2017",
+        "day": "2017-12-31",
+        "role": "nc_train",
+        "year_dir": "2017",
+        "inputs_dir": "/home/user/ssd/jialiang/Projects/offgrid-da/outputs/dataset_v2_cplus/20261220/pilot/y2017/inputs/2017",
+        "out_dir": "/home/user/ssd/jialiang/Projects/offgrid-da/outputs/dataset_v2_cplus/20261220/pilot/y2017/out",
+        "to_download": [
+          "2017123012",
+          "2017123018",
+          "2017123100",
+          "2017123106"
+        ],
+        "expected_outputs": [
+          "state_20171231T00.npz",
+          "state_20171231T06.npz",
+          "state_20171231T12.npz",
+          "state_20171231T18.npz"
+        ],
+        "download_root": null
+      },
+      {
+        "at": "2026-12-20T22:18:42",
+        "stage": "stage",
+        "status": "ok",
+        "git_head": "ffb17d84ff26bdad86f62e7145d90e0a1e11a956",
+        "pilot": "y2017",
+        "name": "y2017",
+        "day": "2017-12-31",
+        "role": "nc_train",
+        "year_dir": "2017",
+        "inputs_dir": "/home/user/ssd/jialiang/Projects/offgrid-da/outputs/dataset_v2_cplus/20261220/pilot/y2017/inputs/2017",
+        "out_dir": "/home/user/ssd/jialiang/Projects/offgrid-da/outputs/dataset_v2_cplus/20261220/pilot/y2017/out",
+        "to_download": [],
+        "expected_outputs": [
+          "state_20171231T00.npz",
+          "state_20171231T06.npz",
+          "state_20171231T12.npz",
+          "state_20171231T18.npz"
+        ],
+        "download_root": null
+      }
+    ],
+    "chain": [
+      {
+        "at": "2026-12-20T22:14:34",
+        "stage": "chain",
+        "status": "interrupted",
+        "git_head": "ffb17d84ff26bdad86f62e7145d90e0a1e11a956",
+        "pilot": "replay_2019",
+        "note": "tmux server killed with the OpenCode server restart at ~22:02:40 after 4/5 outputs; no chain timing recorded; partial outputs removed and regenerated on resume",
+        "partial_outputs": {
+          "state_20190115T00.npz": "e36887a654afff3c",
+          "state_20190115T06.npz": "b80e325121f1a198",
+          "state_20190115T12.npz": "8047d83320670b07",
+          "state_20190115T18.npz": "33ecf59ad6436479"
+        },
+        "recovery": "run_aifs_background.py skips existing state_*.npz; outputs removed for a clean whole-chain timing; page cache for the 2019 shards is now warm"
+      },
+      {
+        "at": "2026-12-20T22:14:57",
+        "stage": "chain",
+        "status": "ok",
+        "git_head": "ffb17d84ff26bdad86f62e7145d90e0a1e11a956",
+        "pilot": "replay_2019",
+        "cwd": "/home/user/ssd/jialiang/Projects/offgrid-da/experiments/aifs-background",
+        "gpu_uuid": "GPU-7f325da3-4c4e-9abc-9b82-13bd9b7dac72",
+        "gpu_index_physical": 3,
+        "exit_code": 0,
+        "wall_s": 23.1,
+        "gpu_seconds": 23.1,
+        "gpu_hours": 0.0064,
+        "peak_rss_GiB": null,
+        "peak_vram_MiB": 50677,
+        "vram_samples": 41,
+        "n_outputs": 5,
+        "outputs": [
+          "state_20190115T00.npz",
+          "state_20190115T06.npz",
+          "state_20190115T12.npz",
+          "state_20190115T18.npz",
+          "state_20190116T00.npz"
+        ],
+        "output_bytes": 41125254,
+        "user_s": 27.28,
+        "sys_s": 6.34,
+        "log": "/home/user/ssd/jialiang/Projects/offgrid-da/outputs/dataset_v2_cplus/20261220/pilot/logs/chain_replay_2019.log",
+        "seconds_per_output": 4.6,
+        "cache_state": "shards read from the HDD array for the first time in this run (cold page cache for these files); constants reused (HDD)"
+      },
+      {
+        "at": "2026-12-20T22:16:30",
+        "stage": "chain",
+        "status": "ok",
+        "git_head": "ffb17d84ff26bdad86f62e7145d90e0a1e11a956",
+        "pilot": "y2008",
+        "cwd": "/home/user/ssd/jialiang/Projects/offgrid-da/experiments/aifs-background",
+        "gpu_uuid": "GPU-7f325da3-4c4e-9abc-9b82-13bd9b7dac72",
+        "gpu_index_physical": 3,
+        "exit_code": 0,
+        "wall_s": 19.4,
+        "gpu_seconds": 19.4,
+        "gpu_hours": 0.0054,
+        "peak_rss_GiB": null,
+        "peak_vram_MiB": 50677,
+        "vram_samples": 34,
+        "n_outputs": 4,
+        "outputs": [
+          "state_20080101T00.npz",
+          "state_20080101T06.npz",
+          "state_20080101T12.npz",
+          "state_20080101T18.npz"
+        ],
+        "output_bytes": 32975076,
+        "user_s": 25.02,
+        "sys_s": 5.0,
+        "log": "/home/user/ssd/jialiang/Projects/offgrid-da/outputs/dataset_v2_cplus/20261220/pilot/logs/chain_y2008.log",
+        "seconds_per_output": 4.9,
+        "cache_state": "shards read from the HDD array for the first time in this run (cold page cache for these files); constants reused (HDD)"
+      },
+      {
+        "at": "2026-12-20T22:17:52",
+        "stage": "chain",
+        "status": "ok",
+        "git_head": "ffb17d84ff26bdad86f62e7145d90e0a1e11a956",
+        "pilot": "y2012",
+        "cwd": "/home/user/ssd/jialiang/Projects/offgrid-da/experiments/aifs-background",
+        "gpu_uuid": "GPU-7f325da3-4c4e-9abc-9b82-13bd9b7dac72",
+        "gpu_index_physical": 3,
+        "exit_code": 0,
+        "wall_s": 20.0,
+        "gpu_seconds": 20.0,
+        "gpu_hours": 0.0056,
+        "peak_rss_GiB": null,
+        "peak_vram_MiB": 50677,
+        "vram_samples": 35,
+        "n_outputs": 4,
+        "outputs": [
+          "state_20120229T00.npz",
+          "state_20120229T06.npz",
+          "state_20120229T12.npz",
+          "state_20120229T18.npz"
+        ],
+        "output_bytes": 32938514,
+        "user_s": 25.08,
+        "sys_s": 5.55,
+        "log": "/home/user/ssd/jialiang/Projects/offgrid-da/outputs/dataset_v2_cplus/20261220/pilot/logs/chain_y2012.log",
+        "seconds_per_output": 5.0,
+        "cache_state": "shards read from the HDD array for the first time in this run (cold page cache for these files); constants reused (HDD)"
+      },
+      {
+        "at": "2026-12-20T22:19:02",
+        "stage": "chain",
+        "status": "ok",
+        "git_head": "ffb17d84ff26bdad86f62e7145d90e0a1e11a956",
+        "pilot": "y2017",
+        "cwd": "/home/user/ssd/jialiang/Projects/offgrid-da/experiments/aifs-background",
+        "gpu_uuid": "GPU-7f325da3-4c4e-9abc-9b82-13bd9b7dac72",
+        "gpu_index_physical": 3,
+        "exit_code": 0,
+        "wall_s": 20.4,
+        "gpu_seconds": 20.4,
+        "gpu_hours": 0.0057,
+        "peak_rss_GiB": null,
+        "peak_vram_MiB": 50677,
+        "vram_samples": 36,
+        "n_outputs": 4,
+        "outputs": [
+          "state_20171231T00.npz",
+          "state_20171231T06.npz",
+          "state_20171231T12.npz",
+          "state_20171231T18.npz"
+        ],
+        "output_bytes": 32879424,
+        "user_s": 25.06,
+        "sys_s": 5.48,
+        "log": "/home/user/ssd/jialiang/Projects/offgrid-da/outputs/dataset_v2_cplus/20261220/pilot/logs/chain_y2017.log",
+        "seconds_per_output": 5.1,
+        "cache_state": "shards read from the HDD array for the first time in this run (cold page cache for these files); constants reused (HDD)"
+      }
+    ],
+    "compare": [
+      {
+        "at": "2026-12-20T22:14:58",
+        "stage": "compare",
+        "status": "ok",
+        "git_head": "ffb17d84ff26bdad86f62e7145d90e0a1e11a956",
+        "pilot": "replay_2019",
+        "n": 4,
+        "all_ok": false
+      },
+      {
+        "at": "2026-12-20T22:16:30",
+        "stage": "compare",
+        "status": "ok",
+        "git_head": "ffb17d84ff26bdad86f62e7145d90e0a1e11a956",
+        "pilot": "y2008",
+        "n": 4,
+        "all_ok": true
+      },
+      {
+        "at": "2026-12-20T22:17:52",
+        "stage": "compare",
+        "status": "ok",
+        "git_head": "ffb17d84ff26bdad86f62e7145d90e0a1e11a956",
+        "pilot": "y2012",
+        "n": 4,
+        "all_ok": true
+      },
+      {
+        "at": "2026-12-20T22:19:02",
+        "stage": "compare",
+        "status": "ok",
+        "git_head": "ffb17d84ff26bdad86f62e7145d90e0a1e11a956",
+        "pilot": "y2017",
+        "n": 4,
+        "all_ok": true
+      }
+    ],
+    "profile": [
+      {
+        "at": "2026-12-20T22:15:10",
+        "stage": "profile",
+        "status": "ok",
+        "git_head": "ffb17d84ff26bdad86f62e7145d90e0a1e11a956",
+        "gpu_seconds": 9.74,
+        "gpu_index": 3
+      }
+    ],
+    "download": [
+      {
+        "at": "2026-12-20T22:16:10",
+        "stage": "download",
+        "status": "ok",
+        "git_head": "ffb17d84ff26bdad86f62e7145d90e0a1e11a956",
+        "pilot": "y2008",
+        "exit_code": 0,
+        "wall_s": 59.3,
+        "shards_requested": [
+          "2007123112",
+          "2007123118",
+          "2008010100",
+          "2008010106",
+          "2008010112"
+        ],
+        "shards_new": [
+          "2007123112.npy.zst",
+          "2007123118.npy.zst",
+          "2008010100.npy.zst",
+          "2008010106.npy.zst",
+          "2008010112.npy.zst"
+        ],
+        "bytes_new": 1039384263,
+        "MiB_per_s": 16.7,
+        "workers": 2,
+        "log": "/home/user/ssd/jialiang/Projects/offgrid-da/outputs/dataset_v2_cplus/20261220/pilot/logs/download_y2008.log"
+      },
+      {
+        "at": "2026-12-20T22:17:32",
+        "stage": "download",
+        "status": "ok",
+        "git_head": "ffb17d84ff26bdad86f62e7145d90e0a1e11a956",
+        "pilot": "y2012",
+        "exit_code": 0,
+        "wall_s": 62.3,
+        "shards_requested": [
+          "2012022812",
+          "2012022818",
+          "2012022900",
+          "2012022906",
+          "2012022912"
+        ],
+        "shards_new": [
+          "2012022812.npy.zst",
+          "2012022818.npy.zst",
+          "2012022900.npy.zst",
+          "2012022906.npy.zst",
+          "2012022912.npy.zst"
+        ],
+        "bytes_new": 1046022822,
+        "MiB_per_s": 16.02,
+        "workers": 2,
+        "log": "/home/user/ssd/jialiang/Projects/offgrid-da/outputs/dataset_v2_cplus/20261220/pilot/logs/download_y2012.log"
+      },
+      {
+        "at": "2026-12-20T22:18:42",
+        "stage": "download",
+        "status": "ok",
+        "git_head": "ffb17d84ff26bdad86f62e7145d90e0a1e11a956",
+        "pilot": "y2017",
+        "exit_code": 0,
+        "wall_s": 49.2,
+        "shards_requested": [
+          "2017123012",
+          "2017123018",
+          "2017123100",
+          "2017123106"
+        ],
+        "shards_new": [
+          "2017123012.npy.zst",
+          "2017123018.npy.zst",
+          "2017123100.npy.zst",
+          "2017123106.npy.zst"
+        ],
+        "bytes_new": 834190747,
+        "MiB_per_s": 16.18,
+        "workers": 2,
+        "log": "/home/user/ssd/jialiang/Projects/offgrid-da/outputs/dataset_v2_cplus/20261220/pilot/logs/download_y2017.log"
+      }
+    ],
+    "determinism_probe": [
+      {
+        "at": "2026-12-20T22:30:27",
+        "stage": "determinism_probe",
+        "status": "ok",
+        "git_head": "ffb17d84ff26bdad86f62e7145d90e0a1e11a956",
+        "gpu_seconds": 16.1,
+        "gpu_index": 3,
+        "gpu_uuid": "GPU-7f325da3-4c4e-9abc-9b82-13bd9b7dac72",
+        "note": "3 bf16 runs + 2 deterministic-mode runs (OOM on the first deterministic forward after ~3 s); model load inside first run (5.3 s)"
+      }
+    ]
+  },
+  "comparisons": {
+    "replay_2019": {
+      "pilot": "replay_2019",
+      "day": "2019-01-15",
+      "role": "da_train",
+      "tolerance": {
+        "bitwise": true,
+        "max_abs_diff": 0.0,
+        "rationale": "same host / venv / checkpoint as the 2026-12-11 generation; deviation is reported, not tolerated"
+      },
+      "extra_cycle": {
+        "valid": "2019-01-16T00:00",
+        "new": "/home/user/ssd/jialiang/Projects/offgrid-da/outputs/dataset_v2_cplus/20261220/pilot/replay_2019/out/state_20190116T00.npz",
+        "ref": "/home/user/ssd/jialiang/Projects/offgrid-da/experiments/aifs-background/data/bg_aifs_train_2019/state_20190116T00.npz",
+        "keys_equal": true,
+        "shapes_equal": true,
+        "grid_equal": true,
+        "finite_both": true,
+        "bitwise_equal_all_channels": false,
+        "max_abs_diff_overall": 4.0625,
+        "n_channels_bitwise": 0,
+        "n_channels": 82,
+        "raw_float_bytes_sha_equal": false,
+        "new_sha256": "edfb5ecc3d63813a3385bd2aec0ccdfb49dc31d70f3ada92718c1f3a6c183b0d",
+        "ref_sha256": "bead4e8980c6fe7871dbe599f5a3bf325c2fb7dcc570452f6ec5b55785b26466"
+      },
+      "all_within_tolerance": false,
+      "n_compared": 4,
+      "cycles": [
+        {
+          "valid": "2019-01-15T00:00:00",
+          "sample_id": "20190115T00Z",
+          "new_exists": true,
+          "ref_exists": true,
+          "new": "/home/user/ssd/jialiang/Projects/offgrid-da/outputs/dataset_v2_cplus/20261220/pilot/replay_2019/out/state_20190115T00.npz",
+          "ref": "/home/user/ssd/jialiang/Projects/offgrid-da/experiments/aifs-background/data/bg_aifs_train_2019/state_20190115T00.npz",
+          "keys_equal": true,
+          "shapes_equal": true,
+          "grid_equal": true,
+          "finite_both": true,
+          "bitwise_equal_all_channels": false,
+          "max_abs_diff_overall": 3.1640625,
+          "n_channels_bitwise": 0,
+          "n_channels": 82,
+          "raw_float_bytes_sha_equal": false,
+          "new_sha256": "e6b07f971028c047e3e2cf4687df0d38264a839c4331cd0d3d6bd755a61d1948",
+          "ref_sha256": "adce037559d822d872904dfbc18ac97379b55ca8ec071b2703016f5f4c27e8f6",
+          "assembled_manifest_sha256": "adce037559d822d872904dfbc18ac97379b55ca8ec071b2703016f5f4c27e8f6",
+          "ref_file_sha_matches_assembled_manifest": true,
+          "assembled_file_sha_matches_manifest": true,
+          "within_tolerance": false,
+          "structural": {
+            "surface_shape": [
+              4,
+              1,
+              121,
+              240
+            ],
+            "level_shape": [
+              6,
+              13,
+              121,
+              240
+            ],
+            "finite": true,
+            "lat_ok": true,
+            "lon_ok": true,
+            "pressure_ok": true,
+            "dtype": "float32",
+            "pole_row_spread_rel": {
+              "north": 2.5676205158233643,
+              "south": 1.0517950057983398
+            },
+            "seam_to_neighbour_ratio_median": 1.2895066738128662,
+            "surface_t2m_K_range": [
+              219.6032257080078,
+              314.9169921875
+            ],
+            "surface_msl_Pa_range": [
+              96234.8515625,
+              105089.15625
+            ],
+            "units_plausible": true
+          }
+        },
+        {
+          "valid": "2019-01-15T06:00:00",
+          "sample_id": "20190115T06Z",
+          "new_exists": true,
+          "ref_exists": true,
+          "new": "/home/user/ssd/jialiang/Projects/offgrid-da/outputs/dataset_v2_cplus/20261220/pilot/replay_2019/out/state_20190115T06.npz",
+          "ref": "/home/user/ssd/jialiang/Projects/offgrid-da/experiments/aifs-background/data/bg_aifs_train_2019/state_20190115T06.npz",
+          "keys_equal": true,
+          "shapes_equal": true,
+          "grid_equal": true,
+          "finite_both": true,
+          "bitwise_equal_all_channels": false,
+          "max_abs_diff_overall": 2.515625,
+          "n_channels_bitwise": 0,
+          "n_channels": 82,
+          "raw_float_bytes_sha_equal": false,
+          "new_sha256": "862d107269568452027dea41c1a1c09523a009efc962724cb9762ac3aed0dd54",
+          "ref_sha256": "a87a368091b6c24c253eb13c84a2322dcd49b6df9a81b025320ee7bea068eab7",
+          "assembled_manifest_sha256": "a87a368091b6c24c253eb13c84a2322dcd49b6df9a81b025320ee7bea068eab7",
+          "ref_file_sha_matches_assembled_manifest": true,
+          "assembled_file_sha_matches_manifest": true,
+          "within_tolerance": false,
+          "structural": {
+            "surface_shape": [
+              4,
+              1,
+              121,
+              240
+            ],
+            "level_shape": [
+              6,
+              13,
+              121,
+              240
+            ],
+            "finite": true,
+            "lat_ok": true,
+            "lon_ok": true,
+            "pressure_ok": true,
+            "dtype": "float32",
+            "pole_row_spread_rel": {
+              "north": 2.53391432762146,
+              "south": 1.4447168111801147
+            },
+            "seam_to_neighbour_ratio_median": 1.2492005825042725,
+            "surface_t2m_K_range": [
+              220.45213317871094,
+              319.6998596191406
+            ],
+            "surface_msl_Pa_range": [
+              96531.703125,
+              104759.265625
+            ],
+            "units_plausible": true
+          }
+        },
+        {
+          "valid": "2019-01-15T12:00:00",
+          "sample_id": "20190115T12Z",
+          "new_exists": true,
+          "ref_exists": true,
+          "new": "/home/user/ssd/jialiang/Projects/offgrid-da/outputs/dataset_v2_cplus/20261220/pilot/replay_2019/out/state_20190115T12.npz",
+          "ref": "/home/user/ssd/jialiang/Projects/offgrid-da/experiments/aifs-background/data/bg_aifs_train_2019/state_20190115T12.npz",
+          "keys_equal": true,
+          "shapes_equal": true,
+          "grid_equal": true,
+          "finite_both": true,
+          "bitwise_equal_all_channels": false,
+          "max_abs_diff_overall": 2.734375,
+          "n_channels_bitwise": 0,
+          "n_channels": 82,
+          "raw_float_bytes_sha_equal": false,
+          "new_sha256": "7e9e2e46b3612637f5f891524e0ab7fa0706246a12320ffa09365550d84adc87",
+          "ref_sha256": "6570a975b9c69d9f1afb1f196f0f06aac68cb2677ecd11e72b700ef8f02aa1ed",
+          "assembled_manifest_sha256": "6570a975b9c69d9f1afb1f196f0f06aac68cb2677ecd11e72b700ef8f02aa1ed",
+          "ref_file_sha_matches_assembled_manifest": true,
+          "assembled_file_sha_matches_manifest": true,
+          "within_tolerance": false,
+          "structural": {
+            "surface_shape": [
+              4,
+              1,
+              121,
+              240
+            ],
+            "level_shape": [
+              6,
+              13,
+              121,
+              240
+            ],
+            "finite": true,
+            "lat_ok": true,
+            "lon_ok": true,
+            "pressure_ok": true,
+            "dtype": "float32",
+            "pole_row_spread_rel": {
+              "north": 2.3290789127349854,
+              "south": 1.2618541717529297
+            },
+            "seam_to_neighbour_ratio_median": 1.260206699371338,
+            "surface_t2m_K_range": [
+              220.22769165039062,
+              313.4036865234375
+            ],
+            "surface_msl_Pa_range": [
+              96585.5625,
+              104866.5859375
+            ],
+            "units_plausible": true
+          }
+        },
+        {
+          "valid": "2019-01-15T18:00:00",
+          "sample_id": "20190115T18Z",
+          "new_exists": true,
+          "ref_exists": true,
+          "new": "/home/user/ssd/jialiang/Projects/offgrid-da/outputs/dataset_v2_cplus/20261220/pilot/replay_2019/out/state_20190115T18.npz",
+          "ref": "/home/user/ssd/jialiang/Projects/offgrid-da/experiments/aifs-background/data/bg_aifs_train_2019/state_20190115T18.npz",
+          "keys_equal": true,
+          "shapes_equal": true,
+          "grid_equal": true,
+          "finite_both": true,
+          "bitwise_equal_all_channels": false,
+          "max_abs_diff_overall": 2.2421875,
+          "n_channels_bitwise": 0,
+          "n_channels": 82,
+          "raw_float_bytes_sha_equal": false,
+          "new_sha256": "d71c344ee568a5903c55668ce6e72b8c05eb10434c3a5cf0e03611e63537b42a",
+          "ref_sha256": "a90f98191447431e4af8686cd106ff28ddd792550ec4f22cd97fd6da0fb20a93",
+          "assembled_manifest_sha256": "a90f98191447431e4af8686cd106ff28ddd792550ec4f22cd97fd6da0fb20a93",
+          "ref_file_sha_matches_assembled_manifest": true,
+          "assembled_file_sha_matches_manifest": true,
+          "within_tolerance": false,
+          "structural": {
+            "surface_shape": [
+              4,
+              1,
+              121,
+              240
+            ],
+            "level_shape": [
+              6,
+              13,
+              121,
+              240
+            ],
+            "finite": true,
+            "lat_ok": true,
+            "lon_ok": true,
+            "pressure_ok": true,
+            "dtype": "float32",
+            "pole_row_spread_rel": {
+              "north": 2.5286378860473633,
+              "south": 1.342092514038086
+            },
+            "seam_to_neighbour_ratio_median": 1.2753793001174927,
+            "surface_t2m_K_range": [
+              220.56283569335938,
+              311.5084533691406
+            ],
+            "surface_msl_Pa_range": [
+              96707.25,
+              104827.09375
+            ],
+            "units_plausible": true
+          }
+        }
+      ],
+      "worst_channels": [
+        [
+          "msl",
+          3.1640625
+        ],
+        [
+          "z_150",
+          2.734375
+        ],
+        [
+          "z_1000",
+          2.671356201171875
+        ],
+        [
+          "z_100",
+          2.609375
+        ],
+        [
+          "z_50",
+          2.515625
+        ]
+      ]
+    },
+    "y2008": {
+      "pilot": "y2008",
+      "day": "2008-01-01",
+      "role": "nc_train",
+      "tolerance": {
+        "bitwise": true,
+        "max_abs_diff": 0.0,
+        "rationale": "same host / venv / checkpoint as the 2026-12-11 generation; deviation is reported, not tolerated"
+      },
+      "all_structural_ok": true,
+      "n_generated": 4,
+      "cycles": [
+        {
+          "valid": "2008-01-01T00:00:00",
+          "sample_id": "20080101T00Z",
+          "frames": [
+            "2007123112",
+            "2007123118"
+          ],
+          "frames_present": true,
+          "new_exists": true,
+          "pairing": "frames t-12h & t-6h staged → +6h background written (no ERA5 target read, no NC/DA evaluation)",
+          "sha256": "0a2b0fd8ddacfb6f8e218df05828eba4c9e68d6e733bf09bdf832891f5bebd1e",
+          "bytes": 8243119,
+          "structural_ok": true,
+          "structural": {
+            "surface_shape": [
+              4,
+              1,
+              121,
+              240
+            ],
+            "level_shape": [
+              6,
+              13,
+              121,
+              240
+            ],
+            "finite": true,
+            "lat_ok": true,
+            "lon_ok": true,
+            "pressure_ok": true,
+            "dtype": "float32",
+            "pole_row_spread_rel": {
+              "north": 2.2482447624206543,
+              "south": 0.5950554609298706
+            },
+            "seam_to_neighbour_ratio_median": 1.3138307332992554,
+            "surface_t2m_K_range": [
+              228.09902954101562,
+              311.2493896484375
+            ],
+            "surface_msl_Pa_range": [
+              95616.1328125,
+              104825.421875
+            ],
+            "units_plausible": true
+          }
+        },
+        {
+          "valid": "2008-01-01T06:00:00",
+          "sample_id": "20080101T06Z",
+          "frames": [
+            "2007123118",
+            "2008010100"
+          ],
+          "frames_present": true,
+          "new_exists": true,
+          "pairing": "frames t-12h & t-6h staged → +6h background written (no ERA5 target read, no NC/DA evaluation)",
+          "sha256": "aafe1a1e2458b1e9f9e0ef5ff6e5df4f453837d3fe231c269033568092a436c4",
+          "bytes": 8243610,
+          "structural_ok": true,
+          "structural": {
+            "surface_shape": [
+              4,
+              1,
+              121,
+              240
+            ],
+            "level_shape": [
+              6,
+              13,
+              121,
+              240
+            ],
+            "finite": true,
+            "lat_ok": true,
+            "lon_ok": true,
+            "pressure_ok": true,
+            "dtype": "float32",
+            "pole_row_spread_rel": {
+              "north": 2.687807083129883,
+              "south": 0.5409839153289795
+            },
+            "seam_to_neighbour_ratio_median": 1.331718921661377,
+            "surface_t2m_K_range": [
+              227.5398712158203,
+              316.436279296875
+            ],
+            "surface_msl_Pa_range": [
+              95397.75,
+              104784.1953125
+            ],
+            "units_plausible": true
+          }
+        },
+        {
+          "valid": "2008-01-01T12:00:00",
+          "sample_id": "20080101T12Z",
+          "frames": [
+            "2008010100",
+            "2008010106"
+          ],
+          "frames_present": true,
+          "new_exists": true,
+          "pairing": "frames t-12h & t-6h staged → +6h background written (no ERA5 target read, no NC/DA evaluation)",
+          "sha256": "7ae2793d46893cd44f58ea46581297eefc557b1484e83d8778a68ea7da30ab20",
+          "bytes": 8242874,
+          "structural_ok": true,
+          "structural": {
+            "surface_shape": [
+              4,
+              1,
+              121,
+              240
+            ],
+            "level_shape": [
+              6,
+              13,
+              121,
+              240
+            ],
+            "finite": true,
+            "lat_ok": true,
+            "lon_ok": true,
+            "pressure_ok": true,
+            "dtype": "float32",
+            "pole_row_spread_rel": {
+              "north": 3.3002121448516846,
+              "south": 0.5132871270179749
+            },
+            "seam_to_neighbour_ratio_median": 1.3034350872039795,
+            "surface_t2m_K_range": [
+              226.34710693359375,
+              311.9776306152344
+            ],
+            "surface_msl_Pa_range": [
+              95412.9140625,
+              105202.09375
+            ],
+            "units_plausible": true
+          }
+        },
+        {
+          "valid": "2008-01-01T18:00:00",
+          "sample_id": "20080101T18Z",
+          "frames": [
+            "2008010106",
+            "2008010112"
+          ],
+          "frames_present": true,
+          "new_exists": true,
+          "pairing": "frames t-12h & t-6h staged → +6h background written (no ERA5 target read, no NC/DA evaluation)",
+          "sha256": "b7d442d026fecbfded59c96d6aad39afeaa1d376ee5db9c68b462b129afb0b1d",
+          "bytes": 8245473,
+          "structural_ok": true,
+          "structural": {
+            "surface_shape": [
+              4,
+              1,
+              121,
+              240
+            ],
+            "level_shape": [
+              6,
+              13,
+              121,
+              240
+            ],
+            "finite": true,
+            "lat_ok": true,
+            "lon_ok": true,
+            "pressure_ok": true,
+            "dtype": "float32",
+            "pole_row_spread_rel": {
+              "north": 3.6053049564361572,
+              "south": 0.9654896855354309
+            },
+            "seam_to_neighbour_ratio_median": 1.332210898399353,
+            "surface_t2m_K_range": [
+              227.1189422607422,
+              311.43438720703125
+            ],
+            "surface_msl_Pa_range": [
+              95518.578125,
+              105563.09375
+            ],
+            "units_plausible": true
+          }
+        }
+      ]
+    },
+    "y2012": {
+      "pilot": "y2012",
+      "day": "2012-02-29",
+      "role": "nc_train",
+      "tolerance": {
+        "bitwise": true,
+        "max_abs_diff": 0.0,
+        "rationale": "same host / venv / checkpoint as the 2026-12-11 generation; deviation is reported, not tolerated"
+      },
+      "all_structural_ok": true,
+      "n_generated": 4,
+      "cycles": [
+        {
+          "valid": "2012-02-29T00:00:00",
+          "sample_id": "20120229T00Z",
+          "frames": [
+            "2012022812",
+            "2012022818"
+          ],
+          "frames_present": true,
+          "new_exists": true,
+          "pairing": "frames t-12h & t-6h staged → +6h background written (no ERA5 target read, no NC/DA evaluation)",
+          "sha256": "36a226a79ad5c4f4ccf85627b7c428282c5a60e80b8abc0bc2a8ce913e0ad67a",
+          "bytes": 8235500,
+          "structural_ok": true,
+          "structural": {
+            "surface_shape": [
+              4,
+              1,
+              121,
+              240
+            ],
+            "level_shape": [
+              6,
+              13,
+              121,
+              240
+            ],
+            "finite": true,
+            "lat_ok": true,
+            "lon_ok": true,
+            "pressure_ok": true,
+            "dtype": "float32",
+            "pole_row_spread_rel": {
+              "north": 1.7473150491714478,
+              "south": 0.9622793197631836
+            },
+            "seam_to_neighbour_ratio_median": 1.3134561777114868,
+            "surface_t2m_K_range": [
+              218.9241180419922,
+              305.5701599121094
+            ],
+            "surface_msl_Pa_range": [
+              96533.1640625,
+              104750.90625
+            ],
+            "units_plausible": true
+          }
+        },
+        {
+          "valid": "2012-02-29T06:00:00",
+          "sample_id": "20120229T06Z",
+          "frames": [
+            "2012022818",
+            "2012022900"
+          ],
+          "frames_present": true,
+          "new_exists": true,
+          "pairing": "frames t-12h & t-6h staged → +6h background written (no ERA5 target read, no NC/DA evaluation)",
+          "sha256": "7ebdf715823ba87679fc270ccff3d6f2a53877c849d6a5d2667633161c2caaf2",
+          "bytes": 8234228,
+          "structural_ok": true,
+          "structural": {
+            "surface_shape": [
+              4,
+              1,
+              121,
+              240
+            ],
+            "level_shape": [
+              6,
+              13,
+              121,
+              240
+            ],
+            "finite": true,
+            "lat_ok": true,
+            "lon_ok": true,
+            "pressure_ok": true,
+            "dtype": "float32",
+            "pole_row_spread_rel": {
+              "north": 1.8320072889328003,
+              "south": 1.0029548406600952
+            },
+            "seam_to_neighbour_ratio_median": 1.311911940574646,
+            "surface_t2m_K_range": [
+              219.98570251464844,
+              310.2502746582031
+            ],
+            "surface_msl_Pa_range": [
+              96768.5390625,
+              104743.5546875
+            ],
+            "units_plausible": true
+          }
+        },
+        {
+          "valid": "2012-02-29T12:00:00",
+          "sample_id": "20120229T12Z",
+          "frames": [
+            "2012022900",
+            "2012022906"
+          ],
+          "frames_present": true,
+          "new_exists": true,
+          "pairing": "frames t-12h & t-6h staged → +6h background written (no ERA5 target read, no NC/DA evaluation)",
+          "sha256": "05c90c6b5d102a363ef1533d84516e2b896746e99df5175f85f63e13bcccbcd2",
+          "bytes": 8236642,
+          "structural_ok": true,
+          "structural": {
+            "surface_shape": [
+              4,
+              1,
+              121,
+              240
+            ],
+            "level_shape": [
+              6,
+              13,
+              121,
+              240
+            ],
+            "finite": true,
+            "lat_ok": true,
+            "lon_ok": true,
+            "pressure_ok": true,
+            "dtype": "float32",
+            "pole_row_spread_rel": {
+              "north": 1.6966516971588135,
+              "south": 1.0878788232803345
+            },
+            "seam_to_neighbour_ratio_median": 1.3066778182983398,
+            "surface_t2m_K_range": [
+              221.66099548339844,
+              313.2870788574219
+            ],
+            "surface_msl_Pa_range": [
+              96639.4375,
+              104768.890625
+            ],
+            "units_plausible": true
+          }
+        },
+        {
+          "valid": "2012-02-29T18:00:00",
+          "sample_id": "20120229T18Z",
+          "frames": [
+            "2012022906",
+            "2012022912"
+          ],
+          "frames_present": true,
+          "new_exists": true,
+          "pairing": "frames t-12h & t-6h staged → +6h background written (no ERA5 target read, no NC/DA evaluation)",
+          "sha256": "72a782afbe2c046820dc36d2c2124f6d06721794460fa2d91114495b620a2ca7",
+          "bytes": 8232144,
+          "structural_ok": true,
+          "structural": {
+            "surface_shape": [
+              4,
+              1,
+              121,
+              240
+            ],
+            "level_shape": [
+              6,
+              13,
+              121,
+              240
+            ],
+            "finite": true,
+            "lat_ok": true,
+            "lon_ok": true,
+            "pressure_ok": true,
+            "dtype": "float32",
+            "pole_row_spread_rel": {
+              "north": 1.405876636505127,
+              "south": 1.171167016029358
+            },
+            "seam_to_neighbour_ratio_median": 1.3095594644546509,
+            "surface_t2m_K_range": [
+              219.48390197753906,
+              313.2611999511719
+            ],
+            "surface_msl_Pa_range": [
+              96416.796875,
+              104725.2578125
+            ],
+            "units_plausible": true
+          }
+        }
+      ]
+    },
+    "y2017": {
+      "pilot": "y2017",
+      "day": "2017-12-31",
+      "role": "nc_train",
+      "tolerance": {
+        "bitwise": true,
+        "max_abs_diff": 0.0,
+        "rationale": "same host / venv / checkpoint as the 2026-12-11 generation; deviation is reported, not tolerated"
+      },
+      "all_structural_ok": true,
+      "n_generated": 4,
+      "cycles": [
+        {
+          "valid": "2017-12-31T00:00:00",
+          "sample_id": "20171231T00Z",
+          "frames": [
+            "2017123012",
+            "2017123018"
+          ],
+          "frames_present": true,
+          "new_exists": true,
+          "pairing": "frames t-12h & t-6h staged → +6h background written (no ERA5 target read, no NC/DA evaluation)",
+          "sha256": "2f95d1f34e04f30e158fa3e9d273645ccd85c2f4d3b1d55287090ff2179b4777",
+          "bytes": 8219378,
+          "structural_ok": true,
+          "structural": {
+            "surface_shape": [
+              4,
+              1,
+              121,
+              240
+            ],
+            "level_shape": [
+              6,
+              13,
+              121,
+              240
+            ],
+            "finite": true,
+            "lat_ok": true,
+            "lon_ok": true,
+            "pressure_ok": true,
+            "dtype": "float32",
+            "pole_row_spread_rel": {
+              "north": 1.7414956092834473,
+              "south": 1.4084765911102295
+            },
+            "seam_to_neighbour_ratio_median": 1.3031706809997559,
+            "surface_t2m_K_range": [
+              224.83358764648438,
+              310.4067077636719
+            ],
+            "surface_msl_Pa_range": [
+              95457.1875,
+              104888.4921875
+            ],
+            "units_plausible": true
+          }
+        },
+        {
+          "valid": "2017-12-31T06:00:00",
+          "sample_id": "20171231T06Z",
+          "frames": [
+            "2017123018",
+            "2017123100"
+          ],
+          "frames_present": true,
+          "new_exists": true,
+          "pairing": "frames t-12h & t-6h staged → +6h background written (no ERA5 target read, no NC/DA evaluation)",
+          "sha256": "ede8f27170e8a771135f86201f77083085919585debd7c617d7ee80ce78781d8",
+          "bytes": 8220708,
+          "structural_ok": true,
+          "structural": {
+            "surface_shape": [
+              4,
+              1,
+              121,
+              240
+            ],
+            "level_shape": [
+              6,
+              13,
+              121,
+              240
+            ],
+            "finite": true,
+            "lat_ok": true,
+            "lon_ok": true,
+            "pressure_ok": true,
+            "dtype": "float32",
+            "pole_row_spread_rel": {
+              "north": 1.4613010883331299,
+              "south": 1.8189668655395508
+            },
+            "seam_to_neighbour_ratio_median": 1.3115078210830688,
+            "surface_t2m_K_range": [
+              224.6076202392578,
+              316.6638488769531
+            ],
+            "surface_msl_Pa_range": [
+              94847.984375,
+              105047.171875
+            ],
+            "units_plausible": true
+          }
+        },
+        {
+          "valid": "2017-12-31T12:00:00",
+          "sample_id": "20171231T12Z",
+          "frames": [
+            "2017123100",
+            "2017123106"
+          ],
+          "frames_present": true,
+          "new_exists": true,
+          "pairing": "frames t-12h & t-6h staged → +6h background written (no ERA5 target read, no NC/DA evaluation)",
+          "sha256": "b2dbf5c7abe8ec8a4db4d658ba568fd3377a3322c17429b56693f09d885ddb13",
+          "bytes": 8220399,
+          "structural_ok": true,
+          "structural": {
+            "surface_shape": [
+              4,
+              1,
+              121,
+              240
+            ],
+            "level_shape": [
+              6,
+              13,
+              121,
+              240
+            ],
+            "finite": true,
+            "lat_ok": true,
+            "lon_ok": true,
+            "pressure_ok": true,
+            "dtype": "float32",
+            "pole_row_spread_rel": {
+              "north": 0.9731938242912292,
+              "south": 1.8797444105148315
+            },
+            "seam_to_neighbour_ratio_median": 1.2808274030685425,
+            "surface_t2m_K_range": [
+              224.5965118408203,
+              311.79583740234375
+            ],
+            "surface_msl_Pa_range": [
+              94612.296875,
+              105151.9609375
+            ],
+            "units_plausible": true
+          }
+        },
+        {
+          "valid": "2017-12-31T18:00:00",
+          "sample_id": "20171231T18Z",
+          "frames": [
+            "2017123106",
+            "2017123112"
+          ],
+          "frames_present": true,
+          "new_exists": true,
+          "pairing": "frames t-12h & t-6h staged → +6h background written (no ERA5 target read, no NC/DA evaluation)",
+          "sha256": "7fc91cce0a32cb902d7a98a3f881825cde8fdd424cfd2087b2ded1581b9b1ac3",
+          "bytes": 8218939,
+          "structural_ok": true,
+          "structural": {
+            "surface_shape": [
+              4,
+              1,
+              121,
+              240
+            ],
+            "level_shape": [
+              6,
+              13,
+              121,
+              240
+            ],
+            "finite": true,
+            "lat_ok": true,
+            "lon_ok": true,
+            "pressure_ok": true,
+            "dtype": "float32",
+            "pole_row_spread_rel": {
+              "north": 0.7902804613113403,
+              "south": 1.7610275745391846
+            },
+            "seam_to_neighbour_ratio_median": 1.2833001613616943,
+            "surface_t2m_K_range": [
+              224.67530822753906,
+              312.2262268066406
+            ],
+            "surface_msl_Pa_range": [
+              94536.3984375,
+              105304.53125
+            ],
+            "units_plausible": true
+          }
+        }
+      ]
+    }
+  },
+  "determinism": {
+    "pairwise_bf16_default_max_abs": 3.1875,
+    "pairwise_bf16_default_rms": 0.07185961937737581,
+    "replay_new_vs_old": {
+      "max_abs": 2.515625,
+      "mean_abs": 0.02734508642050153,
+      "rms": 0.0834229891472821,
+      "per_group_max_abs": {
+        "10u": 0.060329437255859375,
+        "10v": 0.06884050369262695,
+        "2t": 0.0318603515625,
+        "msl": 2.390625,
+        "z": 2.515625,
+        "u": 0.13544082641601562,
+        "v": 0.1718425750732422,
+        "t": 0.0326080322265625,
+        "q": 5.455315113067627e-05,
+        "w": 0.01768040657043457
+      }
+    },
+    "deterministic_mode": {
+      "ok": false,
+      "error": "OutOfMemoryError('CUDA out of memory. Tried to allocate 37.22 GiB. GPU 0 has a total capacity of 94.97 GiB of which 11.76 GiB is free. Including non-PyTorch memory, this process has 83.18 GiB memory in use. Of the allocated memory 66.39 GiB is allocated by PyTorch, and 16.11 GiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://",
+      "settings": "torch.use_deterministic_algorithms(True) + CUBLAS_WORKSPACE_CONFIG=:4096:8"
+    },
+    "verdict": {
+      "replay_diff_within_run_to_run_noise": true,
+      "ratio_replay_max_over_max_pairwise": 0.7892156862745098,
+      "note": "regrid weights identical (earthkit cache files unchanged since 2026-12-10/11); differences originate in the bf16 autocast forward"
+    },
+    "run_times_s": [
+      5.3,
+      1.27,
+      1.25
+    ],
+    "env": {
+      "CUDA_VISIBLE_DEVICES": "GPU-7f325da3-4c4e-9abc-9b82-13bd9b7dac72",
+      "NVIDIA_TF32_OVERRIDE": null,
+      "TORCH_CUDNN_V8_API_ENABLED": null,
+      "CUBLAS_WORKSPACE_CONFIG": ":4096:8"
+    }
+  }
+}

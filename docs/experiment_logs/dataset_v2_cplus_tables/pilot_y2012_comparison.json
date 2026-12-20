@@ -1,0 +1,206 @@
+{
+  "pilot": "y2012",
+  "day": "2012-02-29",
+  "role": "nc_train",
+  "tolerance": {
+    "bitwise": true,
+    "max_abs_diff": 0.0,
+    "rationale": "same host / venv / checkpoint as the 2026-12-11 generation; deviation is reported, not tolerated"
+  },
+  "cycles": [
+    {
+      "valid": "2012-02-29T00:00:00",
+      "sample_id": "20120229T00Z",
+      "frames": [
+        "2012022812",
+        "2012022818"
+      ],
+      "frames_present": true,
+      "new_exists": true,
+      "pairing": "frames t-12h & t-6h staged → +6h background written (no ERA5 target read, no NC/DA evaluation)",
+      "structural": {
+        "label": "y2012 state_20120229T00.npz",
+        "surface_shape": [
+          4,
+          1,
+          121,
+          240
+        ],
+        "level_shape": [
+          6,
+          13,
+          121,
+          240
+        ],
+        "finite": true,
+        "lat_ok": true,
+        "lon_ok": true,
+        "pressure_ok": true,
+        "dtype": "float32",
+        "pole_row_spread_rel": {
+          "north": 1.7473150491714478,
+          "south": 0.9622793197631836
+        },
+        "seam_to_neighbour_ratio_median": 1.3134561777114868,
+        "surface_t2m_K_range": [
+          218.9241180419922,
+          305.5701599121094
+        ],
+        "surface_msl_Pa_range": [
+          96533.1640625,
+          104750.90625
+        ],
+        "units_plausible": true
+      },
+      "sha256": "36a226a79ad5c4f4ccf85627b7c428282c5a60e80b8abc0bc2a8ce913e0ad67a",
+      "bytes": 8235500,
+      "structural_ok": true
+    },
+    {
+      "valid": "2012-02-29T06:00:00",
+      "sample_id": "20120229T06Z",
+      "frames": [
+        "2012022818",
+        "2012022900"
+      ],
+      "frames_present": true,
+      "new_exists": true,
+      "pairing": "frames t-12h & t-6h staged → +6h background written (no ERA5 target read, no NC/DA evaluation)",
+      "structural": {
+        "label": "y2012 state_20120229T06.npz",
+        "surface_shape": [
+          4,
+          1,
+          121,
+          240
+        ],
+        "level_shape": [
+          6,
+          13,
+          121,
+          240
+        ],
+        "finite": true,
+        "lat_ok": true,
+        "lon_ok": true,
+        "pressure_ok": true,
+        "dtype": "float32",
+        "pole_row_spread_rel": {
+          "north": 1.8320072889328003,
+          "south": 1.0029548406600952
+        },
+        "seam_to_neighbour_ratio_median": 1.311911940574646,
+        "surface_t2m_K_range": [
+          219.98570251464844,
+          310.2502746582031
+        ],
+        "surface_msl_Pa_range": [
+          96768.5390625,
+          104743.5546875
+        ],
+        "units_plausible": true
+      },
+      "sha256": "7ebdf715823ba87679fc270ccff3d6f2a53877c849d6a5d2667633161c2caaf2",
+      "bytes": 8234228,
+      "structural_ok": true
+    },
+    {
+      "valid": "2012-02-29T12:00:00",
+      "sample_id": "20120229T12Z",
+      "frames": [
+        "2012022900",
+        "2012022906"
+      ],
+      "frames_present": true,
+      "new_exists": true,
+      "pairing": "frames t-12h & t-6h staged → +6h background written (no ERA5 target read, no NC/DA evaluation)",
+      "structural": {
+        "label": "y2012 state_20120229T12.npz",
+        "surface_shape": [
+          4,
+          1,
+          121,
+          240
+        ],
+        "level_shape": [
+          6,
+          13,
+          121,
+          240
+        ],
+        "finite": true,
+        "lat_ok": true,
+        "lon_ok": true,
+        "pressure_ok": true,
+        "dtype": "float32",
+        "pole_row_spread_rel": {
+          "north": 1.6966516971588135,
+          "south": 1.0878788232803345
+        },
+        "seam_to_neighbour_ratio_median": 1.3066778182983398,
+        "surface_t2m_K_range": [
+          221.66099548339844,
+          313.2870788574219
+        ],
+        "surface_msl_Pa_range": [
+          96639.4375,
+          104768.890625
+        ],
+        "units_plausible": true
+      },
+      "sha256": "05c90c6b5d102a363ef1533d84516e2b896746e99df5175f85f63e13bcccbcd2",
+      "bytes": 8236642,
+      "structural_ok": true
+    },
+    {
+      "valid": "2012-02-29T18:00:00",
+      "sample_id": "20120229T18Z",
+      "frames": [
+        "2012022906",
+        "2012022912"
+      ],
+      "frames_present": true,
+      "new_exists": true,
+      "pairing": "frames t-12h & t-6h staged → +6h background written (no ERA5 target read, no NC/DA evaluation)",
+      "structural": {
+        "label": "y2012 state_20120229T18.npz",
+        "surface_shape": [
+          4,
+          1,
+          121,
+          240
+        ],
+        "level_shape": [
+          6,
+          13,
+          121,
+          240
+        ],
+        "finite": true,
+        "lat_ok": true,
+        "lon_ok": true,
+        "pressure_ok": true,
+        "dtype": "float32",
+        "pole_row_spread_rel": {
+          "north": 1.405876636505127,
+          "south": 1.171167016029358
+        },
+        "seam_to_neighbour_ratio_median": 1.3095594644546509,
+        "surface_t2m_K_range": [
+          219.48390197753906,
+          313.2611999511719
+        ],
+        "surface_msl_Pa_range": [
+          96416.796875,
+          104725.2578125
+        ],
+        "units_plausible": true
+      },
+      "sha256": "72a782afbe2c046820dc36d2c2124f6d06721794460fa2d91114495b620a2ca7",
+      "bytes": 8232144,
+      "structural_ok": true
+    }
+  ],
+  "all_structural_ok": true,
+  "n_generated": 4
+}

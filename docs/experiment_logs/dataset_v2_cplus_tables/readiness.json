@@ -1,0 +1,196 @@
+{
+  "generated": "2026-12-20T22:30:58",
+  "git_head": "ffb17d84ff26bdad86f62e7145d90e0a1e11a956",
+  "tests": {
+    "generated": "2026-12-20T22:29:51",
+    "git_head": "ffb17d84ff26bdad86f62e7145d90e0a1e11a956",
+    "cmd": [
+      "/home/user/ssd/jialiang/Projects/offgrid-da/.venv/bin/python",
+      "-m",
+      "pytest",
+      "tests",
+      "-q",
+      "-m",
+      "not slow and not requires_gcs",
+      "--junitxml=/home/user/ssd/jialiang/Projects/offgrid-da/outputs/dataset_v2_cplus/20261220/d4/pytest_full.xml",
+      "-p",
+      "no:cacheprovider"
+    ],
+    "mark": "not slow and not requires_gcs",
+    "exit_code": 0,
+    "wall_s": 390.3,
+    "tests": 361,
+    "passed": 360,
+    "failed": 0,
+    "skipped": 1,
+    "skipped_names": [
+      "test_device_guard_accepts_single_allowed_card"
+    ],
+    "new_module": {
+      "tests": 35,
+      "failed": []
+    },
+    "log": "/home/user/ssd/jialiang/Projects/offgrid-da/outputs/dataset_v2_cplus/20261220/d4/pytest_full.log",
+    "xml": "/home/user/ssd/jialiang/Projects/offgrid-da/outputs/dataset_v2_cplus/20261220/d4/pytest_full.xml"
+  },
+  "identity": {
+    "aifs_checkpoint_sha_matches_manifests": true,
+    "static_sha_matches_manifest": true,
+    "arco_units_present": true,
+    "arco_validity_covers_2008_2025": true
+  },
+  "pilot": {
+    "replay_bitwise": false,
+    "replay_deviation_explained_by_run_to_run_noise": true,
+    "old_years_structural": true,
+    "determinism": {
+      "pairwise_bf16_default_max_abs": 3.1875,
+      "pairwise_bf16_default_rms": 0.07185961937737581,
+      "replay_new_vs_old": {
+        "max_abs": 2.515625,
+        "mean_abs": 0.02734508642050153,
+        "rms": 0.0834229891472821,
+        "per_group_max_abs": {
+          "10u": 0.060329437255859375,
+          "10v": 0.06884050369262695,
+          "2t": 0.0318603515625,
+          "msl": 2.390625,
+          "z": 2.515625,
+          "u": 0.13544082641601562,
+          "v": 0.1718425750732422,
+          "t": 0.0326080322265625,
+          "q": 5.455315113067627e-05,
+          "w": 0.01768040657043457
+        }
+      },
+      "deterministic_mode": {
+        "ok": false,
+        "error": "OutOfMemoryError('CUDA out of memory. Tried to allocate 37.22 GiB. GPU 0 has a total capacity of 94.97 GiB of which 11.76 GiB is free. Including non-PyTorch memory, this process has 83.18 GiB memory in use. Of the allocated memory 66.39 GiB is allocated by PyTorch, and 16.11 GiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://",
+        "settings": "torch.use_deterministic_algorithms(True) + CUBLAS_WORKSPACE_CONFIG=:4096:8"
+      },
+      "verdict": {
+        "replay_diff_within_run_to_run_noise": true,
+        "ratio_replay_max_over_max_pairwise": 0.7892156862745098,
+        "note": "regrid weights identical (earthkit cache files unchanged since 2026-12-10/11); differences originate in the bf16 autocast forward"
+      },
+      "run_times_s": [
+        5.3,
+        1.27,
+        1.25
+      ],
+      "env": {
+        "CUDA_VISIBLE_DEVICES": "GPU-7f325da3-4c4e-9abc-9b82-13bd9b7dac72",
+        "NVIDIA_TF32_OVERRIDE": null,
+        "TORCH_CUDNN_V8_API_ENABLED": null,
+        "CUBLAS_WORKSPACE_CONFIG": ":4096:8"
+      }
+    }
+  },
+  "batches": {
+    "nc_decade_2008_2017": {
+      "overall": "CONDITIONAL",
+      "components": {
+        "tests": true,
+        "identity": true,
+        "coverage_listed": 14612,
+        "pilot": {
+          "replay": false,
+          "old_years": true
+        },
+        "budget": true,
+        "era5_source_covers": true
+      },
+      "blockers": [],
+      "conditions": [
+        "chain replay on 4 cycles is NOT bitwise (locked target): max|Δ| 2.52, rms 0.0834; run-to-run noise of the same chain in one process: pairwise max 3.19, rms 0.0719 (ratio 0.79); regrid weights unchanged; deterministic mode OOM — D5 acceptance must use a ratified noise-envelope tolerance + sha ledger",
+        "ERA5 1.5° 2008–2017 not downloaded yet (WB2 …1959-2022 vintage covers them; 13.9 GB/year); 2008–2017 inputs only sampled by the pilot (3 days), not yet fetched"
+      ],
+      "observations": "not required (NC role)"
+    },
+    "primary_test_2023": {
+      "overall": "CONDITIONAL",
+      "components": {
+        "tests": true,
+        "identity": true,
+        "coverage": {
+          "aircar_listed": 1095,
+          "sfcshp_listed": 1460,
+          "metar_listed": 1460,
+          "era5_reused": 1460,
+          "backgrounds_present": 1
+        },
+        "pilot": false,
+        "budget": true
+      },
+      "blockers": [],
+      "conditions": [
+        "chain replay on 4 cycles is NOT bitwise (locked target): max|Δ| 2.52, rms 0.0834; run-to-run noise of the same chain in one process: pairwise max 3.19, rms 0.0719 (ratio 0.79); regrid weights unchanged; deterministic mode OOM — D5 acceptance must use a ratified noise-envelope tolerance + sha ledger",
+        "aircar archive gaps: 365 cycles lack a window object in the S3 listing (source gap; cause not decidable from metadata; V1 inventory agrees: 1100/1460 objects)",
+        "METAR 2023: all 8,760 hourly partitions HEAD 200, but nothing decoded — WB2/MADIS 2023 content unmeasured (report family, receipt field, product changes to be verified after unsealing)",
+        "2023 backgrounds not generated (1/1460 present: the 2023-01-01T00 trailing state only)"
+      ],
+      "observations": "aircar/sfcshp/METAR listed; none downloaded/decoded (sealed) — unseal method: download → canonical decode → V1.0.1 views → availability vs listing; archive gaps stay explicit"
+    },
+    "secondary_test_2024": {
+      "overall": "BLOCKED",
+      "components": {
+        "tests": true,
+        "identity": true,
+        "coverage": {
+          "aircar_listed": 1325,
+          "sfcshp_listed": 1464,
+          "metar_listed": 0,
+          "era5_regrid_required": 1464,
+          "backgrounds_present": 0
+        },
+        "pilot": false,
+        "budget": true
+      },
+      "blockers": [
+        "METAR 2024: WB2/MADIS hourly layout ends 2024-01-01T00 (HEAD 404 on all probes); bucket listing not permitted → no verifiable source → DA evaluation on 2024 blocked until an alternative source (MADIS direct / Iowa State) is identified and assessed"
+      ],
+      "conditions": [
+        "chain replay on 4 cycles is NOT bitwise (locked target): max|Δ| 2.52, rms 0.0834; run-to-run noise of the same chain in one process: pairwise max 3.19, rms 0.0719 (ratio 0.79); regrid weights unchanged; deterministic mode OOM — D5 acceptance must use a ratified noise-envelope tolerance + sha ledger",
+        "aircar archive gaps: 139 cycles lack a window object in the S3 listing",
+        "2024 backgrounds not generated",
+        "ERA5 1.5° 2024: only ARCO 0.25° listed; the 2023 first-order conservative regrid must be validated for 2024 (or equivalence of deriving from the local 0.25° shards) — unmeasured"
+      ],
+      "background_side": "CONDITIONAL",
+      "observation_side": "BLOCKED"
+    },
+    "extended_test_2025": {
+      "overall": "BLOCKED",
+      "components": {
+        "tests": true,
+        "identity": true,
+        "coverage": {
+          "aircar_listed": 1410,
+          "sfcshp_listed": 1460,
+          "metar_listed": 0,
+          "era5_regrid_required": 1460,
+          "backgrounds_present": 0
+        },
+        "pilot": false,
+        "budget": true
+      },
+      "blockers": [
+        "METAR 2025: WB2/MADIS hourly layout ends 2024-01-01T00 (HEAD 404 on all probes); bucket listing not permitted → no verifiable source → DA evaluation on 2025 blocked until an alternative source (MADIS direct / Iowa State) is identified and assessed"
+      ],
+      "conditions": [
+        "chain replay on 4 cycles is NOT bitwise (locked target): max|Δ| 2.52, rms 0.0834; run-to-run noise of the same chain in one process: pairwise max 3.19, rms 0.0719 (ratio 0.79); regrid weights unchanged; deterministic mode OOM — D5 acceptance must use a ratified noise-envelope tolerance + sha ledger",
+        "aircar archive gaps: 50 cycles lack a window object in the S3 listing",
+        "2025 backgrounds not generated",
+        "ERA5 1.5° 2025: only ARCO 0.25° listed; the 2023 first-order conservative regrid must be validated for 2025 (or equivalence of deriving from the local 0.25° shards) — unmeasured"
+      ],
+      "background_side": "CONDITIONAL",
+      "observation_side": "BLOCKED"
+    }
+  },
+  "overall": {
+    "nc_decade_2008_2017": "CONDITIONAL",
+    "primary_test_2023": "CONDITIONAL",
+    "secondary_test_2024": "BLOCKED",
+    "extended_test_2025": "BLOCKED"
+  },
+  "note": "readiness ≠ data freeze; sealed years were never read numerically in this round"
+}
