@@ -1,0 +1,250 @@
+{
+  "generated": "2026-12-20T19:30:14",
+  "git": "e9c89856cd3a45c2b29de948897dbe294fc05acb",
+  "device": {
+    "physical_index": 3,
+    "uuid": "7f325da3-4c4e-9abc-9b82-13bd9b7dac72",
+    "name": "NVIDIA RTX PRO 6000 Blackwell Workstation Edition",
+    "memory_used_MiB_at_start": 573,
+    "memory_total_MiB": 97887,
+    "utilization_percent_at_start": 0,
+    "torch_cuda_version": "13.0",
+    "total_memory_GiB": 94.97,
+    "deterministic_algorithms": true,
+    "tf32": false,
+    "cublas_workspace_config": ":4096:8",
+    "precision": "float32"
+  },
+  "sample_rule": "val: 2021 month × phase × days {1, 9, 17, 25}; train: month × phase × days {5, 15, 25, 10} with years 2018/2019/2020 rotated (k % 3; fourth = 2018 + (month + phase_index) % 3); identical for every weight",
+  "n_val": 192,
+  "n_train": 192,
+  "den": 18333.602604568005,
+  "strata_den": {
+    "land": 5262.751342043281,
+    "ocean": 13070.851262524724,
+    "high_terrain": 776.0256704092026,
+    "low_terrain": 17557.576934158802
+  },
+  "settings": "FP32, TF32 off, deterministic algorithms (warn_only), eval + inference_mode, batch 192 resident input, compact-cache inputs; weights read-only",
+  "weights": {
+    "A_s42_best": {
+      "step": 48224,
+      "best_step": 48224,
+      "best_epoch_0based": 10,
+      "sha256": "304862e8ca726289f4866408ef5faa9eff4bd86b8e3984e17adafa65a3207284",
+      "ckpt": "/home/user/ssd/jialiang/offgrid-da/outputs/phase1a_nc_selection/20261219/runs/A/seed42/best.pt",
+      "seconds": 22.30439853668213,
+      "sse_sha256": "540e67a1b4caeb33fdb3c781e94671e8819ec827164d2d593a06db65c1e5e890"
+    },
+    "A_s42_last": {
+      "step": 131520,
+      "best_step": 48224,
+      "best_epoch_0based": 10,
+      "sha256": "afc791bf15f1b50acf5dc7b8aed0239137b5c4b97c5adfd3c6b67137479315ef",
+      "ckpt": "/home/user/ssd/jialiang/offgrid-da/outputs/phase1a_nc_selection/20261219/runs/A/seed42/last.pt",
+      "seconds": 21.45990252494812,
+      "sse_sha256": "f4650fbf0ed10725253e06704e8cb736218071815bb62355e7479e43bddc405c"
+    },
+    "A_s43_best": {
+      "step": 43840,
+      "best_step": 43840,
+      "best_epoch_0based": 9,
+      "sha256": "dbb27231c864d5591a25348a872fbd3681c61aa218e656843683e967c186d8b5",
+      "ckpt": "/home/user/ssd/jialiang/offgrid-da/outputs/phase1a_nc_selection/20261219/runs/A/seed43/best.pt",
+      "seconds": 21.634199857711792,
+      "sse_sha256": "4b1a5dd7db8e0ebe5911d4a6e56f73086d35b0e09f3a763947275eb92de8e5e2"
+    },
+    "A_s43_last": {
+      "step": 131520,
+      "best_step": 43840,
+      "best_epoch_0based": 9,
+      "sha256": "718e4c2d747fc62535bbbed9db2f1ed96decc472dbe4f05a147fd71a58e74434",
+      "ckpt": "/home/user/ssd/jialiang/offgrid-da/outputs/phase1a_nc_selection/20261219/runs/A/seed43/last.pt",
+      "seconds": 21.754061937332153,
+      "sse_sha256": "aeb7dc671ae3eb6408749f72a277358e9d40f9257abb19cef01a98db82ba4644"
+    },
+    "S_s42_best": {
+      "step": 100832,
+      "best_step": 100832,
+      "best_epoch_0based": 22,
+      "sha256": "2601d982fa0eacbeb2c2d26c6a4f5b2473f9df1d9ee94383d0eca5d34de499bb",
+      "ckpt": "/home/user/ssd/jialiang/offgrid-da/outputs/phase1a_nc_selection/20261219/runs/S/seed42/best.pt",
+      "seconds": 5.95661473274231,
+      "sse_sha256": "97e4c4fe3735ff7a9b206b8c1ff913071071b20ca8f577436edd2dc2ece242c4"
+    },
+    "S_s42_last": {
+      "step": 131520,
+      "best_step": 100832,
+      "best_epoch_0based": 22,
+      "sha256": "6ecdf4041250321e4d31cb78e939836136d622f4ac45d4e30916125459718831",
+      "ckpt": "/home/user/ssd/jialiang/offgrid-da/outputs/phase1a_nc_selection/20261219/runs/S/seed42/last.pt",
+      "seconds": 5.956770658493042,
+      "sse_sha256": "b04a2352d80483e48f1a4223753d22a3fda1bead9ec4eb6f26c0b5bd744cfedb"
+    },
+    "S_s43_best": {
+      "step": 105216,
+      "best_step": 105216,
+      "best_epoch_0based": 23,
+      "sha256": "059fea62e8106f2289db6b4c31ef12a69f06924cc3c28982ac90f2d420a00286",
+      "ckpt": "/home/user/ssd/jialiang/offgrid-da/outputs/phase1a_nc_selection/20261219/runs/S/seed43/best.pt",
+      "seconds": 5.97739315032959,
+      "sse_sha256": "6ca475c64ccfa88e31ff8a4c591dc6f1f8713306c0ada22c7e832c05d4357364"
+    },
+    "S_s43_last": {
+      "step": 131520,
+      "best_step": 105216,
+      "best_epoch_0based": 23,
+      "sha256": "95aee1f6e1b3bc118805d1e1fd7a6248ec65e94caad1f2a089bb62760cdb4b40",
+      "ckpt": "/home/user/ssd/jialiang/offgrid-da/outputs/phase1a_nc_selection/20261219/runs/S/seed43/last.pt",
+      "seconds": 5.961599349975586,
+      "sse_sha256": "b1aa5ebf5c60da0a7c599e89d43452794d15d91f4fb243788fb522c4bb229aef"
+    }
+  },
+  "timing": {
+    "replay_384_s": 111.00494074821472,
+    "last_year_s": 118.56737923622131,
+    "avg_proxy_s": 236.27230715751648
+  },
+  "gpu_hours_total": 0.16023599108060202,
+  "gpu_hours_note": "sum of this run's forward timers (384-sample replays + last.pt full year + checkpoint-average proxies); when 384 npz were reused, their earlier timers are taken from d2_replay_ledger_384.json",
+  "budget_ok": true,
+  "checkpoint_average_proxy": {
+    "A_s42_avg3": {
+      "steps": [
+        44000,
+        46000,
+        48000
+      ],
+      "step_sha256": [
+        "0d82926b45f2b183094980d838d06c0475abea1f062b4ebe1d3ff43293b63a26",
+        "08f292c2ce1abf2753523de22fdf65383b8360fe69c1d355ede08bc193654a60",
+        "947568fdfb8da75838009f78dce99de77a5bb61973d7960d651be69eee2fef31"
+      ],
+      "score_2021": 0.7972393916733191,
+      "seconds": 46.112998723983765,
+      "rule": "uniform average of the 3 saved step checkpoints (every 2000 steps) with step ≤ best_step (48224); a Polyak/EMA-style proxy, not a trained EMA"
+    },
+    "A_s42_avg5": {
+      "steps": [
+        40000,
+        42000,
+        44000,
+        46000,
+        48000
+      ],
+      "step_sha256": [
+        "1fce0cc16306ff220d73a8ee297f6fb0db72f3bfac687611f6d85e33017d80e3",
+        "ceab8fe128a4e8d7a91a3502c368b6ff45adad5fcc9b0cb6323dd9ca60c22a74",
+        "0d82926b45f2b183094980d838d06c0475abea1f062b4ebe1d3ff43293b63a26",
+        "08f292c2ce1abf2753523de22fdf65383b8360fe69c1d355ede08bc193654a60",
+        "947568fdfb8da75838009f78dce99de77a5bb61973d7960d651be69eee2fef31"
+      ],
+      "score_2021": 0.7967666874798067,
+      "seconds": 46.114551067352295,
+      "rule": "uniform average of the 5 saved step checkpoints (every 2000 steps) with step ≤ best_step (48224); a Polyak/EMA-style proxy, not a trained EMA"
+    },
+    "A_s43_avg3": {
+      "steps": [
+        38000,
+        40000,
+        42000
+      ],
+      "step_sha256": [
+        "8bf55e6a6bf837807943089309260454aa2055db4f9b2d8002e938f72c019bd4",
+        "c681b100224a115b2320636fe5be17e41509a1185ada5a9b92d1b582af0b775c",
+        "d9faea5ecf95c364cb45f613e53d4f83aa571fe8682a1a1c364e168589f3ffd2"
+      ],
+      "score_2021": 0.7978857394123765,
+      "seconds": 46.07986569404602,
+      "rule": "uniform average of the 3 saved step checkpoints (every 2000 steps) with step ≤ best_step (43840); a Polyak/EMA-style proxy, not a trained EMA"
+    },
+    "A_s43_avg5": {
+      "steps": [
+        34000,
+        36000,
+        38000,
+        40000,
+        42000
+      ],
+      "step_sha256": [
+        "8ab0a6ef62f63888ade39cc5ae8433ef1d4289f539e9d475fc80a1a34477533d",
+        "eab234884732a220e70904807bbd6b1fa195ad57676e445bc05e147362776681",
+        "8bf55e6a6bf837807943089309260454aa2055db4f9b2d8002e938f72c019bd4",
+        "c681b100224a115b2320636fe5be17e41509a1185ada5a9b92d1b582af0b775c",
+        "d9faea5ecf95c364cb45f613e53d4f83aa571fe8682a1a1c364e168589f3ffd2"
+      ],
+      "score_2021": 0.7974730276180443,
+      "seconds": 46.065428256988525,
+      "rule": "uniform average of the 5 saved step checkpoints (every 2000 steps) with step ≤ best_step (43840); a Polyak/EMA-style proxy, not a trained EMA"
+    },
+    "S_s42_avg3": {
+      "steps": [
+        96000,
+        98000,
+        100000
+      ],
+      "step_sha256": [
+        "e1988ca2715b39254626e65db3b30fbd13ad831b024af4eeb3a7d90eccdcd840",
+        "a2edca1df307791560f91fbb95a4c929b6595701492a4fee23569ba0ff3e0d53",
+        "50c51efb14f00a09dba57e435cff4b2b10494140c8b407a569c73a27d63867a9"
+      ],
+      "score_2021": 0.8003275549024762,
+      "seconds": 12.993759870529175,
+      "rule": "uniform average of the 3 saved step checkpoints (every 2000 steps) with step ≤ best_step (100832); a Polyak/EMA-style proxy, not a trained EMA"
+    },
+    "S_s42_avg5": {
+      "steps": [
+        92000,
+        94000,
+        96000,
+        98000,
+        100000
+      ],
+      "step_sha256": [
+        "d82c8562d730770b8fec7327a16a0c843359adc7d0fe59f4ca5147213da5ce5f",
+        "0bbdc4c50b680c43712c13936ff181b2da8cba19dec54096246df2041471f8a7",
+        "e1988ca2715b39254626e65db3b30fbd13ad831b024af4eeb3a7d90eccdcd840",
+        "a2edca1df307791560f91fbb95a4c929b6595701492a4fee23569ba0ff3e0d53",
+        "50c51efb14f00a09dba57e435cff4b2b10494140c8b407a569c73a27d63867a9"
+      ],
+      "score_2021": 0.7998364108938435,
+      "seconds": 12.980612754821777,
+      "rule": "uniform average of the 5 saved step checkpoints (every 2000 steps) with step ≤ best_step (100832); a Polyak/EMA-style proxy, not a trained EMA"
+    },
+    "S_s43_avg3": {
+      "steps": [
+        100000,
+        102000,
+        104000
+      ],
+      "step_sha256": [
+        "42dd128595def8cc8745e6410021034a7c48f5ef07a293057dd5da9ef6f94f40",
+        "fbf1f720a01590a887de7df15a17af925d4f4b78d0a94b48251ef4ba4b93e14f",
+        "0165e2ee49df373bd0991d554962ab3b9ffe39b31b2f369b876054872a495cd6"
+      ],
+      "score_2021": 0.8008110380608554,
+      "seconds": 12.971121549606323,
+      "rule": "uniform average of the 3 saved step checkpoints (every 2000 steps) with step ≤ best_step (105216); a Polyak/EMA-style proxy, not a trained EMA"
+    },
+    "S_s43_avg5": {
+      "steps": [
+        96000,
+        98000,
+        100000,
+        102000,
+        104000
+      ],
+      "step_sha256": [
+        "ca1e49588f941480df6b0ac76bfe0974a2af69900cf653ce71352a5446d71a30",
+        "b12bc5aabda7d7433da45c6dc06f9d2b4676b39fcab73834f4ddce04122cf040",
+        "42dd128595def8cc8745e6410021034a7c48f5ef07a293057dd5da9ef6f94f40",
+        "fbf1f720a01590a887de7df15a17af925d4f4b78d0a94b48251ef4ba4b93e14f",
+        "0165e2ee49df373bd0991d554962ab3b9ffe39b31b2f369b876054872a495cd6"
+      ],
+      "score_2021": 0.8002859506784465,
+      "seconds": 12.953969240188599,
+      "rule": "uniform average of the 5 saved step checkpoints (every 2000 steps) with step ≤ best_step (105216); a Polyak/EMA-style proxy, not a trained EMA"
+    }
+  },
+  "wall_seconds_total": 472.6328971385956
+}

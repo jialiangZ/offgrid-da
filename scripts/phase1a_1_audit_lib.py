@@ -436,6 +436,163 @@ def decompose_mse_diff(parts: dict, shares: dict) -> dict:
 
 
 # ---------------------------------------------------------------------------------------------
+# R1 (phase1a_2_nc_fix_overfit): fixed-direction comparisons by model NAME
+# ---------------------------------------------------------------------------------------------
+GAIN_NUMERATOR, GAIN_REFERENCE, GAIN_UNIT = "S − A", "S", "percent"
+WIND_NUMERATOR, WIND_REFERENCE = "A − S", "S"
+
+
+def named_relative_point(sse_by_model: dict, den, weights, seeds=SEEDS, high: str = "S", low: str = "A", reference: str = "S") -> dict:
+    """Point estimate of r = 100 × (high − low) / reference on the per-seed pooled scores and on the two-seed mean, with the direction fixed by
+    model name (never by sorting).  For the analysis-field gain: high = S, low = A, reference = S → r > 0 means A is better.  ``den`` is the
+    scalar per-cycle denominator [n] or the per-channel denominator [n, 82]."""
+    w = np.asarray(weights, np.float64); den = np.asarray(den, np.float64)
+    den_sum = den.sum(0)
+    def score(sse):
+        return float(np.sqrt(((np.asarray(sse, np.float64).sum(0) / den_sum) * w).sum()))
+    if high not in sse_by_model or low not in sse_by_model:
+        raise ValueError(f"both named models required: {high}, {low}")
+    per_seed = {str(s): {"high": score(sse_by_model[high][s]), "low": score(sse_by_model[low][s])} for s in seeds}
+    r_seed = {str(s): 100 * (v["high"] - v["low"]) / v[("high" if reference == high else "low")] for s, v in per_seed.items()}
+    mh = float(np.mean([v["high"] for v in per_seed.values()])); ml = float(np.mean([v["low"] for v in per_seed.values()]))
+    r = 100 * (mh - ml) / (mh if reference == high else ml)
+    return {"high": high, "low": low, "numerator": f"{high} − {low}", "reference": reference, "unit": GAIN_UNIT, "r_percent": r, "r_per_seed": r_seed, "mean_score": {high: mh, low: ml},
+            "score_per_seed": {m: {str(s): score(sse_by_model[m][s]) for s in seeds} for m in (high, low)},
+            "direction": f"positive = {low} better (lower score) than {high}; negative = {high} better" if reference == high else f"positive = {low} lower than {high} relative to {low}"}
+
+
+def bootstrap_named_relative(sse_by_model: dict, den_by_cycle: np.ndarray, day_of_cycle: np.ndarray, weights, seeds=SEEDS, L: int = 7, n_boot: int | None = None,
+                             high: str = "S", low: str = "A", reference: str = "S") -> dict:
+    """``bootstrap_relative_channel_den`` with the direction fixed by name: every resample computes r = 100 × (high − low) / reference per seed and on the
+    seed-averaged scores, regardless of which model happens to be lower.  ``sse_by_model`` must contain exactly the two named models.
+    Metadata (numerator / reference / unit / direction) is stored with the result."""
+    if set(sse_by_model) != {high, low}:
+        raise ValueError(f"exactly the two named models expected ({high}, {low}), got {sorted(sse_by_model)}")
+    if reference not in (high, low):
+        raise ValueError("reference must be one of the two named models")
+    b = bootstrap_relative_channel_den(sse_by_model, den_by_cycle, day_of_cycle, weights, seeds, L, n_boot, fixed_L=low, relative_to="H" if reference == high else "L")
+    b.update(numerator=f"{high} − {low}", reference=reference, unit=GAIN_UNIT, fixed_by="model name (not by sorting)",
+             direction=f"positive = {low} better than {high}" if reference == high else f"positive = {low} above {high} relative to {low}")
+    pt = named_relative_point(sse_by_model, den_by_cycle, weights, seeds, high, low, reference)
+    if abs(pt["r_percent"] - b["r_point"]) > 1e-10 or any(abs(pt["r_per_seed"][s] - b["r_per_seed"][s]) > 1e-10 for s in pt["r_per_seed"]):
+        raise ValueError("named point estimate disagrees with the fixed-direction bootstrap point estimate")
+    b["point_named"] = pt
+    return b
+
+
+def shadow_decision(scores: dict, boot: dict, task_status: dict, *, expected_seeds=SEEDS, expected_n_boot: int | None = 5000, expected_n_cycles: int | None = VAL_CYCLES,
+                    candidate: str = "A", control: str = "S", tol: float = CMP_TOL_R) -> dict:
+    """F7 (phase1a_2): independent re-decision from the NAMED per-seed scores.  ``scores``: {model: {seed: score}}; ``boot``: the fixed-direction 7-day
+    bootstrap (``bootstrap_named_relative``).  Every check must hold for the candidate to be registered; any contradiction, missing /
+    non-finite value, tie, reversed seed or interval touching zero makes ``register`` False with the reasons listed.  Nothing here edits an
+    existing registry.  Works whatever the dict order is (names are looked up, never iterated positionally)."""
+    reasons: list[str] = []
+    cand = {int(s): v for s, v in (scores.get(candidate) or {}).items()}; ctrl = {int(s): v for s, v in (scores.get(control) or {}).items()}
+    out = {"candidate": candidate, "control": control, "numerator": boot.get("numerator"), "reference": boot.get("reference"), "unit": boot.get("unit"), "checks": {}}
+    ok = True
+    def chk(name, cond, detail=None):
+        nonlocal ok
+        out["checks"][name] = {"ok": bool(cond), "detail": detail}
+        if not cond:
+            ok = False; reasons.append(name if detail is None else f"{name}: {detail}")
+    chk("both_models_present", candidate in scores and control in scores)
+    chk("all_seeds_present_finite", all(s in cand and s in ctrl for s in expected_seeds) and all(np.isfinite(list(cand.values())) + np.isfinite(list(ctrl.values()))) if cand and ctrl else False,
+        {"candidate_seeds": sorted(cand), "control_seeds": sorted(ctrl)})
+    try:
+        per_seed_better = {str(s): bool(cand[s] < ctrl[s]) for s in expected_seeds}
+        ties = [str(s) for s in expected_seeds if cand[s] == ctrl[s]]
+        chk("per_seed_candidate_strictly_better", all(per_seed_better.values()), {"per_seed_better": per_seed_better, "ties": ties})
+        r_seed_expected = {str(s): 100 * (ctrl[s] - cand[s]) / ctrl[s] for s in expected_seeds}
+        bp = boot.get("r_per_seed", {})
+        chk("bootstrap_per_seed_r_consistent_with_scores", all(s in bp and abs(bp[s] - r_seed_expected[s]) <= tol for s in r_seed_expected), {"expected": r_seed_expected, "bootstrap": bp})
+        mh = float(np.mean([cand[s] for s in expected_seeds])); ml = float(np.mean([ctrl[s] for s in expected_seeds]))
+        r_expected = 100 * (ml - mh) / ml
+        chk("bootstrap_r_consistent_with_scores", np.isfinite(boot.get("r_point", np.nan)) and abs(boot["r_point"] - r_expected) <= tol, {"expected": r_expected, "bootstrap": boot.get("r_point")})
+        ci = boot.get("ci95", [np.nan, np.nan])
+        chk("interval_finite_ordered", len(ci) == 2 and np.isfinite(ci).all() and ci[0] <= ci[1], {"ci95": ci})
+        chk("interval_lower_above_zero", bool(ci[0] > 0), {"ci95": ci})
+        chk("both_seeds_favour_candidate", all(v > 0 for v in r_seed_expected.values()))
+        out["s_wins_both_seeds"] = bool(all(cand[s] > ctrl[s] for s in expected_seeds))
+        out["r_percent"] = r_expected; out["r_per_seed"] = r_seed_expected; out["ci95"] = ci
+    except (KeyError, TypeError, ZeroDivisionError) as e:  # noqa: BLE001
+        chk("named_scores_usable", False, repr(e))
+    chk("n_boot_expected", boot.get("n_boot") == expected_n_boot, {"n_boot": boot.get("n_boot")})
+    chk("n_cycles_expected", boot.get("n_cycles", expected_n_cycles) == expected_n_cycles and boot.get("n_days", 365) == 365, {"n_cycles": boot.get("n_cycles"), "n_days": boot.get("n_days")})
+    chk("direction_fixed_by_name", boot.get("numerator") == f"{control} − {candidate}" and boot.get("reference") == control, {"numerator": boot.get("numerator"), "reference": boot.get("reference")})
+    tasks = {k: bool(v) for k, v in task_status.items()}
+    chk("F1_to_F6_pass", all(tasks.values()), tasks)
+    out["task_status"] = tasks
+    out["register_candidate"] = ok
+    out["prohibit_candidate"] = (not ok) and bool(out.get("s_wins_both_seeds"))
+    out["reasons"] = reasons
+    out["decision"] = (f"register {candidate} (both seeds strictly better than {control}, r > 0, interval lower bound > 0, F1–F6 pass)" if ok else
+                       (f"PROHIBIT registering {candidate}: {control} wins both seeds (r < 0)" if out.get("prohibit_candidate") else f"do not register {candidate}: " + "; ".join(reasons[:6])))
+    return out
+
+
+# ---------------------------------------------------------------------------------------------
+# R3–R4 (phase1a_2): strata means (per-seed sqrt, then mean) and the wind-attribution identity
+# ---------------------------------------------------------------------------------------------
+def strata_seed_sqrt_mean(strata: dict, arms=("A", "S"), seeds=SEEDS) -> dict:
+    """From ``f5_masked_sensitivity.json['strata']``: for each stratum and arm the mean over seeds of the per-seed scores (each score is already a
+    square root of a pooled quantity); never the sqrt of a seed-pooled SSE.  Returns unmasked / masked (binary) / per-seed values; masked
+    entries that are NA stay NA."""
+    out = {}
+    for k, row in strata.items():
+        rec = {"area_share": row["area_share"], "n_cycles": row["n_cycles"]}
+        for kind in ("unmasked", "masked"):
+            rec[kind] = {}
+            for a in arms:
+                per = {str(s): (row[kind][f"{a}_s{s}"]["score"] if isinstance(row[kind][f"{a}_s{s}"], dict) else row[kind][f"{a}_s{s}"]) for s in seeds}
+                vals = [v for v in per.values() if v is not None]
+                rec[kind][a] = {"per_seed": per, "mean_of_per_seed": float(np.mean(vals)) if len(vals) == len(seeds) else None, "complete": len(vals) == len(seeds)}
+        out[k] = rec
+    return out
+
+
+def wind_attribution(table: dict, n_cycles_total: int = VAL_CYCLES, near_zero_rel: float = 1e-6) -> dict:
+    """R4 identity on ``f6_wind_review.json['table']`` (physical MSE, m²/s²): per component and per seed Δ = MSE_A − MSE_S, averaged over seeds;
+    a cell's contribution = share × Δ̄ where share = area_share × n_cycles / N (strata: area_share; phases: n_cycles / N); fraction = contribution /
+    global Δ̄.  Vector: Δ̄_vec = Δ̄_u + Δ̄_v first, then the same shares.  Every mutually exclusive partition must sum to 1 (|Σ − 1| ≤ 1e-9);
+    partitions are never added across each other.  When |global Δ̄| is below ``near_zero_rel`` × the global MSE the net fraction is not
+    reported (absolute contributions only)."""
+    def mse(row, arm, comp, s):
+        return row["models"][f"{arm}_s{s}"][f"mse_{comp}"]
+    glob = table["global"]
+    gA = {c: float(np.mean([mse(glob, "A", c, s) for s in SEEDS])) for c in ("u", "v")}; gS = {c: float(np.mean([mse(glob, "S", c, s) for s in SEEDS])) for c in ("u", "v")}
+    gA["vector"] = gA["u"] + gA["v"]; gS["vector"] = gS["u"] + gS["v"]
+    delta_glob = {c: gA[c] - gS[c] for c in ("u", "v", "vector")}
+    near_zero = {c: abs(delta_glob[c]) <= near_zero_rel * gS[c] for c in delta_glob}
+    def cell_delta(row, c):
+        return float(np.mean([mse(row, "A", "u", s) - mse(row, "S", "u", s) for s in SEEDS])) if c == "u" else (float(np.mean([mse(row, "A", "v", s) - mse(row, "S", "v", s) for s in SEEDS])) if c == "v" else
+               float(np.mean([(mse(row, "A", "u", s) + mse(row, "A", "v", s)) - (mse(row, "S", "u", s) + mse(row, "S", "v", s)) for s in SEEDS])))
+    def share(label):
+        row = table[label]
+        return row["area_share"] * row["n_cycles"] / n_cycles_total if ("×" in label or label in ("land", "ocean", "high_terrain", "low_terrain")) else row["n_cycles"] / n_cycles_total
+    partitions = {"surface (land / ocean)": ["land", "ocean"], "terrain (high / low)": ["high_terrain", "low_terrain"], "phase": ["00Z", "06Z", "12Z", "18Z"],
+                  "surface × phase": [f"{k}×{h:02d}Z" for k in ("land", "ocean") for h in PHASES], "terrain × phase": [f"{k}×{h:02d}Z" for k in ("high_terrain", "low_terrain") for h in PHASES]}
+    out = {"definition": "per seed Δ = MSE_A − MSE_S (physical m²/s²), averaged over seeds; contribution = share × Δ̄; fraction = contribution / global Δ̄; vector = (Δ̄_u + Δ̄_v) before shares; partitions are mutually exclusive within a partition and are never added across partitions",
+           "global_delta_mse_A_minus_S": delta_glob, "global_mse_S": gS, "global_mse_A": gA, "net_near_zero": near_zero, "partitions": {}, "cells": {}}
+    for pname, labels in partitions.items():
+        rec = {"sum_of_shares": float(sum(share(l) for l in labels)), "sum_of_shares_ok": abs(sum(share(l) for l in labels) - 1.0) <= 1e-9, "parts": {}, "sum_fraction": {}}
+        for l in labels:
+            sh = share(l); d = {c: cell_delta(table[l], c) for c in ("u", "v", "vector")}
+            rec["parts"][l] = {"share": sh, "delta_mean": d, "contribution": {c: sh * d[c] for c in d}, "fraction_of_global": ({c: (sh * d[c]) / delta_glob[c] for c in d} if not any(near_zero.values()) else None)}
+        for c in ("u", "v", "vector"):
+            rec["sum_fraction"][c] = float(sum(rec["parts"][l]["contribution"][c] for l in labels) / delta_glob[c]) if not near_zero[c] else None
+        rec["sum_fraction_ok"] = {c: ((rec["sum_fraction"][c] is not None and abs(rec["sum_fraction"][c] - 1.0) <= 1e-9) or near_zero[c]) for c in ("u", "v", "vector")}
+        rec["all_partitions_sum_to_one"] = all(rec["sum_fraction_ok"].values())
+        out["partitions"][pname] = rec
+    # the specific sums requested by the plan, computed (not hard-coded)
+    def combo(labels, c):
+        return float(sum(share(l) * cell_delta(table[l], c) for l in labels) / delta_glob[c]) if not near_zero[c] else None
+    out["combos"] = {"06Z+18Z": {c: combo(["06Z", "18Z"], c) for c in ("u", "v", "vector")}, "ocean×06Z+ocean×18Z": {c: combo(["ocean×06Z", "ocean×18Z"], c) for c in ("u", "v", "vector")},
+                     "00Z+12Z": {c: combo(["00Z", "12Z"], c) for c in ("u", "v", "vector")}, "land 06Z+18Z": {c: combo(["land×06Z", "land×18Z"], c) for c in ("u", "v", "vector")}}
+    out["all_partitions_ok"] = all(v["all_partitions_sum_to_one"] for v in out["partitions"].values())
+    return out
+
+
+# ---------------------------------------------------------------------------------------------
 # misc
 # ---------------------------------------------------------------------------------------------
 def load_jsonl(path) -> list[dict]:

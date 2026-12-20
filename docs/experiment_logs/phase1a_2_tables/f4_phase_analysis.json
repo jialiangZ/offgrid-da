@@ -1,0 +1,255 @@
+{
+  "generated": "2026-12-20T19:06:12",
+  "definition": "per phase: pooled cos-lat SSE / pooled denominator of that phase's 365 cycles; Δscore² = score²_A − score²_S per seed, averaged over seeds; global Δscore² = Σ_phase (den_phase / den_total) × Δscore²_phase (exact additivity)",
+  "phases": {
+    "0": {
+      "cycles": 365,
+      "den_share": 0.25,
+      "scores": {
+        "background": 0.9808836712164842,
+        "A_s42": 0.9129249166101077,
+        "A_s43": 0.9129443869276634,
+        "S_s42": 0.9156562822219306,
+        "S_s43": 0.9161823460375306
+      },
+      "A_vs_S": {
+        "r_percent_2seed": 0.32586520611599423,
+        "r_per_seed": {
+          "42": 0.29829595065902215,
+          "43": 0.3534186315498474
+        },
+        "ci95_7day": [
+          0.28264187901038285,
+          0.37095473097071757
+        ],
+        "ci95_7day_per_seed": {
+          "42": [
+            0.2511970942044473,
+            0.34858882675765995
+          ],
+          "43": [
+            0.30944208492107383,
+            0.39871471539613207
+          ]
+        },
+        "mean_scores": {
+          "A": 0.9129346517688856,
+          "S": 0.9159193141297306
+        },
+        "score_per_seed": {
+          "A": {
+            "42": 0.9129249166101077,
+            "43": 0.9129443869276634
+          },
+          "S": {
+            "42": 0.9156562822219306,
+            "43": 0.9161823460375306
+          }
+        },
+        "score_abs_diff_A_minus_S_2seed": -0.0029846623608450473,
+        "numerator": "S − A",
+        "reference": "S",
+        "unit": "percent",
+        "direction": "positive = A better than S",
+        "S_wins_phase_2seed": false
+      },
+      "delta_score2_A_minus_S": -0.00545858068651095,
+      "delta_score2_contribution_to_global": -0.0013646451716277375,
+      "background_minus_A_score2": 0.12868309796397837
+    },
+    "6": {
+      "cycles": 365,
+      "den_share": 0.25,
+      "scores": {
+        "background": 0.7651924347415527,
+        "A_s42": 0.6597089146127377,
+        "A_s43": 0.6603305555971241,
+        "S_s42": 0.6600976711788934,
+        "S_s43": 0.6600334694382419
+      },
+      "A_vs_S": {
+        "r_percent_2seed": 0.006944037940858077,
+        "r_per_seed": {
+          "42": 0.058893794529129746,
+          "43": -0.045010771822674885
+        },
+        "ci95_7day": [
+          -0.04657341374741934,
+          0.06048944892866088
+        ],
+        "ci95_7day_per_seed": {
+          "42": [
+            -0.0026921320635711226,
+            0.11827976573572718
+          ],
+          "43": [
+            -0.1094267117222146,
+            0.019720690135548766
+          ]
+        },
+        "mean_scores": {
+          "A": 0.6600197351049308,
+          "S": 0.6600655703085676
+        },
+        "score_per_seed": {
+          "A": {
+            "42": 0.6597089146127377,
+            "43": 0.6603305555971241
+          },
+          "S": {
+            "42": 0.6600976711788934,
+            "43": 0.6600334694382419
+          }
+        },
+        "score_abs_diff_A_minus_S_2seed": -4.5835203636768185e-05,
+        "numerator": "S − A",
+        "reference": "S",
+        "unit": "percent",
+        "direction": "positive = A better than S",
+        "S_wins_phase_2seed": false
+      },
+      "delta_score2_A_minus_S": -6.0410799879062616e-05,
+      "delta_score2_contribution_to_global": -1.5102699969765654e-05,
+      "background_minus_A_score2": 0.149893314848344
+    },
+    "12": {
+      "cycles": 365,
+      "den_share": 0.25,
+      "scores": {
+        "background": 0.986869601866129,
+        "A_s42": 0.9149677797767777,
+        "A_s43": 0.9151240608192364,
+        "S_s42": 0.9197364513337718,
+        "S_s43": 0.9197897298448968
+      },
+      "A_vs_S": {
+        "r_percent_2seed": 0.5128679699796213,
+        "r_per_seed": {
+          "42": 0.5184823924373931,
+          "43": 0.5072538727353723
+        },
+        "ci95_7day": [
+          0.4373750863957573,
+          0.5940135182018927
+        ],
+        "ci95_7day_per_seed": {
+          "42": [
+            0.43781907930186287,
+            0.6055420109422242
+          ],
+          "43": [
+            0.4335056591594116,
+            0.583769345209846
+          ]
+        },
+        "mean_scores": {
+          "A": 0.915045920298007,
+          "S": 0.9197630905893344
+        },
+        "score_per_seed": {
+          "A": {
+            "42": 0.9149677797767777,
+            "43": 0.9151240608192364
+          },
+          "S": {
+            "42": 0.9197364513337718,
+            "43": 0.9197897298448968
+          }
+        },
+        "score_abs_diff_A_minus_S_2seed": -0.004717170291327344,
+        "numerator": "S − A",
+        "reference": "S",
+        "unit": "percent",
+        "direction": "positive = A better than S",
+        "S_wins_phase_2seed": false
+      },
+      "delta_score2_A_minus_S": -0.008655101160126355,
+      "delta_score2_contribution_to_global": -0.0021637752900315887,
+      "background_minus_A_score2": 0.13660256872744447
+    },
+    "18": {
+      "cycles": 365,
+      "den_share": 0.25,
+      "scores": {
+        "background": 0.789812414951339,
+        "A_s42": 0.67214200253122,
+        "A_s43": 0.6727212373948455,
+        "S_s42": 0.6716787162435128,
+        "S_s43": 0.6732440161848173
+      },
+      "A_vs_S": {
+        "r_percent_2seed": 0.004423488489733737,
+        "r_per_seed": {
+          "42": -0.06897438857348535,
+          "43": 0.07765071465980253
+        },
+        "ci95_7day": [
+          -0.04859457784805525,
+          0.05961656642744143
+        ],
+        "ci95_7day_per_seed": {
+          "42": [
+            -0.12620175338556072,
+            -0.010084863464630795
+          ],
+          "43": [
+            0.019665892998454802,
+            0.13809013939008136
+          ]
+        },
+        "mean_scores": {
+          "A": 0.6724316199630327,
+          "S": 0.6724613662141651
+        },
+        "score_per_seed": {
+          "A": {
+            "42": 0.67214200253122,
+            "43": 0.6727212373948455
+          },
+          "S": {
+            "42": 0.6716787162435128,
+            "43": 0.6732440161848173
+          }
+        },
+        "score_abs_diff_A_minus_S_2seed": -2.9746251132389823e-05,
+        "numerator": "S − A",
+        "reference": "S",
+        "unit": "percent",
+        "direction": "positive = A better than S",
+        "S_wins_phase_2seed": false
+      },
+      "delta_score2_A_minus_S": -4.0534187232654784e-05,
+      "delta_score2_contribution_to_global": -1.0133546808163696e-05,
+      "background_minus_A_score2": 0.17163928340690077
+    }
+  },
+  "global_scores": {
+    "background": 0.886759197942642,
+    "A_s42": 0.7996231401390617,
+    "A_s43": 0.7999234035534707,
+    "S_s42": 0.8017516449055246,
+    "S_s43": 0.8022320307159155
+  },
+  "global": {
+    "score2_A_2seed": 0.6396373088992111,
+    "score2_S_2seed": 0.6431909656076481,
+    "delta_score2_A_minus_S": -0.003553656708436992,
+    "reconstructed_from_phases": -0.0035536567084372556,
+    "additivity_exact": true,
+    "den_shares": {
+      "0": 0.25,
+      "6": 0.25,
+      "12": 0.25,
+      "18": 0.25
+    }
+  },
+  "concentration": {
+    "0": 0.38401153617000633,
+    "6": 0.00424990403094065,
+    "12": 0.6088869768693229,
+    "18": 0.0028515829298043655,
+    "00Z+12Z_fraction_of_net_improvement": 0.9928985130393293
+  },
+  "note": "descriptive decomposition of the 2021 validation year only; no causal attribution to assimilation mechanics",
+  "passed": true
+}

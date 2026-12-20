@@ -1,0 +1,269 @@
+{
+  "generated": "2026-12-20T19:07:07",
+  "unmasked": {
+    "candidate": "A",
+    "control": "S",
+    "numerator": "S − A",
+    "reference": "S",
+    "unit": "percent",
+    "checks": {
+      "both_models_present": {
+        "ok": true,
+        "detail": null
+      },
+      "all_seeds_present_finite": {
+        "ok": true,
+        "detail": {
+          "candidate_seeds": [
+            42,
+            43
+          ],
+          "control_seeds": [
+            42,
+            43
+          ]
+        }
+      },
+      "per_seed_candidate_strictly_better": {
+        "ok": true,
+        "detail": {
+          "per_seed_better": {
+            "42": true,
+            "43": true
+          },
+          "ties": []
+        }
+      },
+      "bootstrap_per_seed_r_consistent_with_scores": {
+        "ok": true,
+        "detail": {
+          "expected": {
+            "42": 0.2654818084861921,
+            "43": 0.2877754906376168
+          },
+          "bootstrap": {
+            "42": 0.2654818084861921,
+            "43": 0.2877754906376168
+          }
+        }
+      },
+      "bootstrap_r_consistent_with_scores": {
+        "ok": true,
+        "detail": {
+          "expected": 0.27663198799005845,
+          "bootstrap": 0.27663198799005845
+        }
+      },
+      "interval_finite_ordered": {
+        "ok": true,
+        "detail": {
+          "ci95": [
+            0.2329630469316224,
+            0.3229943457970248
+          ]
+        }
+      },
+      "interval_lower_above_zero": {
+        "ok": true,
+        "detail": {
+          "ci95": [
+            0.2329630469316224,
+            0.3229943457970248
+          ]
+        }
+      },
+      "both_seeds_favour_candidate": {
+        "ok": true,
+        "detail": null
+      },
+      "n_boot_expected": {
+        "ok": true,
+        "detail": {
+          "n_boot": 5000
+        }
+      },
+      "n_cycles_expected": {
+        "ok": true,
+        "detail": {
+          "n_cycles": null,
+          "n_days": null
+        }
+      },
+      "direction_fixed_by_name": {
+        "ok": true,
+        "detail": {
+          "numerator": "S − A",
+          "reference": "S"
+        }
+      },
+      "F1_to_F6_pass": {
+        "ok": true,
+        "detail": {
+          "F1": true,
+          "F2": true,
+          "F3": true,
+          "F4": true,
+          "F5": true,
+          "F6": true
+        }
+      }
+    },
+    "s_wins_both_seeds": false,
+    "r_percent": 0.27663198799005845,
+    "r_per_seed": {
+      "42": 0.2654818084861921,
+      "43": 0.2877754906376168
+    },
+    "ci95": [
+      0.2329630469316224,
+      0.3229943457970248
+    ],
+    "task_status": {
+      "F1": true,
+      "F2": true,
+      "F3": true,
+      "F4": true,
+      "F5": true,
+      "F6": true
+    },
+    "register_candidate": true,
+    "prohibit_candidate": false,
+    "reasons": [],
+    "decision": "register A (both seeds strictly better than S, r > 0, interval lower bound > 0, F1–F6 pass)"
+  },
+  "masked": {
+    "candidate": "A",
+    "control": "S",
+    "numerator": "S − A",
+    "reference": "S",
+    "unit": "percent",
+    "checks": {
+      "both_models_present": {
+        "ok": true,
+        "detail": null
+      },
+      "all_seeds_present_finite": {
+        "ok": true,
+        "detail": {
+          "candidate_seeds": [
+            42,
+            43
+          ],
+          "control_seeds": [
+            42,
+            43
+          ]
+        }
+      },
+      "per_seed_candidate_strictly_better": {
+        "ok": true,
+        "detail": {
+          "per_seed_better": {
+            "42": true,
+            "43": true
+          },
+          "ties": []
+        }
+      },
+      "bootstrap_per_seed_r_consistent_with_scores": {
+        "ok": true,
+        "detail": {
+          "expected": {
+            "42": 0.254555539413528,
+            "43": 0.27879313552655605
+          },
+          "bootstrap": {
+            "42": 0.254555539413528,
+            "43": 0.27879313552655605
+          }
+        }
+      },
+      "bootstrap_r_consistent_with_scores": {
+        "ok": true,
+        "detail": {
+          "expected": 0.26667818765741846,
+          "bootstrap": 0.26667818765741846
+        }
+      },
+      "interval_finite_ordered": {
+        "ok": true,
+        "detail": {
+          "ci95": [
+            0.22607119200107356,
+            0.30989966349990905
+          ]
+        }
+      },
+      "interval_lower_above_zero": {
+        "ok": true,
+        "detail": {
+          "ci95": [
+            0.22607119200107356,
+            0.30989966349990905
+          ]
+        }
+      },
+      "both_seeds_favour_candidate": {
+        "ok": true,
+        "detail": null
+      },
+      "n_boot_expected": {
+        "ok": true,
+        "detail": {
+          "n_boot": 5000
+        }
+      },
+      "n_cycles_expected": {
+        "ok": true,
+        "detail": {
+          "n_cycles": null,
+          "n_days": null
+        }
+      },
+      "direction_fixed_by_name": {
+        "ok": true,
+        "detail": {
+          "numerator": "S − A",
+          "reference": "S"
+        }
+      },
+      "F1_to_F6_pass": {
+        "ok": true,
+        "detail": {
+          "F1": true,
+          "F2": true,
+          "F3": true,
+          "F4": true,
+          "F5": true,
+          "F6": true
+        }
+      }
+    },
+    "s_wins_both_seeds": false,
+    "r_percent": 0.26667818765741846,
+    "r_per_seed": {
+      "42": 0.254555539413528,
+      "43": 0.27879313552655605
+    },
+    "ci95": [
+      0.22607119200107356,
+      0.30989966349990905
+    ],
+    "task_status": {
+      "F1": true,
+      "F2": true,
+      "F3": true,
+      "F4": true,
+      "F5": true,
+      "F6": true
+    },
+    "register_candidate": true,
+    "prohibit_candidate": false,
+    "reasons": [],
+    "decision": "register A (both seeds strictly better than S, r > 0, interval lower bound > 0, F1–F6 pass)"
+  },
+  "register_candidate": true,
+  "prohibit_candidate": false,
+  "consistent_with_registry": true,
+  "registry_link": "/home/user/ssd/jialiang/offgrid-da/outputs/phase1a_2_nc_fix_overfit/20261220/f7_candidate_registry.json (phase1a_1 record; this file is the independent shadow decision and does not edit it)"
+}

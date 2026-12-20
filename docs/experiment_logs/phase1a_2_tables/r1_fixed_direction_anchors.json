@@ -1,0 +1,296 @@
+{
+  "generated": "2026-12-20T19:00:42",
+  "git": {
+    "head": "e9c89856cd3a45c2b29de948897dbe294fc05acb",
+    "dirty": true
+  },
+  "source": "/home/user/ssd/jialiang/offgrid-da/outputs/phase1a_nc_selection/20261219",
+  "forward_source": "/home/user/ssd/jialiang/offgrid-da/outputs/phase1a_1_nc_audit/20261220",
+  "definition": "r = 100 × (S − A) / S by model name (numerator S − A, reference S, unit percent; positive = A better)",
+  "named_results": {
+    "unmasked": {
+      "L": "A",
+      "H": "S",
+      "block_days": 7,
+      "n_boot": 5000,
+      "r_point": 0.27663198799005845,
+      "r_per_seed": {
+        "42": 0.2654818084861921,
+        "43": 0.2877754906376168
+      },
+      "mean_score": {
+        "A": 0.7997732718462662,
+        "S": 0.80199183781072
+      },
+      "score": {
+        "A": {
+          "42": 0.7996231401390617,
+          "43": 0.7999234035534707
+        },
+        "S": {
+          "42": 0.8017516449055246,
+          "43": 0.8022320307159155
+        }
+      },
+      "ci95": [
+        0.2329630469316224,
+        0.3229943457970248
+      ],
+      "fraction_r_le_0": 0.0,
+      "fraction_r_ge_0": 1.0,
+      "ci95_mean_of_per_seed_r": [
+        0.232959423776224,
+        0.32299218384064343
+      ],
+      "ci95_per_seed": {
+        "42": [
+          0.21989171465713814,
+          0.3144386469675033
+        ],
+        "43": [
+          0.24436578877421433,
+          0.33346227596069916
+        ]
+      },
+      "definition": "per resample: per-channel MSE = Σ resampled masked SSE / Σ resampled masked denominators (same day indices for every arm, seed and channel), frozen-weight aggregate, seeds averaged, r = 100 (H − L) / H",
+      "numerator": "S − A",
+      "reference": "S",
+      "unit": "percent",
+      "fixed_by": "model name (not by sorting)",
+      "direction": "positive = A better than S"
+    },
+    "binary_masked": {
+      "L": "A",
+      "H": "S",
+      "block_days": 7,
+      "n_boot": 5000,
+      "r_point": 0.26667818765741846,
+      "r_per_seed": {
+        "42": 0.254555539413528,
+        "43": 0.27879313552655605
+      },
+      "mean_score": {
+        "A": 0.7978329369977657,
+        "S": 0.7999662725552867
+      },
+      "score": {
+        "A": {
+          "42": 0.7976764087821309,
+          "43": 0.7979894652134004
+        },
+        "S": {
+          "42": 0.7997121202836743,
+          "43": 0.8002204248268993
+        }
+      },
+      "ci95": [
+        0.22607119200107356,
+        0.30989966349990905
+      ],
+      "fraction_r_le_0": 0.0,
+      "fraction_r_ge_0": 1.0,
+      "ci95_mean_of_per_seed_r": [
+        0.22606658396763638,
+        0.3098943208545604
+      ],
+      "ci95_per_seed": {
+        "42": [
+          0.21205996573277625,
+          0.2999135239555984
+        ],
+        "43": [
+          0.2380868645446436,
+          0.3212539825314475
+        ]
+      },
+      "definition": "per resample: per-channel MSE = Σ resampled masked SSE / Σ resampled masked denominators (same day indices for every arm, seed and channel), frozen-weight aggregate, seeds averaged, r = 100 (H − L) / H",
+      "numerator": "S − A",
+      "reference": "S",
+      "unit": "percent",
+      "fixed_by": "model name (not by sorting)",
+      "direction": "positive = A better than S"
+    },
+    "fractional_masked": {
+      "L": "A",
+      "H": "S",
+      "block_days": 7,
+      "n_boot": 5000,
+      "r_point": 0.264905102173523,
+      "r_per_seed": {
+        "42": 0.252781491545518,
+        "43": 0.27702103104693965
+      },
+      "mean_score": {
+        "A": 0.7980313949101542,
+        "S": 0.8001510358291599
+      },
+      "score": {
+        "A": {
+          "42": 0.7978754671642966,
+          "43": 0.7981873226560118
+        },
+        "S": {
+          "42": 0.799897459894252,
+          "43": 0.8004046117640679
+        }
+      },
+      "ci95": [
+        0.22437297749615276,
+        0.3080773057583371
+      ],
+      "fraction_r_le_0": 0.0,
+      "fraction_r_ge_0": 1.0,
+      "ci95_mean_of_per_seed_r": [
+        0.22436757278194613,
+        0.3080719435002219
+      ],
+      "ci95_per_seed": {
+        "42": [
+          0.21028460586253248,
+          0.2980903307992286
+        ],
+        "43": [
+          0.2363523886382966,
+          0.3194635140857132
+        ]
+      },
+      "definition": "per resample: per-channel MSE = Σ resampled masked SSE / Σ resampled masked denominators (same day indices for every arm, seed and channel), frozen-weight aggregate, seeds averaged, r = 100 (H − L) / H",
+      "numerator": "S − A",
+      "reference": "S",
+      "unit": "percent",
+      "fixed_by": "model name (not by sorting)",
+      "direction": "positive = A better than S"
+    }
+  },
+  "vs_plan_rounded_anchors": {
+    "unmasked_r_percent": {
+      "plan": 0.276632,
+      "named_unrounded": 0.27663198799005845,
+      "rounded_named": 0.276632
+    },
+    "binary_masked_r_percent": {
+      "plan": 0.266678,
+      "named_unrounded": 0.26667818765741846,
+      "rounded_named": 0.266678
+    },
+    "binary_masked_ci95_7day": {
+      "plan": [
+        0.226071,
+        0.3099
+      ],
+      "named_unrounded": [
+        0.22607119200107356,
+        0.30989966349990905
+      ],
+      "rounded_named": [
+        0.226071,
+        0.3099
+      ]
+    },
+    "fractional_masked_r_percent": {
+      "plan": 0.264905,
+      "named_unrounded": 0.264905102173523,
+      "rounded_named": 0.264905
+    }
+  },
+  "vs_phase1a_1_unrounded": {
+    "unmasked_r_percent": {
+      "named": 0.27663198799005845,
+      "phase1a_1_sorted": 0.27663198799005845,
+      "abs_diff": 0.0
+    },
+    "unmasked_ci95": {
+      "named": [
+        0.2329630469316224,
+        0.3229943457970248
+      ],
+      "phase1a_1_sorted": [
+        0.2329630469316224,
+        0.3229943457970248
+      ],
+      "abs_diff": [
+        0.0,
+        0.0
+      ]
+    },
+    "binary_masked_r_percent": {
+      "named": 0.26667818765741846,
+      "phase1a_1_sorted": 0.26667818765741846,
+      "abs_diff": 0.0
+    },
+    "binary_masked_ci95_7day": {
+      "named": [
+        0.22607119200107356,
+        0.30989966349990905
+      ],
+      "phase1a_1_sorted": [
+        0.22607119200107356,
+        0.30989966349990905
+      ],
+      "abs_diff": [
+        0.0,
+        0.0
+      ]
+    },
+    "fractional_masked_r_percent": {
+      "named": 0.264905102173523,
+      "phase1a_1_sorted": 0.264905102173523,
+      "abs_diff": 0.0
+    },
+    "fractional_masked_ci95": {
+      "named": [
+        0.22437297749615276,
+        0.3080773057583371
+      ],
+      "phase1a_1_sorted": [
+        0.22437297749615276,
+        0.3080773057583371
+      ],
+      "abs_diff": [
+        0.0,
+        0.0
+      ]
+    }
+  },
+  "max_abs_diff_vs_phase1a_1": 0.0,
+  "within_1e-8": true,
+  "S_wins_proof": {
+    "swapped_roles_on_real_records": {
+      "r_percent": -0.277399363363603,
+      "r_per_seed": {
+        "42": -0.26618849050476623,
+        "43": -0.2886060280508499
+      },
+      "shadow": {
+        "register_candidate": false,
+        "prohibit_candidate": true,
+        "reasons": [
+          "per_seed_candidate_strictly_better: {'per_seed_better': {'42': False, '43': False}, 'ties': []}",
+          "interval_lower_above_zero: {'ci95': [-0.3240409798403483, -0.23350703202854317]}",
+          "both_seeds_favour_candidate"
+        ],
+        "decision": "PROHIBIT registering A: S wins both seeds (r < 0)"
+      }
+    },
+    "synthetic_S_better_both_seeds": {
+      "r_percent": -2.498758316468769,
+      "r_per_seed": {
+        "42": -2.4496603415884333,
+        "43": -2.5479282580055367
+      },
+      "shadow": {
+        "register_candidate": false,
+        "prohibit_candidate": true,
+        "reasons": [
+          "per_seed_candidate_strictly_better: {'per_seed_better': {'42': False, '43': False}, 'ties': []}",
+          "interval_lower_above_zero: {'ci95': [-2.6228885503541806, -2.377510198844556]}",
+          "both_seeds_favour_candidate"
+        ],
+        "decision": "PROHIBIT registering A: S wins both seeds (r < 0)"
+      }
+    },
+    "r_negative_when_S_wins": true,
+    "registration_prohibited_when_S_wins": true
+  },
+  "passed": true
+}

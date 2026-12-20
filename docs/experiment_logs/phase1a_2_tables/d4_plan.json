@@ -1,0 +1,170 @@
+{
+  "generated": "2026-12-20T19:40:46",
+  "git": "e9c89856cd3a45c2b29de948897dbe294fc05acb",
+  "measured_epoch_hours": {
+    "A_s42": 0.14456663057980715,
+    "A_s43": 0.1443841042717298,
+    "S_s42": 0.030955287986331518,
+    "S_s43": 0.030876400082199662,
+    "T_s42": 0.012896495585088378,
+    "P_s42": 0.054822729969466175
+  },
+  "original_best_A": {
+    "42": 0.7996231401390617,
+    "43": 0.7999234035534707
+  },
+  "gates": {
+    "benefit": "2021 full-year score of the intervention (same selection metric) at least 0.10 % below the original A best of the same seed (s42: ≤ 0.798824)",
+    "wind_protection": "U10 and V10 group RMSE not worse than the original A best by more than 0.5 % (the A-vs-S cost is already +1.08 %; the intervention must not enlarge it)",
+    "tail_stability": "last-epoch score within 0.3 % of the run's best (A: currently +1.6–1.7 %)",
+    "report_separately": [
+      "best accuracy",
+      "tail stability",
+      "cost (GPU·h)",
+      "wind cost vs S"
+    ],
+    "control": "the original A best checkpoints (s42 0.799623 / s43 0.799923) are the strong control; a run 'wins' only on the gates above, never on last-epoch improvement alone"
+  },
+  "interventions": [
+    {
+      "id": "ES",
+      "name": "early stopping (patience 3) on the existing 30-epoch recipe",
+      "needs_training": false,
+      "evidence": "D3 replay: A s42 stops at e14 / restores e11, s43 stops at e13 / restores e10; S/T/P not stopped prematurely (patience 3 and 5)",
+      "effect": "removes the late degradation at zero cost; does NOT change the best checkpoint (same weights as the registered candidate)",
+      "gpu_hours": 0.0,
+      "recommendation": "adopt as the default rule for any future run of this recipe (and already satisfied by the registered best.pt)"
+    },
+    {
+      "id": "COS15",
+      "name": "cosine schedule compressed to 15 epochs (LR floor at epoch 15; different from the first 15 epochs of the 30-epoch schedule, where LR is still ~50 % of peak at e15)",
+      "needs_training": true,
+      "single_factor": "schedule length 30 → 15 epochs (everything else unchanged)",
+      "hypothesis": "A's validation optimum (e10–11) is reached while LR is still 72 % of peak and the remaining decay (e12–30) never recovers; a schedule that decays fully around the optimum may settle at a lower validation error, and the overfitting tail is cut by construction",
+      "design": {
+        "A_s42": {
+          "epochs": 15,
+          "steps": 65760
+        },
+        "then": "s43 only if the s42 gates pass; optionally S s42 as a control (S is not yet at its optimum at e15: S best at e23–24, so S would need its own schedule — not part of this single-factor test)"
+      },
+      "gpu_hours": {
+        "A_s42": 2.168499458697107,
+        "A_s43_if_gate_passes": 2.1657615640759467
+      },
+      "expected": "tail stability by construction; best-score gain uncertain (0 to ~0.5 %)",
+      "side_effects": "if the optimum needs more steps, the best score may be slightly worse; must be compared against the strong control at equal metric"
+    },
+    {
+      "id": "DP",
+      "name": "DropPath (stochastic depth) in the ArchesPair blocks, rate 0.1 linearly scaled with block depth, 30-epoch recipe",
+      "needs_training": true,
+      "single_factor": "+ DropPath 0.1 (everything else unchanged)",
+      "mask_rule": "one Bernoulli mask per SAMPLE shared across the 13 pressure levels, H, W and the feature dimension: drawn with shape [B, 1, 1, 1, 1] in the [B, L, H, W, d] layout BEFORE the horizontal attention folds the level axis into the batch; the unfolded (B·L) batch is never treated as independent samples (that would be a different, wrong regulariser)",
+      "hypothesis": "the attention/MLP blocks co-adapt to the 4,384-sample training set; stochastic depth is the standard transformer regulariser (Swin / Pangu use 0.2 with wd 3e-6) and was reported to reduce overfitting in deep networks (Huang et al. 2016)",
+      "design": {
+        "A_s42": {
+          "epochs": 30,
+          "drop_path": 0.1
+        },
+        "then": "s43 if gates pass"
+      },
+      "gpu_hours": {
+        "A_s42": 4.336998917394214,
+        "A_s43_if_gate_passes": 4.331523128151893
+      },
+      "expected": "reduces late degradation; best-score gain plausible but uncertain (literature: test-error gains on CIFAR/ImageNet; no NC evidence)",
+      "side_effects": "slower convergence (best may move to a later epoch); interaction with the zero-initialised head is benign (masks apply inside blocks, not the head)"
+    },
+    {
+      "id": "WD",
+      "name": "weight decay 0.01 → 0.05 (ArchesWeather paper value), 30-epoch recipe",
+      "needs_training": true,
+      "single_factor": "AdamW weight decay ×5",
+      "gpu_hours": {
+        "A_s42": 4.336998917394214
+      },
+      "evidence": "ArchesWeather (Couairon et al. 2024, §2.4 / App. A.1) trains with wd 0.05, batch 4; our cumulative decoupled decay per sample is ~11× weaker; AdamW (Loshchilov & Hutter 2019) shows the optimal wd shrinks as the number of updates grows — our 131k updates argue against a large increase",
+      "expected": "unclear; risk of under-fitting the 4.2 M model",
+      "rank": 4
+    },
+    {
+      "id": "EMA",
+      "name": "weight EMA (or checkpoint averaging) during training",
+      "needs_training": "EMA needs the training loop; the Polyak-style proxy below used existing checkpoints only",
+      "proxy_result": {
+        "A_s42_avg3": {
+          "relative_vs_single_best": -0.002981089898583922,
+          "u10_rel": -0.0032264797303392934,
+          "v10_rel": -0.0037945796396696707
+        },
+        "A_s42_avg5": {
+          "relative_vs_single_best": -0.003572248620466567,
+          "u10_rel": -0.00413118414606406,
+          "v10_rel": -0.004453862375702111
+        },
+        "A_s43_avg3": {
+          "relative_vs_single_best": -0.002547324071332735,
+          "u10_rel": -0.002600368434796274,
+          "v10_rel": -0.0033888146545957287
+        },
+        "A_s43_avg5": {
+          "relative_vs_single_best": -0.003063263213129108,
+          "u10_rel": -0.003192329723318066,
+          "v10_rel": -0.003861998262015165
+        },
+        "S_s42_avg3": {
+          "relative_vs_single_best": -0.0017762233630543856,
+          "u10_rel": -0.001302723857756316,
+          "v10_rel": -0.0018903176312984327
+        },
+        "S_s42_avg5": {
+          "relative_vs_single_best": -0.002388812076471458,
+          "u10_rel": -0.0019316472158801279,
+          "v10_rel": -0.00270715619298878
+        },
+        "S_s43_avg3": {
+          "relative_vs_single_best": -0.0017712988270887076,
+          "u10_rel": -0.0012407549436596055,
+          "v10_rel": -0.001451562823730379
+        },
+        "S_s43_avg5": {
+          "relative_vs_single_best": -0.002425831882743812,
+          "u10_rel": -0.001874929324345298,
+          "v10_rel": -0.001866562029967378
+        }
+      },
+      "evidence": "Morales-Brotons et al. 2024 (TMLR): EMA gives consistent gains but 'peaks then deteriorates' as the LR decays; LayerNorm-only models avoid the BN caveat",
+      "gpu_hours": 0.0,
+      "rank": 2
+    }
+  ],
+  "recommendation": {
+    "needs_extra_training": true,
+    "first_screen": "COS15 on A s42 (2.2 GPU·h) — the cheapest single-factor test with a mechanistic rationale (LR still 72 % of peak at A's optimum)",
+    "second": "DropPath 0.1 on A s42 (4.4 GPU·h) only if COS15 fails the gates or as the complementary regulariser",
+    "budget_s42_screen_both": 6.505498376091321,
+    "budget_with_s43_confirmation": 13.002783068319161,
+    "not_recommended_now": "weight decay ×5 (uncertain, ArchesWeather's wd pairs with batch 4 and 300k steps); more epochs (A already overfits)",
+    "stop_rule": "if neither COS15 nor DP passes the benefit gate on s42, keep the registered A best.pt + early stopping and move to Phase 1B"
+  },
+  "literature_refs": {
+    "n_verified": 10,
+    "ids": [
+      "2405.14527",
+      "2008.08626",
+      "2002.00469",
+      "1603.09382",
+      "1711.05101",
+      "2211.02556",
+      "2411.18704",
+      "2103.07579",
+      "2311.07222",
+      "10.5194/gmd-12-2797-2019",
+      "2304.08337",
+      "10.5194/npg-28-23-2021",
+      null
+    ],
+    "file": "/home/user/ssd/jialiang/offgrid-da/outputs/phase1a_2_nc_fix_overfit/20261220/d1_literature/d1_papers.json"
+  }
+}

@@ -1,0 +1,100 @@
+{
+  "generated": "2026-12-20T19:03:01",
+  "git": {
+    "head": "e9c89856cd3a45c2b29de948897dbe294fc05acb",
+    "dirty": true
+  },
+  "prior": "/home/user/ssd/jialiang/offgrid-da/outputs/phase1a_1_nc_audit/20261220",
+  "per_cycle_sha256": "f78881a4415e092a6a19ca68449050157d98d088c8153f1a25ba7124eda9a781",
+  "format_of_prior_file": 1,
+  "header_reconstructed": true,
+  "stripped_keys": [
+    "generated",
+    "git",
+    "run_meta",
+    "per_cycle_file"
+  ],
+  "normal_run_meta": {
+    "recovered": false,
+    "device_of_pass": null,
+    "timing": {
+      "source": "/home/user/ssd/jialiang/offgrid-da/outputs/phase1a_1_nc_audit/20261220/logs/f5f6_forward.log",
+      "available": true,
+      "first_progress": {
+        "time": "2026-12-20T14:55:59",
+        "done": 200,
+        "total": 1460,
+        "rate": 10.7
+      },
+      "last_progress": {
+        "time": "2026-12-20T14:57:49",
+        "done": 1400,
+        "total": 1460,
+        "rate": 10.8
+      },
+      "cycles_per_s": 10.828571428571427,
+      "n_progress_lines": 7
+    }
+  },
+  "recovered_run_meta": {
+    "recovered": true,
+    "device_of_pass": null,
+    "device_of_pass_source": "not recorded in the v1 per-cycle file or its log (null)",
+    "recovery_device": {
+      "kind": "cpu",
+      "hostname": "user-Rack-Server"
+    },
+    "timing": {
+      "source": "/home/user/ssd/jialiang/offgrid-da/outputs/phase1a_1_nc_audit/20261220/logs/f5f6_forward.log",
+      "available": true,
+      "first_progress": {
+        "time": "2026-12-20T14:55:59",
+        "done": 200,
+        "total": 1460,
+        "rate": 10.7
+      },
+      "last_progress": {
+        "time": "2026-12-20T14:57:49",
+        "done": 1400,
+        "total": 1460,
+        "rate": 10.8
+      },
+      "cycles_per_s": 10.828571428571427,
+      "n_progress_lines": 7
+    }
+  },
+  "identical_after_stripping": true,
+  "n_differences": 0,
+  "differences": [],
+  "validation_ok": true,
+  "strata_den_check": 0.0,
+  "no_forward_pass_rerun": true,
+  "recovery": {
+    "recovered": true,
+    "device_of_pass": null,
+    "device_of_pass_source": "not recorded in the v1 per-cycle file or its log (null)",
+    "recovery_device": {
+      "kind": "cpu",
+      "hostname": "user-Rack-Server"
+    },
+    "timing": {
+      "source": "/home/user/ssd/jialiang/offgrid-da/outputs/phase1a_1_nc_audit/20261220/logs/f5f6_forward.log",
+      "available": true,
+      "first_progress": {
+        "time": "2026-12-20T14:55:59",
+        "done": 200,
+        "total": 1460,
+        "rate": 10.7
+      },
+      "last_progress": {
+        "time": "2026-12-20T14:57:49",
+        "done": 1400,
+        "total": 1460,
+        "rate": 10.8
+      },
+      "cycles_per_s": 10.828571428571427,
+      "n_progress_lines": 7
+    }
+  },
+  "passed": true
+}

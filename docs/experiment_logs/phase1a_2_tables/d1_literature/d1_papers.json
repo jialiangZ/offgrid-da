@@ -1,0 +1,571 @@
+[
+  {
+    "id": "archesweather_2024",
+    "arxiv_id": "2405.14527",
+    "doi": "10.48550/arXiv.2405.14527",
+    "url": "https://arxiv.org/abs/2405.14527 (abstract page, fetched); https://arxiv.org/html/2405.14527v2 (HTML full text, fetched)",
+    "title": "ArchesWeather: An efficient AI weather forecasting model at 1.5º resolution",
+    "authors": ["Guillaume Couairon", "Christian Lessig", "Anastase Alexandre Charantonis", "Claire Monteleoni"],
+    "year": 2024,
+    "venue": "Machine Learning for Earth System Modeling Workshop at ICML 2024 (arXiv 'Comments' field); arXiv v2, 3 Jul 2024",
+    "task": "Deterministic 24 h forecasting at 1.5º: the network predicts the normalised increment X_{t+24h} − X_t of ERA5 fields (6 upper-air variables × 13 pressure levels + 4 surface variables, 6-hourly), trained from scratch; autoregressive multi-step fine-tuning afterwards. Not an analysis-correction task.",
+    "training_scale": "ERA5 1979–2018 (40 years, 6-hourly), validate 2019, test 2020 (Section 2.1). 300k main steps + 20k multi-step fine-tuning steps (Section 2.4 says '320k steps'; Appendix A.1 says '300k steps'); batch size 4 (Appendix A.1); M model ≈ 2.5 days on 2 A100 GPUs (Section 2.4). Table 1 'Cost' column (V100-days): M 11, L 22, M×4 44, L×2 44; Section 3.1 says ≈10 V100-days for M; Table 3 lists 9/18/36/36 (inconsistent with Table 1). Parameter counts: S 49 M (16 layers), M 89 M (32 layers), L 164 M (64 layers) (Section 2.4).",
+    "method_summary": "3D Swin U-Net transformer with Earth-specific positional bias, 'largely inspired by the Pangu-Weather architecture' (Section 2.2); two-resolution U-Net; replaces Pangu's 3D (2,6,12) attention windows by horizontal (1,6,12) windows plus a column-wise Cross-Level Attention (CLA) module (Section 2.3); predicts X_{t+δt} − X_t following GraphCast (Appendix A.1); bilinear-upsampling + convolution head instead of a strided deconvolution (Section 2.2, Appendix A.4); adaptive LayerNorm conditioning on forecast hour and month (Section 2.2); per-variable/per-level normalisation, loss weights proportional to air density, surface reweighting T2m ×1 and wind/MSLP ×0.1 (Appendix A.1); seed ensembles averaged at inference (M×4, L×2; Section 2.4).",
+    "regularization_details": {
+      "optimizer": "AdamW — but cited to Kingma & Ba (2014), i.e. Adam, not Loshchilov & Hutter (Appendix A.1)",
+      "learning_rate": "3e-4 (Appendix A.1)",
+      "lr_schedule": "linear warmup for the first 5000 steps, then cosine decay for the remaining steps (Appendix A.1); minimum LR not stated",
+      "betas": "β1 = 0.9, β2 = 0.98 (Appendix A.1)",
+      "weight_decay": "0.05, decoupled (AdamW) (Appendix A.1)",
+      "batch_size": "4 (Appendix A.1; value read from the HTML <math> alttext — the markdown rendering of the same page shows '44', a digit-duplication artefact)",
+      "steps": "300k main training (Appendix A.1) + 20k multi-step fine-tuning (Appendix B.2) = 320k (Section 2.4)",
+      "fine_tuning": "steps 250k–300k on 2007–2018 ERA5 only (Section 2.4); then 20k steps of multi-step fine-tuning with rollout length K = 2 (8k steps), K = 3 (8k), K = 4 (4k) (Appendix B.2)",
+      "dropout": "NOT reported (0 occurrences of 'dropout' in HTML v2)",
+      "droppath_stochastic_depth": "NOT reported (0 occurrences of 'droppath' or 'stochastic depth')",
+      "gradient_clipping": "NOT reported (no occurrence of 'clip' in a training context)",
+      "weight_ema": "NOT reported (0 occurrences)",
+      "early_stopping": "NOT reported — fixed step budget",
+      "data_augmentation": "NOT reported (0 occurrences of 'augment')",
+      "overfitting_discussion": "NOT reported (0 occurrences of 'overfit'). Figure 4 shows larger per-year training RMSE in the early (pre-2000) years, attributed to ERA5 distribution shift, not to overfitting.",
+      "validation_use": "2019 validation year defined (Section 2.1) but no validation-curve or epoch-selection procedure is described"
+    },
+    "ablations": [
+      "Table 2 (Section 3.2), Z500 / T2m RMSE at 24 h: ArchesWeather-S 49.3 / 0.566 vs Pangu-S retrained at 1.5º 66.7 / 0.84; S w/o fine-tuning 50.6 / 0.567; S w/o CLA 55.1 / 0.594. ArchesWeather-M 48.0 / 0.551 vs Pangu-M 58.7 / 0.78; M w/o FT 48.7 / 0.552; M w/o CLA 51.8 / 0.572.",
+      "Embedding dimension reduced by about 5% when using CLA so that parameter counts match across variants (Section 3.2).",
+      "Most of the gain over Pangu-Weather is attributed to GraphCast-style methodology (predicting increments, adding the vertical wind component, day/month conditioning) and the convolutional head; CLA adds a further gain, 'reducing by half the RMSE difference with the IFS HRES' (Section 3.2).",
+      "Recent-data fine-tuning (steps 250k–300k) gives a small additional benefit (rows C vs B, Table 2).",
+      "No ablation of the hierarchical U-Net itself, of regularisers, or of any model smaller than S (49 M); the L variant w/o CLA was not trained 'due to computational constraints' (Appendix B.1). Table 4 (Appendix B.1) gives all key variables for the same variants."
+    ],
+    "key_section_refs": [
+      "Section 2.1 (data, variables, splits, 6-hourly sampling)",
+      "Section 2.2 (architecture, delta target, conv head, adaptive LayerNorm)",
+      "Section 2.3 (Cross-Level Attention; window (1,6,12))",
+      "Section 2.4 (training details: S/M/L sizes, 320k steps, 2.5 days on 2 A100, recent-data fine-tuning, ensembles)",
+      "Section 3.1 (Table 1: main results and cost in V100-days)",
+      "Section 3.2 (Table 2: ablation)",
+      "Appendix A.1 (optimizer, LR schedule, weight decay, batch size, loss weighting)",
+      "Appendix A.2 (comparison with state of the art)",
+      "Appendix A.3 (RRH metric)",
+      "Appendix A.4 (convolutional head)",
+      "Appendix B.1 (Tables 3–4)",
+      "Appendix B.2 (multi-step fine-tuning schedule)"
+    ],
+    "short_quotes": [
+      {"quote": "We train all models for 320k steps; training the M model takes around 2.5 days on 2 A100 GPUs.", "section": "Section 2.4"},
+      {"quote": "We train our models for 300k steps with the AdamW optimizer (Kingma & Ba, 2014).", "section": "Appendix A.1"},
+      {"quote": "a learning rate of 3e-4, beta parameters (β1=0.9, β2=0.98) and a weight decay of 0.05", "section": "Appendix A.1"},
+      {"quote": "The learning rate is increased linearly for the first 5000 steps, then decayed with a cosine schedule for the remaining steps.", "section": "Appendix A.1"},
+      {"quote": "we train on the ERA5 data from 1979 to 2018, validate on the year 2019", "section": "Section 2.1"},
+      {"quote": "ArchesWeather-S, 16 transformer layers (49M parameters); ArchesWeather-M, 32 layers (89M parameters); ArchesWeather-L, 64 layers (164M parameters)", "section": "Section 2.4"},
+      {"quote": "Adding on top our proposed Cross-Level Attention scheme significantly improves scores (Rows C versus D), reducing by half the RMSE difference with the IFS HRES.", "section": "Section 3.2"},
+      {"quote": "finetuning the model on recent data only for the last 50k steps brings some small additional benefit (rows C versus B)", "section": "Section 3.2"},
+      {"quote": "Due to computational constraints, we do not train versions w/o CLA for the large (L) model", "section": "Appendix B.1"},
+      {"quote": "we use recent ERA5 data (2007-2018) for fine-tuning our models from steps 250k to 300k", "section": "Section 2.4"},
+      {"quote": "we fine-tune our models for 20k steps on auto-regressive rollouts of length 2 to 4", "section": "Section 2.4"}
+    ],
+    "transferability_to_our_case": "low — the recipe (batch 4, 300k steps, 40 years, 49–164 M params, wd 0.05, no regularisers, no overfitting reported) was tuned for a forecasting model that does not overfit at that scale; our task is analysis-field correction on 3 years (4,384 samples), 4.2 M params, batch 1, so none of its hyper-parameters or ablations speak to late-epoch degradation.",
+    "expected_effect": "unclear",
+    "cost": "n/a (reference architecture, not an intervention)",
+    "side_effects": "n/a",
+    "verified": true,
+    "unverified_items": [
+      "Whether dropout/DropPath/EMA/gradient clipping were used in the released code (github.com/gcouairon/ArchesWeather) but not described in the paper — only the paper text was verified.",
+      "Per-module parameter breakdown of S/M/L (not reported).",
+      "Table 1 vs Table 3 cost columns disagree (11/22/44/44 vs 9/18/36/36 V100-days)."
+    ]
+  },
+  {
+    "id": "weatherbench_resnet_rasp_thuerey_2020",
+    "arxiv_id": "2008.08626",
+    "doi": "10.1029/2020MS002405 (JAMS/JAMES related DOI shown on arXiv); arXiv DOI 10.48550/arXiv.2008.08626",
+    "url": "https://arxiv.org/abs/2008.08626 (fetched); https://arxiv.org/html/2008.08626v2 (fetched)",
+    "title": "Data-driven medium-range weather prediction with a Resnet pretrained on climate simulations: A new model for WeatherBench",
+    "authors": ["Stephan Rasp", "Nils Thuerey"],
+    "year": 2020,
+    "venue": "Journal of Advances in Modeling Earth Systems (JAMES; arXiv v2, 18 Nov 2020)",
+    "note_on_id": "This is the 'WeatherBench ResNet' paper the task pointed at. It is NOT the WeatherBench benchmark paper, which is arXiv 2002.00469 (separate record).",
+    "task": "Direct (6 h, 1 d, 3 d, 5 d) and continuous (random lead time 6–120 h) forecasts of Z500, T850, T2M (one network) and 6-hourly precipitation (separate network) on 5.625º WeatherBench data; lat-weighted MSE.",
+    "training_scale": "ERA5 1979–2015 train (37 years), 2016 validation (Section 2.2); optional pretraining on 150 years of CMIP6 MPI-ESM-HR (Section 2.1–2.2); batch size 32; 'Training a single model takes around one day on a GTX 2080 GPU' (Section 2.2).",
+    "method_summary": "Fully convolutional ResNet with 19 residual blocks (2D conv 3, 128 channels, LeakyReLU α=0.3, BatchNorm, Dropout), periodic in longitude; 114 input channels (5 upper-air variables × 7 levels + T2m, precipitation, TOA incoming radiation at t, t−6 h, t−12 h + land-sea mask, orography, latitude); log-transformed precipitation; pretraining on climate-model output 'to avoid overfitting and improve forecast skill' (Abstract).",
+    "regularization_details": {
+      "architecture_regularizers": "Dropout 0.1 after every convolution block; BatchNorm; weight decay 1×10⁻⁵ for all layers (Section 2.2)",
+      "optimizer": "Adam, batch size 32, initial LR 5×10⁻⁵ for ERA-only and CMIP-only runs; 5×10⁻⁷ for fine-tuning the CMIP-pretrained network on ERA (Section 2.2)",
+      "lr_schedule": "plateau schedule: 'decreased twice by a factor of 5 when the validation loss has not decreased for two epochs' (Section 2.2)",
+      "early_stopping": "Early stopping on validation loss with patience 5 epochs (Section 2.2)",
+      "dropout_for_best_model": "'for the pretrained model, no dropout was used as this led to better validation scores' (Section 2.2)",
+      "pretraining": "150 years CMIP6 MPI-ESM-HR pretraining; the pretrained model beats ERA-only and CMIP-only on Z500/T850/T2M, not on precipitation (Table 1, Section 3)",
+      "data_augmentation": "none for fields; the continuous multi-lead-time model is hypothesised to act 'as data-augmentation' (Section 3)",
+      "droppath": "not used / not reported",
+      "weight_ema": "not reported",
+      "gradient_clipping": "not reported",
+      "overfitting_evidence": "Figure 2a: generalisation error (testing minus training RMSE of Z500) grows with lead time and is larger for bigger networks; Section 4: 'overfitting increases' with network size; Section 5: 'unphysical' saliency relations are 'also a sign of overfitting'; Section 6: 'the increased overfitting for larger networks'"
+    },
+    "ablations": [
+      "ERA-only vs CMIP-only vs pretrained, direct and continuous (Table 1, Section 3; ACC in Appendix Table 2).",
+      "Network width 128 → 64 → 32 → 16 channels (≈4× fewer parameters per step): 'The testing skill increases with increasing network size but the trend flattens off and overfitting increases'; 'the regularization parameters (weight decay and dropout) are the same across all network sizes' (Section 4, Figure 2c). Changing the number of layers gave 'qualitatively similar results'.",
+      "Resolution 5.625º vs 11.25º vs 22.5º (Section 4, Figure 2b).",
+      "Direct vs continuous: continuous models without pretraining have lower generalisation error (Section 3).",
+      "Pretrained model with vs without dropout (dropout dropped for the best model, Section 2.2)."
+    ],
+    "key_section_refs": [
+      "Section 2.1 (data, evaluation, baselines)",
+      "Section 2.2 (architecture, inputs, optimizer, LR plateau, early stopping, dropout/weight decay, pretraining)",
+      "Section 3 (Table 1; Figure 2a generalisation error; overfitting vs lead time)",
+      "Section 4 (Figure 2b,c: resolution and network-size sensitivity; overfitting vs size)",
+      "Section 5 (interpretability; unphysical relations as overfitting)",
+      "Section 6 (discussion: overfitting for larger networks; pretraining to combat it)",
+      "Appendix A (Table 2 ACC)"
+    ],
+    "short_quotes": [
+      {"quote": "Weight decay of 1×10−5 is used for all layers. Dropout is set to 0.1.", "section": "Section 2.2"},
+      {"quote": "Early stopping on the validation loss was used to terminate training with a patience of 5 epochs.", "section": "Section 2.2"},
+      {"quote": "The learning rate was decreased twice by a factor of 5 when the validation loss has not decreased for two epochs.", "section": "Section 2.2"},
+      {"quote": "for the pretrained model, no dropout was used as this led to better validation scores", "section": "Section 2.2"},
+      {"quote": "The testing skill increases with increasing network size but the trend flattens off and overfitting increases.", "section": "Section 4"},
+      {"quote": "Note that the regularization parameters (weight decay and dropout) are the same across all network sizes.", "section": "Section 4"},
+      {"quote": "The training period for ERA was from 1979 to 2015, validation was done with a single year (2016).", "section": "Section 2.2"},
+      {"quote": "overfitting, as measured by the difference between training and testing scores, tends to be worse for longer lead times", "section": "Section 3"},
+      {"quote": "Pretraining with climate model data helps to prevent overfitting and leads to better testing scores.", "section": "Section 3"}
+    ],
+    "transferability_to_our_case": "medium — same ERA5/WeatherBench-style data and an explicitly overfitting-limited regime, but 37 training years, Adam-with-L2, and a forecasting target; the transferable lesson is procedural (validation-based early stopping with patience, plateau LR reduction, regularisers held fixed while varying capacity) rather than numeric.",
+    "expected_effect": "reduces late-epoch degradation only",
+    "cost": "zero extra training (uses per-epoch validation scores already computed)",
+    "side_effects": "Selection must use the validation split, never the test year; with 3 training years the validation set is small and temporally autocorrelated, so the selected epoch can be noisy.",
+    "verified": true,
+    "unverified_items": [
+      "Total parameter count of the 128-channel ResNet (not stated)."
+    ]
+  },
+  {
+    "id": "weatherbench_benchmark_2020",
+    "arxiv_id": "2002.00469",
+    "doi": "10.1029/2019MS002203 (JAMES, as listed in Pangu-Weather's reference list; Crossref unreachable, not independently confirmed); arXiv v3",
+    "url": "https://arxiv.org/html/2002.00469v3 (fetched)",
+    "title": "WeatherBench: A benchmark dataset for data-driven weather forecasting",
+    "authors": ["Stephan Rasp", "Peter D. Dueben", "Sebastian Scher", "Jonathan A. Weyn", "Soukayna Mouatadid", "Nils Thuerey"],
+    "year": 2020,
+    "venue": "Journal of Advances in Modeling Earth Systems (arXiv v3, 11 Jun 2020)",
+    "task": "Benchmark: predict Z500, T850, T2M and 6-hourly precipitation at 3 and 5 days (direct or iterative) from ERA5 regridded to 5.625º, 2.8125º, 1.40525º.",
+    "training_scale": "ERA5 1979–2018 (40 years, hourly); last training target 31 Dec 2016, validation year 2016, test years 2017–2018 (Sections 2–3).",
+    "method_summary": "Dataset, metrics (lat-weighted RMSE, ACC) and baselines: persistence, climatology, operational and coarser-resolution IFS, linear regression, and a 5-layer CNN.",
+    "regularization_details": {
+      "cnn_baseline": "5 layers, 64 hidden channels, kernel 5, ELU, periodic convolutions in longitude; Adam, MSE; 313,858 parameters (Section 4.5); no dropout, weight decay, early stopping or schedule reported",
+      "resnet_baseline": "NOT in this paper — the ResNet baseline is Rasp & Thuerey 2020 (arXiv 2008.08626)",
+      "overfitting_discussion": "Section 5.1: 40 years of hourly data ≈ 350,000 samples but strongly correlated in time; ≈15,000 effective samples if a new weather situation occurs daily; transfer learning from climate-model simulations suggested; classical augmentation (rotation, flipping) 'questionable for physical fields'",
+      "validation_protocol": "Section 3: keep 2017–2018 as final test; pick a contiguous chunk from 1979–2016 (they used 2016) for validation because fields are highly correlated in time"
+    },
+    "ablations": [],
+    "key_section_refs": [
+      "Section 2 (dataset)",
+      "Section 3 (evaluation; validation/test note)",
+      "Section 4.5 (simple CNN baseline)",
+      "Section 5.1 (weather-specific challenges; limited training data)",
+      "Section 5.3 (climate simulations for pretraining)"
+    ],
+    "short_quotes": [
+      {"quote": "Here we train a CNN with 5 layers. Each hidden layer has 64 channels with a convolutional kernel of size 5 and ELU activations", "section": "Section 4.5"},
+      {"quote": "The total number of trainable parameters is 313,858.", "section": "Section 4.5"},
+      {"quote": "40 years of hourly data amounts to around 350,000 samples.", "section": "Section 5.1"},
+      {"quote": "If one assumes that a new weather situation occurs every day, then the number of samples is reduced to around 15,000.", "section": "Section 5.1"},
+      {"quote": "Without empirical evidence it is hard to estimate whether this number is sufficient to train complex networks without overfitting.", "section": "Section 5.1"},
+      {"quote": "many of the traditional data augmentation techniques are questionable for physical fields", "section": "Section 5.1"}
+    ],
+    "transferability_to_our_case": "medium — supplies the effective-sample-size argument (≈1 independent situation per day) that frames our 3-year set as ≈1,000 effective samples; the baseline itself is not a regularisation study.",
+    "expected_effect": "unclear",
+    "cost": "n/a",
+    "side_effects": "n/a",
+    "verified": true,
+    "unverified_items": [
+      "JAMES DOI taken from Pangu-Weather's reference list; not independently confirmed (Crossref unreachable)."
+    ]
+  },
+  {
+    "id": "stochastic_depth_2016",
+    "arxiv_id": "1603.09382",
+    "doi": "10.48550/arXiv.1603.09382; ECCV 2016",
+    "url": "https://arxiv.org/abs/1603.09382 (fetched); https://arxiv.org/html/1603.09382v3 (fetched)",
+    "title": "Deep Networks with Stochastic Depth",
+    "authors": ["Gao Huang", "Yu Sun", "Zhuang Liu", "Daniel Sedra", "Kilian Q. Weinberger"],
+    "year": 2016,
+    "venue": "ECCV 2016 (arXiv v3, 28 Jul 2016)",
+    "task": "Image classification (CIFAR-10/100, SVHN, ImageNet) with very deep ResNets (110–1202 layers).",
+    "training_scale": "CIFAR-10: 45,000 train / 5,000 validation images, 110-layer ResNet (L = 54 residual blocks), SGD 500 epochs, batch 128 (Section 4); 1202-layer experiment 300 epochs; SVHN 152-layer, 50 epochs; ImageNet 152-layer, 90–120 epochs on 4 GPUs.",
+    "method_summary": "During training each residual block is dropped with probability 1 − p_ℓ and bypassed by the identity: H_ℓ = ReLU(b_ℓ f_ℓ(H_{ℓ−1}) + id(H_{ℓ−1})) (Eq. 2); the survival probability decays linearly with depth, p_ℓ = 1 − (ℓ/L)(1 − p_L) with p_0 = 1 and p_L = 0.5 (Eq. 4, Fig. 2); at test time the full network is used with each block's output rescaled by p_ℓ (Eq. 5). Expected training depth ≈ 3L/4 (≈25% training-time saving, Table 2).",
+    "regularization_details": {
+      "mechanism": "DropPath / stochastic depth with linear depth decay, p_L = 0.5 in all main experiments (Section 3, Section 4 'Implementation details')",
+      "training": "SGD with Nesterov momentum 0.9, weight decay 1e-4, LR 0.1 divided by 10 at epochs 250 and 375; 500 epochs (Section 4)",
+      "data_augmentation": "CIFAR: horizontal flip + 4-pixel translation; also tested without augmentation",
+      "dropout": "Section 2: 'Dropout gives practically no improvement when used on 110-layer ResNets with Batch Normalization'",
+      "early_stopping": "'In all experiments we report the test error from the epoch with the lowest validation error' (Section 4, Implementation details) — best-validation-epoch selection; Fig. 3 circles the selected point",
+      "weight_ema": "not reported",
+      "gradient_clipping": "not reported"
+    },
+    "ablations": [
+      "Table 1: CIFAR-10+ 6.41% → 5.25%; CIFAR-100+ 27.76% → 24.98%; SVHN 1.80% → 1.75%; ImageNet 152-layer 21.78% (120-epoch baseline) vs 21.98% (stochastic depth, 120 epochs) — no gain; at 90 epochs 23.06% vs 23.38%.",
+      "Without augmentation: CIFAR-10 13.63% → 11.66%, CIFAR-100 44.74% → 37.8% (Section 4).",
+      "1202-layer ResNet: 6.67% → 4.91% 'without sign of overfitting' (Section 4, Fig. 4 right).",
+      "Linear vs uniform survival probability: linear decay consistently better; robust for p_L ∈ [0.4, 0.8]; p_L = 0.2 gives a 40% training-time saving at similar accuracy (Section 5, Fig. 8).",
+      "Depth dependence: 'A deep enough model is necessary for stochastic depth to significantly outperform the baseline ... although shorter networks can still benefit from less aggressive skipping' (Section 5).",
+      "Fig. 3 / Section 5: with constant depth the test error 'approximately plateaus after the first drop of learning rate', with stochastic depth it 'still improves ... even after the learning rate drops for the second time'."
+    ],
+    "key_section_refs": [
+      "Section 1 (acts as a regulariser even with BatchNorm)",
+      "Section 2 (dropout ineffective on 110-layer ResNets with BN)",
+      "Section 3: Eq. (2) update rule, Eq. (3) identity case, Eq. (4) linear decay, Eq. (5) test-time scaling, Fig. 1–2",
+      "Section 4: Table 1, Table 2 (training time), Fig. 3 (test error vs epoch), Fig. 4 (SVHN, 1202-layer)",
+      "Section 5: Fig. 7 (first-layer gradient magnitude), Fig. 8 (p_L sensitivity, depth heatmap)"
+    ],
+    "short_quotes": [
+      {"quote": "We propose a simple linear decay rule from p0 = 1 for the input, to pL for the last ResBlock", "section": "Section 3"},
+      {"quote": "ResNets with constant depth result in a competitive 6.41% error on the test set.", "section": "Section 4"},
+      {"quote": "ResNets trained with stochastic depth yield a further relative improvement of 18% and result in 5.25% test error.", "section": "Section 4"},
+      {"quote": "it starts to overfit at the beginning of the second phase with learning rate 0.01, and continues to overfit until the end of training", "section": "Section 4 (SVHN baseline)"},
+      {"quote": "to a 4.91% test error without sign of overfitting", "section": "Section 4 (1202-layer)"},
+      {"quote": "training with stochastic depth acts as a regularizer, even in the presence of Batch Normalization", "section": "Section 1"},
+      {"quote": "A deep enough model is necessary for stochastic depth to significantly outperform the baseline", "section": "Section 5"},
+      {"quote": "We observe that ResNets with stochastic depth yield lower test error but also slightly higher fluctuations", "section": "Section 4"},
+      {"quote": "In all experiments we report the test error from the epoch with the lowest validation error.", "section": "Section 4 (Implementation details)"}
+    ],
+    "transferability_to_our_case": "low-to-medium — the mechanism applies to any residual block (our model has 9 residual transformer blocks), but the evidence is for 54+ block ResNets with BatchNorm; the paper itself says short networks benefit less and the 152-layer ImageNet case showed no gain.",
+    "expected_effect": "may improve best validation error",
+    "cost": "negligible: one Bernoulli mask per block per step; ≈25% less training compute at p_L = 0.5 (Table 2)",
+    "side_effects": "Slower early fitting and 'slightly higher fluctuations' of validation error; test-time rescaling by p_ℓ required; with 9 blocks the linear decay only reaches p_L at the last block, so the mean drop rate is far below p_L; interacts with weight decay (ResNet-RS Section 5.2).",
+    "verified": true,
+    "unverified_items": [
+      "The paper says layers are dropped 'for each mini-batch' (Section 1) with a per-block Bernoulli in Eq. (2); per-sample DropPath as in later implementations (e.g. timm) is not covered by the paper."
+    ]
+  },
+  {
+    "id": "adamw_2019",
+    "arxiv_id": "1711.05101",
+    "doi": "10.48550/arXiv.1711.05101; ICLR 2019",
+    "url": "https://arxiv.org/abs/1711.05101 (fetched); https://arxiv.org/html/1711.05101v3 (fetched)",
+    "title": "Decoupled Weight Decay Regularization",
+    "authors": ["Ilya Loshchilov", "Frank Hutter"],
+    "year": 2019,
+    "venue": "ICLR 2019 (arXiv v3, 4 Jan 2019)",
+    "task": "Image classification (CIFAR-10, ImageNet32x32) with 26 2x64d / 26 2x96d shake-shake ResNets (11.6 M / 25.6 M parameters).",
+    "training_scale": "CIFAR-10 (50k images) and ImageNet32x32 (1.2 M images); 100-epoch hyper-parameter grids and 1800-epoch runs; batch 128.",
+    "method_summary": "Proves L2 regularisation ≠ weight decay for adaptive optimisers (Proposition 2) and proposes AdamW (Algorithm 2, line 12): θ_t = θ_{t−1} − η_t(α m̂_t/(√v̂_t+ε) + λθ_{t−1}), i.e. the decay is applied outside the adaptive scaling; shows λ and α become largely separable (Section 4.2, Figure 2); AdamW gives 15% relative test-error improvement over Adam-with-L2 at LR 0.001 (Section 4.4); cosine annealing beats fixed and step-drop schedules (Section 4.1); AdamWR adds cosine warm restarts (Section 4.4, Appendix B.2); normalised weight decay λ = λ_norm √(b/(BT)) makes the optimum transferable across budgets (Appendix B.1, Appendix D).",
+    "regularization_details": {
+      "weight_decay": "decoupled λ, swept over grids; 'the larger the runtime/number of batch passes to be performed, the smaller the optimal weight decay' (Section 1)",
+      "schedules_studied": "fixed LR, step-drop (drops at epochs 30, 60, 80 of 100), cosine annealing (Section 4.1, Figure 1); cosine with warm restarts, T_mult = 2 (Section 4.4, Appendix B.2, Eqs. 14–15)",
+      "dropout": "not studied",
+      "early_stopping": "not used (final-epoch reporting)",
+      "weight_ema": "not studied",
+      "data_augmentation": "standard CIFAR augmentation, held fixed",
+      "generalisation_claim": "'AdamW did not only yield better training loss but also yielded better generalization performance for similar training loss values' (Section 4.3)"
+    },
+    "ablations": [
+      "Adam vs AdamW under each schedule (Figure 1).",
+      "Hyper-parameter grids α × λ for SGD / SGDW / Adam / AdamW (Figure 2).",
+      "1800-epoch runs: AdamW yields lower training loss and test error than Adam-with-L2 at LR 0.001 (Figure 3).",
+      "Normalised weight decay keeps the optimum stable across budgets and datasets (SuppFigure 3, Appendix D)."
+    ],
+    "key_section_refs": [
+      "Section 1 (five observations, incl. budget-dependent optimal weight decay)",
+      "Section 2 (Propositions 1–3; Algorithms 1–2)",
+      "Section 4.1 (Figure 1: schedules)",
+      "Section 4.2 (Figure 2: decoupling λ and α)",
+      "Section 4.3 (Figure 3: generalisation at 1800 epochs)",
+      "Section 4.4 (Figure 4: AdamWR warm restarts)",
+      "Section 5 (conclusion; results 'must be verified on a wider range of tasks')",
+      "Appendix B.1 (normalised weight decay)",
+      "Appendix B.2 (cosine annealing with warm restarts, Eqs. 14–15)",
+      "Appendix D (longer runs)"
+    ],
+    "short_quotes": [
+      {"quote": "we propose a simple modification to recover the original formulation of weight decay regularization by decoupling the weight decay from the optimization steps", "section": "Abstract"},
+      {"quote": "achieving 15% relative improvement in test error", "section": "Section 1"},
+      {"quote": "the larger the runtime/number of batch passes to be performed, the smaller the optimal weight decay", "section": "Section 1"},
+      {"quote": "cosine annealing clearly outperforms the other learning rate schedules", "section": "Section 4.1"},
+      {"quote": "AdamW did not only yield better training loss but also yielded better generalization performance for similar training loss values", "section": "Section 4.3"},
+      {"quote": "AdamWR greatly sped up AdamW on CIFAR-10 and ImageNet32x32, up to a factor of 10", "section": "Section 4.4"}
+    ],
+    "transferability_to_our_case": "medium — we already use decoupled AdamW with cosine decay, so the qualitative conclusions apply (cosine > step/fixed; the right decay magnitude depends on the number of updates); the 15% gain is versus Adam-with-L2, not versus a different weight-decay magnitude, and the task is classification.",
+    "expected_effect": "may improve best validation error",
+    "cost": "zero for the schedule choice already made; a weight-decay sweep costs one training run per value",
+    "side_effects": "Too-large λ under-fits within a short 30-epoch budget; ResNet-RS (Section 5.2) advises lowering λ when other regularisers are added.",
+    "verified": true,
+    "unverified_items": [
+      "No regression / dense-prediction result in the paper (the authors themselves flag this in Section 5)."
+    ]
+  },
+  {
+    "id": "pangu_weather_2022",
+    "arxiv_id": "2211.02556",
+    "doi": "arXiv v1 only (3 Nov 2022); Nature 623, 526–531 (2023) not fetched",
+    "url": "https://arxiv.org/html/2211.02556v1 (fetched)",
+    "title": "Pangu-Weather: A 3D High-Resolution System for Fast and Accurate Global Weather Forecast",
+    "authors": ["Kaifeng Bi", "Lingxi Xie", "Hengheng Zhang", "Xin Chen", "Xiaotao Gu", "Qi Tian"],
+    "year": 2022,
+    "venue": "arXiv (2022); later Nature (2023), not verified here",
+    "task": "Global 0.25º deterministic forecasting with hierarchical temporal aggregation (1 h, 3 h, 6 h, 24 h lead-time models) using 3D Earth-specific Swin transformers (3DEST).",
+    "training_scale": "ERA5 1979–2021 downloaded (43 years); 1979–2017 train, 2019 validation, 2018/2020/2021 test (Section I). Each model trained 100 epochs, batch size 1 per GPU × 192 V100 GPUs = 192, ≈15–16 days (Sections I, III-D).",
+    "method_summary": "3D Swin-transformer U-Net (8+2 encoder and 2+8 decoder layers at two resolutions with skip concatenation), Earth-specific positional bias, 3D (pressure × lat × lon) attention windows; the architecture that ArchesWeather modifies.",
+    "regularization_details": {
+      "optimizer": "Adam, 100 epochs (Section III-D)",
+      "weight_decay": "3×10⁻⁶ (Section III-D)",
+      "droppath": "'a scheduled DropPath with a drop ratio of 0.2 are adopted to avoid over-fitting' (Section III-D)",
+      "dropout": "not reported",
+      "weight_ema": "not reported",
+      "early_stopping": "not reported — fixed 100 epochs",
+      "gradient_clipping": "not reported",
+      "data_augmentation": "not reported",
+      "convergence": "'all models have not yet arrived at full convergence at the end of 100 epochs' (Section III-D); 'forecast accuracy continuously goes up with a larger amount of training data and/or a longer training procedure' (Section I)"
+    },
+    "ablations": [
+      "Section II-D / III-C: 3D vs 2D processing; Section III-D: hierarchical temporal aggregation vs plain recursion (Fig. 4).",
+      "No ablation of DropPath or weight decay is reported."
+    ],
+    "key_section_refs": [
+      "Section I (data split, compute, 100 epochs, batch 192, 'insufficient' convergence)",
+      "Section III-B (data preparation)",
+      "Section III-C (3DEST architecture)",
+      "Section III-D (hierarchical temporal aggregation; training recipe incl. weight decay 3×10⁻⁶ and DropPath 0.2)",
+      "Section IV-A4 (diagnostic studies)",
+      "Section V (not converged)"
+    ],
+    "short_quotes": [
+      {"quote": "A weight decay of 3×10−6 and a scheduled DropPath with a drop ratio of 0.2 are adopted to avoid over-fitting.", "section": "Section III-D"},
+      {"quote": "We find that all models have not yet arrived at full convergence at the end of 100 epochs", "section": "Section III-D"},
+      {"quote": "the forecast accuracy continuously goes up with a larger amount of training data and/or a longer training procedure", "section": "Section I"},
+      {"quote": "The four individual models are trained for 100 epochs using the Adam optimizer. Each full training procedure takes 16 days on 192 NVIDIA Tesla-V100 GPUs.", "section": "Section III-D"},
+      {"quote": "we use the 1979–2017 data for training, the 2019 data for validation, and the 2018, 2020, 2021 data for testing", "section": "Section I"}
+    ],
+    "transferability_to_our_case": "medium — it is the direct architectural ancestor of ArchesWeather and the only fetched weather paper that uses DropPath in a Swin-style weather transformer, but with 64 M+ parameters, 39 years and batch 192, and no reported ablation; ArchesWeather (Sections 2.4, A.1) does not mention DropPath at all.",
+    "expected_effect": "may improve best validation error",
+    "cost": "negligible (one mask per residual block per step)",
+    "side_effects": "See Stochastic Depth; the meaning of 'scheduled' DropPath is not specified in the paper.",
+    "verified": true,
+    "unverified_items": [
+      "Nature 2023 version not fetched.",
+      "Whether 'scheduled DropPath' means linear depth decay (Huang et al.) or a ramp-up schedule is not specified."
+    ]
+  },
+  {
+    "id": "ema_weights_2024",
+    "arxiv_id": "2411.18704",
+    "doi": "10.48550/arXiv.2411.18704; TMLR 2024",
+    "url": "https://arxiv.org/abs/2411.18704 (via arXiv API); https://arxiv.org/html/2411.18704v1 (fetched)",
+    "title": "Exponential Moving Average of Weights in Deep Learning: Dynamics and Benefits",
+    "authors": ["Daniel Morales-Brotons", "Thijs Vogels", "Hadrien Hendrikx"],
+    "year": 2024,
+    "venue": "Transactions on Machine Learning Research 2024 (arXiv v1, 27 Nov 2024)",
+    "note_on_id": "Substitute for the task's suggested EMA paper. arXiv 2304.08337 (given in the task) is an optics paper; see the unverified list.",
+    "task": "Image classification (CIFAR-10/100, Tiny-ImageNet, CIFAR-10N/100N) with ResNet-18/34, WideResNet-28-10, VGG-16.",
+    "training_scale": "CIFAR-10/100 (50k images) 200 epochs; Tiny-ImageNet 150 epochs; SGD + Nesterov momentum 0.9, batch 128, 5-epoch linear warmup then cosine; mean of 3 seeds.",
+    "method_summary": "Systematic study of an EMA of weights kept outside the training loop: x_EMA_{t+1} = α x_EMA_t + (1 − α) x_{t+1} (Eq. 1); five parallel decays α ∈ {0.968, 0.984, 0.992, 0.996, 0.998} sampled every T = 16 steps (effective per-step decay α^{1/T}, Table 25), decay warm-up min(α, (t+1)/(t+10)); best epoch chosen on a validation split; BN statistics handled by keeping a moving average (Cai et al. 2021) or recomputed once after training.",
+    "regularization_details": {
+      "ema_decay": "α ∈ [0.968, 0.998] at T = 16 (≈0.998–0.999875 per step), Table 25; slower decay → later and higher peak (Table 26)",
+      "early_stopping": "validation-based early stopping of the EMA; 'early stopping for EMA was always at < 3/4 of the epochs budget' (Section 3.2, Appendix B)",
+      "batch_norm": "BN statistics are the limiting factor for slow decays; recomputing BN stats once after training always helps; 'Models that do not use BN (e.g., VGG-16, Transformer models) naturally avoid this problem' (Section 3.4)",
+      "lr_schedule": "cosine annealing; EMA 'requires less learning rate decay' (Abstract); overfitting appears as η decays (Section 3.2, Fig. 1; Appendix E.2)",
+      "dropout_droppath": "not used",
+      "weight_decay": "fixed 1e-4 (ResNet) / 5e-4 (WRN, VGG), Table 24"
+    },
+    "ablations": [
+      "Table 1 (Section 4.2): EMA improves test accuracy/loss on all datasets (CIFAR-100 ResNet-18 77.63 → 78.55; WRN-28-10 81.07 → 82.72; TinyImageNet ResNet-18 66.03 → 67.97), roughly on par with SWA.",
+      "Label noise (Table 4, Figure 3): EMA +9.65 pp over SGD on CIFAR-100N at 40% noise.",
+      "BN recomputation vs none (Figure 1b; Tables 16–22).",
+      "Decay sensitivity (Table 26): α 0.968 → 0.998 raises best accuracy 78.04 → 79.06 and delays the peak from epoch 137 to 166.",
+      "Appendix E.2 / Figure 9: keeping the LR constant after the best epoch does not overfit; cosine decay does.",
+      "Appendix C: bootstrapping SGD with the EMA weights hurts."
+    ],
+    "key_section_refs": [
+      "Section 3.1 (overhead, hyper-parameter tuning)",
+      "Section 3.2 (Figure 1: EMA vs SGD dynamics; implicit regularisation; early stopping < 3/4 budget)",
+      "Section 3.3 (early training)",
+      "Section 3.4 (BatchNorm statistics and EMA decay)",
+      "Section 4.1 (experimental setup)",
+      "Section 4.2 (Table 1: generalisation)",
+      "Section 4.3 (Table 4, Figure 3: label noise)",
+      "Appendix E.2 (Figure 9: constant vs decaying LR after the best epoch)",
+      "Appendix F (Tables 24–25)",
+      "Appendix G (Table 26)"
+    ],
+    "short_quotes": [
+      {"quote": "EMA requires less learning rate decay compared to SGD since averaging naturally reduces noise, introducing a form of implicit regularization", "section": "Abstract"},
+      {"quote": "EMA peaks at epoch 150, at the optimal η, and then deteriorates.", "section": "Section 3.2 (Figure 1 caption)"},
+      {"quote": "Overfitting is due to learning rate decay, not continued training.", "section": "Appendix E.2 (Figure 9 caption)"},
+      {"quote": "EMA models not only generalize better but also exhibit improved", "section": "Abstract"},
+      {"quote": "the EMA model can diverge when a very slow decay (i.e., large α) is used", "section": "Section 3.4"},
+      {"quote": "Models that do not use BN (e.g., VGG-16, Transformer models) naturally avoid this problem.", "section": "Section 3.4"}
+    ],
+    "transferability_to_our_case": "high — EMA is architecture- and optimizer-agnostic, costs one extra weight copy, does not change the training trajectory, and LayerNorm models (our ArchesWeather-style net) avoid the BN-statistics caveat; a BatchNorm CNN control would need BN-statistic recomputation.",
+    "expected_effect": "may improve best validation error",
+    "cost": "negligible (one extra parameter copy, ≈17 MB fp32 for 4.2 M params, plus per-epoch validation of the EMA weights)",
+    "side_effects": "The EMA curve still peaks and then deteriorates under a decaying LR (Fig. 1), so epoch selection remains necessary; one extra hyper-parameter (decay); BN models need statistic recomputation for slow decays.",
+    "verified": true,
+    "unverified_items": [
+      "All experiments are classification with SGD; no regression, dense-prediction or AdamW result in the paper."
+    ]
+  },
+  {
+    "id": "resnet_rs_2021",
+    "arxiv_id": "2103.07579",
+    "doi": "10.48550/arXiv.2103.07579",
+    "url": "https://arxiv.org/abs/2103.07579 (fetched); https://arxiv.org/html/2103.07579v1 (fetched)",
+    "title": "Revisiting ResNets: Improved Training and Scaling Strategies",
+    "authors": ["Irwan Bello", "William Fedus", "Xianzhi Du", "Ekin D. Cubuk", "Aravind Srinivas", "Tsung-Yi Lin", "Jonathon Shlens", "Barret Zoph"],
+    "year": 2021,
+    "venue": "arXiv v1 (13 Mar 2021)",
+    "task": "ImageNet classification; ResNet-RS family; transfer learning; video classification.",
+    "training_scale": "ImageNet (1.28 M images); 10-, 100- and 350-epoch regimes; batch 1024 on TPUv3; Momentum optimizer; cosine LR decay.",
+    "method_summary": "Disentangles architecture from training and scaling strategies; additive study of training methods (Table 1); scaling experiments across width × depth × resolution × epochs with regularisation tuned per scale (Fig. 3).",
+    "regularization_details": {
+      "recipe_350ep": "weight decay 4e-5, EMA 0.9999 (weights and BN statistics), 2 layers of RandAugment, label smoothing 0.1, dropout 0.25 (0.4 for the two largest), stochastic depth 0.0 for depth ≤152 and 0.1 for depth ≥200, cosine LR (Appendix B, Table 8)",
+      "short_regimes": "'Regularization for 10 and 100 epochs. We did not use RandAugment, Dropout, Stochastic Depth or Label Smoothing.' (Appendix E)",
+      "early_stopping": "'We perform early stopping on the minival-set set for the two largest models ... For every other model, we simply report the final accuracy. ... We observe no sign of overfitting.' (Appendix B)",
+      "weight_decay_interaction": "Section 5.2 / Table 2: decrease weight decay (1e-4 → 4e-5) when adding dropout and/or stochastic depth; dropout alone reduced accuracy until weight decay was lowered (Table 1 footnote ‡)"
+    },
+    "ablations": [
+      "Table 1 (Section 5.1), ResNet-200 top-1: 79.0 → +cosine 79.3 → +350 epochs 78.8 (footnote †: drops 'due to over-fitting' without regularisers) → +EMA 79.1 → +label smoothing 80.4 → +stochastic depth 80.6 → +RandAugment 81.0 → +dropout 80.7 (footnote ‡) → +decrease weight decay 82.2 → +SE 82.9 → +ResNet-D 83.4.",
+      "Table 2 (Section 5.2): weight decay 1e-4 vs 4e-5 under regulariser combinations (none / RA-LS / RA-LS-DO / RA-LS-SD-DO).",
+      "Figure 3 (Section 6): depth vs width scaling in 10/100/350-epoch regimes; 'Overfitting remains an issue even when using regularization methods'."
+    ],
+    "key_section_refs": [
+      "Section 5.1 (Table 1)",
+      "Section 5.2 (Table 2)",
+      "Section 6 (Figure 3) and Section 6.1",
+      "Section 8 (transfer of training strategies)",
+      "Appendix B (Tables 7–9)",
+      "Appendix C (Table 10)",
+      "Appendix E (regularisation per regime)"
+    ],
+    "short_quotes": [
+      {"quote": "Increasing training duration to 350 epochs only becomes useful once the regularization methods are used, otherwise the accuracy drops due to over-fitting", "section": "Section 5.1 (Table 1 footnote †)"},
+      {"quote": "dropout hurts as we have not yet decreased the weight decay", "section": "Section 5.1 (Table 1 footnote ‡)"},
+      {"quote": "We did not use RandAugment, Dropout, Stochastic Depth or Label Smoothing.", "section": "Appendix E (10 and 100 epochs)"},
+      {"quote": "We perform early stopping on the minival-set set for the two largest models", "section": "Appendix B"},
+      {"quote": "use a weight decay of 4e-5, an EMA value of 0.9999 (for both weights and Batch Norm moving averages)", "section": "Appendix B (Table 8 caption)"},
+      {"quote": "since weight decay acts as a regularizer, its value must be decreased in order to not overly regularize the model when combining many techniques", "section": "Section 5.2"},
+      {"quote": "Overfitting remains an issue even when using regularization methods.", "section": "Section 6 (Figure 3 caption)"}
+    ],
+    "transferability_to_our_case": "medium — ImageNet-scale, but the regulariser-interaction lessons are procedural: regularisers only pay off once the budget is long enough to overfit, and stacked regularisers require lowering weight decay; EMA and stochastic depth each contributed +0.3 / +0.2 pp in the additive study.",
+    "expected_effect": "unclear",
+    "cost": "n/a (methodological reference)",
+    "side_effects": "n/a",
+    "verified": true,
+    "unverified_items": []
+  },
+  {
+    "id": "neuralgcm_2024",
+    "arxiv_id": "2311.07222",
+    "doi": "10.48550/arXiv.2311.07222; Nature 632, 1060–1066 (2024) not fetched",
+    "url": "https://arxiv.org/html/2311.07222v3 (fetched)",
+    "title": "Neural General Circulation Models for Weather and Climate",
+    "authors": ["Dmitrii Kochkov", "Janni Yuval", "Ian Langmore", "Peter Norgaard", "Jamie Smith", "Griffin Mooers", "Milan Klöwer", "James Lottes", "Stephan Rasp", "Peter Düben", "Sam Hatfield", "Peter Battaglia", "Alvaro Sanchez-Gonzalez", "Matthew Willson", "Michael P. Brenner", "Stephan Hoyer"],
+    "year": 2024,
+    "venue": "arXiv v3 (8 Mar 2024); Nature 2024 (not fetched)",
+    "task": "Hybrid GCM (differentiable dynamical core + learned single-column physics) for 1–15 day deterministic/ensemble weather forecasts and multi-decadal climate runs.",
+    "training_scale": "ERA5 1979–2017 (2.8º, 1.4º) or 1979–2019 (0.7º), 2020 held out (Section 7.2); 25k–43k training steps (Table 4); Adam β = (0.9, 0.95), ε = 1e-6, peak LR 0.001–0.002, 2000-step linear warmup, constant until step 15k, then exponential decay with rate 0.5 per 10k steps (Section 7.1); unroll curriculum from 6 h to 5 days (Table 5).",
+    "method_summary": "End-to-end online training through the dynamical core; includes a learning-curve experiment that varies the number of training years.",
+    "regularization_details": {
+      "optimizer": "Adam with warmup + constant + exponential decay (Section 7.1)",
+      "dropout_droppath_ema_early_stopping": "not reported",
+      "weight_decay": "not reported",
+      "data_scaling": "Section 8.6.3: NeuralGCM-2.8º 'does not benefit from incorporating more than the last 21 years of data' for weather forecasting (Fig. 33); the ML-only variant has a similar learning curve"
+    },
+    "ablations": [
+      "Section 8.6.1 loss functions; Section 8.6.2 shorter rollouts; Section 8.6.3 learning curve vs training years and hybrid vs ML-only (Figure 33).",
+      "Section 9.4.1: a 2.8º model trained on 1979–2000 only, tested on 2001–2021 (Figure 47)."
+    ],
+    "key_section_refs": [
+      "Section 7.1 (optimizer settings, Table 4)",
+      "Section 7.2 (training data and unroll schedules, Table 5)",
+      "Section 8.6.3 (Figure 33: learning curve)",
+      "Section 9.4.1 (Figure 47)"
+    ],
+    "short_quotes": [
+      {"quote": "We find that for weather forecasting NeuralGCM-2.8° does not benefit from incorporating more than the last 21 years of data", "section": "Section 8.6.3"},
+      {"quote": "then remaining constant until training step 15000 when exponential decay with rate 0.5 was initiated", "section": "Section 7.1"},
+      {"quote": "the inclusion of the dynamical core does not reduce the amount of necessary training data", "section": "Section 8.6.3"}
+    ],
+    "transferability_to_our_case": "low-to-medium — a data-scaling reference point (saturation at ≈21 recent years for a large hybrid model at 2.8º), far above our 3 years; no regularisation study.",
+    "expected_effect": "unclear",
+    "cost": "n/a",
+    "side_effects": "n/a",
+    "verified": true,
+    "unverified_items": [
+      "Nature 2024 version not fetched."
+    ]
+  },
+  {
+    "id": "scher_messori_2019_gmd",
+    "arxiv_id": null,
+    "doi": "10.5194/gmd-12-2797-2019",
+    "url": "https://gmd.copernicus.org/articles/12/2797/2019/ (fetched)",
+    "title": "Weather and climate forecasting with neural networks: using general circulation models (GCMs) with different complexity as a study ground",
+    "authors": ["Sebastian Scher", "Gabriele Messori"],
+    "year": 2019,
+    "venue": "Geoscientific Model Development 12, 2797–2809 (10 Jul 2019)",
+    "task": "1-day forecasts (iterated to 14 days) and multi-decadal climate runs of simplified GCMs (PUMA/PLASIM at T21/T42) with a convolutional encoder–decoder; a brief ERA5 test (Section 3.6).",
+    "training_scale": "800-year daily model runs; networks trained with 1, 2, 5, 10, 20, 50, 100, 200, 400 and 800 years; runs with ≤20 years repeated 4× with different training windows; last 10% of the training data for validation; 30-year held-out test period (Section 2.3).",
+    "method_summary": "Systematically varies the amount of training data and the complexity of the target model; encoder–decoder CNN of Scher (2018); training until validation skill plateaus.",
+    "regularization_details": {
+      "early_stopping": "'we train until the skill of the validation data has not increased for 5 epochs, with a maximum of 100 epochs' (Section 2.3) — patience 5; the original Scher (2018) setup used only 10 epochs and 'the training was not saturated after 10 epochs'",
+      "validation": "last 10% of training samples used to 'monitor the training progress, control overfitting ... and potentially limit the maximum number of training epochs' (Section 2.3)",
+      "dropout_weight_decay": "not reported",
+      "architecture_note": "Section 4.1: locally connected layers 'can increase problems related with overfitting'"
+    },
+    "ablations": [
+      "Section 3.2 / Figure 5: forecast skill vs number of training years — 1-day skill increases strongly nonlinearly and saturates beyond ≈100 years; 6-day iterative forecasts show some non-monotonic behaviour.",
+      "Section 3.3: climate networks trained on 30 vs 100 years.",
+      "Section 3.4: retuning the network architecture.",
+      "Section 3.6: ERA5 (2010–2016) networks trained at different lead times."
+    ],
+    "key_section_refs": [
+      "Section 2.3 (networks, early stopping, validation split, training-year sets)",
+      "Section 3.2 (Figure 5: skill vs amount of training years)",
+      "Section 4.1 (architecture improvements and overfitting)"
+    ],
+    "short_quotes": [
+      {"quote": "we train until the skill of the validation data has not increased for 5 epochs, with a maximum of 100 epochs", "section": "Section 2.3"},
+      {"quote": "the skill increases with an increasing number of training years, both in terms of RMSE and ACC.", "section": "Section 3.2"},
+      {"quote": "This increase is strongly nonlinear, and, beyond ∼100 years, the skill benefit of increasing the length of the training set is limited", "section": "Section 3.2"},
+      {"quote": "For each model, the network was trained with a set of 1, 2, 5, 10, 20, 50, 100, 200, 400 and 800 years.", "section": "Section 2.3"},
+      {"quote": "the training for periods up to and including 20 years was repeated four times", "section": "Section 2.3"},
+      {"quote": "This allows us to monitor the training progress, control overfitting", "section": "Section 2.3"}
+    ],
+    "transferability_to_our_case": "medium — simplified GCMs and 1-day forecasting, but it is the only fetched paper that maps skill to training-period length down to 1–20 years and reports that results with short windows depend strongly on which window is chosen (our regime); it also uses validation-plateau early stopping (patience 5).",
+    "expected_effect": "reduces late-epoch degradation only",
+    "cost": "zero extra training",
+    "side_effects": "Short training windows make results depend strongly on the specific years chosen — a caveat for single-seed conclusions on 3 years.",
+    "verified": true,
+    "unverified_items": []
+  },
+  {
+    "id": "UNVERIFIED_ema_transformer_2304.08337",
+    "arxiv_id": "2304.08337",
+    "url": "https://arxiv.org/abs/2304.08337 (fetched)",
+    "title": "Gate-Tunable Optical Anisotropy in Wafer-Scale, Aligned Carbon-Nanotube Films",
+    "authors": ["Jason Lynch", "Evan Smith", "Adam Alfieri", "Baokun Song", "Cindy Yueli Chen", "Chavez Lawrence", "Cherie Kagan", "Honggang Gu", "Shiyuan Liu", "Lian-Mao Peng", "Shivashankar Vangala", "Joshua R. Hendrickson", "Deep Jariwala"],
+    "year": 2023,
+    "venue": "arXiv physics.optics",
+    "verified": false,
+    "unverified_items": [
+      "The task listed arXiv 2304.08337 as 'Exponential Moving Average of Weights in Transformer: Dynamics and Benefits'; that ID is an optics paper. arXiv API title searches for 'Exponential Moving Average of Weights in Transformer' and 'Moving Average of Weights' return no such paper (only arXiv 2411.18704, used instead, and unrelated hits). The Chorowski et al. EMA-Transformer paper therefore remains unverified and is not cited."
+    ]
+  },
+  {
+    "id": "UNVERIFIED_scher_messori_2021_npg",
+    "doi": "10.5194/npg-28-23-2021",
+    "url": "https://npg.copernicus.org/articles/28/23/2021/ (fetched)",
+    "title": "Fast hybrid tempered ensemble transform filter formulation for Bayesian elliptical problems via Sinkhorn approximation",
+    "authors": ["Sangeetika Ruchi", "Svetlana Dubinkina", "Jana de Wiljes"],
+    "year": 2021,
+    "venue": "Nonlinear Processes in Geophysics 28, 23–41",
+    "verified": false,
+    "unverified_items": [
+      "The task listed doi:10.5194/npg-28-23-2021 as Scher & Messori 2021 'Generalization properties of neural networks trained on Lorenz systems'; that DOI is the Ruchi et al. paper above. Rasp & Thuerey (2020) cite the Scher & Messori work only as the preprint doi:10.5194/npg-2019-23. The likely final DOI (10.5194/npg-28-27-2021) returned 404 / unreachable on npg.copernicus.org and nonlin-processes-geophys.net; Crossref, OpenAlex and Semantic Scholar APIs were unreachable from this host. Not cited; replaced by Scher & Messori 2019 GMD (verified)."
+    ]
+  },
+  {
+    "id": "NOT_FETCHED_weyn_2020_dueben_bauer_2018",
+    "verified": false,
+    "unverified_items": [
+      "Weyn et al. 2020 (JAMES, cubed-sphere CNN, 'trained on 40 years of ERA data' per Rasp & Thuerey Section 2.1) and Dueben & Bauer 2018 (GMD 11, 3999–4009) were not fetched; they are referenced only through the fetched text of Rasp & Thuerey (2020) and Scher & Messori (2019)."
+    ]
+  }
+]

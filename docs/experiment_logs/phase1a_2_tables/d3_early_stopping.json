@@ -1,0 +1,529 @@
+{
+  "generated": "2026-12-20T19:40:35",
+  "git": "e9c89856cd3a45c2b29de948897dbe294fc05acb",
+  "definition": "post-hoc replay on the RECORDED per-epoch 2021 scores with the original 30-epoch LR sequence: read epochs in order, improve = score < best − min_delta (ties keep the earlier weights), stop after `patience` consecutive non-improving epochs, restore the best seen; NOT a retraining and NOT evidence of better generalisation",
+  "runs": {
+    "A_s42": {
+      "best_epoch_full_run": 11,
+      "best_score_full_run": 0.7996231401390617,
+      "patience_3": {
+        "patience": 3,
+        "min_delta": 0.0,
+        "stopped": true,
+        "stop_epoch_1based": 14,
+        "restore_epoch_1based": 11,
+        "restored_score": 0.7996231401390617,
+        "epochs_run": 14,
+        "epochs_total": 30,
+        "fraction_of_epochs_saved": 0.5333333333333333,
+        "best_of_full_run": 0.7996231401390617,
+        "equals_full_run_best": true,
+        "steps_used": 61376,
+        "steps_total": 131520,
+        "steps_saved_fraction": 0.5333333333333333,
+        "restored_t2m_K": 0.37172513495982834,
+        "premature": false
+      },
+      "patience_5": {
+        "patience": 5,
+        "min_delta": 0.0,
+        "stopped": true,
+        "stop_epoch_1based": 16,
+        "restore_epoch_1based": 11,
+        "restored_score": 0.7996231401390617,
+        "epochs_run": 16,
+        "epochs_total": 30,
+        "fraction_of_epochs_saved": 0.4666666666666667,
+        "best_of_full_run": 0.7996231401390617,
+        "equals_full_run_best": true,
+        "steps_used": 70144,
+        "steps_total": 131520,
+        "steps_saved_fraction": 0.4666666666666667,
+        "restored_t2m_K": 0.37172513495982834,
+        "premature": false
+      },
+      "fixed_epochs": [
+        {
+          "epoch_1based": 10,
+          "score": 0.8005386993977985,
+          "t2m_K": 0.3718308813029153,
+          "steps": 43840,
+          "fraction_of_full_steps": 0.3333333333333333,
+          "score_minus_full_best": 0.0009155592587368755,
+          "relative_to_full_best": 0.001144988448655404
+        },
+        {
+          "epoch_1based": 12,
+          "score": 0.8001902272567635,
+          "t2m_K": 0.37390118504989134,
+          "steps": 52608,
+          "fraction_of_full_steps": 0.4,
+          "score_minus_full_best": 0.0005670871177018144,
+          "relative_to_full_best": 0.0007091929800870922
+        },
+        {
+          "epoch_1based": 15,
+          "score": 0.8004155473829182,
+          "t2m_K": 0.3745950942905877,
+          "steps": 65760,
+          "fraction_of_full_steps": 0.5,
+          "score_minus_full_best": 0.000792407243856541,
+          "relative_to_full_best": 0.0009909758786104117
+        },
+        {
+          "epoch_1based": 30,
+          "score": 0.81291937858002,
+          "t2m_K": 0.3961776595970043,
+          "steps": 131520,
+          "fraction_of_full_steps": 1.0,
+          "score_minus_full_best": 0.013296238440958286,
+          "relative_to_full_best": 0.016628131145186575
+        }
+      ],
+      "steps_per_epoch": 4384
+    },
+    "A_s43": {
+      "best_epoch_full_run": 10,
+      "best_score_full_run": 0.7999234035534707,
+      "patience_3": {
+        "patience": 3,
+        "min_delta": 0.0,
+        "stopped": true,
+        "stop_epoch_1based": 13,
+        "restore_epoch_1based": 10,
+        "restored_score": 0.7999234035534707,
+        "epochs_run": 13,
+        "epochs_total": 30,
+        "fraction_of_epochs_saved": 0.5666666666666667,
+        "best_of_full_run": 0.7999234035534707,
+        "equals_full_run_best": true,
+        "steps_used": 56992,
+        "steps_total": 131520,
+        "steps_saved_fraction": 0.5666666666666667,
+        "restored_t2m_K": 0.3718573824745071,
+        "premature": false
+      },
+      "patience_5": {
+        "patience": 5,
+        "min_delta": 0.0,
+        "stopped": true,
+        "stop_epoch_1based": 15,
+        "restore_epoch_1based": 10,
+        "restored_score": 0.7999234035534707,
+        "epochs_run": 15,
+        "epochs_total": 30,
+        "fraction_of_epochs_saved": 0.5,
+        "best_of_full_run": 0.7999234035534707,
+        "equals_full_run_best": true,
+        "steps_used": 65760,
+        "steps_total": 131520,
+        "steps_saved_fraction": 0.5,
+        "restored_t2m_K": 0.3718573824745071,
+        "premature": false
+      },
+      "fixed_epochs": [
+        {
+          "epoch_1based": 10,
+          "score": 0.7999234035534707,
+          "t2m_K": 0.3718573824745071,
+          "steps": 43840,
+          "fraction_of_full_steps": 0.3333333333333333,
+          "score_minus_full_best": 0.0,
+          "relative_to_full_best": 0.0
+        },
+        {
+          "epoch_1based": 12,
+          "score": 0.8002187694477775,
+          "t2m_K": 0.37211251518340577,
+          "steps": 52608,
+          "fraction_of_full_steps": 0.4,
+          "score_minus_full_best": 0.00029536589430678717,
+          "relative_to_full_best": 0.0003692427212338423
+        },
+        {
+          "epoch_1based": 15,
+          "score": 0.8003775975328584,
+          "t2m_K": 0.374483577689379,
+          "steps": 65760,
+          "fraction_of_full_steps": 0.5,
+          "score_minus_full_best": 0.0004541939793877292,
+          "relative_to_full_best": 0.0005677968382598042
+        },
+        {
+          "epoch_1based": 30,
+          "score": 0.8128230103863916,
+          "t2m_K": 0.39403778494421965,
+          "steps": 131520,
+          "fraction_of_full_steps": 1.0,
+          "score_minus_full_best": 0.012899606832920907,
+          "relative_to_full_best": 0.016126052539052527
+        }
+      ],
+      "steps_per_epoch": 4384
+    },
+    "S_s42": {
+      "best_epoch_full_run": 23,
+      "best_score_full_run": 0.8017516449055246,
+      "patience_3": {
+        "patience": 3,
+        "min_delta": 0.0,
+        "stopped": true,
+        "stop_epoch_1based": 26,
+        "restore_epoch_1based": 23,
+        "restored_score": 0.8017516449055246,
+        "epochs_run": 26,
+        "epochs_total": 30,
+        "fraction_of_epochs_saved": 0.1333333333333333,
+        "best_of_full_run": 0.8017516449055246,
+        "equals_full_run_best": true,
+        "steps_used": 113984,
+        "steps_total": 131520,
+        "steps_saved_fraction": 0.1333333333333333,
+        "restored_t2m_K": 0.3733830490103867,
+        "premature": false
+      },
+      "patience_5": {
+        "patience": 5,
+        "min_delta": 0.0,
+        "stopped": true,
+        "stop_epoch_1based": 28,
+        "restore_epoch_1based": 23,
+        "restored_score": 0.8017516449055246,
+        "epochs_run": 28,
+        "epochs_total": 30,
+        "fraction_of_epochs_saved": 0.06666666666666665,
+        "best_of_full_run": 0.8017516449055246,
+        "equals_full_run_best": true,
+        "steps_used": 122752,
+        "steps_total": 131520,
+        "steps_saved_fraction": 0.06666666666666665,
+        "restored_t2m_K": 0.3733830490103867,
+        "premature": false
+      },
+      "fixed_epochs": [
+        {
+          "epoch_1based": 10,
+          "score": 0.8124297995198245,
+          "t2m_K": 0.3752946518864485,
+          "steps": 43840,
+          "fraction_of_full_steps": 0.3333333333333333,
+          "score_minus_full_best": 0.010678154614299884,
+          "relative_to_full_best": 0.013318531595352345
+        },
+        {
+          "epoch_1based": 12,
+          "score": 0.8100628713289444,
+          "t2m_K": 0.3735896322745259,
+          "steps": 52608,
+          "fraction_of_full_steps": 0.4,
+          "score_minus_full_best": 0.008311226423419749,
+          "relative_to_full_best": 0.010366335356130296
+        },
+        {
+          "epoch_1based": 15,
+          "score": 0.8069462587125715,
+          "t2m_K": 0.3725725905660286,
+          "steps": 65760,
+          "fraction_of_full_steps": 0.5,
+          "score_minus_full_best": 0.005194613807046888,
+          "relative_to_full_best": 0.006479080947391136
+        },
+        {
+          "epoch_1based": 30,
+          "score": 0.8028657118439804,
+          "t2m_K": 0.3796311325276135,
+          "steps": 131520,
+          "fraction_of_full_steps": 1.0,
+          "score_minus_full_best": 0.0011140669384557267,
+          "relative_to_full_best": 0.0013895411946265313
+        }
+      ],
+      "steps_per_epoch": 4384
+    },
+    "S_s43": {
+      "best_epoch_full_run": 24,
+      "best_score_full_run": 0.8022320307159155,
+      "patience_3": {
+        "patience": 3,
+        "min_delta": 0.0,
+        "stopped": true,
+        "stop_epoch_1based": 27,
+        "restore_epoch_1based": 24,
+        "restored_score": 0.8022320307159155,
+        "epochs_run": 27,
+        "epochs_total": 30,
+        "fraction_of_epochs_saved": 0.09999999999999998,
+        "best_of_full_run": 0.8022320307159155,
+        "equals_full_run_best": true,
+        "steps_used": 118368,
+        "steps_total": 131520,
+        "steps_saved_fraction": 0.09999999999999998,
+        "restored_t2m_K": 0.37567580450400134,
+        "premature": false
+      },
+      "patience_5": {
+        "patience": 5,
+        "min_delta": 0.0,
+        "stopped": true,
+        "stop_epoch_1based": 29,
+        "restore_epoch_1based": 24,
+        "restored_score": 0.8022320307159155,
+        "epochs_run": 29,
+        "epochs_total": 30,
+        "fraction_of_epochs_saved": 0.033333333333333326,
+        "best_of_full_run": 0.8022320307159155,
+        "equals_full_run_best": true,
+        "steps_used": 127136,
+        "steps_total": 131520,
+        "steps_saved_fraction": 0.033333333333333326,
+        "restored_t2m_K": 0.37567580450400134,
+        "premature": false
+      },
+      "fixed_epochs": [
+        {
+          "epoch_1based": 10,
+          "score": 0.8120444796515881,
+          "t2m_K": 0.37533420525501476,
+          "steps": 43840,
+          "fraction_of_full_steps": 0.3333333333333333,
+          "score_minus_full_best": 0.009812448935672569,
+          "relative_to_full_best": 0.012231434996326396
+        },
+        {
+          "epoch_1based": 12,
+          "score": 0.8097561731681459,
+          "t2m_K": 0.3736053343631285,
+          "steps": 52608,
+          "fraction_of_full_steps": 0.4,
+          "score_minus_full_best": 0.00752414245223032,
+          "relative_to_full_best": 0.00937901026653809
+        },
+        {
+          "epoch_1based": 15,
+          "score": 0.8069001308104427,
+          "t2m_K": 0.3729501298415603,
+          "steps": 65760,
+          "fraction_of_full_steps": 0.5,
+          "score_minus_full_best": 0.004668100094527117,
+          "relative_to_full_best": 0.005818890191110038
+        },
+        {
+          "epoch_1based": 30,
+          "score": 0.8035461074287578,
+          "t2m_K": 0.38114620303886787,
+          "steps": 131520,
+          "fraction_of_full_steps": 1.0,
+          "score_minus_full_best": 0.001314076712842227,
+          "relative_to_full_best": 0.0016380257363566297
+        }
+      ],
+      "steps_per_epoch": 4384
+    },
+    "T_s42": {
+      "best_epoch_full_run": 30,
+      "best_score_full_run": 0.8067023570055303,
+      "patience_3": {
+        "patience": 3,
+        "min_delta": 0.0,
+        "stopped": false,
+        "stop_epoch_1based": 30,
+        "restore_epoch_1based": 30,
+        "restored_score": 0.8067023570055303,
+        "epochs_run": 30,
+        "epochs_total": 30,
+        "fraction_of_epochs_saved": 0.0,
+        "best_of_full_run": 0.8067023570055303,
+        "equals_full_run_best": true,
+        "steps_used": 131520,
+        "steps_total": 131520,
+        "steps_saved_fraction": 0.0,
+        "restored_t2m_K": 0.3725633177314677,
+        "premature": false
+      },
+      "patience_5": {
+        "patience": 5,
+        "min_delta": 0.0,
+        "stopped": false,
+        "stop_epoch_1based": 30,
+        "restore_epoch_1based": 30,
+        "restored_score": 0.8067023570055303,
+        "epochs_run": 30,
+        "epochs_total": 30,
+        "fraction_of_epochs_saved": 0.0,
+        "best_of_full_run": 0.8067023570055303,
+        "equals_full_run_best": true,
+        "steps_used": 131520,
+        "steps_total": 131520,
+        "steps_saved_fraction": 0.0,
+        "restored_t2m_K": 0.3725633177314677,
+        "premature": false
+      },
+      "fixed_epochs": [
+        {
+          "epoch_1based": 10,
+          "score": 0.8197302789966824,
+          "t2m_K": 0.3787354636864221,
+          "steps": 43840,
+          "fraction_of_full_steps": 0.3333333333333333,
+          "score_minus_full_best": 0.013027921991152103,
+          "relative_to_full_best": 0.01614960199138582
+        },
+        {
+          "epoch_1based": 12,
+          "score": 0.8171681411147461,
+          "t2m_K": 0.3774825691734293,
+          "steps": 52608,
+          "fraction_of_full_steps": 0.4,
+          "score_minus_full_best": 0.010465784109215837,
+          "relative_to_full_best": 0.012973538527970563
+        },
+        {
+          "epoch_1based": 15,
+          "score": 0.8146952055831105,
+          "t2m_K": 0.3765666518488916,
+          "steps": 65760,
+          "fraction_of_full_steps": 0.5,
+          "score_minus_full_best": 0.007992848577580203,
+          "relative_to_full_best": 0.009908051598175094
+        },
+        {
+          "epoch_1based": 30,
+          "score": 0.8067023570055303,
+          "t2m_K": 0.3725633177314677,
+          "steps": 131520,
+          "fraction_of_full_steps": 1.0,
+          "score_minus_full_best": 0.0,
+          "relative_to_full_best": 0.0
+        }
+      ],
+      "steps_per_epoch": 4384
+    },
+    "P_s42": {
+      "best_epoch_full_run": 14,
+      "best_score_full_run": 0.8090301080958915,
+      "patience_3": {
+        "patience": 3,
+        "min_delta": 0.0,
+        "stopped": true,
+        "stop_epoch_1based": 17,
+        "restore_epoch_1based": 14,
+        "restored_score": 0.8090301080958915,
+        "epochs_run": 17,
+        "epochs_total": 30,
+        "fraction_of_epochs_saved": 0.43333333333333335,
+        "best_of_full_run": 0.8090301080958915,
+        "equals_full_run_best": true,
+        "steps_used": 74528,
+        "steps_total": 131520,
+        "steps_saved_fraction": 0.43333333333333335,
+        "restored_t2m_K": 0.37491884992745106,
+        "premature": false
+      },
+      "patience_5": {
+        "patience": 5,
+        "min_delta": 0.0,
+        "stopped": true,
+        "stop_epoch_1based": 19,
+        "restore_epoch_1based": 14,
+        "restored_score": 0.8090301080958915,
+        "epochs_run": 19,
+        "epochs_total": 30,
+        "fraction_of_epochs_saved": 0.3666666666666667,
+        "best_of_full_run": 0.8090301080958915,
+        "equals_full_run_best": true,
+        "steps_used": 83296,
+        "steps_total": 131520,
+        "steps_saved_fraction": 0.3666666666666667,
+        "restored_t2m_K": 0.37491884992745106,
+        "premature": false
+      },
+      "fixed_epochs": [
+        {
+          "epoch_1based": 10,
+          "score": 0.8103787442973818,
+          "t2m_K": 0.3735624122876487,
+          "steps": 43840,
+          "fraction_of_full_steps": 0.3333333333333333,
+          "score_minus_full_best": 0.001348636201490283,
+          "relative_to_full_best": 0.00166697900114543
+        },
+        {
+          "epoch_1based": 12,
+          "score": 0.8099601652764759,
+          "t2m_K": 0.37455774484248056,
+          "steps": 52608,
+          "fraction_of_full_steps": 0.4,
+          "score_minus_full_best": 0.0009300571805843649,
+          "relative_to_full_best": 0.0011495952638564955
+        },
+        {
+          "epoch_1based": 15,
+          "score": 0.809143437130211,
+          "t2m_K": 0.3744802049410645,
+          "steps": 65760,
+          "fraction_of_full_steps": 0.5,
+          "score_minus_full_best": 0.00011332903431948704,
+          "relative_to_full_best": 0.0001400801196216328
+        },
+        {
+          "epoch_1based": 30,
+          "score": 0.8192719389107723,
+          "t2m_K": 0.39204477358014983,
+          "steps": 131520,
+          "fraction_of_full_steps": 1.0,
+          "score_minus_full_best": 0.010241830814880837,
+          "relative_to_full_best": 0.01265939389942572
+        }
+      ],
+      "steps_per_epoch": 4384
+    }
+  },
+  "plan_expectation_A_patience3": {
+    "s42_stop_restore": [
+      14,
+      11
+    ],
+    "s43_stop_restore": [
+      13,
+      10
+    ],
+    "expected": {
+      "s42": [
+        14,
+        11
+      ],
+      "s43": [
+        13,
+        10
+      ]
+    },
+    "matches": true
+  },
+  "premature_stops": {
+    "A_s42": {
+      "patience_3": false,
+      "patience_5": false
+    },
+    "A_s43": {
+      "patience_3": false,
+      "patience_5": false
+    },
+    "S_s42": {
+      "patience_3": false,
+      "patience_5": false
+    },
+    "S_s43": {
+      "patience_3": false,
+      "patience_5": false
+    },
+    "T_s42": {
+      "patience_3": false,
+      "patience_5": false
+    },
+    "P_s42": {
+      "patience_3": false,
+      "patience_5": false
+    }
+  },
+  "caveat": "same validation year used for selection and for this replay; a 15-epoch cosine re-schedule is a different training trajectory from the first 15 epochs of the 30-epoch schedule"
+}

@@ -650,3 +650,19 @@
 **产物**：`outputs/phase1a_1_nc_audit/20261220/`（f1–f7 JSON、`f5_ps/`、`f5f6_per_cycle.jsonl`、`report_tables.md`、`logs/`）；`docs/experiment_logs/2026-12-20_phase1a_1_nc_audit_修复与复核报告.md`；小表 `docs/experiment_logs/phase1a_1_nc_tables/`；代码与测试见上。
 
 **待决 / 下一步**：停止于本次复核；研究端决定是否以 A（研究候选身份）或 S（低成本对照）作为后续 DA 的背景订正基线；Phase 1B 未启动。
+
+## 阶段 13：Phase 1A.2 修复 NC 复核流程、调查 ArchesWeather 过拟合（phase1a_2_nc_fix_overfit，2026-12-20，R1–R4 / D1–D4）
+
+**动机**：研究端在 Phase 1A.1 复核后要求：固定 A 相对 S 的比较方向并写独立影子决策（R1）、修复 F5/F6 异常恢复与证据校验（R2）、自动生成分层 / 风场归因更正表（R3–R4），并在进入 Phase 1B 前回答 ArchesWeather 为何第 10–11 轮最佳后过拟合、哪些变量 / 区域 / 相位退化、配方是否合理、早停是否足够、是否值得正则化重训（D1–D4）。只读母实验与 1A.1 产物；允许已有 checkpoint 的只读诊断推理（≤ 2 GPU·h）；不训练。
+
+**做法**：`phase1a_1_audit_lib` 新增具名方向 bootstrap 与影子决策；`run_phase1a_1_audit` 的前向文件改为带签名 header 的 v2 格式，正常结束与恢复共用 `summarize_forward`，严格校验（轴 / 同刻 SSE 逐位 / 分母 / 值域 / 分区可加），母表交叉核验；R3–R4 以恒等式从 JSON 复算分层均值与风场归因并同时输出 JSON + Markdown；D1 由子代理抓取 arXiv 原文核实 10 篇；D2 台账 14 项核验 + 8 权重 × 384 同样本配对重放 + 4 个 last.pt 全年重放 + checkpoint 平均代理（GPU 3，0.160 GPU·h）；D3 早停回放；D4 预案与估价。15 项新测试。
+
+**结论**：
+- **R1–R4 修复且原决定不变**：固定方向锚点 0.276632 / 0.266678 [0.226071, 0.309900] / 0.264905 %，与 phase1a_1 未舍入值差 0.0；影子决策 register = True、与登记一致，S 双种子获胜时 r < 0 且禁止登记（已证）；正常 vs 恢复摘要一致；分层两种子均值与归因（06Z+18Z U 71.91 / V 73.30 %，海洋×06Z+18Z 矢量 62.43 %）自动生成，6 条更正不影响决策。
+- **过拟合证据**：台账无实现异常；同 checkpoint 同样本重放 A 训练 score² −0.014 而验证 +0.032（Δgap +0.045 / +0.048），S −0.011 / +0.002（Δgap +0.013 / +0.010）；全年 A 末轮比最佳差 1.6 %，份额 T2M 45 %、MSLP 23 %、Z 17 %、10 m 风 17 %，向地面层单调加剧，陆地 / 高地与 00Z/12Z 主导（即 A 优势结构）；A 权重 L2 +8–10 %、裁剪 e15 后失效；成因判定为"容量 × 有限独立天气过程 × 正则不足 × 位置记忆"的交互，LR 日程非充分解释，年份变化未知。
+- **早停**：patience 3 恢复即登记权重（s42 e14→e11、s43 e13→e10），S/T/P 无过早停止，节省 53–57 %——消除末轮退化、不改最佳。
+- **重训价值**：零训练 checkpoint 平均代理 A −0.30 … −0.36 %（S −0.18 … −0.24 %，风与 T2M 同步改善，含选择偏差）+ 文献（EMA、短余弦）支持；推荐最多两项单因素 s42 筛选（EMA + COS15 2.2 GPU·h；DropPath 0.1 4.4 GPU·h），门槛预定义，通过再补 s43（合计 13.0 GPU·h）；未启动。
+
+**产物**：`outputs/phase1a_2_nc_fix_overfit/20261220/`（r1/r2/r3r4、固定方向重算 f4–f7 + 影子决策、`d1_literature/`、`d2_curves/analysis`、`d2_replay/`、d3、d4、`report_tables.md`、`figures/`）；`docs/experiment_logs/2026-12-20_phase1a_2_nc_fix_overfit_修复与过拟合调查报告.md`；小表 `docs/experiment_logs/phase1a_2_tables/`；代码 `scripts/{phase1a_2_lib,run_phase1a_2_overfit}.py`。
+
+**待决 / 下一步**：停止于研究端复核；研究端决定是否启动 D4 预案（EMA + COS15 / DropPath s42 筛选）。默认 NC 未改、候选登记未改、风场复核标志未关闭、Phase 1B 未启动。

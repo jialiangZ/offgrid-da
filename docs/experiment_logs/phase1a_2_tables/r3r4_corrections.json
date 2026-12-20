@@ -1,0 +1,887 @@
+{
+  "generated": "2026-12-20T19:04:23",
+  "git": {
+    "head": "e9c89856cd3a45c2b29de948897dbe294fc05acb",
+    "dirty": true
+  },
+  "prior": "/home/user/ssd/jialiang/offgrid-da/outputs/phase1a_1_nc_audit/20261220",
+  "strata_seed_sqrt_mean": {
+    "high_terrain": {
+      "area_share": 0.04232805041063598,
+      "n_cycles": 1460,
+      "unmasked": {
+        "A": {
+          "per_seed": {
+            "42": 0.9664537829911005,
+            "43": 0.9662138671769248
+          },
+          "mean_of_per_seed": 0.9663338250840127,
+          "complete": true
+        },
+        "S": {
+          "per_seed": {
+            "42": 0.9868633187813536,
+            "43": 0.9853749479152913
+          },
+          "mean_of_per_seed": 0.9861191333483225,
+          "complete": true
+        }
+      },
+      "masked": {
+        "A": {
+          "per_seed": {
+            "42": null,
+            "43": null
+          },
+          "mean_of_per_seed": null,
+          "complete": false
+        },
+        "S": {
+          "per_seed": {
+            "42": null,
+            "43": null
+          },
+          "mean_of_per_seed": null,
+          "complete": false
+        }
+      }
+    },
+    "low_terrain": {
+      "area_share": 0.9576719335938797,
+      "n_cycles": 1460,
+      "unmasked": {
+        "A": {
+          "per_seed": {
+            "42": 0.7914383106697725,
+            "43": 0.7917680260240566
+          },
+          "mean_of_per_seed": 0.7916031683469146,
+          "complete": true
+        },
+        "S": {
+          "per_seed": {
+            "42": 0.7925728612542668,
+            "43": 0.7931620707455856
+          },
+          "mean_of_per_seed": 0.7928674659999262,
+          "complete": true
+        }
+      },
+      "masked": {
+        "A": {
+          "per_seed": {
+            "42": 0.7895658931544878,
+            "43": 0.7899035091134695
+          },
+          "mean_of_per_seed": 0.7897347011339786,
+          "complete": true
+        },
+        "S": {
+          "per_seed": {
+            "42": 0.7907490163449739,
+            "43": 0.7913437886651206
+          },
+          "mean_of_per_seed": 0.7910464025050472,
+          "complete": true
+        }
+      }
+    },
+    "land": {
+      "area_share": 0.2870549431138238,
+      "n_cycles": 1460,
+      "unmasked": {
+        "A": {
+          "per_seed": {
+            "42": 0.9040802092205966,
+            "43": 0.9043791379985484
+          },
+          "mean_of_per_seed": 0.9042296736095725,
+          "complete": true
+        },
+        "S": {
+          "per_seed": {
+            "42": 0.9095700060838802,
+            "43": 0.910999317085718
+          },
+          "mean_of_per_seed": 0.910284661584799,
+          "complete": true
+        }
+      },
+      "masked": {
+        "A": {
+          "per_seed": {
+            "42": 0.9031653875661821,
+            "43": 0.903492438639633
+          },
+          "mean_of_per_seed": 0.9033289131029076,
+          "complete": true
+        },
+        "S": {
+          "per_seed": {
+            "42": 0.9084972606424634,
+            "43": 0.909979338608758
+          },
+          "mean_of_per_seed": 0.9092382996256108,
+          "complete": true
+        }
+      }
+    },
+    "ocean": {
+      "area_share": 0.7129450408906919,
+      "n_cycles": 1460,
+      "unmasked": {
+        "A": {
+          "per_seed": {
+            "42": 0.7534873075599154,
+            "43": 0.7537898401336965
+          },
+          "mean_of_per_seed": 0.753638573846806,
+          "complete": true
+        },
+        "S": {
+          "per_seed": {
+            "42": 0.753999471495833,
+            "43": 0.7540213926064071
+          },
+          "mean_of_per_seed": 0.7540104320511201,
+          "complete": true
+        }
+      },
+      "masked": {
+        "A": {
+          "per_seed": {
+            "42": 0.7532795077021265,
+            "43": 0.7535867831318795
+          },
+          "mean_of_per_seed": 0.753433145417003,
+          "complete": true
+        },
+        "S": {
+          "per_seed": {
+            "42": 0.7537300438942316,
+            "43": 0.7537552407702433
+          },
+          "mean_of_per_seed": 0.7537426423322374,
+          "complete": true
+        }
+      }
+    }
+  },
+  "strata_fresh_recomputation": {
+    "land": {
+      "per_seed": {
+        "A_s42": 0.9031653875661821,
+        "A_s43": 0.903492438639633,
+        "S_s42": 0.9084972606424634,
+        "S_s43": 0.909979338608758
+      },
+      "A": 0.9033289131029076,
+      "S": 0.9092382996256108
+    },
+    "ocean": {
+      "per_seed": {
+        "A_s42": 0.7532795077021265,
+        "A_s43": 0.7535867831318795,
+        "S_s42": 0.7537300438942316,
+        "S_s43": 0.7537552407702433
+      },
+      "A": 0.753433145417003,
+      "S": 0.7537426423322374
+    },
+    "low_terrain": {
+      "per_seed": {
+        "A_s42": 0.7895658931544878,
+        "A_s43": 0.7899035091134695,
+        "S_s42": 0.7907490163449739,
+        "S_s43": 0.7913437886651206
+      },
+      "A": 0.7897347011339786,
+      "S": 0.7910464025050472
+    },
+    "high_terrain": {
+      "complete": false,
+      "na_channels": [
+        "geopotential@925hPa",
+        "geopotential@1000hPa",
+        "u_component_of_wind@925hPa",
+        "u_component_of_wind@1000hPa",
+        "v_component_of_wind@925hPa",
+        "v_component_of_wind@1000hPa",
+        "temperature@925hPa",
+        "temperature@1000hPa",
+        "specific_humidity@925hPa",
+        "specific_humidity@1000hPa",
+        "vertical_velocity@925hPa",
+        "vertical_velocity@1000hPa"
+      ],
+      "na_levels": [
+        "1000hPa",
+        "925hPa"
+      ]
+    }
+  },
+  "strata_cross_check": {
+    "land": {
+      "f5_json_mean_A": 0.9033289131029076,
+      "f5_json_mean_S": 0.9092382996256108,
+      "fresh_mean_A": 0.9033289131029076,
+      "fresh_mean_S": 0.9092382996256108,
+      "abs_diff_A": 0.0
+    },
+    "ocean": {
+      "f5_json_mean_A": 0.753433145417003,
+      "f5_json_mean_S": 0.7537426423322374,
+      "fresh_mean_A": 0.753433145417003,
+      "fresh_mean_S": 0.7537426423322374,
+      "abs_diff_A": 0.0
+    },
+    "low_terrain": {
+      "f5_json_mean_A": 0.7897347011339786,
+      "f5_json_mean_S": 0.7910464025050472,
+      "fresh_mean_A": 0.7897347011339786,
+      "fresh_mean_S": 0.7910464025050472,
+      "abs_diff_A": 0.0
+    },
+    "high_terrain": {
+      "f5_json": "NA (both seeds)",
+      "fresh": {
+        "complete": false,
+        "na_channels": [
+          "geopotential@925hPa",
+          "geopotential@1000hPa",
+          "u_component_of_wind@925hPa",
+          "u_component_of_wind@1000hPa",
+          "v_component_of_wind@925hPa",
+          "v_component_of_wind@1000hPa",
+          "temperature@925hPa",
+          "temperature@1000hPa",
+          "specific_humidity@925hPa",
+          "specific_humidity@1000hPa",
+          "vertical_velocity@925hPa",
+          "vertical_velocity@1000hPa"
+        ],
+        "na_levels": [
+          "1000hPa",
+          "925hPa"
+        ]
+      }
+    }
+  },
+  "wind_attribution": {
+    "definition": "per seed Δ = MSE_A − MSE_S (physical m²/s²), averaged over seeds; contribution = share × Δ̄; fraction = contribution / global Δ̄; vector = (Δ̄_u + Δ̄_v) before shares; partitions are mutually exclusive within a partition and are never added across partitions",
+    "global_delta_mse_A_minus_S": {
+      "u": 0.0024511069950130804,
+      "v": 0.0026083878331323584,
+      "vector": 0.005059494828145439
+    },
+    "global_mse_S": {
+      "u": 0.11313104098170554,
+      "v": 0.11909347813649623,
+      "vector": 0.23222451911820177
+    },
+    "global_mse_A": {
+      "u": 0.11558214797671862,
+      "v": 0.12170186596962859,
+      "vector": 0.2372840139463472
+    },
+    "net_near_zero": {
+      "u": false,
+      "v": false,
+      "vector": false
+    },
+    "partitions": {
+      "surface (land / ocean)": {
+        "sum_of_shares": 0.9999999840045157,
+        "sum_of_shares_ok": false,
+        "parts": {
+          "land": {
+            "share": 0.2870549431138238,
+            "delta_mean": {
+              "u": 0.0013610451183134406,
+              "v": 0.0012744437862124425,
+              "vector": 0.00263548890452589
+            },
+            "contribution": {
+              "u": 0.00039069472901281227,
+              "v": 0.00036583538855297886,
+              "vector": 0.0007565301175657931
+            },
+            "fraction_of_global": {
+              "u": 0.15939521604226312,
+              "v": 0.1402534484734407,
+              "vector": 0.14952680915045025
+            }
+          },
+          "ocean": {
+            "share": 0.7129450408906919,
+            "delta_mean": {
+              "u": 0.002890001539846948,
+              "v": 0.0031454773032396494,
+              "vector": 0.006035478843086611
+            },
+            "contribution": {
+              "u": 0.0020604122660003448,
+              "v": 0.002242552444578935,
+              "vector": 0.00430296471057929
+            },
+            "fraction_of_global": {
+              "u": 0.8406047839577682,
+              "v": 0.8597465515263888,
+              "vector": 0.8504731908494795
+            }
+          }
+        },
+        "sum_fraction": {
+          "u": 1.0000000000000313,
+          "v": 0.9999999999998296,
+          "vector": 0.9999999999999297
+        },
+        "sum_fraction_ok": {
+          "u": true,
+          "v": true,
+          "vector": true
+        },
+        "all_partitions_sum_to_one": true
+      },
+      "terrain (high / low)": {
+        "sum_of_shares": 0.9999999840045157,
+        "sum_of_shares_ok": false,
+        "parts": {
+          "high_terrain": {
+            "share": 0.04232805041063598,
+            "delta_mean": {
+              "u": 0.0009637562555241883,
+              "v": 0.0005164188983496076,
+              "vector": 0.001480175153873789
+            },
+            "contribution": {
+              "u": 4.0793923367393614e-05,
+              "v": 2.185900516234729e-05,
+              "vector": 6.265292852974061e-05
+            },
+            "fraction_of_global": {
+              "u": 0.016643061053797824,
+              "v": 0.008380274161951319,
+              "vector": 0.012383237982813808
+            }
+          },
+          "low_terrain": {
+            "share": 0.9576719335938797,
+            "delta_mean": {
+              "u": 0.0025168463093623097,
+              "v": 0.0027008506120285367,
+              "vector": 0.005217696921390846
+            },
+            "contribution": {
+              "u": 0.002410313071645623,
+              "v": 0.002586528827969582,
+              "vector": 0.004996841899615205
+            },
+            "fraction_of_global": {
+              "u": 0.9833569389461762,
+              "v": 0.9916197258378842,
+              "vector": 0.9876167620170888
+            }
+          }
+        },
+        "sum_fraction": {
+          "u": 0.999999999999974,
+          "v": 0.9999999999998356,
+          "vector": 0.9999999999999026
+        },
+        "sum_fraction_ok": {
+          "u": true,
+          "v": true,
+          "vector": true
+        },
+        "all_partitions_sum_to_one": true
+      },
+      "phase": {
+        "sum_of_shares": 1.0,
+        "sum_of_shares_ok": true,
+        "parts": {
+          "00Z": {
+            "share": 0.25,
+            "delta_mean": {
+              "u": 0.0013755732792417041,
+              "v": 0.0012740228589820934,
+              "vector": 0.0026495961382238253
+            },
+            "contribution": {
+              "u": 0.00034389331981042603,
+              "v": 0.00031850571474552336,
+              "vector": 0.0006623990345559563
+            },
+            "fraction_of_global": {
+              "u": 0.14030122736791864,
+              "v": 0.12210826576469516,
+              "vector": 0.13092197087960245
+            }
+          },
+          "06Z": {
+            "share": 0.25,
+            "delta_mean": {
+              "u": 0.0033816245325548992,
+              "v": 0.003656668996231023,
+              "vector": 0.007038293528785926
+            },
+            "contribution": {
+              "u": 0.0008454061331387248,
+              "v": 0.0009141672490577558,
+              "vector": 0.0017595733821964814
+            },
+            "fraction_of_global": {
+              "u": 0.3449078864605881,
+              "v": 0.35047213357070117,
+              "vector": 0.3477764958683542
+            }
+          },
+          "12Z": {
+            "share": 0.25,
+            "delta_mean": {
+              "u": 0.0013789636619656875,
+              "v": 0.001511727889545053,
+              "vector": 0.0028906915515107545
+            },
+            "contribution": {
+              "u": 0.0003447409154914219,
+              "v": 0.0003779319723862633,
+              "vector": 0.0007226728878776886
+            },
+            "fraction_of_global": {
+              "u": 0.14064702854376301,
+              "v": 0.14489101949705566,
+              "vector": 0.1428349889513742
+            }
+          },
+          "18Z": {
+            "share": 0.25,
+            "delta_mean": {
+              "u": 0.0036682665062899023,
+              "v": 0.0039911315877698625,
+              "vector": 0.007659398094059758
+            },
+            "contribution": {
+              "u": 0.0009170666265724756,
+              "v": 0.0009977828969424656,
+              "vector": 0.0019148495235149394
+            },
+            "fraction_of_global": {
+              "u": 0.3741438576277172,
+              "v": 0.3825285811674137,
+              "vector": 0.3784665443005955
+            }
+          }
+        },
+        "sum_fraction": {
+          "u": 0.9999999999999869,
+          "v": 0.9999999999998657,
+          "vector": 0.9999999999999263
+        },
+        "sum_fraction_ok": {
+          "u": true,
+          "v": true,
+          "vector": true
+        },
+        "all_partitions_sum_to_one": true
+      },
+      "surface × phase": {
+        "sum_of_shares": 0.9999999840045157,
+        "sum_of_shares_ok": false,
+        "parts": {
+          "land×00Z": {
+            "share": 0.07176373577845595,
+            "delta_mean": {
+              "u": 0.0009378680257828911,
+              "v": 0.0007251817663301088,
+              "vector": 0.001663049792112986
+            },
+            "contribution": {
+              "u": 6.73049131973455e-05,
+              "v": 5.2041752670267914e-05,
+              "vector": 0.00011934666586761242
+            },
+            "fraction_of_global": {
+              "u": 0.027458986218994626,
+              "v": 0.019951692769465214,
+              "vector": 0.023588652606916297
+            }
+          },
+          "land×06Z": {
+            "share": 0.07176373577845595,
+            "delta_mean": {
+              "u": 0.0017319245975088854,
+              "v": 0.001442972899228824,
+              "vector": 0.0031748974967377094
+            },
+            "contribution": {
+              "u": 0.0001242893792038363,
+              "v": 0.00010355312587572987,
+              "vector": 0.0002278425050795662
+            },
+            "fraction_of_global": {
+              "u": 0.05070744747443105,
+              "v": 0.03970004941764166,
+              "vector": 0.04503265895482336
+            }
+          },
+          "land×12Z": {
+            "share": 0.07176373577845595,
+            "delta_mean": {
+              "u": 0.0006535506986005968,
+              "v": 0.001038991053941396,
+              "vector": 0.001692541752541979
+            },
+            "contribution": {
+              "u": 4.690123965219853e-05,
+              "v": 7.456187947122982e-05,
+              "vector": 0.00012146311912342735
+            },
+            "fraction_of_global": {
+              "u": 0.019134717394067996,
+              "v": 0.028585426800465486,
+              "vector": 0.024006965764198585
+            }
+          },
+          "land×18Z": {
+            "share": 0.07176373577845595,
+            "delta_mean": {
+              "u": 0.002120837151361469,
+              "v": 0.0018906294253499892,
+              "vector": 0.004011466576711455
+            },
+            "contribution": {
+              "u": 0.00015219919695943763,
+              "v": 0.00013567863053579062,
+              "vector": 0.000287877827495228
+            },
+            "fraction_of_global": {
+              "u": 0.06209406495477176,
+              "v": 0.05201627948588343,
+              "vector": 0.05689853182452008
+            }
+          },
+          "ocean×00Z": {
+            "share": 0.17823626022267297,
+            "delta_mean": {
+              "u": 0.0015518077313088352,
+              "v": 0.001495004224967178,
+              "vector": 0.003046811956276013
+            },
+            "contribution": {
+              "u": 0.00027658840661311734,
+              "v": 0.00026646396207524547,
+              "vector": 0.0005430523686883627
+            },
+            "fraction_of_global": {
+              "u": 0.11284224114893904,
+              "v": 0.10215657299522612,
+              "vector": 0.10733331827268988
+            }
+          },
+          "ocean×06Z": {
+            "share": 0.17823626022267297,
+            "delta_mean": {
+              "u": 0.004045847646455249,
+              "v": 0.004547975379248503,
+              "vector": 0.008593823025703759
+            },
+            "contribution": {
+              "u": 0.0007211167539348867,
+              "v": 0.000810614123182046,
+              "vector": 0.001531730877116934
+            },
+            "fraction_of_global": {
+              "u": 0.29420043898615633,
+              "v": 0.31077208415306723,
+              "vector": 0.3027438369135345
+            }
+          },
+          "ocean×12Z": {
+            "share": 0.17823626022267297,
+            "delta_mean": {
+              "u": 0.0016710386285435919,
+              "v": 0.001702067203026375,
+              "vector": 0.0033731058315699114
+            },
+            "contribution": {
+              "u": 0.0002978396758392342,
+              "v": 0.0003033700929150861,
+              "vector": 0.0006012097687543104
+            },
+            "fraction_of_global": {
+              "u": 0.12151231114969942,
+              "v": 0.11630559269661035,
+              "vector": 0.11882802318718533
+            }
+          },
+          "ocean×18Z": {
+            "share": 0.17823626022267297,
+            "delta_mean": {
+              "u": 0.004291312153079825,
+              "v": 0.004836862405717242,
+              "vector": 0.009128174558797067
+            },
+            "contribution": {
+              "u": 0.0007648674296130548,
+              "v": 0.0008621042664066823,
+              "vector": 0.0016269716960197371
+            },
+            "fraction_of_global": {
+              "u": 0.3120497926729523,
+              "v": 0.33051230168153306,
+              "vector": 0.32156801247608047
+            }
+          }
+        },
+        "sum_fraction": {
+          "u": 1.0000000000000127,
+          "v": 0.9999999999998926,
+          "vector": 0.9999999999999486
+        },
+        "sum_fraction_ok": {
+          "u": true,
+          "v": true,
+          "vector": true
+        },
+        "all_partitions_sum_to_one": true
+      },
+      "terrain × phase": {
+        "sum_of_shares": 0.9999999840045157,
+        "sum_of_shares_ok": false,
+        "parts": {
+          "high_terrain×00Z": {
+            "share": 0.010582012602658996,
+            "delta_mean": {
+              "u": 9.46243122654511e-05,
+              "v": 0.0002275413908168697,
+              "vector": 0.0003221657030823277
+            },
+            "contribution": {
+              "u": 1.0013156649109436e-06,
+              "v": 2.407845865250671e-06,
+              "vector": 3.409161530161688e-06
+            },
+            "fraction_of_global": {
+              "u": 0.0004085156898283831,
+              "v": 0.0009231165069341468,
+              "vector": 0.0006738146091575942
+            }
+          },
+          "high_terrain×06Z": {
+            "share": 0.010582012602658996,
+            "delta_mean": {
+              "u": 0.0022103916656299114,
+              "v": 0.0010352743319402592,
+              "vector": 0.003245665997570174
+            },
+            "contribution": {
+              "u": 2.339039246250813e-05,
+              "v": 1.0955286027801195e-05,
+              "vector": 3.4345678490309364e-05
+            },
+            "fraction_of_global": {
+              "u": 0.009542787201903973,
+              "v": 0.004200021901898393,
+              "vector": 0.006788361221212829
+            }
+          },
+          "high_terrain×12Z": {
+            "share": 0.010582012602658996,
+            "delta_mean": {
+              "u": -0.000445472821469485,
+              "v": -0.0008625007005344451,
+              "vector": -0.0013079735220039301
+            },
+            "contribution": {
+              "u": -4.713999010932151e-06,
+              "v": -9.12699328285771e-06,
+              "vector": -1.3840992293789862e-05
+            },
+            "fraction_of_global": {
+              "u": -0.0019232122549211665,
+              "v": -0.0034990936420284152,
+              "vector": -0.002735647088083552
+            }
+          },
+          "high_terrain×18Z": {
+            "share": 0.010582012602658996,
+            "delta_mean": {
+              "u": 0.0019954818656708964,
+              "v": 0.0016653605711759445,
+              "vector": 0.003660842436846834
+            },
+            "contribution": {
+              "u": 2.111621425090691e-05,
+              "v": 1.762286655215523e-05,
+              "vector": 3.8739080803062066e-05
+            },
+            "fraction_of_global": {
+              "u": 0.008614970416986724,
+              "v": 0.0067562293951479975,
+              "vector": 0.0076567092405274585
+            }
+          },
+          "low_terrain×00Z": {
+            "share": 0.23941798339846992,
+            "delta_mean": {
+              "u": 0.00143218984337877,
+              "v": 0.0013202762148161185,
+              "vector": 0.00275246605819493
+            },
+            "contribution": {
+              "u": 0.0003428920041455156,
+              "v": 0.00031609786888024016,
+              "vector": 0.0006589898730257657
+            },
+            "fraction_of_global": {
+              "u": 0.13989271167809048,
+              "v": 0.12118514925774854,
+              "vector": 0.13024815627043915
+            }
+          },
+          "low_terrain×06Z": {
+            "share": 0.23941798339846992,
+            "delta_mean": {
+              "u": 0.0034333917987610686,
+              "v": 0.003772531829936636,
+              "vector": 0.007205923628697715
+            },
+            "contribution": {
+              "u": 0.0008220157406762203,
+              "v": 0.0009032119630299688,
+              "vector": 0.0017252277037061916
+            },
+            "fraction_of_global": {
+              "u": 0.3353650992586856,
+              "v": 0.3462721116688083,
+              "vector": 0.34098813464714517
+            }
+          },
+          "low_terrain×12Z": {
+            "share": 0.23941798339846992,
+            "delta_mean": {
+              "u": 0.001459601779038977,
+              "v": 0.0016166662176956281,
+              "vector": 0.003076267996734605
+            },
+            "contribution": {
+              "u": 0.000349454914502331,
+              "v": 0.00038705896566911907,
+              "vector": 0.00073651388017145
+            },
+            "fraction_of_global": {
+              "u": 0.14257024079867475,
+              "v": 0.14839011313908332,
+              "vector": 0.1455706360394521
+            }
+          },
+          "low_terrain×18Z": {
+            "share": 0.23941798339846992,
+            "delta_mean": {
+              "u": 0.0037422018162705517,
+              "v": 0.004093928185666042,
+              "vector": 0.007836130001936586
+            },
+            "contribution": {
+              "u": 0.000895950412321587,
+              "v": 0.0009801600303903206,
+              "vector": 0.0018761104427119058
+            },
+            "fraction_of_global": {
+              "u": 0.3655288872107379,
+              "v": 0.3757723517722696,
+              "vector": 0.37080983506007364
+            }
+          }
+        },
+        "sum_fraction": {
+          "u": 0.9999999999999867,
+          "v": 0.9999999999998619,
+          "vector": 0.9999999999999244
+        },
+        "sum_fraction_ok": {
+          "u": true,
+          "v": true,
+          "vector": true
+        },
+        "all_partitions_sum_to_one": true
+      }
+    },
+    "cells": {},
+    "combos": {
+      "06Z+18Z": {
+        "u": 0.7190517440883053,
+        "v": 0.7330007147381149,
+        "vector": 0.7262430401689497
+      },
+      "ocean×06Z+ocean×18Z": {
+        "u": 0.6062502316591086,
+        "v": 0.6412843858346003,
+        "vector": 0.624311849389615
+      },
+      "00Z+12Z": {
+        "u": 0.28094825591168165,
+        "v": 0.2669992852617508,
+        "vector": 0.27375695983097664
+      },
+      "land 06Z+18Z": {
+        "u": 0.11280151242920282,
+        "v": 0.09171632890352509,
+        "vector": 0.10193119077934344
+      }
+    },
+    "all_partitions_ok": true
+  },
+  "corrections": [
+    {
+      "id": "C1",
+      "where": "2026-12-20_phase1a_1_nc_audit_修复与复核报告.md §1(5)/§6；f5_masked_sensitivity.json advantage_decomposition.note",
+      "original": "“掩码后保留 A 优势的 95.9 %，即 A 相对 S 的优势只有 4.1 % 来自地下格点”",
+      "new": "掩码后/无掩码的 A−S score² 差之比 = 0.959 是**敏感性比较**（掩码同时改变所有模型的误差与逐通道分母），不能解释为地下层对 A 优势的精确因果贡献",
+      "data_key": "f5_masked_sensitivity.json → advantage_decomposition.retained_fraction_masked_over_unmasked",
+      "affects_decision": false
+    },
+    {
+      "id": "C2",
+      "where": "同上 §1(6)/§7；f6_wind_review.json main_sources",
+      "original": "“72 % 来自 06Z/18Z”“海洋×06Z/18Z 约占 60 %”（未给矢量风、未按种子先差后均值列明）",
+      "new": "06Z+18Z：U 71.91 % / V 73.30 % / 矢量 72.62 %；海洋×06Z+海洋×18Z：U 60.63 % / V 64.13 % / 矢量 62.43 %（每种子 MSE_A−MSE_S 先算再平均，乘分母份额，除全球同分量差；矢量先加 U、V 的 MSE 差）",
+      "data_key": "f6_wind_review.json → table[*].models[*].mse_u/mse_v, area_share, n_cycles",
+      "affects_decision": false
+    },
+    {
+      "id": "C3",
+      "where": "同上 §6 分层表；f5_masked_sensitivity.json strata",
+      "original": "分层行给出单种子值（如陆地 A 0.90317 / S 0.90850）而未标明为 s42",
+      "new": "按种子先开方再取均值（二值掩码后）：陆地 A 0.903329 / S 0.909238；海洋 0.753433 / 0.753743；低地 0.789735 / 0.791046；高地整体 NA（925/1000 hPa 无有效样本）",
+      "data_key": "f5_masked_sensitivity.json → strata.<k>.masked.<model>.score",
+      "affects_decision": false
+    },
+    {
+      "id": "C4",
+      "where": "所有 A vs S 区间文案（f4_phase_analysis / f5_masked_sensitivity / f6_wind_review）",
+      "original": "bootstrap 的 L/H 由均分排序决定（本数据恰好 A 低）",
+      "new": "方向按模型名固定：分析场收益 r = 100×(S−A)/S（正值 = A 更好），风退化 100×(A−S)/S（正值 = A 更差）；每个结果带 numerator / reference / unit；本数据数值不变",
+      "data_key": "*.A_vs_S_*bootstrap → numerator, reference, unit, fixed_by",
+      "affects_decision": false
+    },
+    {
+      "id": "C5",
+      "where": "f7_candidate_registry.json（phase1a_1）",
+      "original": "F7 条件由排序得到的 both_seeds_favour_A 等标志判断",
+      "new": "新增独立 f7_shadow_decision.json：按具名分数逐对检查 A_s < S_s，并与 r、区间、F1–F6 一致；与旧登记一致（不改旧 registry）",
+      "data_key": "f7_shadow_decision.json",
+      "affects_decision": false
+    },
+    {
+      "id": "C6",
+      "where": "f5f6_forward.json（phase1a_1 恢复版）",
+      "original": "恢复摘要中写死 GPU 3 / UUID / 耗时，strata 布尔化",
+      "new": "R2：正常结束与恢复共用 summarize_forward；设备 / 耗时只来自本次 header / 日志，缺失为 null 并标来源；v1 文件显式转换 strata_den（原始格点数 → cos-lat 面积）",
+      "data_key": "r2_rebuild_identity.json",
+      "affects_decision": false
+    }
+  ],
+  "passed": true
+}

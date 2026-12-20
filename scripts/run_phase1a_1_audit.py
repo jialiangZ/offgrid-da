@@ -53,9 +53,15 @@ def resolve_paths(args) -> tuple[Path, Path]:
     for a, b in ((src, out), (out, src)):
         if a == b or a in b.parents:
             raise SystemExit(f"refusing overlapping source / output paths: source={src} out={out}")
-    audit_root = (ROOT / "outputs/phase1a_1_nc_audit").resolve()
-    if audit_root not in out.parents:
-        raise SystemExit(f"output must live under outputs/phase1a_1_nc_audit/: {out}")
+    allowed = [(ROOT / "outputs/phase1a_1_nc_audit").resolve(), (ROOT / "outputs/phase1a_2_nc_fix_overfit").resolve()]
+    if not any(r in out.parents for r in allowed):
+        raise SystemExit(f"output must live under outputs/phase1a_1_nc_audit/ or outputs/phase1a_2_nc_fix_overfit/ (resolved): {out}")
+    prior = getattr(args, "prior", None)
+    if prior:
+        pr = Path(prior).resolve()
+        for a, b in ((pr, out), (out, pr)):
+            if a == b or a in b.parents:
+                raise SystemExit(f"refusing overlapping prior / output paths: prior={pr} out={out}")
     return src, out
 
 
@@ -465,14 +471,18 @@ def stage_f5f6(args):
     """One full-year forward per finalist weight (+ background), batch 1, FP32 / TF32 off / deterministic: per cycle and per model the
     unmasked SSE (replay check against the main table), the F5 masked SSE with per-channel denominators (binary level mask and the
     fractional robustness variant) and the F6 strata SSE (land / ocean / high / low terrain; phase from the cycle).  No prediction field
-    is stored."""
+    is stored.  R2: the file starts with a signature header (format v2) and the summary is produced by the shared ``summarize_forward``."""
     src, out = resolve_paths(args); S = load_sources(src)
     torch, device, devrec = _gpu_setup(args)
     from offgrid_da.data.full_state_data import PRESSURE
     ds = lib.NCStateDataset("val", cache_dir=src / "cache")
-    ps_man = json.loads((out / "f5_ps_manifest.json").read_text())
+    ps_manifest_path = out / "f5_ps_manifest.json" if (out / "f5_ps_manifest.json").exists() else (Path(args.prior) / "f5_ps_manifest.json" if args.prior else None)
+    if ps_manifest_path is None or not ps_manifest_path.exists():
+        raise SystemExit("ps manifest not found (run --stage ps or pass --prior)")
+    ps_man = json.loads(ps_manifest_path.read_text())
     if ps_man["n_cycles"] != len(ds):
         raise SystemExit("ps manifest incomplete")
+    ps_dir = ps_manifest_path.parent / "f5_ps"
     weights = {"A_s42": ("A", 42), "A_s43": ("A", 43), "S_s42": ("S", 42), "S_s43": ("S", 43)}
     models = {}; cand = {f"{c['arm']}_s{c['seed']}": c["sha256"] for c in S["decision"]["candidate_list"]}
     for name, (arm, seed) in weights.items():
@@ -485,15 +495,16 @@ def stage_f5f6(args):
     lat0 = lib.latitude_weights(torch.zeros(1, 1, 121, 240, device=device)).double()
     S_tr = {k: torch.from_numpy(np.asarray(v, np.float32)).to(device)[None, None].double() for k, v in strata_np.items()}
     den_tr = {k: float((lat0 * v).sum()) for k, v in S_tr.items()}          # cos-lat area of the stratum (same as lib.evaluate's strat_den)
-    hist = {n: {r["valid_time"]: r for r in S["records"][n]} for n in list(weights) + ["background"]}
     path = out / "f5f6_per_cycle.jsonl"
-    replay = {n: {"bitwise": 0, "max_abs": 0.0, "max_rel": 0.0} for n in list(weights) + ["background"]}
-    t0 = time.time(); n_cyc = 0; tot = {n: np.zeros(82) for n in list(weights) + ["background"]}
-    lat_g = lib.latitude_weights(torch.zeros(1, 1, 121, 240, device=device)).double()
+    header = forward_signatures(S, src, ps_manifest_path, strata_np)
+    header.update(device=devrec, started=lib.now(), forward_passes_per_weight=1, prediction_fields_stored=False, git=git_state())
+    t0 = time.time(); n_cyc = 0
+    lat_g = lat0
     with path.open("w") as f, torch.inference_mode():
+        write_forward_header(f, header)
         for i in range(len(ds)):
             s = ds[i]; x = s["background_normalized"][None].to(device); y = s["target_normalized"][None].to(device); vt = s["valid_time"]
-            z = np.load(out / "f5_ps" / f"ps_{pd.Timestamp(vt):%Y%m%d%H}.npz"); ps = z["ps_pa"]; frac13 = z["frac_valid_level"]
+            z = np.load(ps_dir / f"ps_{pd.Timestamp(vt):%Y%m%d%H}.npz"); ps = z["ps_pa"]; frac13 = z["frac_valid_level"]
             m13 = alib.level_valid_mask(ps, PRESSURE); m82 = torch.from_numpy(alib.channel_valid_mask(ps, PRESSURE)).to(device).double()[None]      # [1, 82, H, W]
             f82 = torch.from_numpy(np.concatenate([np.ones((4, 121, 240), np.float32), np.concatenate([frac13] * 6, 0)]).astype(np.float32)).to(device).double()[None]
             mask_den = (lat_g * m82).sum((0, 2, 3)).cpu().numpy(); frac_den = (lat_g * f82).sum((0, 2, 3)).cpu().numpy()
@@ -503,27 +514,22 @@ def stage_f5f6(args):
                         "strata": {k: (err * v).sum((0, 2, 3)).cpu().numpy().tolist() for k, v in S_tr.items()}, "strata_masked": {k: (err * v * m82).sum((0, 2, 3)).cpu().numpy().tolist() for k, v in S_tr.items()}}
             rec = {"valid_time": vt, "hour": int(s["hour"]), "index": i, "den": den, "ps_pa_min": float(ps.min()), "ps_pa_max": float(ps.max()), "mask_den": mask_den.tolist(), "frac_den": frac_den.tolist(),
                    "strata_den": den_tr, "strata_mask_den": {k: (lat_g * v * m82).sum((0, 2, 3)).cpu().numpy().tolist() for k, v in S_tr.items()}, "strata_frac_den": {k: (lat_g * v * f82).sum((0, 2, 3)).cpu().numpy().tolist() for k, v in S_tr.items()},
-                   "level_valid_area_fraction": {str(PRESSURE[p]): float(m13[p].astype(np.float64).mean()) for p in range(13)}, "models": {}}
-            h = hist["background"][vt]; a = acc(err_lat); rec["models"]["background"] = a
-            d_ = np.asarray(a["sse"]) - np.asarray(h["sse"]); replay["background"]["bitwise"] += int(np.array_equal(a["sse"], h["sse"])); replay["background"]["max_abs"] = max(replay["background"]["max_abs"], float(np.abs(d_).max())); replay["background"]["max_rel"] = max(replay["background"]["max_rel"], float(np.max(np.abs(d_) / np.maximum(np.abs(h["sse"]), 1e-300))))
-            tot["background"] += a["sse"]
+                   "level_valid_area_fraction": {str(PRESSURE[p_]): float(m13[p_].astype(np.float64).mean()) for p_ in range(13)}, "models": {}}
+            rec["models"]["background"] = acc(err_lat)
             for name, m in models.items():
-                err = ((m(x, g)["analysis"].double() - y.double()).square() * lat_g)
-                a = acc(err); rec["models"][name] = a; h = hist[name][vt]
-                d_ = np.asarray(a["sse"]) - np.asarray(h["sse"]); replay[name]["bitwise"] += int(np.array_equal(a["sse"], h["sse"])); replay[name]["max_abs"] = max(replay[name]["max_abs"], float(np.abs(d_).max())); replay[name]["max_rel"] = max(replay[name]["max_rel"], float(np.max(np.abs(d_) / np.maximum(np.abs(h["sse"]), 1e-300))))
-                tot[name] += a["sse"]
+                rec["models"][name] = acc((m(x, g)["analysis"].double() - y.double()).square() * lat_g)
             f.write(json.dumps(rec) + "\n"); n_cyc += 1
             if n_cyc % 200 == 0:
                 lib.log(f"F5/F6 forward {n_cyc}/{len(ds)} ({n_cyc / (time.time() - t0):.1f} cycles/s)")
-    w = np.asarray(lib.loss_statistics()["loss_weights"]); den_tot = float(np.sum([hist["background"][t]["den"] for t in hist["background"]]))
-    scores = {n: float(np.sqrt((tot[n] / den_tot * w).sum())) for n in tot}
-    summary = {"generated": lib.now(), "git": git_state(), "device": devrec, "source": str(src), "n_cycles": n_cyc, "seconds": time.time() - t0, "cycles_per_s": n_cyc / (time.time() - t0), "per_cycle_file": _rel(path),
-               "replay_vs_historical_per_cycle": replay, "annual_score_from_this_pass": scores, "annual_score_historical": {n: S["summaries"][n]["score"] for n in scores},
-               "annual_score_abs_diff": {n: abs(scores[n] - S["summaries"][n]["score"]) for n in scores}, "forward_passes_per_weight": 1, "prediction_fields_stored": False,
-               "strata": {k: int(v.sum()) for k, v in strata_np.items()}, "strata_den": den_tr, "note": "masked = binary level mask p×100 ≤ ps (1.5° ps); frac = box-mean fraction of 0.25° cells with p ≤ sp; both shared by all models"}
-    summary["replay_ok"] = all(summary["annual_score_abs_diff"][n] <= 1e-9 for n in scores)
-    lib.atomic_json(out / "f5f6_forward.json", alib.sanitize(summary))
-    print(json.dumps({k: summary[k] for k in ("n_cycles", "seconds", "replay_ok", "annual_score_abs_diff", "replay_vs_historical_per_cycle")}, indent=1))
+        f.flush(); os.fsync(f.fileno())
+    seconds = time.time() - t0
+    # normal completion: the same statistics function as the recovery path (R2)
+    header2, recs, sha = read_forward_file(path)
+    validation = validate_forward(recs, header2, S)
+    fwd = summarize_forward(recs, header2, S, validation, per_cycle_sha256=sha, per_cycle_file=_rel(path))
+    run_meta = {"recovered": False, "device_of_pass": devrec, "device_of_pass_source": "this run (device guard record)", "recovery_device": None, "timing": {"source": "in-process timer", "available": True, "seconds": seconds, "cycles_per_s": n_cyc / seconds}}
+    lib.atomic_json(out / "f5f6_forward.json", alib.sanitize({**fwd, "generated": lib.now(), "git": git_state(), "run_meta": run_meta}))
+    print(json.dumps({k: fwd[k] for k in ("n_cycles", "replay_ok", "annual_score_abs_diff")} | {"validation_ok": validation["ok"], "seconds": seconds, "strata_den_check": fwd["strata_den_check_vs_mother_tables"]["max_abs_diff"]}, indent=1))
 
 
 # ---------------------------------------------------------------------------------------------
@@ -674,13 +680,14 @@ def stage_f4_phase(args, S=None):
         sse_h = {n: al["sse"][n][sel] for n in models}
         for n in models:
             rec["scores"][n] = float(lib.scores_from_sse(sse_h[n].sum(0), den_h, w))
-        # paired 7-day bootstrap within the phase (365 days, one cycle per day per phase)
-        boot = alib.recompute_decision_from_models({(a, s): al["sse"][f"{a}_s{s}"][sel] for a in "AS" for s in (42, 43)}, al["den"][sel], day_h, w, blocks=(7,), n_boot=None)
-        rec["A_vs_S"] = {"r_percent_2seed": boot["bootstrap"]["7"]["r_point"], "r_per_seed": boot["bootstrap"]["7"]["r_per_seed"], "ci95_7day": boot["bootstrap"]["7"]["ci95"], "ci95_7day_per_seed": boot["bootstrap"]["7"]["ci95_per_seed"],
-                         "mean_scores": boot["mean_score"], "score_abs_diff_A_minus_S_2seed": boot["mean_score"]["A"] - boot["mean_score"]["S"]}
+        # paired 7-day bootstrap within the phase (365 days, one cycle per day per phase); r = 100 × (S − A) / S fixed by NAME (R1): a phase where S wins gets r < 0
+        boot = alib.bootstrap_named_relative({a: {s: al["sse"][f"{a}_s{s}"][sel] for s in (42, 43)} for a in "AS"}, al["den"][sel], day_h, w, (42, 43), 7, high="S", low="A", reference="S")
+        rec["A_vs_S"] = {"r_percent_2seed": boot["r_point"], "r_per_seed": boot["r_per_seed"], "ci95_7day": boot["ci95"], "ci95_7day_per_seed": boot["ci95_per_seed"],
+                         "mean_scores": boot["mean_score"], "score_per_seed": boot["score"], "score_abs_diff_A_minus_S_2seed": boot["mean_score"]["A"] - boot["mean_score"]["S"],
+                         "numerator": boot["numerator"], "reference": boot["reference"], "unit": boot["unit"], "direction": boot["direction"], "S_wins_phase_2seed": bool(boot["r_point"] < 0)}
         sq = {}
         for a in "AS":
-            sq[a] = np.mean([boot["scores"][f"{a}_s{s}"] ** 2 for s in (42, 43)])
+            sq[a] = np.mean([boot["score"][a][str(s)] ** 2 for s in (42, 43)])
         rec["delta_score2_A_minus_S"] = float(sq["A"] - sq["S"]); rec["delta_score2_contribution_to_global"] = float(shares[str(h)] * (sq["A"] - sq["S"]))
         rec["background_minus_A_score2"] = float(rec["scores"]["background"] ** 2 - sq["A"])
         rep["phases"][str(h)] = rec
@@ -702,39 +709,253 @@ def stage_f4_phase(args, S=None):
 MODELS_F5 = ["background", "A_s42", "A_s43", "S_s42", "S_s43"]
 
 
-def _load_forward(out: Path, src: Path | None = None):
-    recs = alib.load_jsonl(out / "f5f6_per_cycle.jsonl")
-    if not (out / "f5f6_forward.json").exists():
-        # recovery: the forward pass wrote every per-cycle record; rebuild the replay / annual summary from them (CPU only, no second GPU pass)
-        if src is None:
-            raise SystemExit("f5f6_forward.json missing and no source given")
-        S = load_sources(src); w = np.asarray(lib.loss_statistics()["loss_weights"])
-        names = MODELS_F5; hist = {n: {r["valid_time"]: r for r in S["records"][n]} for n in names}
-        rep = {n: {"bitwise": 0, "max_abs": 0.0, "max_rel": 0.0} for n in names}; tot = {n: np.zeros(82) for n in names}; den_tot = 0.0
-        for r in recs:
-            den_tot += r["den"]
-            for n in names:
-                a = np.asarray(r["models"][n]["sse"]); h = np.asarray(hist[n][r["valid_time"]]["sse"]); tot[n] += a
-                d_ = a - h; rep[n]["bitwise"] += int(np.array_equal(a, h)); rep[n]["max_abs"] = max(rep[n]["max_abs"], float(np.abs(d_).max())); rep[n]["max_rel"] = max(rep[n]["max_rel"], float(np.max(np.abs(d_) / np.maximum(np.abs(h), 1e-300))))
-        scores = {n: float(np.sqrt((tot[n] / den_tot * w).sum())) for n in names}
-        fwd = {"generated": lib.now(), "recovered_from_per_cycle_file": True, "device": {"physical_index": 3, "uuid": "7f325da3-4c4e-9abc-9b82-13bd9b7dac72", "note": "GPU 3 (log outputs/phase1a_1_nc_audit/<run>/logs/f5f6_forward.log); settings FP32, TF32 off, deterministic"},
-               "source": str(src), "n_cycles": len(recs), "per_cycle_file": _rel(out / "f5f6_per_cycle.jsonl"), "replay_vs_historical_per_cycle": rep, "annual_score_from_this_pass": scores,
-               "annual_score_historical": {n: S["summaries"][n]["score"] for n in names}, "annual_score_abs_diff": {n: abs(scores[n] - S["summaries"][n]["score"]) for n in names},
-               "forward_passes_per_weight": 1, "prediction_fields_stored": False, "strata": {k: int(sum(recs[0]["strata_den"][k] for _ in [0]) > 0) for k in recs[0]["strata_den"]},
-               "note": "masked = binary level mask p×100 ≤ ps (1.5° ps); frac = box-mean fraction of 0.25° cells with p ≤ sp; both shared by all models"}
-        fwd["replay_ok"] = all(v <= 1e-9 for v in fwd["annual_score_abs_diff"].values())
-        lib.atomic_json(out / "f5f6_forward.json", alib.sanitize(fwd))
-    fwd = json.loads((out / "f5f6_forward.json").read_text())
-    times = [r["valid_time"] for r in recs]; days, day_of_cycle, _ = alib.day_axis(times)
+FORWARD_FORMAT_VERSION = 2
+FORWARD_META_KEYS = ("generated", "git", "run_meta", "per_cycle_file")   # run metadata (timestamps, git, device / timing, file location) stripped when comparing a normally finished summary with a recovered one; the per-cycle sha256 stays
+
+
+class ForwardValidationError(ValueError):
+    """Raised when a per-cycle forward file (or its header) fails the R2 evidence checks; ``.report`` lists every failed check."""
+    def __init__(self, message: str = "forward file validation failed", report: dict | None = None):
+        super().__init__(message if report is None else message + " " + json.dumps({k: v for k, v in report.get("checks", {}).items() if not v.get("ok", False)}, default=str)[:1500])
+        self.report = report or {}
+
+
+def forward_signatures(S: dict, src: Path, ps_manifest_path: Path | None, strata_np: dict) -> dict:
+    """Everything the per-cycle forward file depends on: data signature, weight / config sha256, static fields, loss weights, ps manifest,
+    the expected 2021 axis and the strata geometry (cell counts AND cos-lat areas, kept apart)."""
+    weights = {"A_s42": ("A", 42), "A_s43": ("A", 43), "S_s42": ("S", 42), "S_s43": ("S", 43)}
     import torch
-    lat_np = lib.latitude_weights(torch.zeros(1, 1, 121, 240)).double().numpy()[0, 0, :, 0]          # cos-lat per row [121]
-    sm = lib.stratum_masks({})
-    strata_den_coslat = {k: float((np.asarray(v, np.float64) * lat_np[:, None]).sum()) for k, v in sm.items()}
-    stored = {k: recs[0]["strata_den"][k] for k in recs[0]["strata_den"]}
-    A = {"recs": recs, "fwd": fwd, "times": times, "day_of_cycle": np.asarray(day_of_cycle), "n_days": len(days),
+    lat_np = lib.latitude_weights(torch.zeros(1, 1, 121, 240)).double().numpy()[0, 0, :, 0]
+    times = [t.isoformat() for t in alib.expected_axis(2021)]
+    return {"data_signature_val": S["preparation"]["signatures"]["val"], "data_signature_train": S["preparation"]["signatures"]["train"],
+            "weights_sha256": {n: lib.sha256_file(src / "runs" / a / f"seed{sd}" / "best.pt") for n, (a, sd) in weights.items()},
+            "config_sha256": {n: lib.sha256_file(src / "runs" / a / f"seed{sd}" / "config.json") for n, (a, sd) in weights.items()},
+            "static_standardized_sha256": lib.static_sha(), "static_npz_sha256": lib.sha256_file(lib.STATIC_NPZ), "loss_statistics_sha256": lib.sha256_file(lib.LOSS_STATS),
+            "normalization_sha256": lib.sha256_file(lib.NORMALIZATION), "ps_manifest_sha256": lib.sha256_file(ps_manifest_path) if ps_manifest_path and Path(ps_manifest_path).exists() else None,
+            "expected_axis_sha256": hashlib.sha256("\n".join(times).encode()).hexdigest(),
+            "strata_geometry": {k: {"cells": int(np.asarray(v).sum()), "cos_lat_area": float((np.asarray(v, np.float64) * lat_np[:, None]).sum())} for k, v in strata_np.items()},
+            "global_cos_lat_area": float(lat_np.sum() * 240), "grid_cells": 121 * 240, "n_cycles": len(times)}
+
+
+def write_forward_header(f, header: dict) -> None:
+    f.write(json.dumps({"kind": "header", "format_version": FORWARD_FORMAT_VERSION, **header}) + "\n")
+
+
+def read_forward_file(path: Path):
+    """→ (header or None, records, sha256 of the file).  A v1 file (phase1a_1: no header line, raw cell counts in strata_den) is recognised explicitly."""
+    raw = Path(path).read_bytes(); sha = hashlib.sha256(raw).hexdigest()
+    lines = raw.decode().split("\n")
+    rows = [l for l in lines if l.strip()]
+    if not rows:
+        raise ForwardValidationError("empty forward file")
+    first = json.loads(rows[0])
+    if first.get("kind") == "header":
+        return first, [json.loads(l) for l in rows[1:]], sha
+    return None, [json.loads(l) for l in rows], sha
+
+
+def strata_coslat_areas() -> dict:
+    import torch
+    lat_np = lib.latitude_weights(torch.zeros(1, 1, 121, 240)).double().numpy()[0, 0, :, 0]
+    return {k: float((np.asarray(v, np.float64) * lat_np[:, None]).sum()) for k, v in lib.stratum_masks({}).items()}
+
+
+def reconstruct_header_v1(S: dict, src: Path, ps_manifest_path: Path | None) -> dict:
+    """Header for a legacy (phase1a_1) per-cycle file: signatures taken from the read-only source now (so the file is still bound to the weights /
+    data / ps it was produced from), flagged as reconstructed.  The stored strata_den of v1 files were raw cell counts."""
+    h = forward_signatures(S, src, ps_manifest_path, lib.stratum_masks({}))
+    h.update(format_version=1, header_reconstructed=True, reconstruction_source="phase1a_1 per-cycle file without header; signatures re-read from the read-only mother run",
+             strata_den_stored_as="raw cell counts (v1); converted to cos-lat areas with the explicit v1→v2 rule in load_forward")
+    return h
+
+
+def validate_forward(recs: list[dict], header: dict, S: dict) -> dict:
+    """R2 evidence checks on the per-cycle forward records.  Raises ``ForwardValidationError`` when any check fails (the report lists all of them):
+    strict F1 axis (1,460 unique times, four phases per day), five models per record, 82-dim finite non-negative arrays, denominators positive and equal
+    to the historical ones, unmasked per-cycle SSE bitwise equal to the historical evaluation at the SAME valid time (detects permutation /
+    truncation / cache pollution even when annual totals would agree), mask / fraction denominators within [0, den], level valid areas within [0, 1],
+    strata additivity for cells and cos-lat areas separately, header signatures equal to the current source."""
+    rep = {"checks": {}, "n_records": len(recs)}
+    def chk(name, cond, detail=None):
+        rep["checks"][name] = {"ok": bool(cond), "detail": detail}
+    if not recs:
+        raise ForwardValidationError(report={"checks": {"non_empty": {"ok": False}}})
+    times = [r["valid_time"] for r in recs]; hours = [r.get("hour") for r in recs]
+    ax = alib.validate_time_axis(times, hours)
+    chk("strict_2021_axis", ax["ok"] and ax["n"] == lib.VAL_CYCLES and ax["n_days"] == 365 and ax["days_with_exactly_four_phases"] == 365, {k: v for k, v in ax.items() if k != "sorted_times"})
+    chk("record_order_chronological", times == ax["sorted_times"])
+    models_ok = all(set(r.get("models", {})) == set(MODELS_F5) for r in recs)
+    chk("five_models_per_record", models_ok)
+    def arr(r, path):
+        v = r
+        for k in path:
+            v = v[k]
+        return np.asarray(v, np.float64)
+    paths = [("models", m, k) for m in MODELS_F5 for k in ("sse", "sse_masked", "sse_frac")] + [("mask_den",), ("frac_den",)]
+    paths += [("models", m, "strata", k) for m in MODELS_F5 for k in ("land", "ocean", "high_terrain", "low_terrain")] + [("models", m, "strata_masked", k) for m in MODELS_F5 for k in ("land", "ocean", "high_terrain", "low_terrain")]
+    paths += [("strata_mask_den", k) for k in ("land", "ocean", "high_terrain", "low_terrain")] + [("strata_frac_den", k) for k in ("land", "ocean", "high_terrain", "low_terrain")]
+    bad_dim = sum(1 for r in recs for pth in paths if arr(r, pth).shape != (82,))
+    bad_val = sum(1 for r in recs for pth in paths if arr(r, pth).shape == (82,) and not (np.isfinite(arr(r, pth)).all() and (arr(r, pth) >= 0).all()))
+    chk("arrays_82_dim_finite_nonnegative", bad_dim == 0 and bad_val == 0, {"bad_dim": bad_dim, "bad_val": bad_val})
+    den = np.asarray([r["den"] for r in recs], np.float64)
+    chk("den_positive_finite", bool(np.isfinite(den).all() and (den > 0).all()), {"min": float(den.min()) if len(den) else None})
+    hist = {n: {x["valid_time"]: x for x in S["records"][n]} for n in MODELS_F5}
+    den_mismatch = sum(1 for r in recs if r["valid_time"] not in hist["background"] or abs(r["den"] - hist["background"][r["valid_time"]]["den"]) > 0.0)
+    chk("den_equals_historical_same_valid_time", den_mismatch == 0, {"mismatches": den_mismatch})
+    rep["replay_vs_historical_per_cycle"] = {}
+    for n in MODELS_F5:
+        bw = 0; mx = 0.0; mr = 0.0; missing = 0
+        for r in recs:
+            h = hist[n].get(r["valid_time"])
+            if h is None:
+                missing += 1; continue
+            a = arr(r, ("models", n, "sse")); hh = np.asarray(h["sse"])
+            if a.shape != hh.shape:                                                    # wrong dimensionality counts as a mismatch, never crashes the check
+                bw += 0; missing += 1; continue
+            bw += int(np.array_equal(a, hh))
+            d_ = a - hh; mx = max(mx, float(np.abs(d_).max())); mr = max(mr, float(np.max(np.abs(d_) / np.maximum(np.abs(hh), 1e-300))))
+        rep["replay_vs_historical_per_cycle"][n] = {"bitwise": bw, "max_abs": mx, "max_rel": mr, "missing": missing}
+        chk(f"sse_bitwise_equal_historical_same_valid_time[{n}]", bw == len(recs) and missing == 0, rep["replay_vs_historical_per_cycle"][n])
+    md = np.asarray([r["mask_den"] for r in recs]); fd = np.asarray([r["frac_den"] for r in recs]); lva = np.asarray([[r["level_valid_area_fraction"][str(p_)] for p_ in lib.PRESSURE] for r in recs])
+    chk("mask_den_within_0_den", bool((md >= 0).all() and (md <= den[:, None] + 1e-9).all()), {"max_excess": float((md - den[:, None]).max())})
+    chk("frac_den_within_0_den", bool((fd >= 0).all() and (fd <= den[:, None] + 1e-9).all()), {"max_excess": float((fd - den[:, None]).max())})
+    chk("level_valid_area_within_0_1", bool((lva >= 0).all() and (lva <= 1).all()))
+    # strata additivity: cos-lat areas (global den) and cells, kept apart
+    coslat = strata_coslat_areas(); cells = {k: int(np.asarray(v).sum()) for k, v in lib.stratum_masks({}).items()}
+    chk("strata_cells_additive", cells["land"] + cells["ocean"] == 121 * 240 == cells["high_terrain"] + cells["low_terrain"], cells)
+    chk("strata_cos_lat_additive_to_global_den", abs(coslat["land"] + coslat["ocean"] - den[0]) <= 1e-6 * den[0] and abs(coslat["high_terrain"] + coslat["low_terrain"] - den[0]) <= 1e-6 * den[0],
+        {"cos_lat_areas": coslat, "den_per_cycle": float(den[0]), "sum_land_ocean": coslat["land"] + coslat["ocean"], "sum_high_low": coslat["high_terrain"] + coslat["low_terrain"]})
+    if "strata_geometry" in header:
+        chk("header_strata_geometry_matches_static", all(header["strata_geometry"][k]["cells"] == cells[k] and abs(header["strata_geometry"][k]["cos_lat_area"] - coslat[k]) <= 1e-6 * coslat[k] for k in cells))
+    # mask denominators: a (stratum, channel) with zero pooled denominator is NA-eligible and must be reported as NA, never inside a total
+    na_elig = {k: [lib.CHANNELS[c] for c in np.where(np.asarray([r["strata_mask_den"][k] for r in recs]).sum(0) <= 0)[0]] for k in ("land", "ocean", "high_terrain", "low_terrain")}
+    rep["na_eligible_strata_channels"] = na_elig
+    rep["na_eligible_global_mask_channels"] = [lib.CHANNELS[c] for c in np.where(md.sum(0) <= 0)[0]]
+    rep["ok"] = all(v["ok"] for v in rep["checks"].values())
+    if not rep["ok"]:
+        raise ForwardValidationError(report=rep)
+    return rep
+
+
+def check_header_signatures(header: dict, S: dict, src: Path, ps_manifest_path: Path | None) -> dict:
+    """The header must describe the current source (weights, configs, data, static, loss weights, ps manifest, axis); any mismatch = stale file."""
+    now = forward_signatures(S, src, ps_manifest_path, lib.stratum_masks({}))
+    out = {}
+    for k, v in now.items():
+        hv = header.get(k)
+        if isinstance(v, dict):
+            out[k] = {"ok": hv == v, "expected": v, "found": hv}
+        else:
+            out[k] = {"ok": hv == v, "expected": v, "found": hv}
+    return {"fields": out, "ok": all(v["ok"] for v in out.values())}
+
+
+def summarize_forward(recs: list[dict], header: dict, S: dict, validation: dict, *, per_cycle_sha256: str, per_cycle_file: str) -> dict:
+    """The ONE statistics function used by a normally finished forward pass and by the recovery of a lost summary (R2): annual scores, replay
+    against the historical per-cycle evaluation, strata cell counts / cos-lat areas, the mother-table cross-check.  Contains no run metadata
+    (device / timing / host) — that is kept separately in ``run_meta``."""
+    w = np.asarray(lib.loss_statistics()["loss_weights"])
+    tot = {n: np.zeros(82) for n in MODELS_F5}; den_tot = 0.0
+    for r in recs:
+        den_tot += r["den"]
+        for n in MODELS_F5:
+            tot[n] += np.asarray(r["models"][n]["sse"], np.float64)
+    scores = {n: float(np.sqrt((tot[n] / den_tot * w).sum())) for n in MODELS_F5}
+    cells = {k: int(np.asarray(v).sum()) for k, v in lib.stratum_masks({}).items()}; coslat = strata_coslat_areas()
+    # mother tables cross-check (unmasked strata score per model, computed from the per-cycle strata SSE with the mother's own per-cycle denominators —
+    # the GPU cos-lat values behind the mother tables; the CPU recomputation of cos-lat differs from them by ~2e-8 relative, see strata.cos_lat_area_note)
+    mother_den = {k: float(S["records"]["background"][0]["strata"][k]["den"]) for k in ("land", "ocean", "high_terrain", "low_terrain")} if S.get("records") else None
+    strat_check = {}
+    for k in ("land", "ocean", "high_terrain", "low_terrain"):
+        strat_check[k] = {}
+        for n in MODELS_F5:
+            sse_k = np.sum([r["models"][n]["strata"][k] for r in recs], 0); den_k = (mother_den[k] if mother_den else coslat[k]) * len(recs)
+            v = float(np.sqrt((sse_k / den_k * w).sum())); m = (S.get("tables") or {}).get("strata", {}).get("strata", {}).get(k, {}).get(n)
+            strat_check[k][n] = {"recomputed": v, "mother_tables": m, "abs_diff": (abs(v - m) if m is not None else None)}
+    diffs = [x["abs_diff"] for k in strat_check for x in strat_check[k].values() if x["abs_diff"] is not None]
+    fwd = {"format_version": header.get("format_version"), "per_cycle_file": per_cycle_file, "per_cycle_sha256": per_cycle_sha256, "header": {k: v for k, v in header.items() if k != "device"},
+           "n_cycles": len(recs), "n_days": validation.get("checks", {}).get("strict_2021_axis", {}).get("detail", {}).get("n_days"),
+           "replay_vs_historical_per_cycle": validation["replay_vs_historical_per_cycle"], "annual_score_from_this_pass": scores,
+           "annual_score_historical": {n: S["summaries"][n]["score"] for n in MODELS_F5}, "annual_score_abs_diff": {n: abs(scores[n] - S["summaries"][n]["score"]) for n in MODELS_F5},
+           "forward_passes_per_weight": header.get("forward_passes_per_weight"), "prediction_fields_stored": header.get("prediction_fields_stored"),
+           "strata": {"cells": cells, "cos_lat_area": coslat, "cos_lat_area_mother_per_cycle": mother_den, "note": "cells = grid-cell counts; cos_lat_area = Σ cosφ over the stratum computed on CPU from the float32 cos-lat table (the denominator used by every stratum score); the two are never mixed",
+                      "cos_lat_area_note": "the mother evaluation computed the same cos-lat sums on the GPU, whose float32 cos differs from the CPU's by ~1e-8 relative; the mother per-cycle denominators are used wherever the mother tables are cross-checked"},
+           "strata_den_check_vs_mother_tables": {"per_stratum_per_model": strat_check, "max_abs_diff": max(diffs) if diffs else None, "ok": bool(diffs) and max(diffs) <= 1e-9,
+                                                 "source": "outputs/phase1a_nc_selection/20261219/summary/tables.json ['strata']['strata'] (cos-lat denominators)"},
+           "validation": validation, "note": "masked = binary level mask p×100 ≤ ps (1.5° ps); frac = box-mean fraction of 0.25° cells with p ≤ sp; both shared by all models"}
+    fwd["replay_ok"] = all(v <= 1e-9 for v in fwd["annual_score_abs_diff"].values()) and all(x["bitwise"] == len(recs) for x in fwd["replay_vs_historical_per_cycle"].values())
+    return fwd
+
+
+def parse_forward_log(log_path: Path) -> dict | None:
+    """Timing / throughput read from the forward log only (missing → null with the source stated); nothing is hard-coded."""
+    if not log_path.exists():
+        return {"source": str(log_path), "available": False, "first_progress": None, "last_progress": None, "cycles_per_s": None, "note": "log not found"}
+    import re
+    rows = []
+    for line in log_path.read_text().splitlines():
+        m = re.match(r"(\S+) F5/F6 forward (\d+)/(\d+) \(([\d.]+) cycles/s\)", line)
+        if m:
+            rows.append({"time": m.group(1), "done": int(m.group(2)), "total": int(m.group(3)), "rate": float(m.group(4))})
+    if not rows:
+        return {"source": str(log_path), "available": False, "first_progress": None, "last_progress": None, "cycles_per_s": None, "note": "no progress lines"}
+    return {"source": str(log_path), "available": True, "first_progress": rows[0], "last_progress": rows[-1], "cycles_per_s": float(np.mean([r["rate"] for r in rows])), "n_progress_lines": len(rows)}
+
+
+def load_forward(prior: Path, src: Path, *, rebuild_to: Path | None = None, ps_manifest_path: Path | None = None, log_path: Path | None = None) -> dict:
+    """Validated loader of the per-cycle forward file in ``prior`` (read-only).  v1 files get a reconstructed header and the explicit v1→v2 strata_den
+    conversion; the summary is rebuilt (CPU, never a second forward pass) when missing or stale (per-cycle sha256 / signatures differ) and written to
+    ``rebuild_to`` when given.  Returns the arrays for F5 / F6 plus ``fwd`` (summary), ``forward_meta`` (validation, conversion, staleness) and
+    ``run_meta`` (device of the pass if recorded, recovery device, timing)."""
+    S = load_sources(src)
+    ps_manifest_path = Path(ps_manifest_path) if ps_manifest_path else (prior / "f5_ps_manifest.json")
+    path = prior / "f5f6_per_cycle.jsonl"
+    header, recs, sha = read_forward_file(path)
+    meta = {"prior": str(prior), "per_cycle_file": str(path), "per_cycle_sha256": sha, "recovered": False, "device_of_pass": None, "device_of_pass_source": None, "recovery_device": {"kind": "cpu", "hostname": platform.node()}, "timing": None}
+    if header is None:
+        header = reconstruct_header_v1(S, src, ps_manifest_path)
+        meta["device_of_pass_source"] = "not recorded in the v1 per-cycle file or its log (null)"
+        # explicit v1→v2 conversion: strata_den were raw cell counts; strata_mask_den / strata_frac_den were already cos-lat weighted
+        coslat = strata_coslat_areas(); stored = {k: recs[0]["strata_den"][k] for k in recs[0]["strata_den"]}
+        meta["conversion"] = {"rule": "v1→v2: strata_den raw cell counts → cos-lat areas recomputed from the static masks (identical to lib.evaluate strat_den); all SSE arrays unchanged",
+                              "stored_v1_values": stored, "v2_values": coslat, "strata_den_is_cells_in_file": True}
+    else:
+        meta["device_of_pass"] = header.get("device"); meta["device_of_pass_source"] = "header of the per-cycle file (v2)"
+        meta["conversion"] = {"rule": "none (v2 file; strata_den already cos-lat areas)", "strata_den_is_cells_in_file": False}
+    sig = check_header_signatures(header, S, src, ps_manifest_path)
+    meta["header_signatures"] = sig
+    if not sig["ok"]:
+        bad = [k for k, v in sig["fields"].items() if not v["ok"]]
+        raise ForwardValidationError(report={"checks": {"header_signatures_match_source": {"ok": False, "detail": bad}}})
+    validation = validate_forward(recs, header, S)
+    meta["validation"] = validation
+    summary_path = prior / "f5f6_forward.json"
+    fresh = False; old = None
+    if summary_path.exists():
+        old = json.loads(summary_path.read_text())
+        fresh = (old.get("per_cycle_sha256") == sha) and (old.get("header") is not None and old["header"] == {k: v for k, v in header.items() if k != "device"})
+        meta["existing_summary"] = {"path": str(summary_path), "fresh": fresh, "reason_if_stale": None if fresh else ("per-cycle sha256 / header signatures differ from the current file (legacy summary without per-cycle sha and header)" if old.get("per_cycle_sha256") is None else "per-cycle file or signatures changed since the summary was written")}
+    if not fresh:
+        fwd = summarize_forward(recs, header, S, validation, per_cycle_sha256=sha, per_cycle_file=_rel(path))
+        meta["recovered"] = True
+        meta["timing"] = parse_forward_log(log_path or (prior / "logs" / "f5f6_forward.log"))
+        if rebuild_to is not None:
+            rebuild_to.mkdir(parents=True, exist_ok=True)
+            lib.atomic_json(rebuild_to / "f5f6_forward.json", alib.sanitize({**fwd, "generated": lib.now(), "git": git_state(), "run_meta": {"recovered": True, "device_of_pass": meta["device_of_pass"], "device_of_pass_source": meta["device_of_pass_source"], "recovery_device": meta["recovery_device"], "timing": meta["timing"]}}))
+    else:
+        fwd = old
+    meta["summary_source"] = "existing (fresh)" if fresh else "rebuilt from the per-cycle file"
+    if header.get("format_version") == 1:
+        mother_den = {k: float(S["records"]["background"][0]["strata"][k]["den"]) for k in coslat}      # GPU cos-lat denominators of the mother evaluation (bitwise those of the mother strata tables)
+        meta["conversion"]["v2_values"] = mother_den
+        meta["conversion"]["cpu_cos_lat_area_for_reference"] = coslat
+        for r in recs:                                   # v1 → v2 in memory (recorded above): raw cell counts → the mother's cos-lat denominators
+            r["strata_den"] = dict(mother_den)
+            r["strata_cells"] = dict(stored)
+    times = [r["valid_time"] for r in recs]; days, day_of_cycle, _ = alib.day_axis(times)
+    A = {"recs": recs, "fwd": fwd, "forward_meta": meta, "times": times, "day_of_cycle": np.asarray(day_of_cycle), "n_days": len(days),
          "den": np.asarray([r["den"] for r in recs]), "mask_den": np.asarray([r["mask_den"] for r in recs]), "frac_den": np.asarray([r["frac_den"] for r in recs]),
-         "strata_den": {k: np.full(len(recs), strata_den_coslat[k]) for k in strata_den_coslat},      # cos-lat area of each stratum (static)
-         "strata_den_stored_in_file": stored, "strata_den_correction": ("cos-lat areas recomputed from the static masks; the per-cycle file stored raw cell counts for strata_den (strata_mask_den / strata_frac_den were cos-lat weighted and are unchanged)" if any(abs(stored[k] - strata_den_coslat[k]) > 1e-6 for k in stored) else "none"),
+         "strata_den": {k: np.asarray([r["strata_den"][k] for r in recs]) for k in recs[0]["strata_den"]},
          "strata_mask_den": {k: np.asarray([r["strata_mask_den"][k] for r in recs]) for k in recs[0]["strata_mask_den"]},
          "strata_frac_den": {k: np.asarray([r["strata_frac_den"][k] for r in recs]) for k in recs[0]["strata_frac_den"]},
          "sse": {m: np.asarray([r["models"][m]["sse"] for r in recs]) for m in MODELS_F5}, "sse_masked": {m: np.asarray([r["models"][m]["sse_masked"] for r in recs]) for m in MODELS_F5},
@@ -748,11 +969,13 @@ def _load_forward(out: Path, src: Path | None = None):
 
 def stage_f5(args):
     src, out = resolve_paths(args); S = load_sources(src)
-    A = _load_forward(out, src); w = np.asarray(lib.loss_statistics()["loss_weights"])
-    rep = {"generated": lib.now(), "git": git_state(), "source": str(src), "definition": "valid level: p_hPa×100 ≤ ps_Pa (1.5° ps = box7_stride6 of ARCO/ERA5 0.25° sp at valid time t); only the 78 upper-air channels are masked; per channel Σ cosφ·mask·err² / Σ cosφ·mask pooled over cycles, then sqrt(Σ w·MSE) with the frozen weights; zero denominator → NA and the total is withheld",
+    prior = Path(args.prior).resolve() if args.prior else out
+    A = load_forward(prior, src, rebuild_to=out, ps_manifest_path=prior / "f5_ps_manifest.json"); w = np.asarray(lib.loss_statistics()["loss_weights"])
+    rep = {"generated": lib.now(), "git": git_state(), "source": str(src), "forward_source": str(prior), "forward_validation": {k: v for k, v in A["forward_meta"]["validation"]["checks"].items()},
+           "forward_meta": {k: A["forward_meta"][k] for k in ("per_cycle_sha256", "recovered", "summary_source", "device_of_pass", "device_of_pass_source", "recovery_device")}, "definition": "valid level: p_hPa×100 ≤ ps_Pa (1.5° ps = box7_stride6 of ARCO/ERA5 0.25° sp at valid time t); only the 78 upper-air channels are masked; per channel Σ cosφ·mask·err² / Σ cosφ·mask pooled over cycles, then sqrt(Σ w·MSE) with the frozen weights; zero denominator → NA and the total is withheld",
            "ps": {"source": "outputs/phase1a_1_nc_audit/<run>/f5_ps_manifest.json", "n_cycles": len(A["recs"]), "ps_pa_min_over_year": float(A["ps_min"].min()), "ps_pa_max_over_year": float(A["ps_max"].max())},
-           "strata_den": {k: float(A["strata_den"][k][0]) for k in A["strata_den"]}, "strata_area_shares": {k: float(A["strata_den"][k][0] / A["den"][0]) for k in A["strata_den"]}, "strata_den_correction": A["strata_den_correction"],
-           "strata_den_check_vs_mother_tables": {k: float(abs(S["tables"]["strata"]["strata"][k]["A_s42"] if k in S["tables"]["strata"]["strata"] else 0)) for k in ()}}
+           "strata_den": {k: float(A["strata_den"][k][0]) for k in A["strata_den"]}, "strata_area_shares": {k: float(A["strata_den"][k][0] / A["den"][0]) for k in A["strata_den"]}, "strata_cells": {k: int(np.asarray(v).sum()) for k, v in lib.stratum_masks({}).items()}, "strata_den_conversion": A["forward_meta"]["conversion"],
+           "strata_den_check_vs_mother_tables": A["fwd"]["strata_den_check_vs_mother_tables"]}
     # 0. unmasked replay of this pass against the main table
     rep["replay_unmasked"] = {"forward_replay_ok": A["fwd"]["replay_ok"], "annual_score_abs_diff": A["fwd"]["annual_score_abs_diff"], "per_cycle_bitwise": {m: A["fwd"]["replay_vs_historical_per_cycle"][m]["bitwise"] for m in MODELS_F5}, "n_cycles": A["fwd"]["n_cycles"]}
     # 1. masked global score per model + per-level valid area
@@ -775,13 +998,15 @@ def stage_f5(args):
     gu_a = {g: np.mean([groups[f"A_s{s}"]["unmasked"][g] for s in (42, 43)]) for g in ga}; gu_s = {g: np.mean([groups[f"S_s{s}"]["unmasked"][g] for s in (42, 43)]) for g in ga}
     rep["A_vs_S_groups"] = {g: {"rel_change_unmasked": (gu_a[g] - gu_s[g]) / gu_s[g], "rel_change_masked": (ga[g] - gs[g]) / gs[g], "flag_gt_1pct_unmasked": (gu_a[g] - gu_s[g]) / gu_s[g] > lib.GROUP_DEGRADATION, "flag_gt_1pct_masked": (ga[g] - gs[g]) / gs[g] > lib.GROUP_DEGRADATION} for g in ga}
     rep["review_flags_under_mask"] = [g for g, d in rep["A_vs_S_groups"].items() if d["flag_gt_1pct_masked"]]
-    # 3. A vs S under the mask: per seed r, 2-seed r, 7-day (3/14) paired interval with per-channel denominators resampled in sync
+    # 3. A vs S under the mask: r = 100 × (S − A) / S fixed by NAME (R1), per seed, 2-seed mean and every resample; 7-day (3/14) paired interval with
+    #    per-channel denominators resampled in sync
     def boot(sse_key, den_key, blocks=(3, 7, 14)):
-        return {str(L): alib.bootstrap_relative_channel_den({a: {s: A[sse_key][f"{a}_s{s}"] for s in (42, 43)} for a in "AS"}, A[den_key], A["day_of_cycle"], w, (42, 43), L) for L in blocks}
+        return {str(L): alib.bootstrap_named_relative({a: {s: A[sse_key][f"{a}_s{s}"] for s in (42, 43)} for a in "AS"}, A[den_key], A["day_of_cycle"], w, (42, 43), L, high="S", low="A", reference="S") for L in blocks}
     rep["A_vs_S_masked_bootstrap"] = boot("sse_masked", "mask_den"); rep["A_vs_S_unmasked_bootstrap_channel_den"] = boot("sse", "den")
     b7 = rep["A_vs_S_masked_bootstrap"]["7"]
+    rep["direction"] = {"numerator": b7["numerator"], "reference": b7["reference"], "unit": b7["unit"], "meaning": "positive = A better than S", "fixed_by": b7["fixed_by"]}
     rep["masked_decision_conditions"] = {"r_percent_2seed": b7["r_point"], "r_per_seed": b7["r_per_seed"], "both_seeds_favour_A": all(v > 0 for v in b7["r_per_seed"].values()), "ci95_7day": b7["ci95"], "ci_lower_above_zero": b7["ci95"][0] > 0,
-                                         "unmasked_r_percent_2seed": S["decision"]["r_percent"], "masked_vs_unmasked_r_shift": b7["r_point"] - S["decision"]["r_percent"]}
+                                         "unmasked_r_percent_2seed": S["decision"]["r_percent"], "masked_vs_unmasked_r_shift": b7["r_point"] - S["decision"]["r_percent"], "numerator": b7["numerator"], "reference": b7["reference"], "unit": b7["unit"]}
     rep["masked_vs_unmasked_bootstrap_consistency"] = {"unmasked_channel_den_r_equals_original": abs(rep["A_vs_S_unmasked_bootstrap_channel_den"]["7"]["r_point"] - S["decision"]["r_percent"]) <= 1e-12,
                                                        "unmasked_channel_den_ci_equals_original": rep["A_vs_S_unmasked_bootstrap_channel_den"]["7"]["ci95"] == S["decision"]["ci95_7day"]}
     # 4. strata: high terrain (≥1500 m), land, ocean — masked and unmasked, with NA handling
@@ -803,19 +1028,20 @@ def stage_f5(args):
         # masked A vs S within the stratum (only when complete)
         if row["masked"]["A_s42"]["complete"]:
             sel_day = A["day_of_cycle"]
-            row["A_vs_S_masked_bootstrap"] = {str(L): alib.bootstrap_relative_channel_den({a: {s: A["strata_sse_masked"][f"{a}_s{s}"][k] for s in (42, 43)} for a in "AS"}, A["strata_mask_den"][k], sel_day, w, (42, 43), L) for L in (7,)}
+            row["A_vs_S_masked_bootstrap"] = {str(L): alib.bootstrap_named_relative({a: {s: A["strata_sse_masked"][f"{a}_s{s}"][k] for s in (42, 43)} for a in "AS"}, A["strata_mask_den"][k], sel_day, w, (42, 43), L, high="S", low="A", reference="S") for L in (7,)}
+            row["A_vs_S_masked_bootstrap"]["numerator"] = "S − A"; row["A_vs_S_masked_bootstrap"]["reference"] = "S"; row["A_vs_S_masked_bootstrap"]["unit"] = "percent"
         strat[k] = row
     rep["strata"] = strat
     # 5. fractional (box-mean) robustness variant
     frac = {m: alib.masked_score(A["sse_frac"][m], A["frac_den"], w) for m in MODELS_F5}
     rep["fractional_variant"] = {"scores": {m: frac[m]["score"] for m in MODELS_F5}, "complete": all(frac[m]["complete"] for m in MODELS_F5),
-                                 "A_vs_S": {str(L): alib.bootstrap_relative_channel_den({a: {s: A["sse_frac"][f"{a}_s{s}"] for s in (42, 43)} for a in "AS"}, A["frac_den"], A["day_of_cycle"], w, (42, 43), L) for L in (7,)},
+                                 "A_vs_S": {str(L): alib.bootstrap_named_relative({a: {s: A["sse_frac"][f"{a}_s{s}"] for s in (42, 43)} for a in "AS"}, A["frac_den"], A["day_of_cycle"], w, (42, 43), L, high="S", low="A", reference="S") for L in (7,)},
                                  "note": "mask = box-mean fraction of 0.25° cells with p ≤ sp (soft mask); pre-specified definition is the binary 1.5° mask above"}
     # 6. where does the A advantage come from: Δscore² (A−S) unmasked vs masked
     sq = lambda s: np.mean([s ** 2 for s in s])
-    rep["advantage_decomposition"] = {"delta_score2_A_minus_S_unmasked": float(sq([unmasked["A_s42"]["score"], unmasked["A_s43"]["score"]]) - sq([unmasked["S_s42"]["score"], unmasked["S_s43"]["score"]])),
-                                      "delta_score2_A_minus_S_masked": float(sq([masked["A_s42"]["score"], masked["A_s43"]["score"]]) - sq([masked["S_s42"]["score"], masked["S_s43"]["score"]])),
-                                      "note": "if the masked Δ equals the unmasked Δ the A advantage does not depend on underground cells; both are 2-seed means of score²"}
+    du, dm = float(sq([unmasked["A_s42"]["score"], unmasked["A_s43"]["score"]]) - sq([unmasked["S_s42"]["score"], unmasked["S_s43"]["score"]])), float(sq([masked["A_s42"]["score"], masked["A_s43"]["score"]]) - sq([masked["S_s42"]["score"], masked["S_s43"]["score"]]))
+    rep["advantage_decomposition"] = {"delta_score2_A_minus_S_unmasked": du, "delta_score2_A_minus_S_masked": dm, "retained_fraction_masked_over_unmasked": dm / du,
+                                      "note": "SENSITIVITY COMPARISON ONLY: the ratio of the A−S score² difference under the mask to the unmasked one; it is not a causal attribution of A's advantage to underground cells (masking changes every model's errors and the per-channel denominators); both are 2-seed means of score²"}
     rep["passed"] = bool(rep["replay_unmasked"]["forward_replay_ok"] and rep["unmasked_equals_main_table"] and all(masked[m]["complete"] for m in MODELS_F5) and rep["masked_vs_unmasked_bootstrap_consistency"]["unmasked_channel_den_r_equals_original"])
     rep["complete"] = bool(all(masked[m]["complete"] for m in MODELS_F5))
     lib.atomic_json(out / "f5_masked_sensitivity.json", alib.sanitize(rep))
@@ -830,7 +1056,8 @@ def stage_f5(args):
 # -----------------------------------------------------------------------------
 def stage_f6(args):
     src, out = resolve_paths(args); S = load_sources(src)
-    A = _load_forward(out, src); input_std = np.asarray(json.loads(lib.NORMALIZATION.read_text())["input_std"])
+    prior = Path(args.prior).resolve() if args.prior else out
+    A = load_forward(prior, src, rebuild_to=out, ps_manifest_path=prior / "f5_ps_manifest.json"); input_std = np.asarray(json.loads(lib.NORMALIZATION.read_text())["input_std"])
     std_uv = input_std[:2]
     rep = {"generated": lib.now(), "git": git_state(), "source": str(src), "input_std_uv_ms": std_uv.tolist(), "global_anchors_original": {g: S["decision"]["group_detail"][g]["relative_degradation"] * 100 for g in ("10m_u_component_of_wind", "10m_v_component_of_wind")},
            "definitions": "physical RMSE = normalised RMSE × AIFS state scale (input_std); vector wind RMSE = sqrt(RMSE_u² + RMSE_v²) (not a wind-speed RMSE); relative degradation = 100 × (A − S) / S on the two-seed mean, positive = A worse; 7-day circular-block paired interval of the per-resample degradation (both seeds, same day indices)"}
@@ -858,9 +1085,9 @@ def stage_f6(args):
         boot = {}
         for comp, ix in (("u", [0]), ("v", [1]), ("vector", [0, 1])):
             s = {a: {sd: sse[f"{a}_s{sd}"][:, ix] * (std_uv[ix] ** 2) for sd in (42, 43)} for a in "AS"}
-            b = alib.bootstrap_relative_channel_den(s, np.repeat(den_c[:, None], len(ix), 1), days, np.ones(len(ix)), (42, 43), 7, fixed_L="S", relative_to="L")   # r = 100 (A − S) / S on the 2-seed mean, positive = A worse
+            b = alib.bootstrap_named_relative(s, np.repeat(den_c[:, None], len(ix), 1), days, np.ones(len(ix)), (42, 43), 7, high="A", low="S", reference="S")   # r = 100 (A − S) / S fixed by name, positive = A worse
             boot[comp] = {"degradation_pct": b["r_point"], "ci95_7day": b["ci95"], "degradation_per_seed_pct": b["r_per_seed"], "ci95_per_seed": b["ci95_per_seed"], "fraction_degradation_le_0": float(b["fraction_r_le_0"]),
-                          "rmse_A_2seed": b["mean_score"]["A"], "rmse_S_2seed": b["mean_score"]["S"], "L_is": b["L"], "H_is": b["H"]}
+                          "rmse_A_2seed": b["mean_score"]["A"], "rmse_S_2seed": b["mean_score"]["S"], "numerator": b["numerator"], "reference": b["reference"], "unit": b["unit"], "direction": b["direction"], "fixed_by": b["fixed_by"]}
         row["A_vs_S_paired_7day"] = boot
         tbl[label] = row
     rep["table"] = tbl
@@ -894,7 +1121,7 @@ def stage_f6(args):
     rep["complete"] = bool(all(r["n_cycles"] > 0 and r["den_total"] > 0 for r in tbl.values()))
     lib.atomic_json(out / "f6_wind_review.json", alib.sanitize(rep))
     print(json.dumps({"passed": rep["passed"], "anchors": {k: rep["global_anchors_reproduced"][k] for k in ("u10_degradation_pct", "v10_degradation_pct", "u10_ci95", "v10_ci95", "u10_matches_original", "v10_matches_original")},
-                      "A_vs_background_global": g["A_vs_background"], "main_sources": {k: {"stratum": v["stratum"], "phase": v["phase"], "stratum_contrib": v["stratum_contributions"], "phase_contrib": v["phase_contributions"]} for k, v in rep["main_sources"].items()}}, indent=1, default=str))
+                      "A_vs_background_global": g["A_vs_background"], "main_sources": {k: {"by_surface": v["by_surface"], "by_terrain": v["by_terrain"], "by_phase": v["by_phase"]} for k, v in rep["main_sources"].items()}}, indent=1, default=str))
 
 
 # ---------------------------------------------------------------------------------------------
@@ -902,8 +1129,11 @@ def stage_f6(args):
 # ---------------------------------------------------------------------------------------------
 def stage_f7(args):
     src, out = resolve_paths(args); S = load_sources(src)
-    J = lambda n: json.loads((out / n).read_text()) if (out / n).exists() else None  # noqa: E731
-    f1, f2, f3, f4, f4p, f5, f6, fwd = J("f1_paired_safety.json"), J("f2_tables.json"), J("f3_reload.json"), J("f4_time_alignment.json"), J("f4_phase_analysis.json"), J("f5_masked_sensitivity.json"), J("f6_wind_review.json"), J("f5f6_forward.json")
+    prior = Path(args.prior).resolve() if args.prior else out
+    J = lambda n, d=None: json.loads(((d or out) / n).read_text()) if ((d or out) / n).exists() else None  # noqa: E731
+    # phase1a_2: F1–F3 are the read-only phase1a_1 results (prior); F4–F6 are re-derived here with the named direction (out)
+    f1, f2, f3 = J("f1_paired_safety.json", prior), J("f2_tables.json", prior), J("f3_reload.json", prior)
+    f4, f4p, f5, f6, fwd = J("f4_time_alignment.json"), J("f4_phase_analysis.json"), J("f5_masked_sensitivity.json"), J("f6_wind_review.json"), J("f5f6_forward.json", prior)
     status = {"F1": f1["passed"] if f1 else None, "F2": f2["passed"] if f2 else None, "F3": f3["passed"] if f3 else None, "F4": (f4["passed"] and f4p["passed"]) if (f4 and f4p) else None, "F5": (f5["passed"] and f5["complete"]) if f5 else None, "F6": (f6["passed"] and f6["complete"]) if f6 else None}
     mc = f5["masked_decision_conditions"] if f5 else {}
     cond = {"F1_to_F4_pass_and_selection_reproducible": bool(all(status[k] for k in ("F1", "F2", "F3", "F4")) and f1["decide_core_rerun"]["all_equal"] and f1["comparison_with_decision"]["within_tolerance"]),
@@ -931,6 +1161,22 @@ def stage_f7(args):
                      "original_decision": "outputs/phase1a_nc_selection/20261219/summary/decision.json", "registered": alib.RUN_ID, "registration_kind": "research candidate identity (SHA-sealed); not a default baseline"}
             (rep["candidates"] if role == "candidate" else rep["control"]).append(entry)
     rep["not_done"] = ["no weight copied", "default NC not overwritten", "original decision.json / thresholds / review flags unchanged", "Phase 1B not started", "S not promoted (no automatic re-selection)"]
+    # R1 (phase1a_2): independent shadow decision from the NAMED per-seed scores; the registry above is kept as the phase1a_1 record and is not edited by it
+    try:
+        b_un = f5["A_vs_S_unmasked_bootstrap_channel_den"]["7"] if f5 else None; b_mk = f5["A_vs_S_masked_bootstrap"]["7"] if f5 else None
+        task_status = {k: bool(v) for k, v in status.items()}
+        shadow = {"generated": lib.now(), "unmasked": None, "masked": None}
+        if b_un and b_mk:
+            shadow["unmasked"] = alib.shadow_decision({m: {int(k): v for k, v in b_un["score"][m].items()} for m in ("A", "S")}, b_un, task_status)
+            shadow["masked"] = alib.shadow_decision({m: {int(k): v for k, v in b_mk["score"][m].items()} for m in ("A", "S")}, b_mk, task_status)
+            shadow["register_candidate"] = bool(shadow["unmasked"]["register_candidate"] and shadow["masked"]["register_candidate"])
+            shadow["prohibit_candidate"] = bool(shadow["unmasked"].get("prohibit_candidate") or shadow["masked"].get("prohibit_candidate"))
+            shadow["consistent_with_registry"] = shadow["register_candidate"] == bool(freeze)
+        shadow["registry_link"] = str(out / "f7_candidate_registry.json") + " (phase1a_1 record; this file is the independent shadow decision and does not edit it)"
+        lib.atomic_json(out / "f7_shadow_decision.json", alib.sanitize(shadow))
+        rep["shadow_decision"] = {k: shadow.get(k) for k in ("register_candidate", "prohibit_candidate", "consistent_with_registry")}
+    except Exception as e:  # noqa: BLE001
+        rep["shadow_decision"] = {"error": repr(e)}
     lib.atomic_json(out / "f7_candidate_registry.json", alib.sanitize(rep))
     print(json.dumps({k: rep[k] for k in ("status_by_task", "freeze_conditions", "freeze_conditions_met", "decision")}, indent=1, default=str))
 
@@ -1087,6 +1333,182 @@ def stage_report(args):
 
 STAGES.update({"report": stage_report})
 
+# ---------------------------------------------------------------------------------------------
+# R1 / R2 / R3–R4 (phase1a_2_nc_fix_overfit): fixed-direction anchors, forward-file rebuild identity, auto-generated corrections
+# ---------------------------------------------------------------------------------------------
+R1_ANCHORS = {"unmasked_r_percent": 0.276632, "binary_masked_r_percent": 0.266678, "binary_masked_ci95_7day": [0.226071, 0.309900], "fractional_masked_r_percent": 0.264905}   # plan values (rounded); compared against unrounded recomputation
+
+
+def stage_r1_anchors(args):
+    """Fixed-direction regression anchors: r = 100 × (S − A) / S by name for unmasked / binary / fractional masks, compared (a) with the plan's rounded
+    values and (b) with the unrounded phase1a_1 results (sorted-direction function) — tolerance 1e-8 percentage points; plus the proof that a
+    model winning both seeds flips the sign and blocks registration."""
+    src, out = resolve_paths(args); S = load_sources(src)
+    prior = Path(args.prior).resolve() if args.prior else Path(DEFAULT_SRC.replace("phase1a_nc_selection", "phase1a_1_nc_audit").replace(lib.RUN_ID, alib.RUN_ID))
+    w = np.asarray(lib.loss_statistics()["loss_weights"])
+    models = ["background", "A_s42", "A_s43", "S_s42", "S_s43"]
+    al = alib.align_records({n: S["records"][n] for n in models})
+    times = [pd.Timestamp(t) for t in al["times"]]; _, day_of_cycle, _ = alib.day_axis(times)
+    sse_u = {a: {s: al["sse"][f"{a}_s{s}"] for s in (42, 43)} for a in "AS"}
+    named = {}
+    named["unmasked"] = {"7": alib.bootstrap_named_relative(sse_u, al["den"], day_of_cycle, w, (42, 43), 7, high="S", low="A", reference="S")}
+    named["unmasked"]["point"] = alib.named_relative_point(sse_u, al["den"], w, (42, 43), "S", "A", "S")
+    A = load_forward(prior, src, rebuild_to=None, ps_manifest_path=prior / "f5_ps_manifest.json")
+    named["binary_masked"] = {"7": alib.bootstrap_named_relative({a: {s: A["sse_masked"][f"{a}_s{s}"] for s in (42, 43)} for a in "AS"}, A["mask_den"], A["day_of_cycle"], w, (42, 43), 7, high="S", low="A", reference="S")}
+    named["fractional_masked"] = {"7": alib.bootstrap_named_relative({a: {s: A["sse_frac"][f"{a}_s{s}"] for s in (42, 43)} for a in "AS"}, A["frac_den"], A["day_of_cycle"], w, (42, 43), 7, high="S", low="A", reference="S")}
+    # (b) unrounded phase1a_1 values (sorted-direction function on the same records)
+    f5 = json.loads((prior / "f5_masked_sensitivity.json").read_text()) if (prior / "f5_masked_sensitivity.json").exists() else None
+    old = {"unmasked_r_percent": S["decision"]["r_percent"], "unmasked_ci95": S["decision"]["ci95_7day"]}
+    if f5:
+        old.update(binary_masked_r_percent=f5["A_vs_S_masked_bootstrap"]["7"]["r_point"], binary_masked_ci95_7day=f5["A_vs_S_masked_bootstrap"]["7"]["ci95"],
+                   fractional_masked_r_percent=f5["fractional_variant"]["A_vs_S"]["7"]["r_point"], fractional_masked_ci95=f5["fractional_variant"]["A_vs_S"]["7"]["ci95"])
+    got = {"unmasked_r_percent": named["unmasked"]["7"]["r_point"], "unmasked_ci95": named["unmasked"]["7"]["ci95"],
+           "binary_masked_r_percent": named["binary_masked"]["7"]["r_point"], "binary_masked_ci95_7day": named["binary_masked"]["7"]["ci95"],
+           "fractional_masked_r_percent": named["fractional_masked"]["7"]["r_point"], "fractional_masked_ci95": named["fractional_masked"]["7"]["ci95"]}
+    cmp_old = {k: {"named": got[k], "phase1a_1_sorted": old[k], "abs_diff": (abs(got[k] - old[k]) if not isinstance(got[k], list) else [abs(got[k][i] - old[k][i]) for i in range(2)])} for k in got if k in old}
+    max_diff = max([v["abs_diff"] if not isinstance(v["abs_diff"], list) else max(v["abs_diff"]) for v in cmp_old.values()], default=None)
+    plan_cmp = {k: {"plan": v, "named_unrounded": got[k], "rounded_named": (round(got[k], 6) if not isinstance(got[k], list) else [round(x, 6) for x in got[k]])} for k, v in R1_ANCHORS.items()}
+    # S-wins proof on the real records with the roles swapped (so S 'wins' both seeds by construction) + a genuine synthetic S-win
+    swap = alib.bootstrap_named_relative({"S": sse_u["A"], "A": sse_u["S"]}, al["den"], day_of_cycle, w, (42, 43), 7, high="S", low="A", reference="S")
+    sd_swap = alib.shadow_decision({"A": named["unmasked"]["point"]["score_per_seed"]["S"], "S": named["unmasked"]["point"]["score_per_seed"]["A"]}, swap, {"F1": True, "F2": True, "F3": True, "F4": True, "F5": True, "F6": True})
+    rng = np.random.default_rng(0); sse_Swin = {"A": {s: (rng.random((1460, 82)) + 1) * 1.05 for s in (42, 43)}, "S": {s: (rng.random((1460, 82)) + 1) for s in (42, 43)}}
+    b_Swin = alib.bootstrap_named_relative(sse_Swin, np.repeat(al["den"][:, None], 82, 1), day_of_cycle, w, (42, 43), 7, high="S", low="A", reference="S")
+    sd_Swin = alib.shadow_decision(b_Swin["score"], b_Swin, {f"F{i}": True for i in range(1, 7)})
+    rep = {"generated": lib.now(), "git": git_state(), "source": str(src), "forward_source": str(prior), "definition": "r = 100 × (S − A) / S by model name (numerator S − A, reference S, unit percent; positive = A better)",
+           "named_results": {k: {kk: vv for kk, vv in v["7"].items() if kk not in ("point_named",)} for k, v in named.items()},
+           "vs_plan_rounded_anchors": plan_cmp, "vs_phase1a_1_unrounded": cmp_old, "max_abs_diff_vs_phase1a_1": max_diff, "within_1e-8": bool(max_diff is not None and max_diff <= 1e-8),
+           "S_wins_proof": {"swapped_roles_on_real_records": {"r_percent": swap["r_point"], "r_per_seed": swap["r_per_seed"], "shadow": {k: sd_swap[k] for k in ("register_candidate", "prohibit_candidate", "reasons", "decision")}},
+                            "synthetic_S_better_both_seeds": {"r_percent": b_Swin["r_point"], "r_per_seed": b_Swin["r_per_seed"], "shadow": {k: sd_Swin[k] for k in ("register_candidate", "prohibit_candidate", "reasons", "decision")}},
+                            "r_negative_when_S_wins": bool(swap["r_point"] < 0 and b_Swin["r_point"] < 0), "registration_prohibited_when_S_wins": bool(sd_swap["prohibit_candidate"] and sd_Swin["prohibit_candidate"] and not sd_swap["register_candidate"] and not sd_Swin["register_candidate"])}}
+    rep["passed"] = bool(rep["within_1e-8"] and rep["S_wins_proof"]["r_negative_when_S_wins"] and rep["S_wins_proof"]["registration_prohibited_when_S_wins"] and all(v["fixed_by"].startswith("model name") for v in rep["named_results"].values()))
+    lib.atomic_json(out / "r1_fixed_direction_anchors.json", alib.sanitize(rep))
+    print(json.dumps({k: rep[k] for k in ("passed", "within_1e-8", "max_abs_diff_vs_phase1a_1")} | {"named_r": {k: round(v["7"]["r_point"], 6) for k, v in named.items()}, "binary_ci": [round(x, 6) for x in named["binary_masked"]["7"]["ci95"]], "S_wins_proof": {k: rep["S_wins_proof"][k] for k in ("r_negative_when_S_wins", "registration_prohibited_when_S_wins")}}, indent=1))
+
+
+def _strip_meta(d: dict) -> dict:
+    return {k: v for k, v in d.items() if k not in FORWARD_META_KEYS}
+
+
+def stage_r2_rebuild(args):
+    """Rebuild the forward summary twice from the same read-only per-cycle records: (a) the normally-finished path (header → validate →
+    summarize_forward) and (b) the summary-lost recovery path (``load_forward`` on a directory without a summary).  After removing the run
+    metadata (timestamps, git, device / timing of the run vs of the recovery) both must be identical.  No forward pass is re-run."""
+    src, out = resolve_paths(args); S = load_sources(src)
+    prior = Path(args.prior).resolve(); rb = out / "r2_rebuild"
+    rb.mkdir(parents=True, exist_ok=True)
+    header, recs, sha = read_forward_file(prior / "f5f6_per_cycle.jsonl")
+    if header is None:
+        header = reconstruct_header_v1(S, src, prior / "f5_ps_manifest.json")
+    validation = validate_forward(recs, header, S)
+    fwd_normal = summarize_forward(recs, header, S, validation, per_cycle_sha256=sha, per_cycle_file=_rel(prior / "f5f6_per_cycle.jsonl"))
+    (rb / "normal").mkdir(exist_ok=True)
+    lib.atomic_json(rb / "normal" / "f5f6_forward.json", alib.sanitize({**fwd_normal, "generated": lib.now(), "git": git_state(), "run_meta": {"recovered": False, "device_of_pass": header.get("device"), "timing": parse_forward_log(prior / "logs" / "f5f6_forward.log")}}))
+    # simulate the lost summary: hard-link the per-cycle file and the ps manifest into a scratch directory (same filesystem, no copy, no symlink), no summary there
+    lost = rb / "summary_lost_input"; lost.mkdir(exist_ok=True)
+    for n in ("f5f6_per_cycle.jsonl", "f5_ps_manifest.json"):
+        dst = lost / n
+        if not dst.exists():
+            os.link(prior / n, dst)
+    if (lost / "f5f6_forward.json").exists():
+        (lost / "f5f6_forward.json").unlink()
+    (rb / "recovered").mkdir(exist_ok=True)
+    A = load_forward(lost, src, rebuild_to=rb / "recovered", ps_manifest_path=lost / "f5_ps_manifest.json", log_path=prior / "logs" / "f5f6_forward.log")
+    fwd_rec = json.loads((rb / "recovered" / "f5f6_forward.json").read_text())
+    a, b = _strip_meta(fwd_normal), _strip_meta(fwd_rec)
+    def _diffs(x, y, path=""):
+        out_ = []
+        if isinstance(x, dict) and isinstance(y, dict):
+            for k in sorted(set(x) | set(y)):
+                out_ += _diffs(x.get(k), y.get(k), path + "/" + str(k))
+        elif isinstance(x, list) and isinstance(y, list) and len(x) == len(y):
+            for i, (u, v) in enumerate(zip(x, y)):
+                out_ += _diffs(u, v, path + f"[{i}]")
+        elif x != y:
+            out_.append({"path": path, "normal": x, "recovered": y})
+        return out_
+    diffs = _diffs(a, b)
+    rep = {"generated": lib.now(), "git": git_state(), "prior": str(prior), "per_cycle_sha256": sha, "format_of_prior_file": header.get("format_version"), "header_reconstructed": bool(header.get("header_reconstructed")),
+           "stripped_keys": list(FORWARD_META_KEYS), "normal_run_meta": json.loads((rb / "normal" / "f5f6_forward.json").read_text())["run_meta"], "recovered_run_meta": fwd_rec["run_meta"],
+           "identical_after_stripping": not diffs, "n_differences": len(diffs), "differences": diffs[:20], "validation_ok": validation["ok"],
+           "strata_den_check": fwd_normal["strata_den_check_vs_mother_tables"]["max_abs_diff"], "no_forward_pass_rerun": True,
+           "recovery": {"recovered": A["forward_meta"]["recovered"], "device_of_pass": A["forward_meta"]["device_of_pass"], "device_of_pass_source": A["forward_meta"]["device_of_pass_source"], "recovery_device": A["forward_meta"]["recovery_device"], "timing": A["forward_meta"]["timing"]}}
+    rep["passed"] = bool(rep["identical_after_stripping"] and validation["ok"] and fwd_normal["strata_den_check_vs_mother_tables"]["ok"])
+    lib.atomic_json(out / "r2_rebuild_identity.json", alib.sanitize(rep))
+    print(json.dumps({k: rep[k] for k in ("passed", "identical_after_stripping", "n_differences", "validation_ok", "format_of_prior_file", "header_reconstructed", "strata_den_check")} | {"recovered_run_meta": {k: rep["recovered_run_meta"][k] for k in ("recovered", "device_of_pass", "device_of_pass_source", "recovery_device")}}, indent=1, default=str))
+
+
+def stage_r3r4(args):
+    """Auto-generated correction tables (JSON + Markdown from the same program): strata means (per-seed sqrt then mean) cross-checked against a fresh
+    recomputation from the per-cycle records, the R4 wind-attribution identity with every mutually exclusive partition verified, and the dated
+    correction list (original value → new value → data key → affects the decision?)."""
+    src, out = resolve_paths(args); S = load_sources(src)
+    prior = Path(args.prior).resolve(); f5 = json.loads((prior / "f5_masked_sensitivity.json").read_text()); f6 = json.loads((prior / "f6_wind_review.json").read_text())
+    sm = alib.strata_seed_sqrt_mean(f5["strata"])
+    wa = alib.wind_attribution(f6["table"])
+    # fresh recomputation of the binary-masked strata means from the per-cycle records (independent of the f5 JSON)
+    A = load_forward(prior, src, rebuild_to=None, ps_manifest_path=prior / "f5_ps_manifest.json"); w = np.asarray(lib.loss_statistics()["loss_weights"])
+    fresh = {}
+    for k in ("land", "ocean", "low_terrain"):
+        per = {}
+        for n in MODELS_F5[1:]:
+            ms = alib.masked_score(A["strata_sse_masked"][n][k], A["strata_mask_den"][k], w); per[n] = ms["score"]
+        fresh[k] = {"per_seed": per, "A": float(np.mean([per["A_s42"], per["A_s43"]])), "S": float(np.mean([per["S_s42"], per["S_s43"]]))}
+    ht = alib.masked_score(A["strata_sse_masked"]["A_s42"]["high_terrain"], A["strata_mask_den"]["high_terrain"], w)
+    fresh["high_terrain"] = {"complete": ht["complete"], "na_channels": [lib.CHANNELS[c] for c in ht["na_channels"]], "na_levels": sorted({lib.CHANNELS[c].split("@")[1] for c in ht["na_channels"]})}
+    cross = {k: {"f5_json_mean_A": sm[k]["masked"]["A"]["mean_of_per_seed"], "f5_json_mean_S": sm[k]["masked"]["S"]["mean_of_per_seed"], "fresh_mean_A": fresh[k].get("A"), "fresh_mean_S": fresh[k].get("S"),
+                 "abs_diff_A": (abs(sm[k]["masked"]["A"]["mean_of_per_seed"] - fresh[k]["A"]) if fresh[k].get("A") is not None and sm[k]["masked"]["A"]["mean_of_per_seed"] is not None else None)} for k in ("land", "ocean", "low_terrain")}
+    cross["high_terrain"] = {"f5_json": "NA (both seeds)", "fresh": fresh["high_terrain"]}
+    corr = [
+        {"id": "C1", "where": "2026-12-20_phase1a_1_nc_audit_修复与复核报告.md §1(5)/§6；f5_masked_sensitivity.json advantage_decomposition.note", "original": "“掩码后保留 A 优势的 95.9 %，即 A 相对 S 的优势只有 4.1 % 来自地下格点”", "new": "掩码后/无掩码的 A−S score² 差之比 = 0.959 是**敏感性比较**（掩码同时改变所有模型的误差与逐通道分母），不能解释为地下层对 A 优势的精确因果贡献",
+         "data_key": "f5_masked_sensitivity.json → advantage_decomposition.retained_fraction_masked_over_unmasked", "affects_decision": False},
+        {"id": "C2", "where": "同上 §1(6)/§7；f6_wind_review.json main_sources", "original": "“72 % 来自 06Z/18Z”“海洋×06Z/18Z 约占 60 %”（未给矢量风、未按种子先差后均值列明）", "new": f"06Z+18Z：U {wa['combos']['06Z+18Z']['u'] * 100:.2f} % / V {wa['combos']['06Z+18Z']['v'] * 100:.2f} % / 矢量 {wa['combos']['06Z+18Z']['vector'] * 100:.2f} %；海洋×06Z+海洋×18Z：U {wa['combos']['ocean×06Z+ocean×18Z']['u'] * 100:.2f} % / V {wa['combos']['ocean×06Z+ocean×18Z']['v'] * 100:.2f} % / 矢量 {wa['combos']['ocean×06Z+ocean×18Z']['vector'] * 100:.2f} %（每种子 MSE_A−MSE_S 先算再平均，乘分母份额，除全球同分量差；矢量先加 U、V 的 MSE 差）",
+         "data_key": "f6_wind_review.json → table[*].models[*].mse_u/mse_v, area_share, n_cycles", "affects_decision": False},
+        {"id": "C3", "where": "同上 §6 分层表；f5_masked_sensitivity.json strata", "original": "分层行给出单种子值（如陆地 A 0.90317 / S 0.90850）而未标明为 s42", "new": "按种子先开方再取均值（二值掩码后）：陆地 A {:.6f} / S {:.6f}；海洋 {:.6f} / {:.6f}；低地 {:.6f} / {:.6f}；高地整体 NA（925/1000 hPa 无有效样本）".format(sm["land"]["masked"]["A"]["mean_of_per_seed"], sm["land"]["masked"]["S"]["mean_of_per_seed"], sm["ocean"]["masked"]["A"]["mean_of_per_seed"], sm["ocean"]["masked"]["S"]["mean_of_per_seed"], sm["low_terrain"]["masked"]["A"]["mean_of_per_seed"], sm["low_terrain"]["masked"]["S"]["mean_of_per_seed"]),
+         "data_key": "f5_masked_sensitivity.json → strata.<k>.masked.<model>.score", "affects_decision": False},
+        {"id": "C4", "where": "所有 A vs S 区间文案（f4_phase_analysis / f5_masked_sensitivity / f6_wind_review）", "original": "bootstrap 的 L/H 由均分排序决定（本数据恰好 A 低）", "new": "方向按模型名固定：分析场收益 r = 100×(S−A)/S（正值 = A 更好），风退化 100×(A−S)/S（正值 = A 更差）；每个结果带 numerator / reference / unit；本数据数值不变", "data_key": "*.A_vs_S_*bootstrap → numerator, reference, unit, fixed_by", "affects_decision": False},
+        {"id": "C5", "where": "f7_candidate_registry.json（phase1a_1）", "original": "F7 条件由排序得到的 both_seeds_favour_A 等标志判断", "new": "新增独立 f7_shadow_decision.json：按具名分数逐对检查 A_s < S_s，并与 r、区间、F1–F6 一致；与旧登记一致（不改旧 registry）", "data_key": "f7_shadow_decision.json", "affects_decision": False},
+        {"id": "C6", "where": "f5f6_forward.json（phase1a_1 恢复版）", "original": "恢复摘要中写死 GPU 3 / UUID / 耗时，strata 布尔化", "new": "R2：正常结束与恢复共用 summarize_forward；设备 / 耗时只来自本次 header / 日志，缺失为 null 并标来源；v1 文件显式转换 strata_den（原始格点数 → cos-lat 面积）", "data_key": "r2_rebuild_identity.json", "affects_decision": False},
+    ]
+    rep = {"generated": lib.now(), "git": git_state(), "prior": str(prior), "strata_seed_sqrt_mean": sm, "strata_fresh_recomputation": fresh, "strata_cross_check": cross,
+           "wind_attribution": wa, "corrections": corr}
+    rep["passed"] = bool(wa["all_partitions_ok"] and all(v["abs_diff_A"] is not None and v["abs_diff_A"] <= 1e-12 for k, v in cross.items() if k != "high_terrain") and fresh["high_terrain"]["complete"] is False)
+    lib.atomic_json(out / "r3r4_corrections.json", alib.sanitize(rep))
+    # ---- markdown from the same objects ----
+    o = [f"# R3–R4 ｜ 更正表（脚本生成 {lib.now()}；数据键见 r3r4_corrections.json）\n"]
+    o.append("## 二值掩码后分层（每种子先开方再取均值；高地 NA）\n")
+    o.append("| 层 | 面积份额 | A s42 | A s43 | **A 均值** | S s42 | S s43 | **S 均值** | 与逐周期重算之差 (A) |")
+    o.append("|---|---:|---:|---:|---:|---:|---:|---:|---:|")
+    for k in ("land", "ocean", "low_terrain", "high_terrain"):
+        r = sm[k]; m = r["masked"]
+        if m["A"]["mean_of_per_seed"] is not None:
+            o.append(f"| {k} | {r['area_share']:.3f} | {m['A']['per_seed']['42']:.6f} | {m['A']['per_seed']['43']:.6f} | **{m['A']['mean_of_per_seed']:.6f}** | {m['S']['per_seed']['42']:.6f} | {m['S']['per_seed']['43']:.6f} | **{m['S']['mean_of_per_seed']:.6f}** | {cross[k]['abs_diff_A']:.1e} |")
+        else:
+            o.append(f"| {k} | {r['area_share']:.3f} | NA | NA | **NA** | NA | NA | **NA** | —（{', '.join(fresh['high_terrain']['na_levels'])} 无有效样本） |")
+    o.append("\n## 风场退化归因（每种子 MSE_A−MSE_S 先算再平均 × 份额 ÷ 全球同分量差；矢量 = U、V 的 MSE 差先相加）\n")
+    o.append("| 组合 | U10 | V10 | 矢量风 |")
+    o.append("|---|---:|---:|---:|")
+    for k, v in wa["combos"].items():
+        o.append(f"| {k} | {v['u'] * 100:.2f} % | {v['v'] * 100:.2f} % | {v['vector'] * 100:.2f} % |")
+    o.append("\n互斥划分加总核验（每个划分内各分量比例之和 = 1；不同划分之间不相加）：\n")
+    o.append("| 划分 | 份额和 | Σ比例 U / V / 矢量 | 通过 |")
+    o.append("|---|---:|---|---|")
+    for k, v in wa["partitions"].items():
+        sf = v["sum_fraction"]
+        o.append(f"| {k}（{len(v['parts'])} 格） | {v['sum_of_shares']:.12f} | {sf['u']:.12f} / {sf['v']:.12f} / {sf['vector']:.12f} | {v['all_partitions_sum_to_one']} |")
+    o.append(f"\n全球 Δ̄（A−S，物理 MSE m²/s²）：U {wa['global_delta_mse_A_minus_S']['u']:.6e}，V {wa['global_delta_mse_A_minus_S']['v']:.6e}；净差均不接近零（阈值 1e-6 × 全球 MSE），故比例有效。\n")
+    o.append("## 更正清单\n")
+    o.append("| # | 位置 | 原值 / 原文 | 新值 / 更正 | 数据键 | 影响决策 |")
+    o.append("|---|---|---|---|---|---|")
+    for c in corr:
+        o.append(f"| {c['id']} | {c['where']} | {c['original']} | {c['new']} | `{c['data_key']}` | {'是' if c['affects_decision'] else '否'} |")
+    (out / "r3r4_corrections.md").write_text("\n".join(o) + "\n")
+    print(json.dumps({"passed": rep["passed"], "strata": {k: (round(v["masked"]["A"]["mean_of_per_seed"], 6) if v["masked"]["A"]["mean_of_per_seed"] is not None else None, round(v["masked"]["S"]["mean_of_per_seed"], 6) if v["masked"]["S"]["mean_of_per_seed"] is not None else None) for k, v in sm.items()},
+                      "wind_combos_percent": {k: {c: round(x * 100, 2) for c, x in v.items()} for k, v in wa["combos"].items()}, "partitions_ok": wa["all_partitions_ok"]}, indent=1))
+
+
+STAGES.update({"r1_anchors": stage_r1_anchors, "r2_rebuild": stage_r2_rebuild, "r3r4": stage_r3r4})
+
+
 
 def main():
     ap = argparse.ArgumentParser()
@@ -1097,6 +1519,7 @@ def main():
     ap.add_argument("--workers", type=int, default=4)
     ap.add_argument("--hash-backgrounds", action="store_true", help="F4: sha256 of all 1,460 background files (~28 GB HDD read)")
     ap.add_argument("--hash-era5", action="store_true", help="F4: sha256 of the four 2021 ERA5 files (~12 GB HDD read)")
+    ap.add_argument("--prior", default=None, help="phase1a_2: read-only directory holding the phase1a_1 forward products (f5f6_per_cycle.jsonl, f5_ps_manifest.json, f5_ps/, f5/f6 JSON); results go to --out")
     args = ap.parse_args()
     STAGES[args.stage](args)
 
