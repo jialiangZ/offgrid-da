@@ -41,8 +41,10 @@ class MonthError(RuntimeError):
 
 
 # ---------------------------------------------------------------------------------------------- planning / paths
-def month_dir(year: int, month: int) -> Path:
-    return C.RUN_DIR / "months" / C.month_key(year, month)
+def month_dir(year: int, month: int, role: str = "nc_train") -> Path:
+    """NC months live under ``months/``; the sealed 2023 preparation (primary_test) under ``prep2023/months/`` — never mixed."""
+    root = C.RUN_DIR / ("months" if role == "nc_train" else "prep2023/months")
+    return root / C.month_key(year, month)
 
 
 def plan(year: int, month: int, cal: dict | None = None, role: str = "nc_train") -> dict:
@@ -69,9 +71,10 @@ def frame_file(stamp: str, year_dir: int | None = None) -> Path:
 
 
 def existing_frame(stamp: str) -> Path | None:
-    """A frame already on disk somewhere reusable (Plan E frames tree, C+ pilot downloads, AIFS input archive) — same HDD file system."""
-    for root in [C.RUN_DIR / "frames" / stamp[:4], *[C.RUN_DIR / "frames" / d for d in sorted({p.name for p in (C.RUN_DIR / "frames").glob("[0-9]*")})],
-                 REUSABLE_PILOT.get(stamp[:4], Path("/nonexistent")), C.AIFS_INPUTS / stamp[:4], C.AIFS_INPUTS / str(int(stamp[:4]) + 1)]:
+    """A frame already on disk somewhere reusable (Plan E frames tree, the C+ pilot downloads — whose directory is named by the pilot
+    year, e.g. the 2007-12-31 frames live under ``pilot/y2008/download/2008/`` — and the read-only AIFS input archive); same HDD file system."""
+    roots = [C.RUN_DIR / "frames" / stamp[:4], *[p for p in (C.RUN_DIR / "frames").glob("[0-9]*")], *REUSABLE_PILOT.values(), C.AIFS_INPUTS / stamp[:4], C.AIFS_INPUTS / str(int(stamp[:4]) + 1)]
+    for root in roots:
         p = root / f"{stamp}.npy.zst"
         if p.exists():
             return p
@@ -101,17 +104,20 @@ def link_reusable(frames: list[str]) -> dict:
 
 
 # ---------------------------------------------------------------------------------------------- downloader
-def download(year: int, month: int, workers: int = DOWNLOAD_WORKERS, dry_run: bool = False) -> dict:
+def download(year: int, month: int, workers: int = DOWNLOAD_WORKERS, dry_run: bool = False, role: str = "nc_train") -> dict:
     """Download the month's frames with the unmodified WB2/ARCO preparation script (skip-existing, fail-fast); hash and ledger them."""
-    md = month_dir(year, month); md.mkdir(parents=True, exist_ok=True)
-    pl = plan(year, month); frames = pl["frames"]
+    md = month_dir(year, month, role); md.mkdir(parents=True, exist_ok=True)
+    pl = plan(year, month, role=role); frames = pl["frames"]
     marker = C.RUN_DIR / "frames" / str(year) / f"done_{C.month_key(year, month)}.json"
     if marker.exists():
         return {"status": "already_downloaded", **C.read_json(marker)}
     linked = link_reusable(frames)
     led = frames_ledger()
     missing = [f for f in frames if not frame_file(f, year).exists() and not frame_file(f).exists()]
-    C.check_budget(planned_transfer_bytes=int(len(missing) * FRAME_GIB * 2 ** 30))
+    try:
+        C.check_budget(planned_transfer_bytes=int(len(missing) * FRAME_GIB * 2 ** 30))
+    except PermissionError as e:                                                  # near a cap: pause the batch and leave a resume point (plan E §6)
+        (C.RUN_DIR / "STOP").write_text(f"{C.timestamp()} budget pause before {C.month_key(year, month)}: {e}\n"); raise
     if dry_run:
         return {"status": "dry_run", "missing": len(missing), "linked": len(linked), "planned_GiB": round(len(missing) * FRAME_GIB, 2)}
     before = {f: (frame_file(f, year).stat().st_size if frame_file(f, year).exists() else None) for f in frames}
@@ -167,8 +173,8 @@ def _add6(stamp: str) -> str:
 
 
 # ---------------------------------------------------------------------------------------------- processor
-def stage(year: int, month: int) -> Path:
-    md = month_dir(year, month); pl = plan(year, month)
+def stage(year: int, month: int, role: str = "nc_train") -> Path:
+    md = month_dir(year, month, role); pl = plan(year, month, role=role)
     in_dir = md / "inputs" / str(year); in_dir.mkdir(parents=True, exist_ok=True)
     link = md / "inputs" / "constants_0p25.npy.zst"; link.unlink(missing_ok=True); os.symlink(C.CONSTANTS, link)
     led = frames_ledger()
@@ -196,11 +202,11 @@ def wait_for_gpu(preferred: int, timeout_s: int = 6 * 3600) -> dict:
             print(f"waiting for an idle allowed GPU: {e}", flush=True); time.sleep(120)
 
 
-def generate(year: int, month: int, gpu: dict, subset_stamps: list[str] | None = None) -> dict:
+def generate(year: int, month: int, gpu: dict, subset_stamps: list[str] | None = None, role: str = "nc_train") -> dict:
     """Run the unmodified chain on the staged month (or on a subset staging for rebuilds).  Resume = skip-existing inside the script."""
-    md = month_dir(year, month)
+    md = month_dir(year, month, role)
     if subset_stamps is None:
-        in_dir = stage(year, month); out_dir = md / "raw"; tag = ""
+        in_dir = stage(year, month, role); out_dir = md / "raw"; tag = ""
     else:
         in_dir = md / "rebuild_inputs" / str(year); in_dir.mkdir(parents=True, exist_ok=True)
         (md / "rebuild_inputs" / "constants_0p25.npy.zst").unlink(missing_ok=True); os.symlink(C.CONSTANTS, md / "rebuild_inputs" / "constants_0p25.npy.zst")
@@ -274,9 +280,9 @@ def targets_present(year: int, month: int, sample_ids: list[str]) -> dict:
     return {"n": len(sample_ids), "missing": missing, "ok": not missing}
 
 
-def structural_pair_check(year: int, month: int, v: pd.Timestamp) -> dict:
+def structural_pair_check(year: int, month: int, v: pd.Timestamp, role: str = "nc_train") -> dict:
     """Target and background of the replay cycle: ID / levels / units / poles / seam / lat-lon direction (same diagnostics as C+)."""
-    bg, _ = CMP.load_state(month_dir(year, month) / "raw" / f"state_{C.stamp_of(v)}.npz")
+    bg, _ = CMP.load_state(month_dir(year, month, role) / "raw" / f"state_{C.stamp_of(v)}.npz")
     tg = era5.target(v)
     b = structural_checks({"surface": bg[:4, None].astype(np.float32), "level": bg[4:].reshape(6, 13, 121, 240).astype(np.float32), "latitude": np.linspace(90, -90, 121), "longitude": np.arange(240) * 1.5, "pressure_hpa": np.array(C.PRESSURES)}, f"bg {v}")
     t = structural_checks({"surface": tg[:4, None], "level": tg[4:].reshape(6, 13, 121, 240), "latitude": np.linspace(90, -90, 121), "longitude": np.arange(240) * 1.5, "pressure_hpa": np.array(C.PRESSURES)}, f"target {v}")
@@ -314,10 +320,10 @@ def publish(year: int, month: int, pl: dict, verify_res: dict, replay_res: dict,
     return manifest
 
 
-def prune(year: int, month: int) -> dict:
+def prune(year: int, month: int, role: str = "nc_train") -> dict:
     """Delete this month's frames except the last one (``last t − 6 h`` = first frame of the next month's set; the next month's second
     frame ``last t`` is not part of this month and is fetched by the next download).  The next month's prune removes the kept frame."""
-    pl = plan(year, month); keep = set(pl["frames"][-1:]); led = frames_ledger(); freed = 0; removed = []
+    pl = plan(year, month, role=role); keep = set(pl["frames"][-1:]); led = frames_ledger(); freed = 0; removed = []
     for f in pl["frames"]:
         if f in keep:
             continue
@@ -436,3 +442,107 @@ def all_months_status() -> dict:
         else:
             res[k] = "pending"
     return res
+
+
+# ---------------------------------------------------------------------------------------------- D5.0 month pilot (2008-01) with interruption and corruption drills
+def _sha_map(md: Path) -> dict:
+    return {p.name: C.sha256_file(p) for p in sorted((md / "raw").glob("state_*.npz"))}
+
+
+def d50_pilot(gpu_index: int = 3, kill_after: int = 40) -> dict:
+    """D5.0: 2008-01 — 124/124 strict pairing; simulated interruption (chain killed after ≥ ``kill_after`` outputs) → resume → SHAs of the
+    pre-interruption pieces unchanged; corrupted piece isolated and rebuilt; sampled replay under the locked thresholds; atomic publish;
+    download volume, staging peak, throughput and the projected cost of the remaining 119 months."""
+    year, month = 2008, 1; key = C.month_key(year, month); md = month_dir(year, month); md.mkdir(parents=True, exist_ok=True)
+    out_p = C.RUN_DIR / "d50/acceptance.json"
+    if out_p.exists() and C.read_json(out_p).get("pass"):
+        return C.read_json(out_p)
+    marker = C.RUN_DIR / "frames" / str(year) / f"done_{key}.json"
+    t0 = time.time()
+    while not marker.exists():
+        if time.time() - t0 > 12 * 3600:
+            raise MonthError("2008-01 frames not downloaded within 12 h")
+        time.sleep(60)
+    dl = C.read_json(marker); pl = plan(year, month); thresholds = C.read_json(C.RUN_DIR / "calibration/thresholds.json")
+    gpu = wait_for_gpu(gpu_index)
+    in_dir = stage(year, month); out_dir = md / "raw"; out_dir.mkdir(exist_ok=True)
+    # ---- drill 1: interruption — start the chain, kill it once enough pieces exist, resume through the normal processor path
+    pre_kill = {}
+    if not (md / "PUBLISHED").exists() and len(list(out_dir.glob("state_*.npz"))) < pl["n_cycles"]:
+        cmd = [str(C.AIFS_VENV_PY), str(C.OLD_CHAIN), "--inputs", str(in_dir), "--out", str(out_dir), "--device", "cuda"]
+        log = C.RUN_DIR / "logs" / f"d50_interrupt_{key}.log"
+        with log.open("a") as f:
+            f.write(f"\n### {C.timestamp()} D5.0 interruption drill CUDA_VISIBLE_DEVICES={gpu['uuid']} cmd={' '.join(cmd)}\n"); f.flush()
+            pr = subprocess.Popen(cmd, cwd=str(C.AIFS_EXP), stdout=f, stderr=subprocess.STDOUT, env={**os.environ, "CUDA_VISIBLE_DEVICES": gpu["uuid"]}, start_new_session=True)
+            t1 = time.time(); last = -1; stall = 0
+            while pr.poll() is None:
+                n = len(list(out_dir.glob("state_*.npz")))
+                if n >= kill_after:
+                    break
+                if n == last:
+                    stall += 1
+                else:
+                    stall = 0
+                last = n
+                if stall > 60:
+                    break
+                time.sleep(5)
+            os.killpg(os.getpgid(pr.pid), 15)                                    # SIGTERM to the whole process group (simulated session loss)
+            try:
+                pr.wait(timeout=120)
+            except subprocess.TimeoutExpired:
+                os.killpg(os.getpgid(pr.pid), 9); pr.wait()
+            interrupted_at = C.timestamp(); n_at_kill = len(list(out_dir.glob("state_*.npz")))
+            # record every complete-looking piece right after the kill (an interrupted savez leaves a truncated file: no sha yet)
+            for p in sorted(out_dir.glob("state_*.npz")):
+                try:
+                    pre_kill[p.name] = C.sha256_file(p)
+                except OSError:
+                    pre_kill[p.name] = None
+            C.ledger_add("note", stage="D5.0-interruption-drill", month=key, n_pieces_at_kill=n_at_kill, interrupted_at=interrupted_at, wall_s=round(time.time() - t1, 1), gpu_seconds=round(time.time() - t1, 1))
+    # ---- normal processing path (resume): generate skips existing, verify re-hashes and loads EVERY piece, quarantines + rebuilds bad ones
+    summary = process(year, month, gpu_index)
+    # ---- check: every piece that was complete before the kill is byte-identical after resume (R3: pieces without a ledger sha are re-verified)
+    pub = {s["file"]: s["sha256"] for s in C.read_json(md / "manifest.json")["samples"]}
+    unchanged = {k: (pub.get(k.replace("state_", "background_")) == v) for k, v in pre_kill.items() if v is not None}
+    interrupted_pieces = [k for k, v in pre_kill.items() if v is None]
+    # ---- drill 2: corrupt one published piece → detected → isolated (quarantine) → rebuilt (single-cycle chain) → re-verified → re-published (revision recorded)
+    target_sid = pl["sample_ids"][pl["n_cycles"] // 2]; st = C.stamp_of(pd.Timestamp(target_sid.replace("T", " ").replace("Z", "")))
+    raw_f = md / "raw" / f"state_{st}.npz"; pub_f = md / "backgrounds" / f"background_{st}.npz"
+    sha_before = C.sha256_file(raw_f)
+    with open(pub_f, "r+b") as fh:                                               # hardlink → corrupts the inode behind both names
+        fh.seek(-256, os.SEEK_END); b = fh.read(1); fh.seek(-256, os.SEEK_END); fh.write(bytes([b[0] ^ 0xFF]))
+    det = V.verify_published(md, pl["sample_ids"]); detected = (not det["ok"]) and any(d["sample_id"] == target_sid for d in det["bad"])
+    q = C.RUN_DIR / "quarantine" / key / "corruption_drill"; q.mkdir(parents=True, exist_ok=True)
+    for p in (raw_f, pub_f):
+        if p.exists():
+            shutil.move(str(p), str(q / p.name))
+    led = C.read_json(md / "raw/sha.json"); led.pop(raw_f.name, None); C.atomic_json(md / "raw/sha.json", led)
+    generate(year, month, gpu, subset_stamps=[st])                               # single-cycle rebuild (frames t−12 h / t−6 h)
+    ver2 = V.verify_month_pieces(md, pl["sample_ids"], quarantine=C.RUN_DIR / "quarantine")
+    rebuilt_sha = C.sha256_file(raw_f); os.link(raw_f, pub_f)
+    man = C.read_json(md / "manifest.json")
+    for s in man["samples"]:
+        if s["sample_id"] == target_sid:
+            s["sha256"] = rebuilt_sha; s["bytes"] = pub_f.stat().st_size; s["revision"] = {"at": C.timestamp(), "reason": "D5.0 corruption drill: isolated and rebuilt", "sha256_before": sha_before}
+    man.setdefault("revisions", []).append({"sample_id": target_sid, "at": C.timestamp(), "reason": "corruption drill", "sha256_before": sha_before, "sha256_after": rebuilt_sha})
+    man["d50"] = {"interruption": {"n_pieces_at_kill": len(pre_kill), "pre_kill_pieces_unchanged_after_resume": all(unchanged.values()), "n_checked": len(unchanged), "interrupted_truncated_pieces": interrupted_pieces},
+                  "corruption_drill": {"detected": detected, "quarantined": str(q), "rebuilt_sha256": rebuilt_sha, "rebuilt_verified": ver2["ok"]}}
+    tmp = md / "manifest.json.tmp"; tmp.write_text(json.dumps(man, indent=1, default=C._json_default) + "\n"); os.replace(tmp, md / "manifest.json")
+    final = V.verify_published(md, pl["sample_ids"])
+    # ---- projections for the remaining 119 months from this month's measurements
+    gen_s = summary["generate"]["wall_s"]; n_out = pl["n_cycles"]; dl_GiB = dl["bytes_new"] / 2 ** 30
+    frames_on_disk = sum(p.stat().st_size for p in (C.RUN_DIR / "frames" / str(year)).glob("*.npy.zst")); staging_peak_GiB = frames_on_disk / 2 ** 30 + sum(p.stat().st_size for p in (md / "raw").glob("*.npz")) / 2 ** 30
+    b = C.budget_snapshot()
+    proj = {"months_remaining": 119, "frames_per_month_mean": round(14614 / 120, 1), "download_GiB_remaining": round((14614 - pl["n_frames"]) * (dl["bytes_new"] / max(dl["n_new"], 1)) / 2 ** 30, 1),
+            "download_wall_h_at_measured_MiB_s": round((14614 - pl["n_frames"]) * (dl["bytes_new"] / max(dl["n_new"], 1)) / 2 ** 20 / max(dl["MiB_per_s"], 0.1) / 3600, 1),
+            "gpu_h_remaining_at_measured_s_per_output": round((14612 - n_out) * gen_s / n_out / 3600, 2), "era5_years_remaining": 9, "era5_GiB_remaining": round(9 * 13.9, 1),
+            "hdd_resident_final_TiB_estimate": round((14612 * 8.23 / 2 ** 20 + 10 * 13.9 / 2 ** 10 + 1.0) , 2), "budget_after_pilot": b}
+    acc = {"generated": C.timestamp(), "git_head": C.git_head(), "month": key, "n_cycles": n_out, "per_phase": pl["per_phase"], "strict_pairing_124": final["ok"] and n_out == 124 and all(v == 31 for v in pl["per_phase"].values()),
+           "no_missing_duplicate_nonfinite": final["sets"]["ok"] and not final["bad"], "replay": summary["replay"], "targets": summary["targets"], "structural_ok": summary["structural_ok"],
+           "interruption_resume": man["d50"]["interruption"], "corruption_drill": man["d50"]["corruption_drill"], "final_verify_ok": final["ok"], "atomic_publish": (md / "PUBLISHED").exists(),
+           "download": {k: v for k, v in dl.items() if k in ("n_frames", "n_new", "n_linked_reused", "bytes_new", "wall_s", "MiB_per_s", "retries")}, "generate": {k: v for k, v in summary["generate"].items() if k in ("wall_s", "gpu_seconds", "peak_vram_MiB", "peak_rss_GiB")},
+           "staging_peak_GiB_month": round(staging_peak_GiB, 2), "projections": proj, "chain_signature": summary["chain_signature"], "thresholds_sha256": thresholds["sha256"]}
+    acc["pass"] = bool(acc["strict_pairing_124"] and acc["no_missing_duplicate_nonfinite"] and acc["replay"]["status"] == "ok" and acc["interruption_resume"]["pre_kill_pieces_unchanged_after_resume"] and acc["corruption_drill"]["detected"] and acc["corruption_drill"]["rebuilt_verified"] and final["ok"])
+    C.atomic_json(out_p, acc); C.ledger_add("note", stage="D5.0-acceptance", month=key, **{"pass": acc["pass"]})
+    return acc

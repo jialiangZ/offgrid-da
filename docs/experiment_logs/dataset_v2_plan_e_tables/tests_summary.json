@@ -1,0 +1,18 @@
+{
+ "tests": 388,
+ "passed": 387,
+ "failed": 0,
+ "skipped": 1,
+ "skipped_names": [
+  "test_device_guard_accepts_single_allowed_card"
+ ],
+ "new_module": {
+  "tests": 27,
+  "failed": []
+ },
+ "deselected": 43,
+ "mark": "not slow and not requires_gcs",
+ "wall_s": 440.7,
+ "at": "2026-12-21T01:28:19",
+ "junit_xml": "outputs/dataset_v2_plan_e/20261221/logs/pytest_full.xml (HDD)"
+}

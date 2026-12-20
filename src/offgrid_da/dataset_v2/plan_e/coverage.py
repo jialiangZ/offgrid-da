@@ -151,3 +151,43 @@ def run_r5(run_dir: Path) -> dict:
            "non_complete_ids_by_year": by_id, "action": "diagnosis only — no observation is added, repaired or removed; the V1 files are kept unchanged"}
     C.atomic_json(run_dir / "d41/v1_reconciliation_r5.json", doc)
     return doc
+
+
+# ---------------------------------------------------------------------------------------------- R6: resource plan (object union − verified reusable)
+def run_r6(run_dir: Path) -> dict:
+    """Planned external transfer as the union of required objects minus items that already exist with a verified sha (R6):
+    2017 ERA5 (4 shards), the 2017-12-31 12Z frame (in the 2018 input dir), the 14 D3-pilot frames of 2008-01-01 / 2012-02-29 /
+    2017-12-31, the 2022-12-31 12/18 frames and the 2023-01-01T00 trailing background state.  Reconciles the C+ estimate (2,967.9 GiB)."""
+    from . import months as M
+    items = []
+    def add(name, path, kind):
+        p = Path(path)
+        if p.exists():
+            items.append({"name": name, "path": str(p), "kind": kind, "bytes": p.stat().st_size, "sha256": C.sha256_file(p), "verified": True})
+        else:
+            items.append({"name": name, "path": str(p), "kind": kind, "bytes": None, "sha256": None, "verified": False})
+    for h in (0, 6, 12, 18):
+        add(f"era5_240_2017_{h}h.nc", C.ERA5_ARCHES_DIR / f"era5_240_2017_{h}h.nc", "era5_1p5")
+    add("frame_2017123112", C.AIFS_INPUTS / "2018/2017123112.npy.zst", "aifs_frame")
+    for pil, stamps in (("y2008", ["2007123112", "2007123118", "2008010100", "2008010106", "2008010112"]), ("y2012", ["2012022812", "2012022818", "2012022900", "2012022906", "2012022912"]), ("y2017", ["2017123012", "2017123018", "2017123100", "2017123106"])):
+        for st in stamps:
+            add(f"pilot_{pil}_{st}", C.CPLUS_RUN / f"pilot/{pil}/download/{pil[1:]}/{st}.npy.zst", "aifs_frame")
+    for st in ("2022123112", "2022123118"):
+        add(f"frame_{st}", C.AIFS_INPUTS / f"2022/{st}.npy.zst", "aifs_frame_2023_boundary")
+    add("state_20230101T00 (2022 run trailing state)", C.AIFS_EXP / "data/bg_aifs_2022/state_20230101T00.npz", "aifs_background_2023")
+    frame_GiB = 0.202
+    nc_frames = 14614; reused_frames = sum(1 for it in items if it["kind"] == "aifs_frame" and it["verified"])
+    plan = {"nc_frames_total": nc_frames, "nc_frames_reusable_verified": reused_frames, "nc_frames_to_fetch": nc_frames - reused_frames, "nc_frames_GiB": round((nc_frames - reused_frames) * frame_GiB, 1),
+            "era5_years_to_fetch": 9, "era5_GiB": round(9 * 13.9, 1), "era5_2017_reused": all(it["verified"] for it in items if it["kind"] == "era5_1p5"),
+            "frames_2023_to_fetch": 1460, "frames_2023_GiB": round(1460 * frame_GiB, 1), "frames_2023_boundary_reused": sum(1 for it in items if it["kind"] == "aifs_frame_2023_boundary" and it["verified"]),
+            "trailing_2023_background_reused": next((it["verified"] for it in items if it["kind"] == "aifs_background_2023"), False),
+            "nnja_2023_objects": 2560, "nnja_2023_GiB": 27.6, "metar_2023_partitions": 8760, "metar_2023_GiB": 2.4}
+    plan["external_transfer_TiB_planned"] = round((plan["nc_frames_GiB"] + plan["era5_GiB"] + plan["frames_2023_GiB"] + plan["nnja_2023_GiB"] + plan["metar_2023_GiB"]) / 1024, 3)
+    plan["cplus_estimate_GiB"] = 2967.9; plan["cplus_estimate_TiB"] = round(2967.9 / 1024, 3); plan["budget_TiB"] = C.BUDGET["external_transfer_TiB"]
+    plan["within_budget"] = plan["external_transfer_TiB_planned"] < C.BUDGET["external_transfer_TiB"]
+    plan["reusable_items"] = items
+    plan["gpu_plan"] = {"nc_backgrounds": 14612, "backgrounds_2023": 1460, "replays": 120, "calibration_cycles": 32, "s_per_output_measured": 4.6, "gpu_hours_estimate": round((14612 + 1460) * 4.6 / 3600 + 120 * 8 / 3600 + 32 * 3 * 8 / 3600, 2), "budget_hours": C.BUDGET["gpu_hours"]}
+    plan["hdd_plan"] = {"persistent_TiB": round((14612 + 1460) * 8.23 / 2 ** 20 + 10 * 13.9 / 1024 + 0.04, 2), "transient_frames_peak_TiB": round(2 * 128 * 0.202 / 1024, 3), "budget_TiB": C.BUDGET["hdd_peak_TiB"]}
+    plan["rule"] = "real transfer bytes incl. retries, cold/warm cache, serial/parallel wall clock and GPU seconds are recorded per event in ledger/events.jsonl; reused items are not charged again"
+    C.atomic_json(run_dir / "d41/resource_plan_r6.json", plan)
+    return plan

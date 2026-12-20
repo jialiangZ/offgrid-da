@@ -684,3 +684,19 @@
 **产物**：`outputs/dataset_v2_cplus/20261220/`（HDD：`split_calendar.*`、`audit/`、`pilot/`、`cost/`、`d4/`、`logs/`）；`docs/experiment_logs/2026-12-20_dataset_v2_cplus_数据可用性与扩充成本审计报告.md`；小表 `docs/experiment_logs/dataset_v2_cplus_tables/`；代码 `src/offgrid_da/dataset_v2/`、`scripts/dataset_v2_cplus{,_stage_profile,_determinism}.py`；测试 `tests/test_dataset_v2_cplus.py`（35）。
 
 **待决 / 下一步**：停止于 D4（研究端复核）。待决：D5 容差批准、aircar 2023 缺档处置、METAR 2024–2025 替代源、ERA5 1.5° 2024–2025 重网格验证。未启动 D5、未批量下载、未训练、默认 NC 未改。
+
+## 阶段 15：Dataset V2 方案 E——D4.1 修复与 32 周期校准，R2 门禁停止（dataset_v2_cplus，2026-12-21，D4.1）
+
+**动机**：研究端采用方案 E（计划 `docs/DATASET_V2_PLAN_E.md` @ `b4eb73b`，Issue #5）替代 C+ 尚未执行的扩充计划：D4.1 修复 R1–R7 并做独立数值校准，通过后自动执行 D5.0 月试点、十年 NC 构建（14,612 对）、统计与冻结、2023 隔离制备。本轮允许全量下载与背景生成，但不训练、不评分、不改默认 NC、不补 ACARS 缺档、不处理 2024–2025。
+
+**做法**：新子包 `src/offgrid_da/dataset_v2/plan_e/`：R1 逐通道物理单位验收（bias/rmse/|Δ|P99/P99.9/max，cos-lat 面积权重；身份项严格）；R2 校准协议（2019 年 1/4/7/10 月 5 日校准、20 日验证，四相位，32 周期；进程 A 两次 + 新进程 B 一次；阈值 = 校准新-新上界 ×1.5，零→严格，sha 锁定后评估验证；超限仅同输入复核一次）；R3 缺件拒绝（ID 集精确比对先于容差、逐件 sha+加载、隔离重建）；R4 覆盖分类（互斥加总）与 C+ 负列修复；R5 V1 对账；R6 账本与资源计划；R7 权限绑定（可信签名日历→用途白名单→规范路径→sha；跨年白名单；打开前后校验）。月流水线、统计/冻结/加载器、2023 制备、看门狗均已实现并测试，等待门禁。
+
+**结论**：
+- **D4.1 七项完成**：27 项新测试通过；2023 aircar 锚点完全吻合（1,100 对象、1,095 完整、10 部分、355 全缺、365 非完整、349 全缺在 4–6 月）；V1 `train` 键 = 2018–2020 合计（10=3+0+7，22=6+0+16），V1 内部无矛盾，C+ 报告"2018: 10+22"为误标，已加勘误；资源计划 3.319 TiB / GPU 21.0 h / HDD 峰值 0.05 TiB，均在 4 TiB / 36 h / 1 TiB 预算内（已验签可复用 22 件）。
+- **R2 校准 FAIL（门禁）**：身份项 192/192 通过，A/B 环境一致（venv、torch、CUDA、GPU UUID、TF32、权重矩阵、checkpoint；pid/初始种子进程随机且前向无随机算子），无系统偏差（新旧 bias 正负比 0.38–0.69）；锁定阈值在独立验证集超限 31/19,680（0.16 %，bias 15 / abs_max 13 / rmse 3），同输入复核后 33；集中于 `q_100`（100 hPa 比湿，场 std 1 月 1.15e-7 → 7 月 5.22e-7 kg/kg，运行间 |Δ|max 8.1e-9 → 7.7e-8 ≈ 0.15×std）与 z_100/z_50/u_600 的 abs_max（超限比中位 1.18、最大 2.50）；跨通道验证/校准 abs_max 比中位 1.03、P90 1.37——链路固有 bf16 噪声的极值抽样，非环境变化；但 16 周期 max×1.5 规则不覆盖验证集，若用于月度回放将隔离约 10–15 % 月份、无法冻结。替代规则验证集违例：×2→3、×3→1、×5→0、P99×3→1、P99.9×2→2（/410）。
+- **按协议停止批量发布**：D5.0–D5.3 未启动；外部传输 0、GPU 0.197 h、HDD 0.8 GiB。续跑：研究端 `ratify-thresholds` 批准修订规则 → `systemd-run --user` 看门狗按序启动下载循环 → D5.0（含中断续跑与损坏隔离演练）→ 处理循环 → `freeze` → `prep2023`。
+- **回归教训**：给 V1 签名覆盖的源文件加"默认不变"的环境变量覆盖会改变 obs_time 缓存签名（befdbf86→ae184397）与 V1 视图签名，使 4 项 H6 测试失败——已回退，改为进程内补丁与线程池复用，并加签名级回归测试。
+
+**产物**：`outputs/dataset_v2_plan_e/20261221/`（HDD：`d0_protocol_registration.json`、`d41/`、`calibration/`、`ledger/`、`logs/`）；`docs/experiment_logs/2026-12-21_dataset_v2_cplus_方案E数据构建与冻结报告.md`；`docs/DATASET_V2.md`；小表 `docs/experiment_logs/dataset_v2_plan_e_tables/`；代码 `src/offgrid_da/dataset_v2/plan_e/`、`scripts/dataset_v2_plan_e{,_forward}.py`、`scripts/dataset_v2_plan_e_watchdog.sh`、`src/offgrid_da/dataset_v2/audit.py`（R4 列修复）；测试 `tests/test_dataset_v2_plan_e.py`（27）。
+
+**待决 / 下一步**：研究端裁定阈值修订规则（推荐：校准+验证合并新-新分布 P99.9×2，月度回放以 bias/rmse 为主判据、abs_max 仅报警）。批准后一条命令启动看门狗自动完成 D5.0–D5.3。

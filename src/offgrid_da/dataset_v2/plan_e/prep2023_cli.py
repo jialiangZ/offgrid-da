@@ -1,0 +1,63 @@
+"""CLI for D5.3 (wired into ``scripts/dataset_v2_plan_e.py``): the dedicated 2023 preparation entry.  It requires an explicit
+``--i-accept-prep-only`` and refuses to run once ``prep2023/SEALED.json`` exists."""
+from __future__ import annotations
+
+import json
+
+from . import common as C
+from . import prep2023 as P
+
+STEPS = ("backgrounds", "era5", "metar", "nnja", "tables")
+
+
+def add_parser(sub):
+    p = sub.add_parser("prep2023", help="D5.3: isolated preparation of 2023 (materials only; scoring sealed)")
+    p.add_argument("--i-accept-prep-only", action="store_true", help="acknowledge: no error metrics, no innovations, no model outputs, no ranking, no selection")
+    p.add_argument("--step", default="all", choices=STEPS + ("all",)); p.add_argument("--gpu", type=int, default=3, choices=(2, 3)); p.add_argument("--workers", type=int, default=4)
+    p.set_defaults(fn=cmd_prep)
+    p = sub.add_parser("seal2023", help="D5.3: close the preparation entry (SEALED.json)"); p.set_defaults(fn=cmd_seal)
+    p = sub.add_parser("status2023", help="D5.3: what exists under prep2023/"); p.set_defaults(fn=cmd_status)
+
+
+def _summary(d: dict) -> dict:
+    return {k: v for k, v in d.items() if k not in ("files", "samples", "months", "contract_vs_2022", "problems")}
+
+
+def cmd_prep(args):
+    if not args.i_accept_prep_only:
+        raise SystemExit("refusing: pass --i-accept-prep-only (materials only; scoring stays sealed)")
+    P.require_open(); C.ensure_run_root(create=False)
+    steps = STEPS if args.step == "all" else (args.step,)
+    out = {}
+    for st in steps:
+        t = C.timestamp()
+        if st == "backgrounds":
+            out["backgrounds"] = _summary(P.backgrounds(args.gpu))
+        elif st == "era5":
+            out["era5"] = _summary(P.era5_identity())
+        elif st == "metar":
+            f = P.metar_fetch(args.workers); out["metar"] = {"fetch": _summary(f), "view": _summary(P.metar_view(args.workers))}
+        elif st == "nnja":
+            P.nnja_inventory(); d = P.nnja_download(args.workers); dec = P.nnja_decode(args.workers); vw = P.nnja_views(args.workers)
+            out["nnja"] = {"download": _summary(d), "decode": dec, "views": {k: _summary(v) for k, v in vw.items()}}
+        elif st == "tables":
+            out["tables"] = P.tables()
+        C.ledger_add("note", stage=f"D5.3-{st}", step=st, started=t)
+        print(json.dumps({st: out[st if st in out else list(out)[-1]]}, indent=1, default=C._json_default)[:3000], flush=True)
+    return out
+
+
+def cmd_seal(args):
+    C.ensure_run_root(create=False)
+    if not (P23 := P.P23 / "tables/summary_2023.json").exists():
+        raise SystemExit("tables missing — run `prep2023 --step tables` first")
+    d = P.seal(); print(json.dumps({k: v for k, v in d.items() if k != "files"}, indent=1)); return d
+
+
+def cmd_status(args):
+    C.ensure_run_root(create=False)
+    st = {"sealed": P.sealed(), "backgrounds_manifest": (P.P23 / "backgrounds_manifest.json").exists(), "era5_identity": (P.P23 / "era5_identity.json").exists(),
+          "metar_cache_partitions": len(list(P.METAR_CACHE.iterdir())) if P.METAR_CACHE.exists() else 0, "metar_view_manifest": (P.V1ROOT / "cycles/metar/manifest.json").exists(),
+          "nnja_objects": sum(1 for _ in P.NNJA_RAW.glob("*/*/*/*.nr")) if P.NNJA_RAW.exists() else 0, "canonical_summary": (P.V1ROOT / "canonical/summary.json").exists(),
+          "aircraft_view_manifest": (P.V1ROOT / "cycles/aircraft/manifest.json").exists(), "drifter_view_manifest": (P.V1ROOT / "cycles/drifter/manifest.json").exists(), "tables": (P.P23 / "tables/summary_2023.json").exists()}
+    print(json.dumps(st, indent=1)); return st

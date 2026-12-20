@@ -1,0 +1,47 @@
+{
+ "transfer_TiB": 0.0,
+ "transfer_GiB": 0.0,
+ "transfer_limit_TiB": 4.0,
+ "transfer_bytes_incl_retries": 0,
+ "transfer_retry_bytes": 0,
+ "gpu_hours": 0.197,
+ "gpu_limit_hours": 36.0,
+ "hdd_on_disk_TiB": 0.0008,
+ "hdd_peak_TiB": 0.0008,
+ "hdd_peak_limit_TiB": 1.0,
+ "nvme_temp_GiB": 0.0,
+ "hdd_on_disk_bytes": 889196937,
+ "hdd_peak_bytes": 889196937,
+ "by_event": {
+  "note": {
+   "n": 6,
+   "bytes": 0,
+   "wall_s": 0.0,
+   "gpu_seconds": 0.0
+  },
+  "storage": {
+   "n": 1,
+   "bytes": 0,
+   "wall_s": 0.0,
+   "gpu_seconds": 0.0
+  },
+  "calibration": {
+   "n": 32,
+   "bytes": 0,
+   "wall_s": 0.0,
+   "gpu_seconds": 709.1600000000001
+  }
+ },
+ "n_events": 39,
+ "at": "2026-12-21T01:08:12",
+ "last_event": {
+  "at": "2026-12-21T01:08:12",
+  "event": "storage",
+  "git_head": "ca89a47a769e4369371ff66fcdaf344bba1e560b",
+  "pid": 1582827,
+  "on_disk_bytes": 879609302,
+  "transfer_TiB": 0.0,
+  "gpu_hours": 0.197,
+  "stage": "D4.1-R2-calibration"
+ }
+}

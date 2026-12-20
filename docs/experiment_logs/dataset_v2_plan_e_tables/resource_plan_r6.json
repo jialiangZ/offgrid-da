@@ -1,0 +1,215 @@
+{
+ "nc_frames_total": 14614,
+ "nc_frames_reusable_verified": 15,
+ "nc_frames_to_fetch": 14599,
+ "nc_frames_GiB": 2949.0,
+ "era5_years_to_fetch": 9,
+ "era5_GiB": 125.1,
+ "era5_2017_reused": true,
+ "frames_2023_to_fetch": 1460,
+ "frames_2023_GiB": 294.9,
+ "frames_2023_boundary_reused": 2,
+ "trailing_2023_background_reused": true,
+ "nnja_2023_objects": 2560,
+ "nnja_2023_GiB": 27.6,
+ "metar_2023_partitions": 8760,
+ "metar_2023_GiB": 2.4,
+ "external_transfer_TiB_planned": 3.319,
+ "cplus_estimate_GiB": 2967.9,
+ "cplus_estimate_TiB": 2.898,
+ "budget_TiB": 4.0,
+ "within_budget": true,
+ "reusable_items": [
+  {
+   "name": "era5_240_2017_0h.nc",
+   "path": "/home/user/ssd/jialiang/Projects/offgrid-da/experiments/archesweather-reproduction/data/era5_240/full/era5_240_2017_0h.nc",
+   "kind": "era5_1p5",
+   "bytes": 3476696559,
+   "sha256": "3d02b1e9120cc1deb1a61a7e80e7763c1fdd8387a9d3d1b621e3c1cb9c50176f",
+   "verified": true
+  },
+  {
+   "name": "era5_240_2017_6h.nc",
+   "path": "/home/user/ssd/jialiang/Projects/offgrid-da/experiments/archesweather-reproduction/data/era5_240/full/era5_240_2017_6h.nc",
+   "kind": "era5_1p5",
+   "bytes": 3476696559,
+   "sha256": "90324cf8a51e0fbd79f16bec2d2d08aa7752e522eff761b73b58ddb10ae06eca",
+   "verified": true
+  },
+  {
+   "name": "era5_240_2017_12h.nc",
+   "path": "/home/user/ssd/jialiang/Projects/offgrid-da/experiments/archesweather-reproduction/data/era5_240/full/era5_240_2017_12h.nc",
+   "kind": "era5_1p5",
+   "bytes": 3476696559,
+   "sha256": "29ae5fd4ad01de740c165b50eb4c048ec05bb41ef4af70cf358e18826c0dfc36",
+   "verified": true
+  },
+  {
+   "name": "era5_240_2017_18h.nc",
+   "path": "/home/user/ssd/jialiang/Projects/offgrid-da/experiments/archesweather-reproduction/data/era5_240/full/era5_240_2017_18h.nc",
+   "kind": "era5_1p5",
+   "bytes": 3476696559,
+   "sha256": "de2573ca3d12f872a8cc3be984e1a114518cf81cc6375108ac34c6be65bb003e",
+   "verified": true
+  },
+  {
+   "name": "frame_2017123112",
+   "path": "/home/user/ssd/jialiang/Projects/offgrid-da/experiments/aifs-background/data/aifs_inputs/2018/2017123112.npy.zst",
+   "kind": "aifs_frame",
+   "bytes": 207346621,
+   "sha256": "8c525f8b9b359fe2da1da5279f46f0e472c4b536a300dcccab8a95025d60c706",
+   "verified": true
+  },
+  {
+   "name": "pilot_y2008_2007123112",
+   "path": "/home/user/ssd/jialiang/Projects/offgrid-da/outputs/dataset_v2_cplus/20261220/pilot/y2008/download/2008/2007123112.npy.zst",
+   "kind": "aifs_frame",
+   "bytes": 207516974,
+   "sha256": "50f5113334ad821583737ead15a222c66523940c7157d3fa684566bf03f363f8",
+   "verified": true
+  },
+  {
+   "name": "pilot_y2008_2007123118",
+   "path": "/home/user/ssd/jialiang/Projects/offgrid-da/outputs/dataset_v2_cplus/20261220/pilot/y2008/download/2008/2007123118.npy.zst",
+   "kind": "aifs_frame",
+   "bytes": 207053275,
+   "sha256": "b7dc96001ca3ecd5fac939e60397ad4091130530b5afbe25782e453a4006254d",
+   "verified": true
+  },
+  {
+   "name": "pilot_y2008_2008010100",
+   "path": "/home/user/ssd/jialiang/Projects/offgrid-da/outputs/dataset_v2_cplus/20261220/pilot/y2008/download/2008/2008010100.npy.zst",
+   "kind": "aifs_frame",
+   "bytes": 208225051,
+   "sha256": "fb18bc5f5d70d3e692ada09ad107185a7500edbe9af915b8b9c310bdaf59d9d0",
+   "verified": true
+  },
+  {
+   "name": "pilot_y2008_2008010106",
+   "path": "/home/user/ssd/jialiang/Projects/offgrid-da/outputs/dataset_v2_cplus/20261220/pilot/y2008/download/2008/2008010106.npy.zst",
+   "kind": "aifs_frame",
+   "bytes": 208148255,
+   "sha256": "eb469a0460f557ee4361149b67e7eb6ffbc478fb92fa859a6eabdef15132a491",
+   "verified": true
+  },
+  {
+   "name": "pilot_y2008_2008010112",
+   "path": "/home/user/ssd/jialiang/Projects/offgrid-da/outputs/dataset_v2_cplus/20261220/pilot/y2008/download/2008/2008010112.npy.zst",
+   "kind": "aifs_frame",
+   "bytes": 208440708,
+   "sha256": "8ccbb82d7eafad0f9ba7643467eccddb82dbafd42da979af3c413bfaf10f9bbc",
+   "verified": true
+  },
+  {
+   "name": "pilot_y2012_2012022812",
+   "path": "/home/user/ssd/jialiang/Projects/offgrid-da/outputs/dataset_v2_cplus/20261220/pilot/y2012/download/2012/2012022812.npy.zst",
+   "kind": "aifs_frame",
+   "bytes": 209127362,
+   "sha256": "40ef60875d1c63e71068be91f6a416d6ef1ebf5df7f270e4b272f58febf1227c",
+   "verified": true
+  },
+  {
+   "name": "pilot_y2012_2012022818",
+   "path": "/home/user/ssd/jialiang/Projects/offgrid-da/outputs/dataset_v2_cplus/20261220/pilot/y2012/download/2012/2012022818.npy.zst",
+   "kind": "aifs_frame",
+   "bytes": 208028913,
+   "sha256": "d9afcd871b9b71fb285153b74a9047c39f1a183e548039b038bf99f8b6afb23d",
+   "verified": true
+  },
+  {
+   "name": "pilot_y2012_2012022900",
+   "path": "/home/user/ssd/jialiang/Projects/offgrid-da/outputs/dataset_v2_cplus/20261220/pilot/y2012/download/2012/2012022900.npy.zst",
+   "kind": "aifs_frame",
+   "bytes": 210104075,
+   "sha256": "60fe05f3951652e58b439e597bf79a591fa19255fc2148e955723b390115ea98",
+   "verified": true
+  },
+  {
+   "name": "pilot_y2012_2012022906",
+   "path": "/home/user/ssd/jialiang/Projects/offgrid-da/outputs/dataset_v2_cplus/20261220/pilot/y2012/download/2012/2012022906.npy.zst",
+   "kind": "aifs_frame",
+   "bytes": 209558395,
+   "sha256": "e8d9ad31fac84e131350f969a35200027aba1b2c556a75e3a627587191b79d12",
+   "verified": true
+  },
+  {
+   "name": "pilot_y2012_2012022912",
+   "path": "/home/user/ssd/jialiang/Projects/offgrid-da/outputs/dataset_v2_cplus/20261220/pilot/y2012/download/2012/2012022912.npy.zst",
+   "kind": "aifs_frame",
+   "bytes": 209204077,
+   "sha256": "a41fb5d04e05c02f8514e8d982f664eb66a38791c97b17d4cd060a90e5056602",
+   "verified": true
+  },
+  {
+   "name": "pilot_y2017_2017123012",
+   "path": "/home/user/ssd/jialiang/Projects/offgrid-da/outputs/dataset_v2_cplus/20261220/pilot/y2017/download/2017/2017123012.npy.zst",
+   "kind": "aifs_frame",
+   "bytes": 209792701,
+   "sha256": "0f821d4c3ea8d1f8bc965f6bb26358abef84e0c7a8d30eba0629eb3bcbcb88a4",
+   "verified": true
+  },
+  {
+   "name": "pilot_y2017_2017123018",
+   "path": "/home/user/ssd/jialiang/Projects/offgrid-da/outputs/dataset_v2_cplus/20261220/pilot/y2017/download/2017/2017123018.npy.zst",
+   "kind": "aifs_frame",
+   "bytes": 209222351,
+   "sha256": "f3744879cfea13aa2f36a9033d0521b2533cc8915d1dd8785ba736bc84524075",
+   "verified": true
+  },
+  {
+   "name": "pilot_y2017_2017123100",
+   "path": "/home/user/ssd/jialiang/Projects/offgrid-da/outputs/dataset_v2_cplus/20261220/pilot/y2017/download/2017/2017123100.npy.zst",
+   "kind": "aifs_frame",
+   "bytes": 208031478,
+   "sha256": "785f88ee0e1a6f2baeeaffc3024739c559d137976f38d6150ecf5e62a6981890",
+   "verified": true
+  },
+  {
+   "name": "pilot_y2017_2017123106",
+   "path": "/home/user/ssd/jialiang/Projects/offgrid-da/outputs/dataset_v2_cplus/20261220/pilot/y2017/download/2017/2017123106.npy.zst",
+   "kind": "aifs_frame",
+   "bytes": 207144217,
+   "sha256": "1290b2dbd02609d45de8ba957bf9dcf051d4a65a76fa8b3df2b46e836a2538f3",
+   "verified": true
+  },
+  {
+   "name": "frame_2022123112",
+   "path": "/home/user/ssd/jialiang/Projects/offgrid-da/experiments/aifs-background/data/aifs_inputs/2022/2022123112.npy.zst",
+   "kind": "aifs_frame_2023_boundary",
+   "bytes": 207439282,
+   "sha256": "10c373aab1a5efcf2c5ff205d0f263107e6e8919f683d3e698e95dc712079494",
+   "verified": true
+  },
+  {
+   "name": "frame_2022123118",
+   "path": "/home/user/ssd/jialiang/Projects/offgrid-da/experiments/aifs-background/data/aifs_inputs/2022/2022123118.npy.zst",
+   "kind": "aifs_frame_2023_boundary",
+   "bytes": 206808037,
+   "sha256": "d0c90383e5da57b9015e76a776becf145642d094a13e1a2e9b8162ce28725b1d",
+   "verified": true
+  },
+  {
+   "name": "state_20230101T00 (2022 run trailing state)",
+   "path": "/home/user/ssd/jialiang/Projects/offgrid-da/experiments/aifs-background/data/bg_aifs_2022/state_20230101T00.npz",
+   "kind": "aifs_background_2023",
+   "bytes": 8224366,
+   "sha256": "147857cacb6e11150ec497a66e965100a0c939e5231d7a3227ed63aba4a018a8",
+   "verified": true
+  }
+ ],
+ "gpu_plan": {
+  "nc_backgrounds": 14612,
+  "backgrounds_2023": 1460,
+  "replays": 120,
+  "calibration_cycles": 32,
+  "s_per_output_measured": 4.6,
+  "gpu_hours_estimate": 21.02,
+  "budget_hours": 36.0
+ },
+ "hdd_plan": {
+  "persistent_TiB": 0.3,
+  "transient_frames_peak_TiB": 0.051,
+  "budget_TiB": 1.0
+ },
+ "rule": "real transfer bytes incl. retries, cold/warm cache, serial/parallel wall clock and GPU seconds are recorded per event in ledger/events.jsonl; reused items are not charged again"
+}

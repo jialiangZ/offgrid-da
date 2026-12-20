@@ -103,7 +103,8 @@ def calibrate(run_dir: Path, gpu_index: int = 3, force: bool = False) -> dict:
             for name, newp, refp, rec in lst:
                 comp = CMP.compare_states(newp, refp, exp, rec); comp["pair"] = name; comp["group"] = grp; comps[f"{grp}:{name}"] = comp
         records.append({"sample_id": c["sample_id"], "split": c["split"], "valid_utc": exp["valid_utc"], "frames": c["frames"], "frame_sha256": recA["frame_sha256"], "old_sha256": old_sha,
-                        "env_A": recA["env"], "env_B": recB["env"], "env_equal": {k: recA["env"][k] == recB["env"][k] for k in recA["env"] if k not in ("pid",)}, "pids": [recA["env"]["pid"], recB["env"]["pid"]],
+                        "env_A": recA["env"], "env_B": recB["env"], "env_equal": {k: recA["env"][k] == recB["env"][k] for k in recA["env"] if k not in ("pid", "seed")},   # pid and the PyTorch initial seed are process-random (recorded, not compared): the forward has no stochastic op
+                        "seeds": [recA["env"].get("seed"), recB["env"].get("seed")], "pids": [recA["env"]["pid"], recB["env"]["pid"]],
                         "forward_seconds": {"A": recA["forward_seconds"], "B": recB["forward_seconds"]}, "comparisons": comps})
         C.ledger_add("calibration", stage="D4.1-R2", sample_id=c["sample_id"], gpu_seconds=recA.get("wall_s", 0) + recB.get("wall_s", 0), gpu_uuid=uuid, parallelism="serial", cache="warm (2019 shards read by the C+ pilot)" if i < 4 else "warm")
         if (i + 1) % 8 == 0:

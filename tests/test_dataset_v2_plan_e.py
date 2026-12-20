@@ -339,3 +339,112 @@ def test_prune_keeps_the_two_boundary_frames(tmp_path, monkeypatch):
     r = M.prune(2008, 1)
     assert r["removed"] == 124 and r["kept"] == ["2008013112"] and M.frame_file("2008013112", 2008).exists() and not M.frame_file("2007123112", 2008).exists() and not M.frame_file("2008013106", 2008).exists()
     assert "2008013112" in C.read_json(run / "frames/sha.json") and "2007123112" not in C.read_json(run / "frames/sha.json")
+
+
+# --------------------------------------------------------------------------------------------- V1 code untouched (signature-level regression)
+def test_v1_signature_bearing_sources_are_untouched():
+    """Plan E must not modify V1.0.1 / obs_time source files: their sha is part of the production cache signature (befdbf86…) and of the
+    V1 METAR view signature recorded in the frozen manifest.  (An earlier env-override edit changed both and broke 4 H6 tests → reverted.)"""
+    import subprocess
+    code = ("import sys, json; sys.path.insert(0, 'src'); from offgrid_da.obs_time import cache_builder; from offgrid_da.dataset_v1 import metar_view as MV; "
+            "sig = cache_builder.signature(); mv = MV.signature(); rec = json.load(open('outputs/dataset_v1/cycles/metar/manifest.json'))['signature'] if __import__('os').path.exists('outputs/dataset_v1/cycles/metar/manifest.json') else None; "
+            "print(json.dumps({'obs_time': sig, 'metar_view': mv, 'recorded': rec}))")
+    out = json.loads(subprocess.check_output([str(ROOT / ".venv/bin/python"), "-c", code], cwd=ROOT, text=True).strip().splitlines()[-1])
+    assert out["obs_time"].startswith("befdbf8672f8fc87"), out["obs_time"]                  # production H6 cache signature (DATASET_V1.md §6)
+    if out["recorded"]:
+        assert out["metar_view"] == out["recorded"], "V1 METAR view signature drifted — V1.0.1 view code must stay untouched"
+    from offgrid_da.dataset_v2.plan_e import prep2023 as P
+    env = {k: v for k, v in P.env2023().items() if k.startswith("OFFGRID_DA_")}
+    assert set(env) == {"OFFGRID_DA_DATASET_V1_ROOT", "OFFGRID_DA_NNJA_RAW"}                   # only the two pre-existing root redirects
+
+
+# --------------------------------------------------------------------------------------------- D5.2 statistics / loader / freeze (synthetic month)
+def _fake_month(run: Path, ids, arrs, targets):
+    """A synthetic published NC month: backgrounds + manifest + an ERA5-target stub (monkeypatched)."""
+    md = run / "months/2008-01"; (md / "backgrounds").mkdir(parents=True)
+    samples = []
+    for sid, a in zip(ids, arrs):
+        f = md / "backgrounds" / f"background_{sid.replace('Z', '')}.npz"; _write(f, a); samples.append({"sample_id": sid, "valid_utc": pd.Timestamp(sid.replace("T", " ").replace("Z", "")).strftime("%Y-%m-%dT%H:%M:%SZ"), "file": f.name, "sha256": V.sha256(f)})
+    (md / "manifest.json").write_text(json.dumps({"status": "published", "samples": samples})); (md / "PUBLISHED").write_text("x")
+    return {str(md / "backgrounds" / s["file"]): s["sha256"] for s in samples}
+
+
+def test_d52_stats_chunked_match_direct_numpy_and_reconcile_fit_weights(tmp_path, monkeypatch):
+    from offgrid_da.dataset_v2.plan_e import stats_freeze as SF, era5 as E5
+    monkeypatch.setattr(C, "RUN_DIR", tmp_path / "run"); run = tmp_path / "run"
+    ids = ["20080101T00Z", "20080101T06Z", "20080101T12Z"]
+    rng = np.random.default_rng(11); arrs = [rng.normal(0, 1, (82, 121, 240)).astype(np.float32) * 3 for _ in ids]; tgs = [rng.normal(0, 1, (82, 121, 240)).astype(np.float32) * 2 + 1 for _ in ids]
+    man = _fake_month(run, ids, arrs, tgs)
+    monkeypatch.setattr(E5, "target", lambda v: tgs[ids.index(C.sample_id(v))])
+    b = B.Binding("nc_fit", C.active_calendar(), {"m": man}); comp = SF.compute(ids, b, log_every=10 ** 9)
+    A = np.stack(arrs).astype(np.float64); Tg = np.stack(tgs).astype(np.float64)
+    np.testing.assert_allclose(comp["state_stats"]["raw_train_mean"], A.mean(axis=(0, 2, 3)), rtol=1e-12); np.testing.assert_allclose(comp["state_stats"]["raw_train_std"], A.std(axis=(0, 2, 3)), rtol=1e-12)
+    latw = np.cos(np.deg2rad(np.linspace(90, -90, 121))).clip(min=0)[:, None]
+    np.testing.assert_allclose(comp["loss_weights"]["physical_background_mse"], (((A - Tg) ** 2) * latw).sum(axis=(0, 2, 3)) / (latw.sum() * 240 * 3), rtol=1e-12)
+    rec = comp["loss_weights"]["reconciliation"]; assert rec["weights_bitwise"] and rec["scale_bitwise"] and rec["groups_equal_0p1"]
+    assert comp["state_stats"]["fit_years"] == [2008] and comp["state_stats"]["validation_or_test_used"] is False and comp["loss_weights"]["legacy_da09_weights_not_used"]
+    with pytest.raises(Exception):
+        SF.compute(ids + ["20180101T00Z"], b, log_every=10 ** 9)                                  # a 2018 cycle is refused by the nc_fit binding
+    impl = SF.implementation_check(b, n_sample=3); assert impl["ok"] and impl["max_rel_std"] < 1e-9
+
+
+def test_d52_loader_verifies_signature_and_refuses_unfrozen_or_other_years(tmp_path, monkeypatch):
+    from offgrid_da.dataset_v2.plan_e import stats_freeze as SF, loader as L, era5 as E5
+    monkeypatch.setattr(C, "RUN_DIR", tmp_path / "run"); run = tmp_path / "run"
+    with pytest.raises(FileNotFoundError):
+        L.load_nc_stats(run)
+    C.atomic_json(run / "freeze/NC_status.json", {"status": "NC_INCOMPLETE"})
+    with pytest.raises(PermissionError):
+        L.load_nc_stats(run)
+    # synthetic READY freeze
+    ids = ["20080101T00Z"]; a = _state(12); t = _state(13); man = _fake_month(run, ids, [a], [t])
+    monkeypatch.setattr(E5, "target", lambda v: t)
+    comp = SF.compute(ids, B.Binding("nc_fit", C.active_calendar(), {"m": man}), log_every=10 ** 9)
+    ss, lw = comp["state_stats"], comp["loss_weights"]
+    C.atomic_json(run / "stats/state_stats.json", ss); C.atomic_json(run / "stats/loss_weights.json", lw)
+    import hashlib
+    ss2 = dict(ss, train_cycles=14612); ss2["sha256"] = hashlib.sha256(json.dumps({k: ss2[k] for k in ("raw_train_mean", "raw_train_std", "fit_years", "train_cycles")}, sort_keys=True).encode()).hexdigest()
+    C.atomic_json(run / "stats/state_stats.json", ss2)                                      # a consistent (synthetic) 14,612-cycle header for the loader test
+    C.atomic_json(run / "freeze/NC_status.json", {"status": "NC_READY", "loader": {"signature": ss2["sha256"] + lw["sha256"]}})
+    loaded = L.load_nc_stats(run); assert loaded["state"]["train_cycles"] == 14612 and loaded["loss"]["fit_years"] == [2008]
+    ld = L.NCLoader(run); item = ld["20080101T00Z"]; assert item["background"].shape == (82, 121, 240) and np.allclose(item["background_normalized"] * ld.std[:, None, None] + ld.mean[:, None, None], item["background"], atol=1e-4)
+    with pytest.raises(B.RoleError):
+        ld["20180101T00Z"]
+    with pytest.raises(B.RoleError):
+        ld["20230101T00Z"]
+    rt = L.reload_test(); assert rt["ok"] and all(v.startswith("refused") for k, v in rt["checks"].items() if not k.startswith("2008"))
+    # tampering with the statistics is detected
+    bad = C.read_json(run / "stats/state_stats.json"); bad["raw_train_mean"][0] += 1.0; C.atomic_json(run / "stats/state_stats.json", bad)
+    with pytest.raises(PermissionError):
+        L.load_nc_stats(run)
+
+
+def test_d52_freeze_requires_all_months(tmp_path, monkeypatch):
+    from offgrid_da.dataset_v2.plan_e import stats_freeze as SF
+    monkeypatch.setattr(C, "RUN_DIR", tmp_path / "run"); (tmp_path / "run/freeze").mkdir(parents=True)
+    r = SF.freeze(); assert r["status"] == "NC_INCOMPLETE" and r["n_months_published"] == 0 and r["months"]["2008-01"] == "missing"
+
+
+# --------------------------------------------------------------------------------------------- D5.3 sealing
+def test_d53_seal_closes_the_entry_and_negative_tests_hold(tmp_path, monkeypatch):
+    from offgrid_da.dataset_v2.plan_e import prep2023 as P, prep2023_cli as PC
+    for name, val in (("P23", tmp_path / "prep2023"), ("V1ROOT", tmp_path / "prep2023/v1root"), ("NNJA_RAW", tmp_path / "prep2023/nnja"), ("METAR_CACHE", tmp_path / "prep2023/metar_cache")):
+        monkeypatch.setattr(P, name, val)
+    (P.P23 / "tables").mkdir(parents=True); (P.P23 / "tables/summary_2023.json").write_text("{}")
+    P.require_open()                                                                            # open before sealing
+    d = P.seal(); assert (P.P23 / "SEALED.json").exists() and "tables/summary_2023.json" in d["files"]
+    with pytest.raises(PermissionError):
+        P.require_open()
+    args = type("A", (), {})(); args.i_accept_prep_only = True; args.step = "tables"; args.gpu = 3; args.workers = 2
+    with pytest.raises(PermissionError):
+        PC.cmd_prep(args)
+    args.i_accept_prep_only = False
+    with pytest.raises(SystemExit):
+        PC.cmd_prep(args)
+    # default sealing of the general entries: 2023 is refused by every non-prep purpose
+    with pytest.raises(B.RoleError):
+        B.Binding("nc_fit", _cal()).bind("20230101T00Z", "background")
+    with pytest.raises(B.RoleError):
+        B.Binding("nc_prep", _cal()).bind("20230101T00Z", "frame")
+    with pytest.raises(B.RoleError):
+        B.Binding("calibration_2019", _cal()).bind("20230101T00Z", "background")

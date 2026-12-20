@@ -1,0 +1,40 @@
+{
+ "generated": "2026-12-21T01:00:58",
+ "git_head": "ca89a47a769e4369371ff66fcdaf344bba1e560b",
+ "checks": {
+  "all_cells_sum_to_theoretical": true,
+  "n_cells": 6048
+ },
+ "anchor_2023_aircar": {
+  "objects_listed": 1100,
+  "complete": 1095,
+  "partial": 10,
+  "fully_missing": 355,
+  "non_complete": 365,
+  "fully_missing_by_month_archive_gap_rows": {
+   "4": 116,
+   "5": 121,
+   "6": 117,
+   "7": 1,
+   "11": 4,
+   "12": 6
+  },
+  "note": "archive_gap rows = partial + fully missing cycles; the per-month split of fully-missing comes from the manifest statuses",
+  "fully_missing_by_month": {
+   "4": 115,
+   "5": 119,
+   "6": 115,
+   "11": 3,
+   "12": 3
+  },
+  "fully_missing_apr_jun": 349,
+  "matches_plan_anchor": true,
+  "window_rule": "a cycle needs the objects of t−6 h and t (two shards); 2023-01-01T00Z uses the local 2022-12-31T18Z object (cross-year boundary dependency); a cycle with one shard is partial, with none fully missing — listing status only, nothing downloaded"
+ },
+ "rules": {
+  "classes": "complete / partial / fully_missing / unknown / not_produced / not_required — mutually exclusive, sum = theoretical per cell",
+  "local_vs_remote": "complete_local counts cycles whose required shards are all on disk; complete_remote_only = complete − complete_local",
+  "gap_categories": "archive_gap (source listing lacks the object) / download_failed / decode_failed / empty_after_window_qc (decoded, no record in the strict window after QC) / ok / ok_listing_only (2023, listing only this round)",
+  "erratum_cplus": "the C+ availability table's *_missing column subtracted registered (which already included local files) → negative values; superseded by this classification"
+ }
+}
