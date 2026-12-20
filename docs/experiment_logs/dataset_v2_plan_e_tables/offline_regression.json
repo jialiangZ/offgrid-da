@@ -1,8 +1,8 @@
 {
- "generated": "2026-12-21T04:26:53",
- "cmd": ".venv/bin/python -m pytest tests -q -m 'not slow and not requires_gcs' -p no:cacheprovider (CUDA_VISIBLE_DEVICES=2, tmux plan_e_regr9; after the subset-stamp / re-open / metar_view isolation fixes)",
- "tests": 413,
- "passed": 412,
+ "generated": "2026-12-21T04:42:25",
+ "cmd": ".venv/bin/python -m pytest tests -q -m 'not slow and not requires_gcs' -p no:cacheprovider (CUDA_VISIBLE_DEVICES=2, tmux plan_e_regr10; after the per_frame ordering fix + synthetic D5.0 tail test)",
+ "tests": 414,
+ "passed": 413,
  "failed": 0,
  "skipped": 1,
  "skipped_names": [
@@ -14,9 +14,9 @@
  "deselected": 43,
  "mark": "not slow and not requires_gcs",
  "new_modules": {
-  "tests": 52,
+  "tests": 53,
   "failed": []
  },
- "wall_s": 426.9,
+ "wall_s": 494.7,
  "junit_xml": "outputs/dataset_v2_plan_e/20261221b/logs/pytest_full.xml (HDD)"
 }

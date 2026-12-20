@@ -434,3 +434,51 @@ def test_process_reopens_an_invalid_published_month_and_subset_stamps_accept_bot
     monkeypatch.setattr(C, "storage_checkpoint", lambda **k: None)
     out = M.process(2008, 1, prune_frames=False)
     assert out["status"] == "published" and (md / "PUBLISHED").exists() and any(e.get("stage") == "D5.1-month-reopened" for e in C.ledger_events())   # invalid published month → re-opened, rebuilt, re-published
+
+
+def _state(seed=0):
+    rng = np.random.default_rng(seed); return rng.normal(0, 1, (82, 121, 240)).astype(np.float32)
+
+
+def _write(path, arr):
+    np.savez_compressed(path, surface=arr[:4, None].astype(np.float32), level=arr[4:].reshape(6, 13, 121, 240).astype(np.float32), latitude=np.linspace(90, -90, 121), longitude=np.arange(240) * 1.5, pressure_hpa=np.array(C.PRESSURES))
+
+
+def test_d50_pilot_tail_end_to_end_on_synthetic_month(run, monkeypatch):
+    """D5.0 pilot without GPU: marker present → process (mocked publish of 124 synthetic pieces) → interruption evidence from the ledger →
+    corruption drill (flip → detect → quarantine → mocked single-piece rebuild → re-verify → revision) → projections → acceptance → prune."""
+    rel = {"signature": "sig"}; monkeypatch.setattr(REL, "require_ready", lambda what="": rel); monkeypatch.setattr(C, "require_not_blocked", lambda: None)
+    md = M.month_dir(2008, 1); (md / "raw").mkdir(parents=True); (run / "frames/2008").mkdir(parents=True); (run / "logs").mkdir(exist_ok=True); (run / "d50").mkdir()
+    pl = M.plan(2008, 1); a = _state(21)
+    led = {}
+    for sid in pl["sample_ids"]:
+        st = C.stamp_of(pd.Timestamp(sid.replace("T", " ").replace("Z", ""))); f = md / "raw" / f"state_{st}.npz"; _write(f, a); led[f.name] = {"sha256": V.sha256(f), "bytes": f.stat().st_size}
+    C.atomic_json(md / "raw/sha.json", led)
+    (run / "frames/2008/done_2008-01.json").write_text(json.dumps({"n_frames": pl["n_frames"], "n_new": 100, "n_linked_reused": 25, "bytes_new": 100 * 200 * 2 ** 20, "wall_s": 1000.0, "MiB_per_s": 20.0, "retries": 0}))
+    C.atomic_json(run / "calibration/thresholds_e2.json", CV.thresholds_from_rows([_rows() for _ in range(96)]))
+    C.ledger_add("note", stage="D5.0-interruption-drill", month="2008-01", n_pieces_at_kill=40, interrupted_at="x")
+    def fake_process(y, m, gpu, prune_frames=True):
+        bdir = md / "backgrounds"; bdir.mkdir(exist_ok=True); samples = []
+        for sid in pl["sample_ids"]:
+            st = C.stamp_of(pd.Timestamp(sid.replace("T", " ").replace("Z", ""))); dst = bdir / f"background_{st}.npz"
+            if not dst.exists(): os.link(md / "raw" / f"state_{st}.npz", dst)
+            samples.append({"sample_id": sid, "valid_utc": "x", "file": dst.name, "sha256": led[f"state_{st}.npz"]["sha256"], "frames": [], "frame_sha256": [], "bytes": dst.stat().st_size})
+        (md / "manifest.json").write_text(json.dumps({"status": "published", "samples": samples})); (md / "PUBLISHED").write_text("x")
+        return {"month": "2008-01", "status": "published", "n_cycles": 124, "per_phase": pl["per_phase"], "generate": {"wall_s": 500.0, "gpu_seconds": 500.0, "peak_vram_MiB": 50000, "peak_rss_GiB": 30.0}, "verify": {"sets": {"ok": True}, "n_pieces_ok": 124, "rebuilt": []},
+                "replay": {"sample_id": "20080115T00Z", "status": "PASS", "first_main_n": 0, "recheck_main_n": 0, "alarms": 0, "fixed_position": False}, "targets": {"ok": True, "missing": []}, "structural_ok": True, "chain_signature": "cs"}
+    def fake_generate(y, m, gpu, subset_stamps=None, role="nc_train"):
+        for st in subset_stamps or []:
+            assert "T" in st and len(st) == 11                                                       # the real chain writes state_YYYYMMDDTHH.npz (both input forms accepted)
+            f = md / "raw" / f"state_{st}.npz"; _write(f, a); led[f.name] = {"sha256": V.sha256(f), "bytes": f.stat().st_size}
+        C.atomic_json(md / "raw/sha.json", led); return {"wall_s": 10.0}
+    monkeypatch.setattr(M, "process", fake_process); monkeypatch.setattr(M, "generate", fake_generate); monkeypatch.setattr(M, "prune", lambda y, m, role="nc_train": {"freed_bytes": 1, "removed": 1})
+    monkeypatch.setattr(M, "stage", lambda y, m, role="nc_train": md / "inputs"); monkeypatch.setattr(M, "wait_for_gpu", lambda preferred, timeout_s=0: {"index": 3, "uuid": "x"}); monkeypatch.setattr(M, "CV", CV)
+    monkeypatch.setattr(C, "budget_snapshot", lambda measure_disk=True: {"transfer_TiB": 0.01, "gpu_hours": 0.5})
+    acc = M.d50_pilot(gpu_index=3, kill_after=40)
+    assert acc["pass"], {k: acc[k] for k in ("strict_pairing_124", "no_missing_duplicate_nonfinite", "final_verify_ok", "corruption_drill", "interruption_resume")}
+    assert acc["interruption_resume"]["n_pieces_at_kill"] == 40 and acc["corruption_drill"]["detected"] and acc["corruption_drill"]["rebuilt_verified"]
+    man = C.read_json(md / "manifest.json"); assert man["revisions"] and man["d50"]["corruption_drill"]["detected"]
+    assert acc["projections"]["months_remaining"] == 119 and acc["projections"]["within_budget"] and acc["staging_peak_GiB_month"] > 20
+    assert C.read_json(run / "d50/acceptance_v2.json")["release_signature"] == "sig"
+    # second call: cached by release signature
+    assert M.d50_pilot(gpu_index=3)["pass"] and M.d50_pilot(gpu_index=3)["generated"] == acc["generated"]

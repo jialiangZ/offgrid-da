@@ -34,6 +34,7 @@ from ..pilot import VramSampler, _parse_time_v
 from ..pilot import structural_checks
 
 FRAME_GIB = 0.202                                                    # measured mean shard size (C+ audit), for budget planning
+M_FRAME_GIB = FRAME_GIB
 DOWNLOAD_WORKERS = 2
 REUSABLE_PILOT = {"2008": C.CPLUS_RUN / "pilot/y2008/download/2008", "2012": C.CPLUS_RUN / "pilot/y2012/download/2012", "2017": C.CPLUS_RUN / "pilot/y2017/download/2017"}
 
@@ -565,8 +566,9 @@ def d50_pilot(gpu_index: int = 3, kill_after: int = 40) -> dict:
     tmp = md / "manifest.json.tmp"; tmp.write_text(json.dumps(man, indent=1, default=C._json_default) + "\n"); os.replace(tmp, md / "manifest.json")
     final = V.verify_published(md, pl["sample_ids"])
     gen_s = summary["generate"]["wall_s"]; n_out = pl["n_cycles"]
+    per_frame = dl["bytes_new"] / max(dl["n_new"], 1); per_frame = per_frame or M_FRAME_GIB * 2 ** 30
     frames_on_disk = sum(p.stat().st_size for p in (C.RUN_DIR / "frames" / str(year)).glob("*.npy.zst") if not p.is_symlink()); staging_peak_GiB = dl["n_frames"] * per_frame / 2 ** 30 + sum(p.stat().st_size for p in (md / "raw").glob("*.npz")) / 2 ** 30 + frames_on_disk / 2 ** 30   # month frames (download record) + raw outputs + any frames still on disk
-    b = C.budget_snapshot(); per_frame = dl["bytes_new"] / max(dl["n_new"], 1)
+    b = C.budget_snapshot()
     proj = {"months_remaining": 119, "frames_remaining": 14614 - pl["n_frames"], "download_GiB_remaining": round((14614 - pl["n_frames"]) * per_frame / 2 ** 30, 1),
             "download_wall_h_at_measured_MiB_s": round((14614 - pl["n_frames"]) * per_frame / 2 ** 20 / max(dl["MiB_per_s"], 0.1) / 3600, 1), "gpu_h_remaining_at_measured_s_per_output": round((14612 - n_out) * gen_s / n_out / 3600, 2),
             "era5_years_remaining": 9, "era5_GiB_remaining": round(9 * 13.9, 1), "hdd_persistent_final_TiB_estimate": round((14612 + 1460) * 8.23 / 2 ** 20 + 10 * 13.9 / 1024 + 0.05, 2),
