@@ -1,40 +1,46 @@
-# AGENTS.md — offgrid-da 仓库规则
+# AGENTS.md — offgrid-da repository rules
 
-本文件只放**长期有效的规则**。具体实验的状态、数字和日期写在 `docs/experiment_logs/` 的日志里，不写在这里。
-入口：根 `README.md`（项目与状态）→ `docs/experiment_logs/README.md`（按日期浏览全部实验）→ `docs/EXPERIMENT_REGISTRY.md`（动机/做法/结论叙事）。
+Keep only **long-term rules** here. Record experiment status, results and dates in `docs/experiment_logs/`.
 
-## 实验日志与归档
+Start with the root `README.md` for project status, `docs/experiment_logs/README.md` for the chronological index and `docs/EXPERIMENT_REGISTRY.md` for the rationale, methods and conclusions.
 
-1. **统一目录**：人工撰写的实验日志、最终/汇总报告、复核与事故记录，一律放在 `docs/experiment_logs/`。训练日志、metrics、checkpoint、npz、图表、逐时次记录、冻结协议、数据规范、接口文档保持各自原职责，**不要**搬进日志目录。
-2. **命名**：`YYYY-MM-DD_<实验ID或主题>_<记录类型>.md`。日期优先取文档明确写出的报告/记录日期，正文另记实际运行区间；区分实验运行日期、报告归档日期和数据年份。日期不能可靠确定时，列入索引"日期待核实"并写明已查证据；**不要用迁移日期批量给旧实验命名**。保留 `single_da_NN`、`cycling_*`、`traditional_da_v1` 等原始 ID，便于按实验号搜索。同一实验可以有"运行记录""最终报告""独立复核"多份文件。
-3. **索引职责**：`docs/experiment_logs/README.md` 是唯一的按日期倒序浏览入口，每条至少含：日期、实验 ID/主题、记录类型、状态、核心结果、日志或证据的相对链接。它只做导航和一句话结论；**不要**再新建需要手工同步同一内容的总册。叙事写在 `docs/EXPERIMENT_REGISTRY.md`，目录/权重依赖写在 `docs/EXPERIMENTS.md`，三者不互相复制全文。
-4. **原始证据链接**：脚本固定生成的报告（例如 `outputs/**/report.md`、`docs/TRADITIONAL_DA_V1.md`）留在原位，由索引直接链接，避免两份会漂移的全文副本。迁移人工报告时同步修正其内部相对路径（图片留在运行目录），并检查 README、脚本、测试和其他文档对旧路径的引用；确需保留的旧入口只留简短指引。
-5. **旧记录不改写**：原文保留；后来发现错误时另写复核记录解释，并在原记录处加简短指引。
-6. **最低记录字段**（每份日志/报告都必须能回答）：实验 ID；日期（运行 / 报告）；配置与模型版本（含 checkpoint / 契约 sha）；数据与时段（数据年份、时次数、抽样方式）；比较臂；指标与单位；证据路径；结论；未验证项。
-7. **DA 实验额外标明**：背景来源（预报模型与版本、降尺度约定）；是否读取当次观测（DA / NC / free 等臂）；单周期还是循环；评估的是分析场还是预报场；若为预报，写明预报时效与起报方式。分母（时次数、相位、通道数）不同的数字不得直接比较，须分别报告。
-8. **状态词**：区分"已有实现（有脚本）""已启动""已有部分结果""已完成评估"；脚本存在本身只证明已有实现。
+## Experiment logs and archiving
 
-## GitHub 跨端实验协作
+1. **Location.** Store manually written experiment logs, final and summary reports, reviews and incident records in `docs/experiment_logs/`. Keep training logs, metrics, checkpoints, NPZ files, figures, per-cycle records, frozen protocols, data specifications and interface documentation in their existing locations.
+2. **Filenames.** Use `YYYY-MM-DD_<experiment-ID-or-topic>_<record-type>.md`. Prefer the explicit report or record date. Document the actual run interval separately and distinguish run dates, archival dates and data years. If the date cannot be verified, list the record in the index's existing section for unverified dates and note the evidence checked. Never assign the migration date to old experiments. Preserve original IDs such as `single_da_NN`, `cycling_*` and `traditional_da_v1`. One experiment may have separate run logs, final reports and independent reviews.
+3. **Index.** Use `docs/experiment_logs/README.md` as the sole reverse-chronological index. Each entry must include the date, experiment ID or topic, record type, status, a one-sentence result and a relative link to the log or evidence. Keep the narrative in `docs/EXPERIMENT_REGISTRY.md` and directory and model-weight dependencies in `docs/EXPERIMENTS.md`. Avoid duplicating reports or creating another index that requires manual synchronization.
+4. **Evidence.** Link directly to generated reports such as `outputs/**/report.md` and `docs/TRADITIONAL_DA_V1.md`. Leave them in place. When moving a manually written report, update its relative links, leave images in the run directory and check references in READMEs, scripts, tests and other documents. Leave a short pointer at any old path that callers still need.
+5. **Corrections.** Preserve historical text. Explain errors in a separate review and add a brief pointer to it at the relevant passage in the original record.
+6. **Required fields.** Every report or log must identify the experiment, run and report dates, configuration, model version, checkpoint and contract hashes, data years, cycle counts, sampling method, comparison arms, metrics and units, evidence paths, conclusions and outstanding checks.
+7. **Data assimilation (DA).** Document the background forecast model, version and downscaling convention. Specify which arms (DA, NC, free run or others) ingest current observations, whether assimilation runs once or cycles, and whether evaluation covers analyses or forecasts. For forecasts, give lead times and initialization methods. Report results separately when cycle counts, UTC phases or channel counts differ. Do not compare them directly.
+8. **Status.** Distinguish implemented, started, partial results available and evaluation complete. A script alone establishes only that an implementation exists.
 
-GitHub 是研究端与服务器端共享计划、代码和结果的交接入口。用户的最新指令优先。仓库更新本身不触发训练、恢复作业或推送。
+## Research and server collaboration through GitHub
 
-1. **开工先对齐版本。** 研究端读取目标分支上的本文件、实验索引和相关计划、报告，注明所依据的分支与提交。服务器端先检查 `git status -sb`、当前 HEAD、远端及运行中的作业，再执行 `git fetch origin`，比较本地与目标分支的差异。首次同步或本地规则较旧时先读 `git show origin/main:AGENTS.md`。仅在工作区干净、可快进且不影响运行时使用 `git pull --ff-only`。存在分叉时保留本地提交，在独立分支或 worktree 整合，禁止强推、硬重置或覆盖未提交工作。
-2. **研究端负责设计和复核。** 沿用实验 ID，在现有协议或对应实验记录中写明问题、基线与比较臂、数据切分和到报截止、指标、预算、验收与停止条件、允许执行的阶段。交接时给出计划路径与提交 SHA。标清假设和待验证项。仅看到服务器摘要时注明来源，不声称读过原始产物。
-3. **服务器端负责执行和取证。** 核对计划版本、实际代码 SHA、配置、数据、checkpoint 和已有进程，避免重复启动。按授权范围运行，暂停任务保持暂停，直到用户明确恢复。遇到影响结论的协议变更，记录原因和新版本，分开报告新旧结果。长任务记录作业标识、进度、日志位置、恢复方法及阻塞原因。
-4. **按实验分工写入。** 同一阶段指定一端维护同一文件。研究端维护方案与独立复核，服务器端维护运行记录、测试与结果。共享索引由新增记录的一端更新，提交前重新读取远端并合并其他条目。并行修改优先使用独立分支和 PR。只提交本任务文件，检查差异。用户要求仅本地提交或不推送时严格遵守，注明尚未同步；获准推送后核验远端分支和提交是否可读。
-5. **结果必须可供远端分析。** 按下方归档规则提交自包含报告，含可复现命令、实际代码版本、配置与数据清单摘要、分母、种子、关键对照表、不确定性、测试、失败与缺失项。原始数据、权重、大型日志、被忽略的输出和凭据留在服务器；在报告中给出可复核的相对路径和必要校验值。研究端复核后把结论、分歧和下一步写回对应记录，不另建总册。
-6. **每次交接给出同一组信息。** 实验 ID ｜ 当前阶段与状态 ｜ 负责端与下一接手端 ｜ 分支、代码 SHA、交付 SHA 和推送状态 ｜ 计划、报告与证据路径 ｜ 已验证结果与限制 ｜ 下一步及停止条件。交付 SHA 在提交后随交接消息提供。区分已提交、已推送、已运行、已评估和已复核。
+**Use the local clone first for research.** In the AI4DA workspace, use `offgrid-da/` to read code and reports, review diffs, draft plans and edit files. The server agent uses its own working copy. Use GitHub to verify versions and exchange plans, code and results.
 
-## 共享机器的 GPU 使用
+- Before analysis or edits, check `git status -sb`, HEAD and the origin URL. Run `git fetch origin` and compare HEAD with the target branch (default `origin/main`). If local network access is restricted, verify the remote commit through the GitHub connector. If both methods fail, report the local version and state that the remote version remains unverified.
+- If the clone is behind, follow the synchronization rules below. Preserve local changes and divergent commits. Use a separate worktree or review the remote SHA read-only when necessary. Distinguish uncommitted local changes, results pushed to GitHub and raw artifacts available only on the server.
 
-1. **最多同时使用 2 张 GPU**，默认 **GPU 2、GPU 3**，各自独立单卡队列；**GPU 0、GPU 1 留给其他用户，即使空闲也不得占用**。此规则自 Phase D（`docs/experiment_logs/2026-12-13_obs_time_pilot_PhaseD-METAR_运行记录.md`）起为本机惯例，2026-12-17 起写入本文件。
-2. **训练、冒烟、评估、测试、profile 一律计入这 2 张之内**：不得以"只是测试/只是几分钟"为由同时开第 3 张卡。需要并行时先把 2 张卡上的队列排满，再考虑串行。
-3. 启动任何 GPU 作业前先 `nvidia-smi` 核对占用与显存；作业脚本用 `CUDA_VISIBLE_DEVICES` 钉死单卡，禁止 `all`。超出规则的并行须先获得用户明确授权并在运行记录中写明。
-4. 本机为多用户共享：CPU、内存、HDD 阵列（约 50 MiB/s）同样受限，并行作业数须设上限；GPU 数与并行方案写入预注册与运行记录的"设备"栏。
+The user's latest instructions take precedence. A repository update alone does not authorize training, resuming jobs or pushing changes.
 
-## 长作业必须放在 tmux 中
+1. **Align versions before starting.** The research agent reads this file, the experiment index and relevant plans and reports on the target branch, then records the branch and commit used. The server agent checks `git status -sb`, HEAD, remotes and running jobs before running `git fetch origin` and comparing local and target branches. On first synchronization or when local rules are outdated, read `git show origin/main:AGENTS.md` first. Use `git pull --ff-only` only when the working tree is clean, a fast-forward is possible and running jobs are unaffected. If branches diverge, preserve local commits and integrate on a separate branch or worktree. Never force-push, hard-reset or overwrite uncommitted work.
+2. **Research design and review.** Reuse the experiment ID. In the existing protocol or experiment record, specify the question, baseline, comparison arms, data splits, observation receipt cutoff, metrics, budget, acceptance and stopping criteria, and authorized stages. Include the plan path and commit SHA in the handoff. Identify assumptions and open questions. When only a server summary is available, attribute it and avoid claiming direct inspection of raw artifacts.
+3. **Server execution and evidence.** Verify the plan version, actual code SHA, configuration, data, checkpoints and existing processes to avoid duplicate jobs. Stay within the authorized scope. Keep paused jobs paused until the user explicitly requests resumption. If a protocol change affects interpretation, record the reason and new version and report old and new results separately. For long jobs, record job IDs, progress, log locations, recovery steps and blockers.
+4. **File ownership.** Assign each file to one side per stage. Research maintains plans and independent reviews. The server maintains run logs, tests and results. Whoever adds a record updates the shared index, rereads the remote version and merges other entries before committing. Prefer separate branches and pull requests for parallel edits. Review the diff and commit only task files. Respect local-only or no-push instructions and note any unsynchronized changes. After an authorized push, verify that the remote branch and commit are readable.
+5. **Remote review.** Follow the archiving rules above. Commit self-contained reports with reproducible commands, actual code versions, configuration and data manifest summaries, denominators, seeds, key comparisons, uncertainty, tests, failures and missing items. Keep raw data, weights, large logs, ignored outputs and credentials on the server. Provide relative evidence paths and necessary checksums. After review, record conclusions, disagreements and next steps in the relevant record without creating another master document.
+6. **Handoffs.** Include the experiment ID, stage and status, current and next owners, branch, code SHA, delivery SHA, push status, plan, report and evidence paths, verified findings, limitations, next steps and stopping criteria. Supply the delivery SHA in the handoff message after committing. Distinguish committed, pushed, executed, evaluated and reviewed.
 
-1. **凡超过几分钟的作业**（训练、冒烟、评估、profile、下载、解码、建缓存、全套测试）一律在 tmux 中运行，不得依赖对话工具的后台 shell：用户经常关闭终端或关机，对话会话一断，后台作业随之消失，tmux 会话则继续运行。
-2. **启动方式**：先 `tmux ls` 查看既有会话（避免重名、避免重复启动），再 `tmux new-session -d -s <实验ID>_<任务> 'cd <仓库> && CUDA_VISIBLE_DEVICES=<卡> <命令> 2>&1 | tee <日志路径>'`。会话名、完整命令、日志路径与所用 GPU 写入运行记录。
-3. **查看与收尾**：看进度读日志或 `tmux attach -t <会话>`（`Ctrl-b d` 退出，不要长期占用）；作业结束后先核对结果文件，再 `tmux kill-session -t <会话>`；只管理自己启动的会话，不得杀他人会话。
-4. **恢复**：机器重启后 tmux 会话不保留，按各作业的恢复方法续跑（训练用 `last.pt`、缓存与解码"已存在即跳过"），并在运行记录中注明中断点。
+## GPU use on the shared server
+
+1. **Use at most two GPUs concurrently.** The default devices are **GPU 2 and GPU 3**, each with its own single-GPU queue. **GPU 0 and GPU 1 are reserved for other users, even when idle.** This convention dates to the [Phase D METAR run log](docs/experiment_logs/2026-12-13_obs_time_pilot_PhaseD-METAR_%E8%BF%90%E8%A1%8C%E8%AE%B0%E5%BD%95.md) and was added here on 2026-12-17.
+2. **Count every GPU workload.** Training, smoke tests, evaluation, tests and profiling all count toward the limit. Never use a third GPU for a short test. For parallel work, fill both permitted queues before scheduling additional work serially.
+3. **Check and bind devices.** Before any GPU job, check utilization and memory with `nvidia-smi`. Pin each job to one GPU using `CUDA_VISIBLE_DEVICES`. Never use `all`. Obtain explicit user authorization before exceeding the concurrency limit and document it in the run log.
+4. **Limit shared resource use.** Cap concurrent jobs to account for shared CPU, memory and HDD array bandwidth (about 50 MiB/s). Record GPU count and the parallel execution plan in the hardware section of both the preregistration and the run log.
+
+## Run long jobs in tmux
+
+1. **Scope.** Run every job lasting more than a few minutes in tmux, including training, smoke tests, evaluation, profiling, downloads, decoding, cache builds and full test suites. A background shell tied to the chat may terminate when the user closes the terminal or disconnects. Use tmux on the server so jobs can survive client disconnections.
+2. **Launch.** Check `tmux ls` first to avoid name collisions and duplicate jobs. Use `tmux new-session -d -s <experiment_id>_<task> 'cd <repo> && CUDA_VISIBLE_DEVICES=<gpu> <command> 2>&1 | tee <log_path>'`. Record the session name, full command, log path and GPU in the run log.
+3. **Monitor and close.** Read the log or run `tmux attach -t <session>`. Detach promptly with `Ctrl-b d`. After completion, verify the output files before running `tmux kill-session -t <session>`. Manage only sessions you started. Never terminate another user's session.
+4. **Recover.** A server reboot ends tmux sessions. Follow the job's recovery procedure, such as resuming training from `last.pt` or skipping existing outputs during caching and decoding. Record the interruption point in the run log.
