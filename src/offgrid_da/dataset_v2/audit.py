@@ -434,7 +434,8 @@ def run_audit(calendar_path, out_dir: Path, probe_remote: bool = True, metar_hea
             r[f"{k}_registered"] = int(vc.get("ok", 0) + vc.get("listed", 0) + vc.get("listed_regrid_required", 0) + vc.get("partial_listed", 0) + vc.get("reused", 0) + vc.get("local", 0))
             r[f"{k}_readable_local"] = int(vc.get("local", 0) + vc.get("ok", 0) + vc.get("reused", 0))
             r[f"{k}_unknown"] = int(vc.get("unknown", 0))
-            r[f"{k}_missing"] = int(n - r[f"{k}_registered"] - r[f"{k}_readable_local"] - r[f"{k}_unknown"]) if k not in ("metar", "aircar", "sfcshp") or role != "nc_train" else 0
+            # R4 (Plan E): "registered" already includes local files → the old "missing" column went negative; report what is neither registered nor unknown nor not required
+            r[f"{k}_not_registered"] = int(n - r[f"{k}_registered"] - r[f"{k}_unknown"] - r[f"{k}_not_required"]) if k not in ("metar", "aircar", "sfcshp") or role != "nc_train" else 0
             r[f"{k}_not_required"] = int(vc.get("not_required", 0))
         r["pairable"] = int(g["pair_ok"].sum())
         av_rows.append(r)

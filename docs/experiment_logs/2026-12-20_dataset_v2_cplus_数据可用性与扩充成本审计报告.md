@@ -82,6 +82,8 @@
 
 **与 V1 交叉核验**（`availability_summary.json.v1_cross_check`）：2018–2022 背景 / ERA5 / METAR / sfcshp 逐项相等；aircar ok 1451 / 1460 / 1441 / 1424 / 1337 与 V1 `availability.csv` 完全一致。**一处 V1 内部不一致（不影响本轮）**：V1 `freeze/v1.0/split_manifest.json` 写 2018 `aircraft_archive_missing 10, aircraft_partial 22`，而 V1 `audit/availability.csv` 为 3 + 6 = 9 个缺口周期（本轮按逐周期清单得 9）；2020/2021/2022 两处一致（23 / 36 / 123）。
 
+> **勘误（2026-12-21，方案 E D4.1 R5）**：上段“V1 内部不一致”不成立。V1 冻结清单的键是 `train` = **2018–2020 合计**（10 = 3 + 0 + 7 全缺，22 = 6 + 0 + 16 部分），并非 2018 单年；V1 内部没有不一致。逐年的正确数字即 V1 `availability.csv`：2018 年 9、2019 年 0、2020 年 23、2021 年 36、2022 年 123 个非完整周期，与本报告逐周期清单一致。另：本报告 §3.1 表中“登记 / 本地”口径重叠导致的负“缺”列已在方案 E 中改为互斥分类（完整 / 部分 / 全缺 / 未知 / 未生成 / 不需要，加总 = 理论数）。见 [`v1_reconciliation_r5.json`](dataset_v2_plan_e_tables/v1_reconciliation_r5.json) 与方案 E 报告。
+
 ### 3.2 外部来源核实（仅元数据）
 
 | 源 | 核实结果 |
