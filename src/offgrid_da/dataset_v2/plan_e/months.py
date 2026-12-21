@@ -35,7 +35,7 @@ from ..pilot import structural_checks
 
 FRAME_GIB = 0.202                                                    # measured mean shard size (C+ audit), for budget planning
 M_FRAME_GIB = FRAME_GIB
-DOWNLOAD_WORKERS = 2
+DOWNLOAD_WORKERS = 4                                                    # 2026-12-21 user authorisation: raise ingress toward 50 MB/s (≤4 CPU workers per plan; 1 Gb/s link, HDD array measured 624 MB/s for sequential writes)
 REUSABLE_PILOT = {"2008": C.CPLUS_RUN / "pilot/y2008/download/2008", "2012": C.CPLUS_RUN / "pilot/y2012/download/2012", "2017": C.CPLUS_RUN / "pilot/y2017/download/2017"}
 
 

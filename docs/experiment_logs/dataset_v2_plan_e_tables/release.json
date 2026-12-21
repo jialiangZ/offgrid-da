@@ -3,9 +3,9 @@
  "purpose": "E-v2 calibration (2019) + independent validation (2020) → D5 NC ten-year build + sealed 2023 preparation (no training, no scoring)",
  "plan_sha": "216bb6b41347ffd23be3b09b72e54f33405c5079",
  "e1_plan_sha": "b4eb73bb1add065691be60fda43879bde368f004",
- "git_head_at_issue": "f26ad10c37b8c7bb91b2d33d2af2493398c52899",
- "run_code_sha256": "9957deb029ed8e3f3c39a17fc1635512eb7f9d1530d3af76fe1124d9178f5d58",
- "signature": "dcf0ab05ecbb1c55ce369eb32f2265a8884c95cda746c45db1805f5894372e10",
+ "git_head_at_issue": "35562c0d4df3bc5ad5311aa2f6c5494f629e8565",
+ "run_code_sha256": "8c34bb6bfdc1daa7bc735d7fac34d3600f6f32d3debaa090e8eb82d1a56d50d3",
+ "signature": "ea3670bf23f499071e4538aa439358a73b20ce9b9b0f99d4df0ca871cbcfdd33",
  "inputs_manifest_sha256": "bc02e96c4f31e98df58f7174d2c359fe2eb4fbf3fcb31f783ab90d43d5f79ba2",
  "thresholds_sha256": "3cb5335943bd11c463756f64c8ac0d8523837fd461dd1f9d7395126455b031e8",
  "device_env": {
@@ -37,12 +37,22 @@
  "validation_sha256": "7d498571bd4e9ccd928d2410aaa9afac1e6fa3d10552f0d36dd975f57eff5d93",
  "recompute_sha256": "37008f1f9e552d088786a7fe9d1f534e310b01f51101eb73da0bc01a96145bf2",
  "fault_injection_sha256": "be1d8d806875f894763d01c845f95fca31cb8444d59c2b4ee1021e5a0d602bc5",
- "regression_sha256": "3baf947596401885976c496d6b2adb0ef84cae39a033a33e90fb5540e72618f5",
- "superseded_signature": "4bbb0c6054cec84f7484dbbbb42093a3db9ffc41aecdd6c73cca62772c538eef",
+ "regression_sha256": "b434037af3bd1e70ee369ec1f3c0cfe47897fe10b7c2a30c5069520dd1831297",
+ "superseded_signature": "dcf0ab05ecbb1c55ce369eb32f2265a8884c95cda746c45db1805f5894372e10",
  "reissue_reason": "binding corrected before first use",
  "reverified_published_months": [
   "2008-01",
-  "2008-02"
+  "2008-02",
+  "2008-03",
+  "2008-04",
+  "2008-05",
+  "2008-06",
+  "2008-07",
+  "2008-08",
+  "2008-09",
+  "2008-10",
+  "2008-11",
+  "2008-12"
  ],
  "state": "READY_FOR_D5",
  "history": [
@@ -115,6 +125,11 @@
    "state": "READY_FOR_D5",
    "at": "2026-12-21T06:25:51",
    "git_head": "f26ad10c37b8c7bb91b2d33d2af2493398c52899"
+  },
+  {
+   "state": "READY_FOR_D5",
+   "at": "2026-12-21T10:37:15",
+   "git_head": "35562c0d4df3bc5ad5311aa2f6c5494f629e8565"
   }
  ]
 }
