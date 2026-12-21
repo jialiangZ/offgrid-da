@@ -248,7 +248,7 @@ def main(argv=None):
     p = sub.add_parser("calibrate"); p.add_argument("--gpu", type=int, default=3, choices=(2, 3)); p.add_argument("--force", action="store_true"); p.set_defaults(fn=cmd_calibrate)
     for name in ("download-loop", "process-loop"):
         p = sub.add_parser(name); p.add_argument("--from", dest="from_", default="2008-01"); p.add_argument("--to", default="2017-12"); p.add_argument("--stop-file", default=None)
-        p.add_argument("--workers", type=int, default=2); p.add_argument("--gpu", type=int, default=3, choices=(2, 3)); p.set_defaults(fn=cmd_download_loop if name == "download-loop" else cmd_process_loop)
+        p.add_argument("--workers", type=int, default=M.DOWNLOAD_WORKERS); p.add_argument("--gpu", type=int, default=3, choices=(2, 3)); p.set_defaults(fn=cmd_download_loop if name == "download-loop" else cmd_process_loop)
     p = sub.add_parser("month"); p.add_argument("--year", type=int, required=True); p.add_argument("--month", type=int, required=True); p.add_argument("--gpu", type=int, default=3, choices=(2, 3)); p.set_defaults(fn=cmd_month)
     p = sub.add_parser("d50"); p.add_argument("--gpu", type=int, default=3, choices=(2, 3)); p.set_defaults(fn=cmd_d50)
     sub.add_parser("status").set_defaults(fn=cmd_status)

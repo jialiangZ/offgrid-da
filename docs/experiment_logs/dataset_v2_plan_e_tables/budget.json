@@ -1,17 +1,17 @@
 {
- "transfer_TiB": 0.3134,
- "transfer_GiB": 320.89,
+ "transfer_TiB": 0.3465,
+ "transfer_GiB": 354.79,
  "transfer_limit_TiB": 4.0,
- "transfer_bytes_incl_retries": 344549699816,
+ "transfer_bytes_incl_retries": 380956628438,
  "transfer_retry_bytes": 0,
  "gpu_hours": 1.817,
  "gpu_limit_hours": 36.0,
- "hdd_on_disk_TiB": 0.031,
- "hdd_peak_TiB": 0.0473,
+ "hdd_on_disk_TiB": 0.0639,
+ "hdd_peak_TiB": 0.0639,
  "hdd_peak_limit_TiB": 1.0,
  "nvme_temp_GiB": 0.0,
- "hdd_on_disk_bytes": 34051792614,
- "hdd_peak_bytes": 52006899993,
+ "hdd_on_disk_bytes": 70250683227,
+ "hdd_peak_bytes": 70250683227,
  "carried_over_e_v1": {
   "gpu_hours": 0.197,
   "transfer_bytes": 0,
@@ -19,19 +19,19 @@
  },
  "by_event": {
   "download": {
-   "n": 20,
-   "bytes": 344549699816,
-   "wall_s": 14630.1,
+   "n": 24,
+   "bytes": 380956628438,
+   "wall_s": 16089.400000000001,
    "gpu_seconds": 0.0
   },
   "note": {
-   "n": 45,
+   "n": 47,
    "bytes": 0,
    "wall_s": 0.0,
    "gpu_seconds": 1009.8
   },
   "storage": {
-   "n": 34,
+   "n": 47,
    "bytes": 0,
    "wall_s": 0.0,
    "gpu_seconds": 0.0
@@ -67,17 +67,17 @@
    "gpu_seconds": 0.0
   }
  },
- "n_events": 224,
- "at": "2026-12-21T09:24:15",
+ "n_events": 243,
+ "at": "2026-12-21T11:02:07",
  "last_event": {
-  "at": "2026-12-21T09:24:15",
+  "at": "2026-12-21T11:02:07",
   "event": "storage",
-  "git_head": "35562c0d4df3bc5ad5311aa2f6c5494f629e8565",
-  "pid": 2085581,
-  "on_disk_bytes": 34084860461,
-  "transfer_TiB": 0.3134,
+  "git_head": "6602d027c7f34db70d2ff2bdd2e4a0a905720b31",
+  "pid": 2190075,
+  "on_disk_bytes": 70258793014,
+  "transfer_TiB": 0.3465,
   "gpu_hours": 1.817,
-  "stage": "D5.1-month",
-  "month": "2008-12"
+  "stage": "D5.1-download",
+  "month": "2009-01"
  }
 }
