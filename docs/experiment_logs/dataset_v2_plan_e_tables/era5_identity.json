@@ -1,19 +1,19 @@
 {
- "generated": "2026-12-23T05:40:36",
+ "generated": "2026-12-23T06:19:29",
  "files": {
   "0": {
    "path": "/home/user/ssd/jialiang/Projects/offgrid-da/experiments/archesweather-reproduction/data/era5_240/full/era5_240_2023_0h.nc",
    "bytes": 3476690994,
    "sha256": "9e98f2fe5e5decaa1709f6556cde510ec9739d1c4ad82c061d670dd1a14a7a93",
    "status": "reused_read_only_validated",
-   "wall_s": 1.9
+   "wall_s": 2.0
   },
   "6": {
    "path": "/home/user/ssd/jialiang/Projects/offgrid-da/experiments/archesweather-reproduction/data/era5_240/full/era5_240_2023_6h.nc",
    "bytes": 3476690994,
    "sha256": "6b180abadc9452f9f5c96d9a6654dc185709dbbaa8d97c4829bb1f049e3c04fc",
    "status": "reused_read_only_validated",
-   "wall_s": 1.8
+   "wall_s": 1.9
   },
   "12": {
    "path": "/home/user/ssd/jialiang/Projects/offgrid-da/experiments/archesweather-reproduction/data/era5_240/full/era5_240_2023_12h.nc",
@@ -32,39 +32,56 @@
  },
  "contract_vs_2022": {
   "0": {
-   "lat_equal_2022": false,
-   "lon_equal_2022": false,
+   "lat_equal_2022": true,
+   "lon_equal_2022": true,
+   "grid_atol_deg": 1e-09,
+   "max_abs_dlat_deg": 4.263256414560601e-14,
+   "max_abs_dlon_deg": 5.684341886080802e-14,
    "level_equal_2022": true,
    "vars_equal_2022": true,
    "n_times": 365,
    "attrs": {}
   },
   "6": {
-   "lat_equal_2022": false,
-   "lon_equal_2022": false,
+   "lat_equal_2022": true,
+   "lon_equal_2022": true,
+   "grid_atol_deg": 1e-09,
+   "max_abs_dlat_deg": 4.263256414560601e-14,
+   "max_abs_dlon_deg": 5.684341886080802e-14,
    "level_equal_2022": true,
    "vars_equal_2022": true,
    "n_times": 365,
    "attrs": {}
   },
   "12": {
-   "lat_equal_2022": false,
-   "lon_equal_2022": false,
+   "lat_equal_2022": true,
+   "lon_equal_2022": true,
+   "grid_atol_deg": 1e-09,
+   "max_abs_dlat_deg": 4.263256414560601e-14,
+   "max_abs_dlon_deg": 5.684341886080802e-14,
    "level_equal_2022": true,
    "vars_equal_2022": true,
    "n_times": 365,
    "attrs": {}
   },
   "18": {
-   "lat_equal_2022": false,
-   "lon_equal_2022": false,
+   "lat_equal_2022": true,
+   "lon_equal_2022": true,
+   "grid_atol_deg": 1e-09,
+   "max_abs_dlat_deg": 4.263256414560601e-14,
+   "max_abs_dlon_deg": 5.684341886080802e-14,
    "level_equal_2022": true,
    "vars_equal_2022": true,
    "n_times": 365,
    "attrs": {}
   }
  },
- "contract_ok": false,
+ "contract_ok": true,
+ "contract_rule": "shapes / levels / variables exact; latitude / longitude equal within 1e-9°; 365 or 366 daily steps per shard",
+ "grid_max_abs_diff_deg": {
+  "lat": 4.263256414560601e-14,
+  "lon": 5.684341886080802e-14
+ },
  "provenance": {
   "report": "/home/user/ssd/jialiang/Projects/offgrid-da/experiments/archesweather-reproduction/data/era5_240/prepare_2023_report.json",
   "source": "gs://gcp-public-data-arco-era5/ar/full_37-1h-0p25deg-chunk-1.zarr-v3",
