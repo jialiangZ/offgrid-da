@@ -4,6 +4,8 @@ from __future__ import annotations
 
 import json
 import os
+import re
+import signal
 
 from . import common as C
 from . import prep2023 as P
@@ -24,9 +26,39 @@ def _summary(d: dict) -> dict:
     return {k: v for k, v in d.items() if k not in ("files", "samples", "months", "contract_vs_2022", "problems")}
 
 
+def _terminate(signum, frame):
+    """SIGTERM / SIGHUP → SystemExit so that the ``finally`` block of ``cmd_prep`` still closes the temporary authorisation."""
+    raise SystemExit(f"prep2023 terminated by signal {signum}")
+
+
+def _pid_alive(pid: int) -> bool:
+    try:
+        os.kill(pid, 0); return True
+    except ProcessLookupError:
+        return False
+    except PermissionError:                                                           # a process of another user: alive
+        return True
+
+
+def claim_open(step: str) -> dict:
+    """Write the temporary authorisation marker (single instance).  Refuses while another live invocation holds it; a marker left behind by a
+    process that died before its ``finally`` ran (SIGHUP / SIGTERM without a handler, tmux session killed) is removed as stale and recorded."""
+    mp = P.P23 / "OPEN"; stale = None
+    if mp.exists():
+        text = mp.read_text(errors="replace"); m = re.search(r"pid=(\d+)", text); pid = int(m.group(1)) if m else None
+        if pid is not None and pid != os.getpid() and _pid_alive(pid):
+            raise PermissionError(f"another prep2023 invocation holds the temporary authorisation (pid {pid}: {text.strip()[:120]})")
+        mp.unlink(); stale = text.strip()[:200]
+        C.ledger_add("note", stage="D5.3-stale-OPEN-removed", marker=stale, reason="holder pid not running (terminated before its finally block)")
+    mp.write_text(f"{C.timestamp()} pid={os.getpid()} steps={step}\n")
+    return {"stale_removed": stale}
+
+
 def cmd_prep(args):
     if not args.i_accept_prep_only:
         raise SystemExit("refusing: pass --i-accept-prep-only (materials only; scoring stays sealed)")
+    for sig in (signal.SIGTERM, signal.SIGHUP):
+        signal.signal(sig, _terminate)                                # a terminated invocation must still close the entry (AGENTS: authorisation closes on pause / kill)
     from . import release as REL, stats_freeze as SF
     REL.require_ready("prep2023")                                   # D5.3 opens only after D4.2 READY_FOR_D5 …
     st = SF.all_published()
@@ -35,7 +67,7 @@ def cmd_prep(args):
     if P.sealed():
         raise PermissionError("prep2023 is SEALED — the preparation entry is closed (default sealing)")
     C.ensure_run_root(create=False); C.require_not_blocked()
-    (P.P23 / "OPEN").write_text(f"{C.timestamp()} pid={os.getpid()} steps={args.step}\n")      # temporary authorisation, closed below on any exit
+    claim_open(args.step)                                           # temporary authorisation, closed below on any exit
     P.require_open()
     try:
         return _prep_steps(args)

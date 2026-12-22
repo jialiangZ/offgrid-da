@@ -655,3 +655,79 @@ def test_prep2023_tables_classify_listing_download_and_view_status(run, monkeypa
     assert s["anchor_2023_aircar"]["d4_fully_missing"] == 2 and s["anchor_2023_aircar"]["matches_plan_anchor"] is False
     assert s["scoring_sealed"] and s["no_error_metrics_computed"] and (P.P23 / "tables/subsets.json").exists() and (P.P23 / "tables/by_month.csv").exists()
     sub = C.read_json(P.P23 / "tables/subsets.json"); assert sub["complete"]["ids"] == ["20230101T00Z"] and sub["non_complete"]["n"] == 3
+
+
+def test_prep2023_era5_identity_grid_tolerance(run, monkeypatch):
+    """The 2023 ARCO shards carry lat / lon that differ from the 2022 WB2 shards by ≤ 5.7e-14 (different float generators): the contract must
+    compare the grid within 1e-9° and record the maximum differences, not by strict float equality (which made contract_ok False)."""
+    import xarray as xr
+    P = _prep2023(run, monkeypatch)
+    arch = run / "era5_240"; arch.mkdir(); monkeypatch.setattr(C, "ERA5_ARCHES_DIR", arch)
+    monkeypatch.setattr(P.E5, "prep_module", lambda: None)
+    def ds(lat, lon, n_times=365, levels=(1000, 500)):
+        return xr.Dataset({"t2m": (("time", "level", "latitude", "longitude"), np.zeros((n_times, len(levels), len(lat), len(lon)), np.float32))},
+                          coords={"time": pd.date_range("2023-01-01", periods=n_times, freq="D"), "level": list(levels), "latitude": np.array(lat, float), "longitude": np.array(lon, float)})
+    lat = [-90.0, -88.5, -87.0]; lon = [0.0, 1.5, 3.0]
+    ds(lat, lon).to_netcdf(arch / "era5_240_2022_0h.nc")
+    files = {}
+    for h in (0, 6, 12, 18):
+        files[h] = arch / f"era5_240_2023_{h}h.nc"; ds(np.array(lat) + 1e-14, np.array(lon) - 1e-14).to_netcdf(files[h])
+    monkeypatch.setattr(P.E5, "files_of_year", lambda year: files)
+    monkeypatch.setattr(P.E5, "ensure_year", lambda year: {"files": {str(h): str(p) for h, p in files.items()}})
+    doc = P.era5_identity()
+    assert doc["contract_ok"] and set(doc["contract_vs_2022"]) == {"0", "6", "12", "18"}
+    assert all(v["lat_equal_2022"] and v["lon_equal_2022"] and v["level_equal_2022"] and v["vars_equal_2022"] and v["n_times"] == 365 for v in doc["contract_vs_2022"].values())
+    assert doc["grid_max_abs_diff_deg"] == {"lat": pytest.approx(1e-14, abs=1e-13), "lon": pytest.approx(1e-14, abs=1e-13)} and doc["contract_rule"]
+    ds(lat, np.array(lon) + 0.5).to_netcdf(files[12])                                                # a genuinely different grid
+    doc = P.era5_identity(); assert not doc["contract_ok"] and doc["contract_vs_2022"]["12"]["lon_equal_2022"] is False and doc["contract_vs_2022"]["12"]["max_abs_dlon_deg"] == pytest.approx(0.5) and doc["grid_max_abs_diff_deg"] is None
+    assert all(doc["contract_vs_2022"][h]["lon_equal_2022"] for h in ("0", "6", "18"))
+    ds(lat, lon, levels=(1000, 850)).to_netcdf(files[6]); doc = P.era5_identity(); assert not doc["contract_ok"] and doc["contract_vs_2022"]["6"]["level_equal_2022"] is False
+
+
+def test_prep2023_open_marker_is_single_instance_and_closes_on_sigterm(run, monkeypatch):
+    """The temporary authorisation is held by exactly one live invocation: a live holder refuses a second one; a marker left by a dead process
+    (killed before its ``finally``) is removed as stale and recorded; SIGTERM / SIGHUP are turned into SystemExit so the entry still closes."""
+    import subprocess, sys, time, os
+    from offgrid_da.dataset_v2.plan_e import prep2023_cli as PC
+    P = _prep2023(run, monkeypatch)
+    mp = P.P23 / "OPEN"; mp.unlink()
+    assert PC.claim_open("all")["stale_removed"] is None and f"pid={os.getpid()}" in mp.read_text()
+    mp.write_text(f"2026-12-23T05:40:28 pid={os.getppid()} steps=all\n")                              # another live process (the pytest parent)
+    with pytest.raises(PermissionError):
+        PC.claim_open("all")
+    assert f"pid={os.getppid()}" in mp.read_text()                                                  # not removed
+    mp.write_text("2026-12-23T05:40:28 pid=999999 steps=all\n"); (run / "ledger").mkdir(exist_ok=True)
+    r = PC.claim_open("tables"); assert r["stale_removed"].startswith("2026-12-23T05:40:28 pid=999999") and "steps=tables" in mp.read_text()
+    assert any("D5.3-stale-OPEN-removed" in l for l in (run / "ledger/events.jsonl").read_text().splitlines())
+    for sig in (PC.signal.SIGTERM, PC.signal.SIGHUP):
+        with pytest.raises(SystemExit):
+            PC._terminate(sig, None)
+    # integration: a running invocation that receives SIGTERM closes the entry and exits non-zero
+    mp.unlink()
+    code = f"""
+import os, sys, time, json, signal
+sys.path.insert(0, {str(ROOT / 'src')!r}); sys.path.insert(0, {str(ROOT / 'scripts')!r})
+os.environ['OFFGRID_DA_PLAN_E_RUN_ID'] = 'test'
+from offgrid_da.dataset_v2.plan_e import common as C, release as REL, stats_freeze as SF, prep2023 as P, prep2023_cli as PC
+import pathlib
+C.RUN_DIR = pathlib.Path({str(run)!r}); P.P23 = pathlib.Path({str(P.P23)!r}); (P.P23 / 'OPEN').unlink(missing_ok=True)
+(C.RUN_DIR / 'freeze').mkdir(exist_ok=True); (C.RUN_DIR / 'freeze/NC_status.json').write_text('{{}}')
+REL.require_ready = lambda what='': {{'signature': 'test'}}; SF.all_published = lambda: {{}}
+C.read_json = lambda p: {{'status': 'NC_READY'}}; C.ensure_run_root = lambda create=True: {{}}; C.require_not_blocked = lambda: None
+args = type('A', (), {{}})(); args.i_accept_prep_only = True; args.step = 'tables'; args.gpu = 3; args.workers = 2
+PC._prep_steps = lambda a: (time.sleep(120) or {{}})
+try:
+    PC.cmd_prep(args)
+finally:
+    print('OPEN_EXISTS_AFTER_FINALLY', (P.P23 / 'OPEN').exists(), flush=True)
+"""
+    pr = subprocess.Popen([sys.executable, "-c", code], stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, cwd=str(ROOT))
+    t0 = time.time()
+    while not mp.exists() and time.time() - t0 < 30:
+        time.sleep(0.2)
+    if pr.poll() is not None:
+        out, _ = pr.communicate(timeout=10); raise AssertionError(f"the child exited rc={pr.returncode} before claiming:\n{out[-1200:]}")
+    assert mp.exists(), "the child never claimed the authorisation"
+    holder = int(mp.read_text().split("pid=")[1].split()[0]); assert holder == pr.pid
+    pr.send_signal(PC.signal.SIGTERM); out, _ = pr.communicate(timeout=60)
+    assert pr.returncode != 0 and "OPEN_EXISTS_AFTER_FINALLY False" in out and not mp.exists()

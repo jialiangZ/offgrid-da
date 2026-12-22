@@ -144,21 +144,29 @@ def backgrounds(gpu_index: int = 3) -> dict:
 
 # ---------------------------------------------------------------------------------------------- ERA5 identity
 def era5_identity() -> dict:
+    """Contract of the four 2023 shards against the 2022 WB2 shards: identical shapes / levels / variables / daily time axis and a grid equal
+    within 1e-9° (strict float equality is meaningless for coordinates produced by different generators: the ARCO-regridded 2023 lat / lon differ
+    from the 2022 WB2 values by ≤ 5.7e-14).  The maximum absolute differences are recorded next to the verdict."""
     mod = E5.prep_module(); rep = E5.ensure_year(YEAR)                            # validates the 4 local shards, records sha, no download (2017+ reuse)
     prov_p = C.ERA5_ARCHES_DIR.parent / "prepare_2023_report.json"; prov = C.read_json(prov_p) if prov_p.exists() else None
     import xarray as xr
-    contract = {}
+    contract = {}; GRID_ATOL = 1e-9
     ref = C.ERA5_ARCHES_DIR / "era5_240_2022_0h.nc"
     with xr.open_dataset(str(ref)) as r:
         ref_grid = {"latitude": r["latitude"].values, "longitude": r["longitude"].values, "level": r["level"].values, "vars": sorted(r.data_vars)}
     for h in (0, 6, 12, 18):
         p = E5.files_of_year(YEAR)[h]
         with xr.open_dataset(str(p)) as ds:
-            contract[str(h)] = {"lat_equal_2022": bool(np.array_equal(ds["latitude"].values, ref_grid["latitude"])), "lon_equal_2022": bool(np.array_equal(ds["longitude"].values, ref_grid["longitude"])),
+            dlat = float(np.max(np.abs(ds["latitude"].values - ref_grid["latitude"]))) if ds["latitude"].shape == ref_grid["latitude"].shape else None
+            dlon = float(np.max(np.abs(ds["longitude"].values - ref_grid["longitude"]))) if ds["longitude"].shape == ref_grid["longitude"].shape else None
+            contract[str(h)] = {"lat_equal_2022": dlat is not None and dlat <= GRID_ATOL, "lon_equal_2022": dlon is not None and dlon <= GRID_ATOL, "grid_atol_deg": GRID_ATOL,
+                                "max_abs_dlat_deg": dlat, "max_abs_dlon_deg": dlon,
                                 "level_equal_2022": bool(np.array_equal(ds["level"].values, ref_grid["level"])), "vars_equal_2022": sorted(ds.data_vars) == ref_grid["vars"],
                                 "n_times": int(ds.sizes["time"]), "attrs": {k: str(v)[:120] for k, v in ds.attrs.items()}}
     ok = all(all(v[k] for k in ("lat_equal_2022", "lon_equal_2022", "level_equal_2022", "vars_equal_2022")) and v["n_times"] in (365, 366) for v in contract.values())
-    doc = {"generated": C.timestamp(), "files": rep["files"], "contract_vs_2022": contract, "contract_ok": ok, "provenance": {"report": str(prov_p), "source": (prov or {}).get("source"), "purpose": (prov or {}).get("purpose"), "notes": (prov or {}).get("notes")},
+    doc = {"generated": C.timestamp(), "files": rep["files"], "contract_vs_2022": contract, "contract_ok": ok, "contract_rule": "shapes / levels / variables exact; latitude / longitude equal within 1e-9°; 365 or 366 daily steps per shard",
+           "grid_max_abs_diff_deg": {"lat": max(v["max_abs_dlat_deg"] for v in contract.values() if v["max_abs_dlat_deg"] is not None), "lon": max(v["max_abs_dlon_deg"] for v in contract.values() if v["max_abs_dlon_deg"] is not None)} if ok else None,
+           "provenance": {"report": str(prov_p), "source": (prov or {}).get("source"), "purpose": (prov or {}).get("purpose"), "notes": (prov or {}).get("notes")},
            "identity": "ARCO-ERA5 0.25° first-order conservative regrid onto the WB2 240×121 grid, validated against the WB2 2022 shards on 2026-12-12 (prepare_era5_2023_arco.py); identity established → accepted; not isolated",
            "rule": "ERA5 targets are materialised read-only (no copy); no background-vs-target error is computed in this preparation"}
     C.atomic_json(P23 / "era5_identity.json", doc); return doc

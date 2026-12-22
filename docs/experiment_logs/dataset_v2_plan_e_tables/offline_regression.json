@@ -1,10 +1,10 @@
 {
- "generated": "2026-12-23T05:21:07",
- "cmd": "python -m pytest tests -q -m 'not slow and not requires_gcs' -p no:cacheprovider (CUDA_VISIBLE_DEVICES=2 OFFGRID_DA_PLAN_E_RUN_ID=20261221b, tmux plan_e_regr21; after the D5.3 wiring fixes (metar_fetch import path, complete V1 storage marker, boundary object bytes for the unchanged decoder, tables listing/download keys) and the test-side cache-dir restore — summary produced with --summarize-only from the finished run log/junit)",
- "git_head": "3a4021253ce99f2dc8ed0d9e7bdbac8e2827646c",
- "tests": 419,
+ "generated": "2026-12-23T05:59:36",
+ "cmd": "python -m pytest tests -q -m 'not slow and not requires_gcs' -p no:cacheprovider (CUDA_VISIBLE_DEVICES=2 OFFGRID_DA_PLAN_E_RUN_ID=20261221b, tmux plan_e_regr22; era5_identity grid contract with 1e-9 tolerance (lat/lon differ by 5.7e-14 from the 2022 WB2 shards) + recorded max differences; prep2023 entry: single-instance OPEN marker with stale-marker removal, SIGTERM/SIGHUP close the entry)",
+ "git_head": "a0ffc73c88191164f8f71233372f0028e4db3c0d",
+ "tests": 421,
  "passed": true,
- "n_passed": 418,
+ "n_passed": 420,
  "failed": 0,
  "n_skipped": 1,
  "skipped_names": [
@@ -17,9 +17,9 @@
  "mark": "not slow and not requires_gcs",
  "new_modules": {
   "tests.test_dataset_v2_plan_e": 27,
-  "tests.test_dataset_v2_plan_e_v2": 31
+  "tests.test_dataset_v2_plan_e_v2": 33
  },
- "wall_s": 552.75,
+ "wall_s": 549.4,
  "junit_xml": "/home/user/hdd/jialiang/offgrid-da/data/dataset_v2_plan_e/20261221b/logs/pytest_full.xml (HDD run dir)",
  "pytest_rc": 0,
  "log": "/home/user/hdd/jialiang/offgrid-da/data/dataset_v2_plan_e/20261221b/logs/pytest_full.log"
