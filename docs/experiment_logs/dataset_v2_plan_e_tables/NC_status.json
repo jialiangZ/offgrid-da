@@ -1,7 +1,7 @@
 {
  "version": "E-v2",
- "generated": "2026-12-22T21:07:21",
- "git_head": "28a855537c22d4619829b7adcadcdb06221f0caf",
+ "generated": "2026-12-22T21:57:27",
+ "git_head": "a9c9eddab7addec41e348a4f1815aa575be5cb1f",
  "months": {
   "2008-01": "published",
   "2008-02": "published",
@@ -261,8 +261,8 @@
  },
  "active_calendar_signature": "45eba7152e0c7ddb01c1e98778ebf1f464f6f2e74cb930d8e0909c09022bff72",
  "thresholds_e2_sha256": "1422a6bcad6552da859829be958322168d56eafa854c74d0ec626a258ed25a7e",
- "release_signature": "b4af1d0821f83bce31317e30181143ff3fa5036f23af6194212c9c766eacb96b",
- "status": "NC_INCOMPLETE",
+ "release_signature": "c46743745f7461a13d476e1f10ccb84c65a13a461e3085535006bac8641a027f",
+ "status": "NC_READY",
  "stats": {
   "state_stats_sha256": "e3667d59f9ec2fc15d165f6a0ab5b9a2bd20fdf8dcda0893f58b4aa70e11f646",
   "loss_weights_sha256": "9fd561e6a65b742570648989055822968cf99dbcde2a730c26aa4ec2bb7cb8b7",
@@ -325,7 +325,17 @@
   "signature": "e3667d59f9ec2fc15d165f6a0ab5b9a2bd20fdf8dcda0893f58b4aa70e11f6469fd561e6a65b742570648989055822968cf99dbcde2a730c26aa4ec2bb7cb8b7"
  },
  "reload_in_new_process": {
-  "error": "Traceback (most recent call last):\n  File \"<string>\", line 1, in <module>\n  File \"/home/user/ssd/jialiang/Projects/offgrid-da/src/offgrid_da/dataset_v2/plan_e/loader.py\", line 26, in load_nc_stats\n    raise PermissionError(f\"NC data is {st.get('status')} — loader refuses (not frozen / incomplete)\")\nPermissionError: NC data is NC_INCOMPLETE — loader refuses (not frozen / incomplete)\n"
+  "loaded": true,
+  "train_cycles": 14612,
+  "reload_test": {
+   "checks": {
+    "20180101T00Z": "refused: RoleError",
+    "20210101T00Z": "refused: RoleError",
+    "20230101T00Z": "refused: RoleError",
+    "20080101T00Z": "resolved"
+   },
+   "ok": true
+  }
  },
- "reload_ok": false
+ "reload_ok": true
 }
