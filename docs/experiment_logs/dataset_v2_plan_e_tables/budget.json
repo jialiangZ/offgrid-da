@@ -10,7 +10,7 @@
  "hdd_peak_TiB": 0.2508,
  "hdd_peak_limit_TiB": 1.0,
  "nvme_temp_GiB": 0.0,
- "hdd_on_disk_bytes": 250959636081,
+ "hdd_on_disk_bytes": 250959884276,
  "hdd_peak_bytes": 275757516246,
  "carried_over_e_v1": {
   "gpu_hours": 0.197,
@@ -25,13 +25,13 @@
    "gpu_seconds": 0.0
   },
   "note": {
-   "n": 49,
+   "n": 58,
    "bytes": 0,
-   "wall_s": 0.0,
+   "wall_s": 7039.7,
    "gpu_seconds": 1009.8
   },
   "storage": {
-   "n": 281,
+   "n": 284,
    "bytes": 0,
    "wall_s": 0.0,
    "gpu_seconds": 0.0
@@ -67,17 +67,17 @@
    "gpu_seconds": 0.0
   }
  },
- "n_events": 1046,
- "at": "2026-12-22T14:58:15",
+ "n_events": 1058,
+ "at": "2026-12-22T21:08:04",
  "last_event": {
-  "at": "2026-12-22T14:58:15",
+  "at": "2026-12-22T21:08:04",
   "event": "storage",
-  "git_head": "d38055a3848ef461d25b9a866f987c9b43ec88be",
-  "pid": 2218731,
+  "git_head": "28a855537c22d4619829b7adcadcdb06221f0caf",
+  "pid": 2695002,
   "on_disk_bytes": 250908553458,
   "transfer_TiB": 2.8862,
   "gpu_hours": 13.428,
-  "stage": "D5.1-month",
-  "month": "2017-12"
+  "stage": "D5.2-freeze",
+  "status": "NC_INCOMPLETE"
  }
 }

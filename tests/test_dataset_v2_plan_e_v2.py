@@ -511,13 +511,20 @@ def test_freeze_reuses_completed_statistics_and_recomputes_round_trip(run, monke
     def fake_impl(binding, n_sample=48):
         seen["impl"] = True; return {"ok": True, "n": n_sample}
     monkeypatch.setattr(SF, "implementation_check", fake_impl)
-    # reload in a fresh process: stub subprocess to report success (the real reload test is covered by the loader tests)
+    # reload in a fresh process: the stub observes the on-disk status at reload time (must already be NC_READY) and reports success
     import subprocess as sp
-    monkeypatch.setattr(sp, "run", lambda *a, **k: type("R", (), {"returncode": 0, "stdout": '{"loaded": true, "reload_test": {"ok": true}}\n', "stderr": ""})())
+    def fake_run(cmd, **k):
+        seen["status_at_reload"] = C.read_json(run / "freeze/NC_status.json")["status"]
+        return type("R", (), {"returncode": 0, "stdout": '{"loaded": true, "reload_test": {"ok": true}}\n', "stderr": ""})()
+    monkeypatch.setattr(sp, "run", fake_run)
     r = SF.freeze()
-    assert r["status"] == "NC_READY" and seen.get("impl") and r["stats"]["stats_reused"] and r["stats"]["unit_round_trip_max_abs_error"] < 1e-9 and r["reload_ok"]
-    assert (run / "freeze/NC_READY.json").exists()
+    assert r["status"] == "NC_READY" and seen.get("impl") and seen["status_at_reload"] == "NC_READY" and r["stats"]["stats_reused"] and r["stats"]["unit_round_trip_max_abs_error"] < 1e-9 and r["reload_ok"]
+    assert (run / "freeze/NC_READY.json").exists() and not r.get("reload_pending")
     # an implementation-check failure yields NC_INCOMPLETE (never NC_READY)
     (run / "freeze/NC_READY.json").unlink(); (run / "freeze/NC_status.json").unlink()
     monkeypatch.setattr(SF, "implementation_check", lambda binding, n_sample=48: {"ok": False, "n": 0})
-    assert SF.freeze()["status"] == "NC_INCOMPLETE"
+    assert SF.freeze()["status"] == "NC_INCOMPLETE" and not (run / "freeze/NC_READY.json").exists()
+    # a reload failure in the fresh process downgrades the provisional READY to NC_INCOMPLETE and removes NC_READY.json
+    monkeypatch.setattr(SF, "implementation_check", fake_impl)
+    monkeypatch.setattr(sp, "run", lambda cmd, **k: type("R", (), {"returncode": 1, "stdout": "", "stderr": "boom"})())
+    assert SF.freeze()["status"] == "NC_INCOMPLETE" and not (run / "freeze/NC_READY.json").exists()

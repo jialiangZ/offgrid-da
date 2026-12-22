@@ -187,6 +187,9 @@ def freeze(dry_run: bool = False) -> dict:
                "baseline_score": eb["baseline_score"], "reconciliation": eb, "implementation_check": impl, "unit_round_trip_max_abs_error": rt, "stats_reused": bool(comp.get("reused"))},
                "loader": {"module": "offgrid_da.dataset_v2.plan_e.loader", "entry": "load_nc_stats()", "signature": comp["state_stats"]["sha256"] + comp["loss_weights"]["sha256"]}})
     out["stats"]["files"] = {"state_stats": {"path": str(stats_dir / "state_stats.json"), "sha256": C.sha256_file(stats_dir / "state_stats.json")}, "loss_weights": {"path": str(stats_dir / "loss_weights.json"), "sha256": C.sha256_file(stats_dir / "loss_weights.json")}}
+    # the loader in the fresh process reads freeze/NC_status.json, so the READY status is written BEFORE the reload test and downgraded
+    # to NC_INCOMPLETE (NC_READY.json removed) if the reload fails — the reload is the last gate, never skipped
+    C.atomic_json(C.RUN_DIR / "freeze/NC_status.json", {**out, "status": "NC_READY", "reload_ok": None, "reload_pending": True})
     # reload in a fresh process (year gate + signature)
     code = ("import sys, json; sys.path.insert(0, %r); from offgrid_da.dataset_v2.plan_e import loader as L; "
             "s = L.load_nc_stats(); r = L.reload_test(); print(json.dumps({'loaded': True, 'train_cycles': s['state']['train_cycles'], 'reload_test': r}))") % (str(C.ROOT / "src"),)
@@ -196,7 +199,8 @@ def freeze(dry_run: bool = False) -> dict:
     except Exception:  # noqa: BLE001
         out["reload_in_new_process"] = {"error": p.stderr[-800:]}; out["reload_ok"] = False
     if not out["reload_ok"]:
-        out["status"] = "NC_INCOMPLETE"
+        out["status"] = "NC_INCOMPLETE"; (C.RUN_DIR / "freeze/NC_READY.json").unlink(missing_ok=True)
+    out.pop("reload_pending", None)
     C.atomic_json(C.RUN_DIR / "freeze/NC_status.json", out); C.atomic_json(C.RUN_DIR / "freeze" / ("NC_READY.json" if out["status"] == "NC_READY" else "NC_INCOMPLETE.json"), out)
     C.storage_checkpoint(stage="D5.2-freeze", status=out["status"])
     return out
