@@ -1,12 +1,14 @@
 {
- "generated": "2026-12-22T21:24:42",
- "cmd": ".venv/bin/python -m pytest tests -q -m 'not slow and not requires_gcs' -p no:cacheprovider (CUDA_VISIBLE_DEVICES=2 OFFGRID_DA_PLAN_E_RUN_ID=20261221b, tmux plan_e_regr19; after the freeze reload-ordering fix)",
- "tests": 415,
- "passed": 414,
+ "generated": "2026-12-23T05:21:07",
+ "cmd": "python -m pytest tests -q -m 'not slow and not requires_gcs' -p no:cacheprovider (CUDA_VISIBLE_DEVICES=2 OFFGRID_DA_PLAN_E_RUN_ID=20261221b, tmux plan_e_regr21; after the D5.3 wiring fixes (metar_fetch import path, complete V1 storage marker, boundary object bytes for the unchanged decoder, tables listing/download keys) and the test-side cache-dir restore — summary produced with --summarize-only from the finished run log/junit)",
+ "git_head": "3a4021253ce99f2dc8ed0d9e7bdbac8e2827646c",
+ "tests": 419,
+ "passed": true,
+ "n_passed": 418,
  "failed": 0,
- "skipped": 1,
+ "n_skipped": 1,
  "skipped_names": [
-  "test_device_guard_accepts_single_allowed_card"
+  "tests.test_phase1a_nc::test_device_guard_accepts_single_allowed_card"
  ],
  "skip_reasons": [
   "pinned card busy"
@@ -14,9 +16,11 @@
  "deselected": 43,
  "mark": "not slow and not requires_gcs",
  "new_modules": {
-  "tests": 54,
-  "failed": []
+  "tests.test_dataset_v2_plan_e": 27,
+  "tests.test_dataset_v2_plan_e_v2": 31
  },
- "wall_s": 555.9,
- "junit_xml": "outputs/dataset_v2_plan_e/20261221b/logs/pytest_full.xml (HDD)"
+ "wall_s": 552.75,
+ "junit_xml": "/home/user/hdd/jialiang/offgrid-da/data/dataset_v2_plan_e/20261221b/logs/pytest_full.xml (HDD run dir)",
+ "pytest_rc": 0,
+ "log": "/home/user/hdd/jialiang/offgrid-da/data/dataset_v2_plan_e/20261221b/logs/pytest_full.log"
 }

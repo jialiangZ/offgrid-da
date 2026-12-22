@@ -57,6 +57,25 @@ def require_open() -> None:
         raise PermissionError("prep2023 entry is closed — run only through `prep2023 --i-accept-prep-only` (temporary authorisation)")
 
 
+def ensure_v1root() -> dict:
+    """Create the isolated V1.0.1 code-reuse root with a COMPLETE storage marker: every V1 entry reused here (``raw.run_download``,
+    ``decode.run``, ``views.run`` and the metar-view subprocess) calls ``dataset_v1.storage.guard``, which refuses a marker whose
+    ``st_dev`` differs from the device the root sits on (a marker without ``st_dev`` is refused as well)."""
+    from offgrid_da.dataset_v1.storage import device_of
+    V1ROOT.mkdir(parents=True, exist_ok=True)
+    d = device_of(V1ROOT)
+    C.atomic_json(V1ROOT / ".storage_device", {"root": str(V1ROOT), "resolved": d["resolved"], "st_dev": d["st_dev"], "source": d.get("source"), "mount": d.get("mount"),
+                                                 "purpose": "prep2023 isolated V1.0.1 code reuse — materials only; never the frozen V1.0.1 tree", "at": C.timestamp(), "git_head": C.git_head()})
+    return d
+
+
+def v1_boundary_raw(stream: str) -> Path:
+    """The 2022-12-31T18Z boundary object in the frozen V1 archive (read-only source of a hard link; never modified).  The first 2023
+    cycle (window (t−6 h, t]) needs it exactly as V1 needed 2017-12-31T18Z for 2018-01-01T00Z."""
+    from offgrid_da.dataset_v1.common import RAW_NNJA as V1_RAW
+    return V1_RAW / stream / "2022/12" / f"gdas.20221231.t18z.{stream}.bufr_d.nr"
+
+
 # ---------------------------------------------------------------------------------------------- backgrounds
 def backgrounds(gpu_index: int = 3) -> dict:
     require_open()
@@ -149,7 +168,7 @@ def era5_identity() -> dict:
 def metar_fetch(workers: int = 4) -> dict:
     """Fetch every hourly WB2/MADIS partition of 2022-12-31 17Z … 2023-12-31 18Z (the H6 history of all 2023 cycles) into the isolated
     content-addressed cache, with the V1 verification (sha, parquet readable, timeObs span)."""
-    from ..obs_time import metar_fetch as MF, metar_timeline as mt
+    from offgrid_da.obs_time import metar_fetch as MF, metar_timeline as mt
     mt.CACHE_DIR = METAR_CACHE; METAR_CACHE.mkdir(parents=True, exist_ok=True)
     stamps = list(pd.date_range("2022-12-31 17:00", "2023-12-31 18:00", freq="h"))
     led_p = P23 / "metar_fetch_ledger.jsonl"; done = {}
@@ -208,7 +227,7 @@ man = {{"generated": C.timestamp(), "git_head": C.git_head(), "signature": sig, 
 C.atomic_json(MV.METAR_DIR / "manifest.json", {{**man, "cycles_detail": built}})
 print("PREP2023_METAR_VIEW_DONE", json.dumps({{"built": len(built), "problems": len(problems), "missing_partitions": len(missing), "root": str(OUT)}}))
 """
-    V1ROOT.mkdir(parents=True, exist_ok=True); (V1ROOT / ".storage_device").write_text(json.dumps({"root": str(V1ROOT), "purpose": "prep2023 isolated V1.0.1 code reuse", "at": C.timestamp()}) + "\n")
+    ensure_v1root()
     log = C.RUN_DIR / "logs/prep2023_metar_view.log"
     with log.open("a") as f:
         f.write(f"\n### {C.timestamp()} metar_view 2023 (isolated subprocess, workers={workers})\n"); f.flush()
@@ -222,6 +241,7 @@ print("PREP2023_METAR_VIEW_DONE", json.dumps({{"built": len(built), "problems": 
 
 # ---------------------------------------------------------------------------------------------- NNJA
 def nnja_inventory() -> dict:
+    ensure_v1root()
     ev = C.read_json(REMOTE_EVIDENCE); inv = {"generated": C.timestamp(), "git_head": C.git_head(), "bucket": "https://noaa-reanalyses-pds.s3.amazonaws.com", "prefix": "observations/reanalysis/conv/convbufr",
                                               "license": "NOAA/NCEP NNJA public domain", "method": "objects from the 2026-12-20 ListObjectsV2 listing (C+ remote_evidence.json); boundary object 2022-12-31T18Z is local (V1 archive)",
                                               "streams": {}}
@@ -232,8 +252,31 @@ def nnja_inventory() -> dict:
             m = re.search(r"gdas\.(\d{8})\.t(\d{2})z\.", k); cyc = f"{m.group(1)}t{m.group(2)}z"
             rows.append({"key": k, "cycle": cyc, "bytes": int(b), "last_modified": lm})
         rows.sort(key=lambda o: o["cycle"])
-        inv["streams"][stream] = {"years": {"2023": {"objects": rows, "cycles_present": len(rows), "missing_cycles": []}}, "boundary": {"key": f"observations/reanalysis/conv/convbufr/{stream}/2022/12/gdas.20221231.t18z.{stream}.bufr_d.nr", "cycle": "20221231t18z"}}
+        bp = v1_boundary_raw(stream)
+        if not bp.exists():
+            raise FileNotFoundError(f"V1 boundary object missing: {bp}")                           # the first 2023 cycle cannot be covered without it
+        # ``bytes`` is required by the unchanged V1 decoder (``decode.groups`` includes the boundary group only when it is set), so that the
+        # 2022-12-31T18Z object is decoded into the isolated canonical store and the 2023-01-01T00Z view is complete (as V1 did for 2018)
+        inv["streams"][stream] = {"years": {"2023": {"objects": rows, "cycles_present": len(rows), "missing_cycles": []}}, "boundary": {"key": f"observations/reanalysis/conv/convbufr/{stream}/2022/12/gdas.20221231.t18z.{stream}.bufr_d.nr", "cycle": "20221231t18z", "bytes": int(bp.stat().st_size), "local_path": str(bp)}}
     C.atomic_json(V1ROOT / "raw/inventory.json", inv); return inv
+
+
+def link_boundary_objects() -> dict:
+    """Hard-link the two V1 boundary objects into the isolated NNJA raw dir (read-only source; same HDD file system) so the unchanged V1
+    downloader records them as verified_existing — no network, no copy.  A different file system falls back to a byte copy."""
+    import shutil
+    out = {}
+    for stream in ("aircar", "sfcshp"):
+        name = f"gdas.20221231.t18z.{stream}.bufr_d.nr"; src = v1_boundary_raw(stream); dst = NNJA_RAW / stream / "2022/12" / name
+        dst.parent.mkdir(parents=True, exist_ok=True)
+        how = "present"
+        if src.exists() and not dst.exists():
+            try:
+                os.link(src, dst); how = "hard_link"
+            except OSError:
+                shutil.copyfile(src, dst); how = "copy"
+        out[stream] = {"present": dst.exists(), "how": how, "bytes": dst.stat().st_size if dst.exists() else None}
+    return out
 
 
 def nnja_download(workers: int = 4) -> dict:
@@ -246,13 +289,10 @@ def nnja_download(workers: int = 4) -> dict:
             "    for o in inv['streams'][stream]['years']['2023']['objects']:\n"
             "        plan.append({'stream': stream, 'key': o['key'], 'cycle': o['cycle'], 'bytes': o['bytes'], 'last_modified': o['last_modified'], 'role': 'canonical', 'path': str(raw_path(stream, o['cycle']))})\n"
             "s = R.run_download(workers=%d, plan=plan); v = R.verify(workers=8); print(json.dumps({'download': {k: v for k, v in s.items() if k != 'failures'}, 'verify_ok': v['ok'], 'n_bad': len(v.get('bad', []))}))") % (str(V1ROOT / "raw/inventory.json"), workers)
-    # the boundary objects already exist in the V1 archive: hard-link them into the isolated NNJA dir so the V1 downloader records them as verified_existing
-    from ..dataset_v1.common import RAW_NNJA as V1_RAW
-    for stream in ("aircar", "sfcshp"):
-        name = f"gdas.20221231.t18z.{stream}.bufr_d.nr"; src = V1_RAW / stream / "2022/12" / name; dst = NNJA_RAW / stream / "2022/12" / name
-        dst.parent.mkdir(parents=True, exist_ok=True)
-        if src.exists() and not dst.exists():
-            os.link(src, dst)
+    linked = link_boundary_objects()
+    for stream, r in linked.items():
+        if not r["present"]:
+            raise FileNotFoundError(f"boundary object for {stream} not materialised in {NNJA_RAW}")
     log = C.RUN_DIR / "logs/prep2023_nnja_download.log"
     with log.open("a") as f:
         f.write(f"\n### {C.timestamp()} nnja download 2023\n"); f.flush(); p = subprocess.run([str(C.REPO_PY), "-c", code], cwd=str(C.ROOT), env=env2023(), stdout=f, stderr=subprocess.STDOUT)
@@ -298,10 +338,10 @@ def _funnel(path: Path) -> dict:
 
 
 def tables() -> dict:
-    from ..dataset_v2.audit import nnja_cycle_of_key
+    from ..audit import nnja_cycle_of_key
     cal = C.active_calendar(); cycles = [c for c in cal["cycles"] if c["year"] == YEAR]
     bg = {s["sample_id"]: s for s in C.read_json(P23 / "backgrounds_manifest.json")["samples"]}
-    ev = C.read_json(REMOTE_EVIDENCE); listed = {s: {nnja_cycle_of_key(k) for k in ev["nnja_objects"][s]["2023"]} for s in ("aircar", "sfcshp")}
+    ev = C.read_json(REMOTE_EVIDENCE); listed = {s: {nnja_cycle_of_key(k) for k in ev["nnja_objects"][s]["2023"]} for s in ("aircar", "sfcshp")}     # cycle strings 'YYYYMMDDtHHz'
     ledger = {}
     lp = V1ROOT / "raw/ledger.jsonl"
     if lp.exists():
@@ -309,7 +349,9 @@ def tables() -> dict:
             e = json.loads(l); ledger[e["key"]] = e
     ti = E5.time_index(YEAR)
     mm = C.read_json(V1ROOT / "cycles/metar/manifest.json") if (V1ROOT / "cycles/metar/manifest.json").exists() else {}
-    metar_detail = {r["valid"]: r for r in mm.get("cycles_detail", [])}
+    def _naive(iso: str) -> str:                                                                                              # view rows carry tz-aware 'valid'; cycles are naive UTC
+        t = pd.Timestamp(iso); return (t.tz_convert(None) if t.tzinfo is not None else t).isoformat()
+    metar_detail = {_naive(r["valid"]): r for r in mm.get("cycles_detail", [])}
     rows = []
     for c in cycles:
         v = pd.Timestamp(c["valid_utc"].replace("Z", "")); sid = c["sample_id"]; ends = [v - pd.Timedelta(hours=6), v]
@@ -321,7 +363,8 @@ def tables() -> dict:
         r["metar_missing_reason"] = "ok" if mv.exists() else ("source partitions missing" if md.get("status") == "missing partitions" else "view not built")
         for src in ("aircraft", "drifter"):
             stream = {"aircraft": "aircar", "drifter": "sfcshp"}[src]
-            arch = [any(k.endswith(f"gdas.{e:%Y%m%d}.t{e.hour:02d}z.{stream}.bufr_d.nr") for k in listed[stream]) or (e.year == 2022 and True) for e in ends]
+            cyc = lambda e: f"{e:%Y%m%d}t{e.hour:02d}z"                                                                    # same format as nnja_cycle_of_key
+            arch = [cyc(e) in listed[stream] or (e.year == 2022) for e in ends]                                            # the 2022 boundary object is local, not in the 2023 listing
             r[f"{src}_d4_listing"] = "complete" if all(arch) else ("partial" if any(arch) else "fully_missing")
             r[f"{src}_download_status"] = None
             dl = [any(k.endswith(f"gdas.{e:%Y%m%d}.t{e.hour:02d}z.{stream}.bufr_d.nr") and ledger.get(k, {}).get("status") not in (None, "failed") for k in ledger) or (e.year == 2022) for e in ends]
@@ -331,7 +374,7 @@ def tables() -> dict:
             r[f"{src}_tokens"] = fv.get("n_tokens"); r[f"{src}_records"] = fv.get("n_raw_rows")
             r[f"{src}_missing_reason"] = ("ok" if fv.get("status") == "ok" else ("archive_gap" if fv.get("status") in ("partial_archive", "archive_missing") else (fv.get("status") or "not_built")))
         r["source_gap_aircar"] = r["aircraft_d4_listing"] != "complete"                     # archive gap = absent from the listing (source), never a transfer / decode problem
-        r["transfer_or_decode_failure_aircar"] = bool(r["aircraft_d4_listing"] == "complete" and (r["aircar_download"] != "complete" or r["aircraft_view_status"] not in ("ok",)))
+        r["transfer_or_decode_failure_aircar"] = bool(r["aircraft_d4_listing"] == "complete" and (r["aircraft_download"] != "complete" or r["aircraft_view_status"] not in ("ok",)))
         r["transfer_or_decode_failure_drifter"] = bool(r["drifter_d4_listing"] == "complete" and (r["drifter_download"] != "complete" or r["drifter_view_status"] not in ("ok",)))
         r["complete"] = bool(r["background_present"] and r["era5_present"] and r["metar_view_present"] and r["aircraft_view_status"] == "ok" and r["drifter_view_status"] == "ok")
         r["complete_without_acars"] = bool(r["background_present"] and r["era5_present"] and r["metar_view_present"] and r["drifter_view_status"] == "ok")

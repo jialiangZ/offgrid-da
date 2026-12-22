@@ -1,16 +1,16 @@
 {
- "transfer_TiB": 2.8862,
- "transfer_GiB": 2955.43,
+ "transfer_TiB": 3.1608,
+ "transfer_GiB": 3236.62,
  "transfer_limit_TiB": 4.0,
- "transfer_bytes_incl_retries": 3173366240388,
+ "transfer_bytes_incl_retries": 3475290371845,
  "transfer_retry_bytes": 0,
- "gpu_hours": 13.428,
+ "gpu_hours": 14.645,
  "gpu_limit_hours": 36.0,
- "hdd_on_disk_TiB": 0.2282,
+ "hdd_on_disk_TiB": 0.2394,
  "hdd_peak_TiB": 0.2508,
  "hdd_peak_limit_TiB": 1.0,
  "nvme_temp_GiB": 0.0,
- "hdd_on_disk_bytes": 250959906517,
+ "hdd_on_disk_bytes": 263178453539,
  "hdd_peak_bytes": 275757516246,
  "carried_over_e_v1": {
   "gpu_hours": 0.197,
@@ -19,19 +19,19 @@
  },
  "by_event": {
   "download": {
-   "n": 159,
-   "bytes": 3173366240388,
-   "wall_s": 114525.19999999998,
+   "n": 171,
+   "bytes": 3475290371845,
+   "wall_s": 125063.09999999998,
    "gpu_seconds": 0.0
   },
   "note": {
-   "n": 62,
+   "n": 63,
    "bytes": 0,
    "wall_s": 7039.7,
    "gpu_seconds": 1009.8
   },
   "storage": {
-   "n": 285,
+   "n": 297,
    "bytes": 0,
    "wall_s": 0.0,
    "gpu_seconds": 0.0
@@ -43,10 +43,10 @@
    "gpu_seconds": 1572.97
   },
   "inference": {
-   "n": 129,
+   "n": 141,
    "bytes": 0,
-   "wall_s": 45544.49999999999,
-   "gpu_seconds": 45544.49999999999
+   "wall_s": 49928.200000000004,
+   "gpu_seconds": 49928.200000000004
   },
   "replay": {
    "n": 120,
@@ -61,23 +61,23 @@
    "gpu_seconds": 0.0
   },
   "prune": {
-   "n": 121,
-   "bytes": -3050833110774,
+   "n": 133,
+   "bytes": -3352549185303,
    "wall_s": 0.0,
    "gpu_seconds": 0.0
   }
  },
- "n_events": 1063,
- "at": "2026-12-22T21:58:12",
+ "n_events": 1112,
+ "at": "2026-12-23T02:40:45",
  "last_event": {
-  "at": "2026-12-22T21:58:12",
+  "at": "2026-12-23T02:40:45",
   "event": "storage",
-  "git_head": "a9c9eddab7addec41e348a4f1815aa575be5cb1f",
-  "pid": 2720075,
-  "on_disk_bytes": 250908553458,
-  "transfer_TiB": 2.8862,
-  "gpu_hours": 13.428,
-  "stage": "D5.2-freeze",
-  "status": "NC_READY"
+  "git_head": "3a4021253ce99f2dc8ed0d9e7bdbac8e2827646c",
+  "pid": 2730214,
+  "on_disk_bytes": 263223083689,
+  "transfer_TiB": 3.1608,
+  "gpu_hours": 14.645,
+  "stage": "D5.3-backgrounds",
+  "month": "2023-12"
  }
 }

@@ -528,3 +528,130 @@ def test_freeze_reuses_completed_statistics_and_recomputes_round_trip(run, monke
     monkeypatch.setattr(SF, "implementation_check", fake_impl)
     monkeypatch.setattr(sp, "run", lambda cmd, **k: type("R", (), {"returncode": 1, "stdout": "", "stderr": "boom"})())
     assert SF.freeze()["status"] == "NC_INCOMPLETE" and not (run / "freeze/NC_READY.json").exists()
+
+
+# --------------------------------------------------------------------------------------------- D5.3 preparation wiring (metar / nnja / tables)
+def _prep2023(run, monkeypatch):
+    from offgrid_da.dataset_v2.plan_e import prep2023 as P
+    p23 = run / "prep2023"; p23.mkdir(parents=True, exist_ok=True)
+    for name, val in (("P23", p23), ("V1ROOT", p23 / "v1root"), ("NNJA_RAW", p23 / "nnja"), ("METAR_CACHE", p23 / "metar_cache"), ("REMOTE_EVIDENCE", run / "remote_evidence.json")):
+        monkeypatch.setattr(P, name, val)
+    (p23 / "OPEN").write_text("test")
+    monkeypatch.setattr(C, "check_budget", lambda **kw: {})
+    return P
+
+
+def test_prep2023_v1root_marker_satisfies_the_v1_storage_guard(run, monkeypatch):
+    """Every reused V1 entry (raw.run_download, decode.run, views.run, the metar-view subprocess) calls dataset_v1.storage.guard(OUT), which refuses a
+    marker without / with another st_dev: ensure_v1root must write a complete marker (the first prep2023 attempt wrote an incomplete one)."""
+    P = _prep2023(run, monkeypatch)
+    from offgrid_da.dataset_v1 import storage as ST
+    d = P.ensure_v1root()
+    m = C.read_json(P.V1ROOT / ".storage_device")
+    assert m["st_dev"] == d["st_dev"] == ST.device_of(P.V1ROOT)["st_dev"] and m["resolved"] == str(P.V1ROOT.resolve()) and m["purpose"].startswith("prep2023")
+    assert ST.guard(P.V1ROOT)["st_dev"] == d["st_dev"]                                   # the guard every V1 entry runs
+    (P.V1ROOT / ".storage_device").write_text(json.dumps({"root": str(P.V1ROOT), "purpose": "prep2023 isolated V1.0.1 code reuse"}))
+    with pytest.raises(ST.StorageError):
+        ST.guard(P.V1ROOT)                                                                # the incomplete marker is refused
+    P.ensure_v1root(); ST.guard(P.V1ROOT)                                                 # repaired
+
+
+def test_prep2023_inventory_boundary_is_decodable_and_linkable(run, monkeypatch):
+    """The unchanged V1 decoder includes the 2022-12-31T18Z boundary group only when the inventory carries ``bytes``; without it the first 2023 cycle
+    (window (t−6 h, t]) would be 'partial_archive' and mislabelled as an archive gap."""
+    P = _prep2023(run, monkeypatch)
+    from offgrid_da.dataset_v1 import decode as D
+    from offgrid_da.dataset_v1.common import canonical_path, stamp_to_ts, raw_path
+    v1 = run / "v1_archive"
+    for stream in ("aircar", "sfcshp"):
+        p = v1 / stream / "2022/12" / f"gdas.20221231.t18z.{stream}.bufr_d.nr"; p.parent.mkdir(parents=True); p.write_bytes(b"x" * (100 + len(stream)))
+    monkeypatch.setattr(P, "v1_boundary_raw", lambda s: v1 / s / "2022/12" / f"gdas.20221231.t18z.{s}.bufr_d.nr")
+    ev = {"nnja_objects": {"aircar": {"2023": {"observations/reanalysis/conv/convbufr/aircar/2023/01/gdas.20230101.t00z.aircar.bufr_d.nr": [14154176, "2023-11-20T18:13:37.000Z"]}},
+                           "sfcshp": {"2023": {"observations/reanalysis/conv/convbufr/sfcshp/2023/01/gdas.20230101.t00z.sfcshp.bufr_d.nr": [1000, "x"]}}}}
+    P.REMOTE_EVIDENCE.write_text(json.dumps(ev))
+    inv = P.nnja_inventory()
+    assert (P.V1ROOT / ".storage_device").exists() and C.read_json(P.V1ROOT / "raw/inventory.json") == inv
+    for stream in ("aircar", "sfcshp"):
+        b = inv["streams"][stream]["boundary"]; src = v1 / stream / "2022/12" / f"gdas.20221231.t18z.{stream}.bufr_d.nr"
+        assert b["cycle"] == "20221231t18z" and b["bytes"] == src.stat().st_size and b["key"].endswith(f"2022/12/gdas.20221231.t18z.{stream}.bufr_d.nr")
+        assert inv["streams"][stream]["years"]["2023"]["objects"] == [{"key": next(iter(ev["nnja_objects"][stream]["2023"])), "cycle": "20230101t00z", "bytes": ev["nnja_objects"][stream]["2023"][next(iter(ev["nnja_objects"][stream]["2023"]))][0], "last_modified": ev["nnja_objects"][stream]["2023"][next(iter(ev["nnja_objects"][stream]["2023"]))][1]}]
+    monkeypatch.setattr(D, "YEARS", (2023,))                                            # what the isolated decode subprocess sets (``d.YEARS = (2023,)``)
+    gs = D.groups(inv)                                                                   # the unchanged V1 grouping
+    assert [(s, o[0]["cycle"], o[0]["role"]) for s, y, m, o in gs[:2]] == [("aircar", "20221231t18z", "boundary"), ("sfcshp", "20221231t18z", "boundary")]
+    assert sorted(o[0]["cycle"] for s, y, m, o in gs[2:]) == ["20230101t00z", "20230101t00z"] and {y for s, y, m, o in gs[2:]} == {2023}
+    cp = canonical_path("aircar", stamp_to_ts("20221231T18")); assert cp.name == "gdas.20221231.t18z.aircar.bufr_d.nr.parquet" and cp.parent.name == "12" and cp.parent.parent.name == "2022"
+    linked = P.link_boundary_objects()
+    for stream in ("aircar", "sfcshp"):
+        src = v1 / stream / "2022/12" / f"gdas.20221231.t18z.{stream}.bufr_d.nr"; dst = P.NNJA_RAW / stream / "2022/12" / f"gdas.20221231.t18z.{stream}.bufr_d.nr"
+        assert linked[stream]["present"] and linked[stream]["how"] == "hard_link" and dst.stat().st_ino == src.stat().st_ino
+        assert src.read_bytes() == dst.read_bytes()                                      # V1 source untouched
+    assert all(P.link_boundary_objects()[s]["how"] == "present" for s in ("aircar", "sfcshp"))   # idempotent
+
+
+def test_prep2023_metar_fetch_uses_the_obs_time_cache_and_is_resumable(run, monkeypatch):
+    P = _prep2023(run, monkeypatch)
+    from offgrid_da.obs_time import metar_fetch as MF, metar_timeline as mt
+    monkeypatch.setattr(mt, "CACHE_DIR", mt.CACHE_DIR)                                   # metar_fetch redirects the process-wide cache dir; restore it after the test
+    stamps = list(pd.date_range("2022-12-31 17:00", periods=3, freq="h"))
+    monkeypatch.setattr(P, "pd", type("PD", (), {"date_range": staticmethod(lambda *a, **k: stamps), "Timestamp": pd.Timestamp}))
+    def fake_fetch_one(stamp):
+        key = mt.partition_key(stamp); p = mt.CACHE_DIR / key; p.parent.mkdir(parents=True, exist_ok=True); p.write_bytes(b"p")
+        return {"stamp": stamp.isoformat(), "key": key, "status": "fetched", "downloaded_bytes": 1}
+    monkeypatch.setattr(MF, "fetch_one", fake_fetch_one)
+    s = P.metar_fetch(workers=2)
+    assert s["stamps"] == 3 and s["fetched_this_run"] == 3 and s["cached_before"] == 0 and s["n_problems"] == 0 and s["all_present"] and mt.CACHE_DIR == P.METAR_CACHE
+    assert len((P.P23 / "metar_fetch_ledger.jsonl").read_text().splitlines()) == 3
+    s2 = P.metar_fetch(workers=2)
+    assert s2["fetched_this_run"] == 0 and s2["cached_before"] == 3 and s2["all_present"]
+
+
+def test_prep2023_tables_classify_listing_download_and_view_status(run, monkeypatch):
+    """Cycle-level status: the D4 listing is matched on cycle strings ('YYYYMMDDtHHz'); a 2022 boundary object counts as present; archive gaps,
+    transfer / decode failures and missing views are kept apart; the first cycle needs the decoded boundary object."""
+    P = _prep2023(run, monkeypatch)
+    cycles = [{"sample_id": "20230101T00Z", "valid_utc": "2023-01-01T00:00:00Z", "year": 2023}, {"sample_id": "20230101T06Z", "valid_utc": "2023-01-01T06:00:00Z", "year": 2023},
+              {"sample_id": "20230401T00Z", "valid_utc": "2023-04-01T00:00:00Z", "year": 2023}, {"sample_id": "20230401T06Z", "valid_utc": "2023-04-01T06:00:00Z", "year": 2023}]
+    monkeypatch.setattr(C, "active_calendar", lambda cal=None: {"cycles": cycles, "signature": "cal"})
+    (P.P23 / "backgrounds").mkdir(); samples = []
+    for c in cycles:
+        f = f"background_{C.stamp_of(pd.Timestamp(c['valid_utc'].replace('Z', '')))}.npz"; (P.P23 / "backgrounds" / f).write_bytes(b"b"); samples.append({"sample_id": c["sample_id"], "file": f, "sha256": "s" * 64})
+    C.atomic_json(P.P23 / "backgrounds_manifest.json", {"samples": samples})
+    ts = {c["sample_id"]: pd.Timestamp(c["valid_utc"].replace("Z", "")) for c in cycles}
+    monkeypatch.setattr(P.E5, "time_index", lambda year: {0: {ts["20230101T00Z"], ts["20230401T00Z"]}, 6: {ts["20230101T06Z"], ts["20230401T06Z"]}})
+    K = "observations/reanalysis/conv/convbufr/{s}/2023/{mm}/gdas.{d}.t{h}z.{s}.bufr_d.nr"
+    ev = {"nnja_objects": {"aircar": {"2023": {K.format(s="aircar", mm="01", d="20230101", h="00"): [1, "x"], K.format(s="aircar", mm="01", d="20230101", h="06"): [1, "x"]}},         # April aircar absent (archive gap)
+                           "sfcshp": {"2023": {**{K.format(s="sfcshp", mm=m, d=f"2023{m}01", h=hh): [1, "x"] for m in ("01", "04") for hh in ("00", "06")}, K.format(s="sfcshp", mm="03", d="20230331", h="18"): [1, "x"]}}}}   # 2023-03-31T18Z covers the April 1 window
+    P.REMOTE_EVIDENCE.write_text(json.dumps(ev))
+    led = [{"key": k, "status": "downloaded", "path": "p", "sha256": "x"} for k in ev["nnja_objects"]["sfcshp"]["2023"]]
+    led += [{"key": f"observations/reanalysis/conv/convbufr/{s}/2022/12/gdas.20221231.t18z.{s}.bufr_d.nr", "status": "verified_existing", "path": "p", "sha256": "x"} for s in ("aircar", "sfcshp")]
+    led.append({"key": K.format(s="aircar", mm="01", d="20230101", h="00"), "status": "downloaded", "path": "p", "sha256": "x"})
+    led.append({"key": K.format(s="aircar", mm="01", d="20230101", h="06"), "status": "failed", "path": "p", "sha256": None})   # listed but the transfer failed
+    (P.V1ROOT / "raw").mkdir(parents=True); (P.V1ROOT / "raw/ledger.jsonl").write_text("\n".join(json.dumps(e) for e in led) + "\n")
+    (P.V1ROOT / "cycles/metar/2023").mkdir(parents=True)
+    for sid in cycles[0]["sample_id"], cycles[1]["sample_id"], cycles[2]["sample_id"]:
+        np.savez(P.V1ROOT / "cycles/metar/2023" / f"{C.stamp_of(ts[sid])}.npz", funnel=np.array(json.dumps({"status": "ok"})))   # 2023-04-01T06Z: view not built
+    C.atomic_json(P.V1ROOT / "cycles/metar/manifest.json", {"cycles_detail": [{"valid": "2023-01-01T00:00:00+00:00", "status": "ok", "records": 3, "tokens": 2, "heldout": 1}]})
+    def view(src, sid, status, tokens=5):
+        d = P.V1ROOT / "cycles" / src / "2023"; d.mkdir(parents=True, exist_ok=True)
+        np.savez(d / f"{C.stamp_of(ts[sid])}.npz", funnel=np.array(json.dumps({"status": status, "n_tokens": tokens if status == "ok" else 0, "n_raw_rows": 1 if status == "ok" else 0})))
+    view("aircraft", "20230101T00Z", "ok"); view("drifter", "20230101T00Z", "ok")                  # first cycle: boundary decoded → complete
+    view("aircraft", "20230101T06Z", "partial_archive"); view("drifter", "20230101T06Z", "ok")    # listed, but one object's transfer failed → the view cannot tell (partial_archive)
+    view("aircraft", "20230401T00Z", "archive_missing"); view("drifter", "20230401T00Z", "decode_failed")
+    view("aircraft", "20230401T06Z", "archive_missing"); view("drifter", "20230401T06Z", "ok")
+    s = P.tables()
+    df = pd.read_csv(P.P23 / "tables/cycles_2023_status.csv").set_index("sample_id")
+    row = df.loc["20230101T00Z", ["aircraft_d4_listing", "aircraft_download", "aircraft_view_status", "drifter_view_status", "complete"]].tolist()
+    assert row[:4] == ["complete", "complete", "ok", "ok"] and bool(row[4]) is True
+    assert df.loc["20230101T00Z", "aircraft_missing_reason"] == "ok" and (pd.isna(df.loc["20230101T00Z", "missing_reasons"]) or df.loc["20230101T00Z", "missing_reasons"] == "")   # '' → NaN through CSV
+    r = df.loc["20230401T00Z"]
+    assert r["aircraft_d4_listing"] == "fully_missing" and r["aircraft_missing_reason"] == "archive_gap" and r["source_gap_aircar"] and not r["transfer_or_decode_failure_aircar"]
+    assert r["drifter_d4_listing"] == "complete" and r["drifter_view_status"] == "decode_failed" and r["drifter_missing_reason"] == "decode_failed" and r["transfer_or_decode_failure_drifter"]
+    r = df.loc["20230401T06Z"]; assert r["aircraft_missing_reason"] == "archive_gap" and r["metar_missing_reason"] == "view not built" and r["drifter_view_status"] == "ok" and not r["complete"]
+    r = df.loc["20230101T06Z"]; assert r["aircraft_download"] == "partial" and r["aircraft_view_status"] == "partial_archive" and not r["complete"]
+    assert r["transfer_or_decode_failure_aircar"] and not r["source_gap_aircar"]                   # the double column: a transfer failure is never counted as a source gap
+    r0 = df.loc["20230101T00Z"]; assert r0["metar_records"] == 3 and r0["metar_tokens"] == 2 and r0["metar_heldout"] == 1 and r0["metar_status"] == "ok"   # tz-aware view rows matched to naive cycles
+    assert s["theoretical"] == 4 and s["complete"] == 1 and s["non_complete"] == 3 and s["backgrounds"] == 4 and s["era5"] == 4 and s["metar_view"] == 3
+    assert s["aircraft_view_ok"] == 1 and s["drifter_view_ok"] == 3 and s["source_gap_aircar_cycles"] == 2 and {k: v for k, v in s["transfer_or_decode_failure_cycles"].items() if k != "note"} == {"aircar": 1, "drifter": 1}
+    assert s["anchor_2023_aircar"]["d4_fully_missing"] == 2 and s["anchor_2023_aircar"]["matches_plan_anchor"] is False
+    assert s["scoring_sealed"] and s["no_error_metrics_computed"] and (P.P23 / "tables/subsets.json").exists() and (P.P23 / "tables/by_month.csv").exists()
+    sub = C.read_json(P.P23 / "tables/subsets.json"); assert sub["complete"]["ids"] == ["20230101T00Z"] and sub["non_complete"]["n"] == 3
