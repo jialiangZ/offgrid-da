@@ -1,17 +1,17 @@
 {
- "transfer_TiB": 0.3465,
- "transfer_GiB": 354.79,
+ "transfer_TiB": 2.8862,
+ "transfer_GiB": 2955.43,
  "transfer_limit_TiB": 4.0,
- "transfer_bytes_incl_retries": 380956628438,
+ "transfer_bytes_incl_retries": 3173366240388,
  "transfer_retry_bytes": 0,
- "gpu_hours": 1.817,
+ "gpu_hours": 13.428,
  "gpu_limit_hours": 36.0,
- "hdd_on_disk_TiB": 0.0639,
- "hdd_peak_TiB": 0.0639,
+ "hdd_on_disk_TiB": 0.2282,
+ "hdd_peak_TiB": 0.2508,
  "hdd_peak_limit_TiB": 1.0,
  "nvme_temp_GiB": 0.0,
- "hdd_on_disk_bytes": 70250683227,
- "hdd_peak_bytes": 70250683227,
+ "hdd_on_disk_bytes": 250959636081,
+ "hdd_peak_bytes": 275757516246,
  "carried_over_e_v1": {
   "gpu_hours": 0.197,
   "transfer_bytes": 0,
@@ -19,19 +19,19 @@
  },
  "by_event": {
   "download": {
-   "n": 24,
-   "bytes": 380956628438,
-   "wall_s": 16089.400000000001,
+   "n": 159,
+   "bytes": 3173366240388,
+   "wall_s": 114525.19999999998,
    "gpu_seconds": 0.0
   },
   "note": {
-   "n": 47,
+   "n": 49,
    "bytes": 0,
    "wall_s": 0.0,
    "gpu_seconds": 1009.8
   },
   "storage": {
-   "n": 47,
+   "n": 281,
    "bytes": 0,
    "wall_s": 0.0,
    "gpu_seconds": 0.0
@@ -43,41 +43,41 @@
    "gpu_seconds": 1572.97
   },
   "inference": {
-   "n": 21,
+   "n": 129,
    "bytes": 0,
-   "wall_s": 4843.7,
-   "gpu_seconds": 4843.7
+   "wall_s": 45544.49999999999,
+   "gpu_seconds": 45544.49999999999
   },
   "replay": {
-   "n": 12,
+   "n": 120,
    "bytes": 0,
-   "wall_s": 123.78000000000002,
-   "gpu_seconds": 123.78000000000002
+   "wall_s": 1222.4100000000003,
+   "gpu_seconds": 1222.4100000000003
   },
   "publish": {
-   "n": 15,
-   "bytes": 15106698492,
+   "n": 123,
+   "bytes": 123260057072,
    "wall_s": 0.0,
    "gpu_seconds": 0.0
   },
   "prune": {
-   "n": 13,
-   "bytes": -329235218599,
+   "n": 121,
+   "bytes": -3050833110774,
    "wall_s": 0.0,
    "gpu_seconds": 0.0
   }
  },
- "n_events": 243,
- "at": "2026-12-21T11:02:07",
+ "n_events": 1046,
+ "at": "2026-12-22T14:58:15",
  "last_event": {
-  "at": "2026-12-21T11:02:07",
+  "at": "2026-12-22T14:58:15",
   "event": "storage",
-  "git_head": "6602d027c7f34db70d2ff2bdd2e4a0a905720b31",
-  "pid": 2190075,
-  "on_disk_bytes": 70258793014,
-  "transfer_TiB": 0.3465,
-  "gpu_hours": 1.817,
-  "stage": "D5.1-download",
-  "month": "2009-01"
+  "git_head": "d38055a3848ef461d25b9a866f987c9b43ec88be",
+  "pid": 2218731,
+  "on_disk_bytes": 250908553458,
+  "transfer_TiB": 2.8862,
+  "gpu_hours": 13.428,
+  "stage": "D5.1-month",
+  "month": "2017-12"
  }
 }

@@ -1,0 +1,65 @@
+{
+ "month": "2016-02",
+ "status": "published",
+ "n_cycles": 116,
+ "per_phase": {
+  "0": 29,
+  "6": 29,
+  "12": 29,
+  "18": 29
+ },
+ "generate": {
+  "month": "2016-02",
+  "exit_code": 0,
+  "wall_s": 363.3,
+  "gpu_seconds": 363.3,
+  "gpu_uuid": "GPU-7f325da3-4c4e-9abc-9b82-13bd9b7dac72",
+  "gpu_index": 3,
+  "peak_vram_MiB": 50677,
+  "peak_rss_GiB": null,
+  "n_outputs_in_dir": 116,
+  "log": "/home/user/hdd/jialiang/offgrid-da/data/dataset_v2_plan_e/20261221b/logs/chain_2016-02.log",
+  "subset": null,
+  "cache": "hot (month frames just written / page cache)"
+ },
+ "verify": {
+  "sets": {
+   "n_expected": 116,
+   "n_generated": 116,
+   "missing": [],
+   "extra": [],
+   "duplicates_generated": [],
+   "empty_expected": false,
+   "empty_generated": false,
+   "order_ok": true,
+   "ok": true
+  },
+  "n_pieces_ok": 116,
+  "rebuilt": []
+ },
+ "replay": {
+  "sample_id": "20160215T06Z",
+  "status": "PASS",
+  "first_main_n": 0,
+  "recheck_main_n": 0,
+  "alarms": 0,
+  "fixed_position": false
+ },
+ "targets": {
+  "n": 116,
+  "missing": [],
+  "ok": true
+ },
+ "structural_ok": true,
+ "prune": {
+  "month": "2016-02",
+  "freed_bytes": 23913128971,
+  "removed": 116,
+  "kept": [
+   "2016022912"
+  ]
+ },
+ "wall_s": 382.1,
+ "manifest_sha256": "ecb541cfd8496ae623d874959bf6a8f476457ca084982e0c2b6f1d39ae509e6a",
+ "chain_signature": "9a95bcc21204304830a6bfb9f86c2484cc5333a41328933f409848ab9baae5ea"
+}

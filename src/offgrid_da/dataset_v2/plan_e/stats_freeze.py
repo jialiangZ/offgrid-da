@@ -166,9 +166,15 @@ def freeze(dry_run: bool = False) -> dict:
         out["status"] = "NC_COMPLETE_stats_pending"; return out
     stats_dir = C.RUN_DIR / "stats"; stats_dir.mkdir(exist_ok=True)
     t0 = time.time()
-    comp = compute(); C.ledger_add("note", stage="D5.2-stats", wall_s=comp["wall_s"], cycles=comp["state_stats"]["train_cycles"])
-    C.atomic_json(stats_dir / "state_stats.json", comp["state_stats"]); C.atomic_json(stats_dir / "loss_weights.json", comp["loss_weights"]); C.atomic_json(stats_dir / "computation.json", {k: v for k, v in comp.items() if k not in ("state_stats", "loss_weights")})
-    impl = implementation_check(n_sample=48); C.atomic_json(stats_dir / "implementation_check.json", impl)
+    # resume: a completed float64 pass (both files present, 14,612 cycles, deterministic accumulation) is reused, never recomputed
+    ss_p, lw_p = stats_dir / "state_stats.json", stats_dir / "loss_weights.json"
+    if ss_p.exists() and lw_p.exists() and C.read_json(ss_p).get("train_cycles") == 14612 and C.read_json(lw_p).get("cycles") == 14612 and C.read_json(ss_p).get("fit_years") == list(range(2008, 2018)):
+        comp = {"state_stats": C.read_json(ss_p), "loss_weights": C.read_json(lw_p), "wall_s": None, "reused": True}
+        C.ledger_add("note", stage="D5.2-stats-reused", train_cycles=14612, files_sha={"state": C.sha256_file(ss_p), "loss": C.sha256_file(lw_p)})
+    else:
+        comp = compute(); C.ledger_add("note", stage="D5.2-stats", wall_s=comp["wall_s"], cycles=comp["state_stats"]["train_cycles"])
+        C.atomic_json(ss_p, comp["state_stats"]); C.atomic_json(lw_p, comp["loss_weights"]); C.atomic_json(stats_dir / "computation.json", {k: v for k, v in comp.items() if k not in ("state_stats", "loss_weights")})
+    impl = implementation_check(nc_binding(), n_sample=48); C.atomic_json(stats_dir / "implementation_check.json", impl)
     eb = comp["loss_weights"]["reconciliation"]
     ok = bool(impl.get("ok") and eb["weights_bitwise"] and eb["scale_bitwise"] and eb["groups_equal_0p1"] and comp["unit_round_trip_max_abs_error"] < 1e-9)
     out["release_signature"] = REL.require_ready()["signature"]
