@@ -32,8 +32,11 @@ def cmd_prep(args):
     st = SF.all_published()
     if not (C.RUN_DIR / "freeze/NC_status.json").exists() or C.read_json(C.RUN_DIR / "freeze/NC_status.json").get("status") != "NC_READY":
         raise SystemExit("refusing: D5.3 requires NC_READY (D5.2 freeze) first")
-    P.require_open(); C.ensure_run_root(create=False); C.require_not_blocked()
+    if P.sealed():
+        raise PermissionError("prep2023 is SEALED — the preparation entry is closed (default sealing)")
+    C.ensure_run_root(create=False); C.require_not_blocked()
     (P.P23 / "OPEN").write_text(f"{C.timestamp()} pid={os.getpid()} steps={args.step}\n")      # temporary authorisation, closed below on any exit
+    P.require_open()
     try:
         return _prep_steps(args)
     finally:
