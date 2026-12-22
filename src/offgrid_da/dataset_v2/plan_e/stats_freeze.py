@@ -170,16 +170,21 @@ def freeze(dry_run: bool = False) -> dict:
     ss_p, lw_p = stats_dir / "state_stats.json", stats_dir / "loss_weights.json"
     if ss_p.exists() and lw_p.exists() and C.read_json(ss_p).get("train_cycles") == 14612 and C.read_json(lw_p).get("cycles") == 14612 and C.read_json(ss_p).get("fit_years") == list(range(2008, 2018)):
         comp = {"state_stats": C.read_json(ss_p), "loss_weights": C.read_json(lw_p), "wall_s": None, "reused": True}
+        if (stats_dir / "computation.json").exists():
+            comp.update({k: v for k, v in C.read_json(stats_dir / "computation.json").items() if k not in ("state_stats", "loss_weights")})
         C.ledger_add("note", stage="D5.2-stats-reused", train_cycles=14612, files_sha={"state": C.sha256_file(ss_p), "loss": C.sha256_file(lw_p)})
     else:
         comp = compute(); C.ledger_add("note", stage="D5.2-stats", wall_s=comp["wall_s"], cycles=comp["state_stats"]["train_cycles"])
         C.atomic_json(ss_p, comp["state_stats"]); C.atomic_json(lw_p, comp["loss_weights"]); C.atomic_json(stats_dir / "computation.json", {k: v for k, v in comp.items() if k not in ("state_stats", "loss_weights")})
     impl = implementation_check(nc_binding(), n_sample=48); C.atomic_json(stats_dir / "implementation_check.json", impl)
     eb = comp["loss_weights"]["reconciliation"]
-    ok = bool(impl.get("ok") and eb["weights_bitwise"] and eb["scale_bitwise"] and eb["groups_equal_0p1"] and comp["unit_round_trip_max_abs_error"] < 1e-9)
+    mean = np.asarray(comp["state_stats"]["raw_train_mean"]); std = np.asarray(comp["state_stats"]["raw_train_std"])
+    rt = round_trip_check(np.stack([mean, mean + std, np.zeros_like(mean)]), mean, std, rtol=1e-12, atol=1e-12)     # recomputed from the frozen statistics themselves (cheap, exact)
+    comp["unit_round_trip_max_abs_error"] = rt
+    ok = bool(impl.get("ok") and eb["weights_bitwise"] and eb["scale_bitwise"] and eb["groups_equal_0p1"] and rt < 1e-9)
     out["release_signature"] = REL.require_ready()["signature"]
     out.update({"status": "NC_READY" if ok else "NC_INCOMPLETE", "stats": {"state_stats_sha256": comp["state_stats"]["sha256"], "loss_weights_sha256": comp["loss_weights"]["sha256"], "train_cycles": comp["state_stats"]["train_cycles"], "fit_years": comp["state_stats"]["fit_years"],
-               "baseline_score": eb["baseline_score"], "reconciliation": eb, "implementation_check": impl, "unit_round_trip_max_abs_error": comp["unit_round_trip_max_abs_error"]},
+               "baseline_score": eb["baseline_score"], "reconciliation": eb, "implementation_check": impl, "unit_round_trip_max_abs_error": rt, "stats_reused": bool(comp.get("reused"))},
                "loader": {"module": "offgrid_da.dataset_v2.plan_e.loader", "entry": "load_nc_stats()", "signature": comp["state_stats"]["sha256"] + comp["loss_weights"]["sha256"]}})
     out["stats"]["files"] = {"state_stats": {"path": str(stats_dir / "state_stats.json"), "sha256": C.sha256_file(stats_dir / "state_stats.json")}, "loss_weights": {"path": str(stats_dir / "loss_weights.json"), "sha256": C.sha256_file(stats_dir / "loss_weights.json")}}
     # reload in a fresh process (year gate + signature)

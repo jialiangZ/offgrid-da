@@ -1,8 +1,8 @@
 {
- "generated": "2026-12-22T19:05:07",
- "cmd": ".venv/bin/python -m pytest tests -q -m 'not slow and not requires_gcs' -p no:cacheprovider (CUDA_VISIBLE_DEVICES=2 OFFGRID_DA_PLAN_E_RUN_ID=20261221b, tmux plan_e_regr17; after the freeze implementation_check call fix + stats reuse path)",
- "tests": 414,
- "passed": 413,
+ "generated": "2026-12-22T20:12:38",
+ "cmd": ".venv/bin/python -m pytest tests -q -m 'not slow and not requires_gcs' -p no:cacheprovider (CUDA_VISIBLE_DEVICES=2 OFFGRID_DA_PLAN_E_RUN_ID=20261221b, tmux plan_e_regr18; after the freeze reuse-path round-trip fix)",
+ "tests": 415,
+ "passed": 414,
  "failed": 0,
  "skipped": 1,
  "skipped_names": [
@@ -14,9 +14,9 @@
  "deselected": 43,
  "mark": "not slow and not requires_gcs",
  "new_modules": {
-  "tests": 53,
+  "tests": 54,
   "failed": []
  },
- "wall_s": 545.1,
+ "wall_s": 572.5,
  "junit_xml": "outputs/dataset_v2_plan_e/20261221b/logs/pytest_full.xml (HDD)"
 }

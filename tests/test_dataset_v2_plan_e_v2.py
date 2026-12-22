@@ -491,3 +491,33 @@ def test_d50_pilot_tail_end_to_end_on_synthetic_month(run, monkeypatch):
     assert C.read_json(run / "d50/acceptance_v2.json")["release_signature"] == "sig"
     # second call: cached by release signature
     assert M.d50_pilot(gpu_index=3)["pass"] and M.d50_pilot(gpu_index=3)["generated"] == acc["generated"]
+
+
+def test_freeze_reuses_completed_statistics_and_recomputes_round_trip(run, monkeypatch):
+    """Freeze with stats already on disk: the 2-h pass is skipped, the unit round trip is recomputed from the statistics, and the
+    release/reload plumbing is exercised with synthetic artefacts (no month hashing)."""
+    from offgrid_da.dataset_v2.plan_e import stats_freeze as SF
+    monkeypatch.setattr(REL, "require_ready", lambda what="": {"signature": "sig"}); monkeypatch.setattr(C, "require_not_blocked", lambda: None)
+    monkeypatch.setattr(SF, "all_published", lambda: {f"2008-{m:02d}": "published" for m in range(1, 13)} | {f"{y}-{m:02d}": "published" for y in range(2009, 2018) for m in range(1, 13)})
+    monkeypatch.setattr(SF, "nc_binding", lambda: None); monkeypatch.setattr(C, "storage_checkpoint", lambda **k: None)
+    for (y, m) in C.NC_MONTHS:                                                                                  # minimal valid month manifests (ids + frame continuity)
+        pl = M.plan(y, m); md = M.month_dir(y, m); md.mkdir(parents=True); (md / "PUBLISHED").write_text("x")
+        (md / "manifest.json").write_text(json.dumps({"status": "published", "samples": [{"sample_id": sid, "valid_utc": v, "file": "f", "sha256": "0" * 64} for sid, v in zip(pl["sample_ids"], [c["valid_utc"] for c in pl["cycles"]])], "frames": pl["frames"]}))
+    mean = np.full(82, 275.0); std = np.full(82, 20.0)
+    ss = {"train_cycles": 14612, "fit_years": list(range(2008, 2018)), "raw_train_mean": mean.tolist(), "raw_train_std": std.tolist(), "sha256": "s", "fit_years_signature": "f", "split_version": "E-v2"}
+    lw = {"cycles": 14612, "fit_years": list(range(2008, 2018)), "sha256": "l", "reconciliation": {"weights_bitwise": True, "scale_bitwise": True, "groups_equal_0p1": True, "baseline_score": 1.0}}
+    (run / "stats").mkdir(); C.atomic_json(run / "stats/state_stats.json", ss); C.atomic_json(run / "stats/loss_weights.json", lw)
+    seen = {}
+    def fake_impl(binding, n_sample=48):
+        seen["impl"] = True; return {"ok": True, "n": n_sample}
+    monkeypatch.setattr(SF, "implementation_check", fake_impl)
+    # reload in a fresh process: stub subprocess to report success (the real reload test is covered by the loader tests)
+    import subprocess as sp
+    monkeypatch.setattr(sp, "run", lambda *a, **k: type("R", (), {"returncode": 0, "stdout": '{"loaded": true, "reload_test": {"ok": true}}\n', "stderr": ""})())
+    r = SF.freeze()
+    assert r["status"] == "NC_READY" and seen.get("impl") and r["stats"]["stats_reused"] and r["stats"]["unit_round_trip_max_abs_error"] < 1e-9 and r["reload_ok"]
+    assert (run / "freeze/NC_READY.json").exists()
+    # an implementation-check failure yields NC_INCOMPLETE (never NC_READY)
+    (run / "freeze/NC_READY.json").unlink(); (run / "freeze/NC_status.json").unlink()
+    monkeypatch.setattr(SF, "implementation_check", lambda binding, n_sample=48: {"ok": False, "n": 0})
+    assert SF.freeze()["status"] == "NC_INCOMPLETE"
