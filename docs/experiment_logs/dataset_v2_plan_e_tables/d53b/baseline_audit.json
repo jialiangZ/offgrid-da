@@ -1,0 +1,589 @@
+{
+ "generated": "2026-12-23T19:22:25",
+ "git_head": "48c39869b00f4ad9e5bbe5679f6a818f19b64978",
+ "run_id": "20261221b",
+ "scope": "metadata only; artefacts stat()ed, never opened",
+ "checks": {
+  "release_ready": {
+   "pass": true,
+   "signature": "d7328640f793c7e9bb8f7dbf94e64d49f98f4b0e7beb9562ac8ab4942cd4dbfd",
+   "code_sha": "493ce4143865c6e6bcdb5593e69bbdf19b15418b5dc39f48c152bc778e552d11"
+  },
+  "nc_ready_terminal": {
+   "pass": true,
+   "status": "NC_READY",
+   "release_at_freeze": "c46743745f7461a13d476e1f10ccb84c65a13a461e3085535006bac8641a027f"
+  },
+  "no_open_no_block_no_stop": {
+   "pass": true,
+   "markers": {
+    "BLOCKED_SUPERVISOR": false,
+    "STOP": false,
+    "prep2023/OPEN": false
+   }
+  },
+  "supervisor_complete": {
+   "pass": true,
+   "last": {
+    "at": "2026-12-23T17:21:18",
+    "stage": null,
+    "status": "complete",
+    "git_head": "3ad410cac0cd8d45668a2a75491c100a4e2d46ab",
+    "run_id": "20261221b"
+   }
+  },
+  "sealed_files_sha_match": {
+   "pass": true,
+   "n": 11,
+   "mismatches": []
+  },
+  "csv_1460_rows": {
+   "pass": true,
+   "n": 1460
+  },
+  "csv_ids_match_calendar_set_exact": {
+   "pass": true,
+   "n_csv": 1460,
+   "n_cal": 1460
+  },
+  "csv_valid_utc_match_calendar": {
+   "pass": true,
+   "n_compared": 1460
+  },
+  "per_phase_365": {
+   "pass": true,
+   "per_phase": {
+    "0": 365,
+    "6": 365,
+    "12": 365,
+    "18": 365
+   }
+  },
+  "annual_manifest_published_1460": {
+   "pass": true,
+   "n": 1460
+  },
+  "monthly_manifests_published_12": {
+   "pass": true,
+   "n": 1460
+  },
+  "csv_sha_equals_annual_manifest": {
+   "pass": true,
+   "n": 1460
+  },
+  "annual_equals_monthly_sha_and_valid": {
+   "pass": true,
+   "n": 1460
+  },
+  "annual_valid_utc_equals_calendar": {
+   "pass": true,
+   "n": 1460
+  },
+  "monthly_sample_month_consistent": {
+   "pass": true,
+   "n": 1460
+  },
+  "background_files_stat_regular_nonempty": {
+   "pass": true,
+   "n": 1460,
+   "bad": [],
+   "total_bytes": 12009672059
+  },
+  "csv_background_present_true_1460": {
+   "pass": true,
+   "n": 1460
+  },
+  "summary_equals_csv_recount": {
+   "pass": true,
+   "aircraft_anchor": {
+    "d4_complete_cycles": 1095,
+    "d4_partial": 10,
+    "d4_fully_missing": 355,
+    "d4_fully_missing_apr_jun": 349,
+    "now_complete_cycles": 1095,
+    "now_partial": 10,
+    "now_fully_missing": 355,
+    "view_ok": 1095,
+    "view_partial_archive": 10,
+    "view_archive_missing": 355
+   }
+  },
+  "anchor_expected_values": {
+   "pass": true,
+   "complete": 1095,
+   "complete_without_acars": 1460,
+   "non_complete": 365,
+   "fully_missing_apr_jun": 349,
+   "non_complete_apr_jun": 354
+  },
+  "non_complete_equals_aircar_source_gap": {
+   "pass": true,
+   "n": 1460
+  },
+  "subsets_equal_csv": {
+   "pass": true,
+   "n": {
+    "main": 1460,
+    "complete": 1095,
+    "non_complete": 365,
+    "complete_without_acars": 1460
+   }
+  },
+  "by_season_equals_recount": {
+   "pass": true,
+   "rows": 4
+  },
+  "by_month_equals_recount": {
+   "pass": true,
+   "rows": 12
+  },
+  "by_phase_equals_recount": {
+   "pass": true,
+   "rows": 4
+  },
+  "by_season_phase_equals_recount": {
+   "pass": true,
+   "rows": 16
+  },
+  "metar_manifest_1460_ok": {
+   "pass": true,
+   "cycles_built": 1460,
+   "stations": {
+    "n": 5546,
+    "n_context": 4472,
+    "n_heldout": 1074,
+    "n_mixed": 0
+   }
+  },
+  "metar_counts_present_1460": {
+   "pass": true,
+   "n": 1460,
+   "sum_n_records": 175323689,
+   "sum_n_tokens_context_latest": 25154961,
+   "sum_n_heldout": 33901519
+  },
+  "metar_manifest_join_1to1_with_csv": {
+   "pass": true,
+   "n": 1460
+  },
+  "aircraft_funnel_equals_csv_status": {
+   "pass": true,
+   "cycles": 1460,
+   "status_counts": {
+    "ok": 1095,
+    "archive_missing": 355,
+    "partial_archive": 10
+   },
+   "signature": "7c9ddd2304e5d673"
+  },
+  "drifter_funnel_equals_csv_status": {
+   "pass": true,
+   "cycles": 1460,
+   "status_counts": {
+    "ok": 1460
+   },
+   "signature": "7c9ddd2304e5d673"
+  },
+  "nnja_download_complete_verified": {
+   "pass": true,
+   "plan_objects": 2562,
+   "checked": 2562
+  },
+  "nnja_decode_no_errors": {
+   "pass": true,
+   "objects": 2562,
+   "rows": 199976625
+  },
+  "era5_identity_contract_ok": {
+   "pass": true,
+   "grid_max_abs_diff_deg": {
+    "lat": 4.263256414560601e-14,
+    "lon": 5.684341886080802e-14
+   },
+   "contract_rule": "shapes / levels / variables exact; latitude / longitude equal within 1e-9°; 365 or 366 daily steps per shard",
+   "n_times": {
+    "0": 365,
+    "6": 365,
+    "12": 365,
+    "18": 365
+   }
+  },
+  "old_negative_tests_proved_seal_gate": {
+   "pass": true,
+   "classification": {
+    "role / year refusal for another purpose (RoleError)": 10,
+    "illegal kind": 12,
+    "entry refusal (no artefact kind bound)": 9,
+    "path / content failure (PathError) — NOT a permission refusal": 2,
+    "malformed ID": 1
+   },
+   "note": "the old negative tests never bound a legal kind whose file exists (era5 / views): background hit a wrong canonical directory (PathError), 'target' is not a kind — so they did not prove the seal gate"
+  }
+ },
+ "numbers": {
+  "SEALED_sha256": "bbdf609cb159cf72bcef4daf1594ce23f45b78629518fbfa917d97453e69b113",
+  "SEALED_sealed_at": "2026-12-23T18:09:47",
+  "SEALED_files": 11,
+  "SEALED_superseded_1_sha256": "bde3d1f4fbecb4e4f9fcf2261624609e66a39b764ff7da4579ee8e1bc06e09e4",
+  "superseded_1_sealed_at": "2026-12-23T17:20:49",
+  "superseded_1_files": 10,
+  "theoretical": 1460,
+  "complete": 1095,
+  "non_complete": 365,
+  "complete_without_acars": 1460,
+  "backgrounds": 1460,
+  "era5": 1460,
+  "metar_view": 1460,
+  "aircraft_view_ok": 1095,
+  "drifter_view_ok": 1460,
+  "aircraft_status": {
+   "ok": 1095,
+   "partial_archive": 10,
+   "archive_missing": 355
+  },
+  "drifter_status": {
+   "ok": 1460
+  },
+  "aircraft_d4_listing": {
+   "complete": 1095,
+   "partial": 10,
+   "fully_missing": 355
+  },
+  "drifter_d4_listing": {
+   "complete": 1460
+  },
+  "source_gap_aircar_cycles": 365,
+  "transfer_or_decode_failure": {
+   "aircar": 0,
+   "drifter": 0
+  },
+  "non_complete_apr_jun": 354,
+  "fully_missing_apr_jun": 349,
+  "empty_metar_records": 1460,
+  "empty_metar_tokens": 1460,
+  "empty_metar_heldout": 1460
+ },
+ "negative_tests_classification": [
+  {
+   "check": "nc_fit:20230101T00Z:background",
+   "result": "refused: RoleError",
+   "class": "role / year refusal for another purpose (RoleError)",
+   "legal_kind": true,
+   "purpose": "nc_fit",
+   "kind": "background",
+   "proves_seal_gate_for_existing_file": false
+  },
+  {
+   "check": "nc_fit:20230101T00Z:target",
+   "result": "refused: RoleError",
+   "class": "illegal kind",
+   "legal_kind": false,
+   "purpose": "nc_fit",
+   "kind": "target",
+   "proves_seal_gate_for_existing_file": false
+  },
+  {
+   "check": "nc_fit:20231231T18Z:background",
+   "result": "refused: RoleError",
+   "class": "role / year refusal for another purpose (RoleError)",
+   "legal_kind": true,
+   "purpose": "nc_fit",
+   "kind": "background",
+   "proves_seal_gate_for_existing_file": false
+  },
+  {
+   "check": "nc_fit:20231231T18Z:target",
+   "result": "refused: RoleError",
+   "class": "illegal kind",
+   "legal_kind": false,
+   "purpose": "nc_fit",
+   "kind": "target",
+   "proves_seal_gate_for_existing_file": false
+  },
+  {
+   "check": "nc_prep:20230101T00Z:background",
+   "result": "refused: RoleError",
+   "class": "role / year refusal for another purpose (RoleError)",
+   "legal_kind": true,
+   "purpose": "nc_prep",
+   "kind": "background",
+   "proves_seal_gate_for_existing_file": false
+  },
+  {
+   "check": "nc_prep:20230101T00Z:target",
+   "result": "refused: RoleError",
+   "class": "illegal kind",
+   "legal_kind": false,
+   "purpose": "nc_prep",
+   "kind": "target",
+   "proves_seal_gate_for_existing_file": false
+  },
+  {
+   "check": "nc_prep:20231231T18Z:background",
+   "result": "refused: RoleError",
+   "class": "role / year refusal for another purpose (RoleError)",
+   "legal_kind": true,
+   "purpose": "nc_prep",
+   "kind": "background",
+   "proves_seal_gate_for_existing_file": false
+  },
+  {
+   "check": "nc_prep:20231231T18Z:target",
+   "result": "refused: RoleError",
+   "class": "illegal kind",
+   "legal_kind": false,
+   "purpose": "nc_prep",
+   "kind": "target",
+   "proves_seal_gate_for_existing_file": false
+  },
+  {
+   "check": "loader_test:20230101T00Z:background",
+   "result": "refused: RoleError",
+   "class": "entry refusal (no artefact kind bound)",
+   "legal_kind": null,
+   "purpose": "loader_test",
+   "kind": null,
+   "proves_seal_gate_for_existing_file": false
+  },
+  {
+   "check": "loader_test:20230101T00Z:target",
+   "result": "refused: RoleError",
+   "class": "entry refusal (no artefact kind bound)",
+   "legal_kind": null,
+   "purpose": "loader_test",
+   "kind": null,
+   "proves_seal_gate_for_existing_file": false
+  },
+  {
+   "check": "loader_test:20231231T18Z:background",
+   "result": "refused: RoleError",
+   "class": "entry refusal (no artefact kind bound)",
+   "legal_kind": null,
+   "purpose": "loader_test",
+   "kind": null,
+   "proves_seal_gate_for_existing_file": false
+  },
+  {
+   "check": "loader_test:20231231T18Z:target",
+   "result": "refused: RoleError",
+   "class": "entry refusal (no artefact kind bound)",
+   "legal_kind": null,
+   "purpose": "loader_test",
+   "kind": null,
+   "proves_seal_gate_for_existing_file": false
+  },
+  {
+   "check": "replay_2019:20230101T00Z:background",
+   "result": "refused: RoleError",
+   "class": "role / year refusal for another purpose (RoleError)",
+   "legal_kind": true,
+   "purpose": "replay_2019",
+   "kind": "background",
+   "proves_seal_gate_for_existing_file": false
+  },
+  {
+   "check": "replay_2019:20230101T00Z:target",
+   "result": "refused: RoleError",
+   "class": "illegal kind",
+   "legal_kind": false,
+   "purpose": "replay_2019",
+   "kind": "target",
+   "proves_seal_gate_for_existing_file": false
+  },
+  {
+   "check": "replay_2019:20231231T18Z:background",
+   "result": "refused: RoleError",
+   "class": "role / year refusal for another purpose (RoleError)",
+   "legal_kind": true,
+   "purpose": "replay_2019",
+   "kind": "background",
+   "proves_seal_gate_for_existing_file": false
+  },
+  {
+   "check": "replay_2019:20231231T18Z:target",
+   "result": "refused: RoleError",
+   "class": "illegal kind",
+   "legal_kind": false,
+   "purpose": "replay_2019",
+   "kind": "target",
+   "proves_seal_gate_for_existing_file": false
+  },
+  {
+   "check": "calibration_2019:20230101T00Z:background",
+   "result": "refused: RoleError",
+   "class": "role / year refusal for another purpose (RoleError)",
+   "legal_kind": true,
+   "purpose": "calibration_2019",
+   "kind": "background",
+   "proves_seal_gate_for_existing_file": false
+  },
+  {
+   "check": "calibration_2019:20230101T00Z:target",
+   "result": "refused: RoleError",
+   "class": "illegal kind",
+   "legal_kind": false,
+   "purpose": "calibration_2019",
+   "kind": "target",
+   "proves_seal_gate_for_existing_file": false
+  },
+  {
+   "check": "calibration_2019:20231231T18Z:background",
+   "result": "refused: RoleError",
+   "class": "role / year refusal for another purpose (RoleError)",
+   "legal_kind": true,
+   "purpose": "calibration_2019",
+   "kind": "background",
+   "proves_seal_gate_for_existing_file": false
+  },
+  {
+   "check": "calibration_2019:20231231T18Z:target",
+   "result": "refused: RoleError",
+   "class": "illegal kind",
+   "legal_kind": false,
+   "purpose": "calibration_2019",
+   "kind": "target",
+   "proves_seal_gate_for_existing_file": false
+  },
+  {
+   "check": "metadata:20230101T00Z:background",
+   "result": "refused: RoleError",
+   "class": "role / year refusal for another purpose (RoleError)",
+   "legal_kind": true,
+   "purpose": "metadata",
+   "kind": "background",
+   "proves_seal_gate_for_existing_file": false
+  },
+  {
+   "check": "metadata:20230101T00Z:target",
+   "result": "refused: RoleError",
+   "class": "illegal kind",
+   "legal_kind": false,
+   "purpose": "metadata",
+   "kind": "target",
+   "proves_seal_gate_for_existing_file": false
+  },
+  {
+   "check": "metadata:20231231T18Z:background",
+   "result": "refused: RoleError",
+   "class": "role / year refusal for another purpose (RoleError)",
+   "legal_kind": true,
+   "purpose": "metadata",
+   "kind": "background",
+   "proves_seal_gate_for_existing_file": false
+  },
+  {
+   "check": "metadata:20231231T18Z:target",
+   "result": "refused: RoleError",
+   "class": "illegal kind",
+   "legal_kind": false,
+   "purpose": "metadata",
+   "kind": "target",
+   "proves_seal_gate_for_existing_file": false
+  },
+  {
+   "check": "prep2023:20230101T00Z:background",
+   "result": "refused: PathError",
+   "class": "path / content failure (PathError) — NOT a permission refusal",
+   "legal_kind": true,
+   "purpose": "prep2023",
+   "kind": "background",
+   "proves_seal_gate_for_existing_file": false
+  },
+  {
+   "check": "prep2023:20230101T00Z:target",
+   "result": "refused: RoleError",
+   "class": "illegal kind",
+   "legal_kind": false,
+   "purpose": "prep2023",
+   "kind": "target",
+   "proves_seal_gate_for_existing_file": false
+  },
+  {
+   "check": "prep2023:20231231T18Z:background",
+   "result": "refused: PathError",
+   "class": "path / content failure (PathError) — NOT a permission refusal",
+   "legal_kind": true,
+   "purpose": "prep2023",
+   "kind": "background",
+   "proves_seal_gate_for_existing_file": false
+  },
+  {
+   "check": "prep2023:20231231T18Z:target",
+   "result": "refused: RoleError",
+   "class": "illegal kind",
+   "legal_kind": false,
+   "purpose": "prep2023",
+   "kind": "target",
+   "proves_seal_gate_for_existing_file": false
+  },
+  {
+   "check": "nc_fit:2023071512Z(malformed):background",
+   "result": "refused: PathError: sample '2023071512Z' is not in the active calendar",
+   "class": "malformed ID",
+   "legal_kind": false,
+   "purpose": "nc_fit",
+   "kind": "background",
+   "proves_seal_gate_for_existing_file": false
+  },
+  {
+   "check": "require_open_after_seal",
+   "result": "refused: PermissionError: prep2023 is SEALED — the preparation entry is closed (defaul",
+   "class": "entry refusal (no artefact kind bound)",
+   "legal_kind": null,
+   "purpose": "require_open_after_seal",
+   "kind": null,
+   "proves_seal_gate_for_existing_file": false
+  },
+  {
+   "check": "loader:20230101T00Z",
+   "result": "refused: RoleError",
+   "class": "entry refusal (no artefact kind bound)",
+   "legal_kind": null,
+   "purpose": "loader",
+   "kind": null,
+   "proves_seal_gate_for_existing_file": false
+  },
+  {
+   "check": "loader:20231231T18Z",
+   "result": "refused: RoleError",
+   "class": "entry refusal (no artefact kind bound)",
+   "legal_kind": null,
+   "purpose": "loader",
+   "kind": null,
+   "proves_seal_gate_for_existing_file": false
+  },
+  {
+   "check": "loader:20080104T12Z",
+   "result": "resolved (nc_fit sample, background+target arrays opened)",
+   "class": "entry refusal (no artefact kind bound)",
+   "legal_kind": null,
+   "purpose": "loader",
+   "kind": null,
+   "proves_seal_gate_for_existing_file": false
+  },
+  {
+   "check": "prep2023_entry_after_seal(--i-accept-prep-only, full entry)",
+   "result": "refused: PermissionError (SEALED), exit=1",
+   "class": "entry refusal (no artefact kind bound)",
+   "legal_kind": null,
+   "purpose": "prep2023_entry_after_seal(--i-accept-prep-only, full entry)",
+   "kind": null,
+   "proves_seal_gate_for_existing_file": false
+  }
+ ],
+ "access": {
+  "reads": 1507,
+  "stat_calls": 1460,
+  "numeric_reads": 0,
+  "numeric_suffixes_guarded": [
+   ".npz",
+   ".nc",
+   ".parquet",
+   ".bufr_d.nr",
+   ".npy",
+   ".npy.zst",
+   ".zarr"
+  ]
+ },
+ "verdict": "BASELINE_CONSISTENT"
+}

@@ -1,0 +1,50 @@
+{
+ "generated": "2026-12-23T19:23:29",
+ "git_head": "48c39869b00f4ad9e5bbe5679f6a818f19b64978",
+ "scope": "synthetic fixtures only (temporary dir); the real run root was not touched",
+ "F1": {
+  "sealed_present": true,
+  "open_present": false,
+  "bind": {
+   "era5:20230101T00Z": "BOUND (no refusal) path=era5_240_2023_0h.nc",
+   "metar_view:20230101T00Z": "BOUND (no refusal) path=20230101T00.npz",
+   "background:20230101T00Z": "refused: PathError: /tmp/opencode/d53b_old_hqygkq6c/f1/run/prep2023/backgrounds/background_20230101T00.npz doe",
+   "era5:20231231T18Z": "refused: PathError: /tmp/opencode/d53b_old_hqygkq6c/f1/era5/era5_240_2023_18h.nc does not exist"
+  },
+  "open_numeric_opener_calls": {
+   "era5:20230101T00Z": 1,
+   "metar_view:20230101T00Z": 1
+  },
+  "any_existing_artefact_bound_without_refusal": true,
+  "opener_total_calls": 2
+ },
+ "F2": {
+  "summary_complete": 0,
+  "tables_present": [
+   "summary_2023.json"
+  ],
+  "certificate_written": true,
+  "seal_exists_now": true
+ },
+ "F3": {
+  "manifest_rows_with_counts": 2,
+  "csv_rows": 2,
+  "empty": {
+   "metar_records": 2,
+   "metar_tokens": 2,
+   "metar_heldout": 2
+  },
+  "counts_filled": 0
+ },
+ "F4": {
+  "pending": "ACCEPTED",
+  "reload_failed": "ACCEPTED",
+  "terminal": "ACCEPTED"
+ },
+ "defects_present": {
+  "F1": true,
+  "F2": true,
+  "F3": true,
+  "F4": true
+ }
+}
