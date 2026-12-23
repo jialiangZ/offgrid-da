@@ -364,7 +364,8 @@ def tables() -> dict:
     for c in cycles:
         v = pd.Timestamp(c["valid_utc"].replace("Z", "")); sid = c["sample_id"]; ends = [v - pd.Timedelta(hours=6), v]
         r = {"sample_id": sid, "valid_utc": c["valid_utc"], "year": YEAR, "month": v.month, "phase_utc": v.hour, "season": {12: "DJF", 1: "DJF", 2: "DJF", 3: "MAM", 4: "MAM", 5: "MAM", 6: "JJA", 7: "JJA", 8: "JJA", 9: "SON", 10: "SON", 11: "SON"}[v.month]}
-        r["background_present"] = sid in bg and (P23 / "backgrounds" / bg[sid]["file"]).exists(); r["background_sha256"] = bg.get(sid, {}).get("sha256")
+        bgp = M.month_dir(YEAR, v.month, "primary_test") / "backgrounds" / bg[sid]["file"] if sid in bg else None     # published pieces live under prep2023/months/<month>/backgrounds (R3-verified at publish; sha in the manifest)
+        r["background_present"] = bgp is not None and bgp.exists() and bgp.stat().st_size > 0; r["background_sha256"] = bg.get(sid, {}).get("sha256")
         r["era5_present"] = v in ti.get(v.hour, set())
         mv = V1ROOT / "cycles/metar/2023" / f"{C.stamp_of(v)}.npz"; f = _funnel(mv); md = metar_detail.get(v.isoformat(), {})
         r["metar_view_present"] = mv.exists(); r["metar_status"] = md.get("status") or ("present" if mv.exists() else "missing"); r["metar_records"] = md.get("records"); r["metar_tokens"] = md.get("tokens"); r["metar_heldout"] = md.get("heldout")

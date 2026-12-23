@@ -612,9 +612,11 @@ def test_prep2023_tables_classify_listing_download_and_view_status(run, monkeypa
     cycles = [{"sample_id": "20230101T00Z", "valid_utc": "2023-01-01T00:00:00Z", "year": 2023}, {"sample_id": "20230101T06Z", "valid_utc": "2023-01-01T06:00:00Z", "year": 2023},
               {"sample_id": "20230401T00Z", "valid_utc": "2023-04-01T00:00:00Z", "year": 2023}, {"sample_id": "20230401T06Z", "valid_utc": "2023-04-01T06:00:00Z", "year": 2023}]
     monkeypatch.setattr(C, "active_calendar", lambda cal=None: {"cycles": cycles, "signature": "cal"})
-    (P.P23 / "backgrounds").mkdir(); samples = []
-    for c in cycles:
-        f = f"background_{C.stamp_of(pd.Timestamp(c['valid_utc'].replace('Z', '')))}.npz"; (P.P23 / "backgrounds" / f).write_bytes(b"b"); samples.append({"sample_id": c["sample_id"], "file": f, "sha256": "s" * 64})
+    samples = []
+    for c in cycles:                                                                                 # published pieces live under prep2023/months/<month>/backgrounds (as backgrounds() publishes them)
+        f = f"background_{C.stamp_of(pd.Timestamp(c['valid_utc'].replace('Z', '')))}.npz"; d = P.M.month_dir(2023, pd.Timestamp(c["valid_utc"]).month, "primary_test") / "backgrounds"; d.mkdir(parents=True, exist_ok=True)
+        (d / f).write_bytes(b"b"); samples.append({"sample_id": c["sample_id"], "file": f, "sha256": "s" * 64})
+    samples[-1]["file"] = "background_missing.npz"                                                  # the last cycle: published manifest points at a missing piece → not present
     C.atomic_json(P.P23 / "backgrounds_manifest.json", {"samples": samples})
     ts = {c["sample_id"]: pd.Timestamp(c["valid_utc"].replace("Z", "")) for c in cycles}
     monkeypatch.setattr(P.E5, "time_index", lambda year: {0: {ts["20230101T00Z"], ts["20230401T00Z"]}, 6: {ts["20230101T06Z"], ts["20230401T06Z"]}})
@@ -650,7 +652,8 @@ def test_prep2023_tables_classify_listing_download_and_view_status(run, monkeypa
     r = df.loc["20230101T06Z"]; assert r["aircraft_download"] == "partial" and r["aircraft_view_status"] == "partial_archive" and not r["complete"]
     assert r["transfer_or_decode_failure_aircar"] and not r["source_gap_aircar"]                   # the double column: a transfer failure is never counted as a source gap
     r0 = df.loc["20230101T00Z"]; assert r0["metar_records"] == 3 and r0["metar_tokens"] == 2 and r0["metar_heldout"] == 1 and r0["metar_status"] == "ok"   # tz-aware view rows matched to naive cycles
-    assert s["theoretical"] == 4 and s["complete"] == 1 and s["non_complete"] == 3 and s["backgrounds"] == 4 and s["era5"] == 4 and s["metar_view"] == 3
+    assert s["theoretical"] == 4 and s["complete"] == 1 and s["non_complete"] == 3 and s["backgrounds"] == 3 and s["era5"] == 4 and s["metar_view"] == 3
+    assert not df.loc["20230401T06Z", "background_present"] and df.loc["20230401T06Z", "background_sha256"] == "s" * 64 and "background=missing" in df.loc["20230401T06Z", "missing_reasons"]
     assert s["aircraft_view_ok"] == 1 and s["drifter_view_ok"] == 3 and s["source_gap_aircar_cycles"] == 2 and {k: v for k, v in s["transfer_or_decode_failure_cycles"].items() if k != "note"} == {"aircar": 1, "drifter": 1}
     assert s["anchor_2023_aircar"]["d4_fully_missing"] == 2 and s["anchor_2023_aircar"]["matches_plan_anchor"] is False
     assert s["scoring_sealed"] and s["no_error_metrics_computed"] and (P.P23 / "tables/subsets.json").exists() and (P.P23 / "tables/by_month.csv").exists()

@@ -1,7 +1,7 @@
 {
- "generated": "2026-12-23T05:59:36",
- "cmd": "python -m pytest tests -q -m 'not slow and not requires_gcs' -p no:cacheprovider (CUDA_VISIBLE_DEVICES=2 OFFGRID_DA_PLAN_E_RUN_ID=20261221b, tmux plan_e_regr22; era5_identity grid contract with 1e-9 tolerance (lat/lon differ by 5.7e-14 from the 2022 WB2 shards) + recorded max differences; prep2023 entry: single-instance OPEN marker with stale-marker removal, SIGTERM/SIGHUP close the entry)",
- "git_head": "a0ffc73c88191164f8f71233372f0028e4db3c0d",
+ "generated": "2026-12-23T17:35:30",
+ "cmd": "python -m pytest tests -q -m 'not slow and not requires_gcs' -p no:cacheprovider (CUDA_VISIBLE_DEVICES=2 OFFGRID_DA_PLAN_E_RUN_ID=20261221b, tmux plan_e_regr23; tables(): 2023 background pieces resolved under prep2023/months/<month>/backgrounds (the first sealed table had background_present false for all 1,460 cycles → complete 0))",
+ "git_head": "3ad410cac0cd8d45668a2a75491c100a4e2d46ab",
  "tests": 421,
  "passed": true,
  "n_passed": 420,
