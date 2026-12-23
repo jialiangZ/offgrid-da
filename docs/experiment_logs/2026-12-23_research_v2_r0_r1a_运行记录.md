@@ -9,7 +9,7 @@
 | 数据 | NC train 2008–2017 **14,612**（每相位 3,653；D5 运行 `20261221b` 终态 NC_READY）；2021 validation **1,460**（每相位 365）；R0.2 固定 8 个 2020 周期；2022/2023 仅元数据（2023 SEALED） |
 | 设备 / 并行 | 仅物理 GPU 2 或 3，单卡串行，`CUDA_VISIBLE_DEVICES` 钉索引或 UUID、进程内 `cuda:0`；GPU 0/1 禁用；≤4 CPU worker；MemoryHigh ≤48 GiB；HDD 峰值 ≤20 GiB；预算 36 GPU·h（R0 ≤2 / R1a ≤34） |
 | 状态机 | `PREREGISTERED → R0_PASS/READY_FOR_R1A → R1a.0_PASS → A0_s42 → [optional_A1_s42] → A*_s43 → R1A_CANDIDATE_PASS | MANUAL_REVIEW | INCONCLUSIVE | BLOCKED` |
-| 当前状态 | **R0_PASS / READY_FOR_R1A（2026-12-24 01:40）**；见 §9 进度表 |
+| 当前状态 | **R1a.0_PASS → A0 s42 训练中（2026-12-24 03:27 起）**；见 §9 进度表 |
 
 ## 0. 阅读指引
 
@@ -78,9 +78,24 @@
 **裁决：R0_PASS / READY_FOR_R1A**（状态已置；不修改旧 READY_FOR_D5，非 READY_FOR_D6）。
 
 
-## 5. R1a.0 ｜ 试运行、资源门与旧 A 参照
+## 5. R1a.0 ｜ 试运行、资源门与旧 A 参照（2026-12-24 01:45 → 03:27 CST）
 
-（待填）
+**实现**（提交 `8871f99` → `e021582`，在任何训练之前）：`src/offgrid_da/research_v2/train.py`、`evaluate.py`，脚本 `research_v2_r1a_{smoke,train,decide}.py`、`research_v2_r1a0_rollup.py`。固定结构 `ArchesStyleNC`（d=96/192、heads 4/8、enc/coarse/dec 各 3 对、MLP ratio 4、2×2 patch、窗 fine 6×8 / coarse 6×10、14 个层 token、周期经度 / 非周期纬度），**参数 4,209,880 = Phase 1A arm A 冻结值**；残差 + 零初始化头（`xc = xb + C((xb−μ)/σ, g)`，`xc_phys = xc_norm·σ + μ`，forward 内不重复加残差/归一化）。配方：Batch 1、FP32、TF32 off、AdamW lr 3e-4 / wd 0.01 / betas (0.9, 0.999) / eps 1e-8 / amsgrad False、grad clip L2 1；预算按步：最多 5×14,612 = **73,060 updates**，每 7,306 步做完整 1,460 验证（最多 11 次含 step 0），线性 warmup 500 步后余弦至 floor 0.05×lr（按固定 73,060 定义，不因早停重排）；每轮 `randperm(seed+epoch)` 顺序并记录摘要；**EMA**（shadow=初始参数，每次成功 step 后 FP32 `0.999·shadow+0.001·live`，验证用 EMA 副本，RAW 仅诊断，只有 EMA 参与选择）；早停监控 EMA 主 score（strict 改善、min_delta 0、同分取更早），连续 3 个完整验证点无改善即停并恢复 EMA best；统一十年 MSE 损失（10 组各 0.1、cos-lat 分母，AdamW 不拟合权重）；训练侧诊断固定 192 周期（月×相位×4，跨十年均衡 19–20/年，哈希抽样，不用于选模）；每个验证点复核月清单 / 统计文件 / 研究代码签名。DropPath（仅 A1）：9 个 ArchesPair 的每个残差分支（36 个）前向钩子，速率按 fine encoder→coarse→fine decoder 线性 0→0.10，每 (pair, branch, 真实样本) 一个 Bernoulli 掩码 [B,1,1,1,1]，水平块把 14 个层 token 折叠为伪 batch 时**重复**同一掩码而非独立抽样，inverted survival 缩放，train-only，独立 CPU 生成器。HDD 读限速：每 worker 12.5 MiB/s（合计 50）。
+
+**确定性**：GPU 默认核下两次全新相同运行相差约 7e-9（cuDNN/归约非确定），逐位精确恢复不可达；启用确定性模式（`use_deterministic_algorithms`、cuDNN deterministic、math SDPA、`CUBLAS_WORKSPACE_CONFIG=:4096:8`）后**两次全新运行逐位相同**，与默认核的数值差 7e-9（同一科学），步时不变（0.106 s）。所有正式 / 冒烟运行固定采用确定性模式并写入配置与签名。
+
+**冒烟**（`r1a/smoke_smoke/smoke.json`，种子 4242 弃用，8 个预注册周期 20080115T00/06/12/18Z、20170715T00/06/12/18Z）：零头恒等精确；EMA 初始 = live；首步损失 1.1711、梯度范数 3.16、首步上游梯度精确为零（零头）、头非零；第二步反向后静态嵌入路径梯度非零；EMA float32 公式成立；32 预热 + 128 计时步：损失有限、每步梯度非零、warmup 均值 0.9783 → 计时 0.9655 → 末 32 步 0.9575（下降）；步时 p50 0.1036 s、p99 0.1040 s，EMA 更新 2.4 ms，峰值 11.0 GB；DropPath 32/36 分支速率 >0（首对 0、末对 0.10），强制丢弃一个分支使训练态输出变化 0.050，eval 态与禁用时逐位相同，生成器状态恢复复现掩码。
+
+**精确恢复**（`r1a/smoke_resume/resume.json`）：连续 50 步 vs 40 步保存 → **新进程**恢复 10 步：模型、EMA、优化器矩**逐位相同**。
+
+**资源基准**（`r1a/smoke_bench/resource_bench.json`，GPU 3，4 worker，HDD 限速 50 MiB/s）：direct loader 每 worker 1.36 s/对（12.5 MiB/s）；完整 1,460 验证（EMA + RAW + 分层）**499 s**；训练步 **0.339 s**（数据等待 0.233 + 计算 0.106）；峰值 10.9 GB；最坏情形每次正式训练 **8.49 h**（73,060 步 + 11 次验证 + fit-192），三次 25.5 h，旧 A 参照 1.16 h，**R1a 合计 26.6 h ≤ 34** → 资源门通过（非 BLOCKED_RESOURCE，不删年份、不减验证集、不用未签名缓存）。
+
+**旧 A 匹配参照**（`r1a/smoke_oldref/old_a_reference.json`）：旧 A s42/s43 best.pt（sha `304862e8…` / `dbb27231…`，与登记一致）只读前向，输入按旧 2018–2020 规范，输出逆变换到物理量后以十年尺度计分（2021 全 1,460 周期、相同顺序、相同分母）：**J₄₂ = 0.916394、J₄₃ = 0.916747，BG B = 1.004816**（旧 A 在新合同下相对 BG 改善 8.79 % / 8.76 %）；历史锚点（旧合同、旧权重）复现 **0.79962314 / 0.79992340**，与历史记录相对差 −1.3e-10 % → 参照链可信。old A 是 2018–2020 训练的实用历史锚，不是同分区因果对照；2021 早已用于 Phase 1A 选模。
+
+**事故**：R1a.0 期间五次脚本级崩溃/修正（fit-192 空分层取模、g 张量维度、EMA 阴影设备、CUDA RNG 恢复、评估记录误将归一化域 SSE 再除以 σ² → 改为物理量 SSE；试运行子集的 epoch/offset 误用固定 14,612 → 恢复分歧根因），均发生在正式训练之前，逐条记录于 `logs/r1a0_smoke*.log`；GPU 累计 R1a.0 0.757 h（含重跑）。
+
+**裁决：R1a.0_PASS**（状态已置；A0 s42 于 03:27 CST 启动）。
+
 
 ## 6. R1a.1–R1a.2 ｜ 正式训练矩阵
 
@@ -94,7 +109,7 @@
 
 | 项 | 值 |
 |---|---|
-| GPU·h（R0 / R1a / 合计） | 0.338 / 0 / 0.338（截至 R0.3；预算 R0 ≤ 2、总计 ≤ 36） |
+| GPU·h（R0 / R1a / 合计） | 0.338 / 0.757 / 1.095（截至 R1a.0；预算 R0 ≤ 2、R1a ≤ 34、总计 ≤ 36；正式训练最坏预计再 +25.5） |
 | HDD 新增 | 研究根 1.9 GiB（峰值曾达 15 GiB，剪除后；上限 20） |
 | NVMe 新增 | 0 |
 | 2022 / 2023 数值读取 | 0 / 0（SEALED、superseded、后继证书、CURRENT 字节与 sha 未动） |
@@ -109,3 +124,5 @@
 | R0.1 门禁与对账 | ✅ 通过（矩阵 184/184、opener 0；测试 19/19；96/96 逐位相等；35 分片签名） | 2026-12-24 00:47 | `r0/access_scope.json`、`pytest_r01_summary.json`、`reconciliation_96*.json/csv`；小表 `r0/` |
 | R0.2 写回冒烟 | ✅ 8/8 PASS（身份 0 超限；零路径 0 超限；不变量；响应 73–205×） | 2026-12-24 01:15 | `r0/writeback/`；小表 `r0/writeback/` |
 | R0.3 预检 + 回归 | ✅ R0_PASS / READY_FOR_R1A（预检全过；回归 456/0/1；封存与统计 sha 不变） | 2026-12-24 01:40 | `r0/preflight.json`、`logs/pytest_r0_summary.json`、`r0/r0_rollup.json` |
+| R1a.0 冒烟 / 恢复 / 基准 / 旧 A 参照 | ✅ R1a.0_PASS（精确恢复逐位；最坏 26.6 h ≤ 34；旧 A J₄₂ 0.916394 / J₄₃ 0.916747 / B 1.004816，锚点复现 1.3e-10 %） | 2026-12-24 03:27 | `r1a/r1a0_summary.json`、`smoke_*/*.json`；小表 `r1a0/` |
+| A0 s42 正式训练 | ⏳ 已启动（tmux `r2_a0_s42`，GPU 3，HEAD `e021582`） | 2026-12-24 03:27 起 | `r1a/A0_s42/`、`logs/a0_s42.log` |
