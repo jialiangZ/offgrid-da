@@ -716,3 +716,13 @@
 - **D5.3**（12-23 18:10 封存）：2023 背景 1,460 对（每相位 365；2023-01-01T00 复用 2022 尾状态）、ERA5 身份（与 2022 分片网格在 1e-9° 内一致）、METAR 8,762 小时分区 → 1,460 周期视图（0 缺分区；5,546 站）、NNJA 2,562 对象下载校验（29.6 GB）→ 199.98 M 行解码（0 错）→ aircraft 1,095 ok / 10 partial_archive / 355 archive_missing、drifter 1,460 ok；周期状态表 complete 1,095 / complete_without_acars 1,460 / non_complete 365（ACARS S3 源缺档，与 D4 清单锚点精确一致；传输/解码故障 0）；封存后负测试 32/32 拒绝。期间修复 9 处接线缺陷（含首次封存状态表背景件路径错误 → 作废重生成），READY 共 19 次签发（最终 `d7328640…`）。合计传输 3.19 TiB、GPU 14.65 h、HDD 峰 0.28 TiB。D6 未启动。
 
 **产物**：`outputs/dataset_v2_plan_e/20261221b/`（HDD）；`docs/experiment_logs/2026-12-21_dataset_v2_cplus_方案E复核与构建报告.md`；`docs/DATASET_V2.md`（E-v2 状态与命令）；小表 `docs/experiment_logs/dataset_v2_plan_e_tables/`；代码与测试如上。
+
+## 阶段 17：Dataset V2 方案 E-v2——D5.3b 封存收尾与独立验收（dataset_v2_cplus，2026-12-23，metadata-only closeout）
+
+**动机**：研究端基于 GitHub 代码 / 机器表审计 D5.3 后判定"数据制备 PASS、封存门禁仍需补验"：F1 `Binding` 对 prep2023 用途未检查 SEALED / OPEN 且 2023 背景 canonical 指向旧目录（旧负测试只有路径失败、0 项封存门拒绝）；F2 `seal2023` 只查摘要存在即出证书；F3 状态表 METAR 三列因字段名不匹配全空；F4 公开 NC 加载器接受暂定 NC_READY。计划 `docs/DATASET_V2_PLAN_E_D53B_CLOSEOUT.md` @ `eea9005` 授权 D5.3b-A～D（修复、合成测试、既有元数据复核、纠正封存证书、交付报告），全程 2023 数值封存、禁止 D6。
+
+**做法**：预注册先行（`48c3986`）→ A 只读基准审计（1,507 次元数据读 / 1,460 stat / 0 数值打开；1,460 行 = 日历 = 年度 / 月度清单；锚点一致；旧负测试分类）与合成复现 F1–F4 于基准代码 → B 修复：`binding.prep_permit` 唯一制备许可 + 权限拒绝先于任何日历 / 路径 / IO 并在每次访问复检；2023 背景按月目录 + 清单交叉核验；`materials_integrity` 31 项谓词；`seal()` 受验证事务永不覆写；metadata-only `closeout2023`（dry-run / apply，原件字节级副本，版本化后继证书 + 原子 CURRENT，幂等，不一致拒绝）；F3 由 V1 清单 1:1 回填；F4 终态-only 加载器 → D：专项 17 项、回归 438 = 437/0/1、READY 第 20 次重签（120 月复核，数值证据 SHA 未变）、真实根门禁矩阵 95/95（opener 0）、后继证书发布。
+
+**结论**：**D5.3b_CLOSEOUT_PASS**（工程验收）。F1：SEALED / 无有效 OPEN / 过期 / 死持有者 / 外根 / 封存+OPEN 7 状态 × 9 合法 kind × 3 周期全部权限拒绝，opener 0；真实根 74 SealedError / 17 RoleError / 3 NC 正例。F2：11 类完整性硬失败与 6 类事务拒绝均不出证书；原封存 `bbdf609c…`（18:09:47）保留为守卫，后继证书 `c6e501d6…`（20:25:04）绑定计划 / 代码 / 放行 / NC_READY 继承 / 候选与原表 / 清单元数据 / 证据 SHA。F3：三列 1,460/1,460 回填（records 175,323,689 / tokens 25,154,961 / heldout 33,901,519），其余 33 列不变。F4：pending / reload_ok=false / 缺标记 / 无放行绑定 / 签名不符 / 年份越界全拒绝。资源：GPU 0.16 h、HDD 2.1 MiB、下载 0、NVMe 0。事故：模块级路径常量使一个合成测试向真实根写入孤立 CURRENT 指针（已移除、记账、根因修复）。**D6 未启动；2023 继续封存；本裁决不授予评分 / 读取权限。**
+
+**产物**：`docs/experiment_logs/2026-12-23_dataset_v2_cplus_D53b_封存收尾报告.md`；小表 `docs/experiment_logs/dataset_v2_plan_e_tables/d53b/`；HDD `outputs/dataset_v2_plan_e/20261221b/closeout_d53b/20261221b/`（候选表、原件副本、访问日志）与 `prep2023/closeout/CURRENT.json`；代码 `src/offgrid_da/dataset_v2/plan_e/{binding,prep2023,prep2023_cli,loader,stats_freeze,supervisor}.py`、脚本 `scripts/dataset_v2_plan_e_d53b_*.py`、测试 `tests/test_dataset_v2_plan_e_d53b.py`。

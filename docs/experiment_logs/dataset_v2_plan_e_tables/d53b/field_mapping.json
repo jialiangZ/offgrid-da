@@ -1,0 +1,26 @@
+{
+ "mapping": {
+  "metar_records": "manifest n_records (records in the (t-6h,t] window after QC / receipt cutoff)",
+  "metar_tokens": "manifest n_tokens_context_latest (context stations, latest per station-variable hourly bin; NOT the H6 full-series token count)",
+  "metar_heldout": "manifest n_heldout (heldout RECORDS, not heldout stations)"
+ },
+ "changed_cells": {
+  "metar_records": 1460,
+  "metar_tokens": 1460,
+  "metar_heldout": 1460
+ },
+ "rows_with_counts": 1460,
+ "join": {
+  "csv_rows": 1460,
+  "manifest_rows": 1460,
+  "manifest_duplicates": [],
+  "csv_duplicate_valid": [],
+  "csv_unknown_to_manifest": [],
+  "manifest_unknown_to_csv": []
+ },
+ "sums": {
+  "metar_records": 175323689,
+  "metar_tokens": 25154961,
+  "metar_heldout": 33901519
+ }
+}

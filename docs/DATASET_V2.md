@@ -13,7 +13,8 @@
 | D4.2b E-v2 | **VALIDATED**：2019 年 96 比较锁定阈值（`T = 2 × linear quantile(0.999)`，零→严格零）；2020 年 32 新周期首检主判据零超限、1 项 abs_max 报警、无漂移；合成故障 17/17；离线回归 410 过 |
 | 放行 | **READY_FOR_D5**（最终签名 `d7328640…`，第 19 次签发，流水线代码 sha `493ce414…`；绑定计划/代码/输入/阈值/设备/证据 sha；每次重签 120 月逐件复核，数值证据文件 sha 自首签未变）；`ratify-thresholds` 已撤回 |
 | D5.0–D5.3 | **全部完成**：D5.0 PASS；D5.1 120 月 / 14,612 对；D5.2 **NC_READY**（12-22 22:05）；D5.3 2023 制备完成并**封存**（`prep2023/SEALED.json`，12-23 18:10）；见报告 §5；运行根 `outputs/dataset_v2_plan_e/20261221b/` |
-| 2023 材料（只读、评分封存） | 背景 1,460 对 `prep2023/months/<月>/backgrounds/`（年度清单 `backgrounds_manifest.json`）；ERA5 身份 `era5_identity.json`；METAR 视图 `prep2023/v1root/cycles/metar/2023/*.npz`（1,460）；NNJA 视图 `prep2023/v1root/cycles/{aircraft,drifter}/2023/*.npz`（aircraft 1,095 ok / 10 partial_archive / 355 archive_missing，drifter 1,460 ok）；周期状态表 `prep2023/tables/`（complete 1,095 / complete_without_acars 1,460 / non_complete 365）；封存后 `prep2023` 入口与所有通用入口拒绝 2023 |
+| D5.3b 封存收尾 | **CLOSEOUT_PASS（12-23 20:25）**：F1–F4 修复（2023 入口权限拒绝先于路径 / IO；`seal2023` 受验证事务且永不覆写；METAR 三列回填；公开 NC 加载器仅终态）；READY 第 20 次签发 `1b6ffde3…`；后继证书 `c6e501d6…`（`prep2023/closeout/CURRENT.json`），原 `SEALED.json` 保留为守卫；见 [D5.3b 报告](experiment_logs/2026-12-23_dataset_v2_cplus_D53b_封存收尾报告.md)；非 READY_FOR_D6 |
+| 2023 材料（只读、评分封存） | 背景 1,460 对 `prep2023/months/<月>/backgrounds/`（年度清单 `backgrounds_manifest.json`）；ERA5 身份 `era5_identity.json`；METAR 视图 `prep2023/v1root/cycles/metar/2023/*.npz`（1,460）；NNJA 视图 `prep2023/v1root/cycles/{aircraft,drifter}/2023/*.npz`（aircraft 1,095 ok / 10 partial_archive / 355 archive_missing，drifter 1,460 ok）；周期状态表 `prep2023/tables/`（complete 1,095 / complete_without_acars 1,460 / non_complete 365；**METAR 三列的正确值在 D5.3b 候选表 `closeout_d53b/20261221b/candidate/tables/cycles_2023_status.csv`**，原表三列为空，已由后继证书记录）；封存后 `prep2023` 入口与所有通用入口拒绝 2023（`SealedError` / `AuthorizationError` 先于任何路径 / IO） |
 
 ## 2. 分区与访问
 
@@ -43,7 +44,8 @@ systemd-run --user --unit=plan_e_supervisor --property=Restart=on-failure --prop
 .venv/bin/python scripts/dataset_v2_plan_e.py status                                             # 放行状态、阶段、预算、账本
 .venv/bin/python scripts/dataset_v2_plan_e.py export-tables
 .venv/bin/python scripts/dataset_v2_plan_e.py prep2023 --i-accept-prep-only --gpu 3   # D5.3 制备（需 NC_READY + 临时 OPEN；封存后拒绝）
-.venv/bin/python scripts/dataset_v2_plan_e.py seal2023 && .venv/bin/python scripts/dataset_v2_plan_e.py status2023  # 关闭入口 / 查看产物
+.venv/bin/python scripts/dataset_v2_plan_e.py seal2023 && .venv/bin/python scripts/dataset_v2_plan_e.py status2023  # 关闭入口（受验证事务，仅未封存时）/ 查看产物
+.venv/bin/python scripts/dataset_v2_plan_e.py closeout2023 --plan-commit <sha> --regression <json> --negative-tests <json> --audit <json> [--apply]   # D5.3b metadata-only 后继证书（dry-run 默认；原封存保留）
 # 暂停：touch outputs/dataset_v2_plan_e/20261221b/STOP（安全边界暂停，移除后恢复）；阻断：BLOCKED_* 需人工清除；旧 E-v1 看门狗与 ratify-thresholds 已废弃
 ```
 

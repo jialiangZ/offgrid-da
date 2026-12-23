@@ -1,0 +1,35 @@
+{
+ "generated": "2026-12-23T20:23:41",
+ "release_signature": "1b6ffde3be94e34fbcb1db8dd51e069d987c1c740e7acf52738dd1c27068d026",
+ "run_code_sha256": "772b4ae07e0051b1fe284be5c78fffb13cc048b355f56adb0db3bc9945de39b3",
+ "superseded_signature": "d7328640f793c7e9bb8f7dbf94e64d49f98f4b0e7beb9562ac8ab4942cd4dbfd",
+ "reverified_published_months": 120,
+ "ready_issues_total": 20,
+ "numeric_evidence_unchanged": {
+  "thresholds": true,
+  "validation": true,
+  "recompute": true,
+  "fault_injection": true,
+  "NC_status_file": true,
+  "SEALED_file": true,
+  "SEALED_superseded_1": true,
+  "stats_file_state_stats": true,
+  "stats_file_loss_weights": true
+ },
+ "nc_ready": {
+  "status_file_sha256": "55096d8b4e2caef4edbe3beefb6c26756abee21bd6c90478bfa82f9f9f129fe0",
+  "release_signature_at_freeze": "c46743745f7461a13d476e1f10ccb84c65a13a461e3085535006bac8641a027f",
+  "terminal": true,
+  "stats_files": {
+   "state_stats": {
+    "path": "/home/user/hdd/jialiang/offgrid-da/data/dataset_v2_plan_e/20261221b/stats/state_stats.json",
+    "sha256": "f5c5902a4397dd10327a01a9ad98ce5dc460d662d2aca99b1b7bcfcdecafad9f"
+   },
+   "loss_weights": {
+    "path": "/home/user/hdd/jialiang/offgrid-da/data/dataset_v2_plan_e/20261221b/stats/loss_weights.json",
+    "sha256": "78468c70dad0c07cc0b17c4d21b5a3836a85b15f978ea89e25957bc883d55aaa"
+   }
+  }
+ },
+ "rule": "NC_READY was frozen under release c4674374…; the statistics / loader code and the statistics files are unchanged since (per-file sha verified); the current release succeeds that signature for metadata only"
+}

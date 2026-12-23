@@ -1,0 +1,29 @@
+{
+ "generated": "2026-12-23T20:23:53",
+ "git_head": "84005c2840d5d3e7053c58afa6c2fa23b4617779",
+ "run_id": "20261221b",
+ "release_signature": "1b6ffde3be94e34fbcb1db8dd51e069d987c1c740e7acf52738dd1c27068d026",
+ "sealed_sha256": "bbdf609cb159cf72bcef4daf1594ce23f45b78629518fbfa917d97453e69b113",
+ "authorisation_state": "SEALED (original SEALED.json); no OPEN",
+ "permit": {
+  "sealed": true,
+  "open": false,
+  "ok": false,
+  "reason": "SEALED",
+  "holder_pid": null,
+  "written": null,
+  "root": "/home/user/hdd/jialiang/offgrid-da/data/dataset_v2_plan_e/20261221b"
+ },
+ "nc_terminal": true,
+ "checks": 95,
+ "passed": 95,
+ "failed": 0,
+ "opener_calls_total": 0,
+ "by_actual": {
+  "SealedError": 74,
+  "RoleError": 17,
+  "ALLOWED": 3,
+  "terminal=True": 1
+ },
+ "rule": "real root, entry pre-checks only: openers / np.load / xr.open_dataset / Path.read_bytes replaced by guards that fail the run if reached; no OPEN created, SEALED untouched"
+}

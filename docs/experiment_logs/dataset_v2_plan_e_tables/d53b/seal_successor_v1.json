@@ -1,0 +1,243 @@
+{
+ "version": 1,
+ "kind": "metadata-only corrective closeout (D5.3b)",
+ "git_head": "8fd9fc82839d080de3a96e505e872166dd692e7e",
+ "pipeline_code_sha256": "772b4ae07e0051b1fe284be5c78fffb13cc048b355f56adb0db3bc9945de39b3",
+ "run_id": "20261221b",
+ "run_root": "/home/user/hdd/jialiang/offgrid-da/data/dataset_v2_plan_e/20261221b",
+ "plan": {
+  "path": "docs/DATASET_V2_PLAN_E_D53B_CLOSEOUT.md",
+  "commit": "eea9005aff639825cdba5f1404e9fff7b38bb335",
+  "document_sha256": "b5406564844f7b26366a76bd431d1d381e4f89f361ac7426d7787c0dfd51ae0d"
+ },
+ "predecessor": {
+  "sealed_at": "2026-12-23T18:09:47",
+  "SEALED_sha256": "bbdf609cb159cf72bcef4daf1594ce23f45b78629518fbfa917d97453e69b113",
+  "git_head_at_seal": "5bc36e4028c1ab8070b9a858566a8dbe3036453b",
+  "superseded_first_seal_sha256": "bde3d1f4fbecb4e4f9fcf2261624609e66a39b764ff7da4579ee8e1bc06e09e4"
+ },
+ "release": {
+  "signature": "1b6ffde3be94e34fbcb1db8dd51e069d987c1c740e7acf52738dd1c27068d026",
+  "run_code_sha256": "772b4ae07e0051b1fe284be5c78fffb13cc048b355f56adb0db3bc9945de39b3"
+ },
+ "nc_ready": {
+  "status_file_sha256": "55096d8b4e2caef4edbe3beefb6c26756abee21bd6c90478bfa82f9f9f129fe0",
+  "release_signature_at_freeze": "c46743745f7461a13d476e1f10ccb84c65a13a461e3085535006bac8641a027f",
+  "n_samples": 14612,
+  "stats_files": {
+   "state_stats": {
+    "path": "/home/user/hdd/jialiang/offgrid-da/data/dataset_v2_plan_e/20261221b/stats/state_stats.json",
+    "sha256": "f5c5902a4397dd10327a01a9ad98ce5dc460d662d2aca99b1b7bcfcdecafad9f"
+   },
+   "loss_weights": {
+    "path": "/home/user/hdd/jialiang/offgrid-da/data/dataset_v2_plan_e/20261221b/stats/loss_weights.json",
+    "sha256": "78468c70dad0c07cc0b17c4d21b5a3836a85b15f978ea89e25957bc883d55aaa"
+   }
+  },
+  "succession": "NC_READY was frozen under release c46743745f7461a1; the statistics / loader code and the statistics files are unchanged since (release chain in release.json); this certificate succeeds that signature for metadata only"
+ },
+ "calendar_signature": "45eba7152e0c7ddb01c1e98778ebf1f464f6f2e74cb930d8e0909c09022bff72",
+ "original_tables": {
+  "SEALED.json": {
+   "sha256": "bbdf609cb159cf72bcef4daf1594ce23f45b78629518fbfa917d97453e69b113",
+   "copy_sha256": "bbdf609cb159cf72bcef4daf1594ce23f45b78629518fbfa917d97453e69b113",
+   "bytes": 1517
+  },
+  "SEALED_superseded_1_20261223T172049.json": {
+   "sha256": "bde3d1f4fbecb4e4f9fcf2261624609e66a39b764ff7da4579ee8e1bc06e09e4",
+   "copy_sha256": "bde3d1f4fbecb4e4f9fcf2261624609e66a39b764ff7da4579ee8e1bc06e09e4",
+   "bytes": 1403
+  },
+  "tables/by_month.csv": {
+   "sha256": "dbfeddd2bd216363233961e6de474f0e33eff7e059c06a3fef4ba22c827bc21b",
+   "copy_sha256": "dbfeddd2bd216363233961e6de474f0e33eff7e059c06a3fef4ba22c827bc21b",
+   "bytes": 560
+  },
+  "tables/by_phase.csv": {
+   "sha256": "2ceccf39eeca00641359284957f04277fd239f20970b535ec31e3bbbf20fb0b8",
+   "copy_sha256": "2ceccf39eeca00641359284957f04277fd239f20970b535ec31e3bbbf20fb0b8",
+   "bytes": 285
+  },
+  "tables/by_season.csv": {
+   "sha256": "9335a8300773f4ee2e9ea552d0bb6448256b23fcc5fca1664e7f385438c9c66a",
+   "copy_sha256": "9335a8300773f4ee2e9ea552d0bb6448256b23fcc5fca1664e7f385438c9c66a",
+   "bytes": 288
+  },
+  "tables/by_season_phase.csv": {
+   "sha256": "1b1f5a68e64f89d52c81adfbb3d4dae602509787f5dfb00c0f51aa1284ff754f",
+   "copy_sha256": "1b1f5a68e64f89d52c81adfbb3d4dae602509787f5dfb00c0f51aa1284ff754f",
+   "bytes": 670
+  },
+  "tables/cycles_2023_status.csv": {
+   "sha256": "febbf5e2fb881cbea684ea3422fad37ae81646056149f1434053dcccf7aa45c1",
+   "copy_sha256": "febbf5e2fb881cbea684ea3422fad37ae81646056149f1434053dcccf7aa45c1",
+   "bytes": 401969
+  },
+  "tables/subsets.json": {
+   "sha256": "c8a1b99a74c1555bd676cfb3cc6e537556df543797cc4dce66b91f7658a9339e",
+   "copy_sha256": "c8a1b99a74c1555bd676cfb3cc6e537556df543797cc4dce66b91f7658a9339e",
+   "bytes": 83635
+  },
+  "tables/summary_2023.json": {
+   "sha256": "d97a9997e690e0051a34d73e1a983cee1c823d49f213e351cc64a0cb22ab51dc",
+   "copy_sha256": "d97a9997e690e0051a34d73e1a983cee1c823d49f213e351cc64a0cb22ab51dc",
+   "bytes": 1520
+  },
+  "backgrounds_manifest.json": {
+   "sha256": "5b9f77f2b64a397eab53dee077d981530d8ae5c08d5c625a20bc899736681236",
+   "copy_sha256": "5b9f77f2b64a397eab53dee077d981530d8ae5c08d5c625a20bc899736681236",
+   "bytes": 296814
+  },
+  "era5_identity.json": {
+   "sha256": "c0d0686de2a815addf316b07b696bc74667b4c2df50099b4483f50f4c1c60cbe",
+   "copy_sha256": "c0d0686de2a815addf316b07b696bc74667b4c2df50099b4483f50f4c1c60cbe",
+   "bytes": 3463
+  },
+  "metar_fetch_summary.json": {
+   "sha256": "ccb3e47c671abd88a7479ca87e308b17045134012accf7fc685d7bbadaa82ebe",
+   "copy_sha256": "ccb3e47c671abd88a7479ca87e308b17045134012accf7fc685d7bbadaa82ebe",
+   "bytes": 214
+  }
+ },
+ "candidate_tables": {
+  "tables/cycles_2023_status.csv": "ffea8806db7fb5c1a6bd16833db8fa489fd47b1b3b425de5da5c8677e03910ed",
+  "tables/summary_2023.json": "d97a9997e690e0051a34d73e1a983cee1c823d49f213e351cc64a0cb22ab51dc",
+  "tables/subsets.json": "c8a1b99a74c1555bd676cfb3cc6e537556df543797cc4dce66b91f7658a9339e",
+  "tables/by_season.csv": "9335a8300773f4ee2e9ea552d0bb6448256b23fcc5fca1664e7f385438c9c66a",
+  "tables/by_month.csv": "dbfeddd2bd216363233961e6de474f0e33eff7e059c06a3fef4ba22c827bc21b",
+  "tables/by_phase.csv": "2ceccf39eeca00641359284957f04277fd239f20970b535ec31e3bbbf20fb0b8",
+  "tables/by_season_phase.csv": "1b1f5a68e64f89d52c81adfbb3d4dae602509787f5dfb00c0f51aa1284ff754f"
+ },
+ "bound_metadata": {
+  "backgrounds_manifest.json": "5b9f77f2b64a397eab53dee077d981530d8ae5c08d5c625a20bc899736681236",
+  "months/2023-01/manifest.json": "ac571c5f3782b03653cb9895a7a1929036be21a370720289c9f795ae33046760",
+  "months/2023-02/manifest.json": "5f1a404eb518dcae6ed3bd747f87c312169797678e79509e51a061c6d15784e7",
+  "months/2023-03/manifest.json": "2714ced061fe400c40a9ebab3b81a2d1cee63f55d700458b78a772cfd38377e6",
+  "months/2023-04/manifest.json": "ee0a4c59651cb3fc5c2920078a07215ee6e43f6f335a14136ad7d90939028ea2",
+  "months/2023-05/manifest.json": "65ced40e76b1a7c519a942f4870b56eaaca4414f81bcd09103e7cfbbddeaf43a",
+  "months/2023-06/manifest.json": "be76fb9a9472c3844182624dbf0551bc53ffc95a77bddca6a60b6f5ff4348b3b",
+  "months/2023-07/manifest.json": "b6b51a30b2d5a63a6204dd86804c9861d07b6f1d2928b82b779e460baf44365f",
+  "months/2023-08/manifest.json": "72e9827687b20366b0aca23e9d1c517d821f28a9ad881184f0878c759b5b3b99",
+  "months/2023-09/manifest.json": "6165382863a4bdada15b36b9e6dc04894cfb33cb1129ce6325128799c4092a31",
+  "months/2023-10/manifest.json": "98c7aca364329f6123d5c3cfa9260691473c2f1acef571364a96c956fff308a9",
+  "months/2023-11/manifest.json": "7e86fc45e07ec00ff83475d1cf8ddc42f172ff05697f7c6c816d3e7cdf6eda13",
+  "months/2023-12/manifest.json": "cfb301f69a7d3fbd35a300a98ccbc13d33c2743ade386b74dbf953ae3e213690",
+  "v1root/cycles/metar/manifest.json": "db805f76aa28cb0b23aa3b807056d5753e6927996b31993b598186101ecfcda0",
+  "v1root/cycles/aircraft/manifest.json": "d07c1dcd08c35ae027a504835c119173b7b328f5ffdd45c83d8d18d94d4dcbb4",
+  "v1root/cycles/drifter/manifest.json": "231dbe5e0d29c77b1548d090dc5df8265a11d89180ff8e7bdab5f58f35db0a2d",
+  "v1root/raw/ledger_summary.json": "b6215615d51da37672b39a251c710bdd2a062c49e2d06d54159e38a26448f14d",
+  "v1root/raw/verify.json": "9434b73a1737c9a63baf353f81307e8a3ede133cb5ec431b864bdd1008d34b0f",
+  "v1root/canonical/summary.json": "35fffa0526322bc3997dfe49879474e1b3cb0a6afe47789e36151c8f148bbd22",
+  "era5_identity.json": "c0d0686de2a815addf316b07b696bc74667b4c2df50099b4483f50f4c1c60cbe",
+  "freeze/NC_status.json": "55096d8b4e2caef4edbe3beefb6c26756abee21bd6c90478bfa82f9f9f129fe0"
+ },
+ "evidence": {
+  "regression": {
+   "path": "outputs/dataset_v2_plan_e/20261221b/logs/pytest_d53b_summary.json",
+   "sha256": "4772e4b7d98113e8525a1d5537b605a301b945baf7419e6f70fc8e22dfe00bc4"
+  },
+  "negative_tests": {
+   "path": "outputs/dataset_v2_plan_e/20261221b/closeout_d53b/20261221b/negative_tests_real_root.json",
+   "sha256": "23c4c21611e70622b763ed96aad710c8518860c090e5523ac29be7ee22af231b"
+  },
+  "baseline_audit": {
+   "path": "outputs/dataset_v2_plan_e/20261221b/closeout_d53b/20261221b/baseline_audit.json",
+   "sha256": "bca25e04486abc866d21340397f8282b3afc2996f20e952fc7ddb92824e672f0"
+  }
+ },
+ "correction": {
+  "F3": {
+   "changed_cells": {
+    "metar_records": 1460,
+    "metar_tokens": 1460,
+    "metar_heldout": 1460
+   },
+   "rows_with_counts": 1460,
+   "sums": {
+    "metar_records": 175323689,
+    "metar_tokens": 25154961,
+    "metar_heldout": 33901519
+   },
+   "other_columns_unchanged": true,
+   "join": {
+    "csv_rows": 1460,
+    "manifest_rows": 1460,
+    "manifest_duplicates": [],
+    "csv_duplicate_valid": [],
+    "csv_unknown_to_manifest": [],
+    "manifest_unknown_to_csv": []
+   }
+  }
+ },
+ "integrity_checks": {
+  "table_1460_unique_calendar_exact": true,
+  "table_valid_utc_equals_calendar": true,
+  "table_per_phase_365": true,
+  "annual_manifest_published_1460": true,
+  "monthly_manifests_12_published": true,
+  "annual_equals_monthly": true,
+  "annual_valid_equals_calendar_and_month_dir": true,
+  "table_sha_equals_annual": true,
+  "annual_equals_table_ids": true,
+  "background_pieces_stat_regular_nonempty": true,
+  "summary_equals_recount": true,
+  "anchor_matches_d4_listing": true,
+  "transfer_decode_failures_zero": true,
+  "non_complete_equals_aircar_source_gap": true,
+  "subsets_equal_table": true,
+  "by_season_equals_recount": true,
+  "by_month_equals_recount": true,
+  "by_phase_equals_recount": true,
+  "by_season_phase_equals_recount": true,
+  "metar_manifest_1460_ok_join_1to1": true,
+  "metar_manifest_counts_valid": true,
+  "metar_count_columns_filled_from_manifest": true,
+  "aircraft_funnel_equals_table": true,
+  "drifter_funnel_equals_table": true,
+  "nnja_download_complete_verified": true,
+  "nnja_decode_no_errors": true,
+  "era5_identity_contract_ok": true,
+  "nc_ready_terminal": true,
+  "release_ready": true,
+  "entry_closed_no_open": true,
+  "run_root_device_valid": true
+ },
+ "original_integrity": {
+  "table_1460_unique_calendar_exact": true,
+  "table_valid_utc_equals_calendar": true,
+  "table_per_phase_365": true,
+  "annual_manifest_published_1460": true,
+  "monthly_manifests_12_published": true,
+  "annual_equals_monthly": true,
+  "annual_valid_equals_calendar_and_month_dir": true,
+  "table_sha_equals_annual": true,
+  "annual_equals_table_ids": true,
+  "background_pieces_stat_regular_nonempty": true,
+  "summary_equals_recount": true,
+  "anchor_matches_d4_listing": true,
+  "transfer_decode_failures_zero": true,
+  "non_complete_equals_aircar_source_gap": true,
+  "subsets_equal_table": true,
+  "by_season_equals_recount": true,
+  "by_month_equals_recount": true,
+  "by_phase_equals_recount": true,
+  "by_season_phase_equals_recount": true,
+  "metar_manifest_1460_ok_join_1to1": true,
+  "metar_manifest_counts_valid": true,
+  "metar_count_columns_filled_from_manifest": false,
+  "aircraft_funnel_equals_table": true,
+  "drifter_funnel_equals_table": true,
+  "nnja_download_complete_verified": true,
+  "nnja_decode_no_errors": true,
+  "era5_identity_contract_ok": true,
+  "nc_ready_terminal": true,
+  "release_ready": true,
+  "entry_closed_no_open": true,
+  "run_root_device_valid": true
+ },
+ "predecessor_timestamps": {
+  "original_sealed_at": "2026-12-23T18:09:47",
+  "superseded_first_seal_at": "2026-12-23T17:20:49"
+ },
+ "rule": "metadata only: no 2023 numeric artefact was opened, decoded or re-hashed; artefact SHAs are the published manifest SHAs; the original SEALED.json remains the closing guard; not a READY_FOR_D6 and not a scoring authorisation"
+}

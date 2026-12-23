@@ -1,0 +1,27 @@
+{
+ "generated": "2026-12-23T20:09:28",
+ "cmd": "python -m pytest tests -q -m 'not slow and not requires_gcs' -p no:cacheprovider (CUDA_VISIBLE_DEVICES=3 OFFGRID_DA_PLAN_E_RUN_ID=20261221b, tmux plan_e_regr_d53b; D5.3b seal closeout (plan eea9005): access gate, verified seal transaction, metadata-only closeout, F3 METAR counts, F4 terminal-only NC loader; 17 new tests)",
+ "git_head": "84005c2840d5d3e7053c58afa6c2fa23b4617779",
+ "tests": 438,
+ "passed": true,
+ "n_passed": 437,
+ "failed": 0,
+ "n_skipped": 1,
+ "skipped_names": [
+  "tests.test_phase1a_nc::test_device_guard_accepts_single_allowed_card"
+ ],
+ "skip_reasons": [
+  "pinned card busy"
+ ],
+ "deselected": 43,
+ "mark": "not slow and not requires_gcs",
+ "new_modules": {
+  "tests.test_dataset_v2_plan_e": 27,
+  "tests.test_dataset_v2_plan_e_d53b": 17,
+  "tests.test_dataset_v2_plan_e_v2": 33
+ },
+ "wall_s": 581.0,
+ "junit_xml": "/home/user/hdd/jialiang/offgrid-da/data/dataset_v2_plan_e/20261221b/logs/pytest_d53b.xml (HDD run dir)",
+ "pytest_rc": 0,
+ "log": "/home/user/hdd/jialiang/offgrid-da/data/dataset_v2_plan_e/20261221b/logs/pytest_d53b.log"
+}

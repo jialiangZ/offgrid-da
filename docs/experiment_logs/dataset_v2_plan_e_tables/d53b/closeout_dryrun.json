@@ -1,0 +1,39 @@
+{
+ "mode": "dry-run",
+ "certificate": "/home/user/hdd/jialiang/offgrid-da/data/dataset_v2_plan_e/20261221b/closeout_d53b/20261221b/seal_successor_v1.json",
+ "certificate_sha256": "86e9ede8972424f000e20338fa46970a4f1b4a10ef4efa812999ead8580c88bf",
+ "predecessor_sealed_sha256": "bbdf609cb159cf72bcef4daf1594ce23f45b78629518fbfa917d97453e69b113",
+ "original_tables_copied": 12,
+ "candidate_tables": "/home/user/hdd/jialiang/offgrid-da/data/dataset_v2_plan_e/20261221b/closeout_d53b/20261221b/candidate/tables",
+ "correction": {
+  "changed_cells": {
+   "metar_records": 1460,
+   "metar_tokens": 1460,
+   "metar_heldout": 1460
+  },
+  "rows_with_counts": 1460,
+  "sums": {
+   "metar_records": 175323689,
+   "metar_tokens": 25154961,
+   "metar_heldout": 33901519
+  },
+  "other_columns_unchanged": true,
+  "join": {
+   "csv_rows": 1460,
+   "manifest_rows": 1460,
+   "manifest_duplicates": [],
+   "csv_duplicate_valid": [],
+   "csv_unknown_to_manifest": [],
+   "manifest_unknown_to_csv": []
+  }
+ },
+ "integrity_ok": true,
+ "original_failed_checks": [
+  "metar_count_columns_filled_from_manifest"
+ ],
+ "evidence": [
+  "baseline_audit",
+  "negative_tests",
+  "regression"
+ ]
+}

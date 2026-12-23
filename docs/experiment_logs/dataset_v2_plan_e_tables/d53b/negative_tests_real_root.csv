@@ -1,0 +1,96 @@
+purpose,kind,cycle,authorisation_state,expected,actual,opener_calls,pass
+prep2023,era5,20230101T00Z,SEALED (original SEALED.json + successor CURRENT); no OPEN,SealedError,SealedError,0,True
+prep2023,era5,20230101T00Z,SEALED (original SEALED.json + successor CURRENT); no OPEN,SealedError,SealedError,0,True
+prep2023,era5,20230715T12Z,SEALED (original SEALED.json + successor CURRENT); no OPEN,SealedError,SealedError,0,True
+prep2023,era5,20230715T12Z,SEALED (original SEALED.json + successor CURRENT); no OPEN,SealedError,SealedError,0,True
+prep2023,era5,20231231T18Z,SEALED (original SEALED.json + successor CURRENT); no OPEN,SealedError,SealedError,0,True
+prep2023,era5,20231231T18Z,SEALED (original SEALED.json + successor CURRENT); no OPEN,SealedError,SealedError,0,True
+prep2023,background,20230101T00Z,SEALED (original SEALED.json + successor CURRENT); no OPEN,SealedError,SealedError,0,True
+prep2023,background,20230101T00Z,SEALED (original SEALED.json + successor CURRENT); no OPEN,SealedError,SealedError,0,True
+prep2023,background,20230715T12Z,SEALED (original SEALED.json + successor CURRENT); no OPEN,SealedError,SealedError,0,True
+prep2023,background,20230715T12Z,SEALED (original SEALED.json + successor CURRENT); no OPEN,SealedError,SealedError,0,True
+prep2023,background,20231231T18Z,SEALED (original SEALED.json + successor CURRENT); no OPEN,SealedError,SealedError,0,True
+prep2023,background,20231231T18Z,SEALED (original SEALED.json + successor CURRENT); no OPEN,SealedError,SealedError,0,True
+prep2023,metar_view,20230101T00Z,SEALED (original SEALED.json + successor CURRENT); no OPEN,SealedError,SealedError,0,True
+prep2023,metar_view,20230101T00Z,SEALED (original SEALED.json + successor CURRENT); no OPEN,SealedError,SealedError,0,True
+prep2023,metar_view,20230715T12Z,SEALED (original SEALED.json + successor CURRENT); no OPEN,SealedError,SealedError,0,True
+prep2023,metar_view,20230715T12Z,SEALED (original SEALED.json + successor CURRENT); no OPEN,SealedError,SealedError,0,True
+prep2023,metar_view,20231231T18Z,SEALED (original SEALED.json + successor CURRENT); no OPEN,SealedError,SealedError,0,True
+prep2023,metar_view,20231231T18Z,SEALED (original SEALED.json + successor CURRENT); no OPEN,SealedError,SealedError,0,True
+prep2023,aircraft_view,20230101T00Z,SEALED (original SEALED.json + successor CURRENT); no OPEN,SealedError,SealedError,0,True
+prep2023,aircraft_view,20230101T00Z,SEALED (original SEALED.json + successor CURRENT); no OPEN,SealedError,SealedError,0,True
+prep2023,aircraft_view,20230715T12Z,SEALED (original SEALED.json + successor CURRENT); no OPEN,SealedError,SealedError,0,True
+prep2023,aircraft_view,20230715T12Z,SEALED (original SEALED.json + successor CURRENT); no OPEN,SealedError,SealedError,0,True
+prep2023,aircraft_view,20231231T18Z,SEALED (original SEALED.json + successor CURRENT); no OPEN,SealedError,SealedError,0,True
+prep2023,aircraft_view,20231231T18Z,SEALED (original SEALED.json + successor CURRENT); no OPEN,SealedError,SealedError,0,True
+prep2023,drifter_view,20230101T00Z,SEALED (original SEALED.json + successor CURRENT); no OPEN,SealedError,SealedError,0,True
+prep2023,drifter_view,20230101T00Z,SEALED (original SEALED.json + successor CURRENT); no OPEN,SealedError,SealedError,0,True
+prep2023,drifter_view,20230715T12Z,SEALED (original SEALED.json + successor CURRENT); no OPEN,SealedError,SealedError,0,True
+prep2023,drifter_view,20230715T12Z,SEALED (original SEALED.json + successor CURRENT); no OPEN,SealedError,SealedError,0,True
+prep2023,drifter_view,20231231T18Z,SEALED (original SEALED.json + successor CURRENT); no OPEN,SealedError,SealedError,0,True
+prep2023,drifter_view,20231231T18Z,SEALED (original SEALED.json + successor CURRENT); no OPEN,SealedError,SealedError,0,True
+prep2023,frame,20230101T00Z,SEALED (original SEALED.json + successor CURRENT); no OPEN,SealedError,SealedError,0,True
+prep2023,frame,20230101T00Z,SEALED (original SEALED.json + successor CURRENT); no OPEN,SealedError,SealedError,0,True
+prep2023,frame,20230715T12Z,SEALED (original SEALED.json + successor CURRENT); no OPEN,SealedError,SealedError,0,True
+prep2023,frame,20230715T12Z,SEALED (original SEALED.json + successor CURRENT); no OPEN,SealedError,SealedError,0,True
+prep2023,frame,20231231T18Z,SEALED (original SEALED.json + successor CURRENT); no OPEN,SealedError,SealedError,0,True
+prep2023,frame,20231231T18Z,SEALED (original SEALED.json + successor CURRENT); no OPEN,SealedError,SealedError,0,True
+prep2023,frame_dependency,20230101T00Z,SEALED (original SEALED.json + successor CURRENT); no OPEN,SealedError,SealedError,0,True
+prep2023,frame_dependency,20230101T00Z,SEALED (original SEALED.json + successor CURRENT); no OPEN,SealedError,SealedError,0,True
+prep2023,frame_dependency,20230715T12Z,SEALED (original SEALED.json + successor CURRENT); no OPEN,SealedError,SealedError,0,True
+prep2023,frame_dependency,20230715T12Z,SEALED (original SEALED.json + successor CURRENT); no OPEN,SealedError,SealedError,0,True
+prep2023,frame_dependency,20231231T18Z,SEALED (original SEALED.json + successor CURRENT); no OPEN,SealedError,SealedError,0,True
+prep2023,frame_dependency,20231231T18Z,SEALED (original SEALED.json + successor CURRENT); no OPEN,SealedError,SealedError,0,True
+prep2023,nnja_raw,20230101T00Z,SEALED (original SEALED.json + successor CURRENT); no OPEN,SealedError,SealedError,0,True
+prep2023,nnja_raw,20230101T00Z,SEALED (original SEALED.json + successor CURRENT); no OPEN,SealedError,SealedError,0,True
+prep2023,nnja_raw,20230715T12Z,SEALED (original SEALED.json + successor CURRENT); no OPEN,SealedError,SealedError,0,True
+prep2023,nnja_raw,20230715T12Z,SEALED (original SEALED.json + successor CURRENT); no OPEN,SealedError,SealedError,0,True
+prep2023,nnja_raw,20231231T18Z,SEALED (original SEALED.json + successor CURRENT); no OPEN,SealedError,SealedError,0,True
+prep2023,nnja_raw,20231231T18Z,SEALED (original SEALED.json + successor CURRENT); no OPEN,SealedError,SealedError,0,True
+prep2023,metar_partition,20230101T00Z,SEALED (original SEALED.json + successor CURRENT); no OPEN,SealedError,SealedError,0,True
+prep2023,metar_partition,20230101T00Z,SEALED (original SEALED.json + successor CURRENT); no OPEN,SealedError,SealedError,0,True
+prep2023,metar_partition,20230715T12Z,SEALED (original SEALED.json + successor CURRENT); no OPEN,SealedError,SealedError,0,True
+prep2023,metar_partition,20230715T12Z,SEALED (original SEALED.json + successor CURRENT); no OPEN,SealedError,SealedError,0,True
+prep2023,metar_partition,20231231T18Z,SEALED (original SEALED.json + successor CURRENT); no OPEN,SealedError,SealedError,0,True
+prep2023,metar_partition,20231231T18Z,SEALED (original SEALED.json + successor CURRENT); no OPEN,SealedError,SealedError,0,True
+prep2023,era5,20230715T12Z,SEALED (original SEALED.json + successor CURRENT); no OPEN,SealedError,SealedError,0,True
+prep2023,background,20230715T12Z,SEALED (original SEALED.json + successor CURRENT); no OPEN,SealedError,SealedError,0,True
+prep2023,metar_view,20230715T12Z,SEALED (original SEALED.json + successor CURRENT); no OPEN,SealedError,SealedError,0,True
+prep2023,aircraft_view,20230715T12Z,SEALED (original SEALED.json + successor CURRENT); no OPEN,SealedError,SealedError,0,True
+prep2023,drifter_view,20230715T12Z,SEALED (original SEALED.json + successor CURRENT); no OPEN,SealedError,SealedError,0,True
+prep2023,frame,20230715T12Z,SEALED (original SEALED.json + successor CURRENT); no OPEN,SealedError,SealedError,0,True
+prep2023,frame_dependency,20230715T12Z,SEALED (original SEALED.json + successor CURRENT); no OPEN,SealedError,SealedError,0,True
+prep2023,nnja_raw,20230715T12Z,SEALED (original SEALED.json + successor CURRENT); no OPEN,SealedError,SealedError,0,True
+prep2023,metar_partition,20230715T12Z,SEALED (original SEALED.json + successor CURRENT); no OPEN,SealedError,SealedError,0,True
+metadata,era5,20230101T00Z,SEALED (original SEALED.json + successor CURRENT); no OPEN,RoleError,RoleError,0,True
+metadata,background,20230101T00Z,SEALED (original SEALED.json + successor CURRENT); no OPEN,RoleError,RoleError,0,True
+metadata,metar_view,20230101T00Z,SEALED (original SEALED.json + successor CURRENT); no OPEN,RoleError,RoleError,0,True
+prep2023,sub-entry backgrounds,-,SEALED (original SEALED.json + successor CURRENT); no OPEN,SealedError,SealedError,0,True
+prep2023,sub-entry era5_identity,-,SEALED (original SEALED.json + successor CURRENT); no OPEN,SealedError,SealedError,0,True
+prep2023,sub-entry metar_fetch,-,SEALED (original SEALED.json + successor CURRENT); no OPEN,SealedError,SealedError,0,True
+prep2023,sub-entry metar_view,-,SEALED (original SEALED.json + successor CURRENT); no OPEN,SealedError,SealedError,0,True
+prep2023,sub-entry nnja_inventory,-,SEALED (original SEALED.json + successor CURRENT); no OPEN,SealedError,SealedError,0,True
+prep2023,sub-entry nnja_download,-,SEALED (original SEALED.json + successor CURRENT); no OPEN,SealedError,SealedError,0,True
+prep2023,sub-entry nnja_decode,-,SEALED (original SEALED.json + successor CURRENT); no OPEN,SealedError,SealedError,0,True
+prep2023,sub-entry nnja_views,-,SEALED (original SEALED.json + successor CURRENT); no OPEN,SealedError,SealedError,0,True
+prep2023,sub-entry tables,-,SEALED (original SEALED.json + successor CURRENT); no OPEN,SealedError,SealedError,0,True
+prep2023,sub-entry require_open,-,SEALED (original SEALED.json + successor CURRENT); no OPEN,SealedError,SealedError,0,True
+nc_fit,status,-,NC NC_READY terminal=True,terminal,terminal=True,0,True
+nc_fit,background,20080101T00Z,terminal NC_READY,ALLOWED,ALLOWED,0,True
+nc_fit,background,20080715T12Z,terminal NC_READY,ALLOWED,ALLOWED,0,True
+nc_fit,background,20171231T18Z,terminal NC_READY,ALLOWED,ALLOWED,0,True
+nc_fit,background,20180101T00Z,terminal NC_READY,RoleError,RoleError,0,True
+nc_fit,era5,20180101T00Z,terminal NC_READY,RoleError,RoleError,0,True
+nc_fit,background,20210101T00Z,terminal NC_READY,RoleError,RoleError,0,True
+nc_fit,era5,20210101T00Z,terminal NC_READY,RoleError,RoleError,0,True
+nc_fit,background,20230101T00Z,terminal NC_READY,RoleError,RoleError,0,True
+nc_fit,era5,20230101T00Z,terminal NC_READY,RoleError,RoleError,0,True
+nc_fit,background,20230715T12Z,terminal NC_READY,RoleError,RoleError,0,True
+nc_fit,era5,20230715T12Z,terminal NC_READY,RoleError,RoleError,0,True
+nc_fit,background,20231231T18Z,terminal NC_READY,RoleError,RoleError,0,True
+nc_fit,era5,20231231T18Z,terminal NC_READY,RoleError,RoleError,0,True
+nc_prep,era5,20230101T00Z,SEALED (original SEALED.json + successor CURRENT); no OPEN,RoleError,RoleError,0,True
+replay_2019,era5,20230101T00Z,SEALED (original SEALED.json + successor CURRENT); no OPEN,RoleError,RoleError,0,True
+calibration_2019,era5,20230101T00Z,SEALED (original SEALED.json + successor CURRENT); no OPEN,RoleError,RoleError,0,True
+loader_test,era5,20230101T00Z,SEALED (original SEALED.json + successor CURRENT); no OPEN,RoleError,RoleError,0,True
+prep2023,era5,2023071512Z(malformed),SEALED (original SEALED.json + successor CURRENT); no OPEN,SealedError,SealedError,0,True

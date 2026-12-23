@@ -1,0 +1,8 @@
+{
+ "version": 1,
+ "certificate": "seal_successor_v1.json",
+ "certificate_sha256": "c6e501d673c3c39a0eba5a5b17629c9931641be81b8b855b977ee2dc22018872",
+ "predecessor_sealed_sha256": "bbdf609cb159cf72bcef4daf1594ce23f45b78629518fbfa917d97453e69b113",
+ "published_at": "2026-12-23T20:25:04",
+ "original_seal_kept": "/home/user/hdd/jialiang/offgrid-da/data/dataset_v2_plan_e/20261221b/prep2023/SEALED.json"
+}

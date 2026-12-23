@@ -1,0 +1,19 @@
+{
+ "sealed_at": "2026-12-23T17:20:49",
+ "git_head": "3ad410cac0cd8d45668a2a75491c100a4e2d46ab",
+ "plan_sha": "b4eb73bb1add065691be60fda43879bde368f004",
+ "purpose": "prep2023 materials only — scoring sealed; the preparation entry is closed",
+ "files": {
+  "tables/by_month.csv": "33f1aabc261b3f1f7b93a2ccdad4574a838996035558287e8d147dcbd64a9f9b",
+  "tables/by_phase.csv": "d624d8afdc7e6486c2e0c3c743211ad32c57b43bb623ced5da5cdb014219bc75",
+  "tables/by_season.csv": "eabeb4c19276f5996678d3add381dac7c7540f979f50592f433abbf099032c54",
+  "tables/by_season_phase.csv": "1b63701979ea5a2d84037da9efe3c5b41743a31f511a40aa4b75163bf9e0c568",
+  "tables/cycles_2023_status.csv": "0c8d47a199d168eb7f79092030f171d41733ec7686bd91dfd22a7cd6a9db5454",
+  "tables/subsets.json": "b25c584d80fc283a9c3fb19e77e0a73fa9bf94c8f84c8bbe2a42e4004f435932",
+  "tables/summary_2023.json": "04b62db0b7f82b81642a5cb62ae658e44902238026279eb9ae3898d8c951e180",
+  "backgrounds_manifest.json": "5b9f77f2b64a397eab53dee077d981530d8ae5c08d5c625a20bc899736681236",
+  "era5_identity.json": "c0d0686de2a815addf316b07b696bc74667b4c2df50099b4483f50f4c1c60cbe",
+  "metar_fetch_summary.json": "ccb3e47c671abd88a7479ca87e308b17045134012accf7fc685d7bbadaa82ebe"
+ },
+ "rule": "no background-vs-target error, no innovation statistics, no model outputs, no ranking, no selection by weather; no access through general training / evaluation entries"
+}
