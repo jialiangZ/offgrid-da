@@ -197,9 +197,10 @@ def reconcile(selection: list[dict], out_dir: Path) -> dict:
         with (fit if r["split"] == "train" else val).open_numeric(sid, "background") as z:
             layout_ok = bool(np.array_equal(adapter["background"][:4], z["surface"][:, 0]) and np.array_equal(adapter["background"][4:], z["level"].reshape(78, 121, 240)))
         den = float(latw.sum() * 240); den_ok = abs(den - MT.DEN_UNIT) < 1e-9
-        units = {"t2m_K": (float(adapter["background"][2].min()), float(adapter["background"][2].max())), "msl_Pa": (float(adapter["background"][3].min()), float(adapter["background"][3].max())),
-                 "u10_ms": (float(adapter["background"][0].min()), float(adapter["background"][0].max())), "z500_m2s2": (float(adapter["background"][4 + 8].min()), float(adapter["background"][4 + 8].max()))}
-        plausible = 180 < units["t2m_K"][0] and units["t2m_K"][1] < 330 and 80000 < units["msl_Pa"][0] and units["msl_Pa"][1] < 110000 and 40000 < units["z500_m2s2"][0] and units["z500_m2s2"][1] < 60000
+        ix = C.CHANNELS_SHORT.index; b_ = adapter["background"]
+        units = {ch: (float(b_[ix(ch)].min()), float(b_[ix(ch)].max())) for ch in ("2t", "msl", "10u", "10v", "z_500", "t_500", "q_850", "w_500")}
+        plausible = 180 < units["2t"][0] and units["2t"][1] < 330 and 80000 < units["msl"][0] and units["msl"][1] < 110000 and 40000 < units["z_500"][0] and units["z_500"][1] < 60000 \
+            and 150 < units["t_500"][0] and units["t_500"][1] < 300 and -60 < units["10u"][0] and units["10u"][1] < 60 and 0 <= units["q_850"][0] and units["q_850"][1] < 0.03
         # score terms of this single cycle under the new contract (diagnostic; pooled scores are computed in R1a)
         sse_bg = MT.sse_channels(__import__("torch").from_numpy(adapter["background"])[None], __import__("torch").from_numpy(adapter["target"])[None]).numpy()
         row = {"index": r["index"], "split": r["split"], "sample_id": sid, "hour": r["hour"], "season": r["season"], "year": r["year"], "role": adapter["role"], "eval_only": adapter["eval_only"],

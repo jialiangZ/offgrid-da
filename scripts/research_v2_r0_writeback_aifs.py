@@ -72,9 +72,9 @@ def bilinear_upsample_1p5_to_0p25(field):
     experiments/aifs-background/writeback_check.py (the increment-mapping step; the old script itself is never run)."""
     import torch
     import torch.nn.functional as F
-    t = torch.tensor(np.asarray(field, dtype=np.float32))[None]
-    t = torch.cat([t, t[..., :1]], dim=-1)                       # periodic longitude
-    up = F.interpolate(t, size=(721, 1440), mode="bilinear", align_corners=True)[0]
+    t = torch.tensor(np.asarray(field, dtype=np.float32))[None, None]   # [1,1,121,240]
+    t = torch.cat([t, t[..., :1]], dim=-1)                       # periodic longitude (wrap column appended)
+    up = F.interpolate(t, size=(721, 1440), mode="bilinear", align_corners=True)[0, 0]
     return up.numpy().astype(np.float32)
 
 
@@ -131,6 +131,7 @@ def stage_xb(a):
     cyc = json.loads((out / "cycle.json").read_text()) if (out / "cycle.json").exists() else None
     b = RB.ResearchBinding("research_r0_native", run_dir=C.RUN_DIR, v1_manifest="auto")
     t = pd_timestamp(sid); t_prev = t - dt.timedelta(hours=6)
+    prev_rec = json.loads((out / "xb_record.json").read_text()) if (out / "xb_record.json").exists() else None
     import io
     frames = {}; frame_sha = []
     for kind, off in (("frame_dependency", 12), ("frame", 6)):
@@ -162,34 +163,40 @@ def stage_xb(a):
     flat = np.empty((180, 721 * 1440), dtype=np.float32); flat[0::2] = prev; flat[1::2] = cur; del prev, cur
     n320 = (z_in @ flat.T).T; del flat
     fields_xb = {n: n320[2 * i:2 * i + 2].copy() for i, n in enumerate(names)}; fields_xb.update(const_fields); del n320
-    # ---- xb(t): +6 h from [t−12 h, t−6 h], init = t−6 h
-    if a.device == "cuda":
-        torch.cuda.synchronize()
-    t1 = time.time(); res = list(runner.run(input_state=dict(date=t_prev, fields=fields_xb), lead_time="6h"))[-1]
-    if a.device == "cuda":
-        torch.cuda.synchronize()
-    xb_forward_s = round(time.time() - t1, 3)
-    xb_native = {n: np.asarray(res["fields"][n], dtype=np.float32) for n in names}                   # 90 prognostic vars on N320
-    xb_valid = iso_utc(res.get("date")); xb_lead = str(res.get("lead_time"))
-    del res
-    xb90 = np.stack([xb_native[n] for n in names]); del xb_native
-    if not np.isfinite(xb90).all():
-        raise ValueError("non-finite native xb(t)")
-    xb_sha = hashlib.sha256(xb90.tobytes()).hexdigest()
-    np.save(out / f"xb_native_{sid}.npy", xb90)                                                   # kept for the in-run checks; driver keeps sha after pruning
+    # ---- xb(t): +6 h from [t−12 h, t−6 h], init = t−6 h (reused from the saved native array when its sha matches the earlier record)
+    xb_path = out / f"xb_native_{sid}.npy"; xb_sha = None
+    if a.reuse_xb and prev_rec and xb_path.exists() and hashlib.sha256(xb_path.read_bytes()).hexdigest() == prev_rec["xb_native_sha256"]:
+        xb90 = np.load(xb_path); xb_sha = prev_rec["xb_native_sha256"]; xb_valid = prev_rec["valid_utc"]; xb_lead = prev_rec["lead_time"]; xb_forward_s = 0.0
+        if xb90.shape != (90, 542080):
+            raise ValueError("saved native xb(t) has an unexpected shape")
+    else:
+        if a.device == "cuda":
+            torch.cuda.synchronize()
+        t1 = time.time(); res = list(runner.run(input_state=dict(date=t_prev, fields=fields_xb), lead_time="6h"))[-1]
+        if a.device == "cuda":
+            torch.cuda.synchronize()
+        xb_forward_s = round(time.time() - t1, 3)
+        xb_native = {n: np.asarray(res["fields"][n], dtype=np.float32) for n in names}               # 90 prognostic vars on N320
+        xb_valid = iso_utc(res.get("date")); xb_lead = str(res.get("lead_time"))
+        del res
+        xb90 = np.stack([xb_native[n] for n in names]); del xb_native
+        if not np.isfinite(xb90).all():
+            raise ValueError("non-finite native xb(t)")
+        xb_sha = hashlib.sha256(xb90.tobytes()).hexdigest()
+        np.save(xb_path, xb90)                                                                     # kept for the in-run checks; driver keeps sha after pruning
     # ---- 1.5° downsample of the 82 project channels (same chain as production) for the identity comparison
     arr82 = np.stack([xb90[names.index(n)] for n in OUT_NAMES])
     grid = box7_stride6((z_025 @ arr82.T).T.reshape(82, 721, 1440)); del arr82
     save15(out / f"xb15_{sid}.npz", grid, np.array(PRESSURES)); del grid
-    # ---- continuation state: [real t−6 h N320 (frame 0 of fields_xb), xb(t) native (frame 1)] + constants, date t−6 h
+    # ---- continuation state: init = t, fields = [real ARCO t−6 h on N320 (frame 0), xb(t) native (frame 1)] + constants → +6 h → valid t+6 h
     state = {n: np.stack([fields_xb[n][0], xb90[names.index(n)]]) for n in names}; state.update(const_fields); del xb90, fields_xb
-    state_path = out / f"state_{sid}.npz"; np.savez(state_path, date=np.array(t_prev.strftime("%Y%m%dT%H%M%S")), **state)
-    state_sha = sha_file(state_path); state_date = t_prev.strftime("%Y-%m-%dT%H:%M:%SZ")
+    state_path = out / f"state_{sid}.npz"; np.savez(state_path, date=np.array(t.strftime("%Y%m%dT%H%M%S")), **state)
+    state_sha = sha_file(state_path); state_date = t.strftime("%Y-%m-%dT%H:%M:%SZ")
 
     def continuation(fields, label):
         if a.device == "cuda":
             torch.cuda.synchronize()
-        t2 = time.time(); r = list(runner.run(input_state=dict(date=t_prev, fields=fields), lead_time="6h"))[-1]
+        t2 = time.time(); r = list(runner.run(input_state=dict(date=t, fields=fields), lead_time="6h"))[-1]
         if a.device == "cuda":
             torch.cuda.synchronize()
         secs = round(time.time() - t2, 3)
@@ -234,7 +241,7 @@ def stage_xb(a):
     rec = {"label": "xb", "cycle": sid, "stamps": [cyc["frames"]["frame_dependency"]["stamp"], cyc["frames"]["frame"]["stamp"]] if cyc else None, "frame_sha256": frame_sha, "constants_sha256": bc.sha256,
            "checkpoint_sha256": ck_sha, "weight_matrices": wm, "valid_utc": xb_valid, "lead_time": xb_lead, "init_utc": t_prev.strftime("%Y-%m-%dT%H:%M:%SZ"),
            "xb_native_sha256": xb_sha, "xb_native_shape": [90, 542080], "xb15_sha256": sha_file(out / f"xb15_{sid}.npz"), "state_sha256": state_sha, "state_date": state_date,
-           "forward_seconds": xb_forward_s, "model_load_s": load_s, "continuation_seconds": cont_secs, "continuations_valid_utc": valid_utc, "invariants": invs,
+           "forward_seconds": xb_forward_s, "model_load_s": load_s, "continuation_seconds": cont_secs, "continuations_valid_utc": valid_utc, "continuation_init_utc": t.strftime("%Y-%m-%dT%H:%M:%SZ"), "invariants": invs, "reused_xb": bool(a.reuse_xb and xb_forward_s == 0.0),
            "outputs": {k: {"file": f"{k}_{sid}.npz", "sha256": sha_file(out / f"{k}_{sid}.npz")} for k in ("F0", "Frep", "Fzero", "Fsurf", "Fupper")},
            "env": {"torch": torch.__version__, "cuda": torch.version.cuda, "anemoi_inference": anemoi.inference.__version__, "anemoi_models": __import__("anemoi.models", fromlist=["x"]).__version__,
                    "earthkit_regrid": earthkit.regrid.__version__, "numpy": np.__version__, "python": platform.python_version(), "gpu": torch.cuda.get_device_name(0),
@@ -265,11 +272,11 @@ def stage_restart(a):
         raise PermissionError("checkpoint sha mismatch")
     with np.load(state_path) as z:
         S = {k: np.array(z[k]) for k in z.files if k != "date"}; date_str = str(z["date"])
-    t_prev = dt.datetime.strptime(date_str, "%Y%m%dT%H%M%S")
+    t_init = dt.datetime.strptime(date_str, "%Y%m%dT%H%M%S")                                  # init = t (valid t+6 h)
     runner = SimpleRunner(str(bk.path), device="cuda")
     if a.device == "cuda":
         torch.cuda.synchronize()
-    t1 = time.time(); r = list(runner.run(input_state=dict(date=t_prev, fields=S), lead_time="6h"))[-1]
+    t1 = time.time(); r = list(runner.run(input_state=dict(date=t_init, fields=S), lead_time="6h"))[-1]
     if a.device == "cuda":
         torch.cuda.synchronize()
     secs = round(time.time() - t1, 3)
@@ -278,7 +285,7 @@ def stage_restart(a):
     if not np.isfinite(g).all():
         raise ValueError("non-finite restart output")
     save15(out / f"Frestart_{sid}.npz", g, np.array(PRESSURES))
-    rec = {"label": "restart", "cycle": sid, "state_sha256": xb["state_sha256"], "state_date": t_prev.strftime("%Y-%m-%dT%H:%M:%SZ"), "valid_utc": valid, "lead_time": lead, "forward_seconds": secs,
+    rec = {"label": "restart", "cycle": sid, "state_sha256": xb["state_sha256"], "state_date": t_init.strftime("%Y-%m-%dT%H:%M:%SZ"), "init_utc": t_init.strftime("%Y-%m-%dT%H:%M:%SZ"), "valid_utc": valid, "lead_time": lead, "forward_seconds": secs,
            "weight_matrices": {"out_n320_to_0p25_linear": sparse_sha(z_025)}, "checkpoint_sha256": bk.sha256, "output": {"file": f"Frestart_{sid}.npz", "sha256": sha_file(out / f"Frestart_{sid}.npz")},
            "env": {"torch": torch.__version__, "cuda": torch.version.cuda, "anemoi_inference": anemoi.inference.__version__, "earthkit_regrid": earthkit.regrid.__version__, "numpy": np.__version__, "python": platform.python_version(),
                    "gpu": torch.cuda.get_device_name(0), "cuda_visible_devices": os.environ.get("CUDA_VISIBLE_DEVICES"), "allow_tf32_matmul": torch.backends.cuda.matmul.allow_tf32, "allow_tf32_cudnn": torch.backends.cudnn.allow_tf32, "bf16_autocast": True, "pid": os.getpid()}}
@@ -303,5 +310,5 @@ def pd_timestamp(sid: str):
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser(); ap.add_argument("--stage", required=True, choices=("xb", "restart")); ap.add_argument("--cycle", required=True); ap.add_argument("--out", required=True)
-    ap.add_argument("--state", default=None); ap.add_argument("--device", default="cuda"); a = ap.parse_args()
+    ap.add_argument("--state", default=None); ap.add_argument("--device", default="cuda"); ap.add_argument("--reuse-xb", action="store_true"); a = ap.parse_args()
     {"xb": stage_xb, "restart": stage_restart}[a.stage](a)

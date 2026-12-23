@@ -70,6 +70,8 @@ def prepare_cycle(sid: str, b: ResearchBinding | None = None) -> dict:
 # ---------------------------------------------------------------------------------------------- worker (AIFS venv) invocation
 def run_worker(sid: str, stage: str, gpu_uuid: str, log: Path, extra: list[str] | None = None) -> dict:
     d = cycle_dir(sid); cmd = [str(C.AIFS_VENV_PY), str(AIFS_SCRIPT), "--stage", stage, "--cycle", sid, "--out", str(d), *(extra or [])]
+    if stage == "xb" and (d / "xb_record.json").exists() and (d / f"xb_native_{sid}.npy").exists():
+        cmd.append("--reuse-xb")                                                    # the native xb(t) is reused (sha-verified); continuations are re-run
     env = {**os.environ, "CUDA_VISIBLE_DEVICES": gpu_uuid, "ANEMOI_INFERENCE_NUM_CHUNKS": "32"}
     t0 = time.time()
     with log.open("a") as f:
@@ -87,7 +89,7 @@ def run_cycle(sid: str, gpu: dict, log: Path, allow_retest: bool = False) -> dic
     """xb construction + 5 same-process continuations, then the new-process restart.  GPU seconds are ledgered."""
     d = cycle_dir(sid); t0 = time.time()
     xb = run_worker(sid, "xb", gpu["uuid"], log)
-    R.ledger_add("inference", phase="R0", stage="R0.2-writeback-xb", sample_id=sid, gpu_seconds=xb["wall_s"], wall_s=xb["wall_s"], gpu_uuid=gpu["uuid"], n_forwards=1 + len(xb["continuations"]))
+    R.ledger_add("inference", phase="R0", stage="R0.2-writeback-xb", sample_id=sid, gpu_seconds=xb["wall_s"], wall_s=xb["wall_s"], gpu_uuid=gpu["uuid"], n_forwards=6)
     rs = run_worker(sid, "restart", gpu["uuid"], log, ["--state", str(d / f"state_{sid}.npz")])
     R.ledger_add("inference", phase="R0", stage="R0.2-writeback-restart", sample_id=sid, gpu_seconds=rs["wall_s"], wall_s=rs["wall_s"], gpu_uuid=gpu["uuid"], n_forwards=1)
     return {"xb": xb, "restart": rs, "wall_s": round(time.time() - t0, 1)}
@@ -150,8 +152,11 @@ def analyze_cycle(sid: str, thresholds: dict | None = None) -> dict:
     validity = {k: {"finite": bool(np.isfinite(g).all()), "shape": list(g.shape), "seam_pole": seam_pole_checks(g)} for k, g in G.items()}
     out["output_validity"] = {"valid_utc_recorded": {"xb_stage": xb_rec["continuations_valid_utc"], "restart_stage": rs_rec["valid_utc"]}, "expected_t_plus_6h": (pd.Timestamp(cyc["valid_utc"].replace("Z", "")) + pd.Timedelta(hours=6)).strftime("%Y-%m-%dT%H:%M:%SZ"),
                               "per_output": validity, "channel_order_units": "82 = surface [10u,10v,2t,msl] + [z,u,v,t,q,w] × 13 levels (50…1000), physical units (CHANNEL_UNITS)"}
-    exp = out["output_validity"]["expected_t_plus_6h"]; rec_valid = out["output_validity"]["valid_utc_recorded"]
-    out["output_validity"]["valid_time_ok"] = bool(rec_valid["xb_stage"] and all(v == exp for v in rec_valid["xb_stage"].values()) and rec_valid["restart_stage"] == exp and xb_rec.get("valid_utc") == cyc["valid_utc"])
+    exp = out["output_validity"]["expected_t_plus_6h"]; rec_valid = out["output_validity"]["valid_utc_recorded"]; exp_init = cyc["valid_utc"]
+    out["output_validity"]["valid_time_ok"] = bool(rec_valid["xb_stage"] and all(v == exp for v in rec_valid["xb_stage"].values()) and rec_valid["restart_stage"] == exp
+                                                    and xb_rec.get("valid_utc") == cyc["valid_utc"] and xb_rec.get("continuation_init_utc") == exp_init and rs_rec.get("init_utc") == exp_init
+                                                    and xb_rec.get("state_date") == exp_init and rs_rec.get("state_date") == exp_init and xb_rec.get("state_sha256") == rs_rec.get("state_sha256"))
+    out["output_validity"]["recorded_init_utc"] = {"continuations": xb_rec.get("continuation_init_utc"), "restart": rs_rec.get("init_utc"), "state_date": xb_rec.get("state_date")}
     out["output_validity_ok"] = bool(out["output_validity"]["valid_time_ok"] and all(v["finite"] and v["shape"] == [82, 121, 240] and not v["seam_pole"]["seam_exceeds_interior_max_channels"] and v["seam_pole"]["polar_rows_finite"] for v in validity.values()))
     # ---- response: the perturbed variable's +6 h RMSE must exceed the largest zero-path RMSE of that channel (and be > 0); all 82 reported
     resp = {}
@@ -212,7 +217,7 @@ def main_gpu(gpu_index: int = 3) -> dict:
         raise SystemExit(f"BLOCKED: {R.blocked()}")
     gpu = R.pick_idle_gpu(gpu_index); log = R.RUN_DIR / "logs/r0_writeback.log"; log.parent.mkdir(exist_ok=True, parents=True)
     b = ResearchBinding("research_r0_native", run_dir=C.RUN_DIR, v1_manifest="auto"); th = C.read_json(C.RUN_DIR / "calibration/thresholds_e2.json")
-    planned = 8 * 2 * 600; R.check_gpu_budget("R0", planned_gpu_seconds=planned)                 # ≤ 10 min per cycle (two processes incl. model load)
+    planned = 8 * 2 * 300; R.check_gpu_budget("R0", planned_gpu_seconds=planned)                 # worst case ≤ 5 min per cycle (two processes incl. model load; D4.2b: load ≈ 30–60 s, forward 0.6–4.5 s)
     results = []; t_all = time.time()
     for sid in R.R0_TABLE_B:
         if R.stop_requested():
