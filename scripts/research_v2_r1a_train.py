@@ -38,6 +38,12 @@ def main() -> int:
     st = R.read_state(); seed_ok = (a.recipe, a.seed) in (("A0", 42), ("A1", 42), ("A0", 43), ("A1", 43))
     if not seed_ok:
         raise SystemExit("recipe / seed not in the frozen matrix (A0 s42, A1 s42, A* s43 = the passing s42 recipe)")
+    # gate order (plan §6.2): A0 s42 only after R1a.0_PASS; A1 s42 only after A0 s42 FAILED its gate; s43 only with the recipe that PASSED s42
+    state = st.get("state"); gate = st.get("gate")
+    allowed = {"A0_42": state == "R1a.0_PASS", "A1_42": state in ("A0_s42", "optional_A1_s42", "MANUAL_REVIEW", "INCONCLUSIVE") and gate == "A0_s42=FAIL",
+               "A0_43": gate in ("A0_s42=PASS", "A0_s43=PASS"), "A1_43": gate == "A1_s42=PASS"}.get(f"{a.recipe}_{a.seed}", False)
+    if not allowed and not (a.resume or a.final_only):
+        raise SystemExit(f"gate order: {a.recipe} s{a.seed} is not authorised in state {state!r} (gate {gate!r})")
     out = run_dir(a.recipe, a.seed); res_p = out / "result.json"
     if res_p.exists() and not a.final_only:
         print("already finished:", res_p); return 0

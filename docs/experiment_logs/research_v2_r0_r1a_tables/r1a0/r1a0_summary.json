@@ -1,0 +1,75 @@
+{
+ "at": "2026-12-24T03:27:11",
+ "git_head": "86a9064e94d1704dc80adf280ab300496bf37c76",
+ "state_before": "R0_PASS/READY_FOR_R1A",
+ "r0_pass": true,
+ "smoke_ok": true,
+ "resume_exact_ok": true,
+ "bench": {
+  "direct_loader": {
+   "cycles": 64,
+   "s_per_pair": 1.359279591590166,
+   "pairs_per_s": 0.7356838182423827,
+   "bytes_per_pair": 18154900.48
+  },
+  "full_validation_seconds": 498.9521105289459,
+  "train_step_data_wait_s_mean": 0.23305441184881298,
+  "train_step_compute_s_mean": 0.10569321864071148,
+  "train_step_wall_s_mean": 0.33874763048952444,
+  "peak_MiB_train": 10930.95556640625,
+  "projection": {
+   "steps_per_run": 73060,
+   "validations_per_run": 11,
+   "hours_per_formal_run": 8.490937527606405,
+   "three_formal_runs_h": 25.472812582819216,
+   "old_a_reference_h": 1.1601934465120236,
+   "total_r1a_h": 26.63300602933124,
+   "budget_r1a_h": 34.0,
+   "gpu_hours_used_before": 0.5679431177510156,
+   "within_budget": true
+  },
+  "io_rate_MiB_s_per_process": 50,
+  "workers": 4
+ },
+ "old_a_reference": {
+  "ok": true,
+  "seeds": {
+   "42": {
+    "J_new_contract": 0.9163944867595792,
+    "B_new_contract": 1.0048160862680584,
+    "anchor_old_contract_score": 0.799623140036394,
+    "historical_score": 0.7996231401390617,
+    "anchor_rel_diff_pct": -1.2839504887233704e-08,
+    "anchor_ok": true,
+    "sha256": "304862e8ca726289f4866408ef5faa9eff4bd86b8e3984e17adafa65a3207284",
+    "best_step": 48224,
+    "cycles": 1460
+   },
+   "43": {
+    "J_new_contract": 0.9167466774971055,
+    "B_new_contract": 1.0048160862680584,
+    "anchor_old_contract_score": 0.7999234034513889,
+    "historical_score": 0.7999234035534707,
+    "anchor_rel_diff_pct": -1.2761445285140741e-08,
+    "anchor_ok": true,
+    "sha256": "dbb27231c864d5591a25348a872fbd3681c61aa218e656843683e967c186d8b5",
+    "best_step": 43840,
+    "cycles": 1460
+   }
+  }
+ },
+ "gpu_hours_r1a_used": 0.757067374587059,
+ "gpu_hours_total_used": 1.095456263475948,
+ "budget": {
+  "gpu_hours_used": 0.7571,
+  "gpu_limit_hours": 34.0,
+  "hdd_on_disk_bytes": 2852795414,
+  "hdd_on_disk_GiB": 2.657,
+  "hdd_peak_limit_GiB": 20,
+  "nvme_new_GiB": 0.0,
+  "n_events": 104
+ },
+ "resource_ok": true,
+ "ok": true,
+ "verdict": "R1a.0_PASS"
+}

@@ -1,0 +1,11 @@
+{
+ "model_bitwise_equal": true,
+ "ema_bitwise_equal": true,
+ "optimizer_moments_bitwise_equal": true,
+ "resumed_run_advanced_beyond_the_40_step_checkpoint": true,
+ "steps": [
+  50,
+  10
+ ],
+ "ok": true
+}

@@ -30,6 +30,17 @@ from ..dataset_v2.plan_e import common as C
 
 SAVE_EVERY = 2000
 FIT192_PER_STRATUM = 4
+STATS_MEAN = None; STATS_STD = None                                                                    # set by Trainer.__init__ (decade statistics) for the physical-SSE conversion
+DETERMINISTIC = {"torch_use_deterministic_algorithms": True, "cudnn_deterministic": True, "flash_sdp": False, "mem_efficient_sdp": False, "CUBLAS_WORKSPACE_CONFIG": ":4096:8",
+                 "note": "exact (bitwise) resume and run-to-run reproducibility on the GPU; numerics differ from the default kernels at the 1e-8 level (measured 2026-12-24) — same science, fixed for every run"}
+
+
+def enable_deterministic() -> dict:
+    """Deterministic kernels for every formal / smoke run (must precede the first CUDA / cuBLAS call)."""
+    os.environ.setdefault("CUBLAS_WORKSPACE_CONFIG", DETERMINISTIC["CUBLAS_WORKSPACE_CONFIG"])
+    torch.use_deterministic_algorithms(True); torch.backends.cudnn.deterministic = True
+    torch.backends.cuda.enable_flash_sdp(False); torch.backends.cuda.enable_mem_efficient_sdp(False)
+    return dict(DETERMINISTIC)
 
 
 # ---------------------------------------------------------------------------------------------- model
@@ -126,10 +137,10 @@ class EMA:
     def state_dict(self) -> dict:
         return {"decay": self.decay, "shadow": {k: v.clone() for k, v in self.shadow.items()}}
 
-    def load_state_dict(self, d: dict) -> None:
+    def load_state_dict(self, d: dict, device=None) -> None:
         if abs(d["decay"] - self.decay) > 1e-12:
             raise ValueError("EMA decay differs from the checkpoint")
-        self.shadow = {k: v.clone() for k, v in d["shadow"].items()}
+        self.shadow = {k: (v.clone() if device is None else v.to(device)) for k, v in d["shadow"].items()}
 
 
 def lr_schedule(step: int, warmup: int = R.R1A["warmup_steps"], max_steps: int = R.R1A["max_updates"], floor: float = R.R1A["lr_floor_fraction"]) -> float:
@@ -160,7 +171,11 @@ def evaluate(model, loader, device, static, strata: dict[str, np.ndarray], per_c
     """EMA copy (and optionally the RAW weights on the same batches) against the ERA5 target; BG = the background itself.  Per-cycle cos-lat SSE
     per channel and per spatial stratum are appended to ``per_cycle``; pooled metrics are computed by the caller from the pooled sums."""
     model.eval(); raw_model = raw_model.eval() if raw_model is not None else None
+    global STATS_MEAN, STATS_STD
+    if STATS_MEAN is None:                                                                             # (the bench calls evaluate without a Trainer)
+        st_ = ST.decade_stats(); STATS_MEAN, STATS_STD = st_["mean"], st_["std"]
     g = static.tensor().to(device); latw = MT.lat_weights(device); strat_t = {k: torch.as_tensor(v, device=device) for k, v in strata.items()}
+    mean = torch.as_tensor(STATS_MEAN, dtype=torch.float32, device=device)[:, None, None]; std = torch.as_tensor(STATS_STD, dtype=torch.float32, device=device)[:, None, None]
     sse = np.zeros(82); sse_raw = np.zeros(82); sse_bg = np.zeros(82); den = 0.0; n = 0; t0 = time.time()
     strat_acc = {k: {"sse": np.zeros(82), "sse_raw": np.zeros(82), "sse_bg": np.zeros(82), "den": MT.den_of_mask(v, latw)} for k, v in strata.items()}
     for batch in loader:
@@ -170,7 +185,9 @@ def evaluate(model, loader, device, static, strata: dict[str, np.ndarray], per_c
         if not torch.isfinite(pred).all():
             raise ValueError("non-finite EMA evaluation output")
         pr = raw_model(x, g1)["analysis"] if raw_model is not None else None
-        s_m = MT.sse_channels(pred, y, latw).cpu().numpy(); s_b = MT.sse_channels(x, y, latw).cpu().numpy(); s_r = MT.sse_channels(pr, y, latw).cpu().numpy() if pr is not None else None
+        phys = lambda t_: t_ * std + mean if t_ is not None else None                                    # per-cycle records are PHYSICAL SSE (cos-lat weighted); the score scales by σ² once
+        xp, yp, pp, rp = phys(x), phys(y), phys(pred), phys(pr)
+        s_m = MT.sse_channels(pp, yp, latw).cpu().numpy(); s_b = MT.sse_channels(xp, yp, latw).cpu().numpy(); s_r = MT.sse_channels(rp, yp, latw).cpu().numpy() if rp is not None else None
         d_b = float(MT.DEN_UNIT) * x.shape[0]
         sse += s_m; sse_bg += s_b; den += d_b; n += x.shape[0]
         if s_r is not None:
@@ -181,9 +198,9 @@ def evaluate(model, loader, device, static, strata: dict[str, np.ndarray], per_c
             if s_r is not None:
                 rec["sse_raw"] = s_r.tolist()
         for k, m in strat_t.items():
-            e = MT.sse_masked(pred, y, m, latw).cpu().numpy(); b = MT.sse_masked(x, y, m, latw).cpu().numpy()
+            e = MT.sse_masked(pp, yp, m, latw).cpu().numpy(); b = MT.sse_masked(xp, yp, m, latw).cpu().numpy()
             strat_acc[k]["sse"] += e; strat_acc[k]["sse_bg"] += b
-            r_ = MT.sse_masked(pr, y, m, latw).cpu().numpy() if pr is not None else None
+            r_ = MT.sse_masked(rp, yp, m, latw).cpu().numpy() if rp is not None else None
             if r_ is not None:
                 strat_acc[k]["sse_raw"] += r_
             if rec is not None:
@@ -219,6 +236,8 @@ def fit192(seed: int = 20261223, ids: list[str] | None = None) -> list[str]:
     out = []
     for j, (m, h) in enumerate((m, h) for m in range(1, 13) for h in (0, 6, 12, 18)):
         stratum = sorted((c for c in nc if c["month"] == m and c["hour"] == h), key=lambda c: hashlib.sha256(f"fit192|{seed}|{c['sample_id']}".encode()).hexdigest())
+        if not stratum:                                                                                # (trial runs on a tiny id subset: empty strata are skipped)
+            continue
         years = sorted({c["year"] for c in stratum})
         start = (j * FIT192_PER_STRATUM) % len(years)                                               # rotating year window (4 of 10 per stratum) → every training year gets 19–20 of the 192 cycles
         for k in range(FIT192_PER_STRATUM):
@@ -239,11 +258,13 @@ class Trainer:
         self.recipe = recipe; self.seed = int(seed); self.out = Path(out); self.out.mkdir(parents=True, exist_ok=True); self.trial = trial
         self.device = torch.device("cuda:0"); torch.set_num_threads(4)
         torch.backends.cuda.matmul.allow_tf32 = False; torch.backends.cudnn.allow_tf32 = False
+        self.deterministic = enable_deterministic()
         self.device_info = R.device_guard()
         self.max_steps = int(max_steps if max_steps is not None else R.R1A["max_updates"]); self.validate_every = int(validate_every if validate_every is not None else R.R1A["validate_every"])
         self.droppath = R.R1A["droppath_max"] if recipe == "A1" else None
         random.seed(self.seed); np.random.seed(self.seed); torch.manual_seed(self.seed)
         self.stats = ST.decade_stats(); self.weights = torch.as_tensor(self.stats["weights"]); self.mean, self.std = self.stats["mean"], self.stats["std"]
+        global STATS_MEAN, STATS_STD; STATS_MEAN, STATS_STD = self.stats["mean"], self.stats["std"]
         self.static = ST.StaticFields(); self.strata = self.static.strata()
         self.train = RL.DecadeNC(ids=train_ids); self.val = RL.ValidationNC(ids=val_ids)
         if (train_ids or val_ids) and not trial:
@@ -254,7 +275,7 @@ class Trainer:
         self.fit192 = fit192(ids=self.train.ids)
         self.workers = int(workers); self.io_rate = io_rate_MiB_s
         if self.io_rate:
-            RL.set_io_rate(self.io_rate / max(1, self.workers))
+            RL.set_io_rate(self.io_rate / max(1, self.workers), per_worker=True)                 # per-process cap; spawned workers re-apply it
         self.model, self.dp = build_model(self.seed, self.droppath, dp_seed=self.seed + 10_000); self.model.to(self.device)
         self.n_params = models.parameter_count(self.model)
         self.ema = EMA(self.model, R.R1A["ema_decay"])
@@ -262,10 +283,9 @@ class Trainer:
         self.sched = torch.optim.lr_scheduler.LambdaLR(self.optim, lambda s: lr_schedule(s, max_steps=self.max_steps))
         self.sig = self.signature()
         self.step = 0; self.best = float("inf"); self.best_step = None; self.bad = 0; self.stopped_early = False; self.epochs_done = 0; self.gpu_hours_before = 0.0
-        self.val_loader = DataLoader(self.val, batch_size=1, shuffle=False, num_workers=self.workers, collate_fn=RL.collate, pin_memory=True,
-                                     **({"multiprocessing_context": "spawn", "persistent_workers": True, "prefetch_factor": 4} if self.workers else {}))
-        self.fit_loader = DataLoader(Subset(self.train, [self.train.ids.index(s) for s in self.fit192]), batch_size=1, shuffle=False, num_workers=self.workers, collate_fn=RL.collate, pin_memory=True,
-                                     **({"multiprocessing_context": "spawn", "persistent_workers": True, "prefetch_factor": 4} if self.workers else {}))
+        kw = {"multiprocessing_context": "spawn", "persistent_workers": True, "prefetch_factor": 4, "worker_init_fn": RL.worker_init_fn} if self.workers else {}
+        self.val_loader = DataLoader(self.val, batch_size=1, shuffle=False, num_workers=self.workers, collate_fn=RL.collate, pin_memory=True, **kw)
+        self.fit_loader = DataLoader(Subset(self.train, [self.train.ids.index(s) for s in self.fit192]), batch_size=1, shuffle=False, num_workers=self.workers, collate_fn=RL.collate, pin_memory=True, **kw)
         self.eval_model = None                                   # EMA copy is built lazily (same construction, weights replaced)
 
     # ---- signature / config -------------------------------------------------------------------------------------
@@ -273,7 +293,7 @@ class Trainer:
         return {"recipe": self.recipe, "seed": self.seed, "model_config": dict(self.model.config), "parameters": self.n_params, "droppath": self.dp.describe() if self.dp else None,
                 "train": self.train.signature(), "val": self.val.signature(), "static_sha256": self.static.standardized_sha256, "max_steps": self.max_steps, "validate_every": self.validate_every,
                 "ema_decay": R.R1A["ema_decay"], "optimizer": {"lr": R.R1A["lr"], "wd": R.R1A["weight_decay"], "betas": list(R.R1A["betas"]), "eps": R.R1A["eps"], "amsgrad": R.R1A["amsgrad"], "clip": R.R1A["grad_clip"]},
-                "warmup": R.R1A["warmup_steps"], "lr_floor": R.R1A["lr_floor_fraction"], "batch_size": R.R1A["batch_size"], "precision": "float32, TF32 off", "trial": self.trial,
+                "warmup": R.R1A["warmup_steps"], "lr_floor": R.R1A["lr_floor_fraction"], "batch_size": R.R1A["batch_size"], "precision": "float32, TF32 off", "deterministic": self.deterministic, "trial": self.trial,
                 "fit192_sha256": hashlib.sha256("\n".join(self.fit192).encode()).hexdigest(), "research_code_sha256": R.research_code_sha256()}
 
     def write_config(self) -> dict:
@@ -287,7 +307,7 @@ class Trainer:
         payload = {"model": self.model.state_dict(), "ema": self.ema.state_dict(), "optimizer": self.optim.state_dict(), "scheduler": self.sched.state_dict(), "step": self.step,
                    "best": self.best, "best_step": self.best_step, "bad": self.bad, "epochs_done": self.epochs_done, "signature": self.sig, "recipe": self.recipe, "seed": self.seed,
                    "rng_python": random.getstate(), "rng_numpy": np.random.get_state(), "rng_torch": torch.get_rng_state(), "rng_cuda": torch.cuda.get_rng_state_all(),
-                   "droppath": self.dp.state_dict() if self.dp else None, "position_in_epoch": self.step % R.R1A["updates_per_epoch"], "epoch": self.step // R.R1A["updates_per_epoch"],
+                   "droppath": self.dp.state_dict() if self.dp else None, "position_in_epoch": self.step % len(self.train), "epoch": self.step // len(self.train),
                    "gpu_hours_before": self.gpu_hours_before, **(extra or {})}
         fd, tmp = tempfile.mkstemp(prefix=name, suffix=".tmp", dir=self.out); os.close(fd)
         torch.save(payload, tmp); os.replace(tmp, self.out / name)
@@ -296,12 +316,12 @@ class Trainer:
         ck = torch.load(path, map_location="cpu", weights_only=False)
         if ck["signature"] != self.sig:
             raise PermissionError("checkpoint signature (config / data / code / device recipe) differs — refusing resume")
-        self.model.load_state_dict(ck["model"], strict=True); self.ema.load_state_dict(ck["ema"]); self.optim.load_state_dict(ck["optimizer"]); self.sched.load_state_dict(ck["scheduler"])
+        self.model.load_state_dict(ck["model"], strict=True); self.ema.load_state_dict(ck["ema"], device=self.device); self.optim.load_state_dict(ck["optimizer"]); self.sched.load_state_dict(ck["scheduler"])
         self.step, self.best, self.best_step, self.bad, self.epochs_done = ck["step"], ck["best"], ck["best_step"], ck["bad"], ck["epochs_done"]
         self.gpu_hours_before = float(ck.get("gpu_hours_before", 0.0))
         if self.dp and ck.get("droppath"):
             self.dp.load_state_dict(ck["droppath"])
-        random.setstate(ck["rng_python"]); np.random.set_state(ck["rng_numpy"]); torch.set_rng_state(ck["rng_torch"]); torch.cuda.set_rng_state_all([s.to(self.device) for s in ck["rng_cuda"]])
+        random.setstate(ck["rng_python"]); np.random.set_state(ck["rng_numpy"]); torch.set_rng_state(ck["rng_torch"]); torch.cuda.set_rng_state_all([torch.as_tensor(s, dtype=torch.uint8).cpu() for s in ck["rng_cuda"]])
         self.resumed_from = {"path": str(path), "sha256": R.sha256_file(path), "step": self.step}
 
     # ---- validation --------------------------------------------------------------------------------------------
@@ -354,12 +374,13 @@ class Trainer:
         torch.cuda.reset_peak_memory_stats(); t_start = time.time(); start_step = self.step; train_s = 0.0; data_s = 0.0; t_gpu0 = time.time()
         if self.step == 0:
             self.validate(-1, "step0", self.out / "per_cycle_val_step0.jsonl"); self._select_init()
-        epoch = self.step // R.R1A["updates_per_epoch"]; offset = self.step % R.R1A["updates_per_epoch"]
+        n_ep = len(self.train)                                                                         # 14,612 for formal runs (== updates_per_epoch); the actual split length for trial subsets
+        epoch = self.step // n_ep; offset = self.step % n_ep
         acc = {"loss": 0.0, "gn": 0.0, "clip": 0, "n": 0}; t_prev_end = time.perf_counter()
         while self.step < self.max_steps:
-            full_order = sample_order(self.seed, epoch); digest = order_digest(full_order); order = full_order[offset:]
+            full_order = sample_order(self.seed, epoch, n=n_ep); digest = order_digest(full_order); order = full_order[offset:]
             loader = DataLoader(Subset(self.train, order), batch_size=1, shuffle=False, num_workers=self.workers, collate_fn=RL.collate, pin_memory=True,
-                                **({"multiprocessing_context": "spawn", "prefetch_factor": 4} if self.workers else {}))
+                                **({"multiprocessing_context": "spawn", "prefetch_factor": 4, "worker_init_fn": RL.worker_init_fn} if self.workers else {}))
             for batch in loader:
                 self.model.train()
                 assert_train_batch([{"sample_id": s_, "role": r, "eval_only": e} for s_, r, e in zip(batch["sample_id"], batch["role"], batch["eval_only"])], self.train.binding)
@@ -399,6 +420,8 @@ class Trainer:
                         self.stopped_early = True; break
                 if stop_after_steps and (self.step - start_step) >= stop_after_steps:
                     self.save("last.pt"); print("STOP_AFTER_STEPS", self.step, flush=True); return {"status": "STOP_AFTER_STEPS", "step": self.step}
+                if self.step >= self.max_steps:
+                    break                                                                                # never overrun the fixed update budget inside an epoch
             if self.stopped_early:
                 break
             self.epochs_done += 1; epoch += 1; offset = 0

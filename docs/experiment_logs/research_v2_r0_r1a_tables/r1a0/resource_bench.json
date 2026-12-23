@@ -1,0 +1,41 @@
+{
+ "device": {
+  "physical_index": 3,
+  "uuid": "7f325da3-4c4e-9abc-9b82-13bd9b7dac72",
+  "name": "NVIDIA RTX PRO 6000 Blackwell Workstation Edition",
+  "cuda_visible_devices": "3",
+  "memory_used_MiB_at_start": 15,
+  "memory_total_MiB": 97247,
+  "utilization_percent_at_start": 0,
+  "torch_cuda_version": "13.0",
+  "total_memory_GiB": 94.97,
+  "torch_version": "2.13.0+cu130",
+  "inside_process_device": "cuda:0"
+ },
+ "io_rate_MiB_s_per_process": 50,
+ "workers": 4,
+ "direct_loader": {
+  "cycles": 64,
+  "s_per_pair": 1.359279591590166,
+  "pairs_per_s": 0.7356838182423827,
+  "bytes_per_pair": 18154900.48
+ },
+ "full_validation_seconds": 498.9521105289459,
+ "validation_cycles": 1460,
+ "train_step_data_wait_s_mean": 0.23305441184881298,
+ "train_step_compute_s_mean": 0.10569321864071148,
+ "train_step_wall_s_mean": 0.33874763048952444,
+ "peak_MiB_train": 10930.95556640625,
+ "projection": {
+  "steps_per_run": 73060,
+  "validations_per_run": 11,
+  "hours_per_formal_run": 8.490937527606405,
+  "three_formal_runs_h": 25.472812582819216,
+  "old_a_reference_h": 1.1601934465120236,
+  "total_r1a_h": 26.63300602933124,
+  "budget_r1a_h": 34.0,
+  "gpu_hours_used_before": 0.5679431177510156,
+  "within_budget": true
+ },
+ "wall_s": 680.8473246097565
+}

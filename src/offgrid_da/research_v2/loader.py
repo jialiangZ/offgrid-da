@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import os
 from pathlib import Path
 
 import numpy as np
@@ -22,9 +23,20 @@ from ..dataset_v2.plan_e import common as C
 _IO_RATE: dict = {"bytes_per_s": None, "read": 0, "t0": None}     # per-process HDD read pacing (shared-HDD constraint, plan §1)
 
 
-def set_io_rate(mib_s: float | None) -> None:
-    """Cap this process's background + target reads at ``mib_s`` MiB/s (token-bucket style: sleep so that the running average stays ≤ cap)."""
+def set_io_rate(mib_s: float | None, per_worker: bool = False) -> None:
+    """Cap this process's background + target reads at ``mib_s`` MiB/s (sleep so that the running average stays ≤ cap).  With ``per_worker``
+    the value is also exported so that spawned DataLoader workers apply the same per-process cap."""
     _IO_RATE["bytes_per_s"] = None if not mib_s else float(mib_s) * 2 ** 20; _IO_RATE["read"] = 0; _IO_RATE["t0"] = None
+    if per_worker:
+        os.environ["OFFGRID_DA_RESEARCH_IO_RATE_MIB_S"] = str(mib_s)
+    else:
+        os.environ.pop("OFFGRID_DA_RESEARCH_IO_RATE_MIB_S", None)
+
+
+def worker_init_fn(_: int) -> None:                                                                   # DataLoader workers (spawn) re-import the module: re-apply the pace
+    cap = os.environ.get("OFFGRID_DA_RESEARCH_IO_RATE_MIB_S")
+    if cap:
+        set_io_rate(float(cap))
 
 
 def _pace(n_bytes: int) -> None:
