@@ -1,0 +1,96 @@
+{
+ "experiment_id": "dataset_v2_cplus",
+ "stage": "D5.3b (seal closeout, metadata-only)",
+ "run_id": "20261221b",
+ "registered_at": "2026-12-23T19:20:28",
+ "registered_by": "server agent",
+ "plan": {
+  "path": "docs/DATASET_V2_PLAN_E_D53B_CLOSEOUT.md",
+  "commit": "eea9005aff639825cdba5f1404e9fff7b38bb335",
+  "document_sha256": "b5406564844f7b26366a76bd431d1d381e4f89f361ac7426d7787c0dfd51ae0d",
+  "stages": [
+   "D5.3b-A",
+   "D5.3b-B",
+   "D5.3b-C",
+   "D5.3b-D"
+  ],
+  "baseline_main": "4d374e121bd9570fb4442d0d0dd5617aa5ba7564",
+  "synced_to": "d5754fafcd2761d86a45cdf14fc3c271a0cd7fe8"
+ },
+ "frozen_inputs": {
+  "release_signature": "d7328640f793c7e9bb8f7dbf94e64d49f98f4b0e7beb9562ac8ab4942cd4dbfd",
+  "run_code_sha256": "493ce4143865c6e6bcdb5593e69bbdf19b15418b5dc39f48c152bc778e552d11",
+  "NC_status_sha256": "55096d8b4e2caef4edbe3beefb6c26756abee21bd6c90478bfa82f9f9f129fe0",
+  "NC_status_status": "NC_READY",
+  "NC_release_signature_at_freeze": "c46743745f7461a13d476e1f10ccb84c65a13a461e3085535006bac8641a027f",
+  "SEALED_sha256": "bbdf609cb159cf72bcef4daf1594ce23f45b78629518fbfa917d97453e69b113",
+  "SEALED_sealed_at": "2026-12-23T18:09:47",
+  "SEALED_superseded_1_sha256": "bde3d1f4fbecb4e4f9fcf2261624609e66a39b764ff7da4579ee8e1bc06e09e4",
+  "thresholds_e2_sha256": "3cb5335943bd11c463756f64c8ac0d8523837fd461dd1f9d7395126455b031e8",
+  "validation_sha256": "7d498571bd4e9ccd928d2410aaa9afac1e6fa3d10552f0d36dd975f57eff5d93",
+  "recompute_sha256": "37008f1f9e552d088786a7fe9d1f534e310b01f51101eb73da0bc01a96145bf2",
+  "fault_injection_sha256": "be1d8d806875f894763d01c845f95fca31cb8444d59c2b4ee1021e5a0d602bc5",
+  "rule": "all read-only; never deleted, overwritten or re-issued; the original SEALED.json stays the closing guard throughout"
+ },
+ "access_scope": {
+  "allowed": [
+   "read existing JSON / CSV / manifest / log files of the run root (structure, calendar, counts, SHA, paths, source status)",
+   "stat() of artefact paths and reconciliation against manifests",
+   "synthetic fixtures under /tmp/opencode or the closeout dir (free read/write)",
+   "the existing 120-month NC re-verification required by the E-v2 re-issue rule (signature + structure only; no new error / statistic)"
+  ],
+  "forbidden": [
+   "opening / decoding / re-hashing any 2023 NPZ, NetCDF, parquet or BUFR artefact",
+   "regenerating backgrounds, observation views, innovations or any model output",
+   "external scientific downloads",
+   "AIFS / GPU inference, training, scoring, D6",
+   "removing SEALED.json, creating OPEN, running the prep2023 automatic chain",
+   "2024-2025 access"
+  ]
+ },
+ "samples": {
+  "cycles_2023_metadata": 1460,
+  "phases": [
+   0,
+   6,
+   12,
+   18
+  ],
+  "per_phase": 365,
+  "nc_months_reverified_on_reissue": 120,
+  "nc_cycles": 14612
+ },
+ "expected_findings_to_reproduce_on_old_code": {
+  "F1": "Binding('prep2023') with SEALED present: era5 / metar_view / aircraft_view / drifter_view for 2023 IDs resolve and open_numeric calls the opener (no permission gate); background fails with PathError only because the canonical directory is wrong",
+  "F2": "prep2023.seal() / cmd_seal accept a summary with complete=0 or missing tables and write a certificate",
+  "F3": "tables() leaves metar_records / metar_tokens / metar_heldout empty (manifest fields are n_records / n_tokens_context_latest / n_heldout)",
+  "F4": "load_nc_stats accepts an NC_status with reload_pending=true / reload_ok=null"
+ },
+ "acceptance_after_fix": [
+  "permission refusal before path / IO for every legal 2023 kind under SEALED, no OPEN, expired OPEN, dead holder, foreign root; opener calls = 0 (spy openers)",
+  "synthetic unsealed + authorised preparation state binds the real monthly directory and manifests",
+  "metadata purpose grants no numeric read",
+  "NC loader: terminal-only (pending / reload_ok false / sha mismatch / year scope refused; 2008-2017 positive)",
+  "seal transaction: hard failures (complete=0, wrong summary, missing table, wrong SHA, duplicate ID, OPEN present, wrong root, predecessor mismatch, interrupted publish) produce no valid successor; idempotent re-run",
+  "METAR three columns 1460/1460 filled from the existing manifest, join 1:1, n_heldout <= n_records",
+  "offline regression 0 failed; READY re-issued per the E-v2 rules with 120 months re-verified; numeric evidence SHAs unchanged"
+ ],
+ "resources": {
+  "gpu": "<= 0.5 GPU-h, one GPU (physical 2 or 3) only, only if idle, pinned by CUDA_VISIBLE_DEVICES index/UUID; CPU-only otherwise",
+  "hdd_new": "<= 1 GiB (logs / fixtures / metadata; no raw copies)",
+  "nvme": 0,
+  "cpu_workers": "<= 4",
+  "heavy_io_paths": 1,
+  "MemoryHigh": "<= 48 GiB",
+  "long_jobs": "tmux with a unique lock and STOP awareness",
+  "max_failures_per_stage": 3,
+  "ledger": "appended to the existing E-v2 ledger (never reset)"
+ },
+ "stop_conditions": [
+  "any baseline reconciliation mismatch of the real 2023 metadata",
+  "a fix that would require new numeric / byte reads of real 2023 artefacts",
+  "resource limit about to be exceeded",
+  "any signature conflict that cannot be shown consistent"
+ ],
+ "verdict_rule": "all hard gates PASS -> D5.3b_CLOSEOUT_PASS (engineering acceptance only; not a READY_FOR_D6 and not a scoring authorisation); any FAIL -> D5.3b_BLOCKED with evidence, old seal kept; D6 never started"
+}
