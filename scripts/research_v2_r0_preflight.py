@@ -53,8 +53,8 @@ def preflight() -> dict:
     rec["dateline_shift16_equivariant_rtol"] = bool(torch.allclose(inc_s, torch.roll(inc0, 16, dims=-1), rtol=1e-4, atol=1e-5))
     rec["pole_rows_finite_and_cropped"] = bool(torch.isfinite(inc0[:, :, 0]).all() and torch.isfinite(inc0[:, :, -1]).all()) and list(inc0.shape[-2:]) == [121, 240]
     # normalisation round trip on the real pair + physical plausibility
-    rt = ST.round_trip(it["background"].numpy(), st["mean"], st["std"], rtol=1e-6, atol=1e-6)
-    rec["normalisation_round_trip_max_abs"] = rt; rec["real_pair_physical"] = {"t2m_min_max": [float(it["background"][2].min()), float(it["background"][2].max())], "msl_min_max": [float(it["background"][3].min()), float(it["background"][3].max())]}
+    rt = ST.round_trip(it["background"].numpy(), st["mean"], st["std"]); rt_t = ST.round_trip(it["target"].numpy(), st["mean"], st["std"])
+    rec["normalisation_round_trip"] = {"background": rt, "target": rt_t}; rec["real_pair_physical"] = {"t2m_min_max": [float(it["background"][2].min()), float(it["background"][2].max())], "msl_min_max": [float(it["background"][3].min()), float(it["background"][3].max())]}
     # error-summary precision: pooled SSE over two real pairs == Σ per-cycle; the score from pooled == direct float64 computation
     with torch.inference_mode():
         p0 = model(x, g.expand(1, -1, -1, -1))["analysis"]
@@ -91,7 +91,7 @@ def preflight() -> dict:
     except RB.EvalOnlyError:
         rec["validation_item_refused"] = True
     rec["signed_loader_ok"] = train.signature()["state_stats_sha256"] == st["state_stats_sha256"] and val.signature()["role"] == "validation"
-    rec["ok"] = bool(rec["zero_head_identity_exact"] and rec["dateline_shift16_equivariant_rtol"] and rec["pole_rows_finite_and_cropped"] and rt < 1e-5 and rec["error_summary_pooled_equals_sum_max_rel"] < 1e-9
+    rec["ok"] = bool(rec["zero_head_identity_exact"] and rec["dateline_shift16_equivariant_rtol"] and rec["pole_rows_finite_and_cropped"] and rt["max_err_in_normalized_ulp"] <= 1.0 and rt_t["max_err_in_normalized_ulp"] <= 1.0 and rec["error_summary_pooled_equals_sum_max_rel"] < 1e-9
                      and rec["score_identity_abs_diff"] < 1e-12 and rec["train_step"]["all_param_grads_finite"] and rec["train_step"]["n_params_without_grad"] == 0 and rec["train_step"]["grad_norm"] > 0
                      and rec["train_step"]["static_embedding_grad_nonzero"] and rec["train_step"]["weights_changed"] and rec["ema_reload_exact"] and rec["droppath"]["masks_sampled"] > 0
                      and rec["droppath"]["train_outputs_differ_across_draws"] and rec["droppath"]["eval_identical"] and rec["validation_item_refused"] and rec["signed_loader_ok"]

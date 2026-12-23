@@ -147,8 +147,9 @@ class Era5ShardShas:
 
     def record(self, path: Path, sha: str, how: str) -> None:
         size, mt = self._stat(path)
-        self.local[str(path)] = {"sha256": sha, "bytes": size, "mtime_ns": mt, "how": how, "at": R.timestamp()}
-        R.atomic_json(self.ledger_path, self.local); self.verified_this_process[str(path)] = True
+        cur = json.loads(self.ledger_path.read_text()) if self.ledger_path.exists() else {}        # merge with the file (several instances share the ledger)
+        cur[str(path)] = {"sha256": sha, "bytes": size, "mtime_ns": mt, "how": how, "at": R.timestamp()}
+        self.local = cur; R.atomic_json(self.ledger_path, self.local); self.verified_this_process[str(path)] = True
 
     def stat_ok(self, path: Path) -> bool:
         """Cheap check used by worker processes: the shard's (bytes, mtime_ns) equal those bound to the verified hash."""

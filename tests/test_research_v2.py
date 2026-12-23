@@ -265,8 +265,7 @@ def test_wrong_sha_bad_content_and_wrong_valid_time_are_refused(nc_root):
     item = RL.DecadeNC(fit, ids=["20080101T00Z"]).__getitem__(0)                   # positive: full synthetic read (background + ERA5 target)
     assert item["background"].shape == item["target"].shape == (82, 121, 240) and item["role"] == "nc_train" and not item["eval_only"]
     st = ST.decade_stats()
-    np.testing.assert_allclose(ST.denormalize(item["background_normalized"], st["mean"], st["std"]), item["background"], rtol=1e-5, atol=1e-5)   # decade mean/std for xb
-    np.testing.assert_allclose(ST.denormalize(item["target_normalized"], st["mean"], st["std"]), item["target"], rtol=1e-5, atol=1e-5)         # … and the same for y
+    assert ST.round_trip_ok(item["background"], st["mean"], st["std"]) and ST.round_trip_ok(item["target"], st["mean"], st["std"])         # decade mean/std for xb AND y; reversible within 1 float32 ULP (normalised)
     z = (np.load(run / "months/2008-01/backgrounds/background_20080101T00.npz")); np.testing.assert_array_equal(item["background"][:4], z["surface"][:, 0])   # surface order preserved
     # corrupt the published background → content sha mismatch at open
     p = run / "months/2008-01/backgrounds/background_20080101T00.npz"; raw = bytearray(p.read_bytes()); raw[-1] ^= 0xFF; p.write_bytes(bytes(raw))

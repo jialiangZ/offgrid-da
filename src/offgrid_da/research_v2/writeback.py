@@ -150,7 +150,9 @@ def analyze_cycle(sid: str, thresholds: dict | None = None) -> dict:
     validity = {k: {"finite": bool(np.isfinite(g).all()), "shape": list(g.shape), "seam_pole": seam_pole_checks(g)} for k, g in G.items()}
     out["output_validity"] = {"valid_utc_recorded": {"xb_stage": xb_rec["continuations_valid_utc"], "restart_stage": rs_rec["valid_utc"]}, "expected_t_plus_6h": (pd.Timestamp(cyc["valid_utc"].replace("Z", "")) + pd.Timedelta(hours=6)).strftime("%Y-%m-%dT%H:%M:%SZ"),
                               "per_output": validity, "channel_order_units": "82 = surface [10u,10v,2t,msl] + [z,u,v,t,q,w] × 13 levels (50…1000), physical units (CHANNEL_UNITS)"}
-    out["output_validity_ok"] = all(v["finite"] and v["shape"] == [82, 121, 240] and not v["seam_pole"]["seam_exceeds_interior_max_channels"] and v["seam_pole"]["polar_rows_finite"] for v in validity.values())
+    exp = out["output_validity"]["expected_t_plus_6h"]; rec_valid = out["output_validity"]["valid_utc_recorded"]
+    out["output_validity"]["valid_time_ok"] = bool(rec_valid["xb_stage"] and all(v == exp for v in rec_valid["xb_stage"].values()) and rec_valid["restart_stage"] == exp and xb_rec.get("valid_utc") == cyc["valid_utc"])
+    out["output_validity_ok"] = bool(out["output_validity"]["valid_time_ok"] and all(v["finite"] and v["shape"] == [82, 121, 240] and not v["seam_pole"]["seam_exceeds_interior_max_channels"] and v["seam_pole"]["polar_rows_finite"] for v in validity.values()))
     # ---- response: the perturbed variable's +6 h RMSE must exceed the largest zero-path RMSE of that channel (and be > 0); all 82 reported
     resp = {}
     for k, ch in RESPONSE.items():

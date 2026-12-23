@@ -72,11 +72,18 @@ def denormalize(xn: np.ndarray, mean: np.ndarray, std: np.ndarray) -> np.ndarray
     return (xn.astype(np.float64) * std[:, None, None] + mean[:, None, None]).astype(np.float32)
 
 
-def round_trip(x: np.ndarray, mean: np.ndarray, std: np.ndarray, rtol: float = 1e-6, atol: float = 1e-6) -> float:
-    back = denormalize(normalize(x, mean, std), mean, std)
-    if not np.allclose(back, x, rtol=rtol, atol=atol):
-        raise ValueError("normalisation round trip failed")
-    return float(np.max(np.abs(back - x)))
+def round_trip(x: np.ndarray, mean: np.ndarray, std: np.ndarray) -> dict:
+    """Reversibility of the float32 normalised representation: ``denormalize(normalize(x))`` must return ``x`` within one float32 ULP of the
+    *normalised* value (the physical resolution of the representation is ULP(xn)·σ per channel — e.g. ≈ 6e-5 m²/s² for z_1000 whose mean is
+    736 and σ 1080 while physical values near 0 exist; that is a property of float32 normalisation, not a data defect)."""
+    xn = normalize(x, mean, std).astype(np.float64); back = denormalize(xn.astype(np.float32), mean, std).astype(np.float64)
+    err_n = np.abs(back - x.astype(np.float64)) / std[:, None, None]
+    ulp = np.spacing(np.abs(xn.astype(np.float32))).astype(np.float64); ulp = np.where(ulp == 0, np.finfo(np.float32).tiny, ulp)
+    return {"max_err_in_normalized_ulp": float((err_n / ulp).max()), "max_abs_err_physical": float(np.abs(back - x.astype(np.float64)).max()), "worst_channel": C.CHANNELS_SHORT[int(np.unravel_index(np.argmax(err_n / ulp), err_n.shape)[0])]}
+
+
+def round_trip_ok(x: np.ndarray, mean: np.ndarray, std: np.ndarray) -> bool:
+    return round_trip(x, mean, std)["max_err_in_normalized_ulp"] <= 1.0
 
 
 # ---------------------------------------------------------------------------------------------- old (reference-only) statistics

@@ -191,7 +191,7 @@ def reconcile(selection: list[dict], out_dir: Path) -> dict:
             adapter = vds.__getitem__(va_ids.index(sid))
             direct_bg = dio.read_background(v); direct_tg = dio.read_target(v)
         bg_eq = bool(np.array_equal(adapter["background"], direct_bg)); tg_eq = bool(np.array_equal(adapter["target"], direct_tg))
-        rt = ST.round_trip(adapter["background"], mean, std, rtol=1e-6, atol=1e-6); rt_t = ST.round_trip(adapter["target"], mean, std, rtol=1e-6, atol=1e-6)
+        rt = ST.round_trip(adapter["background"], mean, std); rt_t = ST.round_trip(adapter["target"], mean, std)
         bgn = ST.normalize(direct_bg, mean, std); n_eq = bool(np.array_equal(bgn, adapter["background_normalized"]))
         # channel layout: the 4 surface rows equal the npz surface rows; upper 78 = variable-major / level-minor of the npz level array
         with (fit if r["split"] == "train" else val).open_numeric(sid, "background") as z:
@@ -203,10 +203,10 @@ def reconcile(selection: list[dict], out_dir: Path) -> dict:
         # score terms of this single cycle under the new contract (diagnostic; pooled scores are computed in R1a)
         sse_bg = MT.sse_channels(__import__("torch").from_numpy(adapter["background"])[None], __import__("torch").from_numpy(adapter["target"])[None]).numpy()
         row = {"index": r["index"], "split": r["split"], "sample_id": sid, "hour": r["hour"], "season": r["season"], "year": r["year"], "role": adapter["role"], "eval_only": adapter["eval_only"],
-               "background_bitwise_equal": bg_eq, "target_bitwise_equal": tg_eq, "normalized_bitwise_equal": n_eq, "round_trip_max_abs_bg": rt, "round_trip_max_abs_tg": rt_t, "channel_layout_ok": layout_ok,
+               "background_bitwise_equal": bg_eq, "target_bitwise_equal": tg_eq, "normalized_bitwise_equal": n_eq, "round_trip_bg": rt, "round_trip_tg": rt_t, "channel_layout_ok": layout_ok,
                "den": den, "den_ok": den_ok, "units": units, "units_plausible": bool(plausible), "finite": bool(np.isfinite(adapter["background"]).all() and np.isfinite(adapter["target"]).all()),
                "bg_sha256": (fit if r["split"] == "train" else val).bind(sid, "background").sha256, "single_cycle_score_bg": MT.score_from_sse(sse_bg, den, st["weights"], std), "read_s": round(time.time() - t1, 2)}
-        row["ok"] = bool(bg_eq and tg_eq and n_eq and layout_ok and den_ok and plausible and row["finite"] and rt < 1e-5 and rt_t < 1e-5)
+        row["ok"] = bool(bg_eq and tg_eq and n_eq and layout_ok and den_ok and plausible and row["finite"] and rt["max_err_in_normalized_ulp"] <= 1.0 and rt_t["max_err_in_normalized_ulp"] <= 1.0)
         rows.append(row); print(json.dumps({k: row[k] for k in ("sample_id", "ok", "background_bitwise_equal", "target_bitwise_equal", "read_s")}), flush=True)
     df = pd.DataFrame(rows); df.to_csv(out_dir / "reconciliation_96_rows.csv", index=False)
     strata = sf.strata()

@@ -137,6 +137,9 @@ def stage_xb(a):
         bd = b.bind(sid, kind, offset_h=off); raw = b.read_bytes_checked(bd); frame_sha.append(bd.extra["content_sha256"])   # sha verified vs D4.2b before decode
         frames[off] = np.load(io.BytesIO(zstd_io._CODEC.decode(raw)), allow_pickle=False); del raw                  # zstd-7 .npy.zst → [90,721,1440] float32
     bc = b.bind(sid, "constants"); consts_raw = b.read_bytes_checked(bc)
+    lock = json.loads((R.RUN_DIR / "prereg/aifs_lock.json").read_text())
+    if bc.sha256 != lock["constants_forcing"]["sha256"]:
+        raise PermissionError("constant forcing sha differs from the R0.0 lock")
     consts = np.load(io.BytesIO(zstd_io._CODEC.decode(consts_raw)), allow_pickle=False)
     bk = b.bind(sid, "aifs_checkpoint"); ck_sha = sha_file(bk.path)
     if ck_sha != bk.sha256:
@@ -167,7 +170,7 @@ def stage_xb(a):
         torch.cuda.synchronize()
     xb_forward_s = round(time.time() - t1, 3)
     xb_native = {n: np.asarray(res["fields"][n], dtype=np.float32) for n in names}                   # 90 prognostic vars on N320
-    xb_valid = res.get("date"); xb_lead = res.get("lead_time")
+    xb_valid = iso_utc(res.get("date")); xb_lead = str(res.get("lead_time"))
     del res
     xb90 = np.stack([xb_native[n] for n in names]); del xb_native
     if not np.isfinite(xb90).all():
@@ -191,7 +194,7 @@ def stage_xb(a):
             torch.cuda.synchronize()
         secs = round(time.time() - t2, 3)
         out_fields = {n: np.asarray(r["fields"][n], dtype=np.float32) for n in OUT_NAMES}
-        valid = r.get("date"); lead = r.get("lead_time"); del r
+        valid = iso_utc(r.get("date")); lead = str(r.get("lead_time")); del r
         return out_fields, valid, lead, secs
 
     def to15(out_fields):
@@ -270,7 +273,7 @@ def stage_restart(a):
     if a.device == "cuda":
         torch.cuda.synchronize()
     secs = round(time.time() - t1, 3)
-    arr = np.stack([np.asarray(r["fields"][n], dtype=np.float32) for n in OUT_NAMES]); valid = r.get("date"); lead = r.get("lead_time")
+    arr = np.stack([np.asarray(r["fields"][n], dtype=np.float32) for n in OUT_NAMES]); valid = iso_utc(r.get("date")); lead = str(r.get("lead_time"))
     g = box7_stride6((z_025 @ arr.T).T.reshape(82, 721, 1440))
     if not np.isfinite(g).all():
         raise ValueError("non-finite restart output")
@@ -280,6 +283,17 @@ def stage_restart(a):
            "env": {"torch": torch.__version__, "cuda": torch.version.cuda, "anemoi_inference": anemoi.inference.__version__, "earthkit_regrid": earthkit.regrid.__version__, "numpy": np.__version__, "python": platform.python_version(),
                    "gpu": torch.cuda.get_device_name(0), "cuda_visible_devices": os.environ.get("CUDA_VISIBLE_DEVICES"), "allow_tf32_matmul": torch.backends.cuda.matmul.allow_tf32, "allow_tf32_cudnn": torch.backends.cudnn.allow_tf32, "bf16_autocast": True, "pid": os.getpid()}}
     (out / "restart_record.json").write_text(json.dumps(rec, indent=1, default=str) + "\n"); print(json.dumps({k: rec[k] for k in ("cycle", "valid_utc", "forward_seconds")}))
+
+
+def iso_utc(v) -> str | None:
+    """Valid time from the runner result (datetime / pandas Timestamp / ISO string) as 'YYYY-MM-DDTHH:MM:SSZ'; None if absent."""
+    import pandas as pd
+    if v is None:
+        return None
+    try:
+        return pd.Timestamp(v).strftime("%Y-%m-%dT%H:%M:%SZ")
+    except Exception:  # noqa: BLE001
+        return str(v)
 
 
 def pd_timestamp(sid: str):
