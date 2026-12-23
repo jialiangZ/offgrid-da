@@ -444,3 +444,54 @@ def test_r0_native_binding_uses_d42b_frame_shas_and_whitelist(nc_root):
         b.bind("20200105T06Z", "frame")
     with pytest.raises(D5B.StaleCacheError):
         b.bind("20200720T06Z", "frame")
+
+
+# ---------------------------------------------------------------------------------------------- R0.2 write-back chain (synthetic, CPU)
+def _wb():
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("r0_wb_aifs", ROOT / "scripts/research_v2_r0_writeback_aifs.py"); mod = importlib.util.module_from_spec(spec); spec.loader.exec_module(mod); return mod
+
+
+def _toy_z_in(n_in: int = 8, n_out: int = 5):
+    """A small linear 'regrid' matrix (rows sum to 1) standing in for the 0.25°→N320 weights."""
+    import scipy.sparse as sp
+    rng = np.random.default_rng(0); w = rng.random((n_out, 2)); w /= w.sum(1, keepdims=True)
+    rows = np.repeat(np.arange(n_out), 2); cols = np.stack([np.arange(n_out), np.arange(n_out) + 1], 1).ravel()
+    return sp.csr_matrix((w.ravel(), (rows, cols)), shape=(n_out, n_in))
+
+
+def test_writeback_chain_zero_increment_is_bitwise_identical_incl_negative_zero(monkeypatch):
+    m = _wb(); z = _toy_z_in(); monkeypatch.setattr(m, "bilinear_upsample_1p5_to_0p25", lambda f: np.zeros((1, z.shape[1]), np.float32))   # flattened length = n_in of the toy matrix
+    g = np.array([[0.0], [-0.0], [1.5], [-273.15]], np.float32).ravel()
+    fields = {"2t": np.stack([g, g]).copy(), "t_500": np.stack([g * 2, g * 2]).copy(), "z_50": np.stack([g + 1, g + 1]).copy()}
+    before = {k: v.copy() for k, v in fields.items()}
+    inv = m.apply_increment(fields, np.zeros((82, 121, 240), np.float32), z)
+    assert inv["changed_fields"] == [] and inv["all_untouched_bitwise_identical"] and inv["changed_frame_index"] == []
+    assert all(np.array_equal(before[k], fields[k]) for k in fields) and np.signbit(fields["2t"][1][1])          # −0.0 survived bitwise
+    # a field not in OUT_NAMES is never touched
+    fields["2d"] = np.stack([g, g]).copy(); inv = m.apply_increment(fields, np.zeros((82, 121, 240), np.float32), z)
+    assert np.array_equal(fields["2d"][0], g) and "2d" not in inv["changed_by_field"]
+
+
+def test_writeback_chain_constant_increment_conservation_and_single_field_change(monkeypatch):
+    m = _wb(); z = _toy_z_in(); n_out = z.shape[0]
+    monkeypatch.setattr(m, "bilinear_upsample_1p5_to_0p25", lambda f: np.full((1, z.shape[1]), float(f[0, 0]), np.float32))   # constant stays constant; flattened length = n_in
+    base = np.linspace(250, 300, n_out).astype(np.float32)                                   # flat native-like array of length n_out
+    fields = {n: np.stack([base, base]).copy() for n in m.OUT_NAMES}
+    d = np.zeros((82, 121, 240), np.float32); d[m.OUT_NAMES.index("2t")] = 0.5
+    inv = m.apply_increment(fields, d, z)
+    assert inv["changed_fields"] == ["2t"] and inv["changed_frame_index"] == [1] and inv["all_untouched_bitwise_identical"]
+    c = inv["conservation"]["2t"]; assert c["pre_ok"] and c["post_ok"] and c["delta_value"] == 0.5 and c["post_max_err_over_2ulp"] <= 1.0
+    assert np.allclose(fields["2t"][1].astype(np.float64) - base.astype(np.float64), 0.5, atol=2 * np.spacing(np.float32(300.0)))
+    # every other variable and the t−6 h frame (index 0) are bitwise unchanged
+    assert all(np.array_equal(fields[n], np.stack([base, base])) for n in m.OUT_NAMES if n != "2t") and np.array_equal(fields["2t"][0], base)
+
+
+def test_writeback_downsample_and_seam_pole_checks():
+    m = _wb(); rng = np.random.default_rng(1)
+    a = rng.standard_normal((82, 721, 1440)).astype(np.float32); g = m.box7_stride6(a)
+    assert g.shape == (82, 121, 240) and np.isfinite(g).all()
+    from offgrid_da.research_v2 import writeback as WB
+    seam = WB.seam_pole_checks(g); assert not seam["seam_exceeds_interior_max_channels"] and seam["polar_rows_finite"]
+    bad = g.copy(); bad[2, :, -1] += 50.0                                                     # a spike at the seam is caught
+    assert "2t" in WB.seam_pole_checks(bad)["seam_exceeds_interior_max_channels"]
