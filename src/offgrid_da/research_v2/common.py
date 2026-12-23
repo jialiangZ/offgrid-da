@@ -132,8 +132,8 @@ def _json_default(o):
         return float(o) if bool(o == o) else None
     if isinstance(o, np.ndarray):
         return o.tolist()
-    if isinstance(o, (set, tuple)):
-        return list(o)
+    if isinstance(o, (set, tuple, frozenset)):
+        return sorted(o) if isinstance(o, (set, frozenset)) else list(o)
     if isinstance(o, Path):
         return str(o)
     raise TypeError(type(o).__name__)

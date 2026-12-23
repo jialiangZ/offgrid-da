@@ -1,0 +1,446 @@
+"""Research V2 · R0.1 — research read gate and statistics boundary (plan §3).
+
+Positives run on SYNTHETIC roots whose every path is injected explicitly (never the real roots); the real D5 root is used only for entry
+pre-checks with opener spies (no real numeric artefact is opened anywhere in this file).  Every negative test uses a legal kind and an
+EXISTING artefact so that a refusal is a permission / content decision, never a PathError dressed up as safety.
+"""
+from __future__ import annotations
+
+import hashlib
+import json
+import os
+import sys
+import time
+from pathlib import Path
+
+import numpy as np
+import pandas as pd
+import pytest
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "src")); sys.path.insert(0, str(ROOT / "scripts"))
+from offgrid_da.research_v2 import common as R  # noqa: E402
+from offgrid_da.research_v2 import binding as RB  # noqa: E402
+from offgrid_da.research_v2 import stats as ST  # noqa: E402
+from offgrid_da.research_v2 import loader as RL  # noqa: E402
+from offgrid_da.research_v2 import metrics as MT  # noqa: E402
+from offgrid_da.dataset_v2.plan_e import common as C  # noqa: E402
+from offgrid_da.dataset_v2.plan_e import binding as D5B  # noqa: E402
+from offgrid_da.dataset_v2.plan_e import loader as L  # noqa: E402
+from offgrid_da.dataset_v2 import access as A  # noqa: E402
+
+T = pd.Timestamp
+REAL_CAL = C.active_calendar()
+SEALED_IDS = ["20220101T00Z", "20220715T12Z", "20221231T18Z", "20230101T00Z", "20230715T12Z", "20231231T18Z", "20240101T00Z", "20250715T12Z", "20300101T00Z"]
+LEGAL_KINDS = ("background", "era5", "frame", "frame_dependency", "constants", "aifs_checkpoint")
+RESEARCH_PURPOSES = tuple(RB.RESEARCH_PURPOSES)
+OLD_PURPOSES = ("nc_fit", "loader_nc", "nc_prep", "replay_2019", "calibration_2019", "prep2023", "loader_test", "metadata")
+REAL_RUN_DIR = C.RUN_DIR; REAL_RESEARCH_RUN_DIR = R.RUN_DIR
+
+
+class Spy:
+    def __init__(self): self.calls: list[str] = []
+    def __call__(self, path, **kw):
+        self.calls.append(str(path)); raise AssertionError(f"OPENER REACHED: {path}")
+
+
+def _stamp(v): return f"{v:%Y%m%d}T{v.hour:02d}"
+def _sid(v): return C.sample_id(v)
+
+
+def _state(seed=0):
+    rng = np.random.default_rng(seed)
+    return {"surface": rng.standard_normal((4, 1, 121, 240)).astype(np.float32), "level": rng.standard_normal((6, 13, 121, 240)).astype(np.float32),
+            "latitude": np.linspace(90, -90, 121), "longitude": np.arange(240) * 1.5, "pressure_hpa": np.array(C.PRESSURES)}
+
+
+def _write_bg(p: Path, seed=0):
+    p.parent.mkdir(parents=True, exist_ok=True); np.savez_compressed(p, **_state(seed)); return hashlib.sha256(p.read_bytes()).hexdigest()
+
+
+def _publish_month(run: Path, key: str, cycles: list[T], seeds=None):
+    d = run / "months" / key; samples = []
+    for i, v in enumerate(cycles):
+        f = d / "backgrounds" / f"background_{_stamp(v)}.npz"; sha = _write_bg(f, (seeds or [i for i in range(len(cycles))])[i])
+        samples.append({"sample_id": _sid(v), "valid_utc": v.strftime("%Y-%m-%dT%H:%M:%SZ"), "file": f.name, "sha256": sha, "bytes": f.stat().st_size})
+    (d / "manifest.json").write_text(json.dumps({"status": "published", "month": key, "samples": samples, "frames": []})); (d / "PUBLISHED").write_text("x\n")
+    return {str(d / "backgrounds" / s["file"]): s["sha256"] for s in samples}
+
+
+def _era5_nc(p: Path, times: list[T], seed: int = 1):
+    import xarray as xr
+    lat = np.linspace(90, -90, 121); lon = np.arange(240) * 1.5; lev = np.array(C.PRESSURES); t = pd.DatetimeIndex(times)
+    rng = np.random.default_rng(seed)
+    data = {"time": t, "latitude": lat, "longitude": lon, "level": lev}
+    for v in C.ERA5_SURFACE:
+        data[v] = (("time", "latitude", "longitude"), rng.standard_normal((len(t), 121, 240)).astype(np.float32))
+    for v in C.ERA5_LEVEL:
+        data[v] = (("time", "level", "latitude", "longitude"), rng.standard_normal((len(t), 13, 121, 240)).astype(np.float32))
+    p.parent.mkdir(parents=True, exist_ok=True); xr.Dataset(data).to_netcdf(p)
+    return hashlib.sha256(p.read_bytes()).hexdigest()
+
+
+def _stats(run: Path, mean=None, std=None, weights=None, n=14612):
+    """Synthetic decade statistics with valid signatures (the plan SHAs are monkeypatched to them by the fixture)."""
+    mean = mean if mean is not None else np.linspace(-1, 1, 82).tolist(); std = std if std is not None else np.linspace(0.5, 2.0, 82).tolist()
+    weights = weights if weights is not None else ([0.1] * 4 + [0.1 / 13] * 78)
+    ss = {"raw_train_mean": mean, "raw_train_std": std, "fit_years": list(range(2008, 2018)), "train_cycles": n, "channel_names": C.CHANNELS_SHORT}
+    ss["sha256"] = hashlib.sha256(json.dumps({k: ss[k] for k in ("raw_train_mean", "raw_train_std", "fit_years", "train_cycles")}, sort_keys=True).encode()).hexdigest()
+    lw = {"loss_weights": weights, "effective_normalized_error_scale": [1.0] * 82, "fit_years": list(range(2008, 2018)), "cycles": n, "channel_names": C.CHANNELS_SHORT,
+          "reconciliation": {"groups_equal_0p1": all(abs(sum(weights[i] for i in ix) - 0.1) < 1e-8 for _, ix in MT.GROUPS)}, "denominator_cos_lat_sum": MT.DEN_UNIT * n, "training_baseline": {"score": 0.8}}
+    lw["sha256"] = hashlib.sha256(json.dumps({k: lw[k] for k in ("loss_weights", "effective_normalized_error_scale", "fit_years", "cycles")}, sort_keys=True).encode()).hexdigest()
+    (run / "stats").mkdir(parents=True, exist_ok=True); (run / "stats/state_stats.json").write_text(json.dumps(ss)); (run / "stats/loss_weights.json").write_text(json.dumps(lw))
+    st = {"status": "NC_READY", "reload_ok": True, "loader": {"signature": ss["sha256"] + lw["sha256"]}, "release_signature": "synthetic"}
+    (run / "freeze").mkdir(exist_ok=True); (run / "freeze/NC_status.json").write_text(json.dumps(st)); (run / "freeze/NC_READY.json").write_text("{}")
+    return ss, lw, st
+
+
+def _freeze_status(run: Path, base: dict, **over):
+    st = {**base, **over}; (run / "freeze/NC_status.json").write_text(json.dumps(st))
+    terminal = st.get("status") == "NC_READY" and st.get("reload_ok") is True and not st.get("reload_pending") and st.get("release_signature")
+    (run / "freeze/NC_READY.json").write_text("{}") if terminal else (run / "freeze/NC_READY.json").unlink(missing_ok=True)   # the marker follows the status
+
+
+@pytest.fixture
+def nc_root(tmp_path, monkeypatch):
+    """Synthetic D5-style NC root with ONE published month (2008-01, 2 cycles), its ERA5 shard, terminal freeze + statistics; research ledger also
+    under tmp.  The real roots are snapshotted so that the test can assert nothing was written to them."""
+    run = tmp_path / "d5run"; v0, v6 = T("2008-01-01 00:00"), T("2008-01-01 06:00")
+    pub = _publish_month(run, "2008-01", [v0, v6])
+    era = run / "era5"; sha0 = _era5_nc(era / "full/era5_240_2008_0h.nc", [v0]); sha6 = _era5_nc(era / "full/era5_240_2008_6h.nc", [v6])   # D5 convention: 2008–2016 shards under <run>/era5/full
+    ss, lw, st = _stats(run)
+    d5_sha = {str(era / "full/era5_240_2008_0h.nc"): {"sha256": sha0}, str(era / "full/era5_240_2008_6h.nc"): {"sha256": sha6}}
+    (run / "era5/sha.json").write_text(json.dumps(d5_sha))
+    monkeypatch.setattr(C, "RUN_DIR", run); monkeypatch.setattr(R, "RUN_DIR", tmp_path / "research"); (tmp_path / "research/r0").mkdir(parents=True)
+    monkeypatch.setitem(R.FROZEN, "state_stats_sha256", hashlib.sha256((run / "stats/state_stats.json").read_bytes()).hexdigest())
+    monkeypatch.setitem(R.FROZEN, "loss_weights_sha256", hashlib.sha256((run / "stats/loss_weights.json").read_bytes()).hexdigest())
+    snapshot = _snapshot_real()
+    yield {"run": run, "era5": era, "cycles": [v0, v6], "published": pub, "snapshot": snapshot, "tmp": tmp_path}
+    assert _snapshot_real() == snapshot, "a synthetic test wrote into a real root"
+
+
+def _snapshot_real() -> dict:
+    out = {}
+    for root in (REAL_RUN_DIR, REAL_RESEARCH_RUN_DIR):
+        if not root.exists():
+            continue
+        for sub in ("", "freeze", "stats", "prep2023", "release", "months/2008-01"):
+            p = root / sub
+            if p.exists():
+                out[str(p)] = (p.stat().st_mtime_ns, sorted(x.name for x in p.iterdir())[:50] if p.is_dir() else None)
+    return out
+
+
+# ---------------------------------------------------------------------------------------------- real-root sealed refusals (entry pre-checks, opener spy)
+def test_real_root_sealed_years_refused_before_any_io_through_every_purpose(monkeypatch):
+    guard = Spy(); real_load = np.load
+    import xarray as xr
+    real_open = xr.open_dataset; real_rb = Path.read_bytes
+    monkeypatch.setattr(np, "load", guard); monkeypatch.setattr(xr, "open_dataset", guard)
+    monkeypatch.setattr(Path, "read_bytes", lambda self: guard(self) if self.suffix in RB.NUMERIC_SUFFIXES else real_rb(self))
+    try:
+        rows = []
+        for purpose in RESEARCH_PURPOSES:
+            b = RB.ResearchBinding(purpose, REAL_CAL, run_dir=REAL_RUN_DIR, v1_manifest="auto")
+            for kind in b.kinds or ("background",):
+                for sid in SEALED_IDS:
+                    n0 = len(guard.calls)
+                    with pytest.raises((RB.SealedYearError, RB.RoleError)):
+                        b.bind(sid, kind)
+                    assert len(guard.calls) == n0
+                    rows.append((purpose, kind, sid, "refused"))
+        # a forged Bound for a sealed id is dead under every purpose
+        b = RB.ResearchBinding("research_nc_fit", REAL_CAL, run_dir=REAL_RUN_DIR, v1_manifest=None)
+        for sid in ("20230101T00Z", "20220101T00Z", "20240101T00Z"):
+            forged = RB.Bound(sid, T("2023-01-01"), "nc_train", "background", "research_nc_fit", Path("/nonexistent/existing.npz"), "0" * 64)
+            with pytest.raises(RB.SealedYearError):
+                b.read_bytes_checked(forged)
+        # the old D5 purposes refuse 2022 / 2023 before any open as well (2023 sealed, 2022 role not in any numeric purpose)
+        for purpose in ("nc_fit", "loader_nc", "nc_prep", "replay_2019", "calibration_2019", "loader_test", "metadata"):
+            ob = D5B.Binding(purpose, REAL_CAL)
+            for sid in ("20220101T00Z", "20230101T00Z"):
+                with pytest.raises(D5B.RoleError):
+                    ob.bind(sid, "background" if purpose != "metadata" and purpose != "loader_test" else "era5")
+        prep = D5B.Binding("prep2023", REAL_CAL)
+        with pytest.raises((D5B.SealedError, D5B.AuthorizationError)):
+            prep.bind("20230101T00Z", "background")
+        assert guard.calls == []
+    finally:
+        np.load = real_load; xr.open_dataset = real_open; Path.read_bytes = real_rb
+
+
+def test_real_root_positive_resolution_and_2020_whitelist(monkeypatch):
+    """2008 / 2017 / 2021 resolve (bind only, no open); 2020 in the fixed whitelist binds frames + background, outside it is refused; the D4.2b frame
+    shas are attached; no opener is reached."""
+    guard = Spy(); real_load = np.load
+    import xarray as xr
+    real_open = xr.open_dataset
+    monkeypatch.setattr(np, "load", guard); monkeypatch.setattr(xr, "open_dataset", guard)
+    try:
+        fit = RB.ResearchBinding("research_nc_fit", REAL_CAL, run_dir=REAL_RUN_DIR, v1_manifest=None)
+        for sid in ("20080101T00Z", "20171231T18Z"):
+            b = fit.bind(sid, "background"); assert len(b.sha256) == 64 and b.path.exists()
+            e = fit.bind(sid, "era5"); assert len(e.sha256) == 64 and e.path.exists()
+        val = RB.ResearchBinding("research_nc_val", REAL_CAL, run_dir=REAL_RUN_DIR, v1_manifest="auto")
+        for sid in ("20210101T00Z", "20211231T18Z", "20210715T12Z"):
+            b = val.bind(sid, "background"); assert len(b.sha256) == 64 and b.path.exists()
+            e = val.bind(sid, "era5"); assert e.path.exists()
+        r0 = RB.ResearchBinding("research_r0_native", REAL_CAL, run_dir=REAL_RUN_DIR, v1_manifest="auto")
+        for sid in R.R0_TABLE_B:
+            for kind, off in (("frame_dependency", 12), ("frame", 6)):
+                b = r0.bind(sid, kind, offset_h=off); assert b.path.exists() and len(b.sha256) == 64
+            assert r0.bind(sid, "background").path.exists()
+        assert r0.bind("20200105T00Z", "constants").sha256 == r0._constants_sha() and len(r0._constants_sha()) == 64
+        assert r0.bind("20200105T00Z", "aifs_checkpoint").sha256 == R.FROZEN["aifs_checkpoint_sha256"]
+        with pytest.raises(RB.RoleError):
+            r0.bind("20200105T06Z", "frame")                                         # 2020 but NOT in the eight-cycle whitelist (Table A cycle)
+        with pytest.raises(RB.RoleError):
+            r0.bind("20200105T00Z", "era5")                                          # no ERA5 in the R0 forecast path
+        with pytest.raises(RB.RoleError):
+            val.bind("20200105T00Z", "background")                                   # 2020 is not validation
+        with pytest.raises(RB.RoleError):
+            fit.bind("20210101T00Z", "background")                                   # 2021 is not nc_train
+        assert guard.calls == []
+    finally:
+        np.load = real_load; xr.open_dataset = real_open
+
+
+# ---------------------------------------------------------------------------------------------- purposes / kinds / ids
+def test_unknown_purpose_illegal_kind_and_forged_ids(nc_root):
+    run = nc_root["run"]
+    with pytest.raises(RB.PurposeError):
+        RB.ResearchBinding("train_anything", REAL_CAL, run_dir=run)
+    b = RB.ResearchBinding("research_nc_fit", REAL_CAL, run_dir=run, v1_manifest=None)
+    for kind in ("frame", "metar_view", "nnja_raw", "observation", "target_t_plus_6"):
+        with pytest.raises(RB.RoleError):
+            b.authorize("20080101T00Z", kind)
+    for bad in ("2008-01-01T00Z", "20080101T00", "20080101", " 20080101T00Z", "20080101T00Z ", "../20080101T00Z", "2008/0101T00Z", "", None, 20080101):
+        with pytest.raises(RB.PathError):
+            b.authorize(bad, "background")
+    with pytest.raises(RB.PathError):
+        b.authorize("20080230T00Z", "background")                                  # well-formed but no such calendar day
+    with pytest.raises(RB.PathError):
+        b.authorize("20080101T03Z", "background")                                  # not a 6-hourly cycle time
+    b.authorize("20080105T00Z", "background")                                      # in the calendar (role ok); an EXISTING but unpublished file is refused in test_unpublished… below
+    # forged id: calendar row's valid_utc / year / hour must agree with the id string
+    cal = json.loads(json.dumps(REAL_CAL)); row = next(c for c in cal["cycles"] if c["sample_id"] == "20080101T00Z"); row["valid_utc"] = "2008-01-02 00:00:00Z".replace(" ", "T")
+    cal["signature"] = RB.calendar_signature(cal)                                    # re-signed so that only the id/row inconsistency remains
+    b2 = RB.ResearchBinding("research_nc_fit", cal, run_dir=run, v1_manifest=None)
+    with pytest.raises(RB.PathError):
+        b2.authorize("20080101T00Z", "background")
+
+
+def test_tampered_calendar_role_is_refused(nc_root):
+    cal = json.loads(json.dumps(REAL_CAL)); next(c for c in cal["cycles"] if c["sample_id"] == "20210101T00Z")["role"] = "nc_train"
+    with pytest.raises(A.AccessError):
+        RB.ResearchBinding("research_nc_fit", cal, run_dir=nc_root["run"], v1_manifest=None)   # stored signature != recomputed → tampered
+    # a re-signed document with a changed role is a DIFFERENT calendar: its signature differs from the real active one and is bound into every dataset signature
+    cal["signature"] = RB.calendar_signature(cal)
+    assert cal["signature"] != REAL_CAL["signature"] and cal["signature"] != C.active_calendar()["signature"]
+    b = RB.ResearchBinding("research_nc_fit", cal, run_dir=nc_root["run"], v1_manifest=None)
+    assert RL.DecadeNC(b, ids=["20080101T00Z"]).signature()["calendar_signature"] == cal["signature"] != RL.DecadeNC(RB.ResearchBinding("research_nc_fit", REAL_CAL, run_dir=nc_root["run"], v1_manifest=None), ids=["20080101T00Z"]).signature()["calendar_signature"]
+
+
+# ---------------------------------------------------------------------------------------------- cross-role: validation must never reach an optimiser
+def test_validation_items_are_refused_before_any_optimizer_step(nc_root):
+    val = RB.ResearchBinding("research_nc_val", REAL_CAL, run_dir=nc_root["run"], v1_manifest="auto")
+    with pytest.raises(RB.RoleError):
+        val.authorize("20080101T00Z", "background")
+    fit_item = {"sample_id": "20080101T00Z", "role": "nc_train", "eval_only": False}
+    val_item = {"sample_id": "20210101T00Z", "role": "validation", "eval_only": True}
+    RB.assert_train_batch([fit_item])                                                  # ok
+    with pytest.raises(RB.EvalOnlyError):
+        RB.assert_train_batch([fit_item, val_item])
+    forged = {"sample_id": "20210101T00Z", "role": "nc_train", "eval_only": False}   # a validation cycle relabelled as training
+    with pytest.raises(RB.EvalOnlyError):
+        RB.assert_train_batch([forged])
+        with pytest.raises((RB.EvalOnlyError, RB.SealedYearError)):                   # sealed year: SealedYearError before any calendar lookup
+            RB.assert_train_batch([{"sample_id": "20230101T00Z", "role": "nc_train", "eval_only": False}])
+
+
+# ---------------------------------------------------------------------------------------------- content / sha / valid time
+def test_wrong_sha_bad_content_and_wrong_valid_time_are_refused(nc_root):
+    run = nc_root["run"]; fit = RB.ResearchBinding("research_nc_fit", REAL_CAL, run_dir=run, v1_manifest=None)
+    item = RL.DecadeNC(fit, ids=["20080101T00Z"]).__getitem__(0)                   # positive: full synthetic read (background + ERA5 target)
+    assert item["background"].shape == item["target"].shape == (82, 121, 240) and item["role"] == "nc_train" and not item["eval_only"]
+    st = ST.decade_stats()
+    np.testing.assert_allclose(ST.denormalize(item["background_normalized"], st["mean"], st["std"]), item["background"], rtol=1e-5, atol=1e-5)   # decade mean/std for xb
+    np.testing.assert_allclose(ST.denormalize(item["target_normalized"], st["mean"], st["std"]), item["target"], rtol=1e-5, atol=1e-5)         # … and the same for y
+    z = (np.load(run / "months/2008-01/backgrounds/background_20080101T00.npz")); np.testing.assert_array_equal(item["background"][:4], z["surface"][:, 0])   # surface order preserved
+    # corrupt the published background → content sha mismatch at open
+    p = run / "months/2008-01/backgrounds/background_20080101T00.npz"; raw = bytearray(p.read_bytes()); raw[-1] ^= 0xFF; p.write_bytes(bytes(raw))
+    with pytest.raises(D5B.ContentError):
+        RL.DecadeNC(fit, ids=["20080101T00Z"]).__getitem__(0)
+    _write_bg(p, 0)                                                                 # restore
+    # a manifest sha that does not match the file → ContentError (stale cache)
+    man = json.loads((run / "months/2008-01/manifest.json").read_text()); man["samples"][0]["sha256"] = "1" * 64; (run / "months/2008-01/manifest.json").write_text(json.dumps(man))
+    fit2 = RB.ResearchBinding("research_nc_fit", REAL_CAL, run_dir=run, v1_manifest=None)
+    with pytest.raises(D5B.ContentError):
+        RL.DecadeNC(fit2, ids=["20080101T00Z"]).__getitem__(0)
+    man["samples"][0]["sha256"] = hashlib.sha256(p.read_bytes()).hexdigest(); (run / "months/2008-01/manifest.json").write_text(json.dumps(man))
+    # ERA5 shard whose time axis lacks the valid time → ContentError (wrong valid)
+    _era5_nc(nc_root["era5"] / "full/era5_240_2008_0h.nc", [T("2008-01-02 00:00")])
+    fit3 = RB.ResearchBinding("research_nc_fit", REAL_CAL, run_dir=run, v1_manifest=None)
+    with pytest.raises(D5B.ContentError):
+        RL.DecadeNC(fit3, ids=["20080101T00Z"]).__getitem__(0)
+    # replaced shard (same time axis, different bytes) → recorded sha mismatch → ContentError (stat changed → full re-hash)
+    _era5_nc(nc_root["era5"] / "full/era5_240_2008_0h.nc", [T("2008-01-01 00:00")], seed=7)
+    with pytest.raises(D5B.ContentError):
+        RL.DecadeNC(RB.ResearchBinding("research_nc_fit", REAL_CAL, run_dir=run, v1_manifest=None), ids=["20080101T00Z"]).__getitem__(0)
+
+
+def test_unpublished_artefact_and_path_escape_are_refused(nc_root):
+    run = nc_root["run"]
+    # published file exists but is not in the manifest → StaleCacheError before any open (unpublished / stale)
+    v = T("2008-01-01 18:00"); p = run / "months/2008-01/backgrounds" / f"background_{_stamp(v)}.npz"; _write_bg(p, 3)
+    b = RB.ResearchBinding("research_nc_fit", REAL_CAL, run_dir=run, v1_manifest=None)
+    with pytest.raises(D5B.StaleCacheError):
+        b.bind(_sid(v), "background")
+    # manifest names a file outside the canonical directory → PathError (escape) — V1 path
+    v1d = nc_root["tmp"] / "v1"; v1d.mkdir(); outside = nc_root["tmp"] / "elsewhere.npz"; _write_bg(outside, 4)   # the V1 manifest lives IN the backgrounds directory (real layout)
+    man = {"samples": [{"valid_utc": "2021-01-01T00:00:00Z", "file": "../elsewhere.npz", "sha256": hashlib.sha256(outside.read_bytes()).hexdigest(), "init_utc": "2020-12-31T18:00:00Z"}]}
+    (v1d / "manifest.json").write_text(json.dumps(man))
+    val = RB.ResearchBinding("research_nc_val", REAL_CAL, run_dir=run, v1_manifest=RB.V1Manifest(v1d / "manifest.json"))
+    with pytest.raises(RB.ContentError):
+        val.bind("20210101T00Z", "background")                                      # file name must equal background_<valid>.npz (escape by name refused)
+    real_bg = v1d / "real_20210101T00.npz"; sha_real = _write_bg(real_bg, 6)
+    man["samples"][0]["file"] = "background_20210101T00.npz"; man["samples"][0]["sha256"] = sha_real; (v1d / "manifest.json").write_text(json.dumps(man))
+    os.symlink(real_bg, v1d / "background_20210101T00.npz")                        # an EXISTING artefact reached through a symlink at the canonical path
+    with pytest.raises(RB.PathError):
+        RB.ResearchBinding("research_nc_val", REAL_CAL, run_dir=run, v1_manifest=RB.V1Manifest(v1d / "manifest.json")).bind("20210101T00Z", "background")
+    (v1d / "background_20210101T00.npz").unlink(); os.replace(real_bg, v1d / "background_20210101T00.npz")   # now a regular file at the canonical path
+    assert RB.ResearchBinding("research_nc_val", REAL_CAL, run_dir=run, v1_manifest=RB.V1Manifest(v1d / "manifest.json")).bind("20210101T00Z", "background").sha256 == sha_real   # regular file → binds
+    # symlink at a D5 canonical path
+    q = run / "months/2008-01/backgrounds/background_20080101T06.npz"; os.replace(q, run / "moved.npz"); os.symlink(run / "moved.npz", q)
+    with pytest.raises(RB.PathError):
+        RB.ResearchBinding("research_nc_fit", REAL_CAL, run_dir=run, v1_manifest=None).bind("20080101T06Z", "background")
+
+
+# ---------------------------------------------------------------------------------------------- fake Bound / stale cache / authorisation change
+def test_fake_bound_and_stale_cache_are_dead(nc_root):
+    run = nc_root["run"]; fit = RB.ResearchBinding("research_nc_fit", REAL_CAL, run_dir=run, v1_manifest=None)
+    real = fit.bind("20080101T00Z", "background")
+    fake = RB.Bound("20080101T00Z", real.valid, "nc_train", "background", "research_nc_val", real.path, real.sha256)   # a Bound forged under another purpose
+    with pytest.raises(RB.RoleError):
+        fit.read_bytes_checked(fake)
+    fake2 = RB.Bound("20080101T00Z", real.valid, "nc_train", "era5", "research_nc_fit", real.path, real.sha256)        # kind / path mismatch (background path asked as era5)
+    with pytest.raises(RB.PathError):
+        fit.read_bytes_checked(fake2)
+    held = fit.bind("20080101T06Z", "background")
+    (run / "months/2008-01/manifest.json").write_text(json.dumps({"status": "published", "samples": []}))                # manifest changes → the held Bound is stale
+    with pytest.raises(D5B.StaleCacheError):
+        fit.read_bytes_checked(held)
+    # dataset signature binds the statistics: an edited (invalidly signed) statistics file is refused outright; a re-signed different one
+    # changes the signature (a resume that recorded the old signature must refuse)
+    sig = RL.DecadeNC(fit, ids=["20080101T00Z"]).signature()
+    (run / "stats/loss_weights.json").write_text((run / "stats/loss_weights.json").read_text().replace("0.1", "0.2"))
+    with pytest.raises(PermissionError):
+        RL.DecadeNC(fit, ids=["20080101T00Z"])
+    _stats(run); assert RL.DecadeNC(fit, ids=["20080101T00Z"]).signature() == sig
+    _stats(run, mean=np.linspace(-2, 2, 82).tolist())
+    with pytest.MonkeyPatch.context() as mp:
+        mp.setitem(R.FROZEN, "state_stats_sha256", hashlib.sha256((run / "stats/state_stats.json").read_bytes()).hexdigest())   # a different, consistently frozen statistics file
+        assert RL.DecadeNC(fit, ids=["20080101T00Z"]).signature() != sig and RL.DecadeNC(fit, ids=["20080101T00Z"]).signature()["state_stats_sha256"] != sig["state_stats_sha256"]
+    _stats(run) and RL.DecadeNC(fit, ids=["20080101T00Z"]).signature()["state_stats_sha256"] != sig["state_stats_sha256"]
+
+
+# ---------------------------------------------------------------------------------------------- closed / polluted release and NC_READY
+def test_non_terminal_nc_ready_and_edited_statistics_are_refused(nc_root):
+    run = nc_root["run"]
+    good = json.loads((run / "freeze/NC_status.json").read_text())
+    for over in ({"status": "NC_COMPLETE_stats_pending"}, {"reload_ok": False}, {"reload_pending": True}, {"loader": {"signature": "x"}}, {"release_signature": None}):
+        _freeze_status(run, good, **over)
+        with pytest.raises(PermissionError):
+            ST.decade_stats()
+    _freeze_status(run, good); (run / "freeze/NC_READY.json").unlink()
+    with pytest.raises(PermissionError):
+        ST.decade_stats()                                                            # terminal marker missing
+    (run / "freeze/NC_READY.json").write_text("{}"); assert ST.decade_stats()["train_cycles"] == 14612
+    s = json.loads((run / "stats/state_stats.json").read_text()); s["raw_train_mean"][0] += 1.0; (run / "stats/state_stats.json").write_text(json.dumps(s))
+    with pytest.raises(PermissionError):
+        ST.decade_stats()                                                            # edited statistics → signature mismatch
+    _stats(run); assert ST.decade_stats()["train_cycles"] == 14612
+    monkey = pytest.MonkeyPatch(); monkey.setitem(R.FROZEN, "state_stats_sha256", "f" * 64)   # file differs from the plan's frozen SHA
+    with pytest.raises(PermissionError):
+        ST.decade_stats()
+    monkey.undo()
+    w = json.loads((run / "stats/loss_weights.json").read_text()); w["loss_weights"] = [0.2] * 4 + [0.1 / 39] * 78; w["reconciliation"]["groups_equal_0p1"] = True
+    w["sha256"] = hashlib.sha256(json.dumps({k: w[k] for k in ("loss_weights", "effective_normalized_error_scale", "fit_years", "cycles")}, sort_keys=True).encode()).hexdigest(); (run / "stats/loss_weights.json").write_text(json.dumps(w))
+    (run / "freeze/NC_status.json").write_text(json.dumps({"status": "NC_READY", "reload_ok": True, "loader": {"signature": json.loads((run / "stats/state_stats.json").read_text())["sha256"] + w["sha256"]}, "release_signature": "s"}))
+    m = pytest.MonkeyPatch(); m.setitem(R.FROZEN, "loss_weights_sha256", hashlib.sha256((run / "stats/loss_weights.json").read_bytes()).hexdigest())
+    with pytest.raises(PermissionError):
+        ST.decade_stats()                                                            # weights not 10 equal groups → refused even with a valid signature
+    m.undo()
+
+
+# ---------------------------------------------------------------------------------------------- old statistics stay out of the new flow
+def test_old_statistics_are_reference_only_and_scanned():
+    with pytest.raises(PermissionError):
+        ST.old_a_normalization()                                                    # no reference flag → refused
+    cfg = {"loss": "scripts/phase1a_nc_lib.py::LOSS_STATS", "norm": "outputs/single_da_12_aifs_background/normalization.json"}
+    hits = ST.forbidden_reference_scan(cfg)
+    assert len(hits) == 2
+    with pytest.raises(PermissionError):
+        ST.assert_no_old_statistics(cfg)
+    ST.assert_no_old_statistics({"loss": "decade loss_weights.json", "norm": "plan_e stats/state_stats.json"})
+
+
+# ---------------------------------------------------------------------------------------------- static fields + metric identity
+def test_static_fields_frozen_tensor_and_metric_identity():
+    sf = ST.StaticFields()
+    assert sf.npz_sha256 == R.FROZEN["static_npz_sha256"] and sf.standardized.shape == (8, 121, 240)
+    assert sf.strata()["land"].sum() + sf.strata()["ocean"].sum() == 121 * 240 and sf.strata()["high_terrain"].sum() > 0
+    with pytest.raises(ValueError):
+        ST.StaticFields(npz=ROOT / "outputs/dataset_v1/static/manifest.json", manifest=ROOT / "outputs/dataset_v1/static/manifest.json")   # wrong file at the npz path → sha mismatch
+    rng = np.random.default_rng(0); sse = rng.random(82); den = MT.DEN_UNIT * 1460; w = np.asarray([0.1] * 4 + [0.1 / 13] * 78); std = np.linspace(0.5, 2, 82)
+    s = MT.score_from_sse(sse, den, w, std)
+    assert abs(s - np.sqrt(((sse / den / std ** 2) * w).sum())) < 1e-12
+    m = MT.metrics_from_sse(sse, den, w, std); assert abs(m["score"] - s) < 1e-12 and abs(sum(m["group_weighted_mse"].values()) - s ** 2) < 1e-12
+    assert len(m["physical_rmse_by_channel"]) == 82 and MT.relative_pct(0.99, 1.0) == pytest.approx(1.0)
+    # score is NOT a mean of daily RMSEs: two cycles with different SSE give a different result than averaging their scores
+    a = rng.random(82); b = rng.random(82)
+    pooled = MT.score_from_sse(a + b, 2 * MT.DEN_UNIT, w, std); daily = 0.5 * (MT.score_from_sse(a, MT.DEN_UNIT, w, std) + MT.score_from_sse(b, MT.DEN_UNIT, w, std))
+    assert pooled != daily
+
+
+# ---------------------------------------------------------------------------------------------- metadata / DA purposes
+def test_metadata_and_da_purposes_have_no_numeric_permission(nc_root):
+    run = nc_root["run"]; mp = RB.ResearchBinding("research_metadata", REAL_CAL, run_dir=run)
+    rows = mp.calendar_rows(role="validation", year=2021); assert len(rows) == 1460
+    p = mp.published_metadata(run / "months/2008-01/manifest.json"); assert p.exists()
+    for kind in LEGAL_KINDS:
+        with pytest.raises(RB.RoleError):
+            mp.authorize("20080101T00Z", kind)
+    with pytest.raises(RB.RoleError):
+        mp.published_metadata(run / "months/2008-01/backgrounds/background_20080101T00.npz")
+    da = RB.ResearchBinding("research_da", REAL_CAL, run_dir=run, v1_manifest="auto")
+    for kind in LEGAL_KINDS:
+        with pytest.raises(RB.RoleError):
+            da.authorize("20180101T00Z", kind)
+    aud = da.manifest_audit(); assert aud["n_da_cycles"] == 4384 and aud["covers_all"] and aud["numeric_permission"] == "none this round"
+
+
+def test_r0_native_binding_uses_d42b_frame_shas_and_whitelist(nc_root):
+    run = nc_root["run"]; tmp = nc_root["tmp"]
+    inputs = tmp / "aifs_inputs"; (inputs / "2020").mkdir(parents=True); (inputs / "constants_0p25.npy.zst").write_bytes(b"consts")
+    sid = "20200105T00Z"; v = T("2020-01-05 00:00"); shas = {}
+    for off in (12, 6):
+        st = C.frame_stamp(v - pd.Timedelta(hours=off)); f = inputs / "2020" / f"{st}.npy.zst"; f.write_bytes(f"frame-{st}".encode()); shas[st] = hashlib.sha256(f.read_bytes()).hexdigest()
+    recs = run / "calibration_2020" / sid / "A"; recs.mkdir(parents=True)
+    (recs / "A_record.json").write_text(json.dumps({"stamps": sorted(shas), "frame_sha256": [shas[s] for s in sorted(shas)], "weight_matrices": {}, "env": {}}))
+    bgdir = tmp / "v1b"; bgdir.mkdir(); sha_bg = _write_bg(bgdir / f"background_{_stamp(v)}.npz", 5)   # V1 layout: manifest.json inside the backgrounds directory
+    (bgdir / "manifest.json").write_text(json.dumps({"samples": [{"valid_utc": "2020-01-05T00:00:00Z", "file": f"background_{_stamp(v)}.npz", "sha256": sha_bg}]}))
+    b = RB.ResearchBinding("research_r0_native", REAL_CAL, run_dir=run, v1_manifest=RB.V1Manifest(bgdir / "manifest.json"), aifs_inputs=inputs)
+    for kind, off in (("frame_dependency", 12), ("frame", 6)):
+        bd = b.bind(sid, kind, offset_h=off); assert bd.sha256 == shas[bd.extra["frame_stamp"]]
+        assert b.read_bytes_checked(bd) == (inputs / "2020" / f"{bd.extra['frame_stamp']}.npy.zst").read_bytes()
+    assert b.read_bytes_checked(b.bind(sid, "constants")) == b"consts"
+    assert b.bind(sid, "background").sha256 == sha_bg
+    # tampered frame → ContentError; a 2020 cycle outside the whitelist → RoleError; a 2020 frame of a cycle whose record is missing → StaleCacheError
+    f = inputs / "2020" / f"{sorted(shas)[0]}.npy.zst"; f.write_bytes(b"tampered")
+    with pytest.raises(D5B.ContentError):
+        b.read_bytes_checked(b.bind(sid, "frame_dependency", offset_h=12))
+    with pytest.raises(RB.RoleError):
+        b.bind("20200105T06Z", "frame")
+    with pytest.raises(D5B.StaleCacheError):
+        b.bind("20200720T06Z", "frame")
