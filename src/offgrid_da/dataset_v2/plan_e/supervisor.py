@@ -67,7 +67,8 @@ def stage_done(stage: str) -> bool:
         from . import months as M
         st = M.all_months_status(); return all(v == "published" for v in st.values()) and (C.RUN_DIR / "d51/DONE").exists()
     if stage == "freeze":
-        p = C.RUN_DIR / "freeze/NC_status.json"; return p.exists() and C.read_json(p).get("status") == "NC_READY"
+        from . import stats_freeze as SF
+        return SF.nc_ready()
     if stage == "prep2023":
         return (C.RUN_DIR / "prep2023/tables/summary_2023.json").exists()
     if stage == "seal2023":

@@ -138,6 +138,13 @@ def all_published() -> dict:
     return st
 
 
+def nc_ready() -> bool:
+    """Terminal NC_READY (the public loader's own predicate): used by every stage that requires the frozen decade."""
+    from . import loader as L
+    p = C.RUN_DIR / "freeze/NC_status.json"
+    return p.exists() and L.nc_terminal(C.read_json(p), C.RUN_DIR)
+
+
 def freeze(dry_run: bool = False) -> dict:
     """Version manifest for the NC decade: every month published, 14,612 pairs (3,653 per phase), cross-month continuity of frames,
     statistics + weights written, loader + reload test in a fresh process; marks NC_READY or NC_INCOMPLETE."""
@@ -192,10 +199,10 @@ def freeze(dry_run: bool = False) -> dict:
     C.atomic_json(C.RUN_DIR / "freeze/NC_status.json", {**out, "status": "NC_READY", "reload_ok": None, "reload_pending": True})
     # reload in a fresh process (year gate + signature)
     code = ("import sys, json; sys.path.insert(0, %r); from offgrid_da.dataset_v2.plan_e import loader as L; "
-            "s = L.load_nc_stats(); r = L.reload_test(); print(json.dumps({'loaded': True, 'train_cycles': s['state']['train_cycles'], 'reload_test': r}))") % (str(C.ROOT / "src"),)
+            "s = L.verify_stats_for_reload(); r = L.reload_test(); pub = L.refused_while_pending(); print(json.dumps({'loaded': True, 'train_cycles': s['state']['train_cycles'], 'reload_test': r, 'public_loader_refused_pending': pub}))") % (str(C.ROOT / "src"),)
     p = subprocess.run([str(C.REPO_PY), "-c", code], capture_output=True, text=True, cwd=str(C.ROOT))
     try:
-        out["reload_in_new_process"] = json.loads(p.stdout.strip().splitlines()[-1]); out["reload_ok"] = bool(out["reload_in_new_process"].get("reload_test", {}).get("ok"))
+        out["reload_in_new_process"] = json.loads(p.stdout.strip().splitlines()[-1]); out["reload_ok"] = bool(out["reload_in_new_process"].get("reload_test", {}).get("ok")) and out["reload_in_new_process"].get("public_loader_refused_pending") is True
     except Exception:  # noqa: BLE001
         out["reload_in_new_process"] = {"error": p.stderr[-800:]}; out["reload_ok"] = False
     if not out["reload_ok"]:

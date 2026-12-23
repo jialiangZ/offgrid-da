@@ -13,6 +13,7 @@ from __future__ import annotations
 
 import json
 import os
+import re
 from dataclasses import dataclass, field
 from pathlib import Path
 
@@ -59,6 +60,55 @@ class ContentError(BindingError):
     pass
 
 
+class SealedError(RoleError):
+    """The 2023 preparation is sealed (original SEALED.json or a successor certificate): no numeric / byte access through any purpose."""
+
+
+class AuthorizationError(RoleError):
+    """The temporary 2023 preparation authorisation is missing, expired, held by a dead process, or names another run root."""
+
+
+PREP_OPEN_TTL_H = 48.0                                                                       # a preparation entry older than this must be re-claimed (never extended silently)
+
+
+def _pid_alive(pid: int) -> bool:
+    try:
+        os.kill(pid, 0); return True
+    except ProcessLookupError:
+        return False
+    except PermissionError:                                                                   # a process of another user: alive
+        return True
+
+
+def prep_permit(run_dir: Path | None = None) -> dict:
+    """Status of the temporary 2023 preparation authorisation — the ONLY thing that may open 2023 numeric artefacts, and only for
+    materialisation / decode / integrity (never scoring).  Closed by default: sealed → closed; no OPEN → closed; OPEN must name a live holder
+    pid, the current run root and a fresh timestamp (expired / dead holder / foreign root / sealed-while-open → closed)."""
+    rd = Path(run_dir or C.RUN_DIR); p23 = rd / "prep2023"
+    out = {"sealed": False, "open": False, "ok": False, "reason": None, "holder_pid": None, "written": None, "root": str(rd)}
+    out["sealed"] = (p23 / "SEALED.json").exists() or (p23 / "closeout" / "CURRENT.json").exists()
+    mp = p23 / "OPEN"
+    if not mp.exists():
+        out["reason"] = "SEALED" if out["sealed"] else "no OPEN marker (entry closed by default)"; return out
+    out["open"] = True
+    text = mp.read_text(errors="replace")
+    m = re.search(r"pid=(\d+)", text); w = re.search(r"(\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2})", text); rr = re.search(r"root=(\S+)", text)
+    pid = int(m.group(1)) if m else None; out["holder_pid"] = pid; out["written"] = w.group(1) if w else None
+    if out["sealed"]:
+        out["reason"] = "SEALED while an OPEN marker exists (stale authorisation)"
+    elif pid is None:
+        out["reason"] = "OPEN marker names no holder pid"
+    elif not _pid_alive(pid):
+        out["reason"] = f"OPEN holder pid {pid} is not running"
+    elif rr is None or Path(rr.group(1)).resolve() != rd.resolve():
+        out["reason"] = "OPEN marker names another run root"
+    elif w is None or abs((pd.Timestamp.now() - pd.Timestamp(w.group(1))).total_seconds()) > PREP_OPEN_TTL_H * 3600:
+        out["reason"] = f"OPEN marker older than {PREP_OPEN_TTL_H:g} h (expired)"
+    else:
+        out["ok"] = True
+    return out
+
+
 @dataclass
 class Bound:
     sample_id: str
@@ -96,11 +146,30 @@ class Binding:
             m = C.read_json(p)
             if m.get("status") == "published":
                 self.add_manifest(p.parent.name, {str(p.parent / "backgrounds" / s["file"]): s["sha256"] for s in m["samples"]}); n += 1
-        p = self.run_dir / "prep2023/manifest.json"
-        if p.exists():
-            m = C.read_json(p)
-            if m.get("status") == "published":
-                self.add_manifest("prep2023", {str(self.run_dir / "prep2023/backgrounds" / s["file"]): s["sha256"] for s in m["backgrounds"]["samples"]}); n += 1
+        # 2023 (primary_test): the annual manifest names every published piece; each monthly manifest must agree with it (file name derived
+        # from the sample's valid time, month directory derived from the same) — any disagreement refuses to load (stale / foreign)
+        ann_p = self.run_dir / "prep2023/backgrounds_manifest.json"
+        if ann_p.exists():
+            ann = C.read_json(ann_p)
+            if ann.get("status") == "published":
+                entries = {}
+                for s_ in ann["samples"]:
+                    v_ = pd.Timestamp(s_["valid_utc"].replace("Z", ""))
+                    if s_["file"] != f"background_{C.stamp_of(v_)}.npz":
+                        raise StaleCacheError(f"annual 2023 manifest: file {s_['file']} does not match the valid time of {s_['sample_id']}")
+                    entries[str(self.run_dir / f"prep2023/months/{v_:%Y-%m}/backgrounds" / s_["file"])] = s_["sha256"]
+                for p in sorted((self.run_dir / "prep2023/months").glob("*/manifest.json")):
+                    m = C.read_json(p)
+                    if m.get("status") != "published":
+                        continue
+                    for s_ in m["samples"]:
+                        k = str(p.parent / "backgrounds" / s_["file"])
+                        if k not in entries:
+                            raise StaleCacheError(f"{k}: monthly 2023 manifest lists a piece the annual manifest does not (file / month mismatch)")
+                        if entries[k] != s_["sha256"]:
+                            raise StaleCacheError(f"{k}: monthly manifest sha {s_['sha256'][:16]} != annual {entries[k][:16]} — refusing to load manifests")
+                        n += 1
+                self.add_manifest("prep2023", entries); n += 1
         return n
 
     # ---- resolution --------------------------------------------------------------------------------------------
@@ -112,7 +181,26 @@ class Binding:
             raise PathError(f"sample {sample_id!r} is not in the active calendar (2008–2023)")
         return c
 
+    def _gate_primary(self) -> dict:
+        """2023 (primary_test) is reachable ONLY through the preparation purpose with a live preparation permit; the check precedes every
+        calendar lookup, path check and IO, and is repeated at every actual access (``open_numeric`` / ``read_bytes_checked``) so that a
+        ``Bound`` obtained before sealing cannot be used afterwards."""
+        if self.purpose != "prep2023":
+            raise RoleError(f"[{self.purpose}] 2023 (primary_test) artefacts are reachable only through the preparation purpose")
+        st = prep_permit(self.run_dir)
+        if st["sealed"]:
+            raise SealedError("2023 preparation is SEALED — no numeric / byte access (original seal or successor certificate present)")
+        if not st["ok"]:
+            raise AuthorizationError(f"2023 preparation authorisation invalid: {st['reason']}")
+        return st
+
+    def _gate_bound(self, b: Bound) -> None:
+        if b.role == "primary_test":
+            self._gate_primary()
+
     def authorize(self, sample_id: str, kind: str) -> dict:
+        if self.purpose == "prep2023":
+            self._gate_primary()                                                   # refusal before any path / IO, whatever the ID
         c = self.cycle(sample_id)
         if kind not in self.spec["kinds"]:
             raise RoleError(f"[{self.purpose}] artefact kind {kind!r} is not permitted (permitted: {sorted(self.spec['kinds']) or 'none'})")
@@ -120,13 +208,15 @@ class Binding:
             raise RoleError(f"[{self.purpose}] sample {sample_id} has role {c['role']} — not authorised (roles: {sorted(self.spec['roles'])})")
         if "years" in self.spec and c["year"] not in self.spec["years"]:
             raise RoleError(f"[{self.purpose}] year {c['year']} of {sample_id} is outside the authorised years {sorted(self.spec['years'])}")
+        if c["role"] == "primary_test":
+            self._gate_primary()
         return c
 
     def canonical(self, sample_id: str, kind: str) -> tuple[Path, pd.Timestamp, str]:
         c = self.authorize(sample_id, kind)
         v = pd.Timestamp(c["valid_utc"].replace("Z", "")); role = c["role"]
         if kind == "background":
-            root = self.run_dir / ("prep2023/backgrounds" if role == "primary_test" else f"months/{v:%Y-%m}/backgrounds")
+            root = self.run_dir / (f"prep2023/months/{v:%Y-%m}/backgrounds" if role == "primary_test" else f"months/{v:%Y-%m}/backgrounds")   # 2023 pieces are published per month, like NC
             return root / f"background_{C.stamp_of(v)}.npz", v, role
         if kind == "era5":
             if v.year >= 2017:
@@ -193,6 +283,7 @@ class Binding:
         return self._precheck(Bound(sample_id, v, role, kind, self.purpose, path, None, emb, {}), require_manifest=kind == "background")
 
     def _precheck(self, b: Bound, require_manifest: bool) -> Bound:
+        self._gate_bound(b)
         if b.kind == "metar_partition":
             return b
         p = b.path
@@ -218,6 +309,7 @@ class Binding:
     # ---- guarded open (pre-check → opener → post-check) -------------------------------------------------------
     def open_numeric(self, sample_id: str, kind: str, opener=None, **kw):
         b = self.bind(sample_id, kind)
+        self._gate_bound(b)                                                        # re-check right before the opener (seal may have happened since bind)
         opener = opener or _default_opener(kind)
         obj = opener(b.path, **kw)
         self.postcheck(b, obj)
@@ -225,6 +317,7 @@ class Binding:
 
     def read_bytes_checked(self, b: Bound) -> bytes:
         """Raw bytes with the content checksum verified against the published manifest (frames / NNJA objects)."""
+        self._gate_bound(b)                                                         # a Bound held across a seal is dead
         self._precheck(b, require_manifest=b.kind == "nnja_raw")
         data = b.path.read_bytes()
         import hashlib

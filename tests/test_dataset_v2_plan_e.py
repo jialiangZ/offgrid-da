@@ -227,10 +227,17 @@ def _publish(run: Path, rel: str, arr=None):
     p = run / rel; p.parent.mkdir(parents=True, exist_ok=True); _write(p, arr if arr is not None else _state(8)); return str(p), V.sha256(p)
 
 
+def _live_open(run: Path, age_s: float = 0.0):
+    """D5.3b: a live temporary preparation authorisation (holder = this process, current run root, fresh) — the only thing that opens 2023."""
+    import os
+    p = run / "prep2023"; p.mkdir(parents=True, exist_ok=True); ts = pd.Timestamp.now() - pd.Timedelta(seconds=age_s)
+    (p / "OPEN").write_text(f"{ts:%Y-%m-%dT%H:%M:%S} pid={os.getpid()} steps=test root={run.resolve()}\n")
+
+
 def test_r7_binding_grants_only_whitelisted_roles_and_kinds(tmp_path, monkeypatch):
     monkeypatch.setattr(C, "RUN_DIR", tmp_path / "run"); run = tmp_path / "run"
     path, sha = _publish(run, "months/2008-01/backgrounds/background_20080101T00.npz")
-    path23, sha23 = _publish(run, "prep2023/backgrounds/background_20230101T00.npz")
+    path23, sha23 = _publish(run, "prep2023/months/2023-01/backgrounds/background_20230101T00.npz")      # D5.3b: 2023 pieces live under prep2023/months/<month>/backgrounds
     nc = B.Binding("nc_fit", _cal(), {"m": {path: sha}})
     assert nc.bind("20080101T00Z", "background").sha256 == sha
     with pytest.raises(B.RoleError):                                    # 2023 never under nc_fit
@@ -239,9 +246,16 @@ def test_r7_binding_grants_only_whitelisted_roles_and_kinds(tmp_path, monkeypatc
         nc.bind("20080101T00Z", "frame")
     with pytest.raises(B.RoleError):                                    # da_train year refused
         nc.bind("20180101T00Z", "background")
-    prep = B.Binding("prep2023", _cal(), {"m": {path23: sha23}}); assert prep.bind("20230101T00Z", "background").sha256 == sha23
+    prep = B.Binding("prep2023", _cal(), {"m": {path23: sha23}})
+    with pytest.raises(B.AuthorizationError):                                                 # D5.3b: closed by default — no permit, no 2023 access (before any path / IO)
+        prep.bind("20230101T00Z", "background")
+    _live_open(run); assert prep.bind("20230101T00Z", "background").sha256 == sha23
     with pytest.raises(B.RoleError):
         prep.bind("20080101T00Z", "background")
+    (run / "prep2023/SEALED.json").write_text("{}")
+    with pytest.raises(B.SealedError):
+        prep.bind("20230101T00Z", "background")                                                # sealed → refused even with a live OPEN and an existing file
+    (run / "prep2023/SEALED.json").unlink(); (run / "prep2023/OPEN").unlink()
     assert B.Binding("loader_test", _cal()).spec["roles"] == set() and B.Binding("metadata", _cal()).spec["kinds"] == frozenset()
     with pytest.raises(B.BindingError):
         B.Binding("train_anything", _cal())
@@ -266,7 +280,7 @@ def test_r7_unpublished_stale_and_symlinked_artefacts_are_refused_before_open(tm
 
 
 def test_r7_cross_year_dependencies_are_whitelisted_per_target(tmp_path, monkeypatch):
-    monkeypatch.setattr(C, "RUN_DIR", tmp_path / "run")
+    monkeypatch.setattr(C, "RUN_DIR", tmp_path / "run"); _live_open(tmp_path / "run")           # D5.3b: preparation permit for the 2023 positives
     b = B.Binding("nc_prep", _cal())
     fr = run = tmp_path / "run/frames/2008/2007123112.npy.zst"; fr.parent.mkdir(parents=True, exist_ok=True); fr.write_bytes(b"x")
     assert b.bind("20080101T00Z", "frame_dependency", offset_h=12).path.name == "2007123112.npy.zst"      # 2008 ← 2007 whitelisted
@@ -405,7 +419,27 @@ def test_d52_loader_verifies_signature_and_refuses_unfrozen_or_other_years(tmp_p
     import hashlib
     ss2 = dict(ss, train_cycles=14612); ss2["sha256"] = hashlib.sha256(json.dumps({k: ss2[k] for k in ("raw_train_mean", "raw_train_std", "fit_years", "train_cycles")}, sort_keys=True).encode()).hexdigest()
     C.atomic_json(run / "stats/state_stats.json", ss2)                                      # a consistent (synthetic) 14,612-cycle header for the loader test
-    C.atomic_json(run / "freeze/NC_status.json", {"status": "NC_READY", "loader": {"signature": ss2["sha256"] + lw["sha256"]}})
+    sig = {"loader": {"signature": ss2["sha256"] + lw["sha256"]}}
+    # D5.3b (F4): terminal only — a provisional / pending NC_READY (written before the fresh-process reload verified it), a failed reload,
+    # a missing terminal marker or a missing release binding are refused by the public loader; the private reload verification accepts the
+    # pending status (same signature checks) but exposes no loader
+    C.atomic_json(run / "freeze/NC_status.json", {"status": "NC_READY", "reload_ok": None, "reload_pending": True, "release_signature": "t", **sig})
+    with pytest.raises(PermissionError):
+        L.load_nc_stats(run)
+    assert L.refused_while_pending(run) and L.verify_stats_for_reload(run)["state"]["train_cycles"] == 14612 and not SF.nc_ready()
+    C.atomic_json(run / "freeze/NC_status.json", {"status": "NC_READY", "reload_ok": False, "release_signature": "t", **sig})
+    with pytest.raises(PermissionError):
+        L.load_nc_stats(run)
+    with pytest.raises(PermissionError):
+        L.verify_stats_for_reload(run)                                                       # the private entry never accepts a non-pending status
+    C.atomic_json(run / "freeze/NC_status.json", {"status": "NC_READY", "reload_ok": True, "release_signature": "t", **sig})
+    with pytest.raises(PermissionError):
+        L.load_nc_stats(run)                                                                 # terminal marker missing
+    C.atomic_json(run / "freeze/NC_READY.json", {"status": "NC_READY"}); assert SF.nc_ready()
+    C.atomic_json(run / "freeze/NC_status.json", {"status": "NC_READY", "reload_ok": True, **sig})
+    with pytest.raises(PermissionError):
+        L.load_nc_stats(run)                                                                 # no release signature bound
+    C.atomic_json(run / "freeze/NC_status.json", {"status": "NC_READY", "reload_ok": True, "release_signature": "t", **sig})
     loaded = L.load_nc_stats(run); assert loaded["state"]["train_cycles"] == 14612 and loaded["loss"]["fit_years"] == [2008]
     ld = L.NCLoader(run); item = ld["20080101T00Z"]; assert item["background"].shape == (82, 121, 240) and np.allclose(item["background_normalized"] * ld.std[:, None, None] + ld.mean[:, None, None], item["background"], atol=1e-4)
     with pytest.raises(B.RoleError):
@@ -430,20 +464,30 @@ def test_d52_freeze_requires_all_months(tmp_path, monkeypatch):
 # --------------------------------------------------------------------------------------------- D5.3 sealing
 def test_d53_seal_closes_the_entry_and_negative_tests_hold(tmp_path, monkeypatch):
     from offgrid_da.dataset_v2.plan_e import prep2023 as P, prep2023_cli as PC
-    for name, val in (("P23", tmp_path / "prep2023"), ("V1ROOT", tmp_path / "prep2023/v1root"), ("NNJA_RAW", tmp_path / "prep2023/nnja"), ("METAR_CACHE", tmp_path / "prep2023/metar_cache")):
+    monkeypatch.setattr(C, "RUN_DIR", tmp_path / "run"); (tmp_path / "run").mkdir()
+    for name, val in (("P23", tmp_path / "run/prep2023"), ("V1ROOT", tmp_path / "run/prep2023/v1root"), ("NNJA_RAW", tmp_path / "run/prep2023/nnja"), ("METAR_CACHE", tmp_path / "run/prep2023/metar_cache")):
         monkeypatch.setattr(P, name, val)
+    P.P23.mkdir(parents=True)
     from offgrid_da.dataset_v2.plan_e import release as REL
     monkeypatch.setattr(REL, "REL_DIR", tmp_path / "release"); (tmp_path / "release").mkdir()          # E-v2: never touch the real release record from a test
-    monkeypatch.setattr(REL, "require_ready", lambda what="": {"signature": "test"})                      # E-v2 gating itself is tested in test_dataset_v2_plan_e_v2
-    monkeypatch.setattr(C, "RUN_DIR", tmp_path / "run"); (tmp_path / "run/freeze").mkdir(parents=True); (tmp_path / "run/freeze/NC_status.json").write_text(json.dumps({"status": "NC_READY"}))
+    monkeypatch.setattr(REL, "require_ready", lambda what="": {"signature": "test", "run_code_sha256": "c" * 64})   # E-v2 gating itself is tested in test_dataset_v2_plan_e_v2
+    (tmp_path / "run/freeze").mkdir(parents=True); (tmp_path / "run/freeze/NC_status.json").write_text(json.dumps({"status": "NC_READY", "reload_ok": True, "release_signature": "t"})); (tmp_path / "run/freeze/NC_READY.json").write_text("{}")   # terminal (D5.3b)
     (P.P23 / "tables").mkdir(parents=True); (P.P23 / "tables/summary_2023.json").write_text("{}")
-    (P.P23 / "OPEN").write_text("test"); P.require_open()                                      # E-v2: open only through the temporary authorisation marker
+    monkeypatch.setattr(P, "materials_integrity", lambda **kw: {"ok": True, "checks": {"stub": {"pass": True}}, "files": {"tables/summary_2023.json": "x"}, "numbers": {}})   # integrity itself: test_dataset_v2_plan_e_d53b
+    def live_open():
+        import os; (P.P23 / "OPEN").write_text(f"{C.timestamp()} pid={os.getpid()} steps=test root={C.RUN_DIR.resolve()}\n")
     with pytest.raises(PermissionError):
-        (P.P23 / "OPEN").unlink(); P.require_open()                                            # closed by default
-    (P.P23 / "OPEN").write_text("test")
-    d = P.seal(); assert (P.P23 / "SEALED.json").exists() and "tables/summary_2023.json" in d["files"]
+        P.require_open()                                                                      # closed by default (E-v2: live permit only)
+    live_open(); P.require_open()
+    (P.P23 / "OPEN").unlink()
+    with pytest.raises(PermissionError):
+        live_open(); d = None; P.seal()                                                        # an OPEN marker (even live) blocks sealing
+    (P.P23 / "OPEN").unlink()
+    d = P.seal(); assert (P.P23 / "SEALED.json").exists() and d["files"] == {"tables/summary_2023.json": "x"}
     with pytest.raises(PermissionError):
         P.require_open()
+    with pytest.raises(PermissionError):
+        P.seal()                                                                               # D5.3b: a certificate is never overwritten / re-issued
     args = type("A", (), {})(); args.i_accept_prep_only = True; args.step = "tables"; args.gpu = 3; args.workers = 2
     with pytest.raises(PermissionError):
         PC.cmd_prep(args)

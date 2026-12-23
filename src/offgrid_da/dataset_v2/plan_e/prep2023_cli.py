@@ -18,7 +18,9 @@ def add_parser(sub):
     p.add_argument("--i-accept-prep-only", action="store_true", help="acknowledge: no error metrics, no innovations, no model outputs, no ranking, no selection")
     p.add_argument("--step", default="all", choices=STEPS + ("all",)); p.add_argument("--gpu", type=int, default=3, choices=(2, 3)); p.add_argument("--workers", type=int, default=4)
     p.set_defaults(fn=cmd_prep)
-    p = sub.add_parser("seal2023", help="D5.3: close the preparation entry (SEALED.json)"); p.set_defaults(fn=cmd_seal)
+    p = sub.add_parser("seal2023", help="D5.3: close the preparation entry (fresh seal only; verified transaction)"); p.set_defaults(fn=cmd_seal)
+    p = sub.add_parser("closeout2023", help="D5.3b: metadata-only corrective closeout (dry-run by default; original seal kept)"); p.add_argument("--apply", action="store_true"); p.add_argument("--plan-commit", default=None)
+    p.add_argument("--regression", default=None); p.add_argument("--negative-tests", default=None); p.add_argument("--audit", default=None); p.set_defaults(fn=cmd_closeout)
     p = sub.add_parser("status2023", help="D5.3: what exists under prep2023/"); p.set_defaults(fn=cmd_status)
 
 
@@ -50,7 +52,7 @@ def claim_open(step: str) -> dict:
             raise PermissionError(f"another prep2023 invocation holds the temporary authorisation (pid {pid}: {text.strip()[:120]})")
         mp.unlink(); stale = text.strip()[:200]
         C.ledger_add("note", stage="D5.3-stale-OPEN-removed", marker=stale, reason="holder pid not running (terminated before its finally block)")
-    mp.write_text(f"{C.timestamp()} pid={os.getpid()} steps={step}\n")
+    mp.write_text(f"{C.timestamp()} pid={os.getpid()} steps={step} root={C.RUN_DIR.resolve()}\n")      # the permit checks holder / root / age
     return {"stale_removed": stale}
 
 
@@ -62,8 +64,8 @@ def cmd_prep(args):
     from . import release as REL, stats_freeze as SF
     REL.require_ready("prep2023")                                   # D5.3 opens only after D4.2 READY_FOR_D5 …
     st = SF.all_published()
-    if not (C.RUN_DIR / "freeze/NC_status.json").exists() or C.read_json(C.RUN_DIR / "freeze/NC_status.json").get("status") != "NC_READY":
-        raise SystemExit("refusing: D5.3 requires NC_READY (D5.2 freeze) first")
+    if not SF.nc_ready():                                                                           # terminal only: a provisional / pending NC_READY never opens D5.3
+        raise SystemExit("refusing: D5.3 requires a terminal NC_READY (D5.2 freeze, reload verified) first")
     if P.sealed():
         raise PermissionError("prep2023 is SEALED — the preparation entry is closed (default sealing)")
     C.ensure_run_root(create=False); C.require_not_blocked()
@@ -98,9 +100,19 @@ def _prep_steps(args):
 
 def cmd_seal(args):
     C.ensure_run_root(create=False)
-    if not (P23 := P.P23 / "tables/summary_2023.json").exists():
+    if P.sealed() or P.current_pointer().exists():
+        raise SystemExit("refusing: prep2023 is already SEALED — a certificate is never overwritten, re-issued or deleted (corrections: `closeout2023`)")
+    if not (P.P23 / "tables/summary_2023.json").exists():
         raise SystemExit("tables missing — run `prep2023 --step tables` first")
-    d = P.seal(); print(json.dumps({k: v for k, v in d.items() if k != "files"}, indent=1)); return d
+    d = P.seal(); print(json.dumps({k: v for k, v in d.items() if k not in ("files", "numbers")}, indent=1)); return d
+
+
+def cmd_closeout(args):
+    """Metadata-only corrective closeout: dry-run by default; ``--apply`` publishes the successor certificate + atomic CURRENT pointer.
+    Never opens numerics, never creates / removes OPEN or SEALED."""
+    C.ensure_run_root(create=False); C.require_not_blocked()
+    d = P.closeout(args.plan_commit, apply=args.apply, regression_json=Path(args.regression) if args.regression else None, negative_json=Path(args.negative_tests) if args.negative_tests else None, audit_json=Path(args.audit) if args.audit else None)
+    print(json.dumps(d, indent=1, default=C._json_default)); return d
 
 
 def cmd_status(args):

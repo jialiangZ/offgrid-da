@@ -361,7 +361,7 @@ def test_prep2023_entry_requires_temporary_authorisation_and_closes(run, monkeyp
         setattr(P, name, val); (run / "prep2023").mkdir(exist_ok=True)
     with pytest.raises(PermissionError):
         P.require_open()                                                                  # closed by default
-    (P.P23 / "OPEN").write_text("x"); P.require_open()
+    import os; (P.P23 / "OPEN").write_text(f"{C.timestamp()} pid={os.getpid()} steps=test root={run.resolve()}\n"); P.require_open()
     (P.P23 / "OPEN").unlink()
     args = type("A", (), {})(); args.i_accept_prep_only = True; args.step = "tables"; args.gpu = 3; args.workers = 2
     monkeypatch.setattr(REL, "require_ready", lambda what="": (_ for _ in ()).throw(REL.ReleaseError("no release")))
@@ -515,7 +515,7 @@ def test_freeze_reuses_completed_statistics_and_recomputes_round_trip(run, monke
     import subprocess as sp
     def fake_run(cmd, **k):
         seen["status_at_reload"] = C.read_json(run / "freeze/NC_status.json")["status"]
-        return type("R", (), {"returncode": 0, "stdout": '{"loaded": true, "reload_test": {"ok": true}}\n', "stderr": ""})()
+        return type("R", (), {"returncode": 0, "stdout": '{"loaded": true, "reload_test": {"ok": true}, "public_loader_refused_pending": true}\n', "stderr": ""})()
     monkeypatch.setattr(sp, "run", fake_run)
     r = SF.freeze()
     assert r["status"] == "NC_READY" and seen.get("impl") and seen["status_at_reload"] == "NC_READY" and r["stats"]["stats_reused"] and r["stats"]["unit_round_trip_max_abs_error"] < 1e-9 and r["reload_ok"]
@@ -536,7 +536,7 @@ def _prep2023(run, monkeypatch):
     p23 = run / "prep2023"; p23.mkdir(parents=True, exist_ok=True)
     for name, val in (("P23", p23), ("V1ROOT", p23 / "v1root"), ("NNJA_RAW", p23 / "nnja"), ("METAR_CACHE", p23 / "metar_cache"), ("REMOTE_EVIDENCE", run / "remote_evidence.json")):
         monkeypatch.setattr(P, name, val)
-    (p23 / "OPEN").write_text("test")
+    import os; (p23 / "OPEN").write_text(f"{C.timestamp()} pid={os.getpid()} steps=test root={run.resolve()}\n")   # D5.3b: live permit (holder / root / age)
     monkeypatch.setattr(C, "check_budget", lambda **kw: {})
     return P
 
@@ -632,7 +632,7 @@ def test_prep2023_tables_classify_listing_download_and_view_status(run, monkeypa
     (P.V1ROOT / "cycles/metar/2023").mkdir(parents=True)
     for sid in cycles[0]["sample_id"], cycles[1]["sample_id"], cycles[2]["sample_id"]:
         np.savez(P.V1ROOT / "cycles/metar/2023" / f"{C.stamp_of(ts[sid])}.npz", funnel=np.array(json.dumps({"status": "ok"})))   # 2023-04-01T06Z: view not built
-    C.atomic_json(P.V1ROOT / "cycles/metar/manifest.json", {"cycles_detail": [{"valid": "2023-01-01T00:00:00+00:00", "status": "ok", "records": 3, "tokens": 2, "heldout": 1}]})
+    C.atomic_json(P.V1ROOT / "cycles/metar/manifest.json", {"cycles_detail": [{"valid": "2023-01-01T00:00:00+00:00", "status": "ok", "n_records": 3, "n_tokens_context_latest": 2, "n_heldout": 1, "n_stations": 2}]})
     def view(src, sid, status, tokens=5):
         d = P.V1ROOT / "cycles" / src / "2023"; d.mkdir(parents=True, exist_ok=True)
         np.savez(d / f"{C.stamp_of(ts[sid])}.npz", funnel=np.array(json.dumps({"status": status, "n_tokens": tokens if status == "ok" else 0, "n_raw_rows": 1 if status == "ok" else 0})))
@@ -651,7 +651,9 @@ def test_prep2023_tables_classify_listing_download_and_view_status(run, monkeypa
     r = df.loc["20230401T06Z"]; assert r["aircraft_missing_reason"] == "archive_gap" and r["metar_missing_reason"] == "view not built" and r["drifter_view_status"] == "ok" and not r["complete"]
     r = df.loc["20230101T06Z"]; assert r["aircraft_download"] == "partial" and r["aircraft_view_status"] == "partial_archive" and not r["complete"]
     assert r["transfer_or_decode_failure_aircar"] and not r["source_gap_aircar"]                   # the double column: a transfer failure is never counted as a source gap
-    r0 = df.loc["20230101T00Z"]; assert r0["metar_records"] == 3 and r0["metar_tokens"] == 2 and r0["metar_heldout"] == 1 and r0["metar_status"] == "ok"   # tz-aware view rows matched to naive cycles
+    r0 = df.loc["20230101T00Z"]; assert r0["metar_records"] == 3 and r0["metar_tokens"] == 2 and r0["metar_heldout"] == 1 and r0["metar_status"] == "ok"   # V1 field names (D5.3b F3); tz-aware view rows matched to naive cycles
+    assert df.loc["20230101T06Z", "metar_records"] != df.loc["20230101T06Z", "metar_records"]            # a row without manifest counts is empty (missing evidence), never 0
+    assert C.read_json(P.P23 / "tables/summary_2023.json")["metar_count_columns"]["rows_with_counts"] == 1 and (P.P23 / "tables/field_mapping.json").exists()
     assert s["theoretical"] == 4 and s["complete"] == 1 and s["non_complete"] == 3 and s["backgrounds"] == 3 and s["era5"] == 4 and s["metar_view"] == 3
     assert not df.loc["20230401T06Z", "background_present"] and df.loc["20230401T06Z", "background_sha256"] == "s" * 64 and "background=missing" in df.loc["20230401T06Z", "missing_reasons"]
     assert s["aircraft_view_ok"] == 1 and s["drifter_view_ok"] == 3 and s["source_gap_aircar_cycles"] == 2 and {k: v for k, v in s["transfer_or_decode_failure_cycles"].items() if k != "note"} == {"aircar": 1, "drifter": 1}
@@ -714,9 +716,9 @@ os.environ['OFFGRID_DA_PLAN_E_RUN_ID'] = 'test'
 from offgrid_da.dataset_v2.plan_e import common as C, release as REL, stats_freeze as SF, prep2023 as P, prep2023_cli as PC
 import pathlib
 C.RUN_DIR = pathlib.Path({str(run)!r}); P.P23 = pathlib.Path({str(P.P23)!r}); (P.P23 / 'OPEN').unlink(missing_ok=True)
-(C.RUN_DIR / 'freeze').mkdir(exist_ok=True); (C.RUN_DIR / 'freeze/NC_status.json').write_text('{{}}')
+(C.RUN_DIR / 'freeze').mkdir(exist_ok=True); (C.RUN_DIR / 'freeze/NC_status.json').write_text(json.dumps({{'status': 'NC_READY', 'reload_ok': True, 'release_signature': 't'}})); (C.RUN_DIR / 'freeze/NC_READY.json').write_text('{{}}')
 REL.require_ready = lambda what='': {{'signature': 'test'}}; SF.all_published = lambda: {{}}
-C.read_json = lambda p: {{'status': 'NC_READY'}}; C.ensure_run_root = lambda create=True: {{}}; C.require_not_blocked = lambda: None
+C.read_json = lambda p: {{'status': 'NC_READY', 'reload_ok': True, 'release_signature': 't'}}; C.ensure_run_root = lambda create=True: {{}}; C.require_not_blocked = lambda: None
 args = type('A', (), {{}})(); args.i_accept_prep_only = True; args.step = 'tables'; args.gpu = 3; args.workers = 2
 PC._prep_steps = lambda a: (time.sleep(120) or {{}})
 try:

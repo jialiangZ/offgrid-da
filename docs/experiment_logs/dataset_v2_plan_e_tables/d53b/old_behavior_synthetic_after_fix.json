@@ -1,0 +1,48 @@
+{
+ "generated": "2026-12-23T19:58:18",
+ "git_head": "a1f452076147e476fbcef88142bd64d155b2c9f0",
+ "scope": "synthetic fixtures only (temporary dir); the real run root was not touched",
+ "F1": {
+  "sealed_present": true,
+  "open_present": false,
+  "bind": {
+   "era5:20230101T00Z": "refused: SealedError: 2023 preparation is SEALED \u2014 no numeric / byte access (original seal or successor certific",
+   "metar_view:20230101T00Z": "refused: SealedError: 2023 preparation is SEALED \u2014 no numeric / byte access (original seal or successor certific",
+   "background:20230101T00Z": "refused: SealedError: 2023 preparation is SEALED \u2014 no numeric / byte access (original seal or successor certific",
+   "era5:20231231T18Z": "refused: SealedError: 2023 preparation is SEALED \u2014 no numeric / byte access (original seal or successor certific"
+  },
+  "open_numeric_opener_calls": {},
+  "any_existing_artefact_bound_without_refusal": false,
+  "opener_total_calls": 0
+ },
+ "F2": {
+  "summary_complete": 0,
+  "tables_present": [
+   "summary_2023.json"
+  ],
+  "certificate_written": false,
+  "refusal": "RuntimeError: materials integrity failed \u2014 no seal: table_1460_unique_calendar_exact",
+  "seal_exists_now": false
+ },
+ "F3": {
+  "manifest_rows_with_counts": 2,
+  "csv_rows": 2,
+  "empty": {
+   "metar_records": 0,
+   "metar_tokens": 0,
+   "metar_heldout": 0
+  },
+  "counts_filled": 2
+ },
+ "F4": {
+  "pending": "refused: PermissionError",
+  "reload_failed": "refused: PermissionError",
+  "terminal": "refused: PermissionError"
+ },
+ "defects_present": {
+  "F1": false,
+  "F2": false,
+  "F3": false,
+  "F4": false
+ }
+}

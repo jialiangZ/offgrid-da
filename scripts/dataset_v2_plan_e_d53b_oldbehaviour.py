@@ -72,7 +72,8 @@ def scenario_f3(tmp: Path) -> dict:
     run = tmp / "run"; p23 = run / "prep2023"; P.P23 = p23; P.V1ROOT = p23 / "v1root"; P.REMOTE_EVIDENCE = run / "ev.json"; C.RUN_DIR = run; C.RUN_DIR.mkdir(parents=True, exist_ok=True)
     for name, val in (("P23", p23), ("V1ROOT", p23 / "v1root"), ("NNJA_RAW", p23 / "nnja"), ("METAR_CACHE", p23 / "metar_cache"), ("REMOTE_EVIDENCE", run / "ev.json")):
         setattr(P, name, val)
-    p23.mkdir(parents=True, exist_ok=True); (p23 / "OPEN").write_text("x")
+    p23.mkdir(parents=True, exist_ok=True)
+    import os as _os; (p23 / "OPEN").write_text(f"{C.timestamp()} pid={_os.getpid()} steps=test root={run.resolve()}\n")      # a live permit (D5.3b format; on the baseline code any marker text worked)
     cycles = [{"sample_id": SID0, "valid_utc": "2023-01-01T00:00:00Z", "year": 2023}, {"sample_id": SID1, "valid_utc": "2023-07-15T12:00:00Z", "year": 2023}]
     C.active_calendar = lambda cal=None: {"cycles": cycles, "signature": "cal"}
     md = p23 / "months/2023-01/backgrounds"; md.mkdir(parents=True); (md / "background_20230101T00.npz").write_bytes(b"b"); md2 = p23 / "months/2023-07/backgrounds"; md2.mkdir(parents=True); (md2 / "background_20230715T12.npz").write_bytes(b"b")
@@ -119,12 +120,18 @@ def main() -> int:
     res = {"generated": C.timestamp(), "git_head": C.git_head(), "scope": "synthetic fixtures only (temporary dir); the real run root was not touched"}
     try:
         with tempfile.TemporaryDirectory(prefix="d53b_old_", dir="/tmp/opencode") as t:
-            res["F1"] = scenario_f1(Path(t) / "f1"); res["F2"] = scenario_f2(Path(t) / "f2"); res["F3"] = scenario_f3(Path(t) / "f3"); res["F4"] = scenario_f4(Path(t) / "f4")
+            for name, fn in (("F1", scenario_f1), ("F2", scenario_f2), ("F3", scenario_f3), ("F4", scenario_f4)):
+                try:
+                    res[name] = fn(Path(t) / name.lower())
+                except Exception as e:  # noqa: BLE001 — an exception IS the observation (e.g. the fixed code refuses before doing anything)
+                    res[name] = {"exception": f"{type(e).__name__}: {str(e)[:200]}"}
     finally:
         for k, v in saved.items(): setattr(C, k, v)
         for k, v in savedP.items(): setattr(P, k, v)
         P.E5.time_index = savedE5
-    res["defects_present"] = {"F1": res["F1"]["any_existing_artefact_bound_without_refusal"] or res["F1"]["opener_total_calls"] > 0, "F2": bool(res["F2"].get("certificate_written")), "F3": res["F3"]["empty"]["metar_records"] > 0, "F4": res["F4"]["pending"] == "ACCEPTED"}
+    def g(k, f, d): return f(res[k]) if k in res and "exception" not in res[k] else d
+    res["defects_present"] = {"F1": g("F1", lambda r: r["any_existing_artefact_bound_without_refusal"] or r["opener_total_calls"] > 0, False), "F2": g("F2", lambda r: bool(r.get("certificate_written")), False),
+                              "F3": g("F3", lambda r: r["empty"]["metar_records"] > 0, False), "F4": g("F4", lambda r: r["pending"] == "ACCEPTED", False)}
     print(json.dumps(res, indent=1, default=str))
     if out_p:
         Path(out_p).write_text(json.dumps(res, indent=1, default=str) + "\n")
