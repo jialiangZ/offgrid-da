@@ -1,0 +1,169 @@
+{
+ "full_calendar": {
+  "signature": "ab543db6723d97eb687224420475cbb80268e6ab0fef08286d4d21e3bb6a229b",
+  "signature_expected": "ab543db6723d97eb687224420475cbb80268e6ab0fef08286d4d21e3bb6a229b",
+  "ok": true,
+  "n_cycles": 26300,
+  "version": "cplus_v1.calendar"
+ },
+ "active_calendar": {
+  "signature": "45eba7152e0c7ddb01c1e98778ebf1f464f6f2e74cb930d8e0909c09022bff72",
+  "n_cycles": 23376,
+  "role_counts": {
+   "nc_train": 14612,
+   "da_train": 4384,
+   "validation": 1460,
+   "historical": 1460,
+   "primary_test": 1460
+  },
+  "per_phase": {
+   "0": 5844,
+   "6": 5844,
+   "12": 5844,
+   "18": 5844
+  },
+  "parent": "ab543db6723d97eb687224420475cbb80268e6ab0fef08286d4d21e3bb6a229b"
+ },
+ "by_year_role": [
+  {
+   "year": 2008,
+   "role": "nc_train",
+   "n": 1464
+  },
+  {
+   "year": 2009,
+   "role": "nc_train",
+   "n": 1460
+  },
+  {
+   "year": 2010,
+   "role": "nc_train",
+   "n": 1460
+  },
+  {
+   "year": 2011,
+   "role": "nc_train",
+   "n": 1460
+  },
+  {
+   "year": 2012,
+   "role": "nc_train",
+   "n": 1464
+  },
+  {
+   "year": 2013,
+   "role": "nc_train",
+   "n": 1460
+  },
+  {
+   "year": 2014,
+   "role": "nc_train",
+   "n": 1460
+  },
+  {
+   "year": 2015,
+   "role": "nc_train",
+   "n": 1460
+  },
+  {
+   "year": 2016,
+   "role": "nc_train",
+   "n": 1464
+  },
+  {
+   "year": 2017,
+   "role": "nc_train",
+   "n": 1460
+  },
+  {
+   "year": 2018,
+   "role": "da_train",
+   "n": 1460
+  },
+  {
+   "year": 2019,
+   "role": "da_train",
+   "n": 1460
+  },
+  {
+   "year": 2020,
+   "role": "da_train",
+   "n": 1464
+  },
+  {
+   "year": 2021,
+   "role": "validation",
+   "n": 1460
+  },
+  {
+   "year": 2022,
+   "role": "historical",
+   "n": 1460
+  },
+  {
+   "year": 2023,
+   "role": "primary_test",
+   "n": 1460
+  }
+ ],
+ "nc_train": {
+  "n": 14612,
+  "per_phase": {
+   "0": 3653,
+   "6": 3653,
+   "12": 3653,
+   "18": 3653
+  },
+  "all_days_4_phases": true,
+  "n_days": 3653,
+  "first": "20080101T00Z",
+  "last": "20171231T18Z"
+ },
+ "validation_2021": {
+  "n": 1460,
+  "per_phase": {
+   "0": 365,
+   "6": 365,
+   "12": 365,
+   "18": 365
+  },
+  "all_days_4_phases": true,
+  "n_days": 365,
+  "first": "20210101T00Z",
+  "last": "20211231T18Z",
+  "ids_sha256": "c1332b305e318d2528b76ee7bcdddc516479e1e12f5c80b1d115dbfb67cd6cc3",
+  "v1_0_1_val_ids_equal_calendar": true,
+  "v1_0_1_val_n": 1460,
+  "v1_0_1_val_sha_recorded": "bc7d361f8b16a2a5357397eebfebe09c1abaada68c4eeecd1e40ff34f8c99744",
+  "v1_0_1_val_sha_recomputed_equal": true,
+  "v1_0_1_status": "FROZEN"
+ },
+ "da_train": {
+  "n": 4384,
+  "per_phase": {
+   "0": 1096,
+   "6": 1096,
+   "12": 1096,
+   "18": 1096
+  },
+  "all_days_4_phases": true,
+  "assembled_manifest_present": true,
+  "assembled_manifest_n": 5844,
+  "assembled_manifest_contains_2018_2020_exactly": true,
+  "assembled_manifest_sha256": "a9ba025acb4b1d7e69c53d3b19f05b592c33f2cd89d4cc3b5b93815d7205550d",
+  "d42b_recorded_assembled_manifest_sha256": "a9ba025acb4b1d7e69c53d3b19f05b592c33f2cd89d4cc3b5b93815d7205550d",
+  "contract_pinned_sha256": "ac9738c3d0b40ec64139670f4d88d0850e51231f757b722c35c2bd15d9b7b482 (pre-12-11 regeneration; superseded, see D4.2b)",
+  "numeric_access_this_round": "none (R1b defines its own loader permit)"
+ },
+ "historical_2022": {
+  "n": 1460,
+  "numeric_access_this_round": 0,
+  "note": "metadata only"
+ },
+ "primary_test_2023": {
+  "n": 1460,
+  "sealed": true,
+  "numeric_access_this_round": 0
+ },
+ "ok": true
+}

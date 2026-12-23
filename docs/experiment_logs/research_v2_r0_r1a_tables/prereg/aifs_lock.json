@@ -1,0 +1,741 @@
+{
+ "checkpoint": {
+  "path": "/home/user/ssd/jialiang/Projects/offgrid-da/experiments/aifs-background/v1.1/aifs-single-mse-1.1.ckpt",
+  "sha256": "6acedcd2baee0e4a9ac6e8a9193b594247305801a26932aca5a3dee49ac3da8c",
+  "expected": "6acedcd2baee0e4a9ac6e8a9193b594247305801a26932aca5a3dee49ac3da8c",
+  "bytes": 993937386,
+  "ok": true
+ },
+ "contract": {
+  "path": "/home/user/ssd/jialiang/Projects/offgrid-da/configs/forecast/aifs_single_1_1_6h_contract.json",
+  "sha256": "c88b171a0cf3caef7d6771c6a8ae2117d3c1d7f9ac01d68668b9f6f2315ac58a",
+  "profile": "aifs-single-mse-1.1-6h",
+  "checkpoint_sha256_in_contract": "6acedcd2baee0e4a9ac6e8a9193b594247305801a26932aca5a3dee49ac3da8c",
+  "runtime": {
+   "venv": "experiments/aifs-background/v1.1/.venv (anemoi-inference 0.6.3 / models 0.5.0 / torch 2.4.1 / PyG 2.4.0 / flash-attn 2.6.3)",
+   "generator": "experiments/aifs-background/run_aifs_background.py",
+   "input_shards": "zstd-7 lossless .npy.zst (one shard per valid time, 82 x 121 x 240 float32)",
+   "env": {
+    "ANEMOI_INFERENCE_NUM_CHUNKS": "32 (required: 0.5.0 inference defaults to unchunked and OOMs; 2-256 all equivalent, timing-neutral)"
+   },
+   "peak_gpu_memory_gib": 20.4,
+   "requires": "one essentially empty 24 GiB card"
+  },
+  "time": {
+   "timezone": "UTC",
+   "history_offset_hours": -6,
+   "history_pair": "for valid time V the model consumes state at V-6h (init) and V-12h (prev); manifest init_utc = V - 6h",
+   "step_hours": 6,
+   "valid_time_rule": "init_time + 6h",
+   "timestamp_encoding": "Unix seconds at init time"
+  },
+  "downscale": "N320 -> 0.25 deg bilinear (anemoi) -> 7x7 box mean on 0.25 deg -> stride-6 sample -> 121x240 (boxavg convention)"
+ },
+ "runtime_env_now": {
+  "aifs_venv": {
+   "torch": "2.8.0+cu128",
+   "cuda": "12.8",
+   "anemoi_inference": "0.6.3",
+   "anemoi_models": "0.5.0",
+   "earthkit_regrid": "0.4.0",
+   "numpy": "2.5.4",
+   "python": "3.12.16",
+   "numcodecs": "0.17.1",
+   "allow_tf32_matmul": false,
+   "allow_tf32_cudnn": true
+  },
+  "repo_env": {
+   "repo_python": "3.12.16",
+   "numpy": "2.5.5",
+   "pandas": "3.1.2",
+   "xarray": "2026.12.0",
+   "torch": "2.13.0+cu130",
+   "zarr": "3.4.2"
+  }
+ },
+ "runtime_env_d42b_records": {
+  "torch": "2.8.0+cu128",
+  "cuda": "12.8",
+  "anemoi_inference": "0.6.3",
+  "earthkit_regrid": "0.4.0",
+  "numpy": "2.5.4",
+  "python": "3.12.16",
+  "gpu": "NVIDIA RTX PRO 6000 Blackwell Workstation Edition",
+  "cuda_visible_devices": "GPU-7f325da3-4c4e-9abc-9b82-13bd9b7dac72",
+  "cublas_workspace_config": null,
+  "allow_tf32_matmul": false,
+  "allow_tf32_cudnn": true,
+  "deterministic_algorithms": false,
+  "seed": 2819924416433841231,
+  "bf16_autocast": true,
+  "pid": 1681963
+ },
+ "runtime_env_equal_on_science_relevant": {
+  "torch": true,
+  "cuda": true,
+  "anemoi_inference": true,
+  "earthkit_regrid": true,
+  "numpy": true,
+  "python": true,
+  "allow_tf32_matmul": true,
+  "allow_tf32_cudnn": true
+ },
+ "weight_matrices": {
+  "unique_over_8_cycles": [
+   "7b6bbe377fac69c04f9b40fc54a854843ab69f0b26fde9e90ab105391a5d5e2f/fd804ec56b77d83eb864bb05a258718346b821359820deceb5b2a4e4fa131ffe"
+  ],
+  "n_unique": 1,
+  "e_v1_calibration_2019": {
+   "in_0p25_to_n320_linear": "7b6bbe377fac69c04f9b40fc54a854843ab69f0b26fde9e90ab105391a5d5e2f",
+   "out_n320_to_0p25_linear": "fd804ec56b77d83eb864bb05a258718346b821359820deceb5b2a4e4fa131ffe"
+  },
+  "d42b_validation_present": true,
+  "d42b_verdict": "VALIDATED",
+  "d42b_thresholds_sha256": "1422a6bcad6552da859829be958322168d56eafa854c74d0ec626a258ed25a7e",
+  "month_chain_weight_matrices": {}
+ },
+ "chain_scripts": {
+  "old_chain_sha256": "bf817b3fd8fc74932abd04dafb6b345c83c615b71d2ddc5b540bebba6f634547",
+  "prepare_script_sha256": "c98fa28033d74dc113db943218e0fb91aca724e7e221d04724c832014c60fdeb",
+  "forward_script_sha256": "ed46d771167db05d07553d214d5aeda7d5ff32711219be0459558e5e75edbcbc",
+  "chain_signature": "9a95bcc21204304830a6bfb9f86c2484cc5333a41328933f409848ab9baae5ea"
+ },
+ "input_channels": {
+  "n": 90,
+  "channels": [
+   "2t",
+   "10u",
+   "10v",
+   "2d",
+   "msl",
+   "sp",
+   "skt",
+   "tcw",
+   "stl1",
+   "stl2",
+   "swvl1",
+   "swvl2",
+   "u_50",
+   "u_100",
+   "u_150",
+   "u_200",
+   "u_250",
+   "u_300",
+   "u_400",
+   "u_500",
+   "u_600",
+   "u_700",
+   "u_850",
+   "u_925",
+   "u_1000",
+   "v_50",
+   "v_100",
+   "v_150",
+   "v_200",
+   "v_250",
+   "v_300",
+   "v_400",
+   "v_500",
+   "v_600",
+   "v_700",
+   "v_850",
+   "v_925",
+   "v_1000",
+   "t_50",
+   "t_100",
+   "t_150",
+   "t_200",
+   "t_250",
+   "t_300",
+   "t_400",
+   "t_500",
+   "t_600",
+   "t_700",
+   "t_850",
+   "t_925",
+   "t_1000",
+   "w_50",
+   "w_100",
+   "w_150",
+   "w_200",
+   "w_250",
+   "w_300",
+   "w_400",
+   "w_500",
+   "w_600",
+   "w_700",
+   "w_850",
+   "w_925",
+   "w_1000",
+   "z_50",
+   "z_100",
+   "z_150",
+   "z_200",
+   "z_250",
+   "z_300",
+   "z_400",
+   "z_500",
+   "z_600",
+   "z_700",
+   "z_850",
+   "z_925",
+   "z_1000",
+   "q_50",
+   "q_100",
+   "q_150",
+   "q_200",
+   "q_250",
+   "q_300",
+   "q_400",
+   "q_500",
+   "q_600",
+   "q_700",
+   "q_850",
+   "q_925",
+   "q_1000"
+  ],
+  "equal_to_run_aifs_background_order": true,
+  "layout": "float32 (90, 721, 1440), lat 90->-90, lon 0->359.75, zstd-7 .npy.zst",
+  "arco": "gs://gcp-public-data-arco-era5/ar/full_37-1h-0p25deg-chunk-1.zarr-v3"
+ },
+ "constants_forcing": {
+  "path": "/home/user/ssd/jialiang/Projects/offgrid-da/experiments/aifs-background/data/aifs_inputs/constants_0p25.npy.zst",
+  "sha256": "0cf8266688ee7380374cbd8f7d8d7897a649f9569a5bb66d7faa760a5edf1eea",
+  "bytes": 4139514,
+  "fields": {
+   "lsm": "land_sea_mask",
+   "z": "geopotential_at_surface",
+   "slor": "slope_of_sub_gridscale_orography",
+   "sdor": "standard_deviation_of_orography"
+  }
+ },
+ "frames_2020_r0": {
+  "2020010412": {
+   "path": "/home/user/ssd/jialiang/Projects/offgrid-da/experiments/aifs-background/data/aifs_inputs/2020/2020010412.npy.zst",
+   "exists": true,
+   "bytes": 205295573,
+   "mtime": "2026-12-11T20:49:05",
+   "realpath": "/home/user/hdd/jialiang/offgrid-da/data/aifs/aifs_inputs/2020/2020010412.npy.zst",
+   "for_cycle": "20200105T00Z",
+   "offset_h": 12,
+   "sha256_recorded_d42b": "82f9e898d17769cafaa9509824ff8ff19261e9c48c692097bdc0db4dd5f83d7d",
+   "sha_note": "recorded sha from the D4.2b forward record of the same frames; re-hashed at the R0.2 forward and compared"
+  },
+  "2020010418": {
+   "path": "/home/user/ssd/jialiang/Projects/offgrid-da/experiments/aifs-background/data/aifs_inputs/2020/2020010418.npy.zst",
+   "exists": true,
+   "bytes": 205200934,
+   "mtime": "2026-12-11T20:49:04",
+   "realpath": "/home/user/hdd/jialiang/offgrid-da/data/aifs/aifs_inputs/2020/2020010418.npy.zst",
+   "for_cycle": "20200105T00Z",
+   "offset_h": 6,
+   "sha256_recorded_d42b": "24190a0e4ef055bf8b7565759e0a18a17e5ef0b607c2ff9bdb8cd4ac4470f525",
+   "sha_note": "recorded sha from the D4.2b forward record of the same frames; re-hashed at the R0.2 forward and compared"
+  },
+  "2020011918": {
+   "path": "/home/user/ssd/jialiang/Projects/offgrid-da/experiments/aifs-background/data/aifs_inputs/2020/2020011918.npy.zst",
+   "exists": true,
+   "bytes": 203475163,
+   "mtime": "2026-12-11T21:01:59",
+   "realpath": "/home/user/hdd/jialiang/offgrid-da/data/aifs/aifs_inputs/2020/2020011918.npy.zst",
+   "for_cycle": "20200120T06Z",
+   "offset_h": 12,
+   "sha256_recorded_d42b": "b21a30a9b8058439aa1925ed50ed9caa66e3aff6bdfcf861dffa23f758ff2217",
+   "sha_note": "recorded sha from the D4.2b forward record of the same frames; re-hashed at the R0.2 forward and compared"
+  },
+  "2020012000": {
+   "path": "/home/user/ssd/jialiang/Projects/offgrid-da/experiments/aifs-background/data/aifs_inputs/2020/2020012000.npy.zst",
+   "exists": true,
+   "bytes": 204119730,
+   "mtime": "2026-12-11T21:02:01",
+   "realpath": "/home/user/hdd/jialiang/offgrid-da/data/aifs/aifs_inputs/2020/2020012000.npy.zst",
+   "for_cycle": "20200120T06Z",
+   "offset_h": 6,
+   "sha256_recorded_d42b": "df2a4289045e9a3588f8c69e13c9f9424974578ba3996df0a05f6ac905145cc2",
+   "sha_note": "recorded sha from the D4.2b forward record of the same frames; re-hashed at the R0.2 forward and compared"
+  },
+  "2020040500": {
+   "path": "/home/user/ssd/jialiang/Projects/offgrid-da/experiments/aifs-background/data/aifs_inputs/2020/2020040500.npy.zst",
+   "exists": true,
+   "bytes": 206550275,
+   "mtime": "2026-12-11T22:07:02",
+   "realpath": "/home/user/hdd/jialiang/offgrid-da/data/aifs/aifs_inputs/2020/2020040500.npy.zst",
+   "for_cycle": "20200405T12Z",
+   "offset_h": 12,
+   "sha256_recorded_d42b": "146f7051b6ccfbb9b388ba35aa02e308a225239753dc9c440973d44077972e6b",
+   "sha_note": "recorded sha from the D4.2b forward record of the same frames; re-hashed at the R0.2 forward and compared"
+  },
+  "2020040506": {
+   "path": "/home/user/ssd/jialiang/Projects/offgrid-da/experiments/aifs-background/data/aifs_inputs/2020/2020040506.npy.zst",
+   "exists": true,
+   "bytes": 206376059,
+   "mtime": "2026-12-11T22:07:02",
+   "realpath": "/home/user/hdd/jialiang/offgrid-da/data/aifs/aifs_inputs/2020/2020040506.npy.zst",
+   "for_cycle": "20200405T12Z",
+   "offset_h": 6,
+   "sha256_recorded_d42b": "7b6f27cd181706737230c756ea6dce95d4877e4551ca0f06f945a7b22a012664",
+   "sha_note": "recorded sha from the D4.2b forward record of the same frames; re-hashed at the R0.2 forward and compared"
+  },
+  "2020042006": {
+   "path": "/home/user/ssd/jialiang/Projects/offgrid-da/experiments/aifs-background/data/aifs_inputs/2020/2020042006.npy.zst",
+   "exists": true,
+   "bytes": 209934608,
+   "mtime": "2026-12-11T22:20:00",
+   "realpath": "/home/user/hdd/jialiang/offgrid-da/data/aifs/aifs_inputs/2020/2020042006.npy.zst",
+   "for_cycle": "20200420T18Z",
+   "offset_h": 12,
+   "sha256_recorded_d42b": "2fcac89ba0d5e0be4a98a8540d875a5c8d284b1c35a5b55535ccaae6373de5f4",
+   "sha_note": "recorded sha from the D4.2b forward record of the same frames; re-hashed at the R0.2 forward and compared"
+  },
+  "2020042012": {
+   "path": "/home/user/ssd/jialiang/Projects/offgrid-da/experiments/aifs-background/data/aifs_inputs/2020/2020042012.npy.zst",
+   "exists": true,
+   "bytes": 210545957,
+   "mtime": "2026-12-11T22:20:00",
+   "realpath": "/home/user/hdd/jialiang/offgrid-da/data/aifs/aifs_inputs/2020/2020042012.npy.zst",
+   "for_cycle": "20200420T18Z",
+   "offset_h": 6,
+   "sha256_recorded_d42b": "59e43fab217a4e652482fec507344f1bed94a22e5e01ca40ccb8f98ea9b004d0",
+   "sha_note": "recorded sha from the D4.2b forward record of the same frames; re-hashed at the R0.2 forward and compared"
+  },
+  "2020070412": {
+   "path": "/home/user/ssd/jialiang/Projects/offgrid-da/experiments/aifs-background/data/aifs_inputs/2020/2020070412.npy.zst",
+   "exists": true,
+   "bytes": 206530478,
+   "mtime": "2026-12-11T23:34:08",
+   "realpath": "/home/user/hdd/jialiang/offgrid-da/data/aifs/aifs_inputs/2020/2020070412.npy.zst",
+   "for_cycle": "20200705T00Z",
+   "offset_h": 12,
+   "sha256_recorded_d42b": "6811a0e5d8993c09270c960ecdc20772793731c1cd4cc1f4ef521db7c6017fc0",
+   "sha_note": "recorded sha from the D4.2b forward record of the same frames; re-hashed at the R0.2 forward and compared"
+  },
+  "2020070418": {
+   "path": "/home/user/ssd/jialiang/Projects/offgrid-da/experiments/aifs-background/data/aifs_inputs/2020/2020070418.npy.zst",
+   "exists": true,
+   "bytes": 206338791,
+   "mtime": "2026-12-11T23:34:10",
+   "realpath": "/home/user/hdd/jialiang/offgrid-da/data/aifs/aifs_inputs/2020/2020070418.npy.zst",
+   "for_cycle": "20200705T00Z",
+   "offset_h": 6,
+   "sha256_recorded_d42b": "52760b7e3c25d6e566dddf06d2768f32d59f012ec4520cbc381a0e928cc65171",
+   "sha_note": "recorded sha from the D4.2b forward record of the same frames; re-hashed at the R0.2 forward and compared"
+  },
+  "2020071918": {
+   "path": "/home/user/ssd/jialiang/Projects/offgrid-da/experiments/aifs-background/data/aifs_inputs/2020/2020071918.npy.zst",
+   "exists": true,
+   "bytes": 205346658,
+   "mtime": "2026-12-11T23:47:22",
+   "realpath": "/home/user/hdd/jialiang/offgrid-da/data/aifs/aifs_inputs/2020/2020071918.npy.zst",
+   "for_cycle": "20200720T06Z",
+   "offset_h": 12,
+   "sha256_recorded_d42b": "5c198ce7dd9f83652223c9f314614c4b21ac0cf34e5e0ade2c4481db2ff74d21",
+   "sha_note": "recorded sha from the D4.2b forward record of the same frames; re-hashed at the R0.2 forward and compared"
+  },
+  "2020072000": {
+   "path": "/home/user/ssd/jialiang/Projects/offgrid-da/experiments/aifs-background/data/aifs_inputs/2020/2020072000.npy.zst",
+   "exists": true,
+   "bytes": 204019713,
+   "mtime": "2026-12-11T23:47:22",
+   "realpath": "/home/user/hdd/jialiang/offgrid-da/data/aifs/aifs_inputs/2020/2020072000.npy.zst",
+   "for_cycle": "20200720T06Z",
+   "offset_h": 6,
+   "sha256_recorded_d42b": "fc53c3db3ff256d042cbe007765a173e01c5267d757edf4b30ac08c484f9b3fa",
+   "sha_note": "recorded sha from the D4.2b forward record of the same frames; re-hashed at the R0.2 forward and compared"
+  },
+  "2020100500": {
+   "path": "/home/user/ssd/jialiang/Projects/offgrid-da/experiments/aifs-background/data/aifs_inputs/2020/2020100500.npy.zst",
+   "exists": true,
+   "bytes": 207944173,
+   "mtime": "2026-12-12T00:53:35",
+   "realpath": "/home/user/hdd/jialiang/offgrid-da/data/aifs/aifs_inputs/2020/2020100500.npy.zst",
+   "for_cycle": "20201005T12Z",
+   "offset_h": 12,
+   "sha256_recorded_d42b": "2cc0677a73d1385ae3efe18dad49f994c081cc4918ff45122425e7d496b18015",
+   "sha_note": "recorded sha from the D4.2b forward record of the same frames; re-hashed at the R0.2 forward and compared"
+  },
+  "2020100506": {
+   "path": "/home/user/ssd/jialiang/Projects/offgrid-da/experiments/aifs-background/data/aifs_inputs/2020/2020100506.npy.zst",
+   "exists": true,
+   "bytes": 207521108,
+   "mtime": "2026-12-12T00:53:35",
+   "realpath": "/home/user/hdd/jialiang/offgrid-da/data/aifs/aifs_inputs/2020/2020100506.npy.zst",
+   "for_cycle": "20201005T12Z",
+   "offset_h": 6,
+   "sha256_recorded_d42b": "c541a93fe77df676b0a75130ec1d61078e2ca1fbbb8a4fa8efd0981c4de04e9c",
+   "sha_note": "recorded sha from the D4.2b forward record of the same frames; re-hashed at the R0.2 forward and compared"
+  },
+  "2020102006": {
+   "path": "/home/user/ssd/jialiang/Projects/offgrid-da/experiments/aifs-background/data/aifs_inputs/2020/2020102006.npy.zst",
+   "exists": true,
+   "bytes": 204967412,
+   "mtime": "2026-12-12T01:06:48",
+   "realpath": "/home/user/hdd/jialiang/offgrid-da/data/aifs/aifs_inputs/2020/2020102006.npy.zst",
+   "for_cycle": "20201020T18Z",
+   "offset_h": 12,
+   "sha256_recorded_d42b": "39b5c0e1ad69c17443b51cd50498d46f4e4e2279586957a1ce3352eda12d85e2",
+   "sha_note": "recorded sha from the D4.2b forward record of the same frames; re-hashed at the R0.2 forward and compared"
+  },
+  "2020102012": {
+   "path": "/home/user/ssd/jialiang/Projects/offgrid-da/experiments/aifs-background/data/aifs_inputs/2020/2020102012.npy.zst",
+   "exists": true,
+   "bytes": 206355420,
+   "mtime": "2026-12-12T01:06:48",
+   "realpath": "/home/user/hdd/jialiang/offgrid-da/data/aifs/aifs_inputs/2020/2020102012.npy.zst",
+   "for_cycle": "20201020T18Z",
+   "offset_h": 6,
+   "sha256_recorded_d42b": "c899c7ecdbecdf694e2ecfd78defde1daef290bf2adc8e2d2dc848c46f80325c",
+   "sha_note": "recorded sha from the D4.2b forward record of the same frames; re-hashed at the R0.2 forward and compared"
+  }
+ },
+ "n_frames": 16,
+ "all_frames_present": true,
+ "d42b_forward_records": {
+  "20200105T00Z": {
+   "record": "/home/user/hdd/jialiang/offgrid-da/data/dataset_v2_plan_e/20261221b/calibration_2020/20200105T00Z/A/A_record.json",
+   "exists": true,
+   "weight_matrices": {
+    "in_0p25_to_n320_linear": "7b6bbe377fac69c04f9b40fc54a854843ab69f0b26fde9e90ab105391a5d5e2f",
+    "out_n320_to_0p25_linear": "fd804ec56b77d83eb864bb05a258718346b821359820deceb5b2a4e4fa131ffe"
+   },
+   "frame_sha256": [
+    "82f9e898d17769cafaa9509824ff8ff19261e9c48c692097bdc0db4dd5f83d7d",
+    "24190a0e4ef055bf8b7565759e0a18a17e5ef0b607c2ff9bdb8cd4ac4470f525"
+   ],
+   "stamps": [
+    "2020010412",
+    "2020010418"
+   ],
+   "outputs": [
+    {
+     "file": "A0.npz",
+     "sha256": "e26a3e8c96313516fb0686662b13a3122d8e87a890f5c74d3fae20cc181dc6ca"
+    },
+    {
+     "file": "A1.npz",
+     "sha256": "033fdd86fba9bdc46c94c553ffa50191b37843715f94224ee34c1e16e2debc9b"
+    }
+   ],
+   "env": {
+    "torch": "2.8.0+cu128",
+    "cuda": "12.8",
+    "anemoi_inference": "0.6.3",
+    "earthkit_regrid": "0.4.0",
+    "numpy": "2.5.4",
+    "python": "3.12.16",
+    "gpu": "NVIDIA RTX PRO 6000 Blackwell Workstation Edition",
+    "cuda_visible_devices": "GPU-7f325da3-4c4e-9abc-9b82-13bd9b7dac72",
+    "cublas_workspace_config": null,
+    "allow_tf32_matmul": false,
+    "allow_tf32_cudnn": true,
+    "deterministic_algorithms": false,
+    "seed": 2819924416433841231,
+    "bf16_autocast": true,
+    "pid": 1681963
+   }
+  },
+  "20200120T06Z": {
+   "record": "/home/user/hdd/jialiang/offgrid-da/data/dataset_v2_plan_e/20261221b/calibration_2020/20200120T06Z/A/A_record.json",
+   "exists": true,
+   "weight_matrices": {
+    "in_0p25_to_n320_linear": "7b6bbe377fac69c04f9b40fc54a854843ab69f0b26fde9e90ab105391a5d5e2f",
+    "out_n320_to_0p25_linear": "fd804ec56b77d83eb864bb05a258718346b821359820deceb5b2a4e4fa131ffe"
+   },
+   "frame_sha256": [
+    "b21a30a9b8058439aa1925ed50ed9caa66e3aff6bdfcf861dffa23f758ff2217",
+    "df2a4289045e9a3588f8c69e13c9f9424974578ba3996df0a05f6ac905145cc2"
+   ],
+   "stamps": [
+    "2020011918",
+    "2020012000"
+   ],
+   "outputs": [
+    {
+     "file": "A0.npz",
+     "sha256": "7d97084842948c1f9b0c25bea5983d413bf8d76d6e5ab9e97766000a9b9e22a9"
+    },
+    {
+     "file": "A1.npz",
+     "sha256": "e028af1442555a2f545d23d8f64dbba74f19919c5f51ab618174574b48044c41"
+    }
+   ],
+   "env": {
+    "torch": "2.8.0+cu128",
+    "cuda": "12.8",
+    "anemoi_inference": "0.6.3",
+    "earthkit_regrid": "0.4.0",
+    "numpy": "2.5.4",
+    "python": "3.12.16",
+    "gpu": "NVIDIA RTX PRO 6000 Blackwell Workstation Edition",
+    "cuda_visible_devices": "GPU-7f325da3-4c4e-9abc-9b82-13bd9b7dac72",
+    "cublas_workspace_config": null,
+    "allow_tf32_matmul": false,
+    "allow_tf32_cudnn": true,
+    "deterministic_algorithms": false,
+    "seed": 4960993772492168034,
+    "bf16_autocast": true,
+    "pid": 1704224
+   }
+  },
+  "20200405T12Z": {
+   "record": "/home/user/hdd/jialiang/offgrid-da/data/dataset_v2_plan_e/20261221b/calibration_2020/20200405T12Z/A/A_record.json",
+   "exists": true,
+   "weight_matrices": {
+    "in_0p25_to_n320_linear": "7b6bbe377fac69c04f9b40fc54a854843ab69f0b26fde9e90ab105391a5d5e2f",
+    "out_n320_to_0p25_linear": "fd804ec56b77d83eb864bb05a258718346b821359820deceb5b2a4e4fa131ffe"
+   },
+   "frame_sha256": [
+    "146f7051b6ccfbb9b388ba35aa02e308a225239753dc9c440973d44077972e6b",
+    "7b6f27cd181706737230c756ea6dce95d4877e4551ca0f06f945a7b22a012664"
+   ],
+   "stamps": [
+    "2020040500",
+    "2020040506"
+   ],
+   "outputs": [
+    {
+     "file": "A0.npz",
+     "sha256": "653532f0cdea1ff73b24ebe6a8325a90382ed9ddfbbec4d094fe609210a90b2e"
+    },
+    {
+     "file": "A1.npz",
+     "sha256": "45f02879527806de006c79c820582e7e31f9460a4bb1ac18d7249f1dcc2b5fd8"
+    }
+   ],
+   "env": {
+    "torch": "2.8.0+cu128",
+    "cuda": "12.8",
+    "anemoi_inference": "0.6.3",
+    "earthkit_regrid": "0.4.0",
+    "numpy": "2.5.4",
+    "python": "3.12.16",
+    "gpu": "NVIDIA RTX PRO 6000 Blackwell Workstation Edition",
+    "cuda_visible_devices": "GPU-7f325da3-4c4e-9abc-9b82-13bd9b7dac72",
+    "cublas_workspace_config": null,
+    "allow_tf32_matmul": false,
+    "allow_tf32_cudnn": true,
+    "deterministic_algorithms": false,
+    "seed": 17115943618497770377,
+    "bf16_autocast": true,
+    "pid": 1706973
+   }
+  },
+  "20200420T18Z": {
+   "record": "/home/user/hdd/jialiang/offgrid-da/data/dataset_v2_plan_e/20261221b/calibration_2020/20200420T18Z/A/A_record.json",
+   "exists": true,
+   "weight_matrices": {
+    "in_0p25_to_n320_linear": "7b6bbe377fac69c04f9b40fc54a854843ab69f0b26fde9e90ab105391a5d5e2f",
+    "out_n320_to_0p25_linear": "fd804ec56b77d83eb864bb05a258718346b821359820deceb5b2a4e4fa131ffe"
+   },
+   "frame_sha256": [
+    "2fcac89ba0d5e0be4a98a8540d875a5c8d284b1c35a5b55535ccaae6373de5f4",
+    "59e43fab217a4e652482fec507344f1bed94a22e5e01ca40ccb8f98ea9b004d0"
+   ],
+   "stamps": [
+    "2020042006",
+    "2020042012"
+   ],
+   "outputs": [
+    {
+     "file": "A0.npz",
+     "sha256": "916ccc13863d442cae4e9310fbece913c29943d49ca2c397215dcd4f62f37405"
+    },
+    {
+     "file": "A1.npz",
+     "sha256": "c9f426d522f799dd236cf79bf9f6e4069e30d49c74565f3a74d968b312a68867"
+    }
+   ],
+   "env": {
+    "torch": "2.8.0+cu128",
+    "cuda": "12.8",
+    "anemoi_inference": "0.6.3",
+    "earthkit_regrid": "0.4.0",
+    "numpy": "2.5.4",
+    "python": "3.12.16",
+    "gpu": "NVIDIA RTX PRO 6000 Blackwell Workstation Edition",
+    "cuda_visible_devices": "GPU-7f325da3-4c4e-9abc-9b82-13bd9b7dac72",
+    "cublas_workspace_config": null,
+    "allow_tf32_matmul": false,
+    "allow_tf32_cudnn": true,
+    "deterministic_algorithms": false,
+    "seed": 11541034936357873022,
+    "bf16_autocast": true,
+    "pid": 1709708
+   }
+  },
+  "20200705T00Z": {
+   "record": "/home/user/hdd/jialiang/offgrid-da/data/dataset_v2_plan_e/20261221b/calibration_2020/20200705T00Z/A/A_record.json",
+   "exists": true,
+   "weight_matrices": {
+    "in_0p25_to_n320_linear": "7b6bbe377fac69c04f9b40fc54a854843ab69f0b26fde9e90ab105391a5d5e2f",
+    "out_n320_to_0p25_linear": "fd804ec56b77d83eb864bb05a258718346b821359820deceb5b2a4e4fa131ffe"
+   },
+   "frame_sha256": [
+    "6811a0e5d8993c09270c960ecdc20772793731c1cd4cc1f4ef521db7c6017fc0",
+    "52760b7e3c25d6e566dddf06d2768f32d59f012ec4520cbc381a0e928cc65171"
+   ],
+   "stamps": [
+    "2020070412",
+    "2020070418"
+   ],
+   "outputs": [
+    {
+     "file": "A0.npz",
+     "sha256": "613d943baecfa79ffc63c56d28b8696e3b5562aaa9db310f3aa085930e3759ba"
+    },
+    {
+     "file": "A1.npz",
+     "sha256": "020a79f4ff7efe08358d8a76ab5d6f9716af4185acf2fbec000dfdfb69873597"
+    }
+   ],
+   "env": {
+    "torch": "2.8.0+cu128",
+    "cuda": "12.8",
+    "anemoi_inference": "0.6.3",
+    "earthkit_regrid": "0.4.0",
+    "numpy": "2.5.4",
+    "python": "3.12.16",
+    "gpu": "NVIDIA RTX PRO 6000 Blackwell Workstation Edition",
+    "cuda_visible_devices": "GPU-7f325da3-4c4e-9abc-9b82-13bd9b7dac72",
+    "cublas_workspace_config": null,
+    "allow_tf32_matmul": false,
+    "allow_tf32_cudnn": true,
+    "deterministic_algorithms": false,
+    "seed": 8265346572033009657,
+    "bf16_autocast": true,
+    "pid": 1710260
+   }
+  },
+  "20200720T06Z": {
+   "record": "/home/user/hdd/jialiang/offgrid-da/data/dataset_v2_plan_e/20261221b/calibration_2020/20200720T06Z/A/A_record.json",
+   "exists": true,
+   "weight_matrices": {
+    "in_0p25_to_n320_linear": "7b6bbe377fac69c04f9b40fc54a854843ab69f0b26fde9e90ab105391a5d5e2f",
+    "out_n320_to_0p25_linear": "fd804ec56b77d83eb864bb05a258718346b821359820deceb5b2a4e4fa131ffe"
+   },
+   "frame_sha256": [
+    "5c198ce7dd9f83652223c9f314614c4b21ac0cf34e5e0ade2c4481db2ff74d21",
+    "fc53c3db3ff256d042cbe007765a173e01c5267d757edf4b30ac08c484f9b3fa"
+   ],
+   "stamps": [
+    "2020071918",
+    "2020072000"
+   ],
+   "outputs": [
+    {
+     "file": "A0.npz",
+     "sha256": "23b435db2e9f68544484430d3d4732f5dc230defe107e467539056cf58e4005c"
+    },
+    {
+     "file": "A1.npz",
+     "sha256": "f9a9d21345917dbf290861e4631918168ef10d46653ad7f8a368878414fc6596"
+    }
+   ],
+   "env": {
+    "torch": "2.8.0+cu128",
+    "cuda": "12.8",
+    "anemoi_inference": "0.6.3",
+    "earthkit_regrid": "0.4.0",
+    "numpy": "2.5.4",
+    "python": "3.12.16",
+    "gpu": "NVIDIA RTX PRO 6000 Blackwell Workstation Edition",
+    "cuda_visible_devices": "GPU-7f325da3-4c4e-9abc-9b82-13bd9b7dac72",
+    "cublas_workspace_config": null,
+    "allow_tf32_matmul": false,
+    "allow_tf32_cudnn": true,
+    "deterministic_algorithms": false,
+    "seed": 16860333552894927515,
+    "bf16_autocast": true,
+    "pid": 1712914
+   }
+  },
+  "20201005T12Z": {
+   "record": "/home/user/hdd/jialiang/offgrid-da/data/dataset_v2_plan_e/20261221b/calibration_2020/20201005T12Z/A/A_record.json",
+   "exists": true,
+   "weight_matrices": {
+    "in_0p25_to_n320_linear": "7b6bbe377fac69c04f9b40fc54a854843ab69f0b26fde9e90ab105391a5d5e2f",
+    "out_n320_to_0p25_linear": "fd804ec56b77d83eb864bb05a258718346b821359820deceb5b2a4e4fa131ffe"
+   },
+   "frame_sha256": [
+    "2cc0677a73d1385ae3efe18dad49f994c081cc4918ff45122425e7d496b18015",
+    "c541a93fe77df676b0a75130ec1d61078e2ca1fbbb8a4fa8efd0981c4de04e9c"
+   ],
+   "stamps": [
+    "2020100500",
+    "2020100506"
+   ],
+   "outputs": [
+    {
+     "file": "A0.npz",
+     "sha256": "2ca315dcd13c3251b3abff47594a875835d5bf63e1c5c2dc154b9247b3ee1695"
+    },
+    {
+     "file": "A1.npz",
+     "sha256": "9ee4e506a0d04145a7bf64918fb1f659ca52f464bb71f0284043dbf6d66e72e2"
+    }
+   ],
+   "env": {
+    "torch": "2.8.0+cu128",
+    "cuda": "12.8",
+    "anemoi_inference": "0.6.3",
+    "earthkit_regrid": "0.4.0",
+    "numpy": "2.5.4",
+    "python": "3.12.16",
+    "gpu": "NVIDIA RTX PRO 6000 Blackwell Workstation Edition",
+    "cuda_visible_devices": "GPU-7f325da3-4c4e-9abc-9b82-13bd9b7dac72",
+    "cublas_workspace_config": null,
+    "allow_tf32_matmul": false,
+    "allow_tf32_cudnn": true,
+    "deterministic_algorithms": false,
+    "seed": 9132881486905757441,
+    "bf16_autocast": true,
+    "pid": 1715444
+   }
+  },
+  "20201020T18Z": {
+   "record": "/home/user/hdd/jialiang/offgrid-da/data/dataset_v2_plan_e/20261221b/calibration_2020/20201020T18Z/A/A_record.json",
+   "exists": true,
+   "weight_matrices": {
+    "in_0p25_to_n320_linear": "7b6bbe377fac69c04f9b40fc54a854843ab69f0b26fde9e90ab105391a5d5e2f",
+    "out_n320_to_0p25_linear": "fd804ec56b77d83eb864bb05a258718346b821359820deceb5b2a4e4fa131ffe"
+   },
+   "frame_sha256": [
+    "39b5c0e1ad69c17443b51cd50498d46f4e4e2279586957a1ce3352eda12d85e2",
+    "c899c7ecdbecdf694e2ecfd78defde1daef290bf2adc8e2d2dc848c46f80325c"
+   ],
+   "stamps": [
+    "2020102006",
+    "2020102012"
+   ],
+   "outputs": [
+    {
+     "file": "A0.npz",
+     "sha256": "03fabe544ca2e6a97e6b928f4bc92184c59cd08fc444228211584ad864e5662a"
+    },
+    {
+     "file": "A1.npz",
+     "sha256": "20c9366fd00e2b385e0b48e0f85ab2d7b5d66bc72e02c9031a6c5503eea8b809"
+    }
+   ],
+   "env": {
+    "torch": "2.8.0+cu128",
+    "cuda": "12.8",
+    "anemoi_inference": "0.6.3",
+    "earthkit_regrid": "0.4.0",
+    "numpy": "2.5.4",
+    "python": "3.12.16",
+    "gpu": "NVIDIA RTX PRO 6000 Blackwell Workstation Edition",
+    "cuda_visible_devices": "GPU-7f325da3-4c4e-9abc-9b82-13bd9b7dac72",
+    "cublas_workspace_config": null,
+    "allow_tf32_matmul": false,
+    "allow_tf32_cudnn": true,
+    "deterministic_algorithms": false,
+    "seed": 17653217414737915149,
+    "bf16_autocast": true,
+    "pid": 1718078
+   }
+  }
+ },
+ "aifs_venv_python": "/home/user/ssd/jialiang/offgrid-da/venv-aifs-v1.1/bin/python",
+ "aifs_venv_exists": true,
+ "ok": true
+}

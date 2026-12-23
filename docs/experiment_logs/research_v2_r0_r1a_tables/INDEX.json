@@ -1,0 +1,37 @@
+{
+ "prereg/protocol.json": {
+  "source": "outputs/research_v2_r0_r1a/20261223T144428Z/prereg/protocol.json",
+  "bytes": 24946,
+  "sha256": "a29e3e19ea377cfbd4ce06d637b113951d0240535ed4118d030920cd8f5a87de"
+ },
+ "prereg/version_audit.json": {
+  "source": "outputs/research_v2_r0_r1a/20261223T144428Z/prereg/version_audit.json",
+  "bytes": 5567,
+  "sha256": "054c7221bde26f970a3c5336713a6d149c2b9b3d31d48b5b48588e63e1ef4c35"
+ },
+ "prereg/calendar_audit.json": {
+  "source": "outputs/research_v2_r0_r1a/20261223T144428Z/prereg/calendar_audit.json",
+  "bytes": 3359,
+  "sha256": "a905adeb100423cd799723be26c9e02de748dccab3eb4108b408705b73f52c96"
+ },
+ "prereg/aifs_lock.json": {
+  "source": "outputs/research_v2_r0_r1a/20261223T144428Z/prereg/aifs_lock.json",
+  "bytes": 26736,
+  "sha256": "0603b4b1834fd3d9e0ad25fbbc7b2fd655e4b20114bc0829e46a8777012f0e09"
+ },
+ "prereg/calendar_a_time_availability.csv": {
+  "source": "outputs/research_v2_r0_r1a/20261223T144428Z/prereg/calendar_a_time_availability.csv",
+  "bytes": 6898,
+  "sha256": "1295f2c57e8caedbce10b3881a40de4a3cfa924c6ef90eb6d92479c7158ccf0a"
+ },
+ "prereg/calendar_b_writeback.csv": {
+  "source": "outputs/research_v2_r0_r1a/20261223T144428Z/prereg/calendar_b_writeback.csv",
+  "bytes": 2404,
+  "sha256": "24357a93cf6fa9df1d0509e36e5bf81ed95e22f2e4b3003bdf4132d388fb95d4"
+ },
+ "prereg/preregistration.json": {
+  "source": "outputs/research_v2_r0_r1a/20261223T144428Z/prereg/preregistration.json",
+  "bytes": 1733,
+  "sha256": "5628d9d9ae5138b4dcf1db0e4c77b0c4d1679ed29e35bdebd760ae96ac0c7666"
+ }
+}

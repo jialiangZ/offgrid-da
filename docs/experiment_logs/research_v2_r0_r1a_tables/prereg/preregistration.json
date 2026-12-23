@@ -1,0 +1,44 @@
+{
+ "experiment_id": "research_v2_r0_r1a",
+ "registered_at": "2026-12-23T22:51:05",
+ "git_head": "4603c90a121c410d730ed12c65b606b45e9a03fe",
+ "git_dirty": true,
+ "plan": {
+  "path": "docs/RESEARCH_V2_R0_R1A_ARCHES_ONLY_PLAN.md",
+  "exists": true,
+  "content_sha256": "349b75db6728021944f412ae4f7c5942886bcfd58737e1fcd4f5ab9b71e5b48e",
+  "content_sha256_ok": true,
+  "commit": "de7163bf8865b443a5cee74e4651160450e72835",
+  "commit_is_ancestor_of_HEAD": true,
+  "last_commit_touching_plan": "de7163bf8865b443a5cee74e4651160450e72835",
+  "ok": true
+ },
+ "run_id": "20261223T144428Z",
+ "run_root": {
+  "run_dir": "/home/user/hdd/jialiang/offgrid-da/data/research_v2_r0_r1a/20261223T144428Z",
+  "logical": "/home/user/ssd/jialiang/Projects/offgrid-da/outputs/research_v2_r0_r1a/20261223T144428Z",
+  "resolved": "/home/user/hdd/jialiang/offgrid-da/data/research_v2_r0_r1a/20261223T144428Z",
+  "device": {
+   "exists": true,
+   "resolved": "/home/user/hdd/jialiang/offgrid-da/data/research_v2_r0_r1a",
+   "st_dev": 2048,
+   "mount": "/home/user/hdd",
+   "source": "/dev/sda",
+   "fstype": "ext4"
+  },
+  "hdd_free_TiB": 22.084,
+  "mode": "0o775"
+ },
+ "version_audit_ok": true,
+ "calendar_audit_ok": true,
+ "aifs_lock_ok": true,
+ "numeric_opener_calls": 0,
+ "ok": true,
+ "protocol_sha256": "a29e3e19ea377cfbd4ce06d637b113951d0240535ed4118d030920cd8f5a87de",
+ "tables": {
+  "A": "/home/user/hdd/jialiang/offgrid-da/data/research_v2_r0_r1a/20261223T144428Z/prereg/calendar_a_time_availability.csv",
+  "B": "/home/user/hdd/jialiang/offgrid-da/data/research_v2_r0_r1a/20261223T144428Z/prereg/calendar_b_writeback.csv"
+ },
+ "rule": "committed before any new validation, numeric run or training; not edited after results are seen",
+ "wall_s": 5.0
+}

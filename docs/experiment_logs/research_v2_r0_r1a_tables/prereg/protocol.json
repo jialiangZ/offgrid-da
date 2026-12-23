@@ -1,0 +1,509 @@
+{
+ "experiment_id": "research_v2_r0_r1a",
+ "plan": {
+  "path": "docs/RESEARCH_V2_R0_R1A_ARCHES_ONLY_PLAN.md",
+  "exists": true,
+  "content_sha256": "349b75db6728021944f412ae4f7c5942886bcfd58737e1fcd4f5ab9b71e5b48e",
+  "content_sha256_ok": true,
+  "commit": "de7163bf8865b443a5cee74e4651160450e72835",
+  "commit_is_ancestor_of_HEAD": true,
+  "last_commit_touching_plan": "de7163bf8865b443a5cee74e4651160450e72835",
+  "ok": true
+ },
+ "plan_index_commit": "4603c90a121c410d730ed12c65b606b45e9a03fe",
+ "research_baseline": "9c3b772944906ff0c10d3bd1cd1f446f40f1c3bf",
+ "git_head_at_prereg": "4603c90a121c410d730ed12c65b606b45e9a03fe",
+ "git_dirty_at_prereg": true,
+ "run_id": "20261223T144428Z",
+ "run_root": {
+  "run_dir": "/home/user/hdd/jialiang/offgrid-da/data/research_v2_r0_r1a/20261223T144428Z",
+  "logical": "/home/user/ssd/jialiang/Projects/offgrid-da/outputs/research_v2_r0_r1a/20261223T144428Z",
+  "resolved": "/home/user/hdd/jialiang/offgrid-da/data/research_v2_r0_r1a/20261223T144428Z",
+  "device": {
+   "exists": true,
+   "resolved": "/home/user/hdd/jialiang/offgrid-da/data/research_v2_r0_r1a",
+   "st_dev": 2048,
+   "mount": "/home/user/hdd",
+   "source": "/dev/sda",
+   "fstype": "ext4"
+  },
+  "hdd_free_TiB": 22.084,
+  "mode": "0o775"
+ },
+ "d5_run_id": "20261221b",
+ "d5_run_dir": "/home/user/hdd/jialiang/offgrid-da/data/dataset_v2_plan_e/20261221b",
+ "access_scope": {
+  "numeric_train": "2008–2017 background + ERA5 target (research_nc_fit via the terminal D5 NC loader)",
+  "numeric_val": "2021 background + ERA5 (research_nc_val; V1.0.1 manifest ↔ trusted calendar 1:1; eval-only, no fitting)",
+  "numeric_r0": "8 fixed 2020 cycles: frames t−12h / t−6h, constants, published 2020 background for diagnostics (research_r0_native); no ERA5 at t in the forecast path; no t+6h reference read",
+  "da_2018_2020": "manifest audit only; no numeric",
+  "2022": "0 numeric reads",
+  "2023": "SEALED; 0 numeric reads; no OPEN",
+  "2024_2025": "not accessed",
+  "observations": "none (no METAR / ACARS / drifter / masks / coverage as input)",
+  "old_checkpoints": "no initialisation / teacher / target / resume; old A s42 / s43 best.pt read-only forward only for the matched reference"
+ },
+ "data_signatures": {
+  "ready_for_d5": "1b6ffde3be94e34fbcb1db8dd51e069d987c1c740e7acf52738dd1c27068d026",
+  "pipeline_code": "772b4ae07e0051b1fe284be5c78fffb13cc048b355f56adb0db3bc9945de39b3",
+  "nc_freeze_release_signature": "c46743745f7461a13d476e1f10ccb84c65a13a461e3085535006bac8641a027f",
+  "state_stats_sha256": "f5c5902a4397dd10327a01a9ad98ce5dc460d662d2aca99b1b7bcfcdecafad9f",
+  "loss_weights_sha256": "78468c70dad0c07cc0b17c4d21b5a3836a85b15f978ea89e25957bc883d55aaa",
+  "calendar": "ab543db6723d97eb687224420475cbb80268e6ab0fef08286d4d21e3bb6a229b",
+  "active_calendar": "45eba7152e0c7ddb01c1e98778ebf1f464f6f2e74cb930d8e0909c09022bff72",
+  "nc_ids_sha256": "e895bfdbc1074914ef52b5d99b6d1eb9909f272fdc2f9faa8cf7d870ca314057",
+  "val_2021_ids_sha256": "c1332b305e318d2528b76ee7bcdddc516479e1e12f5c80b1d115dbfb67cd6cc3",
+  "thresholds_e2": "1422a6bcad6552da859829be958322168d56eafa854c74d0ec626a258ed25a7e",
+  "aifs_checkpoint": "6acedcd2baee0e4a9ac6e8a9193b594247305801a26932aca5a3dee49ac3da8c",
+  "aifs_contract_sha256": "c88b171a0cf3caef7d6771c6a8ae2117d3c1d7f9ac01d68668b9f6f2315ac58a",
+  "constants_sha256": "0cf8266688ee7380374cbd8f7d8d7897a649f9569a5bb66d7faa760a5edf1eea",
+  "weight_matrices": [
+   "7b6bbe377fac69c04f9b40fc54a854843ab69f0b26fde9e90ab105391a5d5e2f/fd804ec56b77d83eb864bb05a258718346b821359820deceb5b2a4e4fa131ffe"
+  ],
+  "static_npz_sha256": "42db637869a95a0624867f30b077a5bb8a69ea5d9fbf7489da80a689a43922c9",
+  "static_standardization": "outputs/phase1a_nc_selection/20261219/preflight/static_standardization.json"
+ },
+ "tables": {
+  "A_time_availability": [
+   {
+    "cycle_id": "20200105T00Z",
+    "valid_t_utc": "2020-01-05T00:00:00Z",
+    "phase_utc": 0,
+    "role": "da_train",
+    "background_init_utc(t-6h)": "2020-01-04T18:00Z",
+    "background_prev_frame_utc(t-12h)": "2020-01-04T12:00Z",
+    "calendar_aifs_frames": "2020010412|2020010418",
+    "background_source": "AIFS-single-1.1 (ckpt 6acedcd2…) +6 h from ARCO 0.25° frames [t−12h, t−6h]; N320→0.25° linear→7×7 box mean→stride 6→1.5° (121×240); 82 ch",
+    "era5_target_source": "ERA5 6-hourly analysis (Hersbach et al. 2020), WB2 conservative 1.5° shards era5_240 (read-only binding)",
+    "era5_window_of_target_t": "01-04T21Z→01-05T09Z",
+    "era5_window_close_rel_to_t_h": 9,
+    "era5_window_of_input_frame_t-6h": "01-04T09Z→01-04T21Z",
+    "input_frame_window_close_rel_to_t_h": -3,
+    "input_frame_window_closes_after_t": false,
+    "era5_actual_availability": "UNKNOWN in real time; RETROSPECTIVE (final ERA5 released with a delay of months; ERA5T ~5 d) — never available at t",
+    "obs_window_utc(calendar)": "[2020-01-04T18:00:00Z, 2020-01-05T00:00:00Z] (lower open; rule only — no bulletin read)",
+    "obs_receipt_deadline_utc(calendar)": "2020-01-05T00:30:00Z",
+    "analysis_issue_time": "retrospective; NC analysis at t is a computation at valid time t (no real-time availability claimed)",
+    "first_forecast_valid_time": "2020-01-05T06:00Z",
+    "classification": "RETROSPECTIVE (metadata audit)"
+   },
+   {
+    "cycle_id": "20200105T06Z",
+    "valid_t_utc": "2020-01-05T06:00:00Z",
+    "phase_utc": 6,
+    "role": "da_train",
+    "background_init_utc(t-6h)": "2020-01-05T00:00Z",
+    "background_prev_frame_utc(t-12h)": "2020-01-04T18:00Z",
+    "calendar_aifs_frames": "2020010418|2020010500",
+    "background_source": "AIFS-single-1.1 (ckpt 6acedcd2…) +6 h from ARCO 0.25° frames [t−12h, t−6h]; N320→0.25° linear→7×7 box mean→stride 6→1.5° (121×240); 82 ch",
+    "era5_target_source": "ERA5 6-hourly analysis (Hersbach et al. 2020), WB2 conservative 1.5° shards era5_240 (read-only binding)",
+    "era5_window_of_target_t": "01-04T21Z→01-05T09Z",
+    "era5_window_close_rel_to_t_h": 3,
+    "era5_window_of_input_frame_t-6h": "01-04T21Z→01-05T09Z",
+    "input_frame_window_close_rel_to_t_h": 3,
+    "input_frame_window_closes_after_t": true,
+    "era5_actual_availability": "UNKNOWN in real time; RETROSPECTIVE (final ERA5 released with a delay of months; ERA5T ~5 d) — never available at t",
+    "obs_window_utc(calendar)": "[2020-01-05T00:00:00Z, 2020-01-05T06:00:00Z] (lower open; rule only — no bulletin read)",
+    "obs_receipt_deadline_utc(calendar)": "2020-01-05T06:30:00Z",
+    "analysis_issue_time": "retrospective; NC analysis at t is a computation at valid time t (no real-time availability claimed)",
+    "first_forecast_valid_time": "2020-01-05T12:00Z",
+    "classification": "RETROSPECTIVE (metadata audit)"
+   },
+   {
+    "cycle_id": "20200105T12Z",
+    "valid_t_utc": "2020-01-05T12:00:00Z",
+    "phase_utc": 12,
+    "role": "da_train",
+    "background_init_utc(t-6h)": "2020-01-05T06:00Z",
+    "background_prev_frame_utc(t-12h)": "2020-01-05T00:00Z",
+    "calendar_aifs_frames": "2020010500|2020010506",
+    "background_source": "AIFS-single-1.1 (ckpt 6acedcd2…) +6 h from ARCO 0.25° frames [t−12h, t−6h]; N320→0.25° linear→7×7 box mean→stride 6→1.5° (121×240); 82 ch",
+    "era5_target_source": "ERA5 6-hourly analysis (Hersbach et al. 2020), WB2 conservative 1.5° shards era5_240 (read-only binding)",
+    "era5_window_of_target_t": "01-05T09Z→01-05T21Z",
+    "era5_window_close_rel_to_t_h": 9,
+    "era5_window_of_input_frame_t-6h": "01-04T21Z→01-05T09Z",
+    "input_frame_window_close_rel_to_t_h": -3,
+    "input_frame_window_closes_after_t": false,
+    "era5_actual_availability": "UNKNOWN in real time; RETROSPECTIVE (final ERA5 released with a delay of months; ERA5T ~5 d) — never available at t",
+    "obs_window_utc(calendar)": "[2020-01-05T06:00:00Z, 2020-01-05T12:00:00Z] (lower open; rule only — no bulletin read)",
+    "obs_receipt_deadline_utc(calendar)": "2020-01-05T12:30:00Z",
+    "analysis_issue_time": "retrospective; NC analysis at t is a computation at valid time t (no real-time availability claimed)",
+    "first_forecast_valid_time": "2020-01-05T18:00Z",
+    "classification": "RETROSPECTIVE (metadata audit)"
+   },
+   {
+    "cycle_id": "20200105T18Z",
+    "valid_t_utc": "2020-01-05T18:00:00Z",
+    "phase_utc": 18,
+    "role": "da_train",
+    "background_init_utc(t-6h)": "2020-01-05T12:00Z",
+    "background_prev_frame_utc(t-12h)": "2020-01-05T06:00Z",
+    "calendar_aifs_frames": "2020010506|2020010512",
+    "background_source": "AIFS-single-1.1 (ckpt 6acedcd2…) +6 h from ARCO 0.25° frames [t−12h, t−6h]; N320→0.25° linear→7×7 box mean→stride 6→1.5° (121×240); 82 ch",
+    "era5_target_source": "ERA5 6-hourly analysis (Hersbach et al. 2020), WB2 conservative 1.5° shards era5_240 (read-only binding)",
+    "era5_window_of_target_t": "01-05T09Z→01-05T21Z",
+    "era5_window_close_rel_to_t_h": 3,
+    "era5_window_of_input_frame_t-6h": "01-05T09Z→01-05T21Z",
+    "input_frame_window_close_rel_to_t_h": 3,
+    "input_frame_window_closes_after_t": true,
+    "era5_actual_availability": "UNKNOWN in real time; RETROSPECTIVE (final ERA5 released with a delay of months; ERA5T ~5 d) — never available at t",
+    "obs_window_utc(calendar)": "[2020-01-05T12:00:00Z, 2020-01-05T18:00:00Z] (lower open; rule only — no bulletin read)",
+    "obs_receipt_deadline_utc(calendar)": "2020-01-05T18:30:00Z",
+    "analysis_issue_time": "retrospective; NC analysis at t is a computation at valid time t (no real-time availability claimed)",
+    "first_forecast_valid_time": "2020-01-06T00:00Z",
+    "classification": "RETROSPECTIVE (metadata audit)"
+   },
+   {
+    "cycle_id": "20200705T00Z",
+    "valid_t_utc": "2020-07-05T00:00:00Z",
+    "phase_utc": 0,
+    "role": "da_train",
+    "background_init_utc(t-6h)": "2020-07-04T18:00Z",
+    "background_prev_frame_utc(t-12h)": "2020-07-04T12:00Z",
+    "calendar_aifs_frames": "2020070412|2020070418",
+    "background_source": "AIFS-single-1.1 (ckpt 6acedcd2…) +6 h from ARCO 0.25° frames [t−12h, t−6h]; N320→0.25° linear→7×7 box mean→stride 6→1.5° (121×240); 82 ch",
+    "era5_target_source": "ERA5 6-hourly analysis (Hersbach et al. 2020), WB2 conservative 1.5° shards era5_240 (read-only binding)",
+    "era5_window_of_target_t": "07-04T21Z→07-05T09Z",
+    "era5_window_close_rel_to_t_h": 9,
+    "era5_window_of_input_frame_t-6h": "07-04T09Z→07-04T21Z",
+    "input_frame_window_close_rel_to_t_h": -3,
+    "input_frame_window_closes_after_t": false,
+    "era5_actual_availability": "UNKNOWN in real time; RETROSPECTIVE (final ERA5 released with a delay of months; ERA5T ~5 d) — never available at t",
+    "obs_window_utc(calendar)": "[2020-07-04T18:00:00Z, 2020-07-05T00:00:00Z] (lower open; rule only — no bulletin read)",
+    "obs_receipt_deadline_utc(calendar)": "2020-07-05T00:30:00Z",
+    "analysis_issue_time": "retrospective; NC analysis at t is a computation at valid time t (no real-time availability claimed)",
+    "first_forecast_valid_time": "2020-07-05T06:00Z",
+    "classification": "RETROSPECTIVE (metadata audit)"
+   },
+   {
+    "cycle_id": "20200705T06Z",
+    "valid_t_utc": "2020-07-05T06:00:00Z",
+    "phase_utc": 6,
+    "role": "da_train",
+    "background_init_utc(t-6h)": "2020-07-05T00:00Z",
+    "background_prev_frame_utc(t-12h)": "2020-07-04T18:00Z",
+    "calendar_aifs_frames": "2020070418|2020070500",
+    "background_source": "AIFS-single-1.1 (ckpt 6acedcd2…) +6 h from ARCO 0.25° frames [t−12h, t−6h]; N320→0.25° linear→7×7 box mean→stride 6→1.5° (121×240); 82 ch",
+    "era5_target_source": "ERA5 6-hourly analysis (Hersbach et al. 2020), WB2 conservative 1.5° shards era5_240 (read-only binding)",
+    "era5_window_of_target_t": "07-04T21Z→07-05T09Z",
+    "era5_window_close_rel_to_t_h": 3,
+    "era5_window_of_input_frame_t-6h": "07-04T21Z→07-05T09Z",
+    "input_frame_window_close_rel_to_t_h": 3,
+    "input_frame_window_closes_after_t": true,
+    "era5_actual_availability": "UNKNOWN in real time; RETROSPECTIVE (final ERA5 released with a delay of months; ERA5T ~5 d) — never available at t",
+    "obs_window_utc(calendar)": "[2020-07-05T00:00:00Z, 2020-07-05T06:00:00Z] (lower open; rule only — no bulletin read)",
+    "obs_receipt_deadline_utc(calendar)": "2020-07-05T06:30:00Z",
+    "analysis_issue_time": "retrospective; NC analysis at t is a computation at valid time t (no real-time availability claimed)",
+    "first_forecast_valid_time": "2020-07-05T12:00Z",
+    "classification": "RETROSPECTIVE (metadata audit)"
+   },
+   {
+    "cycle_id": "20200705T12Z",
+    "valid_t_utc": "2020-07-05T12:00:00Z",
+    "phase_utc": 12,
+    "role": "da_train",
+    "background_init_utc(t-6h)": "2020-07-05T06:00Z",
+    "background_prev_frame_utc(t-12h)": "2020-07-05T00:00Z",
+    "calendar_aifs_frames": "2020070500|2020070506",
+    "background_source": "AIFS-single-1.1 (ckpt 6acedcd2…) +6 h from ARCO 0.25° frames [t−12h, t−6h]; N320→0.25° linear→7×7 box mean→stride 6→1.5° (121×240); 82 ch",
+    "era5_target_source": "ERA5 6-hourly analysis (Hersbach et al. 2020), WB2 conservative 1.5° shards era5_240 (read-only binding)",
+    "era5_window_of_target_t": "07-05T09Z→07-05T21Z",
+    "era5_window_close_rel_to_t_h": 9,
+    "era5_window_of_input_frame_t-6h": "07-04T21Z→07-05T09Z",
+    "input_frame_window_close_rel_to_t_h": -3,
+    "input_frame_window_closes_after_t": false,
+    "era5_actual_availability": "UNKNOWN in real time; RETROSPECTIVE (final ERA5 released with a delay of months; ERA5T ~5 d) — never available at t",
+    "obs_window_utc(calendar)": "[2020-07-05T06:00:00Z, 2020-07-05T12:00:00Z] (lower open; rule only — no bulletin read)",
+    "obs_receipt_deadline_utc(calendar)": "2020-07-05T12:30:00Z",
+    "analysis_issue_time": "retrospective; NC analysis at t is a computation at valid time t (no real-time availability claimed)",
+    "first_forecast_valid_time": "2020-07-05T18:00Z",
+    "classification": "RETROSPECTIVE (metadata audit)"
+   },
+   {
+    "cycle_id": "20200705T18Z",
+    "valid_t_utc": "2020-07-05T18:00:00Z",
+    "phase_utc": 18,
+    "role": "da_train",
+    "background_init_utc(t-6h)": "2020-07-05T12:00Z",
+    "background_prev_frame_utc(t-12h)": "2020-07-05T06:00Z",
+    "calendar_aifs_frames": "2020070506|2020070512",
+    "background_source": "AIFS-single-1.1 (ckpt 6acedcd2…) +6 h from ARCO 0.25° frames [t−12h, t−6h]; N320→0.25° linear→7×7 box mean→stride 6→1.5° (121×240); 82 ch",
+    "era5_target_source": "ERA5 6-hourly analysis (Hersbach et al. 2020), WB2 conservative 1.5° shards era5_240 (read-only binding)",
+    "era5_window_of_target_t": "07-05T09Z→07-05T21Z",
+    "era5_window_close_rel_to_t_h": 3,
+    "era5_window_of_input_frame_t-6h": "07-05T09Z→07-05T21Z",
+    "input_frame_window_close_rel_to_t_h": 3,
+    "input_frame_window_closes_after_t": true,
+    "era5_actual_availability": "UNKNOWN in real time; RETROSPECTIVE (final ERA5 released with a delay of months; ERA5T ~5 d) — never available at t",
+    "obs_window_utc(calendar)": "[2020-07-05T12:00:00Z, 2020-07-05T18:00:00Z] (lower open; rule only — no bulletin read)",
+    "obs_receipt_deadline_utc(calendar)": "2020-07-05T18:30:00Z",
+    "analysis_issue_time": "retrospective; NC analysis at t is a computation at valid time t (no real-time availability claimed)",
+    "first_forecast_valid_time": "2020-07-06T00:00Z",
+    "classification": "RETROSPECTIVE (metadata audit)"
+   }
+  ],
+  "B_writeback": [
+   {
+    "cycle_id": "20200105T00Z",
+    "valid_t_utc": "2020-01-05T00:00:00Z",
+    "phase_utc": 0,
+    "role": "da_train",
+    "month": 1,
+    "aifs_frame_t-12h": "2020010412",
+    "aifs_frame_t-6h": "2020010418",
+    "continuation_frames": "[2020010418 (real ARCO t−6h), xb(t) native (possibly corrected)]",
+    "forecast_valid_t+6h": "20200105T060000Z",
+    "e_v2_whitelist_subset": true,
+    "d5_background_published_at_t": "outputs/dataset_v2_plan_e/20261221b/months/2020-01/backgrounds/background_20200105T00.npz (diagnostic comparison only)"
+   },
+   {
+    "cycle_id": "20200120T06Z",
+    "valid_t_utc": "2020-01-20T06:00:00Z",
+    "phase_utc": 6,
+    "role": "da_train",
+    "month": 1,
+    "aifs_frame_t-12h": "2020011918",
+    "aifs_frame_t-6h": "2020012000",
+    "continuation_frames": "[2020012000 (real ARCO t−6h), xb(t) native (possibly corrected)]",
+    "forecast_valid_t+6h": "20200120T120000Z",
+    "e_v2_whitelist_subset": true,
+    "d5_background_published_at_t": "outputs/dataset_v2_plan_e/20261221b/months/2020-01/backgrounds/background_20200120T06.npz (diagnostic comparison only)"
+   },
+   {
+    "cycle_id": "20200405T12Z",
+    "valid_t_utc": "2020-04-05T12:00:00Z",
+    "phase_utc": 12,
+    "role": "da_train",
+    "month": 4,
+    "aifs_frame_t-12h": "2020040500",
+    "aifs_frame_t-6h": "2020040506",
+    "continuation_frames": "[2020040506 (real ARCO t−6h), xb(t) native (possibly corrected)]",
+    "forecast_valid_t+6h": "20200405T180000Z",
+    "e_v2_whitelist_subset": true,
+    "d5_background_published_at_t": "outputs/dataset_v2_plan_e/20261221b/months/2020-04/backgrounds/background_20200405T12.npz (diagnostic comparison only)"
+   },
+   {
+    "cycle_id": "20200420T18Z",
+    "valid_t_utc": "2020-04-20T18:00:00Z",
+    "phase_utc": 18,
+    "role": "da_train",
+    "month": 4,
+    "aifs_frame_t-12h": "2020042006",
+    "aifs_frame_t-6h": "2020042012",
+    "continuation_frames": "[2020042012 (real ARCO t−6h), xb(t) native (possibly corrected)]",
+    "forecast_valid_t+6h": "20200421T000000Z",
+    "e_v2_whitelist_subset": true,
+    "d5_background_published_at_t": "outputs/dataset_v2_plan_e/20261221b/months/2020-04/backgrounds/background_20200420T18.npz (diagnostic comparison only)"
+   },
+   {
+    "cycle_id": "20200705T00Z",
+    "valid_t_utc": "2020-07-05T00:00:00Z",
+    "phase_utc": 0,
+    "role": "da_train",
+    "month": 7,
+    "aifs_frame_t-12h": "2020070412",
+    "aifs_frame_t-6h": "2020070418",
+    "continuation_frames": "[2020070418 (real ARCO t−6h), xb(t) native (possibly corrected)]",
+    "forecast_valid_t+6h": "20200705T060000Z",
+    "e_v2_whitelist_subset": true,
+    "d5_background_published_at_t": "outputs/dataset_v2_plan_e/20261221b/months/2020-07/backgrounds/background_20200705T00.npz (diagnostic comparison only)"
+   },
+   {
+    "cycle_id": "20200720T06Z",
+    "valid_t_utc": "2020-07-20T06:00:00Z",
+    "phase_utc": 6,
+    "role": "da_train",
+    "month": 7,
+    "aifs_frame_t-12h": "2020071918",
+    "aifs_frame_t-6h": "2020072000",
+    "continuation_frames": "[2020072000 (real ARCO t−6h), xb(t) native (possibly corrected)]",
+    "forecast_valid_t+6h": "20200720T120000Z",
+    "e_v2_whitelist_subset": true,
+    "d5_background_published_at_t": "outputs/dataset_v2_plan_e/20261221b/months/2020-07/backgrounds/background_20200720T06.npz (diagnostic comparison only)"
+   },
+   {
+    "cycle_id": "20201005T12Z",
+    "valid_t_utc": "2020-10-05T12:00:00Z",
+    "phase_utc": 12,
+    "role": "da_train",
+    "month": 10,
+    "aifs_frame_t-12h": "2020100500",
+    "aifs_frame_t-6h": "2020100506",
+    "continuation_frames": "[2020100506 (real ARCO t−6h), xb(t) native (possibly corrected)]",
+    "forecast_valid_t+6h": "20201005T180000Z",
+    "e_v2_whitelist_subset": true,
+    "d5_background_published_at_t": "outputs/dataset_v2_plan_e/20261221b/months/2020-10/backgrounds/background_20201005T12.npz (diagnostic comparison only)"
+   },
+   {
+    "cycle_id": "20201020T18Z",
+    "valid_t_utc": "2020-10-20T18:00:00Z",
+    "phase_utc": 18,
+    "role": "da_train",
+    "month": 10,
+    "aifs_frame_t-12h": "2020102006",
+    "aifs_frame_t-6h": "2020102012",
+    "continuation_frames": "[2020102012 (real ARCO t−6h), xb(t) native (possibly corrected)]",
+    "forecast_valid_t+6h": "20201021T000000Z",
+    "e_v2_whitelist_subset": true,
+    "d5_background_published_at_t": "outputs/dataset_v2_plan_e/20261221b/months/2020-10/backgrounds/background_20201020T18.npz (diagnostic comparison only)"
+   }
+  ]
+ },
+ "seeds": {
+  "A0": 42,
+  "A1": 42,
+  "A_star": 43
+ },
+ "model": {
+  "d": 96,
+  "heads": 4,
+  "n_enc": 3,
+  "n_coarse": 3,
+  "n_dec": 3,
+  "mlp_ratio": 4,
+  "window_fine": [
+   6,
+   8
+  ],
+  "window_coarse": [
+   6,
+   10
+  ]
+ },
+ "expected_parameters": 4209880,
+ "recipe": {
+  "expected_parameters": 4209880,
+  "batch_size": 1,
+  "lr": 0.0003,
+  "weight_decay": 0.01,
+  "betas": [
+   0.9,
+   0.999
+  ],
+  "eps": 1e-08,
+  "amsgrad": false,
+  "grad_clip": 1.0,
+  "warmup_steps": 500,
+  "max_updates": 73060,
+  "updates_per_epoch": 14612,
+  "max_epochs": 5,
+  "lr_floor_fraction": 0.05,
+  "validate_every": 7306,
+  "max_validations": 10,
+  "ema_decay": 0.999,
+  "early_stop_patience": 3,
+  "min_delta": 0.0,
+  "droppath_max": 0.1,
+  "n_arches_pairs": 9,
+  "train_fit_cycles": 192,
+  "boot_n": 5000,
+  "boot_seed": 20261223,
+  "boot_block_days": 7,
+  "boot_sensitivity": [
+   3,
+   7,
+   14
+  ]
+ },
+ "thresholds": {
+  "vs_bg_pct": 0.1,
+  "vs_old_a_pct": 0.1,
+  "wind_vs_old_a_pct": 0.5,
+  "t2m_mslp_vs_old_a_pct": 0.5,
+  "ocean_06_18_wind_vs_old_a_pct": 1.0,
+  "group_vs_old_a_review_pct": 1.0,
+  "adjacent_level_review": {
+   "n_levels": 3,
+   "pct": 1.0
+  },
+  "last_vs_best_pct": 0.3,
+  "unstable_improvement_pct": 0.1
+ },
+ "bootstrap": {
+  "n": 5000,
+  "seed": 20261223,
+  "block_days": 7,
+  "sensitivity_days": [
+   3,
+   7,
+   14
+  ]
+ },
+ "budget": {
+  "gpu_hours_total": 36.0,
+  "gpu_hours_r0": 2.0,
+  "gpu_hours_r1a": 34.0,
+  "cpu_workers": 4,
+  "memory_high_GiB": 48,
+  "hdd_peak_GiB": 20,
+  "nvme_new_GiB": 0,
+  "hdd_io_MiB_s": 50,
+  "gpu_indices_allowed": [
+   2,
+   3
+  ],
+  "lru_cache_GiB": 12
+ },
+ "gates": {
+  "R0": [
+   "version_audit ok (R0.0.1)",
+   "calendar audit ok, 14,612 / 1,460 / 4,384, 2021 four phases complete (R0.0.2)",
+   "AIFS lock ok (R0.0.3)",
+   "research binding negative + positive tests, zero opener on 2022/2023/2024+ (R0.1)",
+   "96-sample physical reconciliation direct vs adapter (R0.1)",
+   "8/8 write-back identity + noise within E-v2 thresholds, 6 continuations each (R0.2)",
+   "preflight checks + offline regression (R0.3)"
+  ],
+  "R1a.0": [
+   "smoke: 32 warm-up + 128 timed steps on 8 fixed NC train cycles, finite / decreasing loss, identity head at step 0",
+   "resource bench: worst-case 3 formal runs + validations + old-A reference within §1 budget",
+   "matched old-A reference (s42 / s43 best, read-only) established"
+  ],
+  "single_seed_gate": [
+   "100*(B−J*)/B ≥ 0.1 % and 100*(J_s−J*_s)/J_s ≥ 0.1 %",
+   "U10 / V10 each not worse than BG; each ≤ 0.5 % worse than old-A; T2M / MSLP ≤ 0.5 % vs old-A; ocean×06/18Z U10 / V10 ≤ 1.0 % vs old-A",
+   "last EMA within 0.3 % of best; else INCONCLUSIVE if still improving ≥ 0.1 %",
+   "groups > 1 % vs old-A or ≥ 3 adjacent levels > 1 % → MANUAL_REVIEW",
+   "best EMA reloadable, finite"
+  ],
+  "two_seed": [
+   "same recipe passes for s42 (A0, else A1) and s43 (A*)",
+   "7-day circular block bootstrap (5000, seed 20261223) of the two-seed mean relative improvement vs old-A: lower bound > 0, else INCONCLUSIVE"
+  ]
+ },
+ "states": {
+  "chain": "PREREGISTERED → R0_PASS/READY_FOR_R1A → R1a.0_PASS → A0_s42 → [optional_A1_s42] → A*_s43 → R1A_CANDIDATE_PASS | MANUAL_REVIEW | INCONCLUSIVE | BLOCKED",
+  "rules": [
+   "any R0 failure stops before R1a",
+   "A1 only if A0 fails the single-seed gate for scientific reasons (engineering failures are repaired first, ≤ 2 fixes per stage)",
+   "s43 only after a passing s42 recipe; no further seeds",
+   "R1b / R2–R5 / DA / forecast-skill scoring are not authorised"
+  ]
+ },
+ "jobs": {
+  "tmux": "each long job in its own tmux session <exp>_<task> with set -o pipefail, exit code recorded, log tee'd under <run>/logs/",
+  "gpu": "CUDA_VISIBLE_DEVICES pinned to physical GPU 2 or 3 (index or UUID), device_guard verifies cuda:0 UUID; never 0/1",
+  "recovery": {
+   "training": "last.pt every save_every steps (2,000) and at every validation; resume = exact (model / optimizer / scheduler / step / EMA / RNG incl. DropPath generator / data signature / sample position); signature or device mismatch refuses",
+   "writeback": "per-cycle artefacts skip-existing after sha check; at most one engineering re-test",
+   "evaluation": "per-cycle SSE jsonl resumable by cycle id"
+  },
+  "stop": "touch <run>/STOP pauses at the next safe boundary (validation / save); BLOCKED_* needs a human; budget check before every GPU job",
+  "max_engineering_fixes_per_stage": 2
+ },
+ "evaluation": {
+  "metric": "score = sqrt(Σ_c w_c · SSE_c / den / σ_c²); SSE cos-lat weighted, pooled over the 1,460 cycles, single sqrt; w = decade loss_weights (10 groups × 0.1)",
+  "denominator": "cos-lat area weights over 121×240 per cycle, summed; identical for BG / old-A / new A",
+  "strata": [
+   "seed",
+   "phase",
+   "season",
+   "land/ocean",
+   "high terrain ≥ 1500 m",
+   "pressure level",
+   "ocean×06/18Z wind",
+   "U10/V10/T2M/MSLP guards"
+  ]
+ },
+ "ai_assist": "see ledger/ai_assist.jsonl (date, artifact/commit, assistance, verification)"
+}

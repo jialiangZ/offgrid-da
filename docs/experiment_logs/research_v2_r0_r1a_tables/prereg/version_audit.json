@@ -1,0 +1,164 @@
+{
+ "run_dir": "/home/user/hdd/jialiang/offgrid-da/data/dataset_v2_plan_e/20261221b",
+ "realpath": "/home/user/hdd/jialiang/offgrid-da/data/dataset_v2_plan_e/20261221b",
+ "git_head": "4603c90a121c410d730ed12c65b606b45e9a03fe",
+ "at": "2026-12-23T22:51:00",
+ "release": {
+  "state": "READY_FOR_D5",
+  "signature": "1b6ffde3be94e34fbcb1db8dd51e069d987c1c740e7acf52738dd1c27068d026",
+  "signature_expected": "1b6ffde3be94e34fbcb1db8dd51e069d987c1c740e7acf52738dd1c27068d026",
+  "signature_ok": true,
+  "run_code_sha256": "772b4ae07e0051b1fe284be5c78fffb13cc048b355f56adb0db3bc9945de39b3",
+  "pipeline_code_now": "772b4ae07e0051b1fe284be5c78fffb13cc048b355f56adb0db3bc9945de39b3",
+  "pipeline_ok": true,
+  "ready_copy_equals_release": true,
+  "git_head_at_issue": "84005c2840d5d3e7053c58afa6c2fa23b4617779",
+  "n_history": 23,
+  "reissue_reason": "binding corrected before first use",
+  "require_ready_signature": "1b6ffde3be94e34fbcb1db8dd51e069d987c1c740e7acf52738dd1c27068d026"
+ },
+ "nc_freeze": {
+  "status": "NC_READY",
+  "reload_ok": true,
+  "reload_pending": false,
+  "terminal": true,
+  "nc_ready_json_equals_status": true,
+  "n_samples": 14612,
+  "per_phase": {
+   "0": 3653,
+   "6": 3653,
+   "12": 3653,
+   "18": 3653
+  },
+  "counts_ok": true,
+  "ids_unique": true,
+  "cross_month_frame_continuity": true,
+  "release_signature": "c46743745f7461a13d476e1f10ccb84c65a13a461e3085535006bac8641a027f",
+  "release_signature_expected": "c46743745f7461a13d476e1f10ccb84c65a13a461e3085535006bac8641a027f",
+  "release_signature_ok": true,
+  "active_calendar_signature": "45eba7152e0c7ddb01c1e98778ebf1f464f6f2e74cb930d8e0909c09022bff72",
+  "thresholds_e2_sha256": "1422a6bcad6552da859829be958322168d56eafa854c74d0ec626a258ed25a7e",
+  "thresholds_ok": true,
+  "n_month_manifests": 120,
+  "loader_signature": "e3667d59f9ec2fc15d165f6a0ab5b9a2bd20fdf8dcda0893f58b4aa70e11f6469fd561e6a65b742570648989055822968cf99dbcde2a730c26aa4ec2bb7cb8b7",
+  "reload_in_new_process": {
+   "loaded": true,
+   "train_cycles": 14612,
+   "reload_test": {
+    "checks": {
+     "20180101T00Z": "refused: RoleError",
+     "20210101T00Z": "refused: RoleError",
+     "20230101T00Z": "refused: RoleError",
+     "20080101T00Z": "resolved"
+    },
+    "ok": true
+   }
+  }
+ },
+ "stats_files": {
+  "state_stats": {
+   "path": "/home/user/hdd/jialiang/offgrid-da/data/dataset_v2_plan_e/20261221b/stats/state_stats.json",
+   "sha256": "f5c5902a4397dd10327a01a9ad98ce5dc460d662d2aca99b1b7bcfcdecafad9f",
+   "recorded_in_freeze": "f5c5902a4397dd10327a01a9ad98ce5dc460d662d2aca99b1b7bcfcdecafad9f",
+   "ok": true
+  },
+  "loss_weights": {
+   "path": "/home/user/hdd/jialiang/offgrid-da/data/dataset_v2_plan_e/20261221b/stats/loss_weights.json",
+   "sha256": "78468c70dad0c07cc0b17c4d21b5a3836a85b15f978ea89e25957bc883d55aaa",
+   "recorded_in_freeze": "78468c70dad0c07cc0b17c4d21b5a3836a85b15f978ea89e25957bc883d55aaa",
+   "ok": true
+  }
+ },
+ "stats_content": {
+  "train_cycles": 14612,
+  "fit_years": [
+   2008,
+   2009,
+   2010,
+   2011,
+   2012,
+   2013,
+   2014,
+   2015,
+   2016,
+   2017
+  ],
+  "fit_scope": "0377d675d2951d3074fa35d65bb04328272fbd9c87a8f0ccb9ab3ccbe297751a",
+  "loss_cycles": 14612,
+  "loss_fit_years": [
+   2008,
+   2009,
+   2010,
+   2011,
+   2012,
+   2013,
+   2014,
+   2015,
+   2016,
+   2017
+  ],
+  "n_channels": 82,
+  "channel_names_equal_plan_e": true,
+  "n_weights": 82,
+  "weights_min": 0.009453798106100688,
+  "weights_max": 363.3278396956746,
+  "denominator_cos_lat_sum": 267890595.85303682,
+  "state_sha256_field": "e3667d59f9ec2fc15d165f6a0ab5b9a2bd20fdf8dcda0893f58b4aa70e11f646",
+  "loss_sha256_field": "9fd561e6a65b742570648989055822968cf99dbcde2a730c26aa4ec2bb7cb8b7"
+ },
+ "months": {
+  "n_manifests_sha_ok": 120,
+  "n_expected": 120,
+  "bad": [],
+  "n_ids": 14612,
+  "ids_unique": true,
+  "per_phase": {
+   "0": 3653,
+   "6": 3653,
+   "12": 3653,
+   "18": 3653
+  },
+  "ids_equal_calendar_nc_train": true,
+  "calendar_nc_train_n": 14612,
+  "ids_sha256": "e895bfdbc1074914ef52b5d99b6d1eb9909f272fdc2f9faa8cf7d870ca314057"
+ },
+ "seal_2023": {
+  "SEALED_sha256": "bbdf609cb159cf72bcef4daf1594ce23f45b78629518fbfa917d97453e69b113",
+  "sealed_expected": "bbdf609cb159cf72bcef4daf1594ce23f45b78629518fbfa917d97453e69b113",
+  "superseded": {
+   "SEALED_superseded_1_20261223T172049.json": "bde3d1f4fbecb4e4f9fcf2261624609e66a39b764ff7da4579ee8e1bc06e09e4"
+  },
+  "superseded_expected": "bde3d1f4fbecb4e4f9fcf2261624609e66a39b764ff7da4579ee8e1bc06e09e4",
+  "successor_sha256": "c6e501d673c3c39a0eba5a5b17629c9931641be81b8b855b977ee2dc22018872",
+  "successor_expected": "c6e501d673c3c39a0eba5a5b17629c9931641be81b8b855b977ee2dc22018872",
+  "CURRENT": {
+   "version": 1,
+   "certificate": "seal_successor_v1.json",
+   "certificate_sha256": "c6e501d673c3c39a0eba5a5b17629c9931641be81b8b855b977ee2dc22018872",
+   "predecessor_sealed_sha256": "bbdf609cb159cf72bcef4daf1594ce23f45b78629518fbfa917d97453e69b113",
+   "published_at": "2026-12-23T20:25:04",
+   "original_seal_kept": "/home/user/hdd/jialiang/offgrid-da/data/dataset_v2_plan_e/20261221b/prep2023/SEALED.json"
+  },
+  "current_points_to_successor": true,
+  "current_predecessor_is_sealed": true,
+  "OPEN_exists": false,
+  "permit": {
+   "sealed": true,
+   "open": false,
+   "ok": false,
+   "reason": "SEALED",
+   "holder_pid": null,
+   "written": null,
+   "root": "/home/user/hdd/jialiang/offgrid-da/data/dataset_v2_plan_e/20261221b"
+  },
+  "nc_ready_terminal": true,
+  "ok": true
+ },
+ "processes": {
+  "systemd_units": "",
+  "live_d5_processes": [],
+  "supervisor_inactive": true
+ },
+ "d5_ledger_gpu_hours": 14.645,
+ "ok": true
+}
