@@ -284,8 +284,9 @@ class Trainer:
         self.sig = self.signature()
         self.step = 0; self.best = float("inf"); self.best_step = None; self.bad = 0; self.stopped_early = False; self.epochs_done = 0; self.gpu_hours_before = 0.0
         kw = {"multiprocessing_context": "spawn", "persistent_workers": True, "prefetch_factor": 4, "worker_init_fn": RL.worker_init_fn} if self.workers else {}
+        kw_fit = {**kw, "persistent_workers": False} if self.workers else {}                                       # the fit-192 loader is used once per validation: no idle workers kept
         self.val_loader = DataLoader(self.val, batch_size=1, shuffle=False, num_workers=self.workers, collate_fn=RL.collate, pin_memory=True, **kw)
-        self.fit_loader = DataLoader(Subset(self.train, [self.train.ids.index(s) for s in self.fit192]), batch_size=1, shuffle=False, num_workers=self.workers, collate_fn=RL.collate, pin_memory=True, **kw)
+        self.fit_loader = DataLoader(Subset(self.train, [self.train.ids.index(s) for s in self.fit192]), batch_size=1, shuffle=False, num_workers=self.workers, collate_fn=RL.collate, pin_memory=True, **kw_fit)
         self.eval_model = None                                   # EMA copy is built lazily (same construction, weights replaced)
 
     # ---- signature / config -------------------------------------------------------------------------------------

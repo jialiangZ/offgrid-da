@@ -31,6 +31,7 @@ def main() -> int:
     ap = argparse.ArgumentParser(); ap.add_argument("--recipe", required=True, choices=("A0", "A1")); ap.add_argument("--seed", type=int, required=True)
     ap.add_argument("--resume", action="store_true"); ap.add_argument("--final-only", action="store_true"); ap.add_argument("--io-rate", type=float, default=None, help="per-process HDD read cap in MiB/s (default: plan share / workers)")
     ap.add_argument("--workers", type=int, default=R.BUDGET["cpu_workers"]); ap.add_argument("--allow-recipe", action="store_true", help="override the gate order (recorded; never used for formal runs)")
+    ap.add_argument("--parallel-authorized", default=None, help="user authorisation for a start that deviates from the serial gate order (reason text; recorded in config / ledger / run record)")
     a = ap.parse_args()
     R.ensure_run_root()
     if R.blocked():
@@ -43,14 +44,21 @@ def main() -> int:
     allowed = {"A0_42": state == "R1a.0_PASS", "A1_42": state in ("A0_s42", "optional_A1_s42", "MANUAL_REVIEW", "INCONCLUSIVE") and gate == "A0_s42=FAIL",
                "A0_43": gate in ("A0_s42=PASS", "A0_s43=PASS"), "A1_43": gate == "A1_s42=PASS"}.get(f"{a.recipe}_{a.seed}", False)
     if not allowed and not (a.resume or a.final_only):
-        raise SystemExit(f"gate order: {a.recipe} s{a.seed} is not authorised in state {state!r} (gate {gate!r})")
+        if not a.parallel_authorized:
+            raise SystemExit(f"gate order: {a.recipe} s{a.seed} is not authorised in state {state!r} (gate {gate!r})")
+        R.ledger_add("note", stage="R1a-user-authorized-parallel-start", recipe=a.recipe, seed=a.seed, state=state, gate=gate, reason=a.parallel_authorized,
+                     rule="deviation from the serial gate order by explicit user instruction; the result is used ONLY if the pre-registered condition holds (s43 counts only with the recipe that passed s42)")
     out = run_dir(a.recipe, a.seed); res_p = out / "result.json"
     if res_p.exists() and not a.final_only:
         print("already finished:", res_p); return 0
     gpu = R.pick_idle_gpu(3 if a.recipe == "A0" else 3)                              # serial: the free allowed card
     R.check_gpu_budget("R1a", planned_gpu_seconds=0)                                  # the trainer ledgers actual seconds; the smoke record holds the worst-case projection
-    io_rate = a.io_rate if a.io_rate is not None else R.BUDGET["hdd_io_MiB_s"]
+    io_rate = (None if a.io_rate == 0 else a.io_rate) if a.io_rate is not None else R.BUDGET["hdd_io_MiB_s"]      # --io-rate 0: no HDD pacing (user authorisation 2026-12-24)
     tr = T.Trainer(a.recipe, a.seed, out, workers=a.workers, io_rate_MiB_s=io_rate)
+    if a.parallel_authorized:
+        tr.sig = {**tr.sig, "user_authorized_parallel": {"reason": a.parallel_authorized, "state_at_start": state, "gate_at_start": gate}}
+        tr.sig = {**{k: v for k, v in tr.sig.items() if k != "research_code_sha256"}, "research_code_sha256": R.research_code_sha256()}   # (signature content unchanged apart from the authorisation note)
+        R.ledger_add("note", stage="R1a-run-config", recipe=a.recipe, seed=a.seed, io_rate_MiB_s_per_process=io_rate, workers=a.workers, parallel_authorized=a.parallel_authorized)
     t0 = time.time()
     if a.final_only:
         seg = {"status": "FINAL_ONLY"}
