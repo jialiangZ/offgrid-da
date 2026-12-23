@@ -1,0 +1,37 @@
+{
+ "generated": "2026-12-24T01:15:42",
+ "git_head": "30bfe6a71810818780cd3dd4b8a168925d0f38a8",
+ "gpu": {
+  "index": 3,
+  "uuid": "GPU-7f325da3-4c4e-9abc-9b82-13bd9b7dac72",
+  "name": "NVIDIA RTX PRO 6000 Blackwell Workstation Edition",
+  "memory_used_MiB": 15,
+  "utilization_pct": 0
+ },
+ "n_cycles": 8,
+ "verdicts": {
+  "20200105T00Z": "PASS",
+  "20200120T06Z": "PASS",
+  "20200405T12Z": "PASS",
+  "20200420T18Z": "PASS",
+  "20200705T00Z": "PASS",
+  "20200720T06Z": "PASS",
+  "20201005T12Z": "PASS",
+  "20201020T18Z": "PASS"
+ },
+ "all_pass": true,
+ "gpu_hours_r0_after": 0.15297222222222223,
+ "budget": {
+  "gpu_hours_used": 0.153,
+  "gpu_limit_hours": 2.0,
+  "hdd_on_disk_bytes": 15463053952,
+  "hdd_on_disk_GiB": 14.401,
+  "hdd_peak_limit_GiB": 20,
+  "nvme_new_GiB": 0.0,
+  "n_events": 49
+ },
+ "wall_s": 292.0,
+ "thresholds_sha256": "1422a6bcad6552da859829be958322168d56eafa854c74d0ec626a258ed25a7e",
+ "gpu_used_uuid": "GPU-7f325da3-4c4e-9abc-9b82-13bd9b7dac72",
+ "rule": "8/8 cycles must PASS individually; PASS = xb(t) identity + no E-v2 main exceedance vs both archived references, zero-path continuation noise within the E-v2 main thresholds, write-back invariants (bitwise zero path, single-field change, constant conservation, restart state), output validity, response above noise"
+}

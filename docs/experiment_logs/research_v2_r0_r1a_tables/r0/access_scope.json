@@ -1,0 +1,123 @@
+{
+ "generated": "2026-12-24T00:49:08",
+ "git_head": "30bfe6a71810818780cd3dd4b8a168925d0f38a8",
+ "calendar_signature": "45eba7152e0c7ddb01c1e98778ebf1f464f6f2e74cb930d8e0909c09022bff72",
+ "checks": 184,
+ "passed": 184,
+ "failed": 0,
+ "opener_calls_total": 0,
+ "by_purpose": {
+  "research_nc_fit": {
+   "kinds": [
+    "background",
+    "era5"
+   ],
+   "roles": [
+    "nc_train"
+   ],
+   "years": [
+    2008,
+    2009,
+    2010,
+    2011,
+    2012,
+    2013,
+    2014,
+    2015,
+    2016,
+    2017
+   ],
+   "cycles": null,
+   "reachable_cycles": 14612
+  },
+  "research_nc_val": {
+   "kinds": [
+    "background",
+    "era5"
+   ],
+   "roles": [
+    "validation"
+   ],
+   "years": [
+    2021
+   ],
+   "cycles": null,
+   "reachable_cycles": 1460
+  },
+  "research_r0_native": {
+   "kinds": [
+    "aifs_checkpoint",
+    "background",
+    "constants",
+    "frame",
+    "frame_dependency"
+   ],
+   "roles": [
+    "da_train"
+   ],
+   "years": [
+    2020
+   ],
+   "cycles": [
+    "20200105T00Z",
+    "20200120T06Z",
+    "20200405T12Z",
+    "20200420T18Z",
+    "20200705T00Z",
+    "20200720T06Z",
+    "20201005T12Z",
+    "20201020T18Z"
+   ],
+   "reachable_cycles": 1464
+  },
+  "research_metadata": {
+   "kinds": [],
+   "roles": [
+    "da_train",
+    "historical",
+    "nc_train",
+    "primary_test",
+    "validation"
+   ],
+   "years": [],
+   "cycles": null,
+   "reachable_cycles": 23376
+  },
+  "research_da": {
+   "kinds": [],
+   "roles": [
+    "da_train"
+   ],
+   "years": [
+    2018,
+    2019,
+    2020
+   ],
+   "cycles": null,
+   "reachable_cycles": 4384
+  }
+ },
+ "by_actual": {
+  "SealedYearError": 99,
+  "RoleError": 66,
+  "ALLOWED": 10,
+  "PathError": 7,
+  "SealedError": 2
+ },
+ "permit_2023": {
+  "sealed": true,
+  "open": false,
+  "ok": false,
+  "reason": "SEALED",
+  "holder_pid": null,
+  "written": null,
+  "root": "/home/user/hdd/jialiang/offgrid-da/data/dataset_v2_plan_e/20261221b"
+ },
+ "sealed_years_rule": [
+  2022,
+  2023
+ ],
+ "first_unauthorised_year": 2024,
+ "rule": "real root, entry pre-checks only (bind / authorize): openers replaced by guards that fail the run if reached; refusal types are permission decisions (SealedYearError / RoleError / SealedError), never PathError for sealed targets",
+ "ok": true
+}

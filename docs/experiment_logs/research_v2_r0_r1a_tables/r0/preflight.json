@@ -1,0 +1,99 @@
+{
+ "device": {
+  "physical_index": 3,
+  "uuid": "7f325da3-4c4e-9abc-9b82-13bd9b7dac72",
+  "name": "NVIDIA RTX PRO 6000 Blackwell Workstation Edition",
+  "cuda_visible_devices": "3",
+  "memory_used_MiB_at_start": 15,
+  "memory_total_MiB": 97247,
+  "utilization_percent_at_start": 0,
+  "torch_cuda_version": "13.0",
+  "total_memory_GiB": 94.97,
+  "torch_version": "2.13.0+cu130",
+  "inside_process_device": "cuda:0"
+ },
+ "at": "2026-12-24T01:42:37",
+ "git_head": "35023b6b20142681230ccb9c35d2734634b8893c",
+ "zero_head_identity_exact": true,
+ "shapes": {
+  "xb": [
+   1,
+   82,
+   121,
+   240
+  ],
+  "analysis": [
+   1,
+   82,
+   121,
+   240
+  ],
+  "increment": [
+   1,
+   82,
+   121,
+   240
+  ],
+  "params": 4209880,
+  "params_expected": 4209880
+ },
+ "dateline_shift80_equivariance_max_abs_diff": 0.0,
+ "increment_scale_max_abs": 0.276110976934433,
+ "dateline_shift80_equivariant": true,
+ "pole_rows_finite_and_cropped": true,
+ "normalisation_round_trip": {
+  "background": {
+   "max_err_in_normalized_ulp": 0.9983813357555233,
+   "max_abs_err_physical": 0.000244140625,
+   "worst_channel": "u_150"
+  },
+  "target": {
+   "max_err_in_normalized_ulp": 0.9983813357555233,
+   "max_abs_err_physical": 0.000244140625,
+   "worst_channel": "u_150"
+  }
+ },
+ "real_pair_physical": {
+  "t2m_min_max": [
+   219.15274047851562,
+   310.8733825683594
+  ],
+  "msl_min_max": [
+   95444.2421875,
+   105100.65625
+  ]
+ },
+ "error_summary_pooled_equals_sum_max_rel": 2.944102775256562e-16,
+ "score_identity_abs_diff": 0.0,
+ "train_step": {
+  "loss": 1.1711012125015259,
+  "grad_norm": 3.1838698387145996,
+  "all_param_grads_finite": true,
+  "n_params_without_grad": 0,
+  "static_embedding_grad_nonzero": false,
+  "head_grad_nonzero": true,
+  "weights_changed": true,
+  "max_abs_change_non_head": 2.9802322387695312e-06,
+  "non_head_change_is_weight_decay_only": true,
+  "ema_formula_float32": true,
+  "second_step_static_embedding_grad_nonzero": true,
+  "second_step_all_params_have_grad": true
+ },
+ "ema_reload_exact": true,
+ "ema_reload_same_output": true,
+ "droppath": {
+  "masks_sampled": 32,
+  "n_branches": 36,
+  "rates_min_max": [
+   0.0,
+   0.1
+  ],
+  "train_output_changes_when_a_branch_is_dropped": true,
+  "dropped_change_max_abs": 0.045146167278289795,
+  "eval_identical": true
+ },
+ "validation_item_refused": true,
+ "signed_loader_ok": true,
+ "ok": true,
+ "wall_s": 4.1
+}

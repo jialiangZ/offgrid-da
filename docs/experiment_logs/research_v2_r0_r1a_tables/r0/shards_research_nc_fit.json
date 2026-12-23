@@ -1,0 +1,259 @@
+{
+ "verified_at": "2026-12-24T00:50:01",
+ "shards": {
+  "/home/user/hdd/jialiang/offgrid-da/data/dataset_v2_plan_e/20261221b/era5/full/era5_240_2015_0h.nc": {
+   "path": "/home/user/hdd/jialiang/offgrid-da/data/dataset_v2_plan_e/20261221b/era5/full/era5_240_2015_0h.nc",
+   "status": "stat_unchanged_since_verified",
+   "sha256": "c769210c9eb576671ba19ab53a8c74027570f96bfabd15dc67c4ddb817055733"
+  },
+  "/home/user/hdd/jialiang/offgrid-da/data/dataset_v2_plan_e/20261221b/era5/full/era5_240_2010_0h.nc": {
+   "path": "/home/user/hdd/jialiang/offgrid-da/data/dataset_v2_plan_e/20261221b/era5/full/era5_240_2010_0h.nc",
+   "status": "stat_unchanged_since_verified",
+   "sha256": "9ea732968a1bdb6ddb0628987d4818209912bcd979fc9a8d42532b4ec48d738d"
+  },
+  "/home/user/hdd/jialiang/offgrid-da/data/dataset_v2_plan_e/20261221b/era5/full/era5_240_2016_0h.nc": {
+   "path": "/home/user/hdd/jialiang/offgrid-da/data/dataset_v2_plan_e/20261221b/era5/full/era5_240_2016_0h.nc",
+   "status": "stat_unchanged_since_verified",
+   "sha256": "dfcb0822c8e9e46affae25e5623fa3068b8998472bcc75223e3ef22b1b671db0"
+  },
+  "/home/user/hdd/jialiang/offgrid-da/data/dataset_v2_plan_e/20261221b/era5/full/era5_240_2008_0h.nc": {
+   "path": "/home/user/hdd/jialiang/offgrid-da/data/dataset_v2_plan_e/20261221b/era5/full/era5_240_2008_0h.nc",
+   "status": "stat_unchanged_since_verified",
+   "sha256": "842a566c326c4ede05c5e5b5d7fc62dc32d0a2b823399de60aa8dcd7bd20997e"
+  },
+  "/home/user/hdd/jialiang/offgrid-da/data/dataset_v2_plan_e/20261221b/era5/full/era5_240_2013_0h.nc": {
+   "path": "/home/user/hdd/jialiang/offgrid-da/data/dataset_v2_plan_e/20261221b/era5/full/era5_240_2013_0h.nc",
+   "status": "stat_unchanged_since_verified",
+   "sha256": "decd71b00d58a92a34adbf282eef52557d5ed6c35dabd16b0848e4bad15952fd"
+  },
+  "/home/user/ssd/jialiang/Projects/offgrid-da/experiments/archesweather-reproduction/data/era5_240/full/era5_240_2017_0h.nc": {
+   "path": "/home/user/ssd/jialiang/Projects/offgrid-da/experiments/archesweather-reproduction/data/era5_240/full/era5_240_2017_0h.nc",
+   "status": "stat_unchanged_since_verified",
+   "sha256": "3d02b1e9120cc1deb1a61a7e80e7763c1fdd8387a9d3d1b621e3c1cb9c50176f"
+  },
+  "/home/user/hdd/jialiang/offgrid-da/data/dataset_v2_plan_e/20261221b/era5/full/era5_240_2011_0h.nc": {
+   "path": "/home/user/hdd/jialiang/offgrid-da/data/dataset_v2_plan_e/20261221b/era5/full/era5_240_2011_0h.nc",
+   "status": "stat_unchanged_since_verified",
+   "sha256": "4024fbfb4a5a2b71bbf1e4f6a200bb79dba14223beb79d6bcf9b12509d91efe8"
+  },
+  "/home/user/hdd/jialiang/offgrid-da/data/dataset_v2_plan_e/20261221b/era5/full/era5_240_2012_0h.nc": {
+   "path": "/home/user/hdd/jialiang/offgrid-da/data/dataset_v2_plan_e/20261221b/era5/full/era5_240_2012_0h.nc",
+   "status": "stat_unchanged_since_verified",
+   "sha256": "ce6e243326df0d91bd4d45073c6b5844400ab6e1b436416970daec63f78cdf28"
+  },
+  "/home/user/hdd/jialiang/offgrid-da/data/dataset_v2_plan_e/20261221b/era5/full/era5_240_2013_6h.nc": {
+   "path": "/home/user/hdd/jialiang/offgrid-da/data/dataset_v2_plan_e/20261221b/era5/full/era5_240_2013_6h.nc",
+   "status": "stat_unchanged_since_verified",
+   "sha256": "dee7acdb10735ca9e33e9651e847128d548de12722b4ecd36b99134415b2940b"
+  },
+  "/home/user/hdd/jialiang/offgrid-da/data/dataset_v2_plan_e/20261221b/era5/full/era5_240_2008_6h.nc": {
+   "path": "/home/user/hdd/jialiang/offgrid-da/data/dataset_v2_plan_e/20261221b/era5/full/era5_240_2008_6h.nc",
+   "status": "stat_unchanged_since_verified",
+   "sha256": "6ed3e1baeabcf1256d0219f866cca341913acde5691c51a4f396d504a039b2cc"
+  },
+  "/home/user/hdd/jialiang/offgrid-da/data/dataset_v2_plan_e/20261221b/era5/full/era5_240_2015_6h.nc": {
+   "path": "/home/user/hdd/jialiang/offgrid-da/data/dataset_v2_plan_e/20261221b/era5/full/era5_240_2015_6h.nc",
+   "status": "stat_unchanged_since_verified",
+   "sha256": "4d4b1922bbaa4524f95095e0de40f5d6072fb011bbe730fc62fe68ec953175d0"
+  },
+  "/home/user/ssd/jialiang/Projects/offgrid-da/experiments/archesweather-reproduction/data/era5_240/full/era5_240_2017_6h.nc": {
+   "path": "/home/user/ssd/jialiang/Projects/offgrid-da/experiments/archesweather-reproduction/data/era5_240/full/era5_240_2017_6h.nc",
+   "status": "stat_unchanged_since_verified",
+   "sha256": "90324cf8a51e0fbd79f16bec2d2d08aa7752e522eff761b73b58ddb10ae06eca"
+  },
+  "/home/user/hdd/jialiang/offgrid-da/data/dataset_v2_plan_e/20261221b/era5/full/era5_240_2014_6h.nc": {
+   "path": "/home/user/hdd/jialiang/offgrid-da/data/dataset_v2_plan_e/20261221b/era5/full/era5_240_2014_6h.nc",
+   "status": "stat_unchanged_since_verified",
+   "sha256": "0228123be503bea8b2e88dc961fa92fb024034b516d13bac782e2444210b7d5f"
+  },
+  "/home/user/hdd/jialiang/offgrid-da/data/dataset_v2_plan_e/20261221b/era5/full/era5_240_2011_6h.nc": {
+   "path": "/home/user/hdd/jialiang/offgrid-da/data/dataset_v2_plan_e/20261221b/era5/full/era5_240_2011_6h.nc",
+   "status": "stat_unchanged_since_verified",
+   "sha256": "9f43a9f86dff33b783bbf12dd6454189d447a38089c2595085591de247d2e31a"
+  },
+  "/home/user/hdd/jialiang/offgrid-da/data/dataset_v2_plan_e/20261221b/era5/full/era5_240_2012_6h.nc": {
+   "path": "/home/user/hdd/jialiang/offgrid-da/data/dataset_v2_plan_e/20261221b/era5/full/era5_240_2012_6h.nc",
+   "status": "stat_unchanged_since_verified",
+   "sha256": "ba390f1469855cebcc6c9a10c1e1eebdedba992f485a04c874089cf0a31ea0d9"
+  },
+  "/home/user/hdd/jialiang/offgrid-da/data/dataset_v2_plan_e/20261221b/era5/full/era5_240_2010_6h.nc": {
+   "path": "/home/user/hdd/jialiang/offgrid-da/data/dataset_v2_plan_e/20261221b/era5/full/era5_240_2010_6h.nc",
+   "status": "stat_unchanged_since_verified",
+   "sha256": "d6295ce8f48d25466dfce349e933670e0025cbbd2310006e27de73eb47471025"
+  },
+  "/home/user/hdd/jialiang/offgrid-da/data/dataset_v2_plan_e/20261221b/era5/full/era5_240_2016_12h.nc": {
+   "path": "/home/user/hdd/jialiang/offgrid-da/data/dataset_v2_plan_e/20261221b/era5/full/era5_240_2016_12h.nc",
+   "status": "stat_unchanged_since_verified",
+   "sha256": "924854f10b8cd436d89f9b49e3e28c2c64fde218efad14fb3a4bfe4968f45d92"
+  },
+  "/home/user/ssd/jialiang/Projects/offgrid-da/experiments/archesweather-reproduction/data/era5_240/full/era5_240_2017_12h.nc": {
+   "path": "/home/user/ssd/jialiang/Projects/offgrid-da/experiments/archesweather-reproduction/data/era5_240/full/era5_240_2017_12h.nc",
+   "status": "stat_unchanged_since_verified",
+   "sha256": "29ae5fd4ad01de740c165b50eb4c048ec05bb41ef4af70cf358e18826c0dfc36"
+  },
+  "/home/user/hdd/jialiang/offgrid-da/data/dataset_v2_plan_e/20261221b/era5/full/era5_240_2012_12h.nc": {
+   "path": "/home/user/hdd/jialiang/offgrid-da/data/dataset_v2_plan_e/20261221b/era5/full/era5_240_2012_12h.nc",
+   "status": "stat_unchanged_since_verified",
+   "sha256": "8054388ed6f8cd362e75d08910db574b8d2e8f81b52bb45f83feddb9671dac86"
+  },
+  "/home/user/hdd/jialiang/offgrid-da/data/dataset_v2_plan_e/20261221b/era5/full/era5_240_2008_12h.nc": {
+   "path": "/home/user/hdd/jialiang/offgrid-da/data/dataset_v2_plan_e/20261221b/era5/full/era5_240_2008_12h.nc",
+   "status": "stat_unchanged_since_verified",
+   "sha256": "f6538d6d6849b6699efb9bb775a4ba66838466220cb0a4f0b202f166bddf7c29"
+  },
+  "/home/user/hdd/jialiang/offgrid-da/data/dataset_v2_plan_e/20261221b/era5/full/era5_240_2011_12h.nc": {
+   "path": "/home/user/hdd/jialiang/offgrid-da/data/dataset_v2_plan_e/20261221b/era5/full/era5_240_2011_12h.nc",
+   "status": "stat_unchanged_since_verified",
+   "sha256": "d164c0bbb653b610585a768fd8e37970e620274cd66f9a9600211e5570389c22"
+  },
+  "/home/user/hdd/jialiang/offgrid-da/data/dataset_v2_plan_e/20261221b/era5/full/era5_240_2013_12h.nc": {
+   "path": "/home/user/hdd/jialiang/offgrid-da/data/dataset_v2_plan_e/20261221b/era5/full/era5_240_2013_12h.nc",
+   "status": "stat_unchanged_since_verified",
+   "sha256": "f0e4e1508c21724fcb9156459252c777bcf247883e2eb2bfd9677733612dc7b7"
+  },
+  "/home/user/hdd/jialiang/offgrid-da/data/dataset_v2_plan_e/20261221b/era5/full/era5_240_2014_12h.nc": {
+   "path": "/home/user/hdd/jialiang/offgrid-da/data/dataset_v2_plan_e/20261221b/era5/full/era5_240_2014_12h.nc",
+   "status": "stat_unchanged_since_verified",
+   "sha256": "0567e836cf337aec989bc0bc44cdf480069c832c1fe7bd683c317eb5c91c8d65"
+  },
+  "/home/user/hdd/jialiang/offgrid-da/data/dataset_v2_plan_e/20261221b/era5/full/era5_240_2009_12h.nc": {
+   "path": "/home/user/hdd/jialiang/offgrid-da/data/dataset_v2_plan_e/20261221b/era5/full/era5_240_2009_12h.nc",
+   "status": "stat_unchanged_since_verified",
+   "sha256": "4edb29b0fdcae2be61ed72f1c9d910e8bd48ea91b3648974edf44470256ad7c5"
+  },
+  "/home/user/ssd/jialiang/Projects/offgrid-da/experiments/archesweather-reproduction/data/era5_240/full/era5_240_2017_18h.nc": {
+   "path": "/home/user/ssd/jialiang/Projects/offgrid-da/experiments/archesweather-reproduction/data/era5_240/full/era5_240_2017_18h.nc",
+   "status": "stat_unchanged_since_verified",
+   "sha256": "de2573ca3d12f872a8cc3be984e1a114518cf81cc6375108ac34c6be65bb003e"
+  },
+  "/home/user/hdd/jialiang/offgrid-da/data/dataset_v2_plan_e/20261221b/era5/full/era5_240_2009_18h.nc": {
+   "path": "/home/user/hdd/jialiang/offgrid-da/data/dataset_v2_plan_e/20261221b/era5/full/era5_240_2009_18h.nc",
+   "status": "stat_unchanged_since_verified",
+   "sha256": "486f71216b1162c91c193eb818080c2b5c8a3092b28b460d66630de665d2af30"
+  },
+  "/home/user/hdd/jialiang/offgrid-da/data/dataset_v2_plan_e/20261221b/era5/full/era5_240_2013_18h.nc": {
+   "path": "/home/user/hdd/jialiang/offgrid-da/data/dataset_v2_plan_e/20261221b/era5/full/era5_240_2013_18h.nc",
+   "status": "stat_unchanged_since_verified",
+   "sha256": "ee9be5e9e5c32ce1caece3594e4a87daa3635de1372b951eed19429279a731d2"
+  },
+  "/home/user/hdd/jialiang/offgrid-da/data/dataset_v2_plan_e/20261221b/era5/full/era5_240_2015_18h.nc": {
+   "path": "/home/user/hdd/jialiang/offgrid-da/data/dataset_v2_plan_e/20261221b/era5/full/era5_240_2015_18h.nc",
+   "status": "stat_unchanged_since_verified",
+   "sha256": "22c4b61d9d52b8225ccae088772c23f4e415d651875b0ee28a24cd1f0adc9170"
+  },
+  "/home/user/hdd/jialiang/offgrid-da/data/dataset_v2_plan_e/20261221b/era5/full/era5_240_2016_18h.nc": {
+   "path": "/home/user/hdd/jialiang/offgrid-da/data/dataset_v2_plan_e/20261221b/era5/full/era5_240_2016_18h.nc",
+   "status": "stat_unchanged_since_verified",
+   "sha256": "3e6394c9fd28930025b3e48f809554fea43f39eacd96ae09c4b4a4f4cf753d89"
+  },
+  "/home/user/hdd/jialiang/offgrid-da/data/dataset_v2_plan_e/20261221b/era5/full/era5_240_2008_18h.nc": {
+   "path": "/home/user/hdd/jialiang/offgrid-da/data/dataset_v2_plan_e/20261221b/era5/full/era5_240_2008_18h.nc",
+   "status": "stat_unchanged_since_verified",
+   "sha256": "1a52f42c9eba883b1efe71d4f8e40da9053f3414b2fba9ee60834fc67704cd49"
+  },
+  "/home/user/hdd/jialiang/offgrid-da/data/dataset_v2_plan_e/20261221b/era5/full/era5_240_2011_18h.nc": {
+   "path": "/home/user/hdd/jialiang/offgrid-da/data/dataset_v2_plan_e/20261221b/era5/full/era5_240_2011_18h.nc",
+   "status": "stat_unchanged_since_verified",
+   "sha256": "fb2a1193cb2ab3d755dd231b59484acb79ca497e5117a0d1c4b753ae9ce5f1b7"
+  }
+ },
+ "signature": {
+  "purpose": "research_nc_fit",
+  "role": "nc_train",
+  "n": 48,
+  "ids_sha256": "c8430f99c14f41409d26a6435c8d36c99465901ec936c76ccc15e5b8b5d4d4a2",
+  "calendar_signature": "45eba7152e0c7ddb01c1e98778ebf1f464f6f2e74cb930d8e0909c09022bff72",
+  "state_stats_sha256": "e3667d59f9ec2fc15d165f6a0ab5b9a2bd20fdf8dcda0893f58b4aa70e11f646",
+  "loss_weights_sha256": "9fd561e6a65b742570648989055822968cf99dbcde2a730c26aa4ec2bb7cb8b7",
+  "decade_files_sha256": {
+   "state_stats": "f5c5902a4397dd10327a01a9ad98ce5dc460d662d2aca99b1b7bcfcdecafad9f",
+   "loss_weights": "78468c70dad0c07cc0b17c4d21b5a3836a85b15f978ea89e25957bc883d55aaa"
+  },
+  "v1_manifest_sha256": null,
+  "normalization": "decade 2008–2017 mean/std for background AND target (plan §3)",
+  "channels": [
+   "10u",
+   "10v",
+   "2t",
+   "msl",
+   "z_50",
+   "z_100",
+   "z_150",
+   "z_200",
+   "z_250",
+   "z_300",
+   "z_400",
+   "z_500",
+   "z_600",
+   "z_700",
+   "z_850",
+   "z_925",
+   "z_1000",
+   "u_50",
+   "u_100",
+   "u_150",
+   "u_200",
+   "u_250",
+   "u_300",
+   "u_400",
+   "u_500",
+   "u_600",
+   "u_700",
+   "u_850",
+   "u_925",
+   "u_1000",
+   "v_50",
+   "v_100",
+   "v_150",
+   "v_200",
+   "v_250",
+   "v_300",
+   "v_400",
+   "v_500",
+   "v_600",
+   "v_700",
+   "v_850",
+   "v_925",
+   "v_1000",
+   "t_50",
+   "t_100",
+   "t_150",
+   "t_200",
+   "t_250",
+   "t_300",
+   "t_400",
+   "t_500",
+   "t_600",
+   "t_700",
+   "t_850",
+   "t_925",
+   "t_1000",
+   "q_50",
+   "q_100",
+   "q_150",
+   "q_200",
+   "q_250",
+   "q_300",
+   "q_400",
+   "q_500",
+   "q_600",
+   "q_700",
+   "q_850",
+   "q_925",
+   "q_1000",
+   "w_50",
+   "w_100",
+   "w_150",
+   "w_200",
+   "w_250",
+   "w_300",
+   "w_400",
+   "w_500",
+   "w_600",
+   "w_700",
+   "w_850",
+   "w_925",
+   "w_1000"
+  ]
+ }
+}

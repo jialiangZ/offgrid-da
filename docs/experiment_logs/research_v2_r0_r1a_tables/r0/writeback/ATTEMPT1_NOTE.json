@@ -1,0 +1,1 @@
+{"reason": "attempt 1 continuations used init date t-6h instead of t (outputs valid at t, not t+6h); xb(t) construction and identity unchanged; continuations re-run with init=t reusing the sha-verified native xb(t)", "moved_at": "2026-12-23T17:10:49Z"}

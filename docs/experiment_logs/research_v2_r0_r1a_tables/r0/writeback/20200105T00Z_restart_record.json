@@ -1,0 +1,32 @@
+{
+ "label": "restart",
+ "cycle": "20200105T00Z",
+ "state_sha256": "b1183fb2cb3ce1ef6bf7abf52683ae9f788ce1ff8dd560b89daafb80cd7064c1",
+ "state_date": "2020-01-05T00:00:00Z",
+ "init_utc": "2020-01-05T00:00:00Z",
+ "valid_utc": "2020-01-05T06:00:00Z",
+ "lead_time": "None",
+ "forward_seconds": 4.885,
+ "weight_matrices": {
+  "out_n320_to_0p25_linear": "fd804ec56b77d83eb864bb05a258718346b821359820deceb5b2a4e4fa131ffe"
+ },
+ "checkpoint_sha256": "6acedcd2baee0e4a9ac6e8a9193b594247305801a26932aca5a3dee49ac3da8c",
+ "output": {
+  "file": "Frestart_20200105T00Z.npz",
+  "sha256": "5304a57008be36721ca469cb9a55a7eec456a94749c929001d70dd22d2e4da30"
+ },
+ "env": {
+  "torch": "2.8.0+cu128",
+  "cuda": "12.8",
+  "anemoi_inference": "0.6.3",
+  "earthkit_regrid": "0.4.0",
+  "numpy": "2.5.4",
+  "python": "3.12.16",
+  "gpu": "NVIDIA RTX PRO 6000 Blackwell Workstation Edition",
+  "cuda_visible_devices": "GPU-7f325da3-4c4e-9abc-9b82-13bd9b7dac72",
+  "allow_tf32_matmul": false,
+  "allow_tf32_cudnn": true,
+  "bf16_autocast": true,
+  "pid": 3422919
+ }
+}

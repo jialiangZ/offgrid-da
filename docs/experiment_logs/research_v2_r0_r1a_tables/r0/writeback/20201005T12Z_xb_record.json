@@ -1,0 +1,165 @@
+{
+ "label": "xb",
+ "cycle": "20201005T12Z",
+ "stamps": [
+  "2020100500",
+  "2020100506"
+ ],
+ "frame_sha256": [
+  "2cc0677a73d1385ae3efe18dad49f994c081cc4918ff45122425e7d496b18015",
+  "c541a93fe77df676b0a75130ec1d61078e2ca1fbbb8a4fa8efd0981c4de04e9c"
+ ],
+ "constants_sha256": "0cf8266688ee7380374cbd8f7d8d7897a649f9569a5bb66d7faa760a5edf1eea",
+ "checkpoint_sha256": "6acedcd2baee0e4a9ac6e8a9193b594247305801a26932aca5a3dee49ac3da8c",
+ "weight_matrices": {
+  "in_0p25_to_n320_linear": "7b6bbe377fac69c04f9b40fc54a854843ab69f0b26fde9e90ab105391a5d5e2f",
+  "out_n320_to_0p25_linear": "fd804ec56b77d83eb864bb05a258718346b821359820deceb5b2a4e4fa131ffe"
+ },
+ "valid_utc": "2020-10-05T12:00:00Z",
+ "lead_time": "None",
+ "init_utc": "2020-10-05T06:00:00Z",
+ "xb_native_sha256": "7bc23723c2e9d1b04d862bd290cf2b06da0ca03f97ff8ae05c5cfe2eb83c80be",
+ "xb_native_shape": [
+  90,
+  542080
+ ],
+ "xb15_sha256": "17fb8d5a3c73847796454a40b44baeb76fc6ea1305d5a0e4f6aab56025f215f2",
+ "state_sha256": "43fbc2ac9ec8c3bb35ddc5841b58e3ab51f98e68eb51f8fb71835194fab5406d",
+ "state_date": "2020-10-05T12:00:00Z",
+ "forward_seconds": 4.809,
+ "model_load_s": 0.0,
+ "continuation_seconds": {
+  "F0": 0.766,
+  "Frep": 0.702,
+  "Fzero": 0.769,
+  "Fsurf": 0.718,
+  "Fupper": 0.705
+ },
+ "continuations_valid_utc": {
+  "F0": "2020-10-05T18:00:00Z",
+  "Frep": "2020-10-05T18:00:00Z",
+  "Fzero": "2020-10-05T18:00:00Z",
+  "Fsurf": "2020-10-05T18:00:00Z",
+  "Fupper": "2020-10-05T18:00:00Z"
+ },
+ "continuation_init_utc": "2020-10-05T12:00:00Z",
+ "invariants": {
+  "Fzero": {
+   "changed_fields": [],
+   "changed_frame_index": [],
+   "changed_by_field": {},
+   "all_untouched_bitwise_identical": true,
+   "conservation": {},
+   "all_bitwise_identical": true
+  },
+  "Fsurf": {
+   "changed_fields": [
+    "2t"
+   ],
+   "changed_frame_index": [
+    1
+   ],
+   "changed_by_field": {
+    "2t": [
+     1
+    ]
+   },
+   "all_untouched_bitwise_identical": true,
+   "conservation": {
+    "2t": {
+     "pre_constant_max_abs_err_vs_delta": 0.0,
+     "delta_value": 0.5,
+     "post_max_abs_err": 1.525878906255551e-05,
+     "post_max_err_over_2ulp": 0.500000000001819,
+     "n_points_changed": 542080,
+     "pre_ok": true,
+     "post_ok": true
+    }
+   },
+   "changed_only_target": true,
+   "constant_conservation": {
+    "pre_constant_max_abs_err_vs_delta": 0.0,
+    "delta_value": 0.5,
+    "post_max_abs_err": 1.525878906255551e-05,
+    "post_max_err_over_2ulp": 0.500000000001819,
+    "n_points_changed": 542080,
+    "pre_ok": true,
+    "post_ok": true
+   }
+  },
+  "Fupper": {
+   "changed_fields": [
+    "t_500"
+   ],
+   "changed_frame_index": [
+    1
+   ],
+   "changed_by_field": {
+    "t_500": [
+     1
+    ]
+   },
+   "all_untouched_bitwise_identical": true,
+   "conservation": {
+    "t_500": {
+     "pre_constant_max_abs_err_vs_delta": 0.0,
+     "delta_value": 0.5,
+     "post_max_abs_err": 1.5258789062611022e-05,
+     "post_max_err_over_2ulp": 0.500000000003638,
+     "n_points_changed": 542080,
+     "pre_ok": true,
+     "post_ok": true
+    }
+   },
+   "changed_only_target": true,
+   "constant_conservation": {
+    "pre_constant_max_abs_err_vs_delta": 0.0,
+    "delta_value": 0.5,
+    "post_max_abs_err": 1.5258789062611022e-05,
+    "post_max_err_over_2ulp": 0.500000000003638,
+    "n_points_changed": 542080,
+    "pre_ok": true,
+    "post_ok": true
+   }
+  }
+ },
+ "reused_xb": false,
+ "outputs": {
+  "F0": {
+   "file": "F0_20201005T12Z.npz",
+   "sha256": "23d169af6078167b6be18d0486db39dbc2ebe39148186feb5120d65ff6e5c426"
+  },
+  "Frep": {
+   "file": "Frep_20201005T12Z.npz",
+   "sha256": "dd19bdfa371ba59e11d73f43f707f93d2a65adfa99539bde651b576985e516d6"
+  },
+  "Fzero": {
+   "file": "Fzero_20201005T12Z.npz",
+   "sha256": "fd9c4b4eeb7e7d131e2f9bf5101ce0f2ff8f6d396d87566051343b569020dbe5"
+  },
+  "Fsurf": {
+   "file": "Fsurf_20201005T12Z.npz",
+   "sha256": "f229f4ff7a01c7aa51a312d6064c3955eb006366732a8dd68fe778e621c646b7"
+  },
+  "Fupper": {
+   "file": "Fupper_20201005T12Z.npz",
+   "sha256": "55a91b630713305d6cfc2a3926b0c90874e1ce47fc864a4e6d83696bb5130f3e"
+  }
+ },
+ "env": {
+  "torch": "2.8.0+cu128",
+  "cuda": "12.8",
+  "anemoi_inference": "0.6.3",
+  "anemoi_models": "0.5.0",
+  "earthkit_regrid": "0.4.0",
+  "numpy": "2.5.4",
+  "python": "3.12.16",
+  "gpu": "NVIDIA RTX PRO 6000 Blackwell Workstation Edition",
+  "cuda_visible_devices": "GPU-7f325da3-4c4e-9abc-9b82-13bd9b7dac72",
+  "allow_tf32_matmul": false,
+  "allow_tf32_cudnn": true,
+  "bf16_autocast": true,
+  "num_chunks": "32",
+  "pid": 3426755
+ }
+}

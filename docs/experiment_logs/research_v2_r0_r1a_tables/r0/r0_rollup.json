@@ -1,0 +1,79 @@
+{
+ "at": "2026-12-24T01:42:40",
+ "git_head": "35023b6b20142681230ccb9c35d2734634b8893c",
+ "preregistration_ok": true,
+ "access_scope_ok": true,
+ "access_scope_checks": {
+  "checks": 184,
+  "passed": 184,
+  "opener_calls_total": 0
+ },
+ "r01_tests_ok": true,
+ "reconciliation_96_ok": true,
+ "reconciliation": {
+  "n": 96,
+  "background_bitwise_equal": 96,
+  "target_bitwise_equal": 96,
+  "n_shards": 35,
+  "train_years_covered": [
+   2008,
+   2009,
+   2010,
+   2011,
+   2012,
+   2013,
+   2014,
+   2015,
+   2016,
+   2017
+  ]
+ },
+ "writeback_ok": true,
+ "writeback_verdicts": {
+  "20200105T00Z": "PASS",
+  "20200120T06Z": "PASS",
+  "20200405T12Z": "PASS",
+  "20200420T18Z": "PASS",
+  "20200705T00Z": "PASS",
+  "20200720T06Z": "PASS",
+  "20201005T12Z": "PASS",
+  "20201020T18Z": "PASS"
+ },
+ "preflight_ok": true,
+ "regression_ok": true,
+ "regression": {
+  "tests": 457,
+  "n_passed": 456,
+  "failed": 0,
+  "n_skipped": 1,
+  "deselected": 43,
+  "research_v2_tests": 19,
+  "d53b_tests": 17,
+  "plan_e_tests": 77
+ },
+ "seal_and_stats_unchanged": true,
+ "seal_and_stats": {
+  "SEALED": "bbdf609cb159cf72bcef4daf1594ce23f45b78629518fbfa917d97453e69b113",
+  "CURRENT": "8d06de980822c7dde9f16c0f0a18650b6c197bdee9c0493d109d19821a2b01ec",
+  "successor": "c6e501d673c3c39a0eba5a5b17629c9931641be81b8b855b977ee2dc22018872",
+  "state_stats": "f5c5902a4397dd10327a01a9ad98ce5dc460d662d2aca99b1b7bcfcdecafad9f",
+  "loss_weights": "78468c70dad0c07cc0b17c4d21b5a3836a85b15f978ea89e25957bc883d55aaa"
+ },
+ "gpu_hours_r0": 0.3383888888888889,
+ "gpu_hours_r0_within_budget": true,
+ "hdd_GiB": 1.884,
+ "2022_2023_numeric_reads": 0,
+ "skill_scores": 0,
+ "gates": {
+  "preregistration_ok": true,
+  "access_scope_ok": true,
+  "r01_tests_ok": true,
+  "reconciliation_96_ok": true,
+  "writeback_ok": true,
+  "preflight_ok": true,
+  "regression_ok": true,
+  "seal_and_stats_unchanged": true,
+  "gpu_hours_r0_within_budget": true
+ },
+ "R0_PASS": true
+}

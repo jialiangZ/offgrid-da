@@ -44,13 +44,14 @@ def preflight() -> dict:
         o = model(x, g.expand(1, -1, -1, -1))
     rec["zero_head_identity_exact"] = bool(torch.equal(o["analysis"], x)) and bool(torch.count_nonzero(o["increment"]) == 0)
     rec["shapes"] = {"xb": list(x.shape), "analysis": list(o["analysis"].shape), "increment": list(o["increment"].shape), "params": T.models.parameter_count(model), "params_expected": R.R1A["expected_parameters"]}
-    # dateline: a cyclic shift by a window multiple (8 patches = 16 cells) moves the increment identically (heads need non-zero weights to see it)
+    # dateline: a cyclic shift by a multiple of BOTH window scales (fine 8 patches, coarse 10 patches → 40 patches = 80 cells; the Phase 1A
+    # convention) rolls the increment identically; heads need non-zero weights to see it (zero head ⇒ increment ≡ 0)
     with torch.no_grad():
         model.heads_out.surface.weight.normal_(std=0.02); model.heads_out.upper.weight.normal_(std=0.02)
     with torch.inference_mode():
-        inc0 = model(x, g.expand(1, -1, -1, -1))["increment"]; inc_s = model(torch.roll(x, 16, dims=-1), torch.roll(g, 16, dims=-1).expand(1, -1, -1, -1))["increment"]
-    rec["dateline_shift16_equivariance_max_abs_diff"] = float((inc_s - torch.roll(inc0, 16, dims=-1)).abs().max())
-    rec["dateline_shift16_equivariant_rtol"] = bool(torch.allclose(inc_s, torch.roll(inc0, 16, dims=-1), rtol=1e-4, atol=1e-5))
+        inc0 = model(x, g.expand(1, -1, -1, -1))["increment"]; inc_s = model(torch.roll(x, 80, dims=-1), torch.roll(g, 80, dims=-1).expand(1, -1, -1, -1))["increment"]
+    rec["dateline_shift80_equivariance_max_abs_diff"] = float((inc_s - torch.roll(inc0, 80, dims=-1)).abs().max()); rec["increment_scale_max_abs"] = float(inc0.abs().max())
+    rec["dateline_shift80_equivariant"] = bool((inc_s - torch.roll(inc0, 80, dims=-1)).abs().max() < 1e-4)
     rec["pole_rows_finite_and_cropped"] = bool(torch.isfinite(inc0[:, :, 0]).all() and torch.isfinite(inc0[:, :, -1]).all()) and list(inc0.shape[-2:]) == [121, 240]
     # normalisation round trip on the real pair + physical plausibility
     rt = ST.round_trip(it["background"].numpy(), st["mean"], st["std"]); rt_t = ST.round_trip(it["target"].numpy(), st["mean"], st["std"])
@@ -75,15 +76,30 @@ def preflight() -> dict:
                          "head_grad_nonzero": bool(float(model.heads_out.surface.weight.grad.abs().sum()) > 0)}
     w_before = {k: v.detach().clone() for k, v in model.state_dict().items()}; optim.step(); ema.update(model)
     rec["train_step"]["weights_changed"] = not all(torch.equal(w_before[k], v) for k, v in model.state_dict().items())
-    rec["train_step"]["ema_between_init_and_live"] = all(bool(torch.all((ema.shadow[k] - v) * (ema.shadow[k] - w_before[k]) <= 0)) for k, v in model.state_dict().items())
+    lr0 = float(optim.param_groups[0]["lr"])                                                              # AdamW at step 0 (no scheduler here): non-head parameters have zero gradient and move only by the decoupled weight decay −lr·wd·p
+    rec["train_step"]["max_abs_change_non_head"] = float(max((v - w_before[k]).abs().max() for k, v in model.state_dict().items() if not k.startswith("heads_out")))
+    rec["train_step"]["non_head_change_is_weight_decay_only"] = all(bool(((v - w_before[k]).abs() <= 4 * lr0 * R.R1A["weight_decay"] * w_before[k].abs() + 1e-12).all()) for k, v in model.state_dict().items() if not k.startswith("heads_out"))
+    rec["train_step"]["ema_formula_float32"] = all(torch.allclose(ema.shadow[k], w_before[k] * R.R1A["ema_decay"] + v * (1 - R.R1A["ema_decay"]), rtol=1e-6, atol=0) for k, v in model.state_dict().items())
+    # second backward: now that the head is non-zero, the gradient reaches the static (surface embedding) path and every other parameter
+    optim.zero_grad(set_to_none=True); pred2 = model(x, g.expand(1, -1, -1, -1))["analysis"]; loss2 = T.balanced_loss(pred2, y, torch.as_tensor(st["weights"], device=device)); loss2.backward()
+    rec["train_step"]["second_step_static_embedding_grad_nonzero"] = bool(float(model.embed.surface.weight.grad.abs().sum()) > 0)
+    rec["train_step"]["second_step_all_params_have_grad"] = all(p.grad is not None and torch.isfinite(p.grad).all() for p in model.parameters())
     clone, _ = T.build_model(42); clone.to(device); clone.load_state_dict({k: v for k, v in ema.shadow.items()}, strict=True)
     rec["ema_reload_exact"] = all(torch.equal(clone.state_dict()[k], v) for k, v in ema.shadow.items())
     with torch.inference_mode():
         rec["ema_reload_same_output"] = bool(torch.equal(clone(x, g.expand(1, -1, -1, -1))["analysis"], model(x, g.expand(1, -1, -1, -1))["analysis"]) is False)   # EMA ≠ live after one step (expected)
     # DropPath on a real batch: masks sampled, train output differs across draws, eval identical
-    model1, dp1 = T.build_model(42, droppath_max=0.10); model1.to(device); model1.load_state_dict(model.state_dict()); model1.train(); dp1.attach()
-    dp1.sample(1, device); a = model1(x, g.expand(1, -1, -1, -1))["analysis"]; dp1.sample(1, device); b = model1(x, g.expand(1, -1, -1, -1))["analysis"]
-    rec["droppath"] = {"masks_sampled": sum(1 for v in dp1.masks.values() if v is not None), "train_outputs_differ_across_draws": not bool(torch.equal(a, b))}
+    model1, dp1 = T.build_model(42, droppath_max=0.10); model1.to(device)                              # build_model attaches the hooks once
+    with torch.no_grad():                                                                               # non-zero heads so that a dropped branch is visible (zero head ⇒ increment ≡ 0)
+        model1.heads_out.surface.weight.normal_(std=0.02); model1.heads_out.upper.weight.normal_(std=0.02)
+    model1.train(); dp1.sample(1, device)
+    for k_ in dp1.masks:
+        if dp1.masks[k_] is not None:
+            dp1.masks[k_] = torch.ones_like(dp1.masks[k_]) * (1.0 / (1.0 - dp1.rates[k_]))                # deterministic: every branch kept (inverted scaling only)
+    a = model1(x, g.expand(1, -1, -1, -1))["analysis"]
+    dp1.masks["dec.2.column.mlp"] = torch.zeros_like(dp1.masks["dec.2.column.mlp"])                   # then one residual branch dropped for the sample
+    b = model1(x, g.expand(1, -1, -1, -1))["analysis"]; dp1.sample(1, device)
+    rec["droppath"] = {"masks_sampled": sum(1 for v in dp1.masks.values() if v is not None), "n_branches": len(dp1.rates), "rates_min_max": [min(dp1.rates.values()), max(dp1.rates.values())], "train_output_changes_when_a_branch_is_dropped": not bool(torch.equal(a, b)), "dropped_change_max_abs": float((a - b).abs().max())}
     model1.eval(); e1 = model1(x, g.expand(1, -1, -1, -1))["analysis"]; dp1.enabled = False; e2 = model1(x, g.expand(1, -1, -1, -1))["analysis"]; rec["droppath"]["eval_identical"] = bool(torch.equal(e1, e2))
     # a validation item is refused in a training batch; the loader refuses 2021 under the fit purpose
     try:
@@ -91,10 +107,11 @@ def preflight() -> dict:
     except RB.EvalOnlyError:
         rec["validation_item_refused"] = True
     rec["signed_loader_ok"] = train.signature()["state_stats_sha256"] == st["state_stats_sha256"] and val.signature()["role"] == "validation"
-    rec["ok"] = bool(rec["zero_head_identity_exact"] and rec["dateline_shift16_equivariant_rtol"] and rec["pole_rows_finite_and_cropped"] and rt["max_err_in_normalized_ulp"] <= 1.0 and rt_t["max_err_in_normalized_ulp"] <= 1.0 and rec["error_summary_pooled_equals_sum_max_rel"] < 1e-9
+    rec["ok"] = bool(rec["zero_head_identity_exact"] and rec["dateline_shift80_equivariant"] and rec["pole_rows_finite_and_cropped"] and rt["max_err_in_normalized_ulp"] <= 1.0 and rt_t["max_err_in_normalized_ulp"] <= 1.0 and rec["error_summary_pooled_equals_sum_max_rel"] < 1e-9
                      and rec["score_identity_abs_diff"] < 1e-12 and rec["train_step"]["all_param_grads_finite"] and rec["train_step"]["n_params_without_grad"] == 0 and rec["train_step"]["grad_norm"] > 0
-                     and rec["train_step"]["static_embedding_grad_nonzero"] and rec["train_step"]["weights_changed"] and rec["ema_reload_exact"] and rec["droppath"]["masks_sampled"] > 0
-                     and rec["droppath"]["train_outputs_differ_across_draws"] and rec["droppath"]["eval_identical"] and rec["validation_item_refused"] and rec["signed_loader_ok"]
+                     and rec["train_step"]["non_head_change_is_weight_decay_only"] and rec["train_step"]["ema_formula_float32"] and rec["train_step"]["second_step_static_embedding_grad_nonzero"]
+                     and rec["train_step"]["second_step_all_params_have_grad"] and rec["train_step"]["weights_changed"] and rec["ema_reload_exact"] and rec["droppath"]["masks_sampled"] > 0
+                     and rec["droppath"]["train_output_changes_when_a_branch_is_dropped"] and rec["droppath"]["eval_identical"] and rec["validation_item_refused"] and rec["signed_loader_ok"]
                      and rec["shapes"]["params"] == rec["shapes"]["params_expected"])
     rec["wall_s"] = round(time.time() - t_all, 1); R.ledger_add("inference", phase="R0", stage="R0.3-preflight", gpu_seconds=rec["wall_s"], ok=rec["ok"])
     R.atomic_json(R.RUN_DIR / "r0/preflight.json", rec); print(json.dumps(rec, indent=1, default=str)); return rec

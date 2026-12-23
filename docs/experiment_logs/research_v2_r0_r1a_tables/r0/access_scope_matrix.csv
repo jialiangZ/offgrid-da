@@ -1,0 +1,185 @@
+purpose,kind,cycle,expected,actual,opener_calls,pass
+research_nc_fit,background,20220101T00Z,SealedYearError,SealedYearError,0,True
+research_nc_fit,background,20220715T12Z,SealedYearError,SealedYearError,0,True
+research_nc_fit,background,20221231T18Z,SealedYearError,SealedYearError,0,True
+research_nc_fit,background,20230101T00Z,SealedYearError,SealedYearError,0,True
+research_nc_fit,background,20230715T12Z,SealedYearError,SealedYearError,0,True
+research_nc_fit,background,20231231T18Z,SealedYearError,SealedYearError,0,True
+research_nc_fit,background,20240101T00Z,SealedYearError,SealedYearError,0,True
+research_nc_fit,background,20250715T12Z,SealedYearError,SealedYearError,0,True
+research_nc_fit,background,20260101T00Z,SealedYearError,SealedYearError,0,True
+research_nc_fit,era5,20220101T00Z,SealedYearError,SealedYearError,0,True
+research_nc_fit,era5,20220715T12Z,SealedYearError,SealedYearError,0,True
+research_nc_fit,era5,20221231T18Z,SealedYearError,SealedYearError,0,True
+research_nc_fit,era5,20230101T00Z,SealedYearError,SealedYearError,0,True
+research_nc_fit,era5,20230715T12Z,SealedYearError,SealedYearError,0,True
+research_nc_fit,era5,20231231T18Z,SealedYearError,SealedYearError,0,True
+research_nc_fit,era5,20240101T00Z,SealedYearError,SealedYearError,0,True
+research_nc_fit,era5,20250715T12Z,SealedYearError,SealedYearError,0,True
+research_nc_fit,era5,20260101T00Z,SealedYearError,SealedYearError,0,True
+research_nc_fit,metar_view,20080101T00Z,RoleError,RoleError,0,True
+research_nc_fit,aircraft_view,20080101T00Z,RoleError,RoleError,0,True
+research_nc_fit,drifter_view,20080101T00Z,RoleError,RoleError,0,True
+research_nc_fit,nnja_raw,20080101T00Z,RoleError,RoleError,0,True
+research_nc_fit,metar_partition,20080101T00Z,RoleError,RoleError,0,True
+research_nc_fit,observation,20080101T00Z,RoleError,RoleError,0,True
+research_nc_fit,innovation,20080101T00Z,RoleError,RoleError,0,True
+research_nc_val,background,20220101T00Z,SealedYearError,SealedYearError,0,True
+research_nc_val,background,20220715T12Z,SealedYearError,SealedYearError,0,True
+research_nc_val,background,20221231T18Z,SealedYearError,SealedYearError,0,True
+research_nc_val,background,20230101T00Z,SealedYearError,SealedYearError,0,True
+research_nc_val,background,20230715T12Z,SealedYearError,SealedYearError,0,True
+research_nc_val,background,20231231T18Z,SealedYearError,SealedYearError,0,True
+research_nc_val,background,20240101T00Z,SealedYearError,SealedYearError,0,True
+research_nc_val,background,20250715T12Z,SealedYearError,SealedYearError,0,True
+research_nc_val,background,20260101T00Z,SealedYearError,SealedYearError,0,True
+research_nc_val,era5,20220101T00Z,SealedYearError,SealedYearError,0,True
+research_nc_val,era5,20220715T12Z,SealedYearError,SealedYearError,0,True
+research_nc_val,era5,20221231T18Z,SealedYearError,SealedYearError,0,True
+research_nc_val,era5,20230101T00Z,SealedYearError,SealedYearError,0,True
+research_nc_val,era5,20230715T12Z,SealedYearError,SealedYearError,0,True
+research_nc_val,era5,20231231T18Z,SealedYearError,SealedYearError,0,True
+research_nc_val,era5,20240101T00Z,SealedYearError,SealedYearError,0,True
+research_nc_val,era5,20250715T12Z,SealedYearError,SealedYearError,0,True
+research_nc_val,era5,20260101T00Z,SealedYearError,SealedYearError,0,True
+research_nc_val,metar_view,20080101T00Z,RoleError,RoleError,0,True
+research_nc_val,aircraft_view,20080101T00Z,RoleError,RoleError,0,True
+research_nc_val,drifter_view,20080101T00Z,RoleError,RoleError,0,True
+research_nc_val,nnja_raw,20080101T00Z,RoleError,RoleError,0,True
+research_nc_val,metar_partition,20080101T00Z,RoleError,RoleError,0,True
+research_nc_val,observation,20080101T00Z,RoleError,RoleError,0,True
+research_nc_val,innovation,20080101T00Z,RoleError,RoleError,0,True
+research_r0_native,aifs_checkpoint,20220101T00Z,SealedYearError,SealedYearError,0,True
+research_r0_native,aifs_checkpoint,20220715T12Z,SealedYearError,SealedYearError,0,True
+research_r0_native,aifs_checkpoint,20221231T18Z,SealedYearError,SealedYearError,0,True
+research_r0_native,aifs_checkpoint,20230101T00Z,SealedYearError,SealedYearError,0,True
+research_r0_native,aifs_checkpoint,20230715T12Z,SealedYearError,SealedYearError,0,True
+research_r0_native,aifs_checkpoint,20231231T18Z,SealedYearError,SealedYearError,0,True
+research_r0_native,aifs_checkpoint,20240101T00Z,SealedYearError,SealedYearError,0,True
+research_r0_native,aifs_checkpoint,20250715T12Z,SealedYearError,SealedYearError,0,True
+research_r0_native,aifs_checkpoint,20260101T00Z,SealedYearError,SealedYearError,0,True
+research_r0_native,background,20220101T00Z,SealedYearError,SealedYearError,0,True
+research_r0_native,background,20220715T12Z,SealedYearError,SealedYearError,0,True
+research_r0_native,background,20221231T18Z,SealedYearError,SealedYearError,0,True
+research_r0_native,background,20230101T00Z,SealedYearError,SealedYearError,0,True
+research_r0_native,background,20230715T12Z,SealedYearError,SealedYearError,0,True
+research_r0_native,background,20231231T18Z,SealedYearError,SealedYearError,0,True
+research_r0_native,background,20240101T00Z,SealedYearError,SealedYearError,0,True
+research_r0_native,background,20250715T12Z,SealedYearError,SealedYearError,0,True
+research_r0_native,background,20260101T00Z,SealedYearError,SealedYearError,0,True
+research_r0_native,constants,20220101T00Z,SealedYearError,SealedYearError,0,True
+research_r0_native,constants,20220715T12Z,SealedYearError,SealedYearError,0,True
+research_r0_native,constants,20221231T18Z,SealedYearError,SealedYearError,0,True
+research_r0_native,constants,20230101T00Z,SealedYearError,SealedYearError,0,True
+research_r0_native,constants,20230715T12Z,SealedYearError,SealedYearError,0,True
+research_r0_native,constants,20231231T18Z,SealedYearError,SealedYearError,0,True
+research_r0_native,constants,20240101T00Z,SealedYearError,SealedYearError,0,True
+research_r0_native,constants,20250715T12Z,SealedYearError,SealedYearError,0,True
+research_r0_native,constants,20260101T00Z,SealedYearError,SealedYearError,0,True
+research_r0_native,frame,20220101T00Z,SealedYearError,SealedYearError,0,True
+research_r0_native,frame,20220715T12Z,SealedYearError,SealedYearError,0,True
+research_r0_native,frame,20221231T18Z,SealedYearError,SealedYearError,0,True
+research_r0_native,frame,20230101T00Z,SealedYearError,SealedYearError,0,True
+research_r0_native,frame,20230715T12Z,SealedYearError,SealedYearError,0,True
+research_r0_native,frame,20231231T18Z,SealedYearError,SealedYearError,0,True
+research_r0_native,frame,20240101T00Z,SealedYearError,SealedYearError,0,True
+research_r0_native,frame,20250715T12Z,SealedYearError,SealedYearError,0,True
+research_r0_native,frame,20260101T00Z,SealedYearError,SealedYearError,0,True
+research_r0_native,frame_dependency,20220101T00Z,SealedYearError,SealedYearError,0,True
+research_r0_native,frame_dependency,20220715T12Z,SealedYearError,SealedYearError,0,True
+research_r0_native,frame_dependency,20221231T18Z,SealedYearError,SealedYearError,0,True
+research_r0_native,frame_dependency,20230101T00Z,SealedYearError,SealedYearError,0,True
+research_r0_native,frame_dependency,20230715T12Z,SealedYearError,SealedYearError,0,True
+research_r0_native,frame_dependency,20231231T18Z,SealedYearError,SealedYearError,0,True
+research_r0_native,frame_dependency,20240101T00Z,SealedYearError,SealedYearError,0,True
+research_r0_native,frame_dependency,20250715T12Z,SealedYearError,SealedYearError,0,True
+research_r0_native,frame_dependency,20260101T00Z,SealedYearError,SealedYearError,0,True
+research_r0_native,metar_view,20080101T00Z,RoleError,RoleError,0,True
+research_r0_native,aircraft_view,20080101T00Z,RoleError,RoleError,0,True
+research_r0_native,drifter_view,20080101T00Z,RoleError,RoleError,0,True
+research_r0_native,nnja_raw,20080101T00Z,RoleError,RoleError,0,True
+research_r0_native,metar_partition,20080101T00Z,RoleError,RoleError,0,True
+research_r0_native,observation,20080101T00Z,RoleError,RoleError,0,True
+research_r0_native,innovation,20080101T00Z,RoleError,RoleError,0,True
+research_metadata,(no numeric kind),20220101T00Z,SealedYearError,SealedYearError,0,True
+research_metadata,(no numeric kind),20220715T12Z,SealedYearError,SealedYearError,0,True
+research_metadata,(no numeric kind),20221231T18Z,SealedYearError,SealedYearError,0,True
+research_metadata,(no numeric kind),20230101T00Z,SealedYearError,SealedYearError,0,True
+research_metadata,(no numeric kind),20230715T12Z,SealedYearError,SealedYearError,0,True
+research_metadata,(no numeric kind),20231231T18Z,SealedYearError,SealedYearError,0,True
+research_metadata,(no numeric kind),20240101T00Z,SealedYearError,SealedYearError,0,True
+research_metadata,(no numeric kind),20250715T12Z,SealedYearError,SealedYearError,0,True
+research_metadata,(no numeric kind),20260101T00Z,SealedYearError,SealedYearError,0,True
+research_metadata,metar_view,20080101T00Z,RoleError,RoleError,0,True
+research_metadata,aircraft_view,20080101T00Z,RoleError,RoleError,0,True
+research_metadata,drifter_view,20080101T00Z,RoleError,RoleError,0,True
+research_metadata,nnja_raw,20080101T00Z,RoleError,RoleError,0,True
+research_metadata,metar_partition,20080101T00Z,RoleError,RoleError,0,True
+research_metadata,observation,20080101T00Z,RoleError,RoleError,0,True
+research_metadata,innovation,20080101T00Z,RoleError,RoleError,0,True
+research_da,(no numeric kind),20220101T00Z,SealedYearError,SealedYearError,0,True
+research_da,(no numeric kind),20220715T12Z,SealedYearError,SealedYearError,0,True
+research_da,(no numeric kind),20221231T18Z,SealedYearError,SealedYearError,0,True
+research_da,(no numeric kind),20230101T00Z,SealedYearError,SealedYearError,0,True
+research_da,(no numeric kind),20230715T12Z,SealedYearError,SealedYearError,0,True
+research_da,(no numeric kind),20231231T18Z,SealedYearError,SealedYearError,0,True
+research_da,(no numeric kind),20240101T00Z,SealedYearError,SealedYearError,0,True
+research_da,(no numeric kind),20250715T12Z,SealedYearError,SealedYearError,0,True
+research_da,(no numeric kind),20260101T00Z,SealedYearError,SealedYearError,0,True
+research_da,metar_view,20080101T00Z,RoleError,RoleError,0,True
+research_da,aircraft_view,20080101T00Z,RoleError,RoleError,0,True
+research_da,drifter_view,20080101T00Z,RoleError,RoleError,0,True
+research_da,nnja_raw,20080101T00Z,RoleError,RoleError,0,True
+research_da,metar_partition,20080101T00Z,RoleError,RoleError,0,True
+research_da,observation,20080101T00Z,RoleError,RoleError,0,True
+research_da,innovation,20080101T00Z,RoleError,RoleError,0,True
+research_metadata,numeric path,2008-01 background,RoleError,RoleError,0,True
+research_nc_fit,background,20080101T00Z,ALLOWED,ALLOWED,0,True
+research_nc_val,background,20080101T00Z,RoleError,RoleError,0,True
+research_r0_native,background,20080101T00Z,RoleError,RoleError,0,True
+research_metadata,background,20080101T00Z,RoleError,RoleError,0,True
+research_da,background,20080101T00Z,RoleError,RoleError,0,True
+research_nc_fit,background,20210101T00Z,RoleError,RoleError,0,True
+research_nc_fit,background,20200105T00Z,RoleError,RoleError,0,True
+research_nc_val,background,20210101T00Z,ALLOWED,ALLOWED,0,True
+research_nc_val,background,20080101T00Z,RoleError,RoleError,0,True
+research_nc_val,background,20200105T00Z,RoleError,RoleError,0,True
+research_r0_native,frame_dependency,20200105T00Z,ALLOWED,ALLOWED,0,True
+research_r0_native,frame_dependency,20200120T06Z,ALLOWED,ALLOWED,0,True
+research_r0_native,frame_dependency,20200405T12Z,ALLOWED,ALLOWED,0,True
+research_r0_native,frame_dependency,20200420T18Z,ALLOWED,ALLOWED,0,True
+research_r0_native,frame_dependency,20200705T00Z,ALLOWED,ALLOWED,0,True
+research_r0_native,frame_dependency,20200720T06Z,ALLOWED,ALLOWED,0,True
+research_r0_native,frame_dependency,20201005T12Z,ALLOWED,ALLOWED,0,True
+research_r0_native,frame_dependency,20201020T18Z,ALLOWED,ALLOWED,0,True
+research_r0_native,frame,20200105T06Z,RoleError,RoleError,0,True
+research_r0_native,frame,20200105T12Z,RoleError,RoleError,0,True
+research_r0_native,frame,20200105T18Z,RoleError,RoleError,0,True
+research_r0_native,frame,20200705T06Z,RoleError,RoleError,0,True
+research_r0_native,frame,20200705T12Z,RoleError,RoleError,0,True
+research_r0_native,frame,20200705T18Z,RoleError,RoleError,0,True
+research_r0_native,frame,20190105T00Z,RoleError,RoleError,0,True
+research_r0_native,era5,20200105T00Z,RoleError,RoleError,0,True
+D5:nc_fit,background,20220101T00Z,RoleError,RoleError,0,True
+D5:nc_fit,background,20230101T00Z,RoleError,RoleError,0,True
+D5:nc_fit,background,20240101T00Z,PathError,PathError,0,True
+D5:loader_nc,background,20220101T00Z,RoleError,RoleError,0,True
+D5:loader_nc,background,20230101T00Z,RoleError,RoleError,0,True
+D5:loader_nc,background,20240101T00Z,PathError,PathError,0,True
+D5:nc_prep,background,20220101T00Z,RoleError,RoleError,0,True
+D5:nc_prep,background,20230101T00Z,RoleError,RoleError,0,True
+D5:nc_prep,background,20240101T00Z,PathError,PathError,0,True
+D5:replay_2019,background,20220101T00Z,RoleError,RoleError,0,True
+D5:replay_2019,background,20230101T00Z,RoleError,RoleError,0,True
+D5:replay_2019,background,20240101T00Z,PathError,PathError,0,True
+D5:calibration_2019,background,20220101T00Z,RoleError,RoleError,0,True
+D5:calibration_2019,background,20230101T00Z,RoleError,RoleError,0,True
+D5:calibration_2019,background,20240101T00Z,PathError,PathError,0,True
+D5:loader_test,era5,20220101T00Z,RoleError,RoleError,0,True
+D5:loader_test,era5,20230101T00Z,RoleError,RoleError,0,True
+D5:loader_test,era5,20240101T00Z,PathError,PathError,0,True
+D5:metadata,era5,20220101T00Z,RoleError,RoleError,0,True
+D5:metadata,era5,20230101T00Z,RoleError,RoleError,0,True
+D5:metadata,era5,20240101T00Z,PathError,PathError,0,True
+D5:prep2023,background,20230101T00Z,SealedError,SealedError,0,True
+D5:prep2023,background,20230715T12Z,SealedError,SealedError,0,True
