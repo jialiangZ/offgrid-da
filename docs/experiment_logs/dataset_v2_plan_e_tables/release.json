@@ -3,9 +3,9 @@
  "purpose": "E-v2 calibration (2019) + independent validation (2020) → D5 NC ten-year build + sealed 2023 preparation (no training, no scoring)",
  "plan_sha": "216bb6b41347ffd23be3b09b72e54f33405c5079",
  "e1_plan_sha": "b4eb73bb1add065691be60fda43879bde368f004",
- "git_head_at_issue": "a0ffc73c88191164f8f71233372f0028e4db3c0d",
- "run_code_sha256": "eb22f1649a3458211d399a45af672aeaa45c608552ee91de23be32b96664b284",
- "signature": "33ea8d92c0d1625f73cd88d46c569d8082c415d42e404af24213aaf5dfa7bd9a",
+ "git_head_at_issue": "3ad410cac0cd8d45668a2a75491c100a4e2d46ab",
+ "run_code_sha256": "493ce4143865c6e6bcdb5593e69bbdf19b15418b5dc39f48c152bc778e552d11",
+ "signature": "d7328640f793c7e9bb8f7dbf94e64d49f98f4b0e7beb9562ac8ab4942cd4dbfd",
  "inputs_manifest_sha256": "bc02e96c4f31e98df58f7174d2c359fe2eb4fbf3fcb31f783ab90d43d5f79ba2",
  "thresholds_sha256": "3cb5335943bd11c463756f64c8ac0d8523837fd461dd1f9d7395126455b031e8",
  "device_env": {
@@ -37,8 +37,8 @@
  "validation_sha256": "7d498571bd4e9ccd928d2410aaa9afac1e6fa3d10552f0d36dd975f57eff5d93",
  "recompute_sha256": "37008f1f9e552d088786a7fe9d1f534e310b01f51101eb73da0bc01a96145bf2",
  "fault_injection_sha256": "be1d8d806875f894763d01c845f95fca31cb8444d59c2b4ee1021e5a0d602bc5",
- "regression_sha256": "08c5a3feac1ec8c73a96aa759c59d9f0731a2b1268d7ff3dea4096675ce64837",
- "superseded_signature": "497c4c740e582c4864b4ef5338901590e177d67ba0e25f0fedcb087c890be84e",
+ "regression_sha256": "bcb67e529ffdc00d4ffe691336ec60b1a5037da2cf17b3efd68e940e25a6476b",
+ "superseded_signature": "33ea8d92c0d1625f73cd88d46c569d8082c415d42e404af24213aaf5dfa7bd9a",
  "reissue_reason": "binding corrected before first use",
  "reverified_published_months": [
   "2008-01",
@@ -268,6 +268,11 @@
    "state": "READY_FOR_D5",
    "at": "2026-12-23T06:09:27",
    "git_head": "a0ffc73c88191164f8f71233372f0028e4db3c0d"
+  },
+  {
+   "state": "READY_FOR_D5",
+   "at": "2026-12-23T17:51:14",
+   "git_head": "3ad410cac0cd8d45668a2a75491c100a4e2d46ab"
   }
  ]
 }

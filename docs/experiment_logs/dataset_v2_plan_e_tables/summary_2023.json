@@ -1,0 +1,50 @@
+{
+ "generated": "2026-12-23T18:09:21",
+ "git_head": "5bc36e4028c1ab8070b9a858566a8dbe3036453b",
+ "year": 2023,
+ "theoretical": 1460,
+ "complete": 1095,
+ "non_complete": 365,
+ "complete_without_acars": 1460,
+ "source_gap_aircar_cycles": 365,
+ "transfer_or_decode_failure_cycles": {
+  "aircar": 0,
+  "drifter": 0,
+  "note": "transfer / decode / verification failures are counted here and never masquerade as source gaps; the historical listing 1,095 complete / 10 partial / 355 fully missing is kept as the anchor"
+ },
+ "entry_open_marker_present": true,
+ "backgrounds": 1460,
+ "era5": 1460,
+ "metar_view": 1460,
+ "aircraft_view_ok": 1095,
+ "drifter_view_ok": 1460,
+ "aircraft_missing_reasons": {
+  "ok": 1095,
+  "archive_gap": 365
+ },
+ "drifter_missing_reasons": {
+  "ok": 1460
+ },
+ "metar_missing_reasons": {
+  "ok": 1460
+ },
+ "anchor_2023_aircar": {
+  "d4_objects_listed": 1100,
+  "d4_complete_cycles": 1095,
+  "d4_partial": 10,
+  "d4_fully_missing": 355,
+  "d4_non_complete": 365,
+  "d4_fully_missing_apr_jun": 349,
+  "now_complete_cycles": 1095,
+  "now_partial": 10,
+  "now_fully_missing": 355,
+  "view_ok": 1095,
+  "view_partial_archive": 10,
+  "view_archive_missing": 355,
+  "view_other": 0,
+  "matches_plan_anchor": true,
+  "rule": "archive gaps are source gaps (objects absent from the S3 listing); they are not business stoppages; download failures / undecoded / unverifiable sources are recorded separately and never masquerade as archive gaps"
+ },
+ "scoring_sealed": true,
+ "no_error_metrics_computed": true
+}

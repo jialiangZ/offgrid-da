@@ -91,3 +91,7 @@
 {"at": "2026-12-23T06:10:15", "stage": "d51", "status": "skipped_already_done", "git_head": "b9514ad842623401f0fb0268fd7e316e3c565f0c", "run_id": "20261221b"}
 {"at": "2026-12-23T06:10:15", "stage": "freeze", "status": "skipped_already_done", "git_head": "b9514ad842623401f0fb0268fd7e316e3c565f0c", "run_id": "20261221b"}
 {"at": "2026-12-23T06:10:15", "stage": "prep2023", "status": "started", "git_head": "b9514ad842623401f0fb0268fd7e316e3c565f0c", "run_id": "20261221b", "attempt": 1}
+{"at": "2026-12-23T17:20:48", "stage": "prep2023", "status": "done", "git_head": "3ad410cac0cd8d45668a2a75491c100a4e2d46ab", "run_id": "20261221b", "exit_code": 0, "attempt": 1}
+{"at": "2026-12-23T17:20:48", "stage": "seal2023", "status": "started", "git_head": "3ad410cac0cd8d45668a2a75491c100a4e2d46ab", "run_id": "20261221b", "attempt": 1}
+{"at": "2026-12-23T17:21:18", "stage": "seal2023", "status": "done", "git_head": "3ad410cac0cd8d45668a2a75491c100a4e2d46ab", "run_id": "20261221b", "exit_code": 0, "attempt": 1}
+{"at": "2026-12-23T17:21:18", "stage": null, "status": "complete", "git_head": "3ad410cac0cd8d45668a2a75491c100a4e2d46ab", "run_id": "20261221b"}

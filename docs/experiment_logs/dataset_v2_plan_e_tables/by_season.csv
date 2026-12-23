@@ -1,0 +1,5 @@
+season,theoretical,complete,complete_without_acars,background,era5,metar_view,aircraft_view_ok,drifter_view_ok,aircraft_archive_gap
+DJF,360,354,360,360,360,360,354,360,6
+JJA,368,250,368,368,368,368,250,368,118
+MAM,368,131,368,368,368,368,131,368,237
+SON,364,360,364,364,364,364,360,364,4

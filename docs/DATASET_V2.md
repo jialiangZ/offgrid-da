@@ -4,15 +4,16 @@
 
 本页回答"怎么用、现在到哪"。路径相对仓库根；`outputs/` 不入库，HDD 大文件以清单 sha 核对。
 
-## 1. 状态（2026-12-21）
+## 1. 状态（2026-12-23）
 
 | 阶段 | 状态 |
 |---|---|
 | D4.1（E-v1） | 完成；R2 校准 FAIL 记录保留（`20261221/`，只读），不追认 |
 | D4.2a 复算 | 完成：31/19,680、36、55 全部重现；复核账目 31 次 = 8 持续 + 25 新增 = 33（全量重扫）；替代规则 3/410（仅 5 日）与 0/410（合并）精确重算，旧 2/410 勘误 |
 | D4.2b E-v2 | **VALIDATED**：2019 年 96 比较锁定阈值（`T = 2 × linear quantile(0.999)`，零→严格零）；2020 年 32 新周期首检主判据零超限、1 项 abs_max 报警、无漂移；合成故障 17/17；离线回归 410 过 |
-| 放行 | **READY_FOR_D5**（签名 `6bf62b3c…`，绑定计划/代码/输入/阈值/设备/证据 sha）；`ratify-thresholds` 已撤回 |
-| D5.0–D5.3 | 由串行监督服务自动执行（见报告 §5 逐阶段状态）；运行根 `outputs/dataset_v2_plan_e/20261221b/` |
+| 放行 | **READY_FOR_D5**（最终签名 `d7328640…`，第 19 次签发，流水线代码 sha `493ce414…`；绑定计划/代码/输入/阈值/设备/证据 sha；每次重签 120 月逐件复核，数值证据文件 sha 自首签未变）；`ratify-thresholds` 已撤回 |
+| D5.0–D5.3 | **全部完成**：D5.0 PASS；D5.1 120 月 / 14,612 对；D5.2 **NC_READY**（12-22 22:05）；D5.3 2023 制备完成并**封存**（`prep2023/SEALED.json`，12-23 18:10）；见报告 §5；运行根 `outputs/dataset_v2_plan_e/20261221b/` |
+| 2023 材料（只读、评分封存） | 背景 1,460 对 `prep2023/months/<月>/backgrounds/`（年度清单 `backgrounds_manifest.json`）；ERA5 身份 `era5_identity.json`；METAR 视图 `prep2023/v1root/cycles/metar/2023/*.npz`（1,460）；NNJA 视图 `prep2023/v1root/cycles/{aircraft,drifter}/2023/*.npz`（aircraft 1,095 ok / 10 partial_archive / 355 archive_missing，drifter 1,460 ok）；周期状态表 `prep2023/tables/`（complete 1,095 / complete_without_acars 1,460 / non_complete 365）；封存后 `prep2023` 入口与所有通用入口拒绝 2023 |
 
 ## 2. 分区与访问
 
@@ -27,7 +28,7 @@
 - 运行根：HDD `/home/user/hdd/jialiang/offgrid-da/data/dataset_v2_plan_e/<run_id>/`（逻辑 `outputs/dataset_v2_plan_e/<run_id>/`，设备标记 + realpath 守卫）。目录：`frames/`（可再生暂存帧，按月轮换）、`months/<Y-M>/`（`raw/state_*.npz` → 硬链接 `backgrounds/background_*.npz` + 原子 `manifest.json` + `PUBLISHED`）、`era5/full/`（2008–2016；2017–2023 只读绑定 `arches/era5_240/full`）、`stats/`、`freeze/`、`prep2023/`、`ledger/`、`logs/`。
 - 背景：`background_<YYYYMMDDTHH>.npz`，surface [4,1,121,240]、level [6,13,121,240]、lat 90→−90、lon 0→358.5、pressure 50…1000，float32，物理单位；帧 t−12 h / t−6 h → AIFS-single-1.1 +6 h（sha `6acedcd2…`）。
 - 统计：`stats/state_stats.json`（82 通道均值/标准差，仅 nc_train，fit_years 签名）与 `stats/loss_weights.json`（da_09 同公式 `error_balanced.fit_weights`，物理/归一化 MSE、权重、尺度、基准 score）。旧 da_09 权重与 2018–2020 统计不参与。
-- 加载器：`from offgrid_da.dataset_v2.plan_e import loader; s = loader.load_nc_stats(); ds = loader.NCLoader(); item = ds["2008011500Z"]` → `background` / `target`（物理量）与 `*_normalized`；状态非 `NC_READY`、签名不符、或请求 2018+ 的 ID 均在打开前拒绝。
+- 加载器：`from offgrid_da.dataset_v2.plan_e import loader; s = loader.load_nc_stats(); ds = loader.NCLoader(); item = ds["20080115T00Z"]` → `background` / `target`（物理量）与 `*_normalized`；状态非 `NC_READY`、签名不符、或请求 2018+ 的 ID 均在打开前拒绝。
 
 ## 4. 命令
 
@@ -41,6 +42,8 @@ systemd-run --user --unit=plan_e_supervisor --property=Restart=on-failure --prop
     --property=WorkingDirectory=<仓库> --setenv=OFFGRID_DA_PLAN_E_RUN_ID=20261221b bash scripts/dataset_v2_plan_e_supervisor.sh   # 串行 D5.0→D5.3
 .venv/bin/python scripts/dataset_v2_plan_e.py status                                             # 放行状态、阶段、预算、账本
 .venv/bin/python scripts/dataset_v2_plan_e.py export-tables
+.venv/bin/python scripts/dataset_v2_plan_e.py prep2023 --i-accept-prep-only --gpu 3   # D5.3 制备（需 NC_READY + 临时 OPEN；封存后拒绝）
+.venv/bin/python scripts/dataset_v2_plan_e.py seal2023 && .venv/bin/python scripts/dataset_v2_plan_e.py status2023  # 关闭入口 / 查看产物
 # 暂停：touch outputs/dataset_v2_plan_e/20261221b/STOP（安全边界暂停，移除后恢复）；阻断：BLOCKED_* 需人工清除；旧 E-v1 看门狗与 ratify-thresholds 已废弃
 ```
 

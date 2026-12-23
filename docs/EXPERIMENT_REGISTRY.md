@@ -713,6 +713,6 @@
 - **D5.0**：2008-01 PASS（124/124、中断与损坏演练、回放 PASS、原子发布）；余下 119 月预测在预算内（传输 ≈3.1 TiB、GPU ≈16 h）。
 - **D5.1**（12-22 14:58）：120/120 月、14,612 对、每相位 3,653；120 次回放全 PASS（1 项 abs_max 报警）；0 失败；GPU 12.5 h；4 worker 27.4 MiB/s（链路上限）。
 - **D5.2**（12-22 22:05）：NC_READY——统计 fit 2008–2017、配权逐位对账、独立抽样一致、新进程重载与年份门禁通过；期间 oomd 杀 cgroup（页缓存计入）与三个工程缺陷各致一次失败，均已修复/缓解并记录。
-- **D5.3**：进行中。D6 未启动。
+- **D5.3**（12-23 18:10 封存）：2023 背景 1,460 对（每相位 365；2023-01-01T00 复用 2022 尾状态）、ERA5 身份（与 2022 分片网格在 1e-9° 内一致）、METAR 8,762 小时分区 → 1,460 周期视图（0 缺分区；5,546 站）、NNJA 2,562 对象下载校验（29.6 GB）→ 199.98 M 行解码（0 错）→ aircraft 1,095 ok / 10 partial_archive / 355 archive_missing、drifter 1,460 ok；周期状态表 complete 1,095 / complete_without_acars 1,460 / non_complete 365（ACARS S3 源缺档，与 D4 清单锚点精确一致；传输/解码故障 0）；封存后负测试 32/32 拒绝。期间修复 9 处接线缺陷（含首次封存状态表背景件路径错误 → 作废重生成），READY 共 19 次签发（最终 `d7328640…`）。合计传输 3.19 TiB、GPU 14.65 h、HDD 峰 0.28 TiB。D6 未启动。
 
 **产物**：`outputs/dataset_v2_plan_e/20261221b/`（HDD）；`docs/experiment_logs/2026-12-21_dataset_v2_cplus_方案E复核与构建报告.md`；`docs/DATASET_V2.md`（E-v2 状态与命令）；小表 `docs/experiment_logs/dataset_v2_plan_e_tables/`；代码与测试如上。
