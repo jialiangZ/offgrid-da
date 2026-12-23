@@ -79,7 +79,7 @@ class _Pairs:
         """Main process, once per run: full verification of every ERA5 shard the split touches (re-hashed only when the stat changed)."""
         out = {}
         for sid in self.ids:
-            v = pd.Timestamp(self.by_id[sid]["valid_utc"].replace("Z", "")); p = self.binding.era5_dir / f"era5_240_{v.year}_{v.hour}h.nc"
+            p, _, _, _ = self.binding.canonical(sid, "era5")                  # 2008–2016: <d5 run>/era5/full; 2017–2023: read-only shards
             if str(p) in out:
                 continue
             out[str(p)] = self.binding._era5_shas.ensure_verified(p, allow_compute=(self.binding.purpose == "research_nc_val"))

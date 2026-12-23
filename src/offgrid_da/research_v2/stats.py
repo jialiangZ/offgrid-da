@@ -42,7 +42,7 @@ def decade_stats() -> dict:
     if mean.shape != (82,) or std.shape != (82,) or w.shape != (82,) or not (np.isfinite(mean).all() and np.isfinite(std).all() and (std > 0).all() and np.isfinite(w).all() and (w > 0).all()):
         raise PermissionError("decade statistics malformed")
     recon = lw.get("reconciliation") or {}
-    groups = _group_contributions(w)
+    groups = _group_contributions(w, np.asarray(lw["normalized_background_mse"], dtype=np.float64))   # equal 0.1 training-background loss contribution per group
     if not (recon.get("groups_equal_0p1") and all(abs(g - 0.1) < 1e-8 for g in groups)):
         raise PermissionError(f"loss weights are not 10 equal groups × 0.1: {groups}")
     files = {"state_stats": R.sha256_file(C.RUN_DIR / "stats/state_stats.json"), "loss_weights": R.sha256_file(C.RUN_DIR / "stats/loss_weights.json")}
@@ -56,8 +56,12 @@ def decade_stats() -> dict:
             "group_contributions": groups, "denominator_cos_lat_sum": lw["denominator_cos_lat_sum"], "baseline_score_training_background": (lw.get("training_baseline") or {}).get("score")}
 
 
-def _group_contributions(w: np.ndarray) -> list[float]:
-    return [float(w[i]) for i in range(4)] + [float(w[4 + 13 * k:4 + 13 * (k + 1)].sum()) for k in range(6)]
+GROUPS = [(i, [i]) for i in range(4)] + [(4 + 13 * k, list(range(4 + 13 * k, 4 + 13 * (k + 1)))) for k in range(6)]   # 10 groups: 4 surface + 6 level variables
+
+
+def _group_contributions(w: np.ndarray, mse_n: np.ndarray) -> list[float]:
+    """Σ_c w_c · mse_n,c per group over the training-background normalised MSE (the ``fit_weights`` invariant: 0.1 per group)."""
+    return [float((w[ix] * mse_n[ix]).sum()) for _, ix in GROUPS]
 
 
 def normalize(x: np.ndarray, mean: np.ndarray, std: np.ndarray) -> np.ndarray:

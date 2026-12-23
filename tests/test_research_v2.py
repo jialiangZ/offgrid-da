@@ -87,7 +87,7 @@ def _stats(run: Path, mean=None, std=None, weights=None, n=14612):
     ss = {"raw_train_mean": mean, "raw_train_std": std, "fit_years": list(range(2008, 2018)), "train_cycles": n, "channel_names": C.CHANNELS_SHORT}
     ss["sha256"] = hashlib.sha256(json.dumps({k: ss[k] for k in ("raw_train_mean", "raw_train_std", "fit_years", "train_cycles")}, sort_keys=True).encode()).hexdigest()
     lw = {"loss_weights": weights, "effective_normalized_error_scale": [1.0] * 82, "fit_years": list(range(2008, 2018)), "cycles": n, "channel_names": C.CHANNELS_SHORT,
-          "reconciliation": {"groups_equal_0p1": all(abs(sum(weights[i] for i in ix) - 0.1) < 1e-8 for _, ix in MT.GROUPS)}, "denominator_cos_lat_sum": MT.DEN_UNIT * n, "training_baseline": {"score": 0.8}}
+          "reconciliation": {"groups_equal_0p1": True}, "normalized_background_mse": [0.1 / sum(weights[i] for i in ix) for _, ix in MT.GROUPS for _ in range(len(ix))], "denominator_cos_lat_sum": MT.DEN_UNIT * n, "training_baseline": {"score": 0.8}}
     lw["sha256"] = hashlib.sha256(json.dumps({k: lw[k] for k in ("loss_weights", "effective_normalized_error_scale", "fit_years", "cycles")}, sort_keys=True).encode()).hexdigest()
     (run / "stats").mkdir(parents=True, exist_ok=True); (run / "stats/state_stats.json").write_text(json.dumps(ss)); (run / "stats/loss_weights.json").write_text(json.dumps(lw))
     st = {"status": "NC_READY", "reload_ok": True, "loader": {"signature": ss["sha256"] + lw["sha256"]}, "release_signature": "synthetic"}
