@@ -51,13 +51,14 @@ def score_from_sse(sse: np.ndarray, den: float, weights: np.ndarray, std: np.nda
 
 def metrics_from_sse(sse: np.ndarray, den: float, weights: np.ndarray, std: np.ndarray) -> dict:
     sse = np.asarray(sse, np.float64); weights = np.asarray(weights, np.float64); std = np.asarray(std, np.float64)
-    mse_p = sse / float(den); mse_n = mse_p / std ** 2
+    mse_n = sse / float(den) / std ** 2                  # SSE is accumulated on decade-normalised fields → normalised MSE, then rescaled
     contrib = {GROUP_NAME[g]: float((mse_n[ix] * weights[ix]).sum()) for g, ix in GROUPS}
     total = float((mse_n * weights).sum())
     return {"score": math.sqrt(total), "group_weighted_mse": contrib, "group_fraction": {k: v / max(total, 1e-30) for k, v in contrib.items()},
             "group_rmse_normalized": {k: math.sqrt(v) for k, v in contrib.items()},
-            "physical_rmse_by_channel": {c: float(np.sqrt(mse_p[i])) for i, c in enumerate(C.CHANNELS_SHORT)},
-            "physical_bias_by_channel": None, "den": float(den), "unit": "dimensionless (decade-normalised, 10-group weighted RMSE); per-channel RMSE in the channel's physical unit"}
+            "physical_rmse_by_channel": {c: float(np.sqrt(mse_n[i]) * std[i]) for i, c in enumerate(C.CHANNELS_SHORT)},      # sqrt(mse_norm) × σ_c → the channel's physical unit
+            "normalized_rmse_by_channel": {c: float(np.sqrt(mse_n[i])) for i, c in enumerate(C.CHANNELS_SHORT)}, "den": float(den),
+            "unit": "score dimensionless (decade-normalised, 10-group weighted RMSE); per-channel RMSE in the channel's physical unit"}
 
 
 def group_table(mse_n: np.ndarray, weights: np.ndarray) -> dict:

@@ -234,6 +234,17 @@ def on_disk_bytes(root: Path) -> int:
     return total
 
 
+# ---------------------------------------------------------------------------------------------- research code signature (bound into every run / checkpoint)
+RESEARCH_CODE_FILES = sorted((ROOT / "src/offgrid_da/research_v2").glob("*.py")) + [ROOT / "scripts/research_v2_r1a_train.py", ROOT / "scripts/research_v2_r1a_smoke.py"]
+
+
+def research_code_sha256() -> dict:
+    import hashlib
+    files = {str(p.relative_to(ROOT)): hashlib.sha256(p.read_bytes()).hexdigest() for p in RESEARCH_CODE_FILES if p.exists()}
+    h = hashlib.sha256("".join(files[k] for k in sorted(files)).encode()).hexdigest()
+    return {"files": files, "sha256": h}
+
+
 # ---------------------------------------------------------------------------------------------- ledger (GPU·h, bytes, notes) — the D5 ledger is not touched
 def ledger_add(event: str, **kw) -> dict:
     e = {"at": timestamp(), "event": event, "git_head": git_head(), "pid": os.getpid(), **kw}

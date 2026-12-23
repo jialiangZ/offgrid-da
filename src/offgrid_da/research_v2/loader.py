@@ -19,6 +19,26 @@ from .binding import ResearchBinding, Era5ShardShas, V1Manifest, D42bRecords
 from ..dataset_v2.plan_e import common as C
 
 
+_IO_RATE: dict = {"bytes_per_s": None, "read": 0, "t0": None}     # per-process HDD read pacing (shared-HDD constraint, plan §1)
+
+
+def set_io_rate(mib_s: float | None) -> None:
+    """Cap this process's background + target reads at ``mib_s`` MiB/s (token-bucket style: sleep so that the running average stays ≤ cap)."""
+    _IO_RATE["bytes_per_s"] = None if not mib_s else float(mib_s) * 2 ** 20; _IO_RATE["read"] = 0; _IO_RATE["t0"] = None
+
+
+def _pace(n_bytes: int) -> None:
+    import time as _t
+    if not _IO_RATE["bytes_per_s"]:
+        return
+    if _IO_RATE["t0"] is None:
+        _IO_RATE["t0"] = _t.time()
+    _IO_RATE["read"] += n_bytes
+    need = _IO_RATE["read"] / _IO_RATE["bytes_per_s"]; have = _t.time() - _IO_RATE["t0"]
+    if need > have:
+        _t.sleep(need - have)
+
+
 class _Era5Handles:
     """Per-process cache of open ERA5 shard handles (the binding still post-checks the time coordinate on every open)."""
 
@@ -91,10 +111,12 @@ class _Pairs:
     def __getitem__(self, index: int) -> dict:
         sid = self.ids[index]; c = self.by_id[sid]; v = pd.Timestamp(c["valid_utc"].replace("Z", ""))
         self.binding.authorize(sid, "background")                          # role / year / sealed gate before any IO
+        b = self.binding.bind(sid, "background")
         with self.binding.open_numeric(sid, "background") as z:            # D5 terminal binding or V1 manifest path; content sha verified
             bg = _background_from_npz(z, sid)
         ds = self.binding.open_numeric(sid, "era5", opener=self._era5.opener)   # cached per-process handle; time coordinate post-checked each call
         tg = _target_from_ds(ds, v)
+        _pace(b.path.stat().st_size + 82 * 121 * 240 * 4)                  # background bytes + target payload (the shard read is ~one time step)
         bgn = ST.normalize(bg, self.mean, self.std); tgn = ST.normalize(tg, self.mean, self.std)
         if not (np.isfinite(bgn).all() and np.isfinite(tgn).all()):
             raise ValueError(f"non-finite normalised state at {sid}")

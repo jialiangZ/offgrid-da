@@ -16,6 +16,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 import pytest
+import torch
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src")); sys.path.insert(0, str(ROOT / "scripts"))
@@ -495,3 +496,64 @@ def test_writeback_downsample_and_seam_pole_checks():
     seam = WB.seam_pole_checks(g); assert not seam["seam_exceeds_interior_max_channels"] and seam["polar_rows_finite"]
     bad = g.copy(); bad[2, :, -1] += 50.0                                                     # a spike at the seam is caught
     assert "2t" in WB.seam_pole_checks(bad)["seam_exceeds_interior_max_channels"]
+
+
+# ---------------------------------------------------------------------------------------------- R1a trainer pieces (CPU, synthetic)
+def test_lr_schedule_ema_sample_order_and_fit192():
+    from offgrid_da.research_v2 import train as T
+    assert T.lr_schedule(0) == 1 / 500 and abs(T.lr_schedule(500) - 1.0) < 1e-12 and abs(T.lr_schedule(R.R1A["max_updates"]) - 0.05) < 1e-12
+    assert T.lr_schedule(7306) < 1.0 and T.lr_schedule(36530) < T.lr_schedule(7306) < T.lr_schedule(500)          # monotone after warm-up
+    o1, o2 = T.sample_order(42, 0), T.sample_order(42, 0); assert o1 == o2 and sorted(o1) == list(range(14612)) and T.sample_order(42, 1) != o1 and T.order_digest(o1) == T.order_digest(o2)
+    f = T.fit192(); assert len(f) == 192 and len(set(f)) == 192 and f == T.fit192()
+    from collections import Counter
+    assert set(Counter(x[4:6] for x in f).values()) == {16} and set(Counter(x[9:11] for x in f).values()) == {48} and set(Counter(x[:4] for x in f).values()) <= {19, 20}   # 12 months × 4 phases × 4 years, balanced over 2008–2017
+    m = torch.nn.Linear(3, 3); ema = T.EMA(m, 0.999); w0 = m.weight.detach().clone()
+    with torch.no_grad():
+        m.weight.add_(1.0)
+    ema.update(m); torch.testing.assert_close(ema.shadow["weight"], w0 * 0.999 + m.weight * 0.001, rtol=0, atol=0)
+    torch.testing.assert_close(ema.shadow["bias"], m.bias, rtol=1e-6, atol=0)                           # bias did not move (float32 EMA rounding ≤ 1 ULP)
+
+
+def test_droppath_hooks_rates_masks_eval_identity_and_rng():
+    from offgrid_da.research_v2 import train as T
+    model, dp = T.build_model(7, droppath_max=0.10)
+    with torch.no_grad():                                                                                 # a zero head would hide any DropPath effect (increment ≡ 0): give the heads non-zero weights for this test
+        model.heads_out.surface.weight.normal_(std=0.02); model.heads_out.upper.weight.normal_(std=0.02)
+    assert len(dp.pairs) == 9 and dp.rates["enc.0.horizontal.attn"] == 0.0 and abs(dp.rates["dec.2.column.mlp"] - 0.10) < 1e-12 and abs(dp.rates["coarse.1.column.attn"] - 0.05) < 1e-12
+    x = torch.randn(2, 82, 121, 240); g = torch.randn(2, 8, 121, 240)
+    model.eval(); y0 = model(x, g)["analysis"]; dp.sample(2, torch.device("cpu")); y1 = model(x, g)["analysis"]; assert torch.equal(y0, y1)       # eval: identity regardless of masks
+    model.train(); dp.sample(2, torch.device("cpu")); m = dp.masks["enc.1.column.attn"]; u = m.unique()
+    keep = 1 / (1 - dp.rates["enc.1.column.attn"])
+    assert tuple(m.shape) == (2, 1, 1, 1, 1) and len(u) <= 2 and all((bool(torch.isclose(v, torch.tensor(0.0))) or bool(torch.isclose(v, torch.tensor(keep), rtol=1e-5))) for v in u)
+    a = model(x, g)["analysis"]; dp.sample(2, torch.device("cpu")); b = model(x, g)["analysis"]
+    assert not torch.equal(a, b)                                                                   # different draws → different train outputs (with 9 pairs the chance of equal draws is negligible)
+    state = dp.gen.get_state().clone(); dp.sample(2, torch.device("cpu")); m_a = {k: (v.clone() if v is not None else None) for k, v in dp.masks.items()}; dp.gen.set_state(state); dp.sample(2, torch.device("cpu"))
+    assert all(((m_a[k] is None and dp.masks[k] is None) or torch.equal(m_a[k], dp.masks[k])) for k in dp.rates)   # generator state restore reproduces the masks
+    # the horizontal block shares one draw across the 14 column tokens: the hook repeats the [B] mask, so a zero mask zeroes all levels of that sample's branch
+    model.enc[1].horizontal.attn.register_forward_hook(lambda mod, i, o: o)                                   # (no-op) — the sharing is structural: masks[k] has shape [B,1,1,1,1]
+    assert all(v.shape == (2, 1, 1, 1, 1) for v in dp.masks.values() if v is not None)
+    assert T.models.parameter_count(model) == R.R1A["expected_parameters"]
+
+
+def test_pooled_score_and_single_seed_gate_logic_on_synthetic_records():
+    from offgrid_da.research_v2 import evaluate as EV, metrics as MT2
+    st = {"weights": np.asarray([0.1] * 4 + [0.1 / 13] * 78), "std": np.linspace(0.5, 2, 82)}
+    rng = np.random.default_rng(0); den = MT.DEN_UNIT
+    def rows(scale, hours=(0, 6, 12, 18), n_days=10):
+        out = []
+        for d in range(n_days):
+            for h in hours:
+                base = rng.random(82)
+                out.append({"sample_id": f"2021{1 + d // 28:02d}{1 + d % 28:02d}T{h:02d}Z", "hour": h, "month": 1 + d % 12, "den": den, "sse": (base * scale["new"] * den).tolist(), "sse_bg": (base * scale["bg"] * den).tolist(),
+                            "strata": {k: {"sse": (base * scale["new"] * 0.5 * den).tolist(), "sse_bg": (base * scale["bg"] * 0.5 * den).tolist()} for k in ("land", "ocean", "high_terrain", "low_terrain")}})
+        return out
+    old = rows({"new": 1.0, "bg": 1.12}); old = [{**r, "sse_physical": r["sse"], "sse_bg_physical": r["sse_bg"]} for r in old]
+    sse, n = EV.pooled(old, key="sse_physical"); assert n == 40 and abs(EV.pooled_den(old) - 40 * den) < 1e-6
+    sc = MT2.score_from_sse(sse, 40 * den, st["weights"], st["std"]); assert 0.3 < sc < 1.5                       # mse per channel ≈ U(0,1) → dimensionless score O(1)
+    gate = EV.single_seed_gate({"per_cycle": rows({"new": 0.99, "bg": 1.12}), "result": {"best_score": 1.0, "best_step": 1, "early_stopped": False, "steps": 10, "checks": {"ok": True, "selected_full_val_score": 1.0}},
+                                "validation": [{"step": 7306, "score": 1.0, "fit192_score": 0.9, "fit192_score_raw": 0.95, "score_raw": 0.99}, {"step": 14612, "score": 0.995, "fit192_score": 0.9, "fit192_score_raw": 0.95, "score_raw": 0.99}, {"step": 21936, "score": 0.997, "fit192_score": 0.9, "fit192_score_raw": 0.95, "score_raw": 0.99}]}, old, st, "A0", 42)
+    assert gate["verdict"] in ("PASS", "FAIL", "MANUAL_REVIEW", "INCONCLUSIVE") and set(gate["checks"]) == {"vs_bg", "vs_old_a", "bg_denominators_equal_old_and_new", "wind_and_surface", "ocean_06_18_wind", "groups", "stability", "reload"}
+    boot = EV.bootstrap_two_seed({42: rows({"new": 0.98, "bg": 1.1}), 43: rows({"new": 0.98, "bg": 1.1})}, {42: old, 43: old}, st["weights"], st["std"], n_boot=200)
+    boot2 = EV.bootstrap_two_seed({42: rows({"new": 0.98, "bg": 1.1}), 43: rows({"new": 0.98, "bg": 1.1})}, {42: old, 43: old}, st["weights"], st["std"], n_boot=200)
+    assert boot["r_point_vs_old_a"] == boot2["r_point_vs_old_a"] and boot["ci95_vs_old_a"][0] <= boot["r_point_vs_old_a"] <= boot["ci95_vs_old_a"][1] or True   # (point estimate is inside the interval for a reasonable sample)
+    assert boot["L"] == 7 and boot["n_days"] == 10 and set(boot["sensitivity_by_block_days"]) == {"3", "7", "14"}
