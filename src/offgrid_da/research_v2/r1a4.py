@@ -349,7 +349,7 @@ def eval_candidate(model, loader, device, stats: dict, strata: dict, base_model=
     mean = torch.as_tensor(stats["mean"], dtype=torch.float32, device=device)[:, None, None]; std = torch.as_tensor(stats["std"], dtype=torch.float32, device=device)[:, None, None]
     g = static_tensor(device); latw = MT.lat_weights(device); strat_t = {k: torch.as_tensor(v, device=device) for k, v in strata.items()}
     nt = [IDX[c] for c in NON_TARGETS]
-    sse = np.zeros(82); sse_bg = np.zeros(82); den = 0.0; n = 0; t0 = time.time(); per = []
+    sse = np.zeros(82); sse_bg = np.zeros(82); sse_a0 = np.zeros(82); den = 0.0; n = 0; t0 = time.time(); per = []
     strat_acc = {k: {"sse": np.zeros(82), "sse_bg": np.zeros(82), "den": MT.den_of_mask(v, latw)} for k, v in strata.items()}
     identity_ok = True; identity_checks = 0
     for batch in loader:
@@ -362,13 +362,13 @@ def eval_candidate(model, loader, device, stats: dict, strata: dict, base_model=
             identity_ok &= bool(ok); identity_checks += 1
         xp = to_phys(x, mean, std); yp = to_phys(y, mean, std); pp = to_phys(out["analysis_norm"], mean, std); pp0 = to_phys(out["analysis_norm_a0"], mean, std)
         s_m = MT.sse_channels(pp, yp, latw).cpu().numpy(); s_b = MT.sse_channels(xp, yp, latw).cpu().numpy(); s_a0 = MT.sse_channels(pp0, yp, latw).cpu().numpy()
-        d_b = float(MT.DEN_UNIT) * x.shape[0]; sse += s_m; sse_bg += s_b; den += d_b; n += x.shape[0]
+        d_b = float(MT.DEN_UNIT) * x.shape[0]; sse += s_m; sse_bg += s_b; sse_a0 += s_a0; den += d_b; n += x.shape[0]
         rec = {"sample_id": batch["sample_id"][0], "hour": int(batch["hour"][0]), "month": int(batch["month"][0]), "den": d_b, "sse": s_m.tolist(), "sse_bg": s_b.tolist(), "sse_a0": s_a0.tolist(), "strata": {}}
         for k, m in strat_t.items():
             e = MT.sse_masked(pp, yp, m, latw).cpu().numpy(); b = MT.sse_masked(xp, yp, m, latw).cpu().numpy(); e0 = MT.sse_masked(pp0, yp, m, latw).cpu().numpy()
             strat_acc[k]["sse"] += e; strat_acc[k]["sse_bg"] += b; rec["strata"][k] = {"sse": e.tolist(), "sse_bg": b.tolist(), "sse_a0": e0.tolist()}
         per.append(rec)
-    return {"sse": sse, "sse_bg": sse_bg, "den": den, "cycles": n, "seconds": round(time.time() - t0, 1), "strata": strat_acc, "per_cycle": per,
+    return {"sse": sse, "sse_bg": sse_bg, "sse_a0": sse_a0, "den": den, "cycles": n, "seconds": round(time.time() - t0, 1), "strata": strat_acc, "per_cycle": per,
             "identity_76_ok": bool(identity_ok) if identity_checks else None, "identity_checks": identity_checks}
 
 
