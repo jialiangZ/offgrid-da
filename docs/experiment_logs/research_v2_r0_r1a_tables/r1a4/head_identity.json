@@ -1,0 +1,25 @@
+{
+ "seed": 42,
+ "samples": [
+  "20080107T12Z",
+  "20080126T00Z",
+  "20080217T18Z",
+  "20080221T06Z",
+  "20080301T12Z",
+  "20080405T00Z",
+  "20080420T18Z",
+  "20080502T06Z"
+ ],
+ "base_sha": "8bfdb03ac601b859bd949fca350db28e2680343c05863856e5894f9e20d8dbb3",
+ "zero_delta_full82_bitwise": true,
+ "zero_delta_physical_bitwise": true,
+ "single_layer_routing_only_channel_changed": true,
+ "grads_only_on_head": true,
+ "base_bitwise_unchanged_after_step": true,
+ "non_target_76_bitwise_invariant_after_step": true,
+ "finite": true,
+ "reload_bitwise": true,
+ "resume_exact_3plus2_eq_5": true,
+ "smoke_weights_discarded": true,
+ "ok": true
+}

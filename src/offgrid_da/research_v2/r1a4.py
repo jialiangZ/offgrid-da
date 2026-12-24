@@ -304,7 +304,8 @@ class A0Head(nn.Module):
         self.heads = nn.ModuleList([nn.Linear(HEAD["d"], HEAD["patch"] ** 2) for _ in range(HEAD["n_heads"])])
         for h in self.heads:
             nn.init.zeros_(h.weight); nn.init.zeros_(h.bias)
-        self.token = [ _token_index(c) for c in TARGETS]; self.chan = [IDX[c] for c in TARGETS]
+        self.heads.to(device)                                                                      # same device as the frozen base (CPU in the unit tests, cuda:0 in runs)
+        self.token = [_token_index(c) for c in TARGETS]; self.chan = [IDX[c] for c in TARGETS]
         for p in self.base.parameters():
             p.requires_grad_(False)
 
@@ -355,7 +356,7 @@ def eval_candidate(model, loader, device, stats: dict, strata: dict, base_model=
         x = batch["background_normalized"].to(device, non_blocking=True); y = batch["target_normalized"].to(device, non_blocking=True)
         out = model(x, g.expand(x.shape[0], -1, -1, -1))
         if base_model is not None and identity_check:
-            ref = a0_forward(base_model, x, g)[["inc_norm", "analysis_norm"]]
+            o_ = a0_forward(base_model, x, g); ref = {"inc_norm": o_["inc_norm"], "analysis_norm": o_["analysis_norm"]}
             ok = torch.equal(out["inc_norm_a0"][:, nt], ref["inc_norm"][:, nt]) and torch.equal(out["analysis_norm_a0"][:, nt], ref["analysis_norm"][:, nt]) \
                 and torch.equal(out["inc_norm"][:, nt], ref["inc_norm"][:, nt]) and torch.equal(out["analysis_norm"][:, nt], ref["analysis_norm"][:, nt])
             identity_ok &= bool(ok); identity_checks += 1

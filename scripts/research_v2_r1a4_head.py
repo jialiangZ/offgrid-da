@@ -124,8 +124,9 @@ def smoke(seed: int, device, workers: int, pace: float | None, out: Path) -> dic
             x = xs[i]["background_normalized"][None].to(device); y = xs[i]["target_normalized"][None].to(device); o_.zero_grad(set_to_none=True)
             l = X.head_loss(h(x, g)["analysis_norm"], y, stats["weights"]); l.backward(); torch.nn.utils.clip_grad_norm_(h.head_parameters(), 1.0); o_.step(); e_.update(h)
     h1, o1, e1 = fresh(); steps(h1, o1, e1, items, 3)
-    ckpt = {"heads": h1.heads.state_dict(), "opt": o1.state_dict(), "ema": e1.shadow, "rng": torch.get_rng_state().clone(), "step": 3}
-    steps(h1, o1, e1, items, 2)
+    import copy
+    ckpt = {"heads": {k: v.clone() for k, v in h1.heads.state_dict().items()}, "opt": copy.deepcopy(o1.state_dict()), "ema": {k: v.clone() for k, v in e1.shadow.items()}, "rng": torch.get_rng_state().clone(), "step": 3}   # deep copy: the continuous run mutates its optimizer state in place
+    steps(h1, o1, e1, items[3:], 2)                                                            # continuous: steps 4–5 use samples 4–5
     h2, o2, e2 = fresh(); h2.heads.load_state_dict(ckpt["heads"]); o2.load_state_dict(ckpt["opt"]); e2.shadow = {k: v.clone() for k, v in ckpt["ema"].items()}; torch.set_rng_state(ckpt["rng"]); steps(h2, o2, e2, items[3:], 2)
     rec["resume_exact_3plus2_eq_5"] = all(torch.equal(h1.heads.state_dict()[k], h2.heads.state_dict()[k]) for k in h1.heads.state_dict()) and all(torch.equal(e1.shadow[k], e2.shadow[k]) for k in e1.shadow) \
         and all(torch.equal(o1.state_dict()["state"][i]["exp_avg"], o2.state_dict()["state"][i]["exp_avg"]) for i in o1.state_dict()["state"])
