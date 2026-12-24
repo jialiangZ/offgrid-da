@@ -34,6 +34,23 @@ from offgrid_da.research_v2 import evaluate as EV  # noqa: E402
 from offgrid_da.dataset_v2.plan_e import common as C  # noqa: E402
 
 
+def reaudit_rows(alphas: dict, audit: dict, strat_acc: dict, sse_c, sse_a0, w, sd) -> list[dict]:
+    """Audit (normalised units everywhere): SSE_after(α) = C − 2αB + α²A, SSE_after(1) = C − 2B + A → predicted change = (α²−1)A − 2(α−1)B;
+    the actual change is taken from the REAL float32 outputs (physical SSE ÷ σ_c²; the z group weighted by the frozen w_c like its A/B/C)."""
+    i2 = X.IDX["2t"]; iz = [X.IDX[c] for c in X.TARGET_Z]; rows = []
+    for g_, al in alphas.items():
+        A_, B_, C_ = audit[g_]["A"], audit[g_]["B"], audit[g_]["C"]; pred = (al ** 2 - 1) * A_ - 2 * (al - 1) * B_
+        if g_ == "2t_land":
+            act = float((strat_acc["land"]["sse"][i2] - strat_acc["land"]["sse_a0"][i2]) / sd[i2] ** 2)
+        elif g_ == "2t_ocean":
+            act = float((strat_acc["ocean"]["sse"][i2] - strat_acc["ocean"]["sse_a0"][i2]) / sd[i2] ** 2)
+        else:
+            act = float(sum(w[c] * (sse_c[c] - sse_a0[c]) / sd[c] ** 2 for c in iz))
+        rows.append({"group": g_, "alpha": al, "A": A_, "B": B_, "C": C_, "sse_after_pred": C_ - 2 * al * B_ + al ** 2 * A_, "sse_after_alpha1_pred": C_ - 2 * B_ + A_,
+                     "pred_change_normalised": pred, "actual_change_from_real_output_normalised": act, "abs_diff": abs(pred - act), "rel_diff_vs_abs_change": (abs(pred - act) / abs(act)) if act != 0 else None})
+    return rows
+
+
 def loader_of(ds, workers: int):
     return DataLoader(ds, batch_size=1, shuffle=False, num_workers=workers, collate_fn=RL.collate, pin_memory=True, worker_init_fn=RL.worker_init_fn,
                       **({"multiprocessing_context": "spawn", "persistent_workers": True, "prefetch_factor": 4} if workers else {}))
@@ -46,7 +63,15 @@ def shutdown(loader):
 
 def main() -> int:
     ap = argparse.ArgumentParser(); ap.add_argument("--seed", type=int, required=True, choices=(42, 43)); ap.add_argument("--workers", type=int, default=4); ap.add_argument("--pace", type=float, default=50.0)
+    ap.add_argument("--reaudit", action="store_true", help="recompute the audit of C−2αB+α²A from the saved decision (A/B/C) and the saved per-cycle npz; no forward")
     a = ap.parse_args(); R.ensure_run_root(); out = X.out_dir(); s = a.seed; t_all = time.time()
+    if a.reaudit:
+        dec = json.loads((out / f"d2_decision_s{s}.json").read_text()); stats = ST.decade_stats(); w, sd = stats["weights"], stats["std"]; strata = ST.StaticFields().strata()
+        z = np.load(out / f"d2_cycle_sse_s{s}.npz"); per = EV.read_jsonl(out / f"d2_cycle_sse_s{s}.jsonl"); i2 = X.IDX["2t"]; iz = [X.IDX[c] for c in X.TARGET_Z]
+        sse_c, sse_a0 = z["sse_candidate"].sum(0), z["sse_a0"].sum(0); strat_acc = {k: {"sse": np.asarray([p["strata"][k]["sse"] for p in per]).sum(0), "sse_a0": np.asarray([p["strata"][k]["sse_a0"] for p in per]).sum(0)} for k in strata}
+        rec = {"alphas": dec["alphas"]}; audit = {r_["group"]: r_ for r_ in dec["audit"]}; rows = reaudit_rows(rec["alphas"], audit, strat_acc, sse_c, sse_a0, w, sd)
+        pd.DataFrame(rows).to_csv(out / f"d2_audit_s{s}.csv", index=False); dec["audit"] = rows; dec["audit_note"] = "normalised units; predicted change (α²−1)A − 2(α−1)B vs the real float32 outputs (physical SSE ÷ σ²; z group × w_c)"
+        R.atomic_json(out / f"d2_decision_s{s}.json", dec); print(json.dumps(rows, indent=1)); return 0
     if R.blocked():
         raise SystemExit(f"BLOCKED: {R.blocked()}")
     R.check_gpu_budget("D2", planned_gpu_seconds=2400)
@@ -122,16 +147,7 @@ def main() -> int:
     val_s = time.time() - t1
     R.ledger_add("inference", phase="D2", stage="D2-2021-check", seed=s, gpu_seconds=val_s, device=dev["uuid"], n_cycles=n, pace_MiB_s=a.pace)
     # audit: predicted vs actual SSE change per group (2021), from the real outputs
-    audit_rows = []
-    for g_, v_ in audit.items():
-        al = rec["alphas"][g_]; pred = v_["C"] - 2 * al * v_["B"] + al ** 2 * v_["A"]
-        if g_ == "2t_land":                                                                   # single channel: the constant w/σ² cancels
-            act = float(strat_acc["land"]["sse"][i2] - strat_acc["land"]["sse_a0"][i2])
-        elif g_ == "2t_ocean":
-            act = float(strat_acc["ocean"]["sse"][i2] - strat_acc["ocean"]["sse_a0"][i2])
-        else:                                                                                 # the z group's A/B/C carry the frozen w_c → compare in the same weighted units
-            act = float(sum(w[c] * (sse_c[c] - sse_a0[c]) for c in iz))
-        audit_rows.append({"group": g_, "alpha": al, "A": v_["A"], "B": v_["B"], "C": v_["C"], "pred_dSSE_C_minus_2aB_plus_a2A": pred, "actual_dSSE_from_real_output": act, "abs_diff": abs(pred - act), "rel_diff_vs_C": abs(pred - act) / v_["C"]})
+    audit_rows = reaudit_rows(rec["alphas"], audit, strat_acc, sse_c, sse_a0, w, sd)
     pd.DataFrame(audit_rows).to_csv(out / f"d2_audit_s{s}.csv", index=False)
     np.savez_compressed(out / f"d2_cycle_sse_s{s}.npz", sample_id=np.array([p_["sample_id"] for p_ in per]), hour=np.array([p_["hour"] for p_ in per]), month=np.array([p_["month"] for p_ in per]), den=np.array([p_["den"] for p_ in per]),
                          sse_candidate=np.array([p_["sse"] for p_ in per]), sse_a0=np.array([p_["sse_a0"] for p_ in per]), sse_bg=np.array([p_["sse_bg"] for p_ in per]))
