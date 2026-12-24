@@ -1,0 +1,114 @@
+{
+ "/home/user/ssd/jialiang/Projects/offgrid-da/experiments/archesweather-reproduction/data/era5_240/full/era5_240_2018_0h.nc": {
+  "sha256": "528179f248dc28cb88e4897b7063d03d1d27b0f0782e55bae331ca4339665e36",
+  "bytes": 3476696559,
+  "mtime_ns": 1796941393724794497,
+  "how": "computed once for the permitted non-sealed shard (plan §3)",
+  "at": "2026-12-25T02:32:34"
+ },
+ "/home/user/ssd/jialiang/Projects/offgrid-da/experiments/archesweather-reproduction/data/era5_240/full/era5_240_2018_12h.nc": {
+  "sha256": "169730d9501f79d605b1a7907dcbe6fa6bc53c37cfc64b16ae4eca0f96a56b9d",
+  "bytes": 3476696559,
+  "mtime_ns": 1796942347579314090,
+  "how": "computed once for the permitted non-sealed shard (plan §3)",
+  "at": "2026-12-25T02:34:32"
+ },
+ "/home/user/ssd/jialiang/Projects/offgrid-da/experiments/archesweather-reproduction/data/era5_240/full/era5_240_2018_6h.nc": {
+  "sha256": "42348ef5aada94a430b2fa28635745c96e67bd41e7bffd3ab51a2504eb218e2e",
+  "bytes": 3476696559,
+  "mtime_ns": 1796941399175894069,
+  "how": "computed once for the permitted non-sealed shard (plan §3)",
+  "at": "2026-12-25T02:35:46"
+ },
+ "/home/user/ssd/jialiang/Projects/offgrid-da/experiments/archesweather-reproduction/data/era5_240/full/era5_240_2021_6h.nc": {
+  "sha256": "ce6ae572eee59121f823936abda7ac298ba4dd67de3c9d34f0eb681ed9c4b419",
+  "bytes": 3476696559,
+  "mtime_ns": 1796947149244299550,
+  "how": "computed once for the permitted non-sealed shard (plan §3)",
+  "at": "2026-12-25T02:37:01"
+ },
+ "/home/user/ssd/jialiang/Projects/offgrid-da/experiments/archesweather-reproduction/data/era5_240/full/era5_240_2021_0h.nc": {
+  "sha256": "f2e4cbc0b6421721ede3f7e2e67f1412f855aab093d1ecd850e4d94db47c35a5",
+  "bytes": 3476696559,
+  "mtime_ns": 1796947146057257143,
+  "how": "computed once for the permitted non-sealed shard (plan §3)",
+  "at": "2026-12-25T02:38:16"
+ },
+ "/home/user/ssd/jialiang/Projects/offgrid-da/experiments/archesweather-reproduction/data/era5_240/full/era5_240_2021_12h.nc": {
+  "sha256": "a1cca074da9a428cae251baa9b84b993c8d335ef14c89a8c59d176eaca5cd9d2",
+  "bytes": 3476696559,
+  "mtime_ns": 1796948106780406316,
+  "how": "computed once for the permitted non-sealed shard (plan §3)",
+  "at": "2026-12-25T02:39:56"
+ },
+ "/home/user/ssd/jialiang/Projects/offgrid-da/experiments/archesweather-reproduction/data/era5_240/full/era5_240_2021_18h.nc": {
+  "sha256": "19d38bbc94d41d5d1f884d14be654ff5894914aae8f0b199ee4a53e20617de59",
+  "bytes": 3476696559,
+  "mtime_ns": 1796948107925421424,
+  "how": "computed once for the permitted non-sealed shard (plan §3)",
+  "at": "2026-12-25T02:41:10"
+ },
+ "/home/user/ssd/jialiang/Projects/offgrid-da/experiments/archesweather-reproduction/data/era5_240/full/era5_240_2018_18h.nc": {
+  "sha256": "e368d57fcc9e893899fc971471b2b6dfc9f04be561b6590d4db54d2cadd6df53",
+  "bytes": 3476696559,
+  "mtime_ns": 1796942349619353505,
+  "how": "computed once for the permitted non-sealed shard (plan §3)",
+  "at": "2026-12-25T02:42:52"
+ },
+ "/home/user/ssd/jialiang/Projects/offgrid-da/experiments/archesweather-reproduction/data/era5_240/full/era5_240_2019_0h.nc": {
+  "sha256": "23b5df9cb54eb74d6bf3ebcbef671bb8c86bb15208a55b760f9a54965d018fe8",
+  "bytes": 3476696559,
+  "mtime_ns": 1796943307007537958,
+  "how": "computed once for the permitted non-sealed shard (plan §3)",
+  "at": "2026-12-25T02:44:06"
+ },
+ "/home/user/ssd/jialiang/Projects/offgrid-da/experiments/archesweather-reproduction/data/era5_240/full/era5_240_2019_6h.nc": {
+  "sha256": "3713b62fadedf5ed40b4b52c54b3aabc17e99dcc482379ac734ef846bcf57929",
+  "bytes": 3476696559,
+  "mtime_ns": 1796943313162653773,
+  "how": "computed once for the permitted non-sealed shard (plan §3)",
+  "at": "2026-12-25T02:45:20"
+ },
+ "/home/user/ssd/jialiang/Projects/offgrid-da/experiments/archesweather-reproduction/data/era5_240/full/era5_240_2019_12h.nc": {
+  "sha256": "c621930ff4dd314e11fb46fe5563ef3926a610455ac47f4da2a38d47ade2fce1",
+  "bytes": 3476696559,
+  "mtime_ns": 1796944262411748534,
+  "how": "computed once for the permitted non-sealed shard (plan §3)",
+  "at": "2026-12-25T02:46:33"
+ },
+ "/home/user/ssd/jialiang/Projects/offgrid-da/experiments/archesweather-reproduction/data/era5_240/full/era5_240_2019_18h.nc": {
+  "sha256": "78ac429067a98ae624e4667c88b95b5f2d230b0dd6fce5123a5ddbe7360a6a29",
+  "bytes": 3476696559,
+  "mtime_ns": 1796944271798196235,
+  "how": "computed once for the permitted non-sealed shard (plan §3)",
+  "at": "2026-12-25T02:47:47"
+ },
+ "/home/user/ssd/jialiang/Projects/offgrid-da/experiments/archesweather-reproduction/data/era5_240/full/era5_240_2020_0h.nc": {
+  "sha256": "2c9e0e839585009f9c7411e64db0bc72b942dcb8a5e62df2ca2b7bc77edccddb",
+  "bytes": 3486221687,
+  "mtime_ns": 1796945223794607837,
+  "how": "computed once for the permitted non-sealed shard (plan §3)",
+  "at": "2026-12-25T02:49:01"
+ },
+ "/home/user/ssd/jialiang/Projects/offgrid-da/experiments/archesweather-reproduction/data/era5_240/full/era5_240_2020_6h.nc": {
+  "sha256": "56a4f6883da23c58dfb9db1ec95a4352cf6cc14e06a7889748f6a8e6fb1d1973",
+  "bytes": 3486221687,
+  "mtime_ns": 1796945229686793694,
+  "how": "computed once for the permitted non-sealed shard (plan §3)",
+  "at": "2026-12-25T02:50:15"
+ },
+ "/home/user/ssd/jialiang/Projects/offgrid-da/experiments/archesweather-reproduction/data/era5_240/full/era5_240_2020_12h.nc": {
+  "sha256": "6390a7b00563c7d156fef8c10d78e6aa6d282430a9b705a2942a126ec9726b19",
+  "bytes": 3486221687,
+  "mtime_ns": 1796946179900013683,
+  "how": "computed once for the permitted non-sealed shard (plan §3)",
+  "at": "2026-12-25T02:51:29"
+ },
+ "/home/user/ssd/jialiang/Projects/offgrid-da/experiments/archesweather-reproduction/data/era5_240/full/era5_240_2020_18h.nc": {
+  "sha256": "61eb8b534e3253c3cacbdf77f8c275de09113c89b50e85a378f960301fd7435d",
+  "bytes": 3486221687,
+  "mtime_ns": 1796946189199849978,
+  "how": "computed once for the permitted non-sealed shard (plan §3)",
+  "at": "2026-12-25T02:52:43"
+ }
+}

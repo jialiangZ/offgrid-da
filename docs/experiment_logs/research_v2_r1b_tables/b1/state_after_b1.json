@@ -1,0 +1,30 @@
+{
+ "state": "B1_DATA_PASS",
+ "history": [
+  {
+   "state": "PREREGISTERED",
+   "at": "2026-12-25T02:22:59",
+   "git_head": "a1d839ec43aa885f2e2f286ef7d598ffc8479fe2"
+  },
+  {
+   "state": "B0_BLOCKED",
+   "at": "2026-12-25T02:23:24",
+   "git_head": "a1d839ec43aa885f2e2f286ef7d598ffc8479fe2"
+  },
+  {
+   "state": "B0_BLOCKED",
+   "at": "2026-12-25T02:23:52",
+   "git_head": "a1d839ec43aa885f2e2f286ef7d598ffc8479fe2"
+  },
+  {
+   "state": "B0_PREREGISTERED",
+   "at": "2026-12-25T03:09:20",
+   "git_head": "0bf788fba81fbac92a7d6c400b76e7e956dda9c2"
+  }
+ ],
+ "at": "2026-12-25T03:09:20",
+ "git_head": "0bf788fba81fbac92a7d6c400b76e7e956dda9c2",
+ "protocol_sha256": "c2ba6a80266a535f03d514a5bf58b3152c50dce79df4e7988e7088e5c52b09a7",
+ "version_scope_sha256": "bdd87817db98b959fa07d35f0a91ca4b5e3df67defb0bdd3e2abfb8709493eb5",
+ "data_gate_sha256": "11212f01683a0212ede498be9eb87806c0856917bda5b5b3aaaa23c52cc79fad"
+}

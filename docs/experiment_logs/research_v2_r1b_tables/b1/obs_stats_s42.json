@@ -1,0 +1,210 @@
+{
+ "schema": "research_v2_r1b.obs_stats/1",
+ "seed": 42,
+ "n_cycles": 288,
+ "ids_sha256": "b2cb39d87de381bccb592b08e825917a267858ea12a10aecf0374cc0391ed9f7",
+ "first": "20180105T00Z",
+ "last": "20201220T18Z",
+ "keys": {
+  "aircraft/T": {
+   "y": {
+    "n": 10228268,
+    "mean": 251.4839202553529,
+    "std": 26.72783132991883
+   },
+   "d": {
+    "n": 10228268,
+    "mean": 0.05388951745877624,
+    "std": 1.5701561664057346
+   },
+   "supported": true,
+   "innovation_valid": true,
+   "n_valid_records": 10228268,
+   "age_h_mean": 3.404154334868641,
+   "latency_min_mean": 7.678564105294603,
+   "n_negative_latency": 473
+  },
+  "aircraft/U": {
+   "y": {
+    "n": 10168776,
+    "mean": 13.733718880542257,
+    "std": 16.25835770067027
+   },
+   "d": {
+    "n": 10168776,
+    "mean": 0.08568469311865494,
+    "std": 3.915243279271874
+   },
+   "supported": true,
+   "innovation_valid": true,
+   "n_valid_records": 10168776,
+   "age_h_mean": 3.4056796391923196,
+   "latency_min_mean": 7.670912037411001,
+   "n_negative_latency": 474
+  },
+  "aircraft/V": {
+   "y": {
+    "n": 10168776,
+    "mean": 0.8692396975456975,
+    "std": 12.490289266346375
+   },
+   "d": {
+    "n": 10168776,
+    "mean": -0.032673057322416765,
+    "std": 4.677826205996846
+   },
+   "supported": true,
+   "innovation_valid": true,
+   "n_valid_records": 10168776,
+   "age_h_mean": 3.4056796391923196,
+   "latency_min_mean": 7.670912037411001,
+   "n_negative_latency": 474
+  },
+  "drifter/MSLP": {
+   "y": {
+    "n": 1322897,
+    "mean": 101568.08694856818,
+    "std": 894.2290806945623
+   },
+   "d": {
+    "n": 1322897,
+    "mean": -0.958056043694811,
+    "std": 353.55704758798004
+   },
+   "supported": true,
+   "innovation_valid": true,
+   "n_valid_records": 1322897,
+   "age_h_mean": 2.8761328093275096,
+   "latency_min_mean": 28.3771457641827,
+   "n_negative_latency": 11509
+  },
+  "drifter/T2M": {
+   "y": {
+    "n": 1136619,
+    "mean": 290.0826085261729,
+    "std": 8.971462839784431
+   },
+   "d": {
+    "n": 1136619,
+    "mean": 0.20669705382036252,
+    "std": 2.3031688043337826
+   },
+   "supported": true,
+   "innovation_valid": true,
+   "n_valid_records": 1136619,
+   "age_h_mean": 2.890202711127464,
+   "latency_min_mean": 28.71979528760297,
+   "n_negative_latency": 11591
+  },
+  "metar/MSLP": {
+   "y": {
+    "n": 2546234,
+    "mean": 101612.40829790191,
+    "std": 823.7598961682869
+   },
+   "d": {
+    "n": 2546234,
+    "mean": 2.110727701352837,
+    "std": 211.40438373049034
+   },
+   "supported": true,
+   "innovation_valid": true,
+   "n_valid_records": 2546234,
+   "age_h_mean": 2.5725094334058234,
+   "latency_min_mean": 7.286425363890357,
+   "n_negative_latency": 85
+  },
+  "metar/T2M": {
+   "y": {
+    "n": 6508494,
+    "mean": 286.0209397847809,
+    "std": 12.84792497709554
+   },
+   "d": {
+    "n": 6508494,
+    "mean": 0.1790770821533246,
+    "std": 3.4544495909138564
+   },
+   "supported": true,
+   "innovation_valid": true,
+   "n_valid_records": 6508494,
+   "age_h_mean": 2.5754602527456694,
+   "latency_min_mean": 7.7156564944209824,
+   "n_negative_latency": 133180
+  },
+  "metar/Td": {
+   "y": {
+    "n": 6470175,
+    "mean": 279.62354391873225,
+    "std": 11.826858503564416
+   },
+   "d": {
+    "n": 0,
+    "mean": 0.0,
+    "std": 1.0
+   },
+   "supported": false,
+   "innovation_valid": false,
+   "n_valid_records": 6470175,
+   "age_h_mean": 2.575663134139466,
+   "latency_min_mean": 7.693346006869985,
+   "n_negative_latency": 133020
+  },
+  "metar/U10": {
+   "y": {
+    "n": 6270385,
+    "mean": 0.2650756661497954,
+    "std": 3.13653985423205
+   },
+   "d": {
+    "n": 6270385,
+    "mean": -0.008503154211940653,
+    "std": 2.194666680358118
+   },
+   "supported": true,
+   "innovation_valid": true,
+   "n_valid_records": 6270385,
+   "age_h_mean": 2.5811515990665725,
+   "latency_min_mean": 7.673522120252584,
+   "n_negative_latency": 128804
+  },
+  "metar/V10": {
+   "y": {
+    "n": 6270385,
+    "mean": 0.06992470409553257,
+    "std": 3.119778491428667
+   },
+   "d": {
+    "n": 6270385,
+    "mean": -0.05273472962649232,
+    "std": 2.1794301188480754
+   },
+   "supported": true,
+   "innovation_valid": true,
+   "n_valid_records": 6270385,
+   "age_h_mean": 2.5811515990665725,
+   "latency_min_mean": 7.673522120252584,
+   "n_negative_latency": 128804
+  }
+ },
+ "base_best_pt_sha256": "8bfdb03ac601b859bd949fca350db28e2680343c05863856e5894f9e20d8dbb3",
+ "state_stats_sha256": "e3667d59f9ec2fc15d165f6a0ab5b9a2bd20fdf8dcda0893f58b4aa70e11f646",
+ "operator": "dataset_v1.operator.state_equiv, mode logp, surface_clamp_hpa 1050, V1.0.1",
+ "metar_history": "all valid hourly slots of a context token contribute to y and d (asynchronous innovation for age > 0, flagged by age)",
+ "acars_thinning": "c0_track_10min_50hpa_cap24",
+ "drifter": "T2M / MSLP only (wind masked)",
+ "heldout_included": false,
+ "fit_years": [
+  2018,
+  2019,
+  2020
+ ],
+ "n_negative_latency_records_total": 523893,
+ "elapsed_s": 44.5,
+ "zero_variance": [],
+ "empty": [
+  "metar/Td/d"
+ ],
+ "required_support_missing": [],
+ "sha256": "f17ca2d67040a1139deb91faf9b4ec93f1911cf5d866cfdf75b41ce8fb89f7f2"
+}

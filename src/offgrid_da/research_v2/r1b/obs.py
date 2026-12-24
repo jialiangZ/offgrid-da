@@ -1,0 +1,195 @@
+"""R1b · B1 — model-input observation tokens from the V1.0.1 three-source cycle views (plan §2.2).  Pure transforms of one signed view
+file into numpy record tables; no normalisation, no innovation, no neighbour selection, nothing model-specific is stored.
+
+METAR H6   one token per CONTEXT station × variable (role 0, alias-excluded removed — the held-out 20 % stations and the 7 frozen
+            alias groups never enter); six hourly slots (bin k = (t−k h, t−(k−1) h], latest qualifying report per slot), physical values,
+            per-slot age / latency / quality / validity; the token's own value is the most recent valid slot.
+ACARS      the V1 ``c0_track_10min_50hpa_cap24`` thinning (≤ 1 report per platform per 10 min per 50 hPa band, then ≤ 24 per platform
+            per cycle; earliest receipt first, stable id tie-break) applied to the strict view; T / u / v with variable-level masks,
+            p_hpa and the pressure-source flag.
+Drifter    every strict-view record (no thinning); T2M and MSLP only — wind is masked by decision (TIWM undocumented) and never an input.
+
+Archive status of a cycle is kept distinct from a real empty window: ``ok | partial_archive | archive_missing | empty | decode_failed``
+(from the view's own funnel).  A gap yields an explicit empty block that is identical for REAL and META; no interpolation, no deletion.
+"""
+from __future__ import annotations
+
+import json
+
+import numpy as np
+import pandas as pd
+
+from ...dataset_v1.features import thin_aircraft_legacy, ACARS_LEGACY_THIN
+from ...dataset_v1.canonical import V_T, V_UV, V_PMSL
+
+SOURCES = ("metar", "aircraft", "drifter")
+METAR_VARS = {0: "T2M", 1: "U10", 2: "V10", 3: "Td", 4: "MSLP"}
+METAR_SLOTS = 6
+ACARS_VARS = {"T": ("T_k", V_T), "U": ("u_ms", V_UV), "V": ("v_ms", V_UV)}
+DRIFTER_VARS = {"T2M": ("T_k", V_T), "MSLP": ("pmsl_pa", V_PMSL)}
+ACARS_P_SOURCES = ("prlc_direct", "flvl_std_atm", "flvlst_std_atm", "psal_std_atm", "ialt_std_atm", "none")
+EPOCH_NAIVE = pd.Timestamp("2018-01-01T00:00:00"); EPOCH_UTC = pd.Timestamp("2018-01-01T00:00:00Z")
+GAP_STATUS = ("partial_archive", "archive_missing", "empty", "decode_failed", "view_missing")
+# which observed quantity has a state counterpart through the V1 operator (plan §2.3): Td has none → innovation_valid False, numeric dims zero
+SUPPORTED = {("metar", "T2M"): True, ("metar", "U10"): True, ("metar", "V10"): True, ("metar", "Td"): False, ("metar", "MSLP"): True,
+             ("aircraft", "T"): True, ("aircraft", "U"): True, ("aircraft", "V"): True, ("drifter", "T2M"): True, ("drifter", "MSLP"): True}
+
+
+def _has(z, key: str) -> bool:
+    return key in (z.files if hasattr(z, "files") else z)
+
+
+def view_status(z, source: str) -> tuple[str, dict]:
+    """(status, funnel) of a view file: a gap file carries only ``status`` + ``funnel``; a real view carries the funnel with its status."""
+    funnel = json.loads(str(z["funnel"])) if _has(z, "funnel") else {}
+    if not _has(z, "lat"):
+        return str(z["status"]) if _has(z, "status") else "view_missing", funnel
+    st = funnel.get("status", "ok")
+    if source == "metar":
+        st = "ok"
+    return st, funnel
+
+
+def _empty(source: str, status: str, funnel: dict) -> dict:
+    return {"source": source, "n": 0, "status": status, "funnel_summary": funnel_summary(funnel)}
+
+
+def funnel_summary(f: dict) -> dict:
+    keys = ("n_raw_rows", "rows_by_file", "n_report_qc_pass", "n_in_window", "n_receipt_missing_in_window", "n_receipt_after_cutoff_excluded", "n_strict_before_dedup",
+            "n_duplicates_dropped", "n_after_dedup", "n_tokens", "n_platforms", "n_with_T", "n_with_uv", "n_with_pmsl", "age_h_p50_p90", "latency_min_p50_p95", "p_hpa_p10_p50_p90",
+            "archive_note", "status", "records_context_input", "records_heldout", "n_context_input", "n_heldout", "n_tokens_context_latest", "alias_excluded_records",
+            "records_negative_latency", "latency_min_min", "n_stations", "n_records", "elapsed_seconds")
+    return {k: f[k] for k in keys if k in f}
+
+
+# ---------------------------------------------------------------------------------------------- METAR H6
+def metar_tokens(z, valid, heldout: bool = False, window_h: int = METAR_SLOTS) -> dict:
+    """Context (``heldout=False``) or held-out (``heldout=True``) station × variable tokens with six hourly slots.
+
+    Context input = role 0 AND alias_excluded 0; held-out = role 1 (only the ``r1b_eval_heldout`` purpose ever asks for it)."""
+    z = {k: z[k] for k in z.files}
+    if str(z["schema_version"]) != "dataset_v1.metar_cycle/1":
+        raise ValueError(f"METAR view schema {str(z['schema_version'])!r} is not the V1.0.1 schema")
+    valid_ts = pd.Timestamp(str(z["valid_time"]))
+    if valid_ts != pd.Timestamp(valid).tz_localize(None):
+        raise ValueError(f"METAR view valid time {valid_ts} != {valid}")
+    t0 = (valid_ts - EPOCH_NAIVE).total_seconds()
+    role = z["role"].astype(np.int8); alias = z["alias_excluded"].astype(np.int8)
+    ctx = (role == 1) if heldout else ((role == 0) & (alias == 0))
+    ctx &= (z["bin"].astype(np.int64) >= 1) & (z["bin"].astype(np.int64) <= window_h)              # the held-out evaluator asks for the last ``window_h`` hours only
+    idx = np.flatnonzero(ctx)
+    status, funnel = view_status(z, "metar")
+    if not len(idx):
+        return {**_empty("metar", "empty" if status == "ok" else status, funnel), "heldout": heldout}   # a real empty window (no context report) is distinct from a gap
+    # group by (station, variable): tokens = distinct pairs, in the view's deterministic (station, variable) order
+    st = z["station_idx"][idx].astype(np.int64); var = z["variable"][idx].astype(np.int8); b = z["bin"][idx].astype(np.int64)
+    key = st * 8 + var
+    order = np.lexsort((b, key)); idx, key, b = idx[order], key[order], b[order]
+    first = np.ones(len(key), bool); first[1:] = key[1:] != key[:-1]
+    tok_idx = idx[first]; tok_key = key[first]; pos = np.cumsum(first) - 1                 # token index of every record
+    n = len(tok_idx)
+    if not ((b >= 1) & (b <= window_h)).all():
+        raise ValueError("METAR bin outside 1..6")
+    slot = b - 1
+    vals = z["value"][idx].astype(np.float64); obs_s = z["obs_s"][idx].astype(np.float64); recv_s = z["recv_s"][idx].astype(np.float64)
+    lat_all = z["lat"][idx].astype(np.float64); lon_all = z["lon"][idx].astype(np.float64); elev_all = z["elev"][idx].astype(np.float64)
+    # a (station, variable) pair must have one position / elevation across its slots
+    for arr, name in ((lat_all, "lat"), (lon_all, "lon"), (elev_all, "elev")):
+        if not np.all(arr == arr[first][pos]):
+            raise ValueError(f"METAR {name} differs between slots of one token")
+    lat = lat_all[first]; lon = lon_all[first] % 360.0; elev = elev_all[first]
+    age_h = (t0 - obs_s) / 3600.0; lat_min = (recv_s - obs_s) / 60.0
+    if not ((age_h >= 0) & (age_h <= window_h)).all():
+        raise ValueError("METAR record outside (t−6h, t]")
+    if not (recv_s <= t0 + 30 * 60).all():
+        raise ValueError("METAR record received after t+30 min")
+    slot_values = np.zeros((n, window_h), np.float64); slot_age = np.zeros((n, window_h), np.float32); slot_lat = np.zeros((n, window_h), np.float32)
+    slot_mask = np.zeros((n, window_h), bool); slot_quality = np.full((n, window_h), -1, np.int8)
+    slot_values[pos, slot] = vals; slot_age[pos, slot] = age_h; slot_lat[pos, slot] = lat_min; slot_mask[pos, slot] = True; slot_quality[pos, slot] = z["quality"][idx].astype(np.int8)
+    latest = np.where(slot_mask.any(1), slot_mask.shape[1] - 1 - np.argmax(slot_mask[:, ::-1], axis=1), -1)   # most recent valid slot (smallest bin)
+    rows = np.arange(n)
+    value = slot_values[rows, latest]; age = slot_age[rows, latest]; latency = slot_lat[rows, latest]
+    if (age[latest >= 0] < 0).any():
+        raise ValueError("negative age")
+    return {"source": "metar", "n": int(n), "status": status, "heldout": bool(heldout), "funnel_summary": funnel_summary(funnel),
+            "station_idx": (tok_key // 8).astype(np.int32), "variable": (tok_key % 8).astype(np.int8), "lat": lat.astype(np.float32), "lon": lon.astype(np.float32), "elev_m": elev.astype(np.float32),
+            "value": value.astype(np.float64), "age_h": age.astype(np.float32), "latency_min": latency.astype(np.float32), "latest_slot": latest.astype(np.int8),
+            "slot_values": slot_values, "slot_age_h": slot_age, "slot_latency_min": slot_lat, "slot_mask": slot_mask, "slot_quality": slot_quality,
+            "n_negative_latency_records": int((slot_lat[slot_mask] < 0).sum())}
+
+
+# ---------------------------------------------------------------------------------------------- ACARS / drifter
+def report_tokens(source: str, z, valid, thin: bool | None = None) -> dict:
+    """ACARS (thinned) or drifter (no thinning) record table of a cycle view; a gap file returns an explicit empty block with its status."""
+    z = {k: z[k] for k in z.files}
+    if str(z["schema_version"]) != "dataset_v1.cycle_view/2":
+        raise ValueError(f"{source} view schema {str(z['schema_version'])!r} is not the V1.0.1 schema")
+    valid_ts = pd.Timestamp(str(z["valid_time"]))
+    if valid_ts != pd.Timestamp(valid).tz_localize("UTC"):
+        raise ValueError(f"{source} view valid time {valid_ts} != {valid}")
+    status, funnel = view_status(z, source)
+    if "lat" not in z:
+        return _empty(source, status, funnel)
+    if int(z["window_h"]) != 6 or str(z["lower_bound"]) != "open" or int(z["latency_min"]) != 30:
+        raise ValueError(f"{source} view rule differs from the frozen rule")
+    t0 = (valid_ts - EPOCH_UTC).total_seconds()
+    thin = (source == "aircraft") if thin is None else thin
+    keep = thin_aircraft_legacy(z) if (source == "aircraft" and thin) else np.arange(len(z["lat"]))
+    if source == "aircraft" and thin:
+        # the thinning keeps the earliest receipt per (platform, 10 min, 50 hPa band) then caps 24 per platform — exactly the C0 rule
+        p = ACARS_LEGACY_THIN
+        assert p["name"] == "c0_track_10min_50hpa_cap24"
+    lat = z["lat"][keep].astype(np.float64); lon = z["lon"][keep].astype(np.float64) % 360.0; n = len(keep)
+    obs_s = z["obs_s"][keep].astype(np.int64); recv_s = z["recv_s"][keep].astype(np.int64)
+    age_h = ((t0 - obs_s) / 3600.0).astype(np.float32); lat_min = ((recv_s - obs_s) / 60.0).astype(np.float32)
+    if not ((age_h >= 0) & (age_h < 6)).all():
+        raise ValueError(f"{source} record outside (t−6h, t]")
+    if not (recv_s <= t0 + 30 * 60).all():
+        raise ValueError(f"{source} record received after t+30 min")
+    rec = {"source": source, "n": int(n), "status": status, "funnel_summary": funnel_summary(funnel), "n_view_records": int(len(z["lat"])), "n_thinned": int(len(z["lat"]) - n),
+           "lat": lat.astype(np.float32), "lon": lon.astype(np.float32), "elev_m": z["elev_m"][keep].astype(np.float32), "age_h": age_h, "latency_min": lat_min,
+           "qc_flags": z["qc_flags"][keep].astype(np.int32), "var_ok": z["var_ok"][keep].astype(np.int8), "platform_idx": z["platform_idx"][keep].astype(np.int32),
+           "platform_masked": z["platform_masked"][z["platform_idx"][keep]].astype(bool), "masks": {}, "values": {}}
+    varmap = ACARS_VARS if source == "aircraft" else DRIFTER_VARS
+    for var, (col, bit) in varmap.items():
+        m = (rec["var_ok"] & bit) > 0
+        v = np.where(m, z[col][keep].astype(np.float64), 0.0)
+        rec["masks"][var] = m; rec["values"][var] = v                                               # 0.0 where invalid (never NaN in the model input)
+    if source == "aircraft":
+        rec.update({"p_hpa": z["p_hpa"][keep].astype(np.float32), "p_source_code": z["p_source_code"][keep].astype(np.int8), "ialt_m": z["ialt_m"][keep].astype(np.float32),
+                    "p_gt_1000": (z["p_hpa"][keep] > 1000.0), "n_platforms": int(len(np.unique(rec["platform_idx"]))),
+                    "n_masked_platforms": int(len(np.unique(rec["platform_idx"][rec["platform_masked"]]))),
+                    "p_source_codes": [str(c) for c in z["p_source_codes"]] if "p_source_codes" in z else list(ACARS_P_SOURCES)})
+        if not np.isfinite(rec["p_hpa"]).all() or (rec["p_hpa"] <= 0).any():
+            raise ValueError("ACARS pressure missing / non-positive")
+    else:
+        rec.update({"pres_pa": z["pres_pa"][keep].astype(np.float32), "sst_k": z["sst_k"][keep].astype(np.float32), "n_platforms": int(len(np.unique(rec["platform_idx"]))),
+                    "n_masked_platforms": int(len(np.unique(rec["platform_idx"][rec["platform_masked"]]))), "wind_masked_by_decision": True})
+    for var in varmap:
+        if not np.isfinite(rec["values"][var]).all():
+            raise ValueError(f"{source} {var}: non-finite value")
+    return rec
+
+
+def build_tokens(source: str, z, valid) -> dict:
+    if source == "metar":
+        return metar_tokens(z, valid, heldout=False)
+    return report_tokens(source, z, valid)
+
+
+def token_summary(obs: dict) -> dict:
+    """Compact per-cycle summary (counts, status) for the run records — never the values."""
+    out = {}
+    for s in SOURCES:
+        o = obs.get(s) or {}
+        d = {"n": int(o.get("n", 0)), "status": o.get("status")}
+        if s == "metar" and o.get("n"):
+            d.update({"n_valid_slots": int(o["slot_mask"].sum()), "latest_slot_hist": np.bincount(o["latest_slot"], minlength=METAR_SLOTS).tolist(),
+                      "by_variable": {METAR_VARS[k]: int(v) for k, v in zip(*np.unique(o["variable"], return_counts=True))}, "n_negative_latency": int(o.get("n_negative_latency_records", 0))})
+        if s == "aircraft" and o.get("n"):
+            d.update({"n_view_records": o["n_view_records"], "n_platforms": o["n_platforms"], "with_T": int(o["masks"]["T"].sum()), "with_uv": int(o["masks"]["U"].sum()),
+                      "p_p10_p50_p90": [round(float(x), 1) for x in np.percentile(o["p_hpa"], [10, 50, 90])], "frac_clamped_gt1000": round(float(o["p_gt_1000"].mean()), 5)})
+        if s == "drifter" and o.get("n"):
+            d.update({"n_platforms": o["n_platforms"], "with_T": int(o["masks"]["T2M"].sum()), "with_mslp": int(o["masks"]["MSLP"].sum())})
+        out[s] = d
+    return out

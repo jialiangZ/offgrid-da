@@ -1,0 +1,468 @@
+{
+ "ids_sha256": "b2cb39d87de381bccb592b08e825917a267858ea12a10aecf0374cc0391ed9f7",
+ "n": 288,
+ "first": "20180105T00Z",
+ "last": "20201220T18Z",
+ "per_seed": {
+  "42": {
+   "sha256": "f17ca2d67040a1139deb91faf9b4ec93f1911cf5d866cfdf75b41ce8fb89f7f2",
+   "path": "/home/user/hdd/jialiang/offgrid-da/data/research_v2_r1b/20261225T182136Z/b1/obs_stats_s42.json",
+   "n_cycles": 288,
+   "zero_variance": [],
+   "empty": [
+    "metar/Td/d"
+   ],
+   "required_support_missing": [],
+   "keys": {
+    "aircraft/T": {
+     "y": {
+      "n": 10228268,
+      "mean": 251.4839202553529,
+      "std": 26.72783132991883
+     },
+     "d": {
+      "n": 10228268,
+      "mean": 0.05388951745877624,
+      "std": 1.5701561664057346
+     },
+     "supported": true,
+     "innovation_valid": true,
+     "age_h_mean": 3.404154334868641,
+     "latency_min_mean": 7.678564105294603,
+     "n_negative_latency": 473
+    },
+    "aircraft/U": {
+     "y": {
+      "n": 10168776,
+      "mean": 13.733718880542257,
+      "std": 16.25835770067027
+     },
+     "d": {
+      "n": 10168776,
+      "mean": 0.08568469311865494,
+      "std": 3.915243279271874
+     },
+     "supported": true,
+     "innovation_valid": true,
+     "age_h_mean": 3.4056796391923196,
+     "latency_min_mean": 7.670912037411001,
+     "n_negative_latency": 474
+    },
+    "aircraft/V": {
+     "y": {
+      "n": 10168776,
+      "mean": 0.8692396975456975,
+      "std": 12.490289266346375
+     },
+     "d": {
+      "n": 10168776,
+      "mean": -0.032673057322416765,
+      "std": 4.677826205996846
+     },
+     "supported": true,
+     "innovation_valid": true,
+     "age_h_mean": 3.4056796391923196,
+     "latency_min_mean": 7.670912037411001,
+     "n_negative_latency": 474
+    },
+    "drifter/MSLP": {
+     "y": {
+      "n": 1322897,
+      "mean": 101568.08694856818,
+      "std": 894.2290806945623
+     },
+     "d": {
+      "n": 1322897,
+      "mean": -0.958056043694811,
+      "std": 353.55704758798004
+     },
+     "supported": true,
+     "innovation_valid": true,
+     "age_h_mean": 2.8761328093275096,
+     "latency_min_mean": 28.3771457641827,
+     "n_negative_latency": 11509
+    },
+    "drifter/T2M": {
+     "y": {
+      "n": 1136619,
+      "mean": 290.0826085261729,
+      "std": 8.971462839784431
+     },
+     "d": {
+      "n": 1136619,
+      "mean": 0.20669705382036252,
+      "std": 2.3031688043337826
+     },
+     "supported": true,
+     "innovation_valid": true,
+     "age_h_mean": 2.890202711127464,
+     "latency_min_mean": 28.71979528760297,
+     "n_negative_latency": 11591
+    },
+    "metar/MSLP": {
+     "y": {
+      "n": 2546234,
+      "mean": 101612.40829790191,
+      "std": 823.7598961682869
+     },
+     "d": {
+      "n": 2546234,
+      "mean": 2.110727701352837,
+      "std": 211.40438373049034
+     },
+     "supported": true,
+     "innovation_valid": true,
+     "age_h_mean": 2.5725094334058234,
+     "latency_min_mean": 7.286425363890357,
+     "n_negative_latency": 85
+    },
+    "metar/T2M": {
+     "y": {
+      "n": 6508494,
+      "mean": 286.0209397847809,
+      "std": 12.84792497709554
+     },
+     "d": {
+      "n": 6508494,
+      "mean": 0.1790770821533246,
+      "std": 3.4544495909138564
+     },
+     "supported": true,
+     "innovation_valid": true,
+     "age_h_mean": 2.5754602527456694,
+     "latency_min_mean": 7.7156564944209824,
+     "n_negative_latency": 133180
+    },
+    "metar/Td": {
+     "y": {
+      "n": 6470175,
+      "mean": 279.62354391873225,
+      "std": 11.826858503564416
+     },
+     "d": {
+      "n": 0,
+      "mean": 0.0,
+      "std": 1.0
+     },
+     "supported": false,
+     "innovation_valid": false,
+     "age_h_mean": 2.575663134139466,
+     "latency_min_mean": 7.693346006869985,
+     "n_negative_latency": 133020
+    },
+    "metar/U10": {
+     "y": {
+      "n": 6270385,
+      "mean": 0.2650756661497954,
+      "std": 3.13653985423205
+     },
+     "d": {
+      "n": 6270385,
+      "mean": -0.008503154211940653,
+      "std": 2.194666680358118
+     },
+     "supported": true,
+     "innovation_valid": true,
+     "age_h_mean": 2.5811515990665725,
+     "latency_min_mean": 7.673522120252584,
+     "n_negative_latency": 128804
+    },
+    "metar/V10": {
+     "y": {
+      "n": 6270385,
+      "mean": 0.06992470409553257,
+      "std": 3.119778491428667
+     },
+     "d": {
+      "n": 6270385,
+      "mean": -0.05273472962649232,
+      "std": 2.1794301188480754
+     },
+     "supported": true,
+     "innovation_valid": true,
+     "age_h_mean": 2.5811515990665725,
+     "latency_min_mean": 7.673522120252584,
+     "n_negative_latency": 128804
+    }
+   },
+   "base": {
+    "seed": 42,
+    "path": "/home/user/hdd/jialiang/offgrid-da/data/research_v2_r0_r1a/20261223T144428Z/r1a/A0_s42/best.pt",
+    "sha256": "8bfdb03ac601b859bd949fca350db28e2680343c05863856e5894f9e20d8dbb3",
+    "base_state_sha256": "15e45e3941c0b6f54a507c16568ece23e0ef8c8cbf2e735c78cdb7ba0de167b3",
+    "params": 4209880,
+    "tensors": 255,
+    "dtype": "float32",
+    "step": 73060,
+    "best_score_recorded": 0.9146292425569487,
+    "plan_score_2021": 0.91462924255695
+   },
+   "elapsed_s": 44.5
+  },
+  "43": {
+   "sha256": "6e33609d350dfd62138074503ee2a0b56f01293791c6e1cbde39b7571246e17b",
+   "path": "/home/user/hdd/jialiang/offgrid-da/data/research_v2_r1b/20261225T182136Z/b1/obs_stats_s43.json",
+   "n_cycles": 288,
+   "zero_variance": [],
+   "empty": [
+    "metar/Td/d"
+   ],
+   "required_support_missing": [],
+   "keys": {
+    "aircraft/T": {
+     "y": {
+      "n": 10228268,
+      "mean": 251.4839202553529,
+      "std": 26.72783132991883
+     },
+     "d": {
+      "n": 10228268,
+      "mean": 0.053766492806489444,
+      "std": 1.5703197876469308
+     },
+     "supported": true,
+     "innovation_valid": true,
+     "age_h_mean": 3.404154334868641,
+     "latency_min_mean": 7.678564105294603,
+     "n_negative_latency": 473
+    },
+    "aircraft/U": {
+     "y": {
+      "n": 10168776,
+      "mean": 13.733718880542257,
+      "std": 16.25835770067027
+     },
+     "d": {
+      "n": 10168776,
+      "mean": 0.08668142253537359,
+      "std": 3.915599710166219
+     },
+     "supported": true,
+     "innovation_valid": true,
+     "age_h_mean": 3.4056796391923196,
+     "latency_min_mean": 7.670912037411001,
+     "n_negative_latency": 474
+    },
+    "aircraft/V": {
+     "y": {
+      "n": 10168776,
+      "mean": 0.8692396975456975,
+      "std": 12.490289266346375
+     },
+     "d": {
+      "n": 10168776,
+      "mean": -0.03206129358609729,
+      "std": 4.679819468666016
+     },
+     "supported": true,
+     "innovation_valid": true,
+     "age_h_mean": 3.4056796391923196,
+     "latency_min_mean": 7.670912037411001,
+     "n_negative_latency": 474
+    },
+    "drifter/MSLP": {
+     "y": {
+      "n": 1322897,
+      "mean": 101568.08694856818,
+      "std": 894.2290806945623
+     },
+     "d": {
+      "n": 1322897,
+      "mean": -0.8047451047887773,
+      "std": 353.54829374103304
+     },
+     "supported": true,
+     "innovation_valid": true,
+     "age_h_mean": 2.8761328093275096,
+     "latency_min_mean": 28.3771457641827,
+     "n_negative_latency": 11509
+    },
+    "drifter/T2M": {
+     "y": {
+      "n": 1136619,
+      "mean": 290.0826085261729,
+      "std": 8.971462839784431
+     },
+     "d": {
+      "n": 1136619,
+      "mean": 0.20573646723050018,
+      "std": 2.3028665383164246
+     },
+     "supported": true,
+     "innovation_valid": true,
+     "age_h_mean": 2.890202711127464,
+     "latency_min_mean": 28.71979528760297,
+     "n_negative_latency": 11591
+    },
+    "metar/MSLP": {
+     "y": {
+      "n": 2546234,
+      "mean": 101612.40829790191,
+      "std": 823.7598961682869
+     },
+     "d": {
+      "n": 2546234,
+      "mean": 2.136248600113849,
+      "std": 211.3785881039902
+     },
+     "supported": true,
+     "innovation_valid": true,
+     "age_h_mean": 2.5725094334058234,
+     "latency_min_mean": 7.286425363890357,
+     "n_negative_latency": 85
+    },
+    "metar/T2M": {
+     "y": {
+      "n": 6508494,
+      "mean": 286.0209397847809,
+      "std": 12.84792497709554
+     },
+     "d": {
+      "n": 6508494,
+      "mean": 0.1797039477242483,
+      "std": 3.4540645459839086
+     },
+     "supported": true,
+     "innovation_valid": true,
+     "age_h_mean": 2.5754602527456694,
+     "latency_min_mean": 7.7156564944209824,
+     "n_negative_latency": 133180
+    },
+    "metar/Td": {
+     "y": {
+      "n": 6470175,
+      "mean": 279.62354391873225,
+      "std": 11.826858503564416
+     },
+     "d": {
+      "n": 0,
+      "mean": 0.0,
+      "std": 1.0
+     },
+     "supported": false,
+     "innovation_valid": false,
+     "age_h_mean": 2.575663134139466,
+     "latency_min_mean": 7.693346006869985,
+     "n_negative_latency": 133020
+    },
+    "metar/U10": {
+     "y": {
+      "n": 6270385,
+      "mean": 0.2650756661497954,
+      "std": 3.13653985423205
+     },
+     "d": {
+      "n": 6270385,
+      "mean": -0.00782681068911462,
+      "std": 2.1948127011091776
+     },
+     "supported": true,
+     "innovation_valid": true,
+     "age_h_mean": 2.5811515990665725,
+     "latency_min_mean": 7.673522120252584,
+     "n_negative_latency": 128804
+    },
+    "metar/V10": {
+     "y": {
+      "n": 6270385,
+      "mean": 0.06992470409553257,
+      "std": 3.119778491428667
+     },
+     "d": {
+      "n": 6270385,
+      "mean": -0.05336983968139832,
+      "std": 2.1793040300723647
+     },
+     "supported": true,
+     "innovation_valid": true,
+     "age_h_mean": 2.5811515990665725,
+     "latency_min_mean": 7.673522120252584,
+     "n_negative_latency": 128804
+    }
+   },
+   "base": {
+    "seed": 43,
+    "path": "/home/user/hdd/jialiang/offgrid-da/data/research_v2_r0_r1a/20261223T144428Z/r1a/A0_s43/best.pt",
+    "sha256": "5aa38cd5af0db883e7a09b81b16a83e165cc4dc993738ad76bc0ccd347df3990",
+    "base_state_sha256": "537ec6726d204f1d42e5e30f73de15d59734a57a1fa901ef71ef83b595db7153",
+    "params": 4209880,
+    "tensors": 255,
+    "dtype": "float32",
+    "step": 73060,
+    "best_score_recorded": 0.9144394647229878,
+    "plan_score_2021": 0.91443946472299
+   },
+   "elapsed_s": 45.1
+  }
+ },
+ "device": {
+  "physical_index": 3,
+  "uuid": "7f325da3-4c4e-9abc-9b82-13bd9b7dac72",
+  "name": "NVIDIA RTX PRO 6000 Blackwell Workstation Edition",
+  "cuda_visible_devices": "3",
+  "memory_used_MiB_at_start": 15,
+  "memory_total_MiB": 97247,
+  "utilization_percent_at_start": 0,
+  "torch_cuda_version": "13.0",
+  "total_memory_GiB": 94.97,
+  "torch_version": "2.13.0+cu130",
+  "inside_process_device": "cuda:0"
+ },
+ "y_stats_seed_max_abs_diff": {
+  "aircraft/T": 0.0,
+  "aircraft/U": 0.0,
+  "aircraft/V": 0.0,
+  "drifter/MSLP": 0.0,
+  "drifter/T2M": 0.0,
+  "metar/MSLP": 0.0,
+  "metar/T2M": 0.0,
+  "metar/Td": 0.0,
+  "metar/U10": 0.0,
+  "metar/V10": 0.0
+ },
+ "y_stats_identical_across_seeds": true,
+ "d_stats_seed_diff": {
+  "aircraft/T": {
+   "mean": 0.00012302465228679338,
+   "std": -0.00016362124119617683
+  },
+  "aircraft/U": {
+   "mean": -0.0009967294167186475,
+   "std": -0.00035643089434511666
+  },
+  "aircraft/V": {
+   "mean": -0.000611763736319472,
+   "std": -0.001993262669170548
+  },
+  "drifter/MSLP": {
+   "mean": -0.15331093890603376,
+   "std": 0.008753846947001875
+  },
+  "drifter/T2M": {
+   "mean": 0.0009605865898623389,
+   "std": 0.0003022660173579439
+  },
+  "metar/MSLP": {
+   "mean": -0.025520898761012045,
+   "std": 0.0257956265001269
+  },
+  "metar/T2M": {
+   "mean": -0.0006268655709237014,
+   "std": 0.000385044929947842
+  },
+  "metar/U10": {
+   "mean": -0.0006763435228260336,
+   "std": -0.00014602075105951684
+  },
+  "metar/V10": {
+   "mean": 0.0006351100549060046,
+   "std": 0.00012608877571063104
+  }
+ },
+ "td_innovation_valid": false,
+ "td_supported": false,
+ "required_support_ok": true,
+ "elapsed_s": 90.0,
+ "gpu_seconds": 90.0,
+ "ok": true
+}

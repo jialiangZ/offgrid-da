@@ -39,8 +39,6 @@ from . import common as X
 from ..binding import SealedYearError, PurposeError, EvalOnlyError, sealed_gate, year_of, calendar_signature, V1Manifest, Era5ShardShas, Bound, BindingError, RoleError, PathError, StaleCacheError, ContentError
 from ...dataset_v2.plan_e import common as C
 from ...dataset_v2 import access as A
-from ...dataset_v1 import views as V1V
-from ...dataset_v1 import metar_view as V1M
 from ...dataset_v1 import common as V1C
 
 NUMERIC_SUFFIXES = (".npz", ".nc", ".npy", ".zst", ".parquet", ".bufr_d.nr")
@@ -64,12 +62,17 @@ NC_YEARS = frozenset(range(2008, 2018)); DA_YEARS = frozenset({2018, 2019, 2020}
 
 
 # ---------------------------------------------------------------------------------------------- side record: the three per-source view manifests
+def view_path(v1_root: Path, source: str, valid) -> Path:
+    """Canonical V1.0.1 view path relative to the V1 root (``cycles/<source>/<YYYY>/<YYYYMMDDTHH>.npz``)."""
+    v = pd.Timestamp(valid); return Path(v1_root) / "cycles" / source / f"{v.year}" / (v.strftime("%Y%m%dT%H") + ".npz")
+
+
 class ViewManifest:
     """V1.0.1 per-cycle view manifests (metadata only): sha256 + archive status of every 2018–2021 view file per source, the view
     rule signatures cross-checked against the frozen V1.0.1 signatures.  2022 entries are read as metadata and never opened."""
 
-    def __init__(self, v1_root: Path | None = None, freeze: Path | None = None, freeze_doc: dict | None = None):
-        root = Path(v1_root) if v1_root else V1C.OUT
+    def __init__(self, v1_root: Path | None = None, freeze: Path | None = None, freeze_doc: dict | None = None, expected_n: int = 5844):
+        root = Path(v1_root) if v1_root else V1C.OUT; self.expected_n = int(expected_n)
         self.root = root; self.freeze_path = Path(freeze) if freeze else (R.ROOT / "outputs/dataset_v1/freeze/v1.0.1/dataset_v1_0_1.json")
         self.freeze = freeze_doc if freeze_doc is not None else json.loads(self.freeze_path.read_text())
         if self.freeze.get("status") != "FROZEN" or self.freeze.get("version") != "v1.0.1":
@@ -83,8 +86,8 @@ class ViewManifest:
         self._load_funnel("drifter", root / "cycles/drifter/funnel.csv", root / "cycles/drifter/manifest.json")
         for s in ("metar", "aircraft", "drifter"):
             n_18_21 = sum(1 for sid in self.files[s] if 2018 <= year_of(sid) <= 2021)
-            if n_18_21 != 5844:
-                raise ContentError(f"{s}: {n_18_21} published 2018–2021 views, expected 5,844")
+            if n_18_21 != self.expected_n:
+                raise ContentError(f"{s}: {n_18_21} published 2018–2021 views, expected {self.expected_n:,}")
 
     def _load_metar(self, path: Path):
         man = json.loads(path.read_text()); self.manifest_sha256["metar"] = R.sha256_file(path)
@@ -96,7 +99,7 @@ class ViewManifest:
             sid = pd.Timestamp(r["valid"]).strftime("%Y%m%dT%HZ"); y = year_of(sid)
             if y is None or y < 2018 or y > 2022 or sid in d:
                 raise ContentError(f"METAR manifest entry {r['valid']} outside 2018–2022 or duplicated")
-            d[sid] = {"path": V1M.view_path(pd.Timestamp(r["valid"])), "sha256": r.get("sha256"), "status": r.get("status", "ok"), "n_records": r.get("n_records"), "n_context_input": r.get("n_context_input"),
+            d[sid] = {"path": view_path(self.root, "metar", pd.Timestamp(r["valid"])), "sha256": r.get("sha256"), "status": r.get("status", "ok"), "n_records": r.get("n_records"), "n_context_input": r.get("n_context_input"),
                       "n_heldout": r.get("n_heldout"), "n_tokens_context_latest": r.get("n_tokens_context_latest"), "bytes": r.get("bytes")}
         self.files["metar"] = d
 
@@ -117,7 +120,7 @@ class ViewManifest:
                 raise ContentError(f"{source} funnel entry {r['valid']} outside 2018–2022 or duplicated")
             if r["status"] not in ("ok", "partial_archive", "archive_missing", "decode_failed", "empty"):
                 raise ContentError(f"{source} {sid}: unknown archive status {r['status']!r}")
-            d[sid] = {"path": V1V.view_path(source, pd.Timestamp(r["valid"])), "sha256": r.get("sha256"), "status": r["status"], "n_tokens": r.get("n_tokens"), "bytes": r.get("bytes"),
+            d[sid] = {"path": view_path(self.root, source, pd.Timestamp(r["valid"])), "sha256": r.get("sha256"), "status": r["status"], "n_tokens": r.get("n_tokens"), "bytes": r.get("bytes"),
                       "n_raw_rows": r.get("n_raw_rows"), "n_platforms": r.get("n_platforms")}
         self.files[source] = d
 
@@ -222,7 +225,7 @@ class R1bBinding:
             if self._views is None:
                 raise BindingError("no V1.0.1 view manifest bound")
             e = self._views.entry(src, sample_id)
-            if e["path"] != (V1M.view_path(v) if src == "metar" else V1V.view_path(src, v)):
+            if e["path"] != view_path(self._views.root, src, v):
                 raise ContentError(f"{src} manifest path {e['path']} is not the canonical path of {sample_id}")
             info.update({"view_status": e["status"], "manifest_sha256": self._views.manifest_sha256[src]}); return e["path"], v, role, info
         raise PathError(f"no canonical path for kind {kind!r} under {self.purpose}")
@@ -329,8 +332,17 @@ class R1bBinding:
             else:
                 if str(z["signature"]) != self._views.signatures[src]:
                     raise ContentError(f"{b.path}: embedded view signature {str(z['signature'])[:16]} != V1.0.1 {self._views.signatures[src][:16]}")
-                if int(z["window_h"]) != 6 or str(z["lower_bound"]) != "open" or int(z["latency_min"]) != 30:
-                    raise ContentError(f"{b.path}: view rule (window / lower bound / latency) differs from the frozen rule")
+                if int(z["window_h"]) != 6:
+                    raise ContentError(f"{b.path}: view window differs from the frozen rule")
+                if "lat" in z.files:                                                     # a real view carries the full rule; a gap file carries only status + funnel
+                    if str(z["lower_bound"]) != "open" or int(z["latency_min"]) != 30:
+                        raise ContentError(f"{b.path}: view rule (lower bound / latency) differs from the frozen rule")
+                else:
+                    st = str(z["status"]) if "status" in z.files else None
+                    if st not in ("partial_archive", "archive_missing", "decode_failed", "empty"):
+                        raise ContentError(f"{b.path}: gap view with unknown status {st!r}")
+                    if st != b.extra.get("view_status"):
+                        raise ContentError(f"{b.path}: gap status {st!r} differs from the published manifest {b.extra.get('view_status')!r}")
             return
         raise PathError(f"no postcheck for kind {b.kind!r}")
 

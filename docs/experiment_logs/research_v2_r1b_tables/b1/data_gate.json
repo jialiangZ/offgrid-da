@@ -1,0 +1,2409 @@
+{
+ "experiment_id": "research_v2_r1b",
+ "stage": "B1",
+ "at": "2026-12-25T03:09:20",
+ "git_head": "0bf788fba81fbac92a7d6c400b76e7e956dda9c2",
+ "run_id": "20261225T182136Z",
+ "plan_commit": "94ed52b67bdb85b8fefbc8419f8f0ae580491420",
+ "negatives": {
+  "checks": 36,
+  "passed": 36,
+  "failed": 0
+ },
+ "negatives_static_scan": {
+  "r1b_sources_import_OffgridDataset": [],
+  "non_docstring_path_like_literals_2022_2023": [],
+  "ok": true,
+  "note": "the binding's own year lists use integers (2018–2021 / 2008–2023 role table for the metadata purpose); the sealed-year gate is proven by the opener-spy matrix, this scan is supplementary"
+ },
+ "negative_rows": [
+  {
+   "check": "FitPairs on the eval-context binding",
+   "expected": "PermissionError",
+   "actual": "PermissionError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "check": "EvalPairs on the fit binding",
+   "expected": "PermissionError",
+   "actual": "PermissionError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "check": "HeldoutMetar on the fit binding",
+   "expected": "PermissionError",
+   "actual": "PermissionError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "check": "HeldoutMetar on the eval-context binding",
+   "expected": "PermissionError",
+   "actual": "PermissionError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "check": "StatsPairs with a 2021 id",
+   "expected": "RoleError",
+   "actual": "RoleError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "check": "StatsPairs with a 2008 id",
+   "expected": "RoleError",
+   "actual": "RoleError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "check": "StatsPairs with a 2022 id",
+   "expected": "SealedYearError",
+   "actual": "SealedYearError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "check": "R1bPairs on the held-out binding",
+   "expected": "PermissionError",
+   "actual": "PermissionError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "check": "FitPairs explicit 2021 id → item refused before IO",
+   "expected": "RoleError",
+   "actual": "RoleError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "check": "FitPairs explicit 2022 id → item refused before IO",
+   "expected": "SealedYearError",
+   "actual": "SealedYearError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "check": "FitPairs explicit 2008 id → item refused before IO",
+   "expected": "RoleError",
+   "actual": "RoleError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "check": "EvalPairs explicit 2018 id → item refused before IO",
+   "expected": "RoleError",
+   "actual": "RoleError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "check": "fit purpose opens the ERA5 shard of a 2021 cycle",
+   "expected": "RoleError",
+   "actual": "RoleError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "check": "fit purpose opens a 2021 METAR view",
+   "expected": "RoleError",
+   "actual": "RoleError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "check": "held-out purpose opens a background",
+   "expected": "RoleError",
+   "actual": "RoleError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "check": "held-out purpose opens a 2018 METAR view",
+   "expected": "RoleError",
+   "actual": "RoleError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "check": "metadata purpose opens a numeric artefact",
+   "expected": "RoleError",
+   "actual": "RoleError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "check": "fit purpose with the old native 'frame' kind",
+   "expected": "RoleError",
+   "actual": "RoleError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "check": "fit purpose with a 'derived cache' pseudo-kind",
+   "expected": "RoleError",
+   "actual": "RoleError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "check": "fit purpose with the 'metar_heldout' pseudo-kind",
+   "expected": "RoleError",
+   "actual": "RoleError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "check": "train batch: eval-context item",
+   "expected": "EvalOnlyError",
+   "actual": "EvalOnlyError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "check": "train batch: fit item relabelled eval_only",
+   "expected": "EvalOnlyError",
+   "actual": "EvalOnlyError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "check": "train batch: fit item carrying a held-out block",
+   "expected": "EvalOnlyError",
+   "actual": "EvalOnlyError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "check": "train batch: fit item under the eval-context binding",
+   "expected": "EvalOnlyError",
+   "actual": "EvalOnlyError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "check": "eval batch: held-out item",
+   "expected": "EvalOnlyError",
+   "actual": "EvalOnlyError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "check": "collate: item carrying held-out records",
+   "expected": "EvalOnlyError",
+   "actual": "EvalOnlyError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "check": "collate: batch of two",
+   "expected": "ValueError",
+   "actual": "ValueError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "check": "held Bound after a manifest change → stale before open",
+   "expected": "StaleCacheError",
+   "actual": "StaleCacheError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "check": "held Bound with a path outside the authorised roots",
+   "expected": "PathError",
+   "actual": "PathError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "check": "held Bound pointing at the V1 root symlink",
+   "expected": "PathError",
+   "actual": "PathError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "check": "held Bound of 2021 under the fit purpose",
+   "expected": "RoleError",
+   "actual": "RoleError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "check": "held Bound with no published sha",
+   "expected": "StaleCacheError",
+   "actual": "StaleCacheError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "check": "published sha changed but file intact → precheck passes (content verified post-open)",
+   "expected": "StaleCacheError",
+   "actual": "StaleCacheError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "check": "tampered published sha → content refused after ONE open",
+   "expected": "ContentError",
+   "actual": "ContentError",
+   "opener_calls": 1,
+   "pass": true
+  },
+  {
+   "check": "held Bound whose manifest entry changed → stale, no open",
+   "expected": "StaleCacheError",
+   "actual": "StaleCacheError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "check": "intact artefact through the guarded open (positive control)",
+   "expected": "ALLOWED",
+   "actual": "ALLOWED",
+   "opener_calls": 1,
+   "pass": true
+  }
+ ],
+ "smoke": {
+  "train": {
+   "ids": [
+    "20180105T00Z",
+    "20180105T06Z",
+    "20180105T12Z",
+    "20180105T18Z",
+    "20200720T00Z",
+    "20200720T06Z",
+    "20200720T12Z",
+    "20200720T18Z"
+   ],
+   "ids_sha256": "6d309c21c2687e11116948606b619c2441d3d5960699e2f24266573b937d382b",
+   "n": 8,
+   "seconds": 2.0,
+   "opener_calls": 40,
+   "all_da_train": true
+  },
+  "eval": {
+   "ids": [
+    "20210105T00Z",
+    "20210105T06Z",
+    "20210105T12Z",
+    "20210105T18Z",
+    "20210720T00Z",
+    "20210720T06Z",
+    "20210720T12Z",
+    "20210720T18Z"
+   ],
+   "ids_sha256": "764ef46d9ae38a1ebe21d9fc059dc7625c7d9e93bb666bd6735224ee5cc44535",
+   "n": 8,
+   "seconds": 1.9,
+   "opener_calls": 40,
+   "all_eval_only": true
+  },
+  "rows": [
+   {
+    "sample_id": "20180105T00Z",
+    "load_s": 0.264,
+    "source_status": {
+     "metar": "ok",
+     "aircraft": "ok",
+     "drifter": "ok"
+    },
+    "tokens": {
+     "metar": {
+      "n": 17578,
+      "status": "ok",
+      "n_valid_slots": 97800,
+      "latest_slot_hist": [
+       132,
+       105,
+       187,
+       269,
+       419,
+       16466
+      ],
+      "by_variable": {
+       "T2M": 4024,
+       "U10": 3994,
+       "V10": 3994,
+       "Td": 4001,
+       "MSLP": 1565
+      },
+      "n_negative_latency": 1779
+     },
+     "aircraft": {
+      "n": 44665,
+      "status": "ok",
+      "n_view_records": 146180,
+      "n_platforms": 3288,
+      "with_T": 44665,
+      "with_uv": 44375,
+      "p_p10_p50_p90": [
+       216.6,
+       448.5,
+       897.5
+      ],
+      "frac_clamped_gt1000": 0.01872
+     },
+     "drifter": {
+      "n": 4673,
+      "status": "ok",
+      "n_platforms": 957,
+      "with_T": 3276,
+      "with_mslp": 4144
+     }
+    }
+   },
+   {
+    "sample_id": "20180105T06Z",
+    "load_s": 0.257,
+    "source_status": {
+     "metar": "ok",
+     "aircraft": "ok",
+     "drifter": "ok"
+    },
+    "tokens": {
+     "metar": {
+      "n": 17372,
+      "status": "ok",
+      "n_valid_slots": 96335,
+      "latest_slot_hist": [
+       273,
+       166,
+       184,
+       353,
+       390,
+       16006
+      ],
+      "by_variable": {
+       "T2M": 3988,
+       "U10": 3951,
+       "V10": 3951,
+       "Td": 3964,
+       "MSLP": 1518
+      },
+      "n_negative_latency": 1928
+     },
+     "aircraft": {
+      "n": 40146,
+      "status": "ok",
+      "n_view_records": 134111,
+      "n_platforms": 2774,
+      "with_T": 40146,
+      "with_uv": 39930,
+      "p_p10_p50_p90": [
+       216.5,
+       460.0,
+       895.9
+      ],
+      "frac_clamped_gt1000": 0.01721
+     },
+     "drifter": {
+      "n": 4664,
+      "status": "ok",
+      "n_platforms": 932,
+      "with_T": 3168,
+      "with_mslp": 4176
+     }
+    }
+   },
+   {
+    "sample_id": "20180105T12Z",
+    "load_s": 0.234,
+    "source_status": {
+     "metar": "ok",
+     "aircraft": "ok",
+     "drifter": "ok"
+    },
+    "tokens": {
+     "metar": {
+      "n": 17796,
+      "status": "ok",
+      "n_valid_slots": 99711,
+      "latest_slot_hist": [
+       304,
+       216,
+       182,
+       223,
+       426,
+       16445
+      ],
+      "by_variable": {
+       "T2M": 4093,
+       "U10": 4061,
+       "V10": 4061,
+       "Td": 4069,
+       "MSLP": 1512
+      },
+      "n_negative_latency": 1918
+     },
+     "aircraft": {
+      "n": 20057,
+      "status": "ok",
+      "n_view_records": 48902,
+      "n_platforms": 1455,
+      "with_T": 20057,
+      "with_uv": 19961,
+      "p_p10_p50_p90": [
+       216.6,
+       483.0,
+       899.7
+      ],
+      "frac_clamped_gt1000": 0.01745
+     },
+     "drifter": {
+      "n": 4566,
+      "status": "ok",
+      "n_platforms": 913,
+      "with_T": 3191,
+      "with_mslp": 4063
+     }
+    }
+   },
+   {
+    "sample_id": "20180105T18Z",
+    "load_s": 0.256,
+    "source_status": {
+     "metar": "ok",
+     "aircraft": "ok",
+     "drifter": "ok"
+    },
+    "tokens": {
+     "metar": {
+      "n": 17969,
+      "status": "ok",
+      "n_valid_slots": 101887,
+      "latest_slot_hist": [
+       61,
+       54,
+       76,
+       310,
+       399,
+       17069
+      ],
+      "by_variable": {
+       "T2M": 4123,
+       "U10": 4087,
+       "V10": 4087,
+       "Td": 4098,
+       "MSLP": 1574
+      },
+      "n_negative_latency": 2029
+     },
+     "aircraft": {
+      "n": 43865,
+      "status": "ok",
+      "n_view_records": 142296,
+      "n_platforms": 3127,
+      "with_T": 43864,
+      "with_uv": 43544,
+      "p_p10_p50_p90": [
+       216.5,
+       449.0,
+       896.6
+      ],
+      "frac_clamped_gt1000": 0.01935
+     },
+     "drifter": {
+      "n": 4728,
+      "status": "ok",
+      "n_platforms": 879,
+      "with_T": 3200,
+      "with_mslp": 4191
+     }
+    }
+   },
+   {
+    "sample_id": "20200720T00Z",
+    "load_s": 0.245,
+    "source_status": {
+     "metar": "ok",
+     "aircraft": "ok",
+     "drifter": "ok"
+    },
+    "tokens": {
+     "metar": {
+      "n": 17303,
+      "status": "ok",
+      "n_valid_slots": 95928,
+      "latest_slot_hist": [
+       99,
+       134,
+       180,
+       245,
+       496,
+       16149
+      ],
+      "by_variable": {
+       "T2M": 3961,
+       "U10": 3926,
+       "V10": 3926,
+       "Td": 3939,
+       "MSLP": 1551
+      },
+      "n_negative_latency": 1814
+     },
+     "aircraft": {
+      "n": 28479,
+      "status": "ok",
+      "n_view_records": 86165,
+      "n_platforms": 2032,
+      "with_T": 28479,
+      "with_uv": 28266,
+      "p_p10_p50_p90": [
+       196.4,
+       500.8,
+       895.5
+      ],
+      "frac_clamped_gt1000": 0.01398
+     },
+     "drifter": {
+      "n": 5252,
+      "status": "ok",
+      "n_platforms": 685,
+      "with_T": 4494,
+      "with_mslp": 4648
+     }
+    }
+   },
+   {
+    "sample_id": "20200720T06Z",
+    "load_s": 0.239,
+    "source_status": {
+     "metar": "ok",
+     "aircraft": "ok",
+     "drifter": "ok"
+    },
+    "tokens": {
+     "metar": {
+      "n": 17075,
+      "status": "ok",
+      "n_valid_slots": 94625,
+      "latest_slot_hist": [
+       222,
+       174,
+       211,
+       361,
+       396,
+       15711
+      ],
+      "by_variable": {
+       "T2M": 3911,
+       "U10": 3886,
+       "V10": 3886,
+       "Td": 3885,
+       "MSLP": 1507
+      },
+      "n_negative_latency": 1678
+     },
+     "aircraft": {
+      "n": 15824,
+      "status": "ok",
+      "n_view_records": 43242,
+      "n_platforms": 1106,
+      "with_T": 15824,
+      "with_uv": 15762,
+      "p_p10_p50_p90": [
+       196.4,
+       484.6,
+       889.1
+      ],
+      "frac_clamped_gt1000": 0.01194
+     },
+     "drifter": {
+      "n": 5259,
+      "status": "ok",
+      "n_platforms": 673,
+      "with_T": 4506,
+      "with_mslp": 4627
+     }
+    }
+   },
+   {
+    "sample_id": "20200720T12Z",
+    "load_s": 0.226,
+    "source_status": {
+     "metar": "ok",
+     "aircraft": "ok",
+     "drifter": "ok"
+    },
+    "tokens": {
+     "metar": {
+      "n": 17212,
+      "status": "ok",
+      "n_valid_slots": 95796,
+      "latest_slot_hist": [
+       429,
+       228,
+       168,
+       236,
+       337,
+       15814
+      ],
+      "by_variable": {
+       "T2M": 3950,
+       "U10": 3919,
+       "V10": 3919,
+       "Td": 3927,
+       "MSLP": 1497
+      },
+      "n_negative_latency": 1556
+     },
+     "aircraft": {
+      "n": 5660,
+      "status": "ok",
+      "n_view_records": 13332,
+      "n_platforms": 454,
+      "with_T": 5660,
+      "with_uv": 5607,
+      "p_p10_p50_p90": [
+       196.4,
+       476.6,
+       896.5
+      ],
+      "frac_clamped_gt1000": 0.01784
+     },
+     "drifter": {
+      "n": 5215,
+      "status": "ok",
+      "n_platforms": 640,
+      "with_T": 4465,
+      "with_mslp": 4586
+     }
+    }
+   },
+   {
+    "sample_id": "20200720T18Z",
+    "load_s": 0.241,
+    "source_status": {
+     "metar": "ok",
+     "aircraft": "ok",
+     "drifter": "ok"
+    },
+    "tokens": {
+     "metar": {
+      "n": 17820,
+      "status": "ok",
+      "n_valid_slots": 99881,
+      "latest_slot_hist": [
+       37,
+       49,
+       77,
+       307,
+       976,
+       16374
+      ],
+      "by_variable": {
+       "T2M": 4079,
+       "U10": 4058,
+       "V10": 4058,
+       "Td": 4057,
+       "MSLP": 1568
+      },
+      "n_negative_latency": 1960
+     },
+     "aircraft": {
+      "n": 24572,
+      "status": "ok",
+      "n_view_records": 73986,
+      "n_platforms": 1772,
+      "with_T": 24571,
+      "with_uv": 24379,
+      "p_p10_p50_p90": [
+       196.4,
+       484.9,
+       891.8
+      ],
+      "frac_clamped_gt1000": 0.01408
+     },
+     "drifter": {
+      "n": 5305,
+      "status": "ok",
+      "n_platforms": 674,
+      "with_T": 4543,
+      "with_mslp": 4659
+     }
+    }
+   },
+   {
+    "sample_id": "20210105T00Z",
+    "load_s": 0.251,
+    "source_status": {
+     "metar": "ok",
+     "aircraft": "ok",
+     "drifter": "ok"
+    },
+    "tokens": {
+     "metar": {
+      "n": 17363,
+      "status": "ok",
+      "n_valid_slots": 95505,
+      "latest_slot_hist": [
+       149,
+       152,
+       175,
+       188,
+       404,
+       16295
+      ],
+      "by_variable": {
+       "T2M": 3974,
+       "U10": 3946,
+       "V10": 3946,
+       "Td": 3956,
+       "MSLP": 1541
+      },
+      "n_negative_latency": 2147
+     },
+     "aircraft": {
+      "n": 31864,
+      "status": "ok",
+      "n_view_records": 94466,
+      "n_platforms": 2625,
+      "with_T": 31864,
+      "with_uv": 31675,
+      "p_p10_p50_p90": [
+       206.3,
+       396.1,
+       866.4
+      ],
+      "frac_clamped_gt1000": 0.01158
+     },
+     "drifter": {
+      "n": 10556,
+      "status": "ok",
+      "n_platforms": 1635,
+      "with_T": 4308,
+      "with_mslp": 9416
+     }
+    }
+   },
+   {
+    "sample_id": "20210105T06Z",
+    "load_s": 0.246,
+    "source_status": {
+     "metar": "ok",
+     "aircraft": "ok",
+     "drifter": "ok"
+    },
+    "tokens": {
+     "metar": {
+      "n": 16999,
+      "status": "ok",
+      "n_valid_slots": 94551,
+      "latest_slot_hist": [
+       134,
+       143,
+       130,
+       273,
+       324,
+       15995
+      ],
+      "by_variable": {
+       "T2M": 3908,
+       "U10": 3852,
+       "V10": 3852,
+       "Td": 3887,
+       "MSLP": 1500
+      },
+      "n_negative_latency": 2229
+     },
+     "aircraft": {
+      "n": 27799,
+      "status": "ok",
+      "n_view_records": 81787,
+      "n_platforms": 2060,
+      "with_T": 27799,
+      "with_uv": 27614,
+      "p_p10_p50_p90": [
+       206.3,
+       448.4,
+       886.9
+      ],
+      "frac_clamped_gt1000": 0.01338
+     },
+     "drifter": {
+      "n": 10423,
+      "status": "ok",
+      "n_platforms": 1622,
+      "with_T": 4165,
+      "with_mslp": 9347
+     }
+    }
+   },
+   {
+    "sample_id": "20210105T12Z",
+    "load_s": 0.231,
+    "source_status": {
+     "metar": "ok",
+     "aircraft": "ok",
+     "drifter": "ok"
+    },
+    "tokens": {
+     "metar": {
+      "n": 17405,
+      "status": "ok",
+      "n_valid_slots": 95288,
+      "latest_slot_hist": [
+       240,
+       158,
+       199,
+       201,
+       417,
+       16190
+      ],
+      "by_variable": {
+       "T2M": 4001,
+       "U10": 3972,
+       "V10": 3972,
+       "Td": 3975,
+       "MSLP": 1485
+      },
+      "n_negative_latency": 2149
+     },
+     "aircraft": {
+      "n": 10076,
+      "status": "ok",
+      "n_view_records": 26588,
+      "n_platforms": 746,
+      "with_T": 10076,
+      "with_uv": 9981,
+      "p_p10_p50_p90": [
+       206.2,
+       414.6,
+       893.4
+      ],
+      "frac_clamped_gt1000": 0.01042
+     },
+     "drifter": {
+      "n": 10368,
+      "status": "ok",
+      "n_platforms": 1577,
+      "with_T": 4151,
+      "with_mslp": 9324
+     }
+    }
+   },
+   {
+    "sample_id": "20210105T18Z",
+    "load_s": 0.244,
+    "source_status": {
+     "metar": "ok",
+     "aircraft": "ok",
+     "drifter": "ok"
+    },
+    "tokens": {
+     "metar": {
+      "n": 17726,
+      "status": "ok",
+      "n_valid_slots": 99455,
+      "latest_slot_hist": [
+       35,
+       48,
+       90,
+       282,
+       474,
+       16797
+      ],
+      "by_variable": {
+       "T2M": 4060,
+       "U10": 4038,
+       "V10": 4038,
+       "Td": 4036,
+       "MSLP": 1554
+      },
+      "n_negative_latency": 2510
+     },
+     "aircraft": {
+      "n": 25871,
+      "status": "ok",
+      "n_view_records": 76543,
+      "n_platforms": 1985,
+      "with_T": 25871,
+      "with_uv": 25689,
+      "p_p10_p50_p90": [
+       206.3,
+       415.9,
+       885.4
+      ],
+      "frac_clamped_gt1000": 0.01577
+     },
+     "drifter": {
+      "n": 10387,
+      "status": "ok",
+      "n_platforms": 1609,
+      "with_T": 4146,
+      "with_mslp": 9320
+     }
+    }
+   },
+   {
+    "sample_id": "20210720T00Z",
+    "load_s": 0.224,
+    "source_status": {
+     "metar": "ok",
+     "aircraft": "ok",
+     "drifter": "ok"
+    },
+    "tokens": {
+     "metar": {
+      "n": 17384,
+      "status": "ok",
+      "n_valid_slots": 95110,
+      "latest_slot_hist": [
+       117,
+       155,
+       186,
+       242,
+       514,
+       16170
+      ],
+      "by_variable": {
+       "T2M": 3983,
+       "U10": 3943,
+       "V10": 3943,
+       "Td": 3965,
+       "MSLP": 1550
+      },
+      "n_negative_latency": 2124
+     },
+     "aircraft": {
+      "n": 33072,
+      "status": "ok",
+      "n_view_records": 96059,
+      "n_platforms": 3029,
+      "with_T": 33072,
+      "with_uv": 32842,
+      "p_p10_p50_p90": [
+       216.6,
+       440.8,
+       887.0
+      ],
+      "frac_clamped_gt1000": 0.01515
+     },
+     "drifter": {
+      "n": 11840,
+      "status": "ok",
+      "n_platforms": 1654,
+      "with_T": 5864,
+      "with_mslp": 10775
+     }
+    }
+   },
+   {
+    "sample_id": "20210720T06Z",
+    "load_s": 0.23,
+    "source_status": {
+     "metar": "ok",
+     "aircraft": "ok",
+     "drifter": "ok"
+    },
+    "tokens": {
+     "metar": {
+      "n": 17110,
+      "status": "ok",
+      "n_valid_slots": 94409,
+      "latest_slot_hist": [
+       134,
+       156,
+       151,
+       326,
+       459,
+       15884
+      ],
+      "by_variable": {
+       "T2M": 3942,
+       "U10": 3868,
+       "V10": 3868,
+       "Td": 3922,
+       "MSLP": 1510
+      },
+      "n_negative_latency": 1675
+     },
+     "aircraft": {
+      "n": 32948,
+      "status": "ok",
+      "n_view_records": 100250,
+      "n_platforms": 2549,
+      "with_T": 32946,
+      "with_uv": 32698,
+      "p_p10_p50_p90": [
+       216.6,
+       466.0,
+       890.1
+      ],
+      "frac_clamped_gt1000": 0.01363
+     },
+     "drifter": {
+      "n": 11808,
+      "status": "ok",
+      "n_platforms": 1605,
+      "with_T": 5813,
+      "with_mslp": 10724
+     }
+    }
+   },
+   {
+    "sample_id": "20210720T12Z",
+    "load_s": 0.213,
+    "source_status": {
+     "metar": "ok",
+     "aircraft": "ok",
+     "drifter": "ok"
+    },
+    "tokens": {
+     "metar": {
+      "n": 17573,
+      "status": "ok",
+      "n_valid_slots": 94978,
+      "latest_slot_hist": [
+       294,
+       234,
+       181,
+       246,
+       696,
+       15922
+      ],
+      "by_variable": {
+       "T2M": 4045,
+       "U10": 3994,
+       "V10": 3994,
+       "Td": 4020,
+       "MSLP": 1520
+      },
+      "n_negative_latency": 1673
+     },
+     "aircraft": {
+      "n": 16870,
+      "status": "ok",
+      "n_view_records": 45621,
+      "n_platforms": 1306,
+      "with_T": 16870,
+      "with_uv": 16697,
+      "p_p10_p50_p90": [
+       216.6,
+       448.4,
+       895.1
+      ],
+      "frac_clamped_gt1000": 0.0147
+     },
+     "drifter": {
+      "n": 11745,
+      "status": "ok",
+      "n_platforms": 1636,
+      "with_T": 5802,
+      "with_mslp": 10657
+     }
+    }
+   },
+   {
+    "sample_id": "20210720T18Z",
+    "load_s": 0.226,
+    "source_status": {
+     "metar": "ok",
+     "aircraft": "ok",
+     "drifter": "ok"
+    },
+    "tokens": {
+     "metar": {
+      "n": 17713,
+      "status": "ok",
+      "n_valid_slots": 97294,
+      "latest_slot_hist": [
+       24,
+       49,
+       145,
+       166,
+       560,
+       16769
+      ],
+      "by_variable": {
+       "T2M": 4064,
+       "U10": 4025,
+       "V10": 4025,
+       "Td": 4037,
+       "MSLP": 1562
+      },
+      "n_negative_latency": 1998
+     },
+     "aircraft": {
+      "n": 34802,
+      "status": "ok",
+      "n_view_records": 106660,
+      "n_platforms": 2931,
+      "with_T": 34802,
+      "with_uv": 34479,
+      "p_p10_p50_p90": [
+       216.6,
+       424.3,
+       880.4
+      ],
+      "frac_clamped_gt1000": 0.01385
+     },
+     "drifter": {
+      "n": 11548,
+      "status": "ok",
+      "n_platforms": 1650,
+      "with_T": 5575,
+      "with_mslp": 10493
+     }
+    }
+   }
+  ],
+  "ok": true
+ },
+ "gaps": {
+  "train": {
+   "ids": {
+    "archive_missing": "20180812T12Z",
+    "partial_archive": "20180812T06Z"
+   },
+   "rows": [
+    {
+     "sample_id": "20180812T12Z",
+     "expected_status": "archive_missing",
+     "aircraft_status": "archive_missing",
+     "aircraft_n": 0,
+     "metar_n": 17602,
+     "drifter_n": 5252,
+     "funnel": {
+      "n_raw_rows": 0,
+      "n_tokens": 0,
+      "status": "archive_missing"
+     }
+    },
+    {
+     "sample_id": "20180812T06Z",
+     "expected_status": "partial_archive",
+     "aircraft_status": "partial_archive",
+     "aircraft_n": 0,
+     "metar_n": 17144,
+     "drifter_n": 5378,
+     "funnel": {
+      "n_raw_rows": 719,
+      "rows_by_file": {
+       "20180812T00": 719,
+       "20180812T06": 0
+      },
+      "n_report_qc_pass": 700,
+      "n_in_window": 0,
+      "n_receipt_missing_in_window": 0,
+      "n_receipt_after_cutoff_excluded": 0,
+      "n_strict_before_dedup": 0,
+      "n_tokens": 0,
+      "archive_note": "one of the two window objects is absent/empty in the archive; the window is only partially covered",
+      "status": "partial_archive"
+     }
+    }
+   ],
+   "ok": true
+  },
+  "eval": {
+   "ids": {
+    "archive_missing": "20210725T06Z",
+    "partial_archive": "20210725T00Z"
+   },
+   "rows": [
+    {
+     "sample_id": "20210725T06Z",
+     "expected_status": "archive_missing",
+     "aircraft_status": "archive_missing",
+     "aircraft_n": 0,
+     "metar_n": 16909,
+     "drifter_n": 11648,
+     "funnel": {
+      "n_raw_rows": 0,
+      "n_tokens": 0,
+      "status": "archive_missing"
+     }
+    },
+    {
+     "sample_id": "20210725T00Z",
+     "expected_status": "partial_archive",
+     "aircraft_status": "partial_archive",
+     "aircraft_n": 23087,
+     "metar_n": 17122,
+     "drifter_n": 11504,
+     "funnel": {
+      "n_raw_rows": 119556,
+      "rows_by_file": {
+       "20210724T18": 119556,
+       "20210725T00": 0
+      },
+      "n_report_qc_pass": 118199,
+      "n_in_window": 59634,
+      "n_receipt_missing_in_window": 0,
+      "n_receipt_after_cutoff_excluded": 0,
+      "n_strict_before_dedup": 59634,
+      "n_duplicates_dropped": 0,
+      "n_after_dedup": 59634,
+      "n_tokens": 59634,
+      "n_platforms": 2235,
+      "n_with_T": 59634,
+      "n_with_uv": 59506,
+      "n_with_pmsl": 0,
+      "age_h_p50_p90": [
+       4.38,
+       5.68
+      ],
+      "latency_min_p50_p95": [
+       6.8,
+       17.0
+      ],
+      "p_hpa_p10_p50_p90": [
+       216.6,
+       508.9,
+       923.1
+      ],
+      "archive_note": "one of the two window objects is absent/empty in the archive; the window is only partially covered",
+      "status": "partial_archive"
+     }
+    }
+   ],
+   "ok": true
+  }
+ },
+ "heldout_isolation": {
+  "ids": [
+   "20210105T00Z",
+   "20210105T06Z",
+   "20210105T12Z",
+   "20210105T18Z",
+   "20210720T00Z",
+   "20210720T06Z",
+   "20210720T12Z",
+   "20210720T18Z"
+  ],
+  "rows": [
+   {
+    "sample_id": "20210105T00Z",
+    "ctx_tokens": 17363,
+    "ctx_stations": 3997,
+    "heldout_records": 3830,
+    "heldout_stations": 884,
+    "intersection": 0,
+    "heldout_age_max_h": 0.9666666388511658,
+    "heldout_purpose": "r1b_eval_heldout"
+   },
+   {
+    "sample_id": "20210105T06Z",
+    "ctx_tokens": 16999,
+    "ctx_stations": 3931,
+    "heldout_records": 3475,
+    "heldout_stations": 889,
+    "intersection": 0,
+    "heldout_age_max_h": 0.9666666388511658,
+    "heldout_purpose": "r1b_eval_heldout"
+   },
+   {
+    "sample_id": "20210105T12Z",
+    "ctx_tokens": 17405,
+    "ctx_stations": 4028,
+    "heldout_records": 3626,
+    "heldout_stations": 923,
+    "intersection": 0,
+    "heldout_age_max_h": 0.8833333253860474,
+    "heldout_purpose": "r1b_eval_heldout"
+   },
+   {
+    "sample_id": "20210105T18Z",
+    "ctx_tokens": 17726,
+    "ctx_stations": 4085,
+    "heldout_records": 3659,
+    "heldout_stations": 929,
+    "intersection": 0,
+    "heldout_age_max_h": 0.800000011920929,
+    "heldout_purpose": "r1b_eval_heldout"
+   },
+   {
+    "sample_id": "20210720T00Z",
+    "ctx_tokens": 17384,
+    "ctx_stations": 3999,
+    "heldout_records": 3845,
+    "heldout_stations": 896,
+    "intersection": 0,
+    "heldout_age_max_h": 0.949999988079071,
+    "heldout_purpose": "r1b_eval_heldout"
+   },
+   {
+    "sample_id": "20210720T06Z",
+    "ctx_tokens": 17110,
+    "ctx_stations": 3961,
+    "heldout_records": 3500,
+    "heldout_stations": 906,
+    "intersection": 0,
+    "heldout_age_max_h": 0.949999988079071,
+    "heldout_purpose": "r1b_eval_heldout"
+   },
+   {
+    "sample_id": "20210720T12Z",
+    "ctx_tokens": 17573,
+    "ctx_stations": 4069,
+    "heldout_records": 3739,
+    "heldout_stations": 956,
+    "intersection": 0,
+    "heldout_age_max_h": 0.949999988079071,
+    "heldout_purpose": "r1b_eval_heldout"
+   },
+   {
+    "sample_id": "20210720T18Z",
+    "ctx_tokens": 17713,
+    "ctx_stations": 4087,
+    "heldout_records": 3783,
+    "heldout_stations": 942,
+    "intersection": 0,
+    "heldout_age_max_h": 0.949999988079071,
+    "heldout_purpose": "r1b_eval_heldout"
+   }
+  ],
+  "disjoint_every_cycle": true,
+  "ctx_stations_all_context_role": true,
+  "heldout_stations_all_heldout_role": true,
+  "stations_csv": {
+   "n": 5885,
+   "context": 4748,
+   "heldout": 1137,
+   "frozen_split": "station_role 20 % seed 42",
+   "alias_excluded": [
+    "CVRA",
+    "CWZT",
+    "CYGH",
+    "CYIO",
+    "CYVT",
+    "CZCY",
+    "PTPN"
+   ]
+  },
+  "guards": [
+   {
+    "check": "train batch refuses held-out item",
+    "refused": true
+   },
+   {
+    "check": "eval batch refuses held-out item",
+    "refused": true
+   },
+   {
+    "check": "collate refuses held-out item",
+    "refused": true
+   }
+  ],
+  "heldout_numeric_reads": 26,
+  "context_numeric_reads": 40,
+  "ok": true
+ },
+ "availability": {
+  "by_year": {
+   "2018": {
+    "cycles": 1460,
+    "metar_ok": 1460,
+    "metar_partial_archive": 0,
+    "metar_archive_missing": 0,
+    "metar_empty": 0,
+    "metar_decode_failed": 0,
+    "aircraft_ok": 1451,
+    "aircraft_partial_archive": 6,
+    "aircraft_archive_missing": 3,
+    "aircraft_empty": 0,
+    "aircraft_decode_failed": 0,
+    "drifter_ok": 1460,
+    "drifter_partial_archive": 0,
+    "drifter_archive_missing": 0,
+    "drifter_empty": 0,
+    "drifter_decode_failed": 0,
+    "metar_view_records_median": 17671.75,
+    "aircraft_view_records_median": 148452.0,
+    "drifter_view_records_median": 5055.5,
+    "note": "view records = strict V1 view rows (METAR: context station×variable tokens; ACARS before thinning; drifter before nothing) from the published manifests"
+   },
+   "2019": {
+    "cycles": 1460,
+    "metar_ok": 1460,
+    "metar_partial_archive": 0,
+    "metar_archive_missing": 0,
+    "metar_empty": 0,
+    "metar_decode_failed": 0,
+    "aircraft_ok": 1460,
+    "aircraft_partial_archive": 0,
+    "aircraft_archive_missing": 0,
+    "aircraft_empty": 0,
+    "aircraft_decode_failed": 0,
+    "drifter_ok": 1460,
+    "drifter_partial_archive": 0,
+    "drifter_archive_missing": 0,
+    "drifter_empty": 0,
+    "drifter_decode_failed": 0,
+    "metar_view_records_median": 17779.5,
+    "aircraft_view_records_median": 159049.75,
+    "drifter_view_records_median": 4895.0,
+    "note": "view records = strict V1 view rows (METAR: context station×variable tokens; ACARS before thinning; drifter before nothing) from the published manifests"
+   },
+   "2020": {
+    "cycles": 1464,
+    "metar_ok": 1464,
+    "metar_partial_archive": 0,
+    "metar_archive_missing": 0,
+    "metar_empty": 0,
+    "metar_decode_failed": 0,
+    "aircraft_ok": 1441,
+    "aircraft_partial_archive": 16,
+    "aircraft_archive_missing": 7,
+    "aircraft_empty": 0,
+    "aircraft_decode_failed": 0,
+    "drifter_ok": 1464,
+    "drifter_partial_archive": 0,
+    "drifter_archive_missing": 0,
+    "drifter_empty": 0,
+    "drifter_decode_failed": 0,
+    "metar_view_records_median": 17479.0,
+    "aircraft_view_records_median": 62633.5,
+    "drifter_view_records_median": 5102.0,
+    "note": "view records = strict V1 view rows (METAR: context station×variable tokens; ACARS before thinning; drifter before nothing) from the published manifests"
+   },
+   "2021": {
+    "cycles": 1460,
+    "metar_ok": 1460,
+    "metar_partial_archive": 0,
+    "metar_archive_missing": 0,
+    "metar_empty": 0,
+    "metar_decode_failed": 0,
+    "aircraft_ok": 1424,
+    "aircraft_partial_archive": 8,
+    "aircraft_archive_missing": 28,
+    "aircraft_empty": 0,
+    "aircraft_decode_failed": 0,
+    "drifter_ok": 1460,
+    "drifter_partial_archive": 0,
+    "drifter_archive_missing": 0,
+    "drifter_empty": 0,
+    "drifter_decode_failed": 0,
+    "metar_view_records_median": 17480.0,
+    "aircraft_view_records_median": 89872.25,
+    "drifter_view_records_median": 10768.25,
+    "note": "view records = strict V1 view rows (METAR: context station×variable tokens; ACARS before thinning; drifter before nothing) from the published manifests"
+   }
+  },
+  "months_over_5pct_acars_gap": [
+   {
+    "year": 2020,
+    "month": 3,
+    "n_cycles": 31,
+    "aircraft_archive_missing": 0,
+    "aircraft_partial_archive": 2
+   },
+   {
+    "year": 2020,
+    "month": 5,
+    "n_cycles": 31,
+    "aircraft_archive_missing": 0,
+    "aircraft_partial_archive": 5
+   },
+   {
+    "year": 2020,
+    "month": 5,
+    "n_cycles": 31,
+    "aircraft_archive_missing": 0,
+    "aircraft_partial_archive": 3
+   },
+   {
+    "year": 2020,
+    "month": 5,
+    "n_cycles": 31,
+    "aircraft_archive_missing": 1,
+    "aircraft_partial_archive": 2
+   },
+   {
+    "year": 2021,
+    "month": 7,
+    "n_cycles": 31,
+    "aircraft_archive_missing": 1,
+    "aircraft_partial_archive": 2
+   },
+   {
+    "year": 2021,
+    "month": 7,
+    "n_cycles": 31,
+    "aircraft_archive_missing": 2,
+    "aircraft_partial_archive": 0
+   },
+   {
+    "year": 2021,
+    "month": 7,
+    "n_cycles": 31,
+    "aircraft_archive_missing": 2,
+    "aircraft_partial_archive": 0
+   },
+   {
+    "year": 2021,
+    "month": 7,
+    "n_cycles": 31,
+    "aircraft_archive_missing": 2,
+    "aircraft_partial_archive": 0
+   },
+   {
+    "year": 2021,
+    "month": 8,
+    "n_cycles": 31,
+    "aircraft_archive_missing": 1,
+    "aircraft_partial_archive": 2
+   },
+   {
+    "year": 2021,
+    "month": 8,
+    "n_cycles": 31,
+    "aircraft_archive_missing": 2,
+    "aircraft_partial_archive": 0
+   },
+   {
+    "year": 2021,
+    "month": 8,
+    "n_cycles": 31,
+    "aircraft_archive_missing": 2,
+    "aircraft_partial_archive": 0
+   },
+   {
+    "year": 2021,
+    "month": 8,
+    "n_cycles": 31,
+    "aircraft_archive_missing": 2,
+    "aircraft_partial_archive": 0
+   },
+   {
+    "year": 2021,
+    "month": 9,
+    "n_cycles": 30,
+    "aircraft_archive_missing": 1,
+    "aircraft_partial_archive": 2
+   },
+   {
+    "year": 2021,
+    "month": 9,
+    "n_cycles": 30,
+    "aircraft_archive_missing": 2,
+    "aircraft_partial_archive": 0
+   },
+   {
+    "year": 2021,
+    "month": 9,
+    "n_cycles": 30,
+    "aircraft_archive_missing": 2,
+    "aircraft_partial_archive": 0
+   },
+   {
+    "year": 2021,
+    "month": 9,
+    "n_cycles": 30,
+    "aircraft_archive_missing": 2,
+    "aircraft_partial_archive": 0
+   },
+   {
+    "year": 2021,
+    "month": 10,
+    "n_cycles": 31,
+    "aircraft_archive_missing": 1,
+    "aircraft_partial_archive": 2
+   },
+   {
+    "year": 2021,
+    "month": 10,
+    "n_cycles": 31,
+    "aircraft_archive_missing": 2,
+    "aircraft_partial_archive": 0
+   },
+   {
+    "year": 2021,
+    "month": 10,
+    "n_cycles": 31,
+    "aircraft_archive_missing": 2,
+    "aircraft_partial_archive": 0
+   },
+   {
+    "year": 2021,
+    "month": 10,
+    "n_cycles": 31,
+    "aircraft_archive_missing": 2,
+    "aircraft_partial_archive": 0
+   }
+  ],
+  "strata_2021": {
+   "acars_common_complete": 1424,
+   "acars_archive_missing": 28,
+   "acars_partial": 8,
+   "metar_drifter_available_all": true,
+   "primary_comparison": "all 1,460 cycles (strata are sensitivity diagnostics only)"
+  },
+  "n_rows": 192,
+  "csv": "/home/user/hdd/jialiang/offgrid-da/data/research_v2_r1b/20261225T182136Z/b1/source_availability_2018_2021.csv"
+ },
+ "era5_shards": {
+  "seed": {
+   "ledger": "/home/user/hdd/jialiang/offgrid-da/data/research_v2_r1b/20261225T182136Z/b1/era5_shard_shas.json",
+   "status": "exists",
+   "entries": 16
+  },
+  "n": 16,
+  "seconds": 0.1,
+  "ledger_entries": 16,
+  "ledger_sha256": "86292e81e968c42fe87977f7e9926369b7613e70ad9e20a2bb79e1eccf786a89",
+  "historical_record": "D5 era5/sha.json covers 2008–2017 and 2021 was verified in R0; 2018–2020 have no published historical sha — recorded once here from the permitted non-sealed shards and cross-checked (size, time axis, grid, availability table); not claimed as historical provenance",
+  "ok": true
+ },
+ "era5_shard_rows": [
+  {
+   "shard": "era5_240_2018_0h.nc",
+   "bytes": 3476696559,
+   "sha256": "528179f248dc28cb88e4897b7063d03d1d27b0f0782e55bae331ca4339665e36",
+   "how": "stat_unchanged_since_verified",
+   "hash_s": null,
+   "n_times": 365,
+   "n_times_published": [
+    365
+   ],
+   "first": "2018-01-01 00:00:00",
+   "last": "2018-12-31 00:00:00",
+   "grid_ok": true,
+   "published_present": true,
+   "ok": true
+  },
+  {
+   "shard": "era5_240_2018_12h.nc",
+   "bytes": 3476696559,
+   "sha256": "169730d9501f79d605b1a7907dcbe6fa6bc53c37cfc64b16ae4eca0f96a56b9d",
+   "how": "stat_unchanged_since_verified",
+   "hash_s": null,
+   "n_times": 365,
+   "n_times_published": [
+    365
+   ],
+   "first": "2018-01-01 12:00:00",
+   "last": "2018-12-31 12:00:00",
+   "grid_ok": true,
+   "published_present": true,
+   "ok": true
+  },
+  {
+   "shard": "era5_240_2018_18h.nc",
+   "bytes": 3476696559,
+   "sha256": "e368d57fcc9e893899fc971471b2b6dfc9f04be561b6590d4db54d2cadd6df53",
+   "how": "stat_unchanged_since_verified",
+   "hash_s": null,
+   "n_times": 365,
+   "n_times_published": [
+    365
+   ],
+   "first": "2018-01-01 18:00:00",
+   "last": "2018-12-31 18:00:00",
+   "grid_ok": true,
+   "published_present": true,
+   "ok": true
+  },
+  {
+   "shard": "era5_240_2018_6h.nc",
+   "bytes": 3476696559,
+   "sha256": "42348ef5aada94a430b2fa28635745c96e67bd41e7bffd3ab51a2504eb218e2e",
+   "how": "stat_unchanged_since_verified",
+   "hash_s": null,
+   "n_times": 365,
+   "n_times_published": [
+    365
+   ],
+   "first": "2018-01-01 06:00:00",
+   "last": "2018-12-31 06:00:00",
+   "grid_ok": true,
+   "published_present": true,
+   "ok": true
+  },
+  {
+   "shard": "era5_240_2019_0h.nc",
+   "bytes": 3476696559,
+   "sha256": "23b5df9cb54eb74d6bf3ebcbef671bb8c86bb15208a55b760f9a54965d018fe8",
+   "how": "stat_unchanged_since_verified",
+   "hash_s": null,
+   "n_times": 365,
+   "n_times_published": [
+    365
+   ],
+   "first": "2019-01-01 00:00:00",
+   "last": "2019-12-31 00:00:00",
+   "grid_ok": true,
+   "published_present": true,
+   "ok": true
+  },
+  {
+   "shard": "era5_240_2019_12h.nc",
+   "bytes": 3476696559,
+   "sha256": "c621930ff4dd314e11fb46fe5563ef3926a610455ac47f4da2a38d47ade2fce1",
+   "how": "stat_unchanged_since_verified",
+   "hash_s": null,
+   "n_times": 365,
+   "n_times_published": [
+    365
+   ],
+   "first": "2019-01-01 12:00:00",
+   "last": "2019-12-31 12:00:00",
+   "grid_ok": true,
+   "published_present": true,
+   "ok": true
+  },
+  {
+   "shard": "era5_240_2019_18h.nc",
+   "bytes": 3476696559,
+   "sha256": "78ac429067a98ae624e4667c88b95b5f2d230b0dd6fce5123a5ddbe7360a6a29",
+   "how": "stat_unchanged_since_verified",
+   "hash_s": null,
+   "n_times": 365,
+   "n_times_published": [
+    365
+   ],
+   "first": "2019-01-01 18:00:00",
+   "last": "2019-12-31 18:00:00",
+   "grid_ok": true,
+   "published_present": true,
+   "ok": true
+  },
+  {
+   "shard": "era5_240_2019_6h.nc",
+   "bytes": 3476696559,
+   "sha256": "3713b62fadedf5ed40b4b52c54b3aabc17e99dcc482379ac734ef846bcf57929",
+   "how": "stat_unchanged_since_verified",
+   "hash_s": null,
+   "n_times": 365,
+   "n_times_published": [
+    365
+   ],
+   "first": "2019-01-01 06:00:00",
+   "last": "2019-12-31 06:00:00",
+   "grid_ok": true,
+   "published_present": true,
+   "ok": true
+  },
+  {
+   "shard": "era5_240_2020_0h.nc",
+   "bytes": 3486221687,
+   "sha256": "2c9e0e839585009f9c7411e64db0bc72b942dcb8a5e62df2ca2b7bc77edccddb",
+   "how": "stat_unchanged_since_verified",
+   "hash_s": null,
+   "n_times": 366,
+   "n_times_published": [
+    366
+   ],
+   "first": "2020-01-01 00:00:00",
+   "last": "2020-12-31 00:00:00",
+   "grid_ok": true,
+   "published_present": true,
+   "ok": true
+  },
+  {
+   "shard": "era5_240_2020_12h.nc",
+   "bytes": 3486221687,
+   "sha256": "6390a7b00563c7d156fef8c10d78e6aa6d282430a9b705a2942a126ec9726b19",
+   "how": "stat_unchanged_since_verified",
+   "hash_s": null,
+   "n_times": 366,
+   "n_times_published": [
+    366
+   ],
+   "first": "2020-01-01 12:00:00",
+   "last": "2020-12-31 12:00:00",
+   "grid_ok": true,
+   "published_present": true,
+   "ok": true
+  },
+  {
+   "shard": "era5_240_2020_18h.nc",
+   "bytes": 3486221687,
+   "sha256": "61eb8b534e3253c3cacbdf77f8c275de09113c89b50e85a378f960301fd7435d",
+   "how": "stat_unchanged_since_verified",
+   "hash_s": null,
+   "n_times": 366,
+   "n_times_published": [
+    366
+   ],
+   "first": "2020-01-01 18:00:00",
+   "last": "2020-12-31 18:00:00",
+   "grid_ok": true,
+   "published_present": true,
+   "ok": true
+  },
+  {
+   "shard": "era5_240_2020_6h.nc",
+   "bytes": 3486221687,
+   "sha256": "56a4f6883da23c58dfb9db1ec95a4352cf6cc14e06a7889748f6a8e6fb1d1973",
+   "how": "stat_unchanged_since_verified",
+   "hash_s": null,
+   "n_times": 366,
+   "n_times_published": [
+    366
+   ],
+   "first": "2020-01-01 06:00:00",
+   "last": "2020-12-31 06:00:00",
+   "grid_ok": true,
+   "published_present": true,
+   "ok": true
+  },
+  {
+   "shard": "era5_240_2021_0h.nc",
+   "bytes": 3476696559,
+   "sha256": "f2e4cbc0b6421721ede3f7e2e67f1412f855aab093d1ecd850e4d94db47c35a5",
+   "how": "stat_unchanged_since_verified",
+   "hash_s": null,
+   "n_times": 365,
+   "n_times_published": [
+    365
+   ],
+   "first": "2021-01-01 00:00:00",
+   "last": "2021-12-31 00:00:00",
+   "grid_ok": true,
+   "published_present": true,
+   "ok": true
+  },
+  {
+   "shard": "era5_240_2021_12h.nc",
+   "bytes": 3476696559,
+   "sha256": "a1cca074da9a428cae251baa9b84b993c8d335ef14c89a8c59d176eaca5cd9d2",
+   "how": "stat_unchanged_since_verified",
+   "hash_s": null,
+   "n_times": 365,
+   "n_times_published": [
+    365
+   ],
+   "first": "2021-01-01 12:00:00",
+   "last": "2021-12-31 12:00:00",
+   "grid_ok": true,
+   "published_present": true,
+   "ok": true
+  },
+  {
+   "shard": "era5_240_2021_18h.nc",
+   "bytes": 3476696559,
+   "sha256": "19d38bbc94d41d5d1f884d14be654ff5894914aae8f0b199ee4a53e20617de59",
+   "how": "stat_unchanged_since_verified",
+   "hash_s": null,
+   "n_times": 365,
+   "n_times_published": [
+    365
+   ],
+   "first": "2021-01-01 18:00:00",
+   "last": "2021-12-31 18:00:00",
+   "grid_ok": true,
+   "published_present": true,
+   "ok": true
+  },
+  {
+   "shard": "era5_240_2021_6h.nc",
+   "bytes": 3476696559,
+   "sha256": "ce6ae572eee59121f823936abda7ac298ba4dd67de3c9d34f0eb681ed9c4b419",
+   "how": "stat_unchanged_since_verified",
+   "hash_s": null,
+   "n_times": 365,
+   "n_times_published": [
+    365
+   ],
+   "first": "2021-01-01 06:00:00",
+   "last": "2021-12-31 06:00:00",
+   "grid_ok": true,
+   "published_present": true,
+   "ok": true
+  }
+ ],
+ "obs_stats": {
+  "ids_sha256": "b2cb39d87de381bccb592b08e825917a267858ea12a10aecf0374cc0391ed9f7",
+  "n": 288,
+  "first": "20180105T00Z",
+  "last": "20201220T18Z",
+  "per_seed": {
+   "42": {
+    "sha256": "f17ca2d67040a1139deb91faf9b4ec93f1911cf5d866cfdf75b41ce8fb89f7f2",
+    "path": "/home/user/hdd/jialiang/offgrid-da/data/research_v2_r1b/20261225T182136Z/b1/obs_stats_s42.json",
+    "n_cycles": 288,
+    "zero_variance": [],
+    "empty": [
+     "metar/Td/d"
+    ],
+    "required_support_missing": [],
+    "keys": {
+     "aircraft/T": {
+      "y": {
+       "n": 10228268,
+       "mean": 251.4839202553529,
+       "std": 26.72783132991883
+      },
+      "d": {
+       "n": 10228268,
+       "mean": 0.05388951745877624,
+       "std": 1.5701561664057346
+      },
+      "supported": true,
+      "innovation_valid": true,
+      "age_h_mean": 3.404154334868641,
+      "latency_min_mean": 7.678564105294603,
+      "n_negative_latency": 473
+     },
+     "aircraft/U": {
+      "y": {
+       "n": 10168776,
+       "mean": 13.733718880542257,
+       "std": 16.25835770067027
+      },
+      "d": {
+       "n": 10168776,
+       "mean": 0.08568469311865494,
+       "std": 3.915243279271874
+      },
+      "supported": true,
+      "innovation_valid": true,
+      "age_h_mean": 3.4056796391923196,
+      "latency_min_mean": 7.670912037411001,
+      "n_negative_latency": 474
+     },
+     "aircraft/V": {
+      "y": {
+       "n": 10168776,
+       "mean": 0.8692396975456975,
+       "std": 12.490289266346375
+      },
+      "d": {
+       "n": 10168776,
+       "mean": -0.032673057322416765,
+       "std": 4.677826205996846
+      },
+      "supported": true,
+      "innovation_valid": true,
+      "age_h_mean": 3.4056796391923196,
+      "latency_min_mean": 7.670912037411001,
+      "n_negative_latency": 474
+     },
+     "drifter/MSLP": {
+      "y": {
+       "n": 1322897,
+       "mean": 101568.08694856818,
+       "std": 894.2290806945623
+      },
+      "d": {
+       "n": 1322897,
+       "mean": -0.958056043694811,
+       "std": 353.55704758798004
+      },
+      "supported": true,
+      "innovation_valid": true,
+      "age_h_mean": 2.8761328093275096,
+      "latency_min_mean": 28.3771457641827,
+      "n_negative_latency": 11509
+     },
+     "drifter/T2M": {
+      "y": {
+       "n": 1136619,
+       "mean": 290.0826085261729,
+       "std": 8.971462839784431
+      },
+      "d": {
+       "n": 1136619,
+       "mean": 0.20669705382036252,
+       "std": 2.3031688043337826
+      },
+      "supported": true,
+      "innovation_valid": true,
+      "age_h_mean": 2.890202711127464,
+      "latency_min_mean": 28.71979528760297,
+      "n_negative_latency": 11591
+     },
+     "metar/MSLP": {
+      "y": {
+       "n": 2546234,
+       "mean": 101612.40829790191,
+       "std": 823.7598961682869
+      },
+      "d": {
+       "n": 2546234,
+       "mean": 2.110727701352837,
+       "std": 211.40438373049034
+      },
+      "supported": true,
+      "innovation_valid": true,
+      "age_h_mean": 2.5725094334058234,
+      "latency_min_mean": 7.286425363890357,
+      "n_negative_latency": 85
+     },
+     "metar/T2M": {
+      "y": {
+       "n": 6508494,
+       "mean": 286.0209397847809,
+       "std": 12.84792497709554
+      },
+      "d": {
+       "n": 6508494,
+       "mean": 0.1790770821533246,
+       "std": 3.4544495909138564
+      },
+      "supported": true,
+      "innovation_valid": true,
+      "age_h_mean": 2.5754602527456694,
+      "latency_min_mean": 7.7156564944209824,
+      "n_negative_latency": 133180
+     },
+     "metar/Td": {
+      "y": {
+       "n": 6470175,
+       "mean": 279.62354391873225,
+       "std": 11.826858503564416
+      },
+      "d": {
+       "n": 0,
+       "mean": 0.0,
+       "std": 1.0
+      },
+      "supported": false,
+      "innovation_valid": false,
+      "age_h_mean": 2.575663134139466,
+      "latency_min_mean": 7.693346006869985,
+      "n_negative_latency": 133020
+     },
+     "metar/U10": {
+      "y": {
+       "n": 6270385,
+       "mean": 0.2650756661497954,
+       "std": 3.13653985423205
+      },
+      "d": {
+       "n": 6270385,
+       "mean": -0.008503154211940653,
+       "std": 2.194666680358118
+      },
+      "supported": true,
+      "innovation_valid": true,
+      "age_h_mean": 2.5811515990665725,
+      "latency_min_mean": 7.673522120252584,
+      "n_negative_latency": 128804
+     },
+     "metar/V10": {
+      "y": {
+       "n": 6270385,
+       "mean": 0.06992470409553257,
+       "std": 3.119778491428667
+      },
+      "d": {
+       "n": 6270385,
+       "mean": -0.05273472962649232,
+       "std": 2.1794301188480754
+      },
+      "supported": true,
+      "innovation_valid": true,
+      "age_h_mean": 2.5811515990665725,
+      "latency_min_mean": 7.673522120252584,
+      "n_negative_latency": 128804
+     }
+    },
+    "base": {
+     "seed": 42,
+     "path": "/home/user/hdd/jialiang/offgrid-da/data/research_v2_r0_r1a/20261223T144428Z/r1a/A0_s42/best.pt",
+     "sha256": "8bfdb03ac601b859bd949fca350db28e2680343c05863856e5894f9e20d8dbb3",
+     "base_state_sha256": "15e45e3941c0b6f54a507c16568ece23e0ef8c8cbf2e735c78cdb7ba0de167b3",
+     "params": 4209880,
+     "tensors": 255,
+     "dtype": "float32",
+     "step": 73060,
+     "best_score_recorded": 0.9146292425569487,
+     "plan_score_2021": 0.91462924255695
+    },
+    "elapsed_s": 44.5
+   },
+   "43": {
+    "sha256": "6e33609d350dfd62138074503ee2a0b56f01293791c6e1cbde39b7571246e17b",
+    "path": "/home/user/hdd/jialiang/offgrid-da/data/research_v2_r1b/20261225T182136Z/b1/obs_stats_s43.json",
+    "n_cycles": 288,
+    "zero_variance": [],
+    "empty": [
+     "metar/Td/d"
+    ],
+    "required_support_missing": [],
+    "keys": {
+     "aircraft/T": {
+      "y": {
+       "n": 10228268,
+       "mean": 251.4839202553529,
+       "std": 26.72783132991883
+      },
+      "d": {
+       "n": 10228268,
+       "mean": 0.053766492806489444,
+       "std": 1.5703197876469308
+      },
+      "supported": true,
+      "innovation_valid": true,
+      "age_h_mean": 3.404154334868641,
+      "latency_min_mean": 7.678564105294603,
+      "n_negative_latency": 473
+     },
+     "aircraft/U": {
+      "y": {
+       "n": 10168776,
+       "mean": 13.733718880542257,
+       "std": 16.25835770067027
+      },
+      "d": {
+       "n": 10168776,
+       "mean": 0.08668142253537359,
+       "std": 3.915599710166219
+      },
+      "supported": true,
+      "innovation_valid": true,
+      "age_h_mean": 3.4056796391923196,
+      "latency_min_mean": 7.670912037411001,
+      "n_negative_latency": 474
+     },
+     "aircraft/V": {
+      "y": {
+       "n": 10168776,
+       "mean": 0.8692396975456975,
+       "std": 12.490289266346375
+      },
+      "d": {
+       "n": 10168776,
+       "mean": -0.03206129358609729,
+       "std": 4.679819468666016
+      },
+      "supported": true,
+      "innovation_valid": true,
+      "age_h_mean": 3.4056796391923196,
+      "latency_min_mean": 7.670912037411001,
+      "n_negative_latency": 474
+     },
+     "drifter/MSLP": {
+      "y": {
+       "n": 1322897,
+       "mean": 101568.08694856818,
+       "std": 894.2290806945623
+      },
+      "d": {
+       "n": 1322897,
+       "mean": -0.8047451047887773,
+       "std": 353.54829374103304
+      },
+      "supported": true,
+      "innovation_valid": true,
+      "age_h_mean": 2.8761328093275096,
+      "latency_min_mean": 28.3771457641827,
+      "n_negative_latency": 11509
+     },
+     "drifter/T2M": {
+      "y": {
+       "n": 1136619,
+       "mean": 290.0826085261729,
+       "std": 8.971462839784431
+      },
+      "d": {
+       "n": 1136619,
+       "mean": 0.20573646723050018,
+       "std": 2.3028665383164246
+      },
+      "supported": true,
+      "innovation_valid": true,
+      "age_h_mean": 2.890202711127464,
+      "latency_min_mean": 28.71979528760297,
+      "n_negative_latency": 11591
+     },
+     "metar/MSLP": {
+      "y": {
+       "n": 2546234,
+       "mean": 101612.40829790191,
+       "std": 823.7598961682869
+      },
+      "d": {
+       "n": 2546234,
+       "mean": 2.136248600113849,
+       "std": 211.3785881039902
+      },
+      "supported": true,
+      "innovation_valid": true,
+      "age_h_mean": 2.5725094334058234,
+      "latency_min_mean": 7.286425363890357,
+      "n_negative_latency": 85
+     },
+     "metar/T2M": {
+      "y": {
+       "n": 6508494,
+       "mean": 286.0209397847809,
+       "std": 12.84792497709554
+      },
+      "d": {
+       "n": 6508494,
+       "mean": 0.1797039477242483,
+       "std": 3.4540645459839086
+      },
+      "supported": true,
+      "innovation_valid": true,
+      "age_h_mean": 2.5754602527456694,
+      "latency_min_mean": 7.7156564944209824,
+      "n_negative_latency": 133180
+     },
+     "metar/Td": {
+      "y": {
+       "n": 6470175,
+       "mean": 279.62354391873225,
+       "std": 11.826858503564416
+      },
+      "d": {
+       "n": 0,
+       "mean": 0.0,
+       "std": 1.0
+      },
+      "supported": false,
+      "innovation_valid": false,
+      "age_h_mean": 2.575663134139466,
+      "latency_min_mean": 7.693346006869985,
+      "n_negative_latency": 133020
+     },
+     "metar/U10": {
+      "y": {
+       "n": 6270385,
+       "mean": 0.2650756661497954,
+       "std": 3.13653985423205
+      },
+      "d": {
+       "n": 6270385,
+       "mean": -0.00782681068911462,
+       "std": 2.1948127011091776
+      },
+      "supported": true,
+      "innovation_valid": true,
+      "age_h_mean": 2.5811515990665725,
+      "latency_min_mean": 7.673522120252584,
+      "n_negative_latency": 128804
+     },
+     "metar/V10": {
+      "y": {
+       "n": 6270385,
+       "mean": 0.06992470409553257,
+       "std": 3.119778491428667
+      },
+      "d": {
+       "n": 6270385,
+       "mean": -0.05336983968139832,
+       "std": 2.1793040300723647
+      },
+      "supported": true,
+      "innovation_valid": true,
+      "age_h_mean": 2.5811515990665725,
+      "latency_min_mean": 7.673522120252584,
+      "n_negative_latency": 128804
+     }
+    },
+    "base": {
+     "seed": 43,
+     "path": "/home/user/hdd/jialiang/offgrid-da/data/research_v2_r0_r1a/20261223T144428Z/r1a/A0_s43/best.pt",
+     "sha256": "5aa38cd5af0db883e7a09b81b16a83e165cc4dc993738ad76bc0ccd347df3990",
+     "base_state_sha256": "537ec6726d204f1d42e5e30f73de15d59734a57a1fa901ef71ef83b595db7153",
+     "params": 4209880,
+     "tensors": 255,
+     "dtype": "float32",
+     "step": 73060,
+     "best_score_recorded": 0.9144394647229878,
+     "plan_score_2021": 0.91443946472299
+    },
+    "elapsed_s": 45.1
+   }
+  },
+  "device": {
+   "physical_index": 3,
+   "uuid": "7f325da3-4c4e-9abc-9b82-13bd9b7dac72",
+   "name": "NVIDIA RTX PRO 6000 Blackwell Workstation Edition",
+   "cuda_visible_devices": "3",
+   "memory_used_MiB_at_start": 15,
+   "memory_total_MiB": 97247,
+   "utilization_percent_at_start": 0,
+   "torch_cuda_version": "13.0",
+   "total_memory_GiB": 94.97,
+   "torch_version": "2.13.0+cu130",
+   "inside_process_device": "cuda:0"
+  },
+  "y_stats_seed_max_abs_diff": {
+   "aircraft/T": 0.0,
+   "aircraft/U": 0.0,
+   "aircraft/V": 0.0,
+   "drifter/MSLP": 0.0,
+   "drifter/T2M": 0.0,
+   "metar/MSLP": 0.0,
+   "metar/T2M": 0.0,
+   "metar/Td": 0.0,
+   "metar/U10": 0.0,
+   "metar/V10": 0.0
+  },
+  "y_stats_identical_across_seeds": true,
+  "d_stats_seed_diff": {
+   "aircraft/T": {
+    "mean": 0.00012302465228679338,
+    "std": -0.00016362124119617683
+   },
+   "aircraft/U": {
+    "mean": -0.0009967294167186475,
+    "std": -0.00035643089434511666
+   },
+   "aircraft/V": {
+    "mean": -0.000611763736319472,
+    "std": -0.001993262669170548
+   },
+   "drifter/MSLP": {
+    "mean": -0.15331093890603376,
+    "std": 0.008753846947001875
+   },
+   "drifter/T2M": {
+    "mean": 0.0009605865898623389,
+    "std": 0.0003022660173579439
+   },
+   "metar/MSLP": {
+    "mean": -0.025520898761012045,
+    "std": 0.0257956265001269
+   },
+   "metar/T2M": {
+    "mean": -0.0006268655709237014,
+    "std": 0.000385044929947842
+   },
+   "metar/U10": {
+    "mean": -0.0006763435228260336,
+    "std": -0.00014602075105951684
+   },
+   "metar/V10": {
+    "mean": 0.0006351100549060046,
+    "std": 0.00012608877571063104
+   }
+  },
+  "td_innovation_valid": false,
+  "td_supported": false,
+  "required_support_ok": true,
+  "elapsed_s": 90.0,
+  "gpu_seconds": 90.0,
+  "ok": true
+ },
+ "obs_stats_sha256": {
+  "42": "f17ca2d67040a1139deb91faf9b4ec93f1911cf5d866cfdf75b41ce8fb89f7f2",
+  "43": "6e33609d350dfd62138074503ee2a0b56f01293791c6e1cbde39b7571246e17b"
+ },
+ "contract": {
+  "background": "AIFS-single-1.1 +6h via V1.0.1 assembled manifest (sha per file); 82 ch; decade normalisation",
+  "target": "ERA5 1.5° WB2 shards (sha ledger)",
+  "views": "V1.0.1 three-source cycle views (sha per file; rule signature per file)",
+  "metar": "context role, alias-excluded removed, 6 hourly slots; held-out role never returned",
+  "acars": "c0_track_10min_50hpa_cap24 thinning; T/u/v masks; p_hpa + p_source",
+  "drifter": "T2M/MSLP; wind masked",
+  "window": "t−6h < obs ≤ t (open / closed), receipt ≤ t+30 min, V1 de-dup; negative latencies kept and flagged",
+  "gaps": "ok / partial_archive / archive_missing / empty / decode_failed kept distinct; explicit empty block; no deletion / interpolation",
+  "operator": "dataset_v1.operator.state_equiv logp, surface clamp 1050 hPa; Td unsupported → innovation_valid False",
+  "normalisation": "y and d per source × variable, float64, 288 fixed 2018–2020 cycles (days 5/20 × 12 months × 4 phases), per seed A0; zero-variance scale = 1 (recorded); nothing fitted on 2021 / held-out"
+ },
+ "budget": {
+  "gpu_hours_used": 0.0627,
+  "gpu_limit_hours": 36.0,
+  "hdd_on_disk_GiB": 0.0,
+  "hdd_peak_limit_GiB": 35,
+  "lru_cache_GiB": 0.0,
+  "lru_cache_limit_GiB": 12,
+  "nvme_new_GiB": 0.0,
+  "n_events": 10
+ },
+ "ok": true
+}
