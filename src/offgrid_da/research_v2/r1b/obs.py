@@ -30,6 +30,7 @@ DRIFTER_VARS = {"T2M": ("T_k", V_T), "MSLP": ("pmsl_pa", V_PMSL)}
 ACARS_P_SOURCES = ("prlc_direct", "flvl_std_atm", "flvlst_std_atm", "psal_std_atm", "ialt_std_atm", "none")
 EPOCH_NAIVE = pd.Timestamp("2018-01-01T00:00:00"); EPOCH_UTC = pd.Timestamp("2018-01-01T00:00:00Z")
 GAP_STATUS = ("partial_archive", "archive_missing", "empty", "decode_failed", "view_missing")
+POSITION_TOL_DEG = 1e-4; POSITION_TOL_M = 1.0                                                   # beyond float rounding; the V1.0.1 scan found no jitter at all
 # which observed quantity has a state counterpart through the V1 operator (plan §2.3): Td has none → innovation_valid False, numeric dims zero
 SUPPORTED = {("metar", "T2M"): True, ("metar", "U10"): True, ("metar", "V10"): True, ("metar", "Td"): False, ("metar", "MSLP"): True,
              ("aircraft", "T"): True, ("aircraft", "U"): True, ("aircraft", "V"): True, ("drifter", "T2M"): True, ("drifter", "MSLP"): True}
@@ -66,8 +67,12 @@ def funnel_summary(f: dict) -> dict:
 def metar_tokens(z, valid, heldout: bool = False, window_h: int = METAR_SLOTS) -> dict:
     """Context (``heldout=False``) or held-out (``heldout=True``) station × variable tokens with six hourly slots.
 
-    Context input = role 0 AND alias_excluded 0; held-out = role 1 (only the ``r1b_eval_heldout`` purpose ever asks for it)."""
-    z = {k: z[k] for k in z.files}
+    Context input = role 0 AND alias_excluded 0; held-out = role 1 (only the ``r1b_eval_heldout`` purpose ever asks for it).
+    Position consistency (a METADATA rule, never values): a record whose lat / lon / elev disagrees with the latest record of its
+    (station, variable) token beyond POSITION_TOL is not merged into the token — excluded from the input in BOTH arms, counted and listed.
+    V1.0.1 scan 2026-12-25 over all 5,844 cycles (102.2 M context tokens): exactly one cycle (20200918T18Z, 271 records / 20 station
+    ids, up to 226° lon / 70.7° lat / 2,954 m — a WB2/MADIS source-side anomaly) is affected; every other cycle is exactly consistent."""
+    z = {k: z[k] for k in (z.files if hasattr(z, "files") else z)}
     if str(z["schema_version"]) != "dataset_v1.metar_cycle/1":
         raise ValueError(f"METAR view schema {str(z['schema_version'])!r} is not the V1.0.1 schema")
     valid_ts = pd.Timestamp(str(z["valid_time"]))
@@ -80,24 +85,27 @@ def metar_tokens(z, valid, heldout: bool = False, window_h: int = METAR_SLOTS) -
     idx = np.flatnonzero(ctx)
     status, funnel = view_status(z, "metar")
     if not len(idx):
-        return {**_empty("metar", "empty" if status == "ok" else status, funnel), "heldout": heldout}   # a real empty window (no context report) is distinct from a gap
+        return {**_empty("metar", "empty" if status == "ok" else status, funnel), "heldout": heldout, "n_position_inconsistent_records_excluded": 0, "position_inconsistent_stations": []}
     # group by (station, variable): tokens = distinct pairs, in the view's deterministic (station, variable) order
     st = z["station_idx"][idx].astype(np.int64); var = z["variable"][idx].astype(np.int8); b = z["bin"][idx].astype(np.int64)
     key = st * 8 + var
-    order = np.lexsort((b, key)); idx, key, b = idx[order], key[order], b[order]
-    first = np.ones(len(key), bool); first[1:] = key[1:] != key[:-1]
-    tok_idx = idx[first]; tok_key = key[first]; pos = np.cumsum(first) - 1                 # token index of every record
-    n = len(tok_idx)
+    order = np.lexsort((b, key)); idx, key, b = idx[order], key[order], b[order]; st, var = st[order], var[order]
+    first = np.ones(len(key), bool); first[1:] = key[1:] != key[:-1]; pos = np.cumsum(first) - 1                 # token index of every record
     if not ((b >= 1) & (b <= window_h)).all():
         raise ValueError("METAR bin outside 1..6")
-    slot = b - 1
     vals = z["value"][idx].astype(np.float64); obs_s = z["obs_s"][idx].astype(np.float64); recv_s = z["recv_s"][idx].astype(np.float64)
-    lat_all = z["lat"][idx].astype(np.float64); lon_all = z["lon"][idx].astype(np.float64); elev_all = z["elev"][idx].astype(np.float64)
-    # a (station, variable) pair must have one position / elevation across its slots
-    for arr, name in ((lat_all, "lat"), (lon_all, "lon"), (elev_all, "elev")):
-        if not np.all(arr == arr[first][pos]):
-            raise ValueError(f"METAR {name} differs between slots of one token")
+    lat_all = z["lat"][idx].astype(np.float64); lon_all = z["lon"][idx].astype(np.float64); elev_all = np.nan_to_num(z["elev"][idx].astype(np.float64))
+    dlat = np.abs(lat_all - lat_all[first][pos]); dlon = np.abs((lon_all - lon_all[first][pos] + 180.0) % 360.0 - 180.0); de = np.abs(elev_all - elev_all[first][pos])
+    inconsistent = (dlat > POSITION_TOL_DEG) | (dlon > POSITION_TOL_DEG) | (de > POSITION_TOL_M)
+    n_inc = int(inconsistent.sum()); inc_stations = sorted({str(z["station_id"][int(k)]) for k in st[inconsistent]}); inc_tokens = int(len(np.unique(key[inconsistent])))
+    if n_inc:
+        keep = ~inconsistent
+        idx, key, b, st, var = idx[keep], key[keep], b[keep], st[keep], var[keep]
+        vals, obs_s, recv_s, lat_all, lon_all, elev_all = vals[keep], obs_s[keep], recv_s[keep], lat_all[keep], lon_all[keep], elev_all[keep]
+        first = np.ones(len(key), bool); first[1:] = key[1:] != key[:-1]; pos = np.cumsum(first) - 1
+    tok_idx = idx[first]; tok_key = key[first]; n = len(tok_idx)
     lat = lat_all[first]; lon = lon_all[first] % 360.0; elev = elev_all[first]
+    slot = b - 1
     age_h = (t0 - obs_s) / 3600.0; lat_min = (recv_s - obs_s) / 60.0
     if not ((age_h >= 0) & (age_h <= window_h)).all():
         raise ValueError("METAR record outside (t−6h, t]")
@@ -115,7 +123,9 @@ def metar_tokens(z, valid, heldout: bool = False, window_h: int = METAR_SLOTS) -
             "station_idx": (tok_key // 8).astype(np.int32), "variable": (tok_key % 8).astype(np.int8), "lat": lat.astype(np.float32), "lon": lon.astype(np.float32), "elev_m": elev.astype(np.float32),
             "value": value.astype(np.float64), "age_h": age.astype(np.float32), "latency_min": latency.astype(np.float32), "latest_slot": latest.astype(np.int8),
             "slot_values": slot_values, "slot_age_h": slot_age, "slot_latency_min": slot_lat, "slot_mask": slot_mask, "slot_quality": slot_quality,
-            "n_negative_latency_records": int((slot_lat[slot_mask] < 0).sum())}
+            "n_negative_latency_records": int((slot_lat[slot_mask] < 0).sum()),
+            "n_position_inconsistent_records_excluded": n_inc, "n_position_inconsistent_tokens": inc_tokens, "position_inconsistent_stations": inc_stations,
+            "position_rule": f"records of a (station, variable) token whose lat / lon / elev disagree with the token's latest record by > {POSITION_TOL_DEG} deg / {POSITION_TOL_M} m are not merged (metadata only, both arms)"}
 
 
 # ---------------------------------------------------------------------------------------------- ACARS / drifter
@@ -185,7 +195,8 @@ def token_summary(obs: dict) -> dict:
         d = {"n": int(o.get("n", 0)), "status": o.get("status")}
         if s == "metar" and o.get("n"):
             d.update({"n_valid_slots": int(o["slot_mask"].sum()), "latest_slot_hist": np.bincount(o["latest_slot"], minlength=METAR_SLOTS).tolist(),
-                      "by_variable": {METAR_VARS[k]: int(v) for k, v in zip(*np.unique(o["variable"], return_counts=True))}, "n_negative_latency": int(o.get("n_negative_latency_records", 0))})
+                      "by_variable": {METAR_VARS[k]: int(v) for k, v in zip(*np.unique(o["variable"], return_counts=True))}, "n_negative_latency": int(o.get("n_negative_latency_records", 0)),
+                      "n_position_inconsistent_excluded": int(o.get("n_position_inconsistent_records_excluded", 0)), "position_inconsistent_stations": o.get("position_inconsistent_stations", [])})
         if s == "aircraft" and o.get("n"):
             d.update({"n_view_records": o["n_view_records"], "n_platforms": o["n_platforms"], "with_T": int(o["masks"]["T"].sum()), "with_uv": int(o["masks"]["U"].sum()),
                       "p_p10_p50_p90": [round(float(x), 1) for x in np.percentile(o["p_hpa"], [10, 50, 90])], "frac_clamped_gt1000": round(float(o["p_gt_1000"].mean()), 5)})

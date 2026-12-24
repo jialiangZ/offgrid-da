@@ -15,8 +15,8 @@
   "n_compared": 1460,
   "max_rel_diff": 0.0
  },
- "seconds": 187.7,
- "gpu_seconds": 179.7,
+ "seconds": 188.1,
+ "gpu_seconds": 179.5,
  "workers": 4,
  "val_seconds_per_cycle_with_observations": 0.129,
  "gpu_seconds_per_cycle_two_modes": 0.123,

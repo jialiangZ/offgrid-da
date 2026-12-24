@@ -1,30 +1,30 @@
 {
  "per_arm": {
   "REAL_s42": {
-   "train_gpu_h": 6.64,
+   "train_gpu_h": 5.0,
    "validation_gpu_h": 0.52,
-   "total_gpu_h": 7.17
+   "total_gpu_h": 5.52
   },
   "REAL_s43": {
-   "train_gpu_h": 6.64,
+   "train_gpu_h": 5.0,
    "validation_gpu_h": 0.52,
-   "total_gpu_h": 7.17
+   "total_gpu_h": 5.52
   },
   "META_s42": {
-   "train_gpu_h": 5.0,
+   "train_gpu_h": 3.56,
    "validation_gpu_h": 0.52,
-   "total_gpu_h": 5.52
+   "total_gpu_h": 4.09
   },
   "META_s43": {
-   "train_gpu_h": 5.0,
+   "train_gpu_h": 3.56,
    "validation_gpu_h": 0.52,
-   "total_gpu_h": 5.52
+   "total_gpu_h": 4.09
   }
  },
- "four_arms_gpu_h": 25.38,
- "used_before_b3_gpu_h": 1.222,
+ "four_arms_gpu_h": 19.22,
+ "used_before_b3_gpu_h": 2.774,
  "b4_allowance_gpu_h": 1.5,
- "projected_total_gpu_h": 28.1,
+ "projected_total_gpu_h": 23.49,
  "limit_gpu_h": 36.0,
  "fits": true,
  "wall_parallel": "two arms in parallel on GPU 2 / 3 → ≈ max(arm) per seed pair, two pairs sequential",
@@ -33,5 +33,5 @@
   "data_wait_s": "mean of the same segment (4 workers; the 32-cycle smoke set is cache-warm — epoch 1 of the formal run is HDD-bound and slower)",
   "validation_s_per_cycle": "A0 + two zero-head U passes per cycle (upper bound for one EMA pass)"
  },
- "hdd_peak_GiB_now": 0.175
+ "hdd_peak_GiB_now": 0.294
 }

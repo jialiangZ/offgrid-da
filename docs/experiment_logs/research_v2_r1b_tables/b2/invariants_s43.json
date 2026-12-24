@@ -52,7 +52,7 @@
    "zero_head_identity_real": true,
    "zero_head_identity_meta": true,
    "knn_identical_real_meta": true,
-   "forward_s": 0.506
+   "forward_s": 0.5
   },
   {
    "sample_id": "20180105T06Z",
@@ -105,7 +105,7 @@
    "zero_head_identity_real": true,
    "zero_head_identity_meta": true,
    "knn_identical_real_meta": true,
-   "forward_s": 0.166
+   "forward_s": 0.164
   },
   {
    "sample_id": "20180105T12Z",
@@ -211,7 +211,7 @@
    "zero_head_identity_real": true,
    "zero_head_identity_meta": true,
    "knn_identical_real_meta": true,
-   "forward_s": 0.17
+   "forward_s": 0.169
   },
   {
    "sample_id": "20200720T00Z",
@@ -794,7 +794,7 @@
    "zero_head_identity_real": true,
    "zero_head_identity_meta": true,
    "knn_identical_real_meta": true,
-   "forward_s": 0.145
+   "forward_s": 0.144
   },
   {
    "sample_id": "20210720T18Z",

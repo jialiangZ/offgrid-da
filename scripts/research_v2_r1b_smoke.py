@@ -317,8 +317,12 @@ def main() -> int:
     if a.phase == "close":
         g = close(); print("B2_CLOSE", json.dumps({"ok": g["ok"], "checks": g["checks"], "budget": {k: g["budget"][k] for k in ("four_arms_gpu_h", "projected_total_gpu_h", "fits")}})); return 0 if g["ok"] else 1
     st = X.read_state()
-    if st.get("state") != "B1_DATA_PASS":
-        raise SystemExit(f"B2 requires B1_DATA_PASS, found {st.get('state')!r}")
+    # B2 runs after B1_DATA_PASS; a re-verification after a data-layer fix that stopped the first B3 launch (state B3_META+REAL_s42) is
+    # allowed so that the acceptance evidence is regenerated with the final code before the formal restart (recorded in the ledger).
+    if st.get("state") not in ("B1_DATA_PASS", "B3_META+REAL_s42"):
+        raise SystemExit(f"B2 requires B1_DATA_PASS (or a re-verification from B3_META+REAL_s42), found {st.get('state')!r}")
+    if st.get("state") == "B3_META+REAL_s42" and a.phase != "close":
+        X.ledger_add("note", stage="B2-reverification", reason="re-running B2 acceptance after the METAR position-consistency data-layer fix that stopped the first B3 launch", phase=a.phase, seed=a.seed)
     device = torch.device("cuda:0"); dev = gpu_setup(); t_all = time.time()
     if a.phase == "regression":
         r = regression(); print("REGRESSION", json.dumps(r)); return 0 if r["passed"] else 1

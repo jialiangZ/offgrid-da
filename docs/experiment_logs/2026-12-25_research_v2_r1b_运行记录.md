@@ -59,13 +59,49 @@
 
 **状态**：`b1/data_gate.json` → **`B1_DATA_PASS`**（03:08）；提交 `3866b4e`（推送）。工程记录：gates 阶段经 4 次重跑通过（gap 文件后校字段、partial 判据、分片小时解析、`C.OUT` 引用）；stats 阶段一次在产物写毕后因打印语句退出 1 并干净重跑（GPU 计入 2 × 136 s）。
 
-## 3. B2 ｜ 唯一模型方案、工程验收与成本预检
+## 3. B2 ｜ 唯一模型方案、工程验收与成本预检（03:10 → 05:30 CST）
 
-（见 §3 正文——B2 完成后填写。）
+**结构**（`src/offgrid_da/research_v2/r1b/model.py`，锁定、本轮不赛架构）：冻结 A0 EMA 的解码特征 F [B,14,61,120,96]（detach）+ xc；每 2×2 patch 一 query（真实格点中心；末纬度行仅真实格点 −90°）= Linear(192→96)(concat(F_surface, mean F₁₄))；K 邻仅由位置决定（球面单位向量点积、分块 ≤256 query、float64、稳定 ID 并列规则，1,000 km 独立半径），METAR K80 / ACARS K48 / Drifter K24；METAR 6 槽 masked 时序编码（槽内 y/d/年龄/延迟/有效 + 槽 one-hot + 变量 one-hot + 位置/地形/有效高度标记，25 维 → 192 → 96，4 头掩码自注意力 + 残差 LN + MLP，有效槽均值）；ACARS（T/u/v 的 y/d/背景等价 + 变量 mask + p 比例 + 气压来源 one-hot + 钳制/地形标记 + 时间/位置，30 维）与 Drifter（18 维）各自 192 → 96；每源 4 头局部交叉注意力 + 每头可学习 r/1000 km 加性偏置（零初始化）、key padding mask、无邻域精确零；三源 concat → Linear(288→96)+GELU × has_any；各地面/压力 token 的共享上下文与 F_l（附加 log-p 位置比例，surface 为 0）concat → surface / upper 各 2 层 MLP 193→192→(4×4 或 6×4)，upper 在 13 层共享；输出 patch 布局严格同 `OutputHeads`；末层零初始化；无邻域 patch 写 delta=0 并逐位返回 NC；全空周期 `where` 逐位返回 NC（含 −0.0）。**参数 385,204**（query 18,528 / metar 98,112 / acars 24,480 / drifter 22,176 / cross 111,756 / fuse 27,744 / heads 82,216）。固定物理比例（年龄/6h、延迟/60min、高度与地形/1000m、冻结 13 层 log-p、单位向量、海陆份额）不拟合；归一化仅用十年 state scale 与 B1 观测统计；H(xc) 以十年尺度归一后作为两臂共同条件输入；Td 数值维两臂置零。
 
-## 4. B3 ｜ 固定训练矩阵
+**REAL/META 隔离**：同 seed 两臂参数、初值 SHA、token、邻居索引/mask/距离逐位相同；META 在进编码器前把 y、d、槽历史值全部置零，其余字段（位置、变量、槽、年龄、延迟、有效 mask、平台类别、气压/地形标记、H(xc)）完全相同。
 
-（待填写。）
+**工程验收**（`scripts/research_v2_r1b_smoke.py`，GPU 2/3 各一 seed，tmux `r1b_b2_s42k` / `r1b_b2_s43k`）：
+
+| 项 | 结果 |
+|---|---|
+| 零头恒等（16 个锁定冒烟周期 + 2 缺档周期 × 2 seed） | REAL 与 META 的 analysis 逐位 = NC，增量逐位 0 ✓ |
+| REAL ≠ META（3 步 SGD 后同权重） | ✓；REAL 对测量数值扰动响应 ✓ |
+| META 不变性 | 对任意有限扰动（值 ×7+123、槽历史）**逐位相同** ✓；对 NaN 数值：两臂均在编码器前拒绝（ValueError，数据 STOP）✓ |
+| 空周期（已训练头） | 两臂逐位 = NC ✓；共同背景等价 H(xc) 改变则两臂同变（共同条件，非测量）✓ |
+| 梯度流 | 步 1–3 后 metar_slot / metar_attn / metar_mlp / acars_enc / drifter_enc / cross.{metar,aircraft,drifter} / query / fuse / heads 梯度和均 > 0（0.001 → 0.27 → 31）✓ |
+| 冻结底座 | A0 参数/buffer SHA 不变、requires_grad 全 False ✓ |
+| 邻居检索对账 | 分块 KNN（chunk 256 / 7 / 7320）与 numpy 暴力 lexsort（含极点、对日期变更线、相同位置并列）idx/valid 逐位相同、距离 ≤ 1e-9 km ✓；空源与 token 数 < K 的填充 ✓ |
+| 算子对账 | torch `Points`（双线性 + log-p + 1050 hPa 钳制）与 `dataset_v1.operator.state_equiv` float64 一致至 1e-12，valid/clamped 逐位相同；float32 路径 ≤ 1e-5 ✓ |
+| 确定性 / 重载 / 精确恢复 | 两次启动同输入逐位相同；保存/重载逐位；**40 + 10 == 50**（U、EMA、AdamW 矩逐位相同）✓ × 2 模式 × 2 seed |
+| 单元测试 | `tests/test_research_v2_r1b_model.py` 15 项 + `test_research_v2_r1b.py` 14 项全过 |
+| 离线回归（GPU 2，`-m 'not slow and not requires_gcs'`） | **210 过 / 0 败 / 0 跳过 / 2 取消选择**：research_v2 19、R1a.4 11、R1b 14+15、Phase1A NC 37、Dataset V1 18+11、D5 plan E v2 33、D5.3b 17、V2 C+ 35（取消选择 = slow/GCS，未运行） |
+
+**基线 A0 重放（完整 2021 1,460）**：NC score s42 **0.9146292425569487**（计划 0.91462924255695，相对差 1.5e-15）/ s43 **0.9144394647229878**（相对差 2.4e-15）；T2M 0.374904055 / 0.374877218 K；逐周期 NC 物理 SSE 与 R1a 记录 `per_cycle_val_selected.jsonl` **逐位相同（max rel diff 0.0，1,460/1,460）**；BG 1.0048160898638465；零头 REAL = META = NC 在**全部 1,460 周期**逐位成立；无一周期三源全空；验证成本 0.129 s/周期（A0 + 两次零头 U，含三源加载，4 worker）。
+
+**邻居覆盖 / 截断**（冒烟周期，K 固定不据 2021 调整）：METAR 有邻 patch 61–64%，平均 24–25 / K80，截断率 17–19%；ACARS 27–48%（2018 密集周期高、2020 低），平均 7–12 / K48，截断 9–15%；Drifter 37 %（2020）→ 65 %（2018）→ 75 %（2021，IOB 修复后浮标 ×9），平均 5–15 / K24，**2021 截断率 52–53 %**（K24 对 2021 浮标密度明显不足——按计划不在本轮调整，作诊断记录）。
+
+**成本与预算**：256 步固定小样（32 周期 × 8）每模式×seed：步时 0.41–0.44 s（同进程紧随不变量/重放阶段；独立新进程实测 0.20–0.26 s：fwd 0.07 / bwd 0.13 / opt 0.001），数据等待 0.001 s，峰值显存 6.8 GB；预算投影按保守值：每臂训练 5.0–6.6 h + 验证 0.52 h → **四臂 25.4 GPU·h**，B3 前已用 1.22 h，投影合计 28.1 h ≤ 36 h ✓。
+
+**实现说明（不改科学合同）**：局部交叉注意力初版在反向中对 [Q,K,h,dh] 的 gather 做确定性 scatter（METAR 单源 0.25 s/步）；改为自定义 autograd Function——前向用 K 长 gather softmax，反向按 1024-query 分块重算并以稠密矩阵乘得全部梯度（无全量常驻稠密矩阵），与 gather 参考实现输出差 ≤ 1.8e-7、梯度差 ≤ 6e-6（归约顺序），新进程步时 0.56 → 0.26 s。
+
+**状态**：`b2/ready.json` → **`B2_READY_FOR_TRAINING`**（05:28）；提交 `f470558`（推送）。
+
+## 4. B3 ｜ 固定训练矩阵（05:34 CST 起）
+
+**命令**（tmux，`scripts/research_v2_r1b_launch_b3.sh`，每进程 `OFFGRID_DA_R1B_PROFILE=1`）：
+
+- `r1b_b3_META_s42`：GPU 2，`CUDA_VISIBLE_DEVICES=2 .venv/bin/python scripts/research_v2_r1b_train.py run --mode META --seed 42`，日志 `logs/b3_META_s42.log`
+- `r1b_b3_REAL_s42`：GPU 3，`CUDA_VISIBLE_DEVICES=3 .venv/bin/python scripts/research_v2_r1b_train.py run --mode REAL --seed 42`，日志 `logs/b3_REAL_s42.log`
+- （首次启动被状态门拒绝一次——`B2_READY_FOR_TRAINING` 未列入 s42 入口；修正入口后重启，被拒日志保留为 `*_gate_refused.log`，提交 `8e7291f`；无 GPU 消耗。）
+
+配方：AdamW lr 3e-4、wd 0.01、betas (0.9, 0.999)、eps 1e-8、clip 1.0、500 步 warmup → 余弦至 0.05×lr @ 43,840；batch 1；EMA 0.999（仅 U 参数）；每 4,384 步完整 1,460 验证（EMA）；选最小 composite、平分取早；无早停；HDD 每进程 25 MiB/s（按存储层实际读取计，页缓存命中不计）。
+
+（结果待填写。）
 
 ## 5. B4 ｜ 匹配单周期分析评分、H1 裁决与候选登记
 

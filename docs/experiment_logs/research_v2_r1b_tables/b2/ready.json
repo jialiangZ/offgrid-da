@@ -1,8 +1,8 @@
 {
  "experiment_id": "research_v2_r1b",
  "stage": "B2",
- "at": "2026-12-25T05:31:12",
- "git_head": "3866b4e07949b4616b818aed913af5f46fd1e9e2",
+ "at": "2026-12-25T06:40:32",
+ "git_head": "8e7291f943ad0f05a3ad694440aa0bd12cce3819",
  "run_id": "20261225T182136Z",
  "plan_commit": "94ed52b67bdb85b8fefbc8419f8f0ae580491420",
  "invariants": {
@@ -262,7 +262,7 @@
     "zero_head_identity_real": true,
     "zero_head_identity_meta": true,
     "knn_identical_real_meta": true,
-    "forward_s": 0.496
+    "forward_s": 0.504
    },
    {
     "sample_id": "20180105T06Z",
@@ -315,7 +315,7 @@
     "zero_head_identity_real": true,
     "zero_head_identity_meta": true,
     "knn_identical_real_meta": true,
-    "forward_s": 0.165
+    "forward_s": 0.166
    },
    {
     "sample_id": "20180105T12Z",
@@ -421,7 +421,7 @@
     "zero_head_identity_real": true,
     "zero_head_identity_meta": true,
     "knn_identical_real_meta": true,
-    "forward_s": 0.17
+    "forward_s": 0.171
    },
    {
     "sample_id": "20200720T00Z",
@@ -474,7 +474,7 @@
     "zero_head_identity_real": true,
     "zero_head_identity_meta": true,
     "knn_identical_real_meta": true,
-    "forward_s": 0.15
+    "forward_s": 0.151
    },
    {
     "sample_id": "20200720T06Z",
@@ -527,7 +527,7 @@
     "zero_head_identity_real": true,
     "zero_head_identity_meta": true,
     "knn_identical_real_meta": true,
-    "forward_s": 0.14
+    "forward_s": 0.138
    },
    {
     "sample_id": "20200720T12Z",
@@ -580,7 +580,7 @@
     "zero_head_identity_real": true,
     "zero_head_identity_meta": true,
     "knn_identical_real_meta": true,
-    "forward_s": 0.131
+    "forward_s": 0.129
    },
    {
     "sample_id": "20200720T18Z",
@@ -898,7 +898,7 @@
     "zero_head_identity_real": true,
     "zero_head_identity_meta": true,
     "knn_identical_real_meta": true,
-    "forward_s": 0.161
+    "forward_s": 0.162
    },
    {
     "sample_id": "20210720T06Z",
@@ -951,7 +951,7 @@
     "zero_head_identity_real": true,
     "zero_head_identity_meta": true,
     "knn_identical_real_meta": true,
-    "forward_s": 0.166
+    "forward_s": 0.161
    },
    {
     "sample_id": "20210720T12Z",
@@ -1112,7 +1112,7 @@
     "zero_head_identity_real": true,
     "zero_head_identity_meta": true,
     "knn_identical_real_meta": true,
-    "forward_s": 0.506
+    "forward_s": 0.5
    },
    {
     "sample_id": "20180105T06Z",
@@ -1165,7 +1165,7 @@
     "zero_head_identity_real": true,
     "zero_head_identity_meta": true,
     "knn_identical_real_meta": true,
-    "forward_s": 0.166
+    "forward_s": 0.164
    },
    {
     "sample_id": "20180105T12Z",
@@ -1271,7 +1271,7 @@
     "zero_head_identity_real": true,
     "zero_head_identity_meta": true,
     "knn_identical_real_meta": true,
-    "forward_s": 0.17
+    "forward_s": 0.169
    },
    {
     "sample_id": "20200720T00Z",
@@ -1854,7 +1854,7 @@
     "zero_head_identity_real": true,
     "zero_head_identity_meta": true,
     "knn_identical_real_meta": true,
-    "forward_s": 0.145
+    "forward_s": 0.144
    },
    {
     "sample_id": "20210720T18Z",
@@ -1929,11 +1929,11 @@
     "n_compared": 1460,
     "max_rel_diff": 0.0
    },
-   "seconds": 187.9,
-   "gpu_seconds": 180.1,
+   "seconds": 188.8,
+   "gpu_seconds": 180.4,
    "workers": 4,
    "val_seconds_per_cycle_with_observations": 0.129,
-   "gpu_seconds_per_cycle_two_modes": 0.123,
+   "gpu_seconds_per_cycle_two_modes": 0.124,
    "ok": true
   },
   "43": {
@@ -1953,8 +1953,8 @@
     "n_compared": 1460,
     "max_rel_diff": 0.0
    },
-   "seconds": 187.7,
-   "gpu_seconds": 179.7,
+   "seconds": 188.1,
+   "gpu_seconds": 179.5,
    "workers": 4,
    "val_seconds_per_cycle_with_observations": 0.129,
    "gpu_seconds_per_cycle_two_modes": 0.123,
@@ -1970,27 +1970,27 @@
    "status256": "STOP_AFTER_STEPS",
    "step256": 256,
    "peak_MiB": 6784.44677734375,
-   "gpu_hours_256": 0.019031448033120898,
-   "train_seconds_256": 56.60218834434636,
-   "data_wait_seconds_256": 5.914229599526152,
+   "gpu_hours_256": 0.01926849769221412,
+   "train_seconds_256": 56.95000831526704,
+   "data_wait_seconds_256": 6.651968301972374,
    "loss_first": 1.2024917602539062,
    "loss_last": 1.1184221506118774,
    "loss_min": 0.5201235413551331,
    "loss_max": 1.2024917602539062,
    "grad_norm_max": 3.490259885787964,
    "all_finite": true,
-   "clip_fraction": 0.3384615384615385,
-   "step_s_mean_128": 0.43845280821745597,
-   "step_s_median_128": 0.544623568537645,
-   "step_s_median_256": 0.5438189120031893,
-   "data_wait_s_mean_128": 0.0008092701512699326,
-   "data_wait_s_mean_256": 0.0008627615713824829,
-   "total_s_per_step_256": 0.244204757593252,
+   "clip_fraction": 0.358974358974359,
+   "step_s_mean_128": 0.4086974493305509,
+   "step_s_median_128": 0.40953240753151476,
+   "step_s_median_256": 0.40953240753151476,
+   "data_wait_s_mean_128": 0.0008241769844769604,
+   "data_wait_s_mean_256": 0.0008775606790247062,
+   "total_s_per_step_256": 0.24844522116109147,
    "inc_rms_last": 0.0010126266861334443,
    "tokens_mean": {
-    "metar": 17546.092307692306,
-    "aircraft": 27663.89230769231,
-    "drifter": 5386.107692307693
+    "metar": 17556.46153846154,
+    "aircraft": 28110.641025641027,
+    "drifter": 5359.820512820513
    },
    "resume": {
     "steps_a": 50,
@@ -2000,7 +2000,7 @@
     "optimizer_moments_bitwise_equal": true,
     "resumed_from": {
      "path": "/home/user/hdd/jialiang/offgrid-da/data/research_v2_r1b/20261225T182136Z/b2/timing_REAL_s42/step40.pt",
-     "sha256": "daf15cae8dbe619dd34148a88c253898f224d8f5e3ad981236c70de538200ec6",
+     "sha256": "9202abebcba930fac26cb77897104c4ef331cdff1cebfa5ca2d2a3ae8998524c",
      "step": 40
     },
     "ok": true
@@ -2010,8 +2010,8 @@
     "ema_bitwise_equal": true,
     "ok": true
    },
-   "wall_s": 126.7,
-   "gpu_seconds_this_phase": 68.5,
+   "wall_s": 129.8,
+   "gpu_seconds_this_phase": 69.4,
    "ok": true
   },
   "META_s42": {
@@ -2022,27 +2022,27 @@
    "status256": "STOP_AFTER_STEPS",
    "step256": 256,
    "peak_MiB": 6784.44677734375,
-   "gpu_hours_256": 0.019027393327818977,
-   "train_seconds_256": 56.660311782266945,
-   "data_wait_seconds_256": 5.974239441100508,
+   "gpu_hours_256": 0.019132524463865493,
+   "train_seconds_256": 56.70852578966878,
+   "data_wait_seconds_256": 6.305887681199238,
    "loss_first": 1.2024917602539062,
    "loss_last": 1.1185177564620972,
    "loss_min": 0.5206590294837952,
    "loss_max": 1.2024917602539062,
    "grad_norm_max": 3.4902455806732178,
    "all_finite": true,
-   "clip_fraction": 0.40816326530612246,
-   "step_s_mean_128": 0.40900245619316894,
-   "step_s_median_128": 0.4098138535628095,
-   "step_s_median_256": 0.2915946969296783,
-   "data_wait_s_mean_128": 0.0008240743773058057,
-   "data_wait_s_mean_256": 0.0008255545722527637,
-   "total_s_per_step_256": 0.2446662157162791,
+   "clip_fraction": 0.41935483870967744,
+   "step_s_mean_128": 0.37932290058427803,
+   "step_s_median_128": 0.29182247747667134,
+   "step_s_median_256": 0.2879373950418085,
+   "data_wait_s_mean_128": 0.000840888568200171,
+   "data_wait_s_mean_256": 0.0008339430205523968,
+   "total_s_per_step_256": 0.2461500526205782,
    "inc_rms_last": 0.0010232697241008282,
    "tokens_mean": {
-    "metar": 17585.20408163265,
-    "aircraft": 28314.918367346938,
-    "drifter": 5338.897959183673
+    "metar": 17590.048387096773,
+    "aircraft": 28740.451612903227,
+    "drifter": 5315.725806451613
    },
    "resume": {
     "steps_a": 50,
@@ -2052,7 +2052,7 @@
     "optimizer_moments_bitwise_equal": true,
     "resumed_from": {
      "path": "/home/user/hdd/jialiang/offgrid-da/data/research_v2_r1b/20261225T182136Z/b2/timing_META_s42/step40.pt",
-     "sha256": "8e53dacaac03804371f10c60579e1a39b909d62a52ebad9b24ac1e1ebbecadee",
+     "sha256": "5f7b7d63e93cb7e627a488d9ba4346adaa4b558bf7ebe7fce85c40a4c67c2bf3",
      "step": 40
     },
     "ok": true
@@ -2062,8 +2062,8 @@
     "ema_bitwise_equal": true,
     "ok": true
    },
-   "wall_s": 127.0,
-   "gpu_seconds_this_phase": 68.5,
+   "wall_s": 128.1,
+   "gpu_seconds_this_phase": 68.9,
    "ok": true
   },
   "REAL_s43": {
@@ -2074,27 +2074,27 @@
    "status256": "STOP_AFTER_STEPS",
    "step256": 256,
    "peak_MiB": 6864.328125,
-   "gpu_hours_256": 0.02005768318970998,
-   "train_seconds_256": 60.062393645523116,
-   "data_wait_seconds_256": 6.186795409070328,
+   "gpu_hours_256": 0.020047943327162,
+   "train_seconds_256": 59.96608517295681,
+   "data_wait_seconds_256": 6.1624547191895545,
    "loss_first": 1.1948870420455933,
    "loss_last": 1.1288715600967407,
    "loss_min": 0.5270825028419495,
    "loss_max": 1.2012180089950562,
    "grad_norm_max": 2.1193771362304688,
    "all_finite": true,
-   "clip_fraction": 0.27692307692307694,
-   "step_s_mean_128": 0.43606848157166195,
-   "step_s_median_128": 0.536080630030483,
-   "step_s_median_256": 0.5384085519472137,
-   "data_wait_s_mean_128": 0.0007964347023516893,
-   "data_wait_s_mean_256": 0.0008007687089654306,
-   "total_s_per_step_256": 0.25878589474450564,
+   "clip_fraction": 0.28205128205128205,
+   "step_s_mean_128": 0.40574864303279257,
+   "step_s_median_128": 0.4175128750503063,
+   "step_s_median_256": 0.41727681655902416,
+   "data_wait_s_mean_128": 0.0007995387746228112,
+   "data_wait_s_mean_256": 0.0008010151440329435,
+   "total_s_per_step_256": 0.25831460895369673,
    "inc_rms_last": 0.0009968627709895372,
    "tokens_mean": {
-    "metar": 17543.33846153846,
-    "aircraft": 34808.78461538462,
-    "drifter": 5452.846153846154
+    "metar": 17543.28205128205,
+    "aircraft": 35240.38461538462,
+    "drifter": 5360.0
    },
    "resume": {
     "steps_a": 50,
@@ -2104,7 +2104,7 @@
     "optimizer_moments_bitwise_equal": true,
     "resumed_from": {
      "path": "/home/user/hdd/jialiang/offgrid-da/data/research_v2_r1b/20261225T182136Z/b2/timing_REAL_s43/step40.pt",
-     "sha256": "859acb19f5f676349079872086b4889e9af8bc63a182f1f8b8d33d652e7685b0",
+     "sha256": "7dadee91e668b0da4c2adef2bf29b61338f6d214e24afccece22ab41cc599c81",
      "step": 40
     },
     "ok": true
@@ -2126,27 +2126,27 @@
    "status256": "STOP_AFTER_STEPS",
    "step256": 256,
    "peak_MiB": 6864.328125,
-   "gpu_hours_256": 0.02002202332019806,
-   "train_seconds_256": 60.09741951758042,
-   "data_wait_seconds_256": 6.150731416186318,
+   "gpu_hours_256": 0.02006078686979082,
+   "train_seconds_256": 59.79855582094751,
+   "data_wait_seconds_256": 6.40468392893672,
    "loss_first": 1.1948870420455933,
    "loss_last": 1.1288208961486816,
    "loss_min": 0.5271953344345093,
    "loss_max": 1.2012752294540405,
    "grad_norm_max": 2.086543560028076,
    "all_finite": true,
-   "clip_fraction": 0.24,
-   "step_s_mean_128": 0.4066707507202712,
-   "step_s_median_128": 0.41854829352814704,
-   "step_s_median_256": 0.3033099410822615,
-   "data_wait_s_mean_128": 0.0008809703479831418,
-   "data_wait_s_mean_256": 0.0008671726251992842,
-   "total_s_per_step_256": 0.2587818395850263,
+   "clip_fraction": 0.23809523809523808,
+   "step_s_mean_128": 0.37605052946601064,
+   "step_s_median_128": 0.2973735861014575,
+   "step_s_median_256": 0.2912520666141063,
+   "data_wait_s_mean_128": 0.0008841345009083549,
+   "data_wait_s_mean_256": 0.0008623041132272318,
+   "total_s_per_step_256": 0.2586064052729853,
    "inc_rms_last": 0.001013237633742392,
    "tokens_mean": {
-    "metar": 17526.18,
-    "aircraft": 35456.48,
-    "drifter": 5264.58
+    "metar": 17529.650793650795,
+    "aircraft": 35857.19047619047,
+    "drifter": 5188.476190476191
    },
    "resume": {
     "steps_a": 50,
@@ -2156,7 +2156,7 @@
     "optimizer_moments_bitwise_equal": true,
     "resumed_from": {
      "path": "/home/user/hdd/jialiang/offgrid-da/data/research_v2_r1b/20261225T182136Z/b2/timing_META_s43/step40.pt",
-     "sha256": "8d981fc271edae87ca5d37f03508f818bba22f6f2477121e2e6d6781388da91b",
+     "sha256": "f244660eb01ec9694202bc532a8b363207fe3f463e381ff3c9faaa3e79bf28ca",
      "step": 40
     },
     "ok": true
@@ -2166,38 +2166,38 @@
     "ema_bitwise_equal": true,
     "ok": true
    },
-   "wall_s": 132.9,
-   "gpu_seconds_this_phase": 72.1,
+   "wall_s": 133.1,
+   "gpu_seconds_this_phase": 72.2,
    "ok": true
   }
  },
  "budget": {
   "per_arm": {
    "REAL_s42": {
-    "train_gpu_h": 6.64,
+    "train_gpu_h": 5.0,
     "validation_gpu_h": 0.52,
-    "total_gpu_h": 7.17
+    "total_gpu_h": 5.52
    },
    "REAL_s43": {
-    "train_gpu_h": 6.64,
+    "train_gpu_h": 5.0,
     "validation_gpu_h": 0.52,
-    "total_gpu_h": 7.17
+    "total_gpu_h": 5.52
    },
    "META_s42": {
-    "train_gpu_h": 5.0,
+    "train_gpu_h": 3.56,
     "validation_gpu_h": 0.52,
-    "total_gpu_h": 5.52
+    "total_gpu_h": 4.09
    },
    "META_s43": {
-    "train_gpu_h": 5.0,
+    "train_gpu_h": 3.56,
     "validation_gpu_h": 0.52,
-    "total_gpu_h": 5.52
+    "total_gpu_h": 4.09
    }
   },
-  "four_arms_gpu_h": 25.38,
-  "used_before_b3_gpu_h": 1.222,
+  "four_arms_gpu_h": 19.22,
+  "used_before_b3_gpu_h": 2.774,
   "b4_allowance_gpu_h": 1.5,
-  "projected_total_gpu_h": 28.1,
+  "projected_total_gpu_h": 23.49,
   "limit_gpu_h": 36.0,
   "fits": true,
   "wall_parallel": "two arms in parallel on GPU 2 / 3 → ≈ max(arm) per seed pair, two pairs sequential",
@@ -2206,13 +2206,13 @@
    "data_wait_s": "mean of the same segment (4 workers; the 32-cycle smoke set is cache-warm — epoch 1 of the formal run is HDD-bound and slower)",
    "validation_s_per_cycle": "A0 + two zero-head U passes per cycle (upper bound for one EMA pass)"
   },
-  "hdd_peak_GiB_now": 0.175
+  "hdd_peak_GiB_now": 0.294
  },
  "regression": {
-  "generated": "2026-12-25T05:30:10",
-  "git_head": "3866b4e07949b4616b818aed913af5f46fd1e9e2",
+  "generated": "2026-12-25T06:34:56",
+  "git_head": "8e7291f943ad0f05a3ad694440aa0bd12cce3819",
   "cmd": "-m pytest tests/test_research_v2.py tests/test_research_v2_r1a4.py tests/test_research_v2_r1b.py tests/test_research_v2_r1b_model.py tests/test_phase1a_nc.py tests/test_dataset_v1.py tests/test_dataset_v1_cache.py tests/test_dataset_v2_plan_e_v2.py tests/test_dataset_v2_plan_e_d53b.py tests/test_dataset_v2_cplus.py -q -m not slow and not requires_gcs -p no:cacheprovider --junitxml /home/user/hdd/jialiang/offgrid-da/data/research_v2_r1b/20261225T182136Z/logs/pytest_b2.xml -rA",
-  "n_passed": 210,
+  "n_passed": 211,
   "failed": 0,
   "n_skipped": 0,
   "deselected": 2,
@@ -2221,7 +2221,7 @@
   "per_module": {
    "tests.test_research_v2": 19,
    "tests.test_research_v2_r1a4": 11,
-   "tests.test_research_v2_r1b": 14,
+   "tests.test_research_v2_r1b": 15,
    "tests.test_research_v2_r1b_model": 15,
    "tests.test_phase1a_nc": 37,
    "tests.test_dataset_v1": 18,
@@ -2230,7 +2230,7 @@
    "tests.test_dataset_v2_plan_e_d53b": 17,
    "tests.test_dataset_v2_cplus": 35
   },
-  "wall_s": 362.0,
+  "wall_s": 365.6,
   "junit_xml": "/home/user/hdd/jialiang/offgrid-da/data/research_v2_r1b/20261225T182136Z/logs/pytest_b2.xml",
   "log": "/home/user/hdd/jialiang/offgrid-da/data/research_v2_r1b/20261225T182136Z/logs/pytest_b2.log",
   "scope": "research_v2 (R0/R1a), R1a.4, R1b data + model, Phase 1A NC, Dataset V1 (+cache), D5 plan E (v2 + D5.3b), Dataset V2 C+; 'not slow and not requires_gcs' — slow / GCS items deselected (not run)",
@@ -2292,14 +2292,14 @@
   "budget_fits": true
  },
  "budget_snapshot": {
-  "gpu_hours_used": 1.3425,
+  "gpu_hours_used": 2.8953,
   "gpu_limit_hours": 36.0,
-  "hdd_on_disk_GiB": 0.175,
+  "hdd_on_disk_GiB": 0.294,
   "hdd_peak_limit_GiB": 35,
   "lru_cache_GiB": 0.0,
   "lru_cache_limit_GiB": 12,
   "nvme_new_GiB": 0.0,
-  "n_events": 43
+  "n_events": 61
  },
  "ok": true
 }

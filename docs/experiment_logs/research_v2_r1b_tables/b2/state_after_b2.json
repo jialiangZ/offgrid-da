@@ -25,12 +25,28 @@
    "state": "B1_DATA_PASS",
    "at": "2026-12-25T05:31:12",
    "git_head": "3866b4e07949b4616b818aed913af5f46fd1e9e2"
+  },
+  {
+   "state": "B2_READY_FOR_TRAINING",
+   "at": "2026-12-25T05:34:42",
+   "git_head": "8e7291f943ad0f05a3ad694440aa0bd12cce3819"
+  },
+  {
+   "state": "B3_META+REAL_s42",
+   "at": "2026-12-25T05:34:42",
+   "git_head": "8e7291f943ad0f05a3ad694440aa0bd12cce3819"
+  },
+  {
+   "state": "B3_META+REAL_s42",
+   "at": "2026-12-25T06:40:32",
+   "git_head": "8e7291f943ad0f05a3ad694440aa0bd12cce3819"
   }
  ],
- "at": "2026-12-25T05:31:12",
- "git_head": "3866b4e07949b4616b818aed913af5f46fd1e9e2",
+ "at": "2026-12-25T06:40:32",
+ "git_head": "8e7291f943ad0f05a3ad694440aa0bd12cce3819",
  "protocol_sha256": "c2ba6a80266a535f03d514a5bf58b3152c50dce79df4e7988e7088e5c52b09a7",
  "version_scope_sha256": "bdd87817db98b959fa07d35f0a91ca4b5e3df67defb0bdd3e2abfb8709493eb5",
  "data_gate_sha256": "11212f01683a0212ede498be9eb87806c0856917bda5b5b3aaaa23c52cc79fad",
- "ready_sha256": "c61f3e0cf0b54912b49149d5eb16fd8e7de7878b00d5785bd8756007481d5157"
+ "ready_sha256": "e53fa243ac0d4bc9830ab3a97315d319b69767425a9b9f3ac18ae48d8d84be9e",
+ "first_arm": "META_s42"
 }

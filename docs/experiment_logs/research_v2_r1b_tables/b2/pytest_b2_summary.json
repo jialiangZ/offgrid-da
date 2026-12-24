@@ -1,8 +1,8 @@
 {
- "generated": "2026-12-25T05:30:10",
- "git_head": "3866b4e07949b4616b818aed913af5f46fd1e9e2",
+ "generated": "2026-12-25T06:34:56",
+ "git_head": "8e7291f943ad0f05a3ad694440aa0bd12cce3819",
  "cmd": "-m pytest tests/test_research_v2.py tests/test_research_v2_r1a4.py tests/test_research_v2_r1b.py tests/test_research_v2_r1b_model.py tests/test_phase1a_nc.py tests/test_dataset_v1.py tests/test_dataset_v1_cache.py tests/test_dataset_v2_plan_e_v2.py tests/test_dataset_v2_plan_e_d53b.py tests/test_dataset_v2_cplus.py -q -m not slow and not requires_gcs -p no:cacheprovider --junitxml /home/user/hdd/jialiang/offgrid-da/data/research_v2_r1b/20261225T182136Z/logs/pytest_b2.xml -rA",
- "n_passed": 210,
+ "n_passed": 211,
  "failed": 0,
  "n_skipped": 0,
  "deselected": 2,
@@ -11,7 +11,7 @@
  "per_module": {
   "tests.test_research_v2": 19,
   "tests.test_research_v2_r1a4": 11,
-  "tests.test_research_v2_r1b": 14,
+  "tests.test_research_v2_r1b": 15,
   "tests.test_research_v2_r1b_model": 15,
   "tests.test_phase1a_nc": 37,
   "tests.test_dataset_v1": 18,
@@ -20,7 +20,7 @@
   "tests.test_dataset_v2_plan_e_d53b": 17,
   "tests.test_dataset_v2_cplus": 35
  },
- "wall_s": 362.0,
+ "wall_s": 365.6,
  "junit_xml": "/home/user/hdd/jialiang/offgrid-da/data/research_v2_r1b/20261225T182136Z/logs/pytest_b2.xml",
  "log": "/home/user/hdd/jialiang/offgrid-da/data/research_v2_r1b/20261225T182136Z/logs/pytest_b2.log",
  "scope": "research_v2 (R0/R1a), R1a.4, R1b data + model, Phase 1A NC, Dataset V1 (+cache), D5 plan E (v2 + D5.3b), Dataset V2 C+; 'not slow and not requires_gcs' — slow / GCS items deselected (not run)",

@@ -6,9 +6,9 @@
  "status256": "STOP_AFTER_STEPS",
  "step256": 256,
  "peak_MiB": 6784.44677734375,
- "gpu_hours_256": 0.019031448033120898,
- "train_seconds_256": 56.60218834434636,
- "data_wait_seconds_256": 5.914229599526152,
+ "gpu_hours_256": 0.01926849769221412,
+ "train_seconds_256": 56.95000831526704,
+ "data_wait_seconds_256": 6.651968301972374,
  "val_step0": {
   "step": 0,
   "epoch": -1,
@@ -42,18 +42,18 @@
  "loss_max": 1.2024917602539062,
  "grad_norm_max": 3.490259885787964,
  "all_finite": true,
- "clip_fraction": 0.3384615384615385,
- "step_s_mean_128": 0.43845280821745597,
- "step_s_median_128": 0.544623568537645,
- "step_s_median_256": 0.5438189120031893,
- "data_wait_s_mean_128": 0.0008092701512699326,
- "data_wait_s_mean_256": 0.0008627615713824829,
- "total_s_per_step_256": 0.244204757593252,
+ "clip_fraction": 0.358974358974359,
+ "step_s_mean_128": 0.4086974493305509,
+ "step_s_median_128": 0.40953240753151476,
+ "step_s_median_256": 0.40953240753151476,
+ "data_wait_s_mean_128": 0.0008241769844769604,
+ "data_wait_s_mean_256": 0.0008775606790247062,
+ "total_s_per_step_256": 0.24844522116109147,
  "inc_rms_last": 0.0010126266861334443,
  "tokens_mean": {
-  "metar": 17546.092307692306,
-  "aircraft": 27663.89230769231,
-  "drifter": 5386.107692307693
+  "metar": 17556.46153846154,
+  "aircraft": 28110.641025641027,
+  "drifter": 5359.820512820513
  },
  "resume": {
   "steps_a": 50,
@@ -63,7 +63,7 @@
   "optimizer_moments_bitwise_equal": true,
   "resumed_from": {
    "path": "/home/user/hdd/jialiang/offgrid-da/data/research_v2_r1b/20261225T182136Z/b2/timing_REAL_s42/step40.pt",
-   "sha256": "daf15cae8dbe619dd34148a88c253898f224d8f5e3ad981236c70de538200ec6",
+   "sha256": "9202abebcba930fac26cb77897104c4ef331cdff1cebfa5ca2d2a3ae8998524c",
    "step": 40
   },
   "ok": true
@@ -73,7 +73,7 @@
   "ema_bitwise_equal": true,
   "ok": true
  },
- "wall_s": 126.7,
- "gpu_seconds_this_phase": 68.5,
+ "wall_s": 129.8,
+ "gpu_seconds_this_phase": 69.4,
  "ok": true
 }

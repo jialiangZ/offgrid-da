@@ -162,8 +162,8 @@ def final(seed: int, workers: int) -> dict:
                                 "rmse_u_100_300": math.sqrt(v["sse"][UPPER_U].sum() / (5 * v["cells_coslat"])) if v["cells_coslat"] > 0 else None,
                                 "rmse_v_100_300": math.sqrt(v["sse"][UPPER_V].sum() / (5 * v["cells_coslat"])) if v["cells_coslat"] > 0 else None} for (lab, k), v in nbhd[src].items()} for src in X.SOURCES}
     out = {"seed": seed, "cycles": n, "den": den, "score": score, "t2m_rmse": {k: rmse[k]["2t"] for k in FIELDS}, "physical_rmse_by_channel": rmse,
-           "strata_score": {sk: {k: MT.score_from_sse(s_acc[sk][k], s_den[sk] * n, w, sd) for k in FIELDS} for sk in strata},
-           "strata_rmse": {sk: {c: {k: float(np.sqrt(s_acc[sk][k][i] / (s_den[sk] * n))) for k in FIELDS} for i, c in enumerate(MT.IDX) if c in ("2t", "10u", "10v", "msl")} for sk in strata},
+           "strata_score": {sk: {k: MT.score_from_sse(s_acc[sk][k], s_den[sk], w, sd) for k in FIELDS} for sk in strata},                  # s_den already accumulated over the 1,460 cycles
+           "strata_rmse": {sk: {c: {k: float(np.sqrt(s_acc[sk][k][i] / s_den[sk])) for k in FIELDS} for i, c in enumerate(MT.IDX) if c in ("2t", "10u", "10v", "msl")} for sk in strata},
            "neighbourhood": nbhd_out,
            "increment": {k: {"rms": np.sqrt(inc[k]["se"] / inc[k]["n"] / MT.DEN_UNIT).tolist(), "bias_change_vs_nc": (inc[k]["bias"] / inc[k]["n"] / MT.DEN_UNIT).tolist(), "n": inc[k]["n"]} for k in inc},
            "selected_records_reproduced_bitwise": sel_match, "selected_max_rel_diff": sel_max, "checkpoints": ck_info, "base": base_info, "status_counts_2021": dict(status_count),
@@ -203,7 +203,7 @@ def paired() -> dict:
     # ---- bootstrap: shared circular blocks over the 365 days (the four phases of a day are one block unit); pooled SSE → score → per-seed gain → two-seed mean
     day_idx = [np.flatnonzero(days == d) for d in range(n_days)]; boot = {}
     for L in (BOOT["block_days"], *BOOT["sensitivity_blocks"]):
-        res = _resamples(n_days, L, np.random.default_rng(BOOT["seed"] + L), BOOT["n"]); g = {k: [] for k in ("REAL_vs_META", "REAL_vs_NC", "META_vs_NC", "REAL_vs_BG")}
+        res = _resamples(n_days, L, np.random.default_rng(BOOT["seed"]), BOOT["n"]); g = {k: [] for k in ("REAL_vs_META", "REAL_vs_NC", "META_vs_NC", "REAL_vs_BG")}   # RNG fixed by the plan for every block length
         for dsel in res:
             idx = np.concatenate([day_idx[d] for d in dsel]); den_ = len(idx) * MT.DEN_UNIT
             Js = {s: {k: MT.score_from_sse(sse[s][k][idx].sum(0), den_, w, sd) for k in ("bg", "nc", "META_ema", "REAL_ema")} for s in SEEDS}
@@ -212,7 +212,7 @@ def paired() -> dict:
         boot[f"block_{L}d"] = {k: _ci(v) for k, v in g.items()}
     main = boot[f"block_{BOOT['block_days']}d"]
     # Bonferroni 97.5 % CI per comparison (two comparisons → 1.25 / 98.75 percentiles) recomputed from the same resamples
-    res7 = _resamples(n_days, BOOT["block_days"], np.random.default_rng(BOOT["seed"] + BOOT["block_days"]), BOOT["n"])
+    res7 = _resamples(n_days, BOOT["block_days"], np.random.default_rng(BOOT["seed"]), BOOT["n"])                                           # the same resamples as the main 7-day interval
     def _gain_series(a, b):
         out = []
         for dsel in res7:
@@ -357,15 +357,20 @@ def close() -> dict:
     va, _ = version_audit()
     seal_ok = bool(va["ok"]) and all(R.sha256_file(X.A0_BEST[s]["path"]) == X.A0_BEST[s]["sha256"] for s in SEEDS) and ST.StaticFields().npz_sha256 == X.V1_SIGNATURES["static_sha256"] and ST.decade_stats()["files_sha256"]["state_stats"] == R.FROZEN["state_stats_sha256"]
     pairs_ok = all(json.loads((X.RUN_DIR / "b3" / f"pair_s{s}.json").read_text())["ok"] for s in SEEDS)
+    # §5.2: DEV_PASS needs both main comparisons positive on BOTH seeds with the 7-day two-seed 95 % lower bound > 0, hard protections,
+    # fidelity and stability all passing and no pending review; FAIL = REAL lacks a positive (mean) gain or is clearly negative in a
+    # main comparison, or a hard protection fails; INCONCLUSIVE = means positive but a CI crosses 0 / a seed is not positive / unstable;
+    # MANUAL_REVIEW = main + hard pass but held-out conflict or group / stability risks.
+    means_positive = all(c["two_seed_mean_pct"] > 0 for c in crit.values()); any_clearly_negative = any(c["any_clearly_negative"] for c in crit.values())
     intersection = all(c["per_seed_all_positive"] and c["ci_lo_positive"] for c in crit.values())
     stability_ok = not any(v["unstable"] or v["still_improving"] for v in stab_flags.values()); strata_ok = not any(v for v in review_flags.values())
     if not (pairs_ok and fidelity_ok and seal_ok):
         verdict = "R1B_BLOCKED"
-    elif any(not c["per_seed_all_positive"] for c in crit.values()) or not hard_ok:
+    elif not means_positive or any_clearly_negative or not hard_ok:
         verdict = "R1B_H1_FAIL"
-    elif not intersection:
+    elif not intersection or not stability_ok:
         verdict = "R1B_INCONCLUSIVE"
-    elif not (strata_ok and stability_ok and held_dir_ok and held_support_ok):
+    elif not (strata_ok and held_dir_ok and held_support_ok):
         verdict = "R1B_MANUAL_REVIEW"
     else:
         verdict = "R1B_H1_DEV_PASS"
@@ -375,7 +380,7 @@ def close() -> dict:
            "scores_J": p["J"], "t2m_mslp_rmse": p["t2m_mslp_rmse"], "protections_real_vs_nc": prot_real, "protections_meta_vs_nc": {k: v for k, v in p["protections"].items() if k.startswith("META")}, "stability": p["stability"],
            "heldout": {"direction": held, "direction_consistent": held_dir_ok, "support_sufficient": held_support_ok, "bootstrap": p["heldout_bootstrap"], "summary": p["heldout_summary"]},
            "fidelity": {"pairs_ok": pairs_ok, "selected_records_reproduced_bitwise": {s: p["final"][s]["selected_records_reproduced_bitwise"] for s in S}, "seal_chain_and_bases_unchanged": seal_ok, "version_audit_ok": va["ok"]},
-           "criteria": {"four_runs_complete_and_paired": pairs_ok, "intersection_success": intersection, "protections_hard_ok": hard_ok, "strata_review_flags": review_flags, "stability_flags": stab_flags, "stability_ok": stability_ok,
+           "criteria": {"four_runs_complete_and_paired": pairs_ok, "two_seed_means_positive": means_positive, "any_clearly_negative_seed": any_clearly_negative, "intersection_success": intersection, "protections_hard_ok": hard_ok, "strata_review_flags": review_flags, "stability_flags": stab_flags, "stability_ok": stability_ok,
                         "heldout_direction_consistent": held_dir_ok, "heldout_support_sufficient": held_support_ok, "fidelity_ok": fidelity_ok},
            "budget": X.budget_snapshot(), "tables": p["tables"]}
     R.atomic_json(b4_dir() / "decision.json", dec)

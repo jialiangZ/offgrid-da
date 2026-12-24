@@ -391,3 +391,29 @@ def test_static_scan_and_frozen_constants():
     assert X.A0_BEST[42]["sha256"] == "8bfdb03ac601b859bd949fca350db28e2680343c05863856e5894f9e20d8dbb3" and X.A0_BEST[43]["sha256"] == "5aa38cd5af0db883e7a09b81b16a83e165cc4dc993738ad76bc0ccd347df3990"
     assert X.V1_SIGNATURES["metar_view"] == "52f9c8347528604b9394db58215ac79df23ef3edabbc9710a2d429f7160cf196" and X.PLAN["commit"] == "94ed52b67bdb85b8fefbc8419f8f0ae580491420"
     assert X.R1B["max_updates"] == 43840 and X.R1B["model"]["K"] == {"metar": 80, "aircraft": 48, "drifter": 24} and X.R1B["model"]["radius_km"] == 1000.0 and X.R1B["stats_cycles"]["n"] == 288
+
+
+def test_metar_position_consistency_rule_is_metadata_only_and_recorded():
+    """Records of a (station, variable) token whose position disagrees with the token's latest record are not merged (both arms), counted
+    and listed; consistent cycles are untouched.  V1.0.1 scan 2026-12-25: one cycle of 5,844 (20200918T18Z, 271 records / 20 ids)."""
+    import numpy as np
+    valid = T("2018-01-05 00:00"); t0 = (valid - pd.Timestamp("2018-01-01T00:00:00")).total_seconds()
+    rows = []
+    for si, st in enumerate(("AAAA", "BBBB")):
+        for b in (1, 2, 3):
+            obs = t0 - (b - 0.5) * 3600
+            rows.append({"station_idx": si, "variable": 0, "bin": b, "value": 280.0, "lat": 10.0 if (st == "AAAA" or b != 2) else 75.0, "lon": 20.0 if (st == "AAAA" or b != 2) else 200.0,
+                         "elev": 100.0, "obs_s": int(obs), "recv_s": int(obs + 600), "age_min": (b - 0.5) * 60, "latency_min": 10.0, "quality": 2, "role": 0, "alias_excluded": 0})
+    df = pd.DataFrame(rows).sort_values(["station_idx", "variable", "bin"], kind="stable").reset_index(drop=True)
+    arr = {"schema_version": np.array("dataset_v1.metar_cycle/1"), "valid_time": np.array(valid.isoformat()), "station_id": np.array(["AAAA", "BBBB"], dtype=object),
+           "station_idx": df.station_idx.to_numpy(np.int32), "variable": df.variable.to_numpy(np.int8), "bin": df.bin.to_numpy(np.int8), "value": df.value.to_numpy(np.float64),
+           "lat": df.lat.to_numpy(np.float32), "lon": df.lon.to_numpy(np.float32), "elev": df.elev.to_numpy(np.float32), "obs_s": df.obs_s.to_numpy(np.int64), "recv_s": df.recv_s.to_numpy(np.int64),
+           "age_min": df.age_min.to_numpy(np.float32), "latency_min": df.latency_min.to_numpy(np.float32), "quality": df.quality.to_numpy(np.int8), "role": df.role.to_numpy(np.int8),
+           "alias_excluded": df.alias_excluded.to_numpy(np.int8), "funnel": np.array(json.dumps({"status": "ok"})), "window_h": np.array(6), "latency_cutoff_min": np.array(30)}
+    toks = OB.metar_tokens(arr, valid)
+    assert toks["n"] == 2 and toks["n_position_inconsistent_records_excluded"] == 1 and toks["position_inconsistent_stations"] == ["BBBB"]
+    b_tok = toks["variable"] == 0; assert int(toks["slot_mask"][toks["station_idx"] == 1].sum()) == 2 and toks["slot_mask"][toks["station_idx"] == 1][:, 1].sum() == 0   # bin 2 (the displaced report) not merged
+    assert int(toks["slot_mask"][toks["station_idx"] == 0].sum()) == 3 and np.allclose(toks["lat"][toks["station_idx"] == 1], 10.0)
+    assert OB.POSITION_TOL_DEG == 1e-4 and OB.POSITION_TOL_M == 1.0
+    arr_ok = {k: (v.copy() if isinstance(v, np.ndarray) else v) for k, v in arr.items()}; arr_ok["lat"][:] = 10.0; arr_ok["lon"][:] = 20.0
+    t2 = OB.metar_tokens(arr_ok, valid); assert t2["n_position_inconsistent_records_excluded"] == 0 and int(t2["slot_mask"].sum()) == 6

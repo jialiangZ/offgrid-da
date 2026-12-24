@@ -1,0 +1,50 @@
+{
+ "scan": "all 5,844 METAR V1.0.1 context views 2018–2021 (da_train + validation), per (station, variable) token across its hourly slots: lat / lon / elev vs the token's latest record",
+ "tolerance": {
+  "deg": 0.0001,
+  "m": 1.0
+ },
+ "n_cycles": 5844,
+ "n_tokens": 102214060,
+ "cycles_affected": 1,
+ "affected": [
+  {
+   "sid": "20200918T18Z",
+   "n_tokens": 17989,
+   "n_records": 99110,
+   "tok_exact_inconsistent": 242,
+   "tok_tol_inconsistent": 242,
+   "records_tol_inconsistent": 271,
+   "max_dmax": 170.94999980926514,
+   "stations_tol": [
+    "DBBB",
+    "DGTK",
+    "DXXX",
+    "FASI",
+    "FAUP",
+    "FDBB",
+    "FDPP",
+    "FMCZ",
+    "FOGM",
+    "FOOK",
+    "FOOR",
+    "FOOT",
+    "FQIN",
+    "FQTT",
+    "FWKI",
+    "FYOA",
+    "FYWE",
+    "MRLM",
+    "MROC",
+    "NCMK"
+   ],
+   "n_stations_tol": 71,
+   "n_stations_exact": 71,
+   "role_heldout_involved": false
+  }
+ ],
+ "exact_inconsistent_tokens_total": 242,
+ "records_inconsistent_total": 271,
+ "handling": "metadata-only rule in obs.metar_tokens: inconsistent records are not merged into the token (excluded from the input in BOTH arms, counted and listed per cycle); no cycle is deleted; the frozen V1.0.1 artefact is unchanged; reported as a Dataset V1 review item (source-side WB2/MADIS anomaly in one 2020 cycle)",
+ "found_by": "B3 s42 pair first launch data STOP at step 3240 (strict equality check) on 2026-12-25; the 288 statistics cycles and the smoke cycles are not affected (statistics SHA unchanged)"
+}

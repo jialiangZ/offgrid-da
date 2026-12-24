@@ -15,10 +15,10 @@
   "n_compared": 1460,
   "max_rel_diff": 0.0
  },
- "seconds": 187.9,
- "gpu_seconds": 180.1,
+ "seconds": 188.8,
+ "gpu_seconds": 180.4,
  "workers": 4,
  "val_seconds_per_cycle_with_observations": 0.129,
- "gpu_seconds_per_cycle_two_modes": 0.123,
+ "gpu_seconds_per_cycle_two_modes": 0.124,
  "ok": true
 }
