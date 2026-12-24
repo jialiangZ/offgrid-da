@@ -108,7 +108,15 @@ class R1a4Binding:
         self.purpose = purpose; self.kinds = self.inner.kinds
 
     def __getattr__(self, name):
+        if name.startswith("__") or name == "inner":                                           # (pickle / copy protocol probes: never recurse before ``inner`` exists)
+            raise AttributeError(name)
         return getattr(self.inner, name)
+
+    def __getstate__(self):
+        return {"purpose": self.purpose, "kinds": self.kinds, "inner": self.inner}
+
+    def __setstate__(self, state):
+        self.purpose = state["purpose"]; self.kinds = state["kinds"]; self.inner = state["inner"]
 
 
 def datasets(workers: int = 4, pace_mib_s: float | None = None, train_ids: list[str] | None = None, val_ids: list[str] | None = None, trial: bool = False):

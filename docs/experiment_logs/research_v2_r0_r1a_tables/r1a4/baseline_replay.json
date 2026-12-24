@@ -1,0 +1,44 @@
+{
+ "A0_s42": {
+  "same_manifest_order": true,
+  "n": 1460,
+  "per_cycle_bitwise_equal": true,
+  "max_abs_diff": 0.0,
+  "pooled_score_now": 0.9146292425569487,
+  "pooled_score_prev": 0.9146292425569511,
+  "recorded_best": 0.9146292425569487
+ },
+ "A0_s43": {
+  "same_manifest_order": true,
+  "n": 1460,
+  "per_cycle_bitwise_equal": true,
+  "max_abs_diff": 0.0,
+  "pooled_score_now": 0.9144394647229878,
+  "pooled_score_prev": 0.9144394647229902,
+  "recorded_best": 0.9144394647229878
+ },
+ "BG": {
+  "score_now": 1.0048160898638465,
+  "score_prev": 1.0048160862680584,
+  "rel_diff": 3.5785534765840985e-09
+ },
+ "oldA_s42": {
+  "pooled_score_now": 0.9163944902437272,
+  "pooled_score_prev": 0.9163944867595792,
+  "recorded": 0.9163944867595792,
+  "max_abs_diff": 2534.1827030181885,
+  "rel_diff": 3.802017603198733e-09
+ },
+ "oldA_s43": {
+  "pooled_score_now": 0.916746681211465,
+  "pooled_score_prev": 0.9167466774971055,
+  "recorded": 0.9167466774971055,
+  "max_abs_diff": 2598.5374031066895,
+  "rel_diff": 4.051674882303996e-09
+ },
+ "ok": true,
+ "den": 26767059.262622215,
+ "cycles": 1460,
+ "seconds": 499.6,
+ "note": "A0 EMA re-forward reproduces the R1a final corrected per-cycle physical SSE bitwise; BG and old-A pooled scores reproduce the R1a.0 reference"
+}

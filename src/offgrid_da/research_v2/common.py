@@ -127,6 +127,8 @@ def _json_default(o):
     import numpy as np
     if isinstance(o, pd.Timestamp):
         return o.isoformat()
+    if isinstance(o, np.bool_):
+        return bool(o)
     if isinstance(o, (np.integer,)):
         return int(o)
     if isinstance(o, (np.floating,)):
