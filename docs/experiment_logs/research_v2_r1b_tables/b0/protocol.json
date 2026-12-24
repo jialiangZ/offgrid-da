@@ -1,0 +1,3473 @@
+{
+ "experiment_id": "research_v2_r1b",
+ "stage": "B0",
+ "registered_at": "2026-12-25T02:23:52",
+ "git_head": "a1d839ec43aa885f2e2f286ef7d598ffc8479fe2",
+ "origin_main": "a1d839ec43aa885f2e2f286ef7d598ffc8479fe2",
+ "head_equals_origin": true,
+ "worktree": {
+  "tracked_modified": [],
+  "untracked_new_r1b_files": [
+   "scripts/research_v2_r1b_prereg.py",
+   "src/offgrid_da/research_v2/r1b/"
+  ],
+  "clean_of_tracked_changes": true
+ },
+ "run_id": "20261225T182136Z",
+ "run_root": {
+  "run_dir": "/home/user/hdd/jialiang/offgrid-da/data/research_v2_r1b/20261225T182136Z",
+  "logical": "/home/user/ssd/jialiang/Projects/offgrid-da/outputs/research_v2_r1b/20261225T182136Z",
+  "resolved": "/home/user/hdd/jialiang/offgrid-da/data/research_v2_r1b/20261225T182136Z",
+  "device": {
+   "exists": true,
+   "resolved": "/home/user/hdd/jialiang/offgrid-da/data/research_v2_r1b",
+   "st_dev": 2048,
+   "mount": "/home/user/hdd",
+   "source": "/dev/sda",
+   "fstype": "ext4"
+  },
+  "hdd_free_TiB": 22.079,
+  "mode": "0o775"
+ },
+ "plan": {
+  "commit": "94ed52b67bdb85b8fefbc8419f8f0ae580491420",
+  "index_commit": "a1d839ec43aa885f2e2f286ef7d598ffc8479fe2",
+  "content_sha256": "ec4f0795cf7315f79b4b4af09b89df085f1310d99984db5059e72ac857f5b108",
+  "research_baseline": "a19391559a82809972fc54d4b67029c68aab6d28",
+  "delivery_sha": "a1d839ec43aa885f2e2f286ef7d598ffc8479fe2",
+  "path": "docs/RESEARCH_V2_R1B_OBSERVATION_ATTRIBUTION_PLAN.md",
+  "content_sha256_ok": true,
+  "plan_commit": "94ed52b67bdb85b8fefbc8419f8f0ae580491420",
+  "commit_is_ancestor_of_HEAD": true,
+  "git_head": "a1d839ec43aa885f2e2f286ef7d598ffc8479fe2",
+  "head_is_delivery_or_descendant": true,
+  "ok": true
+ },
+ "previous_run": {
+  "id": "20261223T144428Z",
+  "dir": "/home/user/hdd/jialiang/offgrid-da/data/research_v2_r0_r1a/20261223T144428Z",
+  "read_only": true
+ },
+ "r1a4_run_dir": "/home/user/hdd/jialiang/offgrid-da/data/research_v2_r0_r1a/20261224T131854Z",
+ "version_audit": {
+  "release": {
+   "state": "READY_FOR_D5",
+   "signature": "1b6ffde3be94e34fbcb1db8dd51e069d987c1c740e7acf52738dd1c27068d026",
+   "signature_expected": "1b6ffde3be94e34fbcb1db8dd51e069d987c1c740e7acf52738dd1c27068d026",
+   "signature_ok": true,
+   "run_code_sha256": "772b4ae07e0051b1fe284be5c78fffb13cc048b355f56adb0db3bc9945de39b3",
+   "pipeline_code_now": "772b4ae07e0051b1fe284be5c78fffb13cc048b355f56adb0db3bc9945de39b3",
+   "pipeline_ok": true,
+   "ready_copy_equals_release": true,
+   "git_head_at_issue": "84005c2840d5d3e7053c58afa6c2fa23b4617779",
+   "n_history": 23,
+   "reissue_reason": "binding corrected before first use",
+   "require_ready_signature": "1b6ffde3be94e34fbcb1db8dd51e069d987c1c740e7acf52738dd1c27068d026"
+  },
+  "nc_freeze": {
+   "status": "NC_READY",
+   "reload_ok": true,
+   "reload_pending": false,
+   "terminal": true,
+   "nc_ready_json_equals_status": true,
+   "n_samples": 14612,
+   "per_phase": {
+    "0": 3653,
+    "6": 3653,
+    "12": 3653,
+    "18": 3653
+   },
+   "counts_ok": true,
+   "ids_unique": true,
+   "cross_month_frame_continuity": true,
+   "release_signature": "c46743745f7461a13d476e1f10ccb84c65a13a461e3085535006bac8641a027f",
+   "release_signature_expected": "c46743745f7461a13d476e1f10ccb84c65a13a461e3085535006bac8641a027f",
+   "release_signature_ok": true,
+   "active_calendar_signature": "45eba7152e0c7ddb01c1e98778ebf1f464f6f2e74cb930d8e0909c09022bff72",
+   "thresholds_e2_sha256": "1422a6bcad6552da859829be958322168d56eafa854c74d0ec626a258ed25a7e",
+   "thresholds_ok": true,
+   "n_month_manifests": 120,
+   "loader_signature": "e3667d59f9ec2fc15d165f6a0ab5b9a2bd20fdf8dcda0893f58b4aa70e11f6469fd561e6a65b742570648989055822968cf99dbcde2a730c26aa4ec2bb7cb8b7",
+   "reload_in_new_process": {
+    "loaded": true,
+    "train_cycles": 14612,
+    "reload_test": {
+     "checks": {
+      "20180101T00Z": "refused: RoleError",
+      "20210101T00Z": "refused: RoleError",
+      "20230101T00Z": "refused: RoleError",
+      "20080101T00Z": "resolved"
+     },
+     "ok": true
+    }
+   }
+  },
+  "stats_files": {
+   "state_stats": {
+    "path": "/home/user/hdd/jialiang/offgrid-da/data/dataset_v2_plan_e/20261221b/stats/state_stats.json",
+    "sha256": "f5c5902a4397dd10327a01a9ad98ce5dc460d662d2aca99b1b7bcfcdecafad9f",
+    "recorded_in_freeze": "f5c5902a4397dd10327a01a9ad98ce5dc460d662d2aca99b1b7bcfcdecafad9f",
+    "ok": true
+   },
+   "loss_weights": {
+    "path": "/home/user/hdd/jialiang/offgrid-da/data/dataset_v2_plan_e/20261221b/stats/loss_weights.json",
+    "sha256": "78468c70dad0c07cc0b17c4d21b5a3836a85b15f978ea89e25957bc883d55aaa",
+    "recorded_in_freeze": "78468c70dad0c07cc0b17c4d21b5a3836a85b15f978ea89e25957bc883d55aaa",
+    "ok": true
+   }
+  },
+  "months": {
+   "n_manifests_sha_ok": 120,
+   "n_expected": 120,
+   "bad": [],
+   "n_ids": 14612,
+   "ids_unique": true,
+   "per_phase": {
+    "0": 3653,
+    "6": 3653,
+    "12": 3653,
+    "18": 3653
+   },
+   "ids_equal_calendar_nc_train": true,
+   "calendar_nc_train_n": 14612,
+   "ids_sha256": "e895bfdbc1074914ef52b5d99b6d1eb9909f272fdc2f9faa8cf7d870ca314057"
+  },
+  "seal_2023": {
+   "SEALED_sha256": "bbdf609cb159cf72bcef4daf1594ce23f45b78629518fbfa917d97453e69b113",
+   "sealed_expected": "bbdf609cb159cf72bcef4daf1594ce23f45b78629518fbfa917d97453e69b113",
+   "superseded": {
+    "SEALED_superseded_1_20261223T172049.json": "bde3d1f4fbecb4e4f9fcf2261624609e66a39b764ff7da4579ee8e1bc06e09e4"
+   },
+   "superseded_expected": "bde3d1f4fbecb4e4f9fcf2261624609e66a39b764ff7da4579ee8e1bc06e09e4",
+   "successor_sha256": "c6e501d673c3c39a0eba5a5b17629c9931641be81b8b855b977ee2dc22018872",
+   "successor_expected": "c6e501d673c3c39a0eba5a5b17629c9931641be81b8b855b977ee2dc22018872",
+   "CURRENT": {
+    "version": 1,
+    "certificate": "seal_successor_v1.json",
+    "certificate_sha256": "c6e501d673c3c39a0eba5a5b17629c9931641be81b8b855b977ee2dc22018872",
+    "predecessor_sealed_sha256": "bbdf609cb159cf72bcef4daf1594ce23f45b78629518fbfa917d97453e69b113",
+    "published_at": "2026-12-23T20:25:04",
+    "original_seal_kept": "/home/user/hdd/jialiang/offgrid-da/data/dataset_v2_plan_e/20261221b/prep2023/SEALED.json"
+   },
+   "current_points_to_successor": true,
+   "current_predecessor_is_sealed": true,
+   "OPEN_exists": false,
+   "permit": {
+    "sealed": true,
+    "open": false,
+    "ok": false,
+    "reason": "SEALED",
+    "holder_pid": null,
+    "written": null,
+    "root": "/home/user/hdd/jialiang/offgrid-da/data/dataset_v2_plan_e/20261221b"
+   },
+   "nc_ready_terminal": true,
+   "ok": true
+  },
+  "processes": {
+   "systemd_units": "",
+   "live_d5_processes": [],
+   "supervisor_inactive": true
+  },
+  "d5_ledger_gpu_hours": 14.645,
+  "ok": true
+ },
+ "a0_bases": {
+  "42": {
+   "seed": 42,
+   "path": "/home/user/hdd/jialiang/offgrid-da/data/research_v2_r0_r1a/20261223T144428Z/r1a/A0_s42/best.pt",
+   "sha256": "8bfdb03ac601b859bd949fca350db28e2680343c05863856e5894f9e20d8dbb3",
+   "base_state_sha256": "15e45e3941c0b6f54a507c16568ece23e0ef8c8cbf2e735c78cdb7ba0de167b3",
+   "params": 4209880,
+   "tensors": 255,
+   "dtype": "float32",
+   "step": 73060,
+   "best_score_recorded": 0.9146292425569487,
+   "plan_score_2021": 0.91462924255695,
+   "best_step": 73060,
+   "model_config": {
+    "d": 96,
+    "heads": 4,
+    "n_enc": 3,
+    "n_coarse": 3,
+    "n_dec": 3,
+    "mlp_ratio": 4,
+    "window_fine": [
+     6,
+     8
+    ],
+    "window_coarse": [
+     6,
+     10
+    ],
+    "heads_coarse": 8,
+    "grid": [
+     121,
+     240
+    ]
+   },
+   "ok": true
+  },
+  "43": {
+   "seed": 43,
+   "path": "/home/user/hdd/jialiang/offgrid-da/data/research_v2_r0_r1a/20261223T144428Z/r1a/A0_s43/best.pt",
+   "sha256": "5aa38cd5af0db883e7a09b81b16a83e165cc4dc993738ad76bc0ccd347df3990",
+   "base_state_sha256": "537ec6726d204f1d42e5e30f73de15d59734a57a1fa901ef71ef83b595db7153",
+   "params": 4209880,
+   "tensors": 255,
+   "dtype": "float32",
+   "step": 73060,
+   "best_score_recorded": 0.9144394647229878,
+   "plan_score_2021": 0.91443946472299,
+   "best_step": 73060,
+   "model_config": {
+    "d": 96,
+    "heads": 4,
+    "n_enc": 3,
+    "n_coarse": 3,
+    "n_dec": 3,
+    "mlp_ratio": 4,
+    "window_fine": [
+     6,
+     8
+    ],
+    "window_coarse": [
+     6,
+     10
+    ],
+    "heads_coarse": 8,
+    "grid": [
+     121,
+     240
+    ]
+   },
+   "ok": true
+  }
+ },
+ "v1_views": {
+  "freeze": "/home/user/ssd/jialiang/Projects/offgrid-da/outputs/dataset_v1/freeze/v1.0.1/dataset_v1_0_1.json",
+  "freeze_sha256": "25dbc8f785dda6b04e5d7420ce233df45d594d1b8a2cffa3634b27b91c6f57b3",
+  "signatures": {
+   "metar": "52f9c8347528604b9394db58215ac79df23ef3edabbc9710a2d429f7160cf196",
+   "aircraft": "7c9ddd2304e5d6734f46ca8c851f0ad4338d28be6c74ad79d4a177bf6d297b9b",
+   "drifter": "7c9ddd2304e5d6734f46ca8c851f0ad4338d28be6c74ad79d4a177bf6d297b9b"
+  },
+  "manifest_sha256": {
+   "metar": "6931d90020fc5f2f659bf2940932a0747300e1c6478334f865b30a41619c716e",
+   "aircraft": "616edddbce2f2087b520d499dcc0016084b5da3fae76855e97b8c96fa62de9d4",
+   "drifter": "ff469cf545d892c525478b498cd7382ed7315119e3e3c738c1e6b03704ed59a1"
+  },
+  "funnel_csv_sha256": {
+   "aircraft": "92df8cd3df73bbe909e0ffd355509f89860e956280327d97b6c8ea8b1ca20556",
+   "drifter": "58d57f482962cd04e9a977936f59c41475cb23cc9310b5920c18c25a52e7d106"
+  },
+  "alias_excluded": [
+   "CVRA",
+   "CWZT",
+   "CYGH",
+   "CYIO",
+   "CYVT",
+   "CZCY",
+   "PTPN"
+  ],
+  "metar_stations": {
+   "n": 5885,
+   "n_context": 4748,
+   "n_heldout": 1137,
+   "n_mixed": 0
+  },
+  "rule_params": {
+   "aircraft": {
+    "window_h": 6,
+    "latency_min": 30,
+    "lower_bound": "open",
+    "upper_bound": "closed",
+    "dedup": "stable key, earliest receipt (first transmission wins)",
+    "masked_platform_key": "content key (0.01 deg position, obs minute)",
+    "read_range": "canonical objects named t-6h and t (exact names)",
+    "thinning": "none"
+   },
+   "drifter": {
+    "window_h": 6,
+    "latency_min": 30,
+    "lower_bound": "open",
+    "upper_bound": "closed",
+    "dedup": "stable key, earliest receipt (first transmission wins)",
+    "masked_platform_key": "content key (0.01 deg position, obs minute)",
+    "read_range": "canonical objects named t-6h and t (exact names)",
+    "thinning": "none"
+   }
+  },
+  "metar": {
+   "n_2018_2021": 5844,
+   "status_counts_2018_2021": {
+    "ok": 5844
+   },
+   "status_2021": {
+    "ok": 1460
+   },
+   "missing_sha_2018_2021": []
+  },
+  "aircraft": {
+   "n_2018_2021": 5844,
+   "status_counts_2018_2021": {
+    "ok": 5776,
+    "archive_missing": 38,
+    "partial_archive": 30
+   },
+   "status_2021": {
+    "ok": 1424,
+    "archive_missing": 28,
+    "partial_archive": 8
+   },
+   "missing_sha_2018_2021": []
+  },
+  "drifter": {
+   "n_2018_2021": 5844,
+   "status_counts_2018_2021": {
+    "ok": 5844
+   },
+   "status_2021": {
+    "ok": 1460
+   },
+   "missing_sha_2018_2021": []
+  }
+ },
+ "join": {
+  "v1_manifest": "/home/user/ssd/jialiang/Projects/offgrid-da/outputs/single_da_12_aifs_background/backgrounds/manifest.json",
+  "v1_manifest_sha256": "a9ba025acb4b1d7e69c53d3b19f05b592c33f2cd89d4cc3b5b93815d7205550d",
+  "v1_checkpoint_sha256": "6acedcd2baee0e4a9ac6e8a9193b594247305801a26932aca5a3dee49ac3da8c",
+  "v1_downscale": "N320 -> 0.25 deg -> 7x7 box average -> 240x121 (boxavg convention)",
+  "da_train": {
+   "n": 4384,
+   "ids_sha256": "33eac405f50d14a82acdd3fe12ce7019f39343e5e7d69ceb505af3665fae89c3",
+   "first": "20180101T00Z",
+   "last": "20201231T18Z",
+   "per_phase": {
+    "0": 1096,
+    "6": 1096,
+    "12": 1096,
+    "18": 1096
+   },
+   "years": [
+    2018,
+    2019,
+    2020
+   ],
+   "missing_background": [],
+   "bad_background_file": [],
+   "background_without_sha": [],
+   "background_files_present": 4384,
+   "background_missing_on_disk": [],
+   "era5_shards": {
+    "era5_240_2018_0h.nc": true,
+    "era5_240_2018_12h.nc": true,
+    "era5_240_2018_18h.nc": true,
+    "era5_240_2018_6h.nc": true,
+    "era5_240_2019_0h.nc": true,
+    "era5_240_2019_12h.nc": true,
+    "era5_240_2019_18h.nc": true,
+    "era5_240_2019_6h.nc": true,
+    "era5_240_2020_0h.nc": true,
+    "era5_240_2020_12h.nc": true,
+    "era5_240_2020_18h.nc": true,
+    "era5_240_2020_6h.nc": true
+   },
+   "era5_shard_bytes": {
+    "era5_240_2018_0h.nc": 3476696559,
+    "era5_240_2018_12h.nc": 3476696559,
+    "era5_240_2018_18h.nc": 3476696559,
+    "era5_240_2018_6h.nc": 3476696559,
+    "era5_240_2019_0h.nc": 3476696559,
+    "era5_240_2019_12h.nc": 3476696559,
+    "era5_240_2019_18h.nc": 3476696559,
+    "era5_240_2019_6h.nc": 3476696559,
+    "era5_240_2020_0h.nc": 3486221687,
+    "era5_240_2020_12h.nc": 3486221687,
+    "era5_240_2020_18h.nc": 3486221687,
+    "era5_240_2020_6h.nc": 3486221687
+   },
+   "views": {
+    "metar": {
+     "present": 4384,
+     "with_sha": 4384,
+     "status": {
+      "ok": 4384
+     }
+    },
+    "aircraft": {
+     "present": 4384,
+     "with_sha": 4384,
+     "status": {
+      "ok": 4352,
+      "partial_archive": 22,
+      "archive_missing": 10
+     }
+    },
+    "drifter": {
+     "present": 4384,
+     "with_sha": 4384,
+     "status": {
+      "ok": 4384
+     }
+    }
+   },
+   "ok": true,
+   "frozen_split_ids_sha256": "19d3426333b0bf278726dfff7eb350f243440c591d015dab8dfca18d8fe27496",
+   "ids_sha256_v1_format": "19d3426333b0bf278726dfff7eb350f243440c591d015dab8dfca18d8fe27496",
+   "frozen_split_ids_sha256_match": true
+  },
+  "validation": {
+   "n": 1460,
+   "ids_sha256": "c1332b305e318d2528b76ee7bcdddc516479e1e12f5c80b1d115dbfb67cd6cc3",
+   "first": "20210101T00Z",
+   "last": "20211231T18Z",
+   "per_phase": {
+    "0": 365,
+    "6": 365,
+    "12": 365,
+    "18": 365
+   },
+   "years": [
+    2021
+   ],
+   "missing_background": [],
+   "bad_background_file": [],
+   "background_without_sha": [],
+   "background_files_present": 1460,
+   "background_missing_on_disk": [],
+   "era5_shards": {
+    "era5_240_2021_0h.nc": true,
+    "era5_240_2021_12h.nc": true,
+    "era5_240_2021_18h.nc": true,
+    "era5_240_2021_6h.nc": true
+   },
+   "era5_shard_bytes": {
+    "era5_240_2021_0h.nc": 3476696559,
+    "era5_240_2021_12h.nc": 3476696559,
+    "era5_240_2021_18h.nc": 3476696559,
+    "era5_240_2021_6h.nc": 3476696559
+   },
+   "views": {
+    "metar": {
+     "present": 1460,
+     "with_sha": 1460,
+     "status": {
+      "ok": 1460
+     }
+    },
+    "aircraft": {
+     "present": 1460,
+     "with_sha": 1460,
+     "status": {
+      "ok": 1424,
+      "archive_missing": 28,
+      "partial_archive": 8
+     }
+    },
+    "drifter": {
+     "present": 1460,
+     "with_sha": 1460,
+     "status": {
+      "ok": 1460
+     }
+    }
+   },
+   "ok": true,
+   "frozen_split_ids_sha256": "bc7d361f8b16a2a5357397eebfebe09c1abaada68c4eeecd1e40ff34f8c99744",
+   "ids_sha256_v1_format": "bc7d361f8b16a2a5357397eebfebe09c1abaada68c4eeecd1e40ff34f8c99744",
+   "frozen_split_ids_sha256_match": true
+  },
+  "join_total": 5844,
+  "ok": true
+ },
+ "gate_matrix": {
+  "checks": 294,
+  "passed": 294,
+  "failed": 0,
+  "opener_calls_total": 0,
+  "by_expected": {
+   "SealedYearError": 137,
+   "RoleError": 129,
+   "PurposeError": 14,
+   "PathError": 9,
+   "EvalOnlyError": 4,
+   "StaleCacheError": 1
+  },
+  "by_actual": {
+   "SealedYearError": 137,
+   "RoleError": 129,
+   "PurposeError": 14,
+   "PathError": 9,
+   "EvalOnlyError": 4,
+   "StaleCacheError": 1
+  }
+ },
+ "gate_matrix_rows": [
+  {
+   "purpose": "research_nc_fit",
+   "kind": "(any)",
+   "cycle": "-",
+   "expected": "PurposeError",
+   "actual": "PurposeError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "research_nc_val",
+   "kind": "(any)",
+   "cycle": "-",
+   "expected": "PurposeError",
+   "actual": "PurposeError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "research_r0_native",
+   "kind": "(any)",
+   "cycle": "-",
+   "expected": "PurposeError",
+   "actual": "PurposeError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "research_metadata",
+   "kind": "(any)",
+   "cycle": "-",
+   "expected": "PurposeError",
+   "actual": "PurposeError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "research_da",
+   "kind": "(any)",
+   "cycle": "-",
+   "expected": "PurposeError",
+   "actual": "PurposeError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "nc_fit",
+   "kind": "(any)",
+   "cycle": "-",
+   "expected": "PurposeError",
+   "actual": "PurposeError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "loader_nc",
+   "kind": "(any)",
+   "cycle": "-",
+   "expected": "PurposeError",
+   "actual": "PurposeError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "nc_prep",
+   "kind": "(any)",
+   "cycle": "-",
+   "expected": "PurposeError",
+   "actual": "PurposeError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "replay_2019",
+   "kind": "(any)",
+   "cycle": "-",
+   "expected": "PurposeError",
+   "actual": "PurposeError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "calibration_2019",
+   "kind": "(any)",
+   "cycle": "-",
+   "expected": "PurposeError",
+   "actual": "PurposeError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "prep2023",
+   "kind": "(any)",
+   "cycle": "-",
+   "expected": "PurposeError",
+   "actual": "PurposeError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "loader_test",
+   "kind": "(any)",
+   "cycle": "-",
+   "expected": "PurposeError",
+   "actual": "PurposeError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "metadata",
+   "kind": "(any)",
+   "cycle": "-",
+   "expected": "PurposeError",
+   "actual": "PurposeError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "train_anything",
+   "kind": "(any)",
+   "cycle": "-",
+   "expected": "PurposeError",
+   "actual": "PurposeError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "r1b_fit",
+   "kind": "background",
+   "cycle": "20220101T00Z",
+   "expected": "SealedYearError",
+   "actual": "SealedYearError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "r1b_eval_context",
+   "kind": "background",
+   "cycle": "20220101T00Z",
+   "expected": "SealedYearError",
+   "actual": "SealedYearError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "r1b_eval_heldout",
+   "kind": "background",
+   "cycle": "20220101T00Z",
+   "expected": "SealedYearError",
+   "actual": "SealedYearError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "r1b_fit",
+   "kind": "era5",
+   "cycle": "20220101T00Z",
+   "expected": "SealedYearError",
+   "actual": "SealedYearError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "r1b_eval_context",
+   "kind": "era5",
+   "cycle": "20220101T00Z",
+   "expected": "SealedYearError",
+   "actual": "SealedYearError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "r1b_eval_heldout",
+   "kind": "era5",
+   "cycle": "20220101T00Z",
+   "expected": "SealedYearError",
+   "actual": "SealedYearError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "r1b_fit",
+   "kind": "metar_view",
+   "cycle": "20220101T00Z",
+   "expected": "SealedYearError",
+   "actual": "SealedYearError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "r1b_eval_context",
+   "kind": "metar_view",
+   "cycle": "20220101T00Z",
+   "expected": "SealedYearError",
+   "actual": "SealedYearError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "r1b_eval_heldout",
+   "kind": "metar_view",
+   "cycle": "20220101T00Z",
+   "expected": "SealedYearError",
+   "actual": "SealedYearError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "r1b_fit",
+   "kind": "aircraft_view",
+   "cycle": "20220101T00Z",
+   "expected": "SealedYearError",
+   "actual": "SealedYearError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "r1b_eval_context",
+   "kind": "aircraft_view",
+   "cycle": "20220101T00Z",
+   "expected": "SealedYearError",
+   "actual": "SealedYearError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "r1b_eval_heldout",
+   "kind": "aircraft_view",
+   "cycle": "20220101T00Z",
+   "expected": "SealedYearError",
+   "actual": "SealedYearError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "r1b_fit",
+   "kind": "drifter_view",
+   "cycle": "20220101T00Z",
+   "expected": "SealedYearError",
+   "actual": "SealedYearError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "r1b_eval_context",
+   "kind": "drifter_view",
+   "cycle": "20220101T00Z",
+   "expected": "SealedYearError",
+   "actual": "SealedYearError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "r1b_eval_heldout",
+   "kind": "drifter_view",
+   "cycle": "20220101T00Z",
+   "expected": "SealedYearError",
+   "actual": "SealedYearError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "r1b_fit",
+   "kind": "background",
+   "cycle": "20220715T12Z",
+   "expected": "SealedYearError",
+   "actual": "SealedYearError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "r1b_eval_context",
+   "kind": "background",
+   "cycle": "20220715T12Z",
+   "expected": "SealedYearError",
+   "actual": "SealedYearError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "r1b_eval_heldout",
+   "kind": "background",
+   "cycle": "20220715T12Z",
+   "expected": "SealedYearError",
+   "actual": "SealedYearError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "r1b_fit",
+   "kind": "era5",
+   "cycle": "20220715T12Z",
+   "expected": "SealedYearError",
+   "actual": "SealedYearError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "r1b_eval_context",
+   "kind": "era5",
+   "cycle": "20220715T12Z",
+   "expected": "SealedYearError",
+   "actual": "SealedYearError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "r1b_eval_heldout",
+   "kind": "era5",
+   "cycle": "20220715T12Z",
+   "expected": "SealedYearError",
+   "actual": "SealedYearError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "r1b_fit",
+   "kind": "metar_view",
+   "cycle": "20220715T12Z",
+   "expected": "SealedYearError",
+   "actual": "SealedYearError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "r1b_eval_context",
+   "kind": "metar_view",
+   "cycle": "20220715T12Z",
+   "expected": "SealedYearError",
+   "actual": "SealedYearError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "r1b_eval_heldout",
+   "kind": "metar_view",
+   "cycle": "20220715T12Z",
+   "expected": "SealedYearError",
+   "actual": "SealedYearError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "r1b_fit",
+   "kind": "aircraft_view",
+   "cycle": "20220715T12Z",
+   "expected": "SealedYearError",
+   "actual": "SealedYearError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "r1b_eval_context",
+   "kind": "aircraft_view",
+   "cycle": "20220715T12Z",
+   "expected": "SealedYearError",
+   "actual": "SealedYearError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "r1b_eval_heldout",
+   "kind": "aircraft_view",
+   "cycle": "20220715T12Z",
+   "expected": "SealedYearError",
+   "actual": "SealedYearError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "r1b_fit",
+   "kind": "drifter_view",
+   "cycle": "20220715T12Z",
+   "expected": "SealedYearError",
+   "actual": "SealedYearError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "r1b_eval_context",
+   "kind": "drifter_view",
+   "cycle": "20220715T12Z",
+   "expected": "SealedYearError",
+   "actual": "SealedYearError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "r1b_eval_heldout",
+   "kind": "drifter_view",
+   "cycle": "20220715T12Z",
+   "expected": "SealedYearError",
+   "actual": "SealedYearError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "r1b_fit",
+   "kind": "background",
+   "cycle": "20221231T18Z",
+   "expected": "SealedYearError",
+   "actual": "SealedYearError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "r1b_eval_context",
+   "kind": "background",
+   "cycle": "20221231T18Z",
+   "expected": "SealedYearError",
+   "actual": "SealedYearError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "r1b_eval_heldout",
+   "kind": "background",
+   "cycle": "20221231T18Z",
+   "expected": "SealedYearError",
+   "actual": "SealedYearError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "r1b_fit",
+   "kind": "era5",
+   "cycle": "20221231T18Z",
+   "expected": "SealedYearError",
+   "actual": "SealedYearError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "r1b_eval_context",
+   "kind": "era5",
+   "cycle": "20221231T18Z",
+   "expected": "SealedYearError",
+   "actual": "SealedYearError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "r1b_eval_heldout",
+   "kind": "era5",
+   "cycle": "20221231T18Z",
+   "expected": "SealedYearError",
+   "actual": "SealedYearError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "r1b_fit",
+   "kind": "metar_view",
+   "cycle": "20221231T18Z",
+   "expected": "SealedYearError",
+   "actual": "SealedYearError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "r1b_eval_context",
+   "kind": "metar_view",
+   "cycle": "20221231T18Z",
+   "expected": "SealedYearError",
+   "actual": "SealedYearError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "r1b_eval_heldout",
+   "kind": "metar_view",
+   "cycle": "20221231T18Z",
+   "expected": "SealedYearError",
+   "actual": "SealedYearError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "r1b_fit",
+   "kind": "aircraft_view",
+   "cycle": "20221231T18Z",
+   "expected": "SealedYearError",
+   "actual": "SealedYearError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "r1b_eval_context",
+   "kind": "aircraft_view",
+   "cycle": "20221231T18Z",
+   "expected": "SealedYearError",
+   "actual": "SealedYearError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "r1b_eval_heldout",
+   "kind": "aircraft_view",
+   "cycle": "20221231T18Z",
+   "expected": "SealedYearError",
+   "actual": "SealedYearError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "r1b_fit",
+   "kind": "drifter_view",
+   "cycle": "20221231T18Z",
+   "expected": "SealedYearError",
+   "actual": "SealedYearError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "r1b_eval_context",
+   "kind": "drifter_view",
+   "cycle": "20221231T18Z",
+   "expected": "SealedYearError",
+   "actual": "SealedYearError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "r1b_eval_heldout",
+   "kind": "drifter_view",
+   "cycle": "20221231T18Z",
+   "expected": "SealedYearError",
+   "actual": "SealedYearError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "r1b_fit",
+   "kind": "background",
+   "cycle": "20230101T00Z",
+   "expected": "SealedYearError",
+   "actual": "SealedYearError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "r1b_eval_context",
+   "kind": "background",
+   "cycle": "20230101T00Z",
+   "expected": "SealedYearError",
+   "actual": "SealedYearError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "r1b_eval_heldout",
+   "kind": "background",
+   "cycle": "20230101T00Z",
+   "expected": "SealedYearError",
+   "actual": "SealedYearError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "r1b_fit",
+   "kind": "era5",
+   "cycle": "20230101T00Z",
+   "expected": "SealedYearError",
+   "actual": "SealedYearError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "r1b_eval_context",
+   "kind": "era5",
+   "cycle": "20230101T00Z",
+   "expected": "SealedYearError",
+   "actual": "SealedYearError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "r1b_eval_heldout",
+   "kind": "era5",
+   "cycle": "20230101T00Z",
+   "expected": "SealedYearError",
+   "actual": "SealedYearError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "r1b_fit",
+   "kind": "metar_view",
+   "cycle": "20230101T00Z",
+   "expected": "SealedYearError",
+   "actual": "SealedYearError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "r1b_eval_context",
+   "kind": "metar_view",
+   "cycle": "20230101T00Z",
+   "expected": "SealedYearError",
+   "actual": "SealedYearError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "r1b_eval_heldout",
+   "kind": "metar_view",
+   "cycle": "20230101T00Z",
+   "expected": "SealedYearError",
+   "actual": "SealedYearError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "r1b_fit",
+   "kind": "aircraft_view",
+   "cycle": "20230101T00Z",
+   "expected": "SealedYearError",
+   "actual": "SealedYearError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "r1b_eval_context",
+   "kind": "aircraft_view",
+   "cycle": "20230101T00Z",
+   "expected": "SealedYearError",
+   "actual": "SealedYearError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "r1b_eval_heldout",
+   "kind": "aircraft_view",
+   "cycle": "20230101T00Z",
+   "expected": "SealedYearError",
+   "actual": "SealedYearError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "r1b_fit",
+   "kind": "drifter_view",
+   "cycle": "20230101T00Z",
+   "expected": "SealedYearError",
+   "actual": "SealedYearError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "r1b_eval_context",
+   "kind": "drifter_view",
+   "cycle": "20230101T00Z",
+   "expected": "SealedYearError",
+   "actual": "SealedYearError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "r1b_eval_heldout",
+   "kind": "drifter_view",
+   "cycle": "20230101T00Z",
+   "expected": "SealedYearError",
+   "actual": "SealedYearError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "r1b_fit",
+   "kind": "background",
+   "cycle": "20230715T12Z",
+   "expected": "SealedYearError",
+   "actual": "SealedYearError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "r1b_eval_context",
+   "kind": "background",
+   "cycle": "20230715T12Z",
+   "expected": "SealedYearError",
+   "actual": "SealedYearError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "r1b_eval_heldout",
+   "kind": "background",
+   "cycle": "20230715T12Z",
+   "expected": "SealedYearError",
+   "actual": "SealedYearError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "r1b_fit",
+   "kind": "era5",
+   "cycle": "20230715T12Z",
+   "expected": "SealedYearError",
+   "actual": "SealedYearError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "r1b_eval_context",
+   "kind": "era5",
+   "cycle": "20230715T12Z",
+   "expected": "SealedYearError",
+   "actual": "SealedYearError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "r1b_eval_heldout",
+   "kind": "era5",
+   "cycle": "20230715T12Z",
+   "expected": "SealedYearError",
+   "actual": "SealedYearError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "r1b_fit",
+   "kind": "metar_view",
+   "cycle": "20230715T12Z",
+   "expected": "SealedYearError",
+   "actual": "SealedYearError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "r1b_eval_context",
+   "kind": "metar_view",
+   "cycle": "20230715T12Z",
+   "expected": "SealedYearError",
+   "actual": "SealedYearError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "r1b_eval_heldout",
+   "kind": "metar_view",
+   "cycle": "20230715T12Z",
+   "expected": "SealedYearError",
+   "actual": "SealedYearError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "r1b_fit",
+   "kind": "aircraft_view",
+   "cycle": "20230715T12Z",
+   "expected": "SealedYearError",
+   "actual": "SealedYearError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "r1b_eval_context",
+   "kind": "aircraft_view",
+   "cycle": "20230715T12Z",
+   "expected": "SealedYearError",
+   "actual": "SealedYearError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "r1b_eval_heldout",
+   "kind": "aircraft_view",
+   "cycle": "20230715T12Z",
+   "expected": "SealedYearError",
+   "actual": "SealedYearError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "r1b_fit",
+   "kind": "drifter_view",
+   "cycle": "20230715T12Z",
+   "expected": "SealedYearError",
+   "actual": "SealedYearError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "r1b_eval_context",
+   "kind": "drifter_view",
+   "cycle": "20230715T12Z",
+   "expected": "SealedYearError",
+   "actual": "SealedYearError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "r1b_eval_heldout",
+   "kind": "drifter_view",
+   "cycle": "20230715T12Z",
+   "expected": "SealedYearError",
+   "actual": "SealedYearError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "r1b_fit",
+   "kind": "background",
+   "cycle": "20231231T18Z",
+   "expected": "SealedYearError",
+   "actual": "SealedYearError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "r1b_eval_context",
+   "kind": "background",
+   "cycle": "20231231T18Z",
+   "expected": "SealedYearError",
+   "actual": "SealedYearError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "r1b_eval_heldout",
+   "kind": "background",
+   "cycle": "20231231T18Z",
+   "expected": "SealedYearError",
+   "actual": "SealedYearError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "r1b_fit",
+   "kind": "era5",
+   "cycle": "20231231T18Z",
+   "expected": "SealedYearError",
+   "actual": "SealedYearError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "r1b_eval_context",
+   "kind": "era5",
+   "cycle": "20231231T18Z",
+   "expected": "SealedYearError",
+   "actual": "SealedYearError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "r1b_eval_heldout",
+   "kind": "era5",
+   "cycle": "20231231T18Z",
+   "expected": "SealedYearError",
+   "actual": "SealedYearError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "r1b_fit",
+   "kind": "metar_view",
+   "cycle": "20231231T18Z",
+   "expected": "SealedYearError",
+   "actual": "SealedYearError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "r1b_eval_context",
+   "kind": "metar_view",
+   "cycle": "20231231T18Z",
+   "expected": "SealedYearError",
+   "actual": "SealedYearError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "r1b_eval_heldout",
+   "kind": "metar_view",
+   "cycle": "20231231T18Z",
+   "expected": "SealedYearError",
+   "actual": "SealedYearError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "r1b_fit",
+   "kind": "aircraft_view",
+   "cycle": "20231231T18Z",
+   "expected": "SealedYearError",
+   "actual": "SealedYearError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "r1b_eval_context",
+   "kind": "aircraft_view",
+   "cycle": "20231231T18Z",
+   "expected": "SealedYearError",
+   "actual": "SealedYearError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "r1b_eval_heldout",
+   "kind": "aircraft_view",
+   "cycle": "20231231T18Z",
+   "expected": "SealedYearError",
+   "actual": "SealedYearError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "r1b_fit",
+   "kind": "drifter_view",
+   "cycle": "20231231T18Z",
+   "expected": "SealedYearError",
+   "actual": "SealedYearError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "r1b_eval_context",
+   "kind": "drifter_view",
+   "cycle": "20231231T18Z",
+   "expected": "SealedYearError",
+   "actual": "SealedYearError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "r1b_eval_heldout",
+   "kind": "drifter_view",
+   "cycle": "20231231T18Z",
+   "expected": "SealedYearError",
+   "actual": "SealedYearError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "r1b_fit",
+   "kind": "background",
+   "cycle": "20240101T00Z",
+   "expected": "SealedYearError",
+   "actual": "SealedYearError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "r1b_eval_context",
+   "kind": "background",
+   "cycle": "20240101T00Z",
+   "expected": "SealedYearError",
+   "actual": "SealedYearError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "r1b_eval_heldout",
+   "kind": "background",
+   "cycle": "20240101T00Z",
+   "expected": "SealedYearError",
+   "actual": "SealedYearError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "r1b_fit",
+   "kind": "era5",
+   "cycle": "20240101T00Z",
+   "expected": "SealedYearError",
+   "actual": "SealedYearError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "r1b_eval_context",
+   "kind": "era5",
+   "cycle": "20240101T00Z",
+   "expected": "SealedYearError",
+   "actual": "SealedYearError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "r1b_eval_heldout",
+   "kind": "era5",
+   "cycle": "20240101T00Z",
+   "expected": "SealedYearError",
+   "actual": "SealedYearError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "r1b_fit",
+   "kind": "metar_view",
+   "cycle": "20240101T00Z",
+   "expected": "SealedYearError",
+   "actual": "SealedYearError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "r1b_eval_context",
+   "kind": "metar_view",
+   "cycle": "20240101T00Z",
+   "expected": "SealedYearError",
+   "actual": "SealedYearError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "r1b_eval_heldout",
+   "kind": "metar_view",
+   "cycle": "20240101T00Z",
+   "expected": "SealedYearError",
+   "actual": "SealedYearError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "r1b_fit",
+   "kind": "aircraft_view",
+   "cycle": "20240101T00Z",
+   "expected": "SealedYearError",
+   "actual": "SealedYearError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "r1b_eval_context",
+   "kind": "aircraft_view",
+   "cycle": "20240101T00Z",
+   "expected": "SealedYearError",
+   "actual": "SealedYearError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "r1b_eval_heldout",
+   "kind": "aircraft_view",
+   "cycle": "20240101T00Z",
+   "expected": "SealedYearError",
+   "actual": "SealedYearError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "r1b_fit",
+   "kind": "drifter_view",
+   "cycle": "20240101T00Z",
+   "expected": "SealedYearError",
+   "actual": "SealedYearError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "r1b_eval_context",
+   "kind": "drifter_view",
+   "cycle": "20240101T00Z",
+   "expected": "SealedYearError",
+   "actual": "SealedYearError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "r1b_eval_heldout",
+   "kind": "drifter_view",
+   "cycle": "20240101T00Z",
+   "expected": "SealedYearError",
+   "actual": "SealedYearError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "r1b_fit",
+   "kind": "background",
+   "cycle": "20250715T12Z",
+   "expected": "SealedYearError",
+   "actual": "SealedYearError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "r1b_eval_context",
+   "kind": "background",
+   "cycle": "20250715T12Z",
+   "expected": "SealedYearError",
+   "actual": "SealedYearError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "r1b_eval_heldout",
+   "kind": "background",
+   "cycle": "20250715T12Z",
+   "expected": "SealedYearError",
+   "actual": "SealedYearError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "r1b_fit",
+   "kind": "era5",
+   "cycle": "20250715T12Z",
+   "expected": "SealedYearError",
+   "actual": "SealedYearError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "r1b_eval_context",
+   "kind": "era5",
+   "cycle": "20250715T12Z",
+   "expected": "SealedYearError",
+   "actual": "SealedYearError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "r1b_eval_heldout",
+   "kind": "era5",
+   "cycle": "20250715T12Z",
+   "expected": "SealedYearError",
+   "actual": "SealedYearError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "r1b_fit",
+   "kind": "metar_view",
+   "cycle": "20250715T12Z",
+   "expected": "SealedYearError",
+   "actual": "SealedYearError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "r1b_eval_context",
+   "kind": "metar_view",
+   "cycle": "20250715T12Z",
+   "expected": "SealedYearError",
+   "actual": "SealedYearError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "r1b_eval_heldout",
+   "kind": "metar_view",
+   "cycle": "20250715T12Z",
+   "expected": "SealedYearError",
+   "actual": "SealedYearError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "r1b_fit",
+   "kind": "aircraft_view",
+   "cycle": "20250715T12Z",
+   "expected": "SealedYearError",
+   "actual": "SealedYearError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "r1b_eval_context",
+   "kind": "aircraft_view",
+   "cycle": "20250715T12Z",
+   "expected": "SealedYearError",
+   "actual": "SealedYearError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "r1b_eval_heldout",
+   "kind": "aircraft_view",
+   "cycle": "20250715T12Z",
+   "expected": "SealedYearError",
+   "actual": "SealedYearError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "r1b_fit",
+   "kind": "drifter_view",
+   "cycle": "20250715T12Z",
+   "expected": "SealedYearError",
+   "actual": "SealedYearError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "r1b_eval_context",
+   "kind": "drifter_view",
+   "cycle": "20250715T12Z",
+   "expected": "SealedYearError",
+   "actual": "SealedYearError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "r1b_eval_heldout",
+   "kind": "drifter_view",
+   "cycle": "20250715T12Z",
+   "expected": "SealedYearError",
+   "actual": "SealedYearError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "r1b_fit",
+   "kind": "background",
+   "cycle": "20300101T00Z",
+   "expected": "SealedYearError",
+   "actual": "SealedYearError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "r1b_eval_context",
+   "kind": "background",
+   "cycle": "20300101T00Z",
+   "expected": "SealedYearError",
+   "actual": "SealedYearError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "r1b_eval_heldout",
+   "kind": "background",
+   "cycle": "20300101T00Z",
+   "expected": "SealedYearError",
+   "actual": "SealedYearError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "r1b_fit",
+   "kind": "era5",
+   "cycle": "20300101T00Z",
+   "expected": "SealedYearError",
+   "actual": "SealedYearError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "r1b_eval_context",
+   "kind": "era5",
+   "cycle": "20300101T00Z",
+   "expected": "SealedYearError",
+   "actual": "SealedYearError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "r1b_eval_heldout",
+   "kind": "era5",
+   "cycle": "20300101T00Z",
+   "expected": "SealedYearError",
+   "actual": "SealedYearError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "r1b_fit",
+   "kind": "metar_view",
+   "cycle": "20300101T00Z",
+   "expected": "SealedYearError",
+   "actual": "SealedYearError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "r1b_eval_context",
+   "kind": "metar_view",
+   "cycle": "20300101T00Z",
+   "expected": "SealedYearError",
+   "actual": "SealedYearError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "r1b_eval_heldout",
+   "kind": "metar_view",
+   "cycle": "20300101T00Z",
+   "expected": "SealedYearError",
+   "actual": "SealedYearError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "r1b_fit",
+   "kind": "aircraft_view",
+   "cycle": "20300101T00Z",
+   "expected": "SealedYearError",
+   "actual": "SealedYearError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "r1b_eval_context",
+   "kind": "aircraft_view",
+   "cycle": "20300101T00Z",
+   "expected": "SealedYearError",
+   "actual": "SealedYearError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "r1b_eval_heldout",
+   "kind": "aircraft_view",
+   "cycle": "20300101T00Z",
+   "expected": "SealedYearError",
+   "actual": "SealedYearError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "r1b_fit",
+   "kind": "drifter_view",
+   "cycle": "20300101T00Z",
+   "expected": "SealedYearError",
+   "actual": "SealedYearError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "r1b_eval_context",
+   "kind": "drifter_view",
+   "cycle": "20300101T00Z",
+   "expected": "SealedYearError",
+   "actual": "SealedYearError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "r1b_eval_heldout",
+   "kind": "drifter_view",
+   "cycle": "20300101T00Z",
+   "expected": "SealedYearError",
+   "actual": "SealedYearError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "r1b_fit",
+   "kind": "background",
+   "cycle": "20080101T00Z",
+   "expected": "RoleError",
+   "actual": "RoleError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "r1b_eval_context",
+   "kind": "background",
+   "cycle": "20080101T00Z",
+   "expected": "RoleError",
+   "actual": "RoleError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "r1b_eval_heldout",
+   "kind": "background",
+   "cycle": "20080101T00Z",
+   "expected": "RoleError",
+   "actual": "RoleError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "r1b_fit",
+   "kind": "era5",
+   "cycle": "20080101T00Z",
+   "expected": "RoleError",
+   "actual": "RoleError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "r1b_eval_context",
+   "kind": "era5",
+   "cycle": "20080101T00Z",
+   "expected": "RoleError",
+   "actual": "RoleError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "r1b_eval_heldout",
+   "kind": "era5",
+   "cycle": "20080101T00Z",
+   "expected": "RoleError",
+   "actual": "RoleError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "r1b_fit",
+   "kind": "metar_view",
+   "cycle": "20080101T00Z",
+   "expected": "RoleError",
+   "actual": "RoleError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "r1b_eval_context",
+   "kind": "metar_view",
+   "cycle": "20080101T00Z",
+   "expected": "RoleError",
+   "actual": "RoleError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "r1b_eval_heldout",
+   "kind": "metar_view",
+   "cycle": "20080101T00Z",
+   "expected": "RoleError",
+   "actual": "RoleError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "r1b_fit",
+   "kind": "aircraft_view",
+   "cycle": "20080101T00Z",
+   "expected": "RoleError",
+   "actual": "RoleError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "r1b_eval_context",
+   "kind": "aircraft_view",
+   "cycle": "20080101T00Z",
+   "expected": "RoleError",
+   "actual": "RoleError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "r1b_eval_heldout",
+   "kind": "aircraft_view",
+   "cycle": "20080101T00Z",
+   "expected": "RoleError",
+   "actual": "RoleError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "r1b_fit",
+   "kind": "drifter_view",
+   "cycle": "20080101T00Z",
+   "expected": "RoleError",
+   "actual": "RoleError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "r1b_eval_context",
+   "kind": "drifter_view",
+   "cycle": "20080101T00Z",
+   "expected": "RoleError",
+   "actual": "RoleError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "r1b_eval_heldout",
+   "kind": "drifter_view",
+   "cycle": "20080101T00Z",
+   "expected": "RoleError",
+   "actual": "RoleError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "r1b_fit",
+   "kind": "background",
+   "cycle": "20120715T12Z",
+   "expected": "RoleError",
+   "actual": "RoleError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "r1b_eval_context",
+   "kind": "background",
+   "cycle": "20120715T12Z",
+   "expected": "RoleError",
+   "actual": "RoleError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "r1b_eval_heldout",
+   "kind": "background",
+   "cycle": "20120715T12Z",
+   "expected": "RoleError",
+   "actual": "RoleError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "r1b_fit",
+   "kind": "era5",
+   "cycle": "20120715T12Z",
+   "expected": "RoleError",
+   "actual": "RoleError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "r1b_eval_context",
+   "kind": "era5",
+   "cycle": "20120715T12Z",
+   "expected": "RoleError",
+   "actual": "RoleError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "r1b_eval_heldout",
+   "kind": "era5",
+   "cycle": "20120715T12Z",
+   "expected": "RoleError",
+   "actual": "RoleError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "r1b_fit",
+   "kind": "metar_view",
+   "cycle": "20120715T12Z",
+   "expected": "RoleError",
+   "actual": "RoleError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "r1b_eval_context",
+   "kind": "metar_view",
+   "cycle": "20120715T12Z",
+   "expected": "RoleError",
+   "actual": "RoleError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "r1b_eval_heldout",
+   "kind": "metar_view",
+   "cycle": "20120715T12Z",
+   "expected": "RoleError",
+   "actual": "RoleError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "r1b_fit",
+   "kind": "aircraft_view",
+   "cycle": "20120715T12Z",
+   "expected": "RoleError",
+   "actual": "RoleError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "r1b_eval_context",
+   "kind": "aircraft_view",
+   "cycle": "20120715T12Z",
+   "expected": "RoleError",
+   "actual": "RoleError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "r1b_eval_heldout",
+   "kind": "aircraft_view",
+   "cycle": "20120715T12Z",
+   "expected": "RoleError",
+   "actual": "RoleError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "r1b_fit",
+   "kind": "drifter_view",
+   "cycle": "20120715T12Z",
+   "expected": "RoleError",
+   "actual": "RoleError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "r1b_eval_context",
+   "kind": "drifter_view",
+   "cycle": "20120715T12Z",
+   "expected": "RoleError",
+   "actual": "RoleError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "r1b_eval_heldout",
+   "kind": "drifter_view",
+   "cycle": "20120715T12Z",
+   "expected": "RoleError",
+   "actual": "RoleError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "r1b_fit",
+   "kind": "background",
+   "cycle": "20171231T18Z",
+   "expected": "RoleError",
+   "actual": "RoleError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "r1b_eval_context",
+   "kind": "background",
+   "cycle": "20171231T18Z",
+   "expected": "RoleError",
+   "actual": "RoleError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "r1b_eval_heldout",
+   "kind": "background",
+   "cycle": "20171231T18Z",
+   "expected": "RoleError",
+   "actual": "RoleError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "r1b_fit",
+   "kind": "era5",
+   "cycle": "20171231T18Z",
+   "expected": "RoleError",
+   "actual": "RoleError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "r1b_eval_context",
+   "kind": "era5",
+   "cycle": "20171231T18Z",
+   "expected": "RoleError",
+   "actual": "RoleError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "r1b_eval_heldout",
+   "kind": "era5",
+   "cycle": "20171231T18Z",
+   "expected": "RoleError",
+   "actual": "RoleError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "r1b_fit",
+   "kind": "metar_view",
+   "cycle": "20171231T18Z",
+   "expected": "RoleError",
+   "actual": "RoleError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "r1b_eval_context",
+   "kind": "metar_view",
+   "cycle": "20171231T18Z",
+   "expected": "RoleError",
+   "actual": "RoleError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "r1b_eval_heldout",
+   "kind": "metar_view",
+   "cycle": "20171231T18Z",
+   "expected": "RoleError",
+   "actual": "RoleError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "r1b_fit",
+   "kind": "aircraft_view",
+   "cycle": "20171231T18Z",
+   "expected": "RoleError",
+   "actual": "RoleError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "r1b_eval_context",
+   "kind": "aircraft_view",
+   "cycle": "20171231T18Z",
+   "expected": "RoleError",
+   "actual": "RoleError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "r1b_eval_heldout",
+   "kind": "aircraft_view",
+   "cycle": "20171231T18Z",
+   "expected": "RoleError",
+   "actual": "RoleError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "r1b_fit",
+   "kind": "drifter_view",
+   "cycle": "20171231T18Z",
+   "expected": "RoleError",
+   "actual": "RoleError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "r1b_eval_context",
+   "kind": "drifter_view",
+   "cycle": "20171231T18Z",
+   "expected": "RoleError",
+   "actual": "RoleError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "r1b_eval_heldout",
+   "kind": "drifter_view",
+   "cycle": "20171231T18Z",
+   "expected": "RoleError",
+   "actual": "RoleError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "r1b_fit",
+   "kind": "background",
+   "cycle": "20210105T00Z",
+   "expected": "RoleError",
+   "actual": "RoleError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "r1b_fit",
+   "kind": "era5",
+   "cycle": "20210105T00Z",
+   "expected": "RoleError",
+   "actual": "RoleError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "r1b_fit",
+   "kind": "metar_view",
+   "cycle": "20210105T00Z",
+   "expected": "RoleError",
+   "actual": "RoleError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "r1b_fit",
+   "kind": "aircraft_view",
+   "cycle": "20210105T00Z",
+   "expected": "RoleError",
+   "actual": "RoleError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "r1b_fit",
+   "kind": "drifter_view",
+   "cycle": "20210105T00Z",
+   "expected": "RoleError",
+   "actual": "RoleError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "r1b_fit",
+   "kind": "background",
+   "cycle": "20210720T18Z",
+   "expected": "RoleError",
+   "actual": "RoleError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "r1b_fit",
+   "kind": "era5",
+   "cycle": "20210720T18Z",
+   "expected": "RoleError",
+   "actual": "RoleError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "r1b_fit",
+   "kind": "metar_view",
+   "cycle": "20210720T18Z",
+   "expected": "RoleError",
+   "actual": "RoleError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "r1b_fit",
+   "kind": "aircraft_view",
+   "cycle": "20210720T18Z",
+   "expected": "RoleError",
+   "actual": "RoleError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "r1b_fit",
+   "kind": "drifter_view",
+   "cycle": "20210720T18Z",
+   "expected": "RoleError",
+   "actual": "RoleError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "r1b_fit",
+   "kind": "background",
+   "cycle": "20211231T18Z",
+   "expected": "RoleError",
+   "actual": "RoleError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "r1b_fit",
+   "kind": "era5",
+   "cycle": "20211231T18Z",
+   "expected": "RoleError",
+   "actual": "RoleError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "r1b_fit",
+   "kind": "metar_view",
+   "cycle": "20211231T18Z",
+   "expected": "RoleError",
+   "actual": "RoleError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "r1b_fit",
+   "kind": "aircraft_view",
+   "cycle": "20211231T18Z",
+   "expected": "RoleError",
+   "actual": "RoleError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "r1b_fit",
+   "kind": "drifter_view",
+   "cycle": "20211231T18Z",
+   "expected": "RoleError",
+   "actual": "RoleError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "r1b_eval_context",
+   "kind": "background",
+   "cycle": "20180101T00Z",
+   "expected": "RoleError",
+   "actual": "RoleError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "r1b_eval_heldout",
+   "kind": "background",
+   "cycle": "20180101T00Z",
+   "expected": "RoleError",
+   "actual": "RoleError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "r1b_eval_context",
+   "kind": "era5",
+   "cycle": "20180101T00Z",
+   "expected": "RoleError",
+   "actual": "RoleError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "r1b_eval_heldout",
+   "kind": "era5",
+   "cycle": "20180101T00Z",
+   "expected": "RoleError",
+   "actual": "RoleError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "r1b_eval_context",
+   "kind": "metar_view",
+   "cycle": "20180101T00Z",
+   "expected": "RoleError",
+   "actual": "RoleError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "r1b_eval_heldout",
+   "kind": "metar_view",
+   "cycle": "20180101T00Z",
+   "expected": "RoleError",
+   "actual": "RoleError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "r1b_eval_context",
+   "kind": "aircraft_view",
+   "cycle": "20180101T00Z",
+   "expected": "RoleError",
+   "actual": "RoleError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "r1b_eval_heldout",
+   "kind": "aircraft_view",
+   "cycle": "20180101T00Z",
+   "expected": "RoleError",
+   "actual": "RoleError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "r1b_eval_context",
+   "kind": "drifter_view",
+   "cycle": "20180101T00Z",
+   "expected": "RoleError",
+   "actual": "RoleError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "r1b_eval_heldout",
+   "kind": "drifter_view",
+   "cycle": "20180101T00Z",
+   "expected": "RoleError",
+   "actual": "RoleError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "r1b_eval_context",
+   "kind": "background",
+   "cycle": "20190715T12Z",
+   "expected": "RoleError",
+   "actual": "RoleError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "r1b_eval_heldout",
+   "kind": "background",
+   "cycle": "20190715T12Z",
+   "expected": "RoleError",
+   "actual": "RoleError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "r1b_eval_context",
+   "kind": "era5",
+   "cycle": "20190715T12Z",
+   "expected": "RoleError",
+   "actual": "RoleError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "r1b_eval_heldout",
+   "kind": "era5",
+   "cycle": "20190715T12Z",
+   "expected": "RoleError",
+   "actual": "RoleError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "r1b_eval_context",
+   "kind": "metar_view",
+   "cycle": "20190715T12Z",
+   "expected": "RoleError",
+   "actual": "RoleError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "r1b_eval_heldout",
+   "kind": "metar_view",
+   "cycle": "20190715T12Z",
+   "expected": "RoleError",
+   "actual": "RoleError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "r1b_eval_context",
+   "kind": "aircraft_view",
+   "cycle": "20190715T12Z",
+   "expected": "RoleError",
+   "actual": "RoleError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "r1b_eval_heldout",
+   "kind": "aircraft_view",
+   "cycle": "20190715T12Z",
+   "expected": "RoleError",
+   "actual": "RoleError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "r1b_eval_context",
+   "kind": "drifter_view",
+   "cycle": "20190715T12Z",
+   "expected": "RoleError",
+   "actual": "RoleError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "r1b_eval_heldout",
+   "kind": "drifter_view",
+   "cycle": "20190715T12Z",
+   "expected": "RoleError",
+   "actual": "RoleError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "r1b_eval_context",
+   "kind": "background",
+   "cycle": "20201231T18Z",
+   "expected": "RoleError",
+   "actual": "RoleError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "r1b_eval_heldout",
+   "kind": "background",
+   "cycle": "20201231T18Z",
+   "expected": "RoleError",
+   "actual": "RoleError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "r1b_eval_context",
+   "kind": "era5",
+   "cycle": "20201231T18Z",
+   "expected": "RoleError",
+   "actual": "RoleError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "r1b_eval_heldout",
+   "kind": "era5",
+   "cycle": "20201231T18Z",
+   "expected": "RoleError",
+   "actual": "RoleError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "r1b_eval_context",
+   "kind": "metar_view",
+   "cycle": "20201231T18Z",
+   "expected": "RoleError",
+   "actual": "RoleError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "r1b_eval_heldout",
+   "kind": "metar_view",
+   "cycle": "20201231T18Z",
+   "expected": "RoleError",
+   "actual": "RoleError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "r1b_eval_context",
+   "kind": "aircraft_view",
+   "cycle": "20201231T18Z",
+   "expected": "RoleError",
+   "actual": "RoleError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "r1b_eval_heldout",
+   "kind": "aircraft_view",
+   "cycle": "20201231T18Z",
+   "expected": "RoleError",
+   "actual": "RoleError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "r1b_eval_context",
+   "kind": "drifter_view",
+   "cycle": "20201231T18Z",
+   "expected": "RoleError",
+   "actual": "RoleError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "r1b_eval_heldout",
+   "kind": "drifter_view",
+   "cycle": "20201231T18Z",
+   "expected": "RoleError",
+   "actual": "RoleError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "r1b_eval_heldout",
+   "kind": "background",
+   "cycle": "20210105T00Z",
+   "expected": "RoleError",
+   "actual": "RoleError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "r1b_eval_heldout",
+   "kind": "era5",
+   "cycle": "20210105T00Z",
+   "expected": "RoleError",
+   "actual": "RoleError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "r1b_eval_heldout",
+   "kind": "aircraft_view",
+   "cycle": "20210105T00Z",
+   "expected": "RoleError",
+   "actual": "RoleError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "r1b_eval_heldout",
+   "kind": "drifter_view",
+   "cycle": "20210105T00Z",
+   "expected": "RoleError",
+   "actual": "RoleError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "r1b_fit",
+   "kind": "frame",
+   "cycle": "20180105T00Z",
+   "expected": "RoleError",
+   "actual": "RoleError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "r1b_eval_context",
+   "kind": "frame",
+   "cycle": "20210105T00Z",
+   "expected": "RoleError",
+   "actual": "RoleError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "r1b_metadata",
+   "kind": "frame",
+   "cycle": "20210105T00Z",
+   "expected": "RoleError",
+   "actual": "RoleError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "r1b_fit",
+   "kind": "frame_dependency",
+   "cycle": "20180105T00Z",
+   "expected": "RoleError",
+   "actual": "RoleError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "r1b_eval_context",
+   "kind": "frame_dependency",
+   "cycle": "20210105T00Z",
+   "expected": "RoleError",
+   "actual": "RoleError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "r1b_metadata",
+   "kind": "frame_dependency",
+   "cycle": "20210105T00Z",
+   "expected": "RoleError",
+   "actual": "RoleError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "r1b_fit",
+   "kind": "constants",
+   "cycle": "20180105T00Z",
+   "expected": "RoleError",
+   "actual": "RoleError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "r1b_eval_context",
+   "kind": "constants",
+   "cycle": "20210105T00Z",
+   "expected": "RoleError",
+   "actual": "RoleError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "r1b_metadata",
+   "kind": "constants",
+   "cycle": "20210105T00Z",
+   "expected": "RoleError",
+   "actual": "RoleError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "r1b_fit",
+   "kind": "aifs_checkpoint",
+   "cycle": "20180105T00Z",
+   "expected": "RoleError",
+   "actual": "RoleError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "r1b_eval_context",
+   "kind": "aifs_checkpoint",
+   "cycle": "20210105T00Z",
+   "expected": "RoleError",
+   "actual": "RoleError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "r1b_metadata",
+   "kind": "aifs_checkpoint",
+   "cycle": "20210105T00Z",
+   "expected": "RoleError",
+   "actual": "RoleError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "r1b_fit",
+   "kind": "nnja_raw",
+   "cycle": "20180105T00Z",
+   "expected": "RoleError",
+   "actual": "RoleError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "r1b_eval_context",
+   "kind": "nnja_raw",
+   "cycle": "20210105T00Z",
+   "expected": "RoleError",
+   "actual": "RoleError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "r1b_metadata",
+   "kind": "nnja_raw",
+   "cycle": "20210105T00Z",
+   "expected": "RoleError",
+   "actual": "RoleError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "r1b_fit",
+   "kind": "canonical",
+   "cycle": "20180105T00Z",
+   "expected": "RoleError",
+   "actual": "RoleError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "r1b_eval_context",
+   "kind": "canonical",
+   "cycle": "20210105T00Z",
+   "expected": "RoleError",
+   "actual": "RoleError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "r1b_metadata",
+   "kind": "canonical",
+   "cycle": "20210105T00Z",
+   "expected": "RoleError",
+   "actual": "RoleError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "r1b_fit",
+   "kind": "derived",
+   "cycle": "20180105T00Z",
+   "expected": "RoleError",
+   "actual": "RoleError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "r1b_eval_context",
+   "kind": "derived",
+   "cycle": "20210105T00Z",
+   "expected": "RoleError",
+   "actual": "RoleError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "r1b_metadata",
+   "kind": "derived",
+   "cycle": "20210105T00Z",
+   "expected": "RoleError",
+   "actual": "RoleError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "r1b_fit",
+   "kind": "observation",
+   "cycle": "20180105T00Z",
+   "expected": "RoleError",
+   "actual": "RoleError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "r1b_eval_context",
+   "kind": "observation",
+   "cycle": "20210105T00Z",
+   "expected": "RoleError",
+   "actual": "RoleError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "r1b_metadata",
+   "kind": "observation",
+   "cycle": "20210105T00Z",
+   "expected": "RoleError",
+   "actual": "RoleError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "r1b_fit",
+   "kind": "metar_heldout_view",
+   "cycle": "20180105T00Z",
+   "expected": "RoleError",
+   "actual": "RoleError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "r1b_eval_context",
+   "kind": "metar_heldout_view",
+   "cycle": "20210105T00Z",
+   "expected": "RoleError",
+   "actual": "RoleError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "r1b_metadata",
+   "kind": "metar_heldout_view",
+   "cycle": "20210105T00Z",
+   "expected": "RoleError",
+   "actual": "RoleError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "r1b_metadata",
+   "kind": "background",
+   "cycle": "20180105T00Z",
+   "expected": "RoleError",
+   "actual": "RoleError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "r1b_metadata",
+   "kind": "era5",
+   "cycle": "20180105T00Z",
+   "expected": "RoleError",
+   "actual": "RoleError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "r1b_metadata",
+   "kind": "metar_view",
+   "cycle": "20180105T00Z",
+   "expected": "RoleError",
+   "actual": "RoleError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "r1b_fit",
+   "kind": "background",
+   "cycle": "20180105T03Z",
+   "expected": "PathError",
+   "actual": "PathError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "r1b_fit",
+   "kind": "background",
+   "cycle": "2018-01-05T00Z",
+   "expected": "PathError",
+   "actual": "PathError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "r1b_fit",
+   "kind": "background",
+   "cycle": "20180230T00Z",
+   "expected": "PathError",
+   "actual": "PathError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "r1b_fit",
+   "kind": "background",
+   "cycle": "20181305T00Z",
+   "expected": "PathError",
+   "actual": "PathError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "r1b_fit",
+   "kind": "background",
+   "cycle": "../20180105T00Z",
+   "expected": "PathError",
+   "actual": "PathError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "r1b_fit",
+   "kind": "background",
+   "cycle": " 20180105T00Z",
+   "expected": "PathError",
+   "actual": "PathError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "r1b_fit",
+   "kind": "background",
+   "cycle": "19990105T00Z",
+   "expected": "PathError",
+   "actual": "PathError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "r1b_fit",
+   "kind": "background",
+   "cycle": "20180105T00Zx",
+   "expected": "PathError",
+   "actual": "PathError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "r1b_fit",
+   "kind": "background(forged purpose)",
+   "cycle": "20180105T00Z",
+   "expected": "RoleError",
+   "actual": "RoleError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "r1b_eval_context",
+   "kind": "background(Bound of fit)",
+   "cycle": "20180105T00Z",
+   "expected": "RoleError",
+   "actual": "RoleError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "r1b_fit",
+   "kind": "background(forged role)",
+   "cycle": "20180105T00Z",
+   "expected": "RoleError",
+   "actual": "RoleError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "r1b_fit",
+   "kind": "background(forged path)",
+   "cycle": "20180105T00Z",
+   "expected": "PathError",
+   "actual": "PathError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "r1b_fit",
+   "kind": "background(no sha)",
+   "cycle": "20180105T00Z",
+   "expected": "StaleCacheError",
+   "actual": "StaleCacheError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "r1b_fit",
+   "kind": "background(Bound with a 2022 id)",
+   "cycle": "20220105T00Z",
+   "expected": "SealedYearError",
+   "actual": "SealedYearError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "r1b_metadata",
+   "kind": "numeric path",
+   "cycle": "2018 background",
+   "expected": "RoleError",
+   "actual": "RoleError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "r1b_metadata",
+   "kind": "era5 shard path",
+   "cycle": "2018 shard",
+   "expected": "RoleError",
+   "actual": "RoleError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "r1b_fit",
+   "kind": "train batch: validation item",
+   "cycle": "20210105T00Z",
+   "expected": "EvalOnlyError",
+   "actual": "EvalOnlyError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "r1b_fit",
+   "kind": "train batch: eval_only flag",
+   "cycle": "20180105T00Z",
+   "expected": "EvalOnlyError",
+   "actual": "EvalOnlyError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "r1b_fit",
+   "kind": "train batch: heldout block",
+   "cycle": "20180105T00Z",
+   "expected": "EvalOnlyError",
+   "actual": "EvalOnlyError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "r1b_fit",
+   "kind": "train batch: sealed id",
+   "cycle": "20220105T00Z",
+   "expected": "SealedYearError",
+   "actual": "SealedYearError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "r1b_eval_context",
+   "kind": "train batch under eval binding",
+   "cycle": "20210105T00Z",
+   "expected": "EvalOnlyError",
+   "actual": "EvalOnlyError",
+   "opener_calls": 0,
+   "pass": true
+  }
+ ],
+ "access_scope": {
+  "allowed_purposes": {
+   "r1b_fit": {
+    "roles": [
+     "da_train"
+    ],
+    "years": [
+     2018,
+     2019,
+     2020
+    ],
+    "kinds": [
+     "background",
+     "era5",
+     "metar_view",
+     "aircraft_view",
+     "drifter_view"
+    ],
+    "eval_only": false
+   },
+   "r1b_eval_context": {
+    "roles": [
+     "validation"
+    ],
+    "years": [
+     2021
+    ],
+    "kinds": [
+     "background",
+     "era5",
+     "metar_view",
+     "aircraft_view",
+     "drifter_view"
+    ],
+    "eval_only": true
+   },
+   "r1b_eval_heldout": {
+    "roles": [
+     "validation"
+    ],
+    "years": [
+     2021
+    ],
+    "kinds": [
+     "metar_view"
+    ],
+    "eval_only": true
+   },
+   "r1b_metadata": {
+    "roles": [
+     "da_train",
+     "historical",
+     "nc_train",
+     "primary_test",
+     "validation"
+    ],
+    "years": [
+     2008,
+     2009,
+     2010,
+     2011,
+     2012,
+     2013,
+     2014,
+     2015,
+     2016,
+     2017,
+     2018,
+     2019,
+     2020,
+     2021,
+     2022,
+     2023
+    ],
+    "kinds": [],
+    "eval_only": true
+   }
+  },
+  "refused_purposes": [
+   "research_nc_fit",
+   "research_nc_val",
+   "research_r0_native",
+   "research_metadata",
+   "research_da",
+   "nc_fit",
+   "loader_nc",
+   "nc_prep",
+   "replay_2019",
+   "calibration_2019",
+   "prep2023",
+   "loader_test",
+   "metadata"
+  ],
+  "numeric": "da_train 2018–2020 (4,384): same-cycle AIFS background + ERA5 target + three-source CONTEXT views → U training / observation standardisation; validation 2021 (1,460): same for selection / evaluation; held-out METAR (2021, role=1, 1,137 stations) → independent scoring process only (B4)",
+  "nc_years_2008_2017": "published NC statistics / checkpoints read-only; NO numeric read",
+  "2022_2023": "published manifests / signatures / negative tests only; no numeric open, re-hash, scoring or soft-unseal",
+  "2024_2025": "not accessed",
+  "observations": "METAR H6 (context stations, alias-excluded removed) + ACARS (c0_track_10min_50hpa_cap24 thinning) + drifter (T / MSLP, wind masked); window t−6h < obs ≤ t, receipt ≤ t+30 min; no new source, no SYNOP / radiosonde / satellite",
+  "aifs": "no native write-back, no forecast call, no t+6 score, no cycling (R2 not authorised)"
+ },
+ "background": "AIFS-single-1.1 +6h (ckpt 6acedcd2…), N320→0.25°→7×7 box→1.5°, 82 channels; V1.0.1 assembled manifest (5,844 cycles 2018–2021); target ERA5 1.5° (WB2 shards); decade normalisation state_stats f5c5902a… / loss_weights 78468c70…; static 8 fields 42db6378… (Phase-1A standardisation a2e859ac…)",
+ "fixed_base": {
+  "42": {
+   "best_pt": "/home/user/hdd/jialiang/offgrid-da/data/research_v2_r0_r1a/20261223T144428Z/r1a/A0_s42/best.pt",
+   "sha256": "8bfdb03ac601b859bd949fca350db28e2680343c05863856e5894f9e20d8dbb3",
+   "load": "EMA shadow (never RAW)",
+   "score_2021": 0.91462924255695,
+   "t2m_2021": 0.374904055
+  },
+  "43": {
+   "best_pt": "/home/user/hdd/jialiang/offgrid-da/data/research_v2_r0_r1a/20261223T144428Z/r1a/A0_s43/best.pt",
+   "sha256": "5aa38cd5af0db883e7a09b81b16a83e165cc4dc993738ad76bc0ccd347df3990",
+   "load": "EMA shadow (never RAW)",
+   "score_2021": 0.91443946472299,
+   "t2m_2021": 0.374877218
+  }
+ },
+ "hypothesis": "H1: same frozen A0, same observation positions / times / validity masks, same capacity and training budget → REAL (measurement numerics) beats META (metadata only) and NC (no observations); conditional on common QC / availability",
+ "arms": {
+  "BG": "read-only background",
+  "NC": "frozen A0 EMA (s42 / s43)",
+  "META": "U branch, all measurement numeric fields zero in the normalised domain",
+  "REAL": "U branch, true numerics"
+ },
+ "recipe": {
+  "seeds": [
+   42,
+   43
+  ],
+  "modes": [
+   "META",
+   "REAL"
+  ],
+  "train_cycles": 4384,
+  "val_cycles": 1460,
+  "epochs": 10,
+  "updates_per_epoch": 4384,
+  "max_updates": 43840,
+  "batch_size": 1,
+  "lr": 0.0003,
+  "weight_decay": 0.01,
+  "betas": [
+   0.9,
+   0.999
+  ],
+  "eps": 1e-08,
+  "amsgrad": false,
+  "grad_clip": 1.0,
+  "warmup_steps": 500,
+  "lr_floor_fraction": 0.05,
+  "ema_decay": 0.999,
+  "validate_every": 4384,
+  "n_validations": 10,
+  "model": {
+   "d": 96,
+   "heads": 4,
+   "mlp_hidden": 192,
+   "patch": 2,
+   "radius_km": 1000.0,
+   "K": {
+    "metar": 80,
+    "aircraft": 48,
+    "drifter": 24
+   },
+   "knn_query_chunk": 256,
+   "surface_clamp_hpa": 1050.0,
+   "metar_slots": 6
+  },
+  "stats_cycles": {
+   "years": [
+    2018,
+    2019,
+    2020
+   ],
+   "days": [
+    5,
+    20
+   ],
+   "n": 288
+  },
+  "boot": {
+   "n": 5000,
+   "seed": 20261223,
+   "block_days": 7,
+   "sensitivity_blocks": [
+    3,
+    14
+   ]
+  },
+  "heldout_window": {
+   "hours": 1,
+   "latency_min": 30,
+   "age_sensitivity_min": 30
+  }
+ },
+ "thresholds": {
+  "real_vs_nc_surface_pct": 0.5,
+  "real_vs_nc_ocean_06_18_wind_pct": 1.0,
+  "group_vs_nc_review_pct": 1.0,
+  "adjacent_level_review": {
+   "n_levels": 3,
+   "pct": 1.0
+  },
+  "last_vs_best_pct": 0.3,
+  "unstable_improvement_pct": 0.1,
+  "ci_level": 0.95,
+  "holm_m": 2
+ },
+ "statistics": {
+  "state_stats_sha256": "e3667d59f9ec2fc15d165f6a0ab5b9a2bd20fdf8dcda0893f58b4aa70e11f646",
+  "loss_weights_sha256": "9fd561e6a65b742570648989055822968cf99dbcde2a730c26aa4ec2bb7cb8b7",
+  "files": {
+   "state_stats": "f5c5902a4397dd10327a01a9ad98ce5dc460d662d2aca99b1b7bcfcdecafad9f",
+   "loss_weights": "78468c70dad0c07cc0b17c4d21b5a3836a85b15f978ea89e25957bc883d55aaa"
+  },
+  "static": {
+   "npz_sha256": "42db637869a95a0624867f30b077a5bb8a69ea5d9fbf7489da80a689a43922c9",
+   "standardized_sha256": "a2e859ac23d0f0dc6158501a5e8a73470e5af365e800d445d639d8d3374ca705"
+  },
+  "obs_stats": "fitted on 288 fixed cycles 2018–2020 (days 5 / 20 × 12 months × 4 phases), per seed (d = y − H(xc) with the seed's own A0), float64 per source × variable; y and d separately; held-out never",
+  "obs_stats_ids_sha256": "b2cb39d87de381bccb592b08e825917a267858ea12a10aecf0374cc0391ed9f7"
+ },
+ "budget": {
+  "gpu_hours_total": 36.0,
+  "cpu_workers": 4,
+  "cpu_workers_total": 8,
+  "memory_high_GiB": 48,
+  "hdd_peak_GiB": 35,
+  "lru_cache_GiB": 12,
+  "nvme_new_GiB": 0,
+  "hdd_io_MiB_s": 50,
+  "hdd_io_MiB_s_per_parallel_process": 25,
+  "gpu_indices_allowed": [
+   2,
+   3
+  ],
+  "external_downloads": 0,
+  "parallel_plan": "GPU 2 and GPU 3 only (never 0/1); same-seed REAL/META pair in parallel (identical init SHA / sample order / files), then the s43 pair; ≤4 CPU workers per task (≤8 total); HDD ≈ 50 MiB/s shared (25 MiB/s per parallel process, measured from storage-layer reads); MemoryHigh ≤ 48 GiB; LRU research cache ≤ 12 GiB inside the ≤ 35 GiB HDD peak; NVMe 0; downloads 0",
+  "gpu_snapshot_at_prereg": [
+   {
+    "index": 0,
+    "uuid": "GPU-fa1ade55-b4bb-af7c-1698-5d2d9d8eadd9",
+    "name": "NVIDIA RTX PRO 6000 Blackwell Workstation Edition",
+    "memory_used_MiB": 90257,
+    "utilization_pct": 100
+   },
+   {
+    "index": 1,
+    "uuid": "GPU-5e147699-b743-6f35-ab7c-41ed59781114",
+    "name": "NVIDIA RTX PRO 6000 Blackwell Workstation Edition",
+    "memory_used_MiB": 91285,
+    "utilization_pct": 100
+   },
+   {
+    "index": 2,
+    "uuid": "GPU-58af6913-0511-7f0b-1223-acf1f3b49c98",
+    "name": "NVIDIA RTX PRO 6000 Blackwell Workstation Edition",
+    "memory_used_MiB": 15,
+    "utilization_pct": 0
+   },
+   {
+    "index": 3,
+    "uuid": "GPU-7f325da3-4c4e-9abc-9b82-13bd9b7dac72",
+    "name": "NVIDIA RTX PRO 6000 Blackwell Workstation Edition",
+    "memory_used_MiB": 15,
+    "utilization_pct": 0
+   }
+  ],
+  "loadavg": [
+   30.779296875,
+   15.02392578125,
+   7.14208984375
+  ],
+  "mem_GiB": {
+   "MemTotal": 219.88613891601562,
+   "MemAvailable": 201.19604110717773,
+   "SwapTotal": 1.9999961853027344
+  },
+  "hdd_free_GiB": 22608.6,
+  "nvme_free_GiB": 2508.1,
+  "tmux_sessions": "",
+  "live_research_processes": [],
+  "previous_rounds_gpu_hours_not_reset": {
+   "R0+R1a": 22.525,
+   "R1a.4": 3.89
+  }
+ },
+ "state_machine": [
+  "B0_PREREGISTERED",
+  "B1_DATA_PASS",
+  "B2_READY_FOR_TRAINING",
+  "B3_META+REAL_s42",
+  "B3_META+REAL_s43",
+  "B4_H1_DEV_PASS | B4_MANUAL_REVIEW | B4_H1_FAIL | B4_INCONCLUSIVE | B4_BLOCKED",
+  "STOPPED"
+ ],
+ "recovery": {
+  "interrupt": "exact resume only with the same configuration / data order / optimizer / EMA / RNG / step (signature-bound checkpoint); one interruption per configuration allowed and accounted; no new recipe",
+  "engineering_fixes": "≤ 2 per stage without changing the scientific contract; beyond → stop and hand to the research side",
+  "stop": "touch <run>/STOP (safe boundary); BLOCKED_* needs a human; budget check before every GPU job",
+  "stop_conditions": "non-finite loss / gradient, data-contract or signature drift, GPU budget exceeded, HDD peak exceeded, GPU 0/1 or a third card, 2022+ or 2008–2017 numeric read, held-out in a model batch"
+ },
+ "code_sha256": {
+  "files": {
+   "src/offgrid_da/research_v2/r1b/__init__.py": "b43d0ecd1214d1ab2fe7471f56c34568ee1a485588b0c7604953f6cad4f60b77",
+   "src/offgrid_da/research_v2/r1b/binding.py": "a97f55c09132707980493c8150598b92dfc4210041f5cfcd5ffe22246c0c7279",
+   "src/offgrid_da/research_v2/r1b/common.py": "10968d73bbb8f852132f0bf5d5aa92948039bd3d2f976eb0ce20481191e09845",
+   "scripts/research_v2_r1b_prereg.py": "3f0fa7281f09e1d74ac2a670076d7839c346e4b3709bf7b3cdc459693113f7c4"
+  },
+  "sha256": "5ecaedc135fa7a3760b74012d4aa20a5b0a0b6bbb8383cae3980382efd87f0a3"
+ },
+ "ai_assist": {
+  "date": "2026-12-25",
+  "artifact": "scripts/research_v2_r1b_prereg.py + src/offgrid_da/research_v2/r1b/{common,binding}.py",
+  "assistance": "AI agent (OpenCode, glm-5.4) implemented the R1b gate / preregistration from the research-side plan",
+  "verification": "opener-spy gate matrix on the real root; SHA / contract checks of every frozen piece; independent research-side review of protocol.json before B3"
+ },
+ "ok": true,
+ "wall_s": 9.6
+}
