@@ -1,0 +1,44 @@
+{
+ "history": {
+  "step": 3653,
+  "label": "step3653",
+  "score": 0.9146520392330723,
+  "score_raw": 0.9147068343425664,
+  "score_a0": 0.9146292425569487,
+  "score_bg": 1.0048160898638465,
+  "t2m_rmse": 0.37499844165023366,
+  "t2m_rmse_a0": 0.3749040553765801,
+  "u10_rmse": 0.3375496341767533,
+  "v10_rmse": 0.3461536188373066,
+  "mslp_rmse": 21.917204237512255,
+  "lr": 2.615029760351764e-05,
+  "val_seconds": 499.3,
+  "identity_76_ok": true,
+  "train_loss_mean": 5.4012440255670824e-05,
+  "grad_norm_mean": 0.00015216392462708974,
+  "clip_fraction": 0.0,
+  "delta_max_abs_mean": 0.0030494160603315584,
+  "head_l2": 0.01951776258647442,
+  "fit_gap_note": "fit-192 gap recorded in head_fit192.jsonl at each validation",
+  "fit192_score": 0.8926789629043856,
+  "fit192_score_a0": 0.892682857926452
+ },
+ "strata": {
+  "land": {
+   "score": 1.0101984846232666,
+   "score_bg": 1.1482022523475102
+  },
+  "ocean": {
+   "score": 0.8732348639221614,
+   "score_bg": 0.9409343388627062
+  },
+  "high_terrain": {
+   "score": 1.069327059429145,
+   "score_bg": 1.3831072507994622
+  },
+  "low_terrain": {
+   "score": 0.9072072236456712,
+   "score_bg": 0.9847482754436871
+  }
+ }
+}

@@ -1,0 +1,109 @@
+{
+ "recipe": "A0-HEAD",
+ "seed": 42,
+ "head": {
+  "d": 96,
+  "patch": 2,
+  "n_heads": 6,
+  "n_params": 2328,
+  "lr": 3e-05,
+  "wd": 0.01,
+  "betas": [
+   0.9,
+   0.999
+  ],
+  "eps": 1e-08,
+  "amsgrad": false,
+  "clip": 1.0,
+  "warmup": 200,
+  "floor": 0.05,
+  "ema_decay": 0.999,
+  "validate_every": 3653,
+  "max_updates": 14612,
+  "patience": 3,
+  "batch": 1,
+  "precision": "float32, TF32 off, deterministic kernels"
+ },
+ "targets": [
+  "2t",
+  "z_100",
+  "z_150",
+  "z_200",
+  "z_250",
+  "z_300"
+ ],
+ "token_index": [
+  0,
+  2,
+  3,
+  4,
+  5,
+  6
+ ],
+ "order_sha256": "48afb182ddc3bf63574c908f027ea8ce0c59904f13ba14f07f64fdfdedc99b4d",
+ "n_train": 14612,
+ "signature": {
+  "recipe": "A0-HEAD",
+  "seed": 42,
+  "purpose": "research_nc_fit",
+  "head": {
+   "n_params": 2328,
+   "lr": 3e-05,
+   "wd": 0.01,
+   "betas": [
+    0.9,
+    0.999
+   ],
+   "eps": 1e-08,
+   "amsgrad": false,
+   "clip": 1.0,
+   "warmup": 200,
+   "floor": 0.05,
+   "ema_decay": 0.999,
+   "validate_every": 3653,
+   "max_updates": 14612,
+   "patience": 3,
+   "batch": 1
+  },
+  "base_a0_ema_sha256": "8bfdb03ac601b859bd949fca350db28e2680343c05863856e5894f9e20d8dbb3",
+  "base_state_sha256": "15e45e3941c0b6f54a507c16568ece23e0ef8c8cbf2e735c78cdb7ba0de167b3",
+  "order_sha256": "48afb182ddc3bf63574c908f027ea8ce0c59904f13ba14f07f64fdfdedc99b4d",
+  "train_signature": {
+   "n": 14612,
+   "calendar": "nc_train 2008–2017 (signed ResearchBinding research_nc_fit)"
+  },
+  "stats": {
+   "state": "e3667d59f9ec2fc15d165f6a0ab5b9a2bd20fdf8dcda0893f58b4aa70e11f646",
+   "loss": "9fd561e6a65b742570648989055822968cf99dbcde2a730c26aa4ec2bb7cb8b7"
+  },
+  "targets": [
+   "2t",
+   "z_100",
+   "z_150",
+   "z_200",
+   "z_250",
+   "z_300"
+  ],
+  "research_code_sha256": "6146ec205f0878e4f5f4db77cd38ebb6b392866b5b57dc2ce6735caa8fc6adfa",
+  "deterministic": ":4096:8"
+ },
+ "device": {
+  "physical_index": 3,
+  "uuid": "7f325da3-4c4e-9abc-9b82-13bd9b7dac72",
+  "name": "NVIDIA RTX PRO 6000 Blackwell Workstation Edition",
+  "cuda_visible_devices": "3",
+  "memory_used_MiB_at_start": 15,
+  "memory_total_MiB": 97247,
+  "utilization_percent_at_start": 0,
+  "torch_cuda_version": "13.0",
+  "total_memory_GiB": 94.97,
+  "torch_version": "2.13.0+cu130",
+  "inside_process_device": "cuda:0"
+ },
+ "git_head": "b39c2771a0c7b7b65612a5607082e91430930842",
+ "created": "2026-12-24T23:13:53",
+ "pace_MiB_s_per_process": 12.5,
+ "workers": 4,
+ "loss": "frozen-w_c-weighted normalised MSE on the six target channels, cos-lat area-normalised",
+ "selection": "lowest full-82 EMA composite on the 1,460 validation at 3,653 / 7,306 / 10,959 / 14,612; ties → earlier; patience 3"
+}
