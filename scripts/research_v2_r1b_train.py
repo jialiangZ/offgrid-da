@@ -40,7 +40,7 @@ def cmd_run(a) -> int:
     if X.blocked():
         raise SystemExit(f"BLOCKED: {X.blocked()}")
     st = X.read_state(); state = st.get("state")
-    seed_stage = {"B3_META+REAL_s42": 42, "B3_PAIR_s42_VERIFIED": 43, "B3_META+REAL_s43": 43}
+    seed_stage = {"B2_READY_FOR_TRAINING": 42, "B3_META+REAL_s42": 42, "B3_PAIR_s42_VERIFIED": 43, "B3_META+REAL_s43": 43}   # the s42 pair starts right after B2 passed
     if state not in seed_stage or seed_stage[state] != a.seed:
         if not (a.resume or a.final_only):
             raise SystemExit(f"gate order: {a.mode} s{a.seed} is not authorised in state {state!r} (s42 pair first, s43 pair after the s42 pair is verified)")
@@ -55,6 +55,8 @@ def cmd_run(a) -> int:
     io_rate = None if getattr(a, "no_pace", False) else X.BUDGET["hdd_io_MiB_s_per_parallel_process"]
     tr = TR.Trainer(a.mode, a.seed, out, workers=a.workers, io_rate_MiB_s=io_rate)
     if not (a.resume or a.final_only):
+        if state == "B2_READY_FOR_TRAINING":
+            X.set_state("B3_META+REAL_s42", first_arm=f"{a.mode}_s{a.seed}")
         X.ledger_add("note", stage=f"B3-start-{a.mode}-s{a.seed}", mode=a.mode, seed=a.seed, projected=proj, io_rate_MiB_s_per_process=io_rate, workers=a.workers,
                      cuda_visible_devices=__import__("os").environ.get("CUDA_VISIBLE_DEVICES"), init_sha256=tr.system.u_init_sha256, base_sha256=tr.system.base_info["sha256"], obs_stats_sha256=tr.obs_stats_sha256)
     t0 = time.time()
