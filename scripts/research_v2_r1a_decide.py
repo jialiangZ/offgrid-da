@@ -56,7 +56,7 @@ def cmd_final(a) -> int:
     boot = EV.bootstrap_two_seed(new_rows, old_rows, stats["weights"], stats["std"])
     both = all(gates[s]["verdict"] == "PASS" for s in (42, 43))
     if not both:
-        verdict = "MANUAL_REVIEW" if any(gates[s]["verdict"] == "MANUAL_REVIEW" for s in (42, 43)) else ("INCONCLUSIVE" if any(gates[s]["verdict"] == "INCONCLUSIVE" for s in (42, 43)) else "BLOCKED")
+        verdict = "MANUAL_REVIEW" if any(gates[s]["verdict"] == "MANUAL_REVIEW" for s in (42, 43)) else ("INCONCLUSIVE" if any(gates[s]["verdict"] == "INCONCLUSIVE" for s in (42, 43)) else "R1A_FAIL")   # scientific FAIL of the s42 gate → stop and report (plan §6.2 / §7)
     else:
         verdict = "R1A_CANDIDATE_PASS" if boot["pass"] else "INCONCLUSIVE"
     # strata / guard tables for the report (per seed + mean), and physical RMSE per channel
@@ -86,7 +86,9 @@ def cmd_final(a) -> int:
         manifest = EV.candidate_freeze(a.recipe, decision, boot, stats, gates); decision["candidate_manifest"] = str(R.RUN_DIR / "r1a/candidates/candidate_manifest.json")
         R.atomic_json(R.RUN_DIR / "r1a/r1a_decision.json", decision); R.set_state("R1A_CANDIDATE_PASS", recipe=a.recipe)
     else:
-        R.set_state(verdict, recipe=a.recipe, reason="see r1a/r1a_decision.json")
+        decision["weights_retained"] = {f"{r_.name}": R.sha256_file(r_ / "best.pt") for r_ in sorted((R.RUN_DIR / "r1a").glob("*_s4[23]")) if "attempt" not in r_.name and (r_ / "best.pt").exists()}
+        decision["next_steps"] = "STOP: both recipes failed the s42 single-seed gate (A0: T2M +0.855 % vs old-A; A1: +0.027 % vs old-A < 0.1 % and T2M +0.995 %); s43 runs not used; no further seeds; candidate not frozen; old and new weights retained; report to the research side"
+        R.atomic_json(R.RUN_DIR / "r1a/r1a_decision.json", decision); R.set_state(verdict, recipe=a.recipe, reason="see r1a/r1a_decision.json")
     print(json.dumps({"verdict": verdict, "gates": {str(s): gates[s]["verdict"] for s in (42, 43)}, "r_point_vs_old_a": boot["r_point_vs_old_a"], "ci95_vs_old_a": boot["ci95_vs_old_a"], "r_point_vs_bg": boot["r_point_vs_bg"],
                       "ci95_vs_bg": boot["ci95_vs_bg"], "sensitivity": boot["sensitivity_by_block_days"]}, indent=1))
     return 0 if verdict == "R1A_CANDIDATE_PASS" else 1

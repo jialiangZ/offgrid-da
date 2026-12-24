@@ -55,8 +55,8 @@ def main() -> int:
     for name, recs in cols.items():
         if recs is None:
             recs = old[42]["per_cycle"]
-        key = "sse_bg_physical" if name == "BG" else ("sse_physical" if name.startswith("old_A") else ("sse_bg" if name.endswith("_bg") else "sse"))
-        sse, n = EV.pooled(recs, key=key, bg=False); den = EV.pooled_den(recs); mse_n = sse / den / std ** 2
+        bg = name == "BG"; key = "sse_physical" if name.startswith("old_A") else "sse"          # BG: the *_bg field of the same records (old-A records carry both)
+        sse, n = EV.pooled(recs, key=key, bg=bg); den = EV.pooled_den(recs); mse_n = sse / den / std ** 2
         rows.append({"arm": name, "score": MT.score_from_sse(sse, den, w, std), **{f"rmse_{c}": float(np.sqrt(mse_n[i]) * std[i]) for i, c in enumerate(C.CHANNELS_SHORT)}})
     pd.DataFrame(rows).to_csv(out / "physical_rmse_by_channel.csv", index=False)
     # ---- strata (land / ocean / high / low / phase / season / ocean×06-18Z wind) for the same arms
@@ -64,15 +64,15 @@ def main() -> int:
     for name, recs in cols.items():
         if recs is None:
             recs = old[42]["per_cycle"]
-        key = "sse_bg_physical" if name == "BG" else ("sse_physical" if name.startswith("old_A") else "sse")
+        bg = name == "BG"; key = "sse_physical" if name.startswith("old_A") else "sse"
         for k in ("land", "ocean", "high_terrain", "low_terrain"):
-            s_, n_ = EV.pooled(recs, key=key, stratum=k); d_ = EV.pooled_den(recs, stratum=k); m_ = s_ / d_ / std ** 2
+            s_, n_ = EV.pooled(recs, key=key, stratum=k, bg=bg); d_ = EV.pooled_den(recs, stratum=k); m_ = s_ / d_ / std ** 2
             srows.append({"arm": name, "stratum": k, "n": n_, "score": MT.score_from_sse(s_, d_, w, std), **{f"{c}_rmse": float(np.sqrt(m_[i]) * std[i]) for i, c in enumerate(("10u", "10v", "2t", "msl"))}})
         for h in (0, 6, 12, 18):
-            s_, n_ = EV.pooled(recs, key=key, hours=(h,)); d_ = EV.pooled_den(recs, hours=(h,)); srows.append({"arm": name, "stratum": f"phase_{h:02d}Z", "n": n_, "score": MT.score_from_sse(s_, d_, w, std)})
+            s_, n_ = EV.pooled(recs, key=key, hours=(h,), bg=bg); d_ = EV.pooled_den(recs, hours=(h,)); srows.append({"arm": name, "stratum": f"phase_{h:02d}Z", "n": n_, "score": MT.score_from_sse(s_, d_, w, std)})
         for season, months in {"DJF": (12, 1, 2), "MAM": (3, 4, 5), "JJA": (6, 7, 8), "SON": (9, 10, 11)}.items():
-            sub = [r for r in recs if r["month"] in months]; s_, n_ = EV.pooled(sub, key=key); d_ = EV.pooled_den(sub); srows.append({"arm": name, "stratum": season, "n": n_, "score": MT.score_from_sse(s_, d_, w, std)})
-        s_, n_ = EV.pooled(recs, key=key, stratum="ocean", hours=(6, 18)); d_ = EV.pooled_den(recs, stratum="ocean", hours=(6, 18)); m_ = s_ / d_ / std ** 2
+            sub = [r for r in recs if r["month"] in months]; s_, n_ = EV.pooled(sub, key=key, bg=bg); d_ = EV.pooled_den(sub); srows.append({"arm": name, "stratum": season, "n": n_, "score": MT.score_from_sse(s_, d_, w, std)})
+        s_, n_ = EV.pooled(recs, key=key, stratum="ocean", hours=(6, 18), bg=bg); d_ = EV.pooled_den(recs, stratum="ocean", hours=(6, 18)); m_ = s_ / d_ / std ** 2
         srows.append({"arm": name, "stratum": "ocean_x_06_18Z", "n": n_, **{f"{c}_rmse": float(np.sqrt(m_[i]) * std[i]) for i, c in enumerate(("10u", "10v"))}})
     pd.DataFrame(srows).to_csv(out / "strata.csv", index=False)
     # ---- training-side diagnostics per validation block (epochs.jsonl) + result summaries

@@ -37,10 +37,12 @@ def sse_masked(pred: torch.Tensor, target: torch.Tensor, mask: torch.Tensor, lat
 
 
 def den_of_mask(mask, latw: torch.Tensor | None = None, batch: int = 1) -> float:
-    """cos-lat denominator restricted to a [121,240] boolean mask, times the number of cycles."""
+    """cos-lat denominator restricted to a [121,240] boolean mask (Σ cosφ over the masked cells), times the number of cycles.
+    (Fixed 2026-12-24: the earlier latw[0,0,:,None] gave a [121,1,1] weight → a 121× too large denominator for every stratum;
+    relative comparisons were unaffected, absolute stratum RMSEs were √121 too small.)"""
     latw = latw if latw is not None else lat_weights()
     m = torch.as_tensor(np.asarray(mask, dtype=bool), device=latw.device).double()[None, :, :]
-    return float((latw[0, 0, :, None] * m).sum()) * batch
+    return float((latw[0, 0, :, 0][:, None] * m).sum()) * batch
 
 
 def score_from_sse(sse: np.ndarray, den: float, weights: np.ndarray, std: np.ndarray) -> float:
