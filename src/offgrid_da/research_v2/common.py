@@ -86,7 +86,8 @@ THRESHOLDS = {"vs_bg_pct": 0.1, "vs_old_a_pct": 0.1, "wind_vs_old_a_pct": 0.5, "
               "group_vs_old_a_review_pct": 1.0, "adjacent_level_review": {"n_levels": 3, "pct": 1.0}, "last_vs_best_pct": 0.3, "unstable_improvement_pct": 0.1}
 BUDGET = {"gpu_hours_total": 36.0, "gpu_hours_r0": 2.0, "gpu_hours_r1a": 34.0, "cpu_workers": 4, "memory_high_GiB": 48, "hdd_peak_GiB": 20, "nvme_new_GiB": 0,
           "hdd_io_MiB_s": 50, "gpu_indices_allowed": (2, 3), "lru_cache_GiB": 12}
-STATES = ["PREREGISTERED", "R0_PASS/READY_FOR_R1A", "R1a.0_PASS", "A0_s42", "optional_A1_s42", "A*_s43", "R1A_CANDIDATE_PASS", "R1A_FAIL", "MANUAL_REVIEW", "INCONCLUSIVE", "BLOCKED"]
+STATES = ["PREREGISTERED", "R0_PASS/READY_FOR_R1A", "R1a.0_PASS", "A0_s42", "optional_A1_s42", "A*_s43", "R1A_CANDIDATE_PASS", "R1A_FAIL", "MANUAL_REVIEW", "INCONCLUSIVE", "BLOCKED",
+          "R1A4_PREREGISTERED", "R1A4_D1_DONE", "R1A4_D2_S42", "R1A4_D2_DONE", "R1A4_D3_S42", "R1A4_D3_DONE", "R1A4_CANDIDATE_PASS", "R1A4_MANUAL_REVIEW", "R1A4_FAIL", "R1A4_INCONCLUSIVE", "R1A4_BLOCKED"]
 
 # ---------------------------------------------------------------------------------------------- helpers (same conventions as plan_e.common)
 def timestamp() -> str:

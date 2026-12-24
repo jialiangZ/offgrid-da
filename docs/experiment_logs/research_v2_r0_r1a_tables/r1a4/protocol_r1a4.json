@@ -1,0 +1,1172 @@
+{
+ "experiment_id": "research_v2_r0_r1a",
+ "stage": "R1a.4",
+ "registered_at": "2026-12-24T21:20:07",
+ "git_head": "c0cfc39320fd8626c82948be74b64f36c6f87de6",
+ "origin_main": "c0cfc39320fd8626c82948be74b64f36c6f87de6",
+ "run_id": "20261224T131854Z",
+ "run_root": {
+  "run_dir": "/home/user/hdd/jialiang/offgrid-da/data/research_v2_r0_r1a/20261224T131854Z",
+  "logical": "/home/user/ssd/jialiang/Projects/offgrid-da/outputs/research_v2_r0_r1a/20261224T131854Z",
+  "resolved": "/home/user/hdd/jialiang/offgrid-da/data/research_v2_r0_r1a/20261224T131854Z",
+  "device": {
+   "exists": true,
+   "resolved": "/home/user/hdd/jialiang/offgrid-da/data/research_v2_r0_r1a",
+   "st_dev": 2048,
+   "mount": "/home/user/hdd",
+   "source": "/dev/sda",
+   "fstype": "ext4"
+  },
+  "hdd_free_TiB": 22.079,
+  "mode": "0o775"
+ },
+ "old_run_dir": "/home/user/hdd/jialiang/offgrid-da/data/research_v2_r0_r1a/20261223T144428Z",
+ "plan": {
+  "path": "docs/RESEARCH_V2_R1A4_NC_TARGETED_REPAIR_PLAN.md",
+  "commit": "2608820e06dd43bb026015a06fe9fa7d3661bf09",
+  "index_commit": "c0cfc39320fd8626c82948be74b64f36c6f87de6",
+  "content_sha256": "71140793e8113a8251c66d550ae74c6970e8be089ee4889bb9707d04d327db4f",
+  "research_baseline": "a33665fb42233464f1d3bfd47eaf6ccba796d19f",
+  "previous_delivery": "d5ce528726ceacf6778609267d5a55dc21808c89",
+  "content_sha256_now": "71140793e8113a8251c66d550ae74c6970e8be089ee4889bb9707d04d327db4f",
+  "commit_is_ancestor": true
+ },
+ "previous_delivery": "d5ce528726ceacf6778609267d5a55dc21808c89",
+ "version_audit": {
+  "release": {
+   "state": "READY_FOR_D5",
+   "signature": "1b6ffde3be94e34fbcb1db8dd51e069d987c1c740e7acf52738dd1c27068d026",
+   "signature_expected": "1b6ffde3be94e34fbcb1db8dd51e069d987c1c740e7acf52738dd1c27068d026",
+   "signature_ok": true,
+   "run_code_sha256": "772b4ae07e0051b1fe284be5c78fffb13cc048b355f56adb0db3bc9945de39b3",
+   "pipeline_code_now": "772b4ae07e0051b1fe284be5c78fffb13cc048b355f56adb0db3bc9945de39b3",
+   "pipeline_ok": true,
+   "ready_copy_equals_release": true,
+   "git_head_at_issue": "84005c2840d5d3e7053c58afa6c2fa23b4617779",
+   "n_history": 23,
+   "reissue_reason": "binding corrected before first use",
+   "require_ready_signature": "1b6ffde3be94e34fbcb1db8dd51e069d987c1c740e7acf52738dd1c27068d026"
+  },
+  "nc_freeze": {
+   "status": "NC_READY",
+   "reload_ok": true,
+   "reload_pending": false,
+   "terminal": true,
+   "nc_ready_json_equals_status": true,
+   "n_samples": 14612,
+   "per_phase": {
+    "0": 3653,
+    "6": 3653,
+    "12": 3653,
+    "18": 3653
+   },
+   "counts_ok": true,
+   "ids_unique": true,
+   "cross_month_frame_continuity": true,
+   "release_signature": "c46743745f7461a13d476e1f10ccb84c65a13a461e3085535006bac8641a027f",
+   "release_signature_expected": "c46743745f7461a13d476e1f10ccb84c65a13a461e3085535006bac8641a027f",
+   "release_signature_ok": true,
+   "active_calendar_signature": "45eba7152e0c7ddb01c1e98778ebf1f464f6f2e74cb930d8e0909c09022bff72",
+   "thresholds_e2_sha256": "1422a6bcad6552da859829be958322168d56eafa854c74d0ec626a258ed25a7e",
+   "thresholds_ok": true,
+   "n_month_manifests": 120,
+   "loader_signature": "e3667d59f9ec2fc15d165f6a0ab5b9a2bd20fdf8dcda0893f58b4aa70e11f6469fd561e6a65b742570648989055822968cf99dbcde2a730c26aa4ec2bb7cb8b7",
+   "reload_in_new_process": {
+    "loaded": true,
+    "train_cycles": 14612,
+    "reload_test": {
+     "checks": {
+      "20180101T00Z": "refused: RoleError",
+      "20210101T00Z": "refused: RoleError",
+      "20230101T00Z": "refused: RoleError",
+      "20080101T00Z": "resolved"
+     },
+     "ok": true
+    }
+   }
+  },
+  "stats_files": {
+   "state_stats": {
+    "path": "/home/user/hdd/jialiang/offgrid-da/data/dataset_v2_plan_e/20261221b/stats/state_stats.json",
+    "sha256": "f5c5902a4397dd10327a01a9ad98ce5dc460d662d2aca99b1b7bcfcdecafad9f",
+    "recorded_in_freeze": "f5c5902a4397dd10327a01a9ad98ce5dc460d662d2aca99b1b7bcfcdecafad9f",
+    "ok": true
+   },
+   "loss_weights": {
+    "path": "/home/user/hdd/jialiang/offgrid-da/data/dataset_v2_plan_e/20261221b/stats/loss_weights.json",
+    "sha256": "78468c70dad0c07cc0b17c4d21b5a3836a85b15f978ea89e25957bc883d55aaa",
+    "recorded_in_freeze": "78468c70dad0c07cc0b17c4d21b5a3836a85b15f978ea89e25957bc883d55aaa",
+    "ok": true
+   }
+  },
+  "months": {
+   "n_manifests_sha_ok": 120,
+   "n_expected": 120,
+   "bad": [],
+   "n_ids": 14612,
+   "ids_unique": true,
+   "per_phase": {
+    "0": 3653,
+    "6": 3653,
+    "12": 3653,
+    "18": 3653
+   },
+   "ids_equal_calendar_nc_train": true,
+   "calendar_nc_train_n": 14612,
+   "ids_sha256": "e895bfdbc1074914ef52b5d99b6d1eb9909f272fdc2f9faa8cf7d870ca314057"
+  },
+  "seal_2023": {
+   "SEALED_sha256": "bbdf609cb159cf72bcef4daf1594ce23f45b78629518fbfa917d97453e69b113",
+   "sealed_expected": "bbdf609cb159cf72bcef4daf1594ce23f45b78629518fbfa917d97453e69b113",
+   "superseded": {
+    "SEALED_superseded_1_20261223T172049.json": "bde3d1f4fbecb4e4f9fcf2261624609e66a39b764ff7da4579ee8e1bc06e09e4"
+   },
+   "superseded_expected": "bde3d1f4fbecb4e4f9fcf2261624609e66a39b764ff7da4579ee8e1bc06e09e4",
+   "successor_sha256": "c6e501d673c3c39a0eba5a5b17629c9931641be81b8b855b977ee2dc22018872",
+   "successor_expected": "c6e501d673c3c39a0eba5a5b17629c9931641be81b8b855b977ee2dc22018872",
+   "CURRENT": {
+    "version": 1,
+    "certificate": "seal_successor_v1.json",
+    "certificate_sha256": "c6e501d673c3c39a0eba5a5b17629c9931641be81b8b855b977ee2dc22018872",
+    "predecessor_sealed_sha256": "bbdf609cb159cf72bcef4daf1594ce23f45b78629518fbfa917d97453e69b113",
+    "published_at": "2026-12-23T20:25:04",
+    "original_seal_kept": "/home/user/hdd/jialiang/offgrid-da/data/dataset_v2_plan_e/20261221b/prep2023/SEALED.json"
+   },
+   "current_points_to_successor": true,
+   "current_predecessor_is_sealed": true,
+   "OPEN_exists": false,
+   "permit": {
+    "sealed": true,
+    "open": false,
+    "ok": false,
+    "reason": "SEALED",
+    "holder_pid": null,
+    "written": null,
+    "root": "/home/user/hdd/jialiang/offgrid-da/data/dataset_v2_plan_e/20261221b"
+   },
+   "nc_ready_terminal": true,
+   "ok": true
+  },
+  "processes": {
+   "systemd_units": "",
+   "live_d5_processes": [],
+   "supervisor_inactive": true
+  },
+  "ok": true
+ },
+ "a0_bases": {
+  "42": {
+   "seed": 42,
+   "path": "/home/user/hdd/jialiang/offgrid-da/data/research_v2_r0_r1a/20261223T144428Z/r1a/A0_s42/best.pt",
+   "sha256": "8bfdb03ac601b859bd949fca350db28e2680343c05863856e5894f9e20d8dbb3",
+   "base_state_sha256": "15e45e3941c0b6f54a507c16568ece23e0ef8c8cbf2e735c78cdb7ba0de167b3",
+   "params": 4209880,
+   "tensors": 255,
+   "dtype": "float32",
+   "step": 73060,
+   "best_score_recorded": 0.9146292425569487,
+   "model_config": {
+    "d": 96,
+    "heads": 4,
+    "n_enc": 3,
+    "n_coarse": 3,
+    "n_dec": 3,
+    "mlp_ratio": 4,
+    "window_fine": [
+     6,
+     8
+    ],
+    "window_coarse": [
+     6,
+     10
+    ],
+    "heads_coarse": 8,
+    "grid": [
+     121,
+     240
+    ]
+   }
+  },
+  "43": {
+   "seed": 43,
+   "path": "/home/user/hdd/jialiang/offgrid-da/data/research_v2_r0_r1a/20261223T144428Z/r1a/A0_s43/best.pt",
+   "sha256": "5aa38cd5af0db883e7a09b81b16a83e165cc4dc993738ad76bc0ccd347df3990",
+   "base_state_sha256": "537ec6726d204f1d42e5e30f73de15d59734a57a1fa901ef71ef83b595db7153",
+   "params": 4209880,
+   "tensors": 255,
+   "dtype": "float32",
+   "step": 73060,
+   "best_score_recorded": 0.9144394647229878,
+   "model_config": {
+    "d": 96,
+    "heads": 4,
+    "n_enc": 3,
+    "n_coarse": 3,
+    "n_dec": 3,
+    "mlp_ratio": 4,
+    "window_fine": [
+     6,
+     8
+    ],
+    "window_coarse": [
+     6,
+     10
+    ],
+    "heads_coarse": 8,
+    "grid": [
+     121,
+     240
+    ]
+   }
+  }
+ },
+ "old_a_anchors": {
+  "42": {
+   "sha256": "304862e8ca726289f4866408ef5faa9eff4bd86b8e3984e17adafa65a3207284",
+   "expected": "304862e8ca726289f4866408ef5faa9eff4bd86b8e3984e17adafa65a3207284",
+   "ok": true
+  },
+  "43": {
+   "sha256": "dbb27231c864d5591a25348a872fbd3681c61aa218e656843683e967c186d8b5",
+   "expected": "dbb27231c864d5591a25348a872fbd3681c61aa218e656843683e967c186d8b5",
+   "ok": true
+  }
+ },
+ "gate_matrix": {
+  "checks": 72,
+  "passed": 72,
+  "failed": 0,
+  "opener_calls_total": 0,
+  "by_actual": {
+   "RoleError": 47,
+   "SealedYearError": 20,
+   "ALLOWED": 4,
+   "PurposeError": 1
+  },
+  "permit_2023": {
+   "sealed": true,
+   "open": false,
+   "ok": false,
+   "reason": "SEALED",
+   "holder_pid": null,
+   "written": null,
+   "root": "/home/user/hdd/jialiang/offgrid-da/data/dataset_v2_plan_e/20261221b"
+  }
+ },
+ "gate_matrix_rows": [
+  {
+   "purpose": "research_r0_native",
+   "kind": "(any)",
+   "cycle": "-",
+   "expected": "RoleError",
+   "actual": "RoleError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "research_da",
+   "kind": "(any)",
+   "cycle": "-",
+   "expected": "RoleError",
+   "actual": "RoleError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "train_anything",
+   "kind": "(any)",
+   "cycle": "-",
+   "expected": "PurposeError",
+   "actual": "PurposeError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "research_nc_fit",
+   "kind": "background",
+   "cycle": "20220101T00Z",
+   "expected": "SealedYearError",
+   "actual": "SealedYearError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "research_nc_val",
+   "kind": "background",
+   "cycle": "20220101T00Z",
+   "expected": "SealedYearError",
+   "actual": "SealedYearError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "research_nc_fit",
+   "kind": "era5",
+   "cycle": "20220101T00Z",
+   "expected": "SealedYearError",
+   "actual": "SealedYearError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "research_nc_val",
+   "kind": "era5",
+   "cycle": "20220101T00Z",
+   "expected": "SealedYearError",
+   "actual": "SealedYearError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "research_nc_fit",
+   "kind": "background",
+   "cycle": "20230715T12Z",
+   "expected": "SealedYearError",
+   "actual": "SealedYearError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "research_nc_val",
+   "kind": "background",
+   "cycle": "20230715T12Z",
+   "expected": "SealedYearError",
+   "actual": "SealedYearError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "research_nc_fit",
+   "kind": "era5",
+   "cycle": "20230715T12Z",
+   "expected": "SealedYearError",
+   "actual": "SealedYearError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "research_nc_val",
+   "kind": "era5",
+   "cycle": "20230715T12Z",
+   "expected": "SealedYearError",
+   "actual": "SealedYearError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "research_nc_fit",
+   "kind": "background",
+   "cycle": "20231231T18Z",
+   "expected": "SealedYearError",
+   "actual": "SealedYearError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "research_nc_val",
+   "kind": "background",
+   "cycle": "20231231T18Z",
+   "expected": "SealedYearError",
+   "actual": "SealedYearError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "research_nc_fit",
+   "kind": "era5",
+   "cycle": "20231231T18Z",
+   "expected": "SealedYearError",
+   "actual": "SealedYearError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "research_nc_val",
+   "kind": "era5",
+   "cycle": "20231231T18Z",
+   "expected": "SealedYearError",
+   "actual": "SealedYearError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "research_nc_fit",
+   "kind": "background",
+   "cycle": "20240101T00Z",
+   "expected": "SealedYearError",
+   "actual": "SealedYearError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "research_nc_val",
+   "kind": "background",
+   "cycle": "20240101T00Z",
+   "expected": "SealedYearError",
+   "actual": "SealedYearError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "research_nc_fit",
+   "kind": "era5",
+   "cycle": "20240101T00Z",
+   "expected": "SealedYearError",
+   "actual": "SealedYearError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "research_nc_val",
+   "kind": "era5",
+   "cycle": "20240101T00Z",
+   "expected": "SealedYearError",
+   "actual": "SealedYearError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "research_nc_fit",
+   "kind": "background",
+   "cycle": "20250715T12Z",
+   "expected": "SealedYearError",
+   "actual": "SealedYearError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "research_nc_val",
+   "kind": "background",
+   "cycle": "20250715T12Z",
+   "expected": "SealedYearError",
+   "actual": "SealedYearError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "research_nc_fit",
+   "kind": "era5",
+   "cycle": "20250715T12Z",
+   "expected": "SealedYearError",
+   "actual": "SealedYearError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "research_nc_val",
+   "kind": "era5",
+   "cycle": "20250715T12Z",
+   "expected": "SealedYearError",
+   "actual": "SealedYearError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "research_nc_fit",
+   "kind": "background",
+   "cycle": "20180101T00Z",
+   "expected": "RoleError",
+   "actual": "RoleError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "research_nc_val",
+   "kind": "background",
+   "cycle": "20180101T00Z",
+   "expected": "RoleError",
+   "actual": "RoleError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "research_nc_fit",
+   "kind": "era5",
+   "cycle": "20180101T00Z",
+   "expected": "RoleError",
+   "actual": "RoleError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "research_nc_val",
+   "kind": "era5",
+   "cycle": "20180101T00Z",
+   "expected": "RoleError",
+   "actual": "RoleError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "research_nc_fit",
+   "kind": "frame",
+   "cycle": "20180101T00Z",
+   "expected": "RoleError",
+   "actual": "RoleError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "research_nc_fit",
+   "kind": "frame_dependency",
+   "cycle": "20180101T00Z",
+   "expected": "RoleError",
+   "actual": "RoleError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "research_nc_fit",
+   "kind": "constants",
+   "cycle": "20180101T00Z",
+   "expected": "RoleError",
+   "actual": "RoleError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "research_nc_fit",
+   "kind": "aifs_checkpoint",
+   "cycle": "20180101T00Z",
+   "expected": "RoleError",
+   "actual": "RoleError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "research_nc_fit",
+   "kind": "background",
+   "cycle": "20190715T12Z",
+   "expected": "RoleError",
+   "actual": "RoleError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "research_nc_val",
+   "kind": "background",
+   "cycle": "20190715T12Z",
+   "expected": "RoleError",
+   "actual": "RoleError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "research_nc_fit",
+   "kind": "era5",
+   "cycle": "20190715T12Z",
+   "expected": "RoleError",
+   "actual": "RoleError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "research_nc_val",
+   "kind": "era5",
+   "cycle": "20190715T12Z",
+   "expected": "RoleError",
+   "actual": "RoleError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "research_nc_fit",
+   "kind": "frame",
+   "cycle": "20190715T12Z",
+   "expected": "RoleError",
+   "actual": "RoleError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "research_nc_fit",
+   "kind": "frame_dependency",
+   "cycle": "20190715T12Z",
+   "expected": "RoleError",
+   "actual": "RoleError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "research_nc_fit",
+   "kind": "constants",
+   "cycle": "20190715T12Z",
+   "expected": "RoleError",
+   "actual": "RoleError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "research_nc_fit",
+   "kind": "aifs_checkpoint",
+   "cycle": "20190715T12Z",
+   "expected": "RoleError",
+   "actual": "RoleError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "research_nc_fit",
+   "kind": "background",
+   "cycle": "20200105T00Z",
+   "expected": "RoleError",
+   "actual": "RoleError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "research_nc_val",
+   "kind": "background",
+   "cycle": "20200105T00Z",
+   "expected": "RoleError",
+   "actual": "RoleError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "research_nc_fit",
+   "kind": "era5",
+   "cycle": "20200105T00Z",
+   "expected": "RoleError",
+   "actual": "RoleError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "research_nc_val",
+   "kind": "era5",
+   "cycle": "20200105T00Z",
+   "expected": "RoleError",
+   "actual": "RoleError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "research_nc_fit",
+   "kind": "frame",
+   "cycle": "20200105T00Z",
+   "expected": "RoleError",
+   "actual": "RoleError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "research_nc_fit",
+   "kind": "frame_dependency",
+   "cycle": "20200105T00Z",
+   "expected": "RoleError",
+   "actual": "RoleError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "research_nc_fit",
+   "kind": "constants",
+   "cycle": "20200105T00Z",
+   "expected": "RoleError",
+   "actual": "RoleError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "research_nc_fit",
+   "kind": "aifs_checkpoint",
+   "cycle": "20200105T00Z",
+   "expected": "RoleError",
+   "actual": "RoleError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "research_nc_fit",
+   "kind": "background",
+   "cycle": "20201231T18Z",
+   "expected": "RoleError",
+   "actual": "RoleError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "research_nc_val",
+   "kind": "background",
+   "cycle": "20201231T18Z",
+   "expected": "RoleError",
+   "actual": "RoleError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "research_nc_fit",
+   "kind": "era5",
+   "cycle": "20201231T18Z",
+   "expected": "RoleError",
+   "actual": "RoleError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "research_nc_val",
+   "kind": "era5",
+   "cycle": "20201231T18Z",
+   "expected": "RoleError",
+   "actual": "RoleError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "research_nc_fit",
+   "kind": "frame",
+   "cycle": "20201231T18Z",
+   "expected": "RoleError",
+   "actual": "RoleError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "research_nc_fit",
+   "kind": "frame_dependency",
+   "cycle": "20201231T18Z",
+   "expected": "RoleError",
+   "actual": "RoleError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "research_nc_fit",
+   "kind": "constants",
+   "cycle": "20201231T18Z",
+   "expected": "RoleError",
+   "actual": "RoleError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "research_nc_fit",
+   "kind": "aifs_checkpoint",
+   "cycle": "20201231T18Z",
+   "expected": "RoleError",
+   "actual": "RoleError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "research_nc_fit",
+   "kind": "frame",
+   "cycle": "20080105T00Z",
+   "expected": "RoleError",
+   "actual": "RoleError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "research_nc_fit",
+   "kind": "frame_dependency",
+   "cycle": "20080105T00Z",
+   "expected": "RoleError",
+   "actual": "RoleError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "research_nc_fit",
+   "kind": "constants",
+   "cycle": "20080105T00Z",
+   "expected": "RoleError",
+   "actual": "RoleError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "research_nc_fit",
+   "kind": "aifs_checkpoint",
+   "cycle": "20080105T00Z",
+   "expected": "RoleError",
+   "actual": "RoleError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "research_nc_fit",
+   "kind": "metar_view",
+   "cycle": "20080105T00Z",
+   "expected": "RoleError",
+   "actual": "RoleError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "research_nc_fit",
+   "kind": "nnja_raw",
+   "cycle": "20080105T00Z",
+   "expected": "RoleError",
+   "actual": "RoleError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "research_nc_val",
+   "kind": "background",
+   "cycle": "20080105T00Z",
+   "expected": "RoleError",
+   "actual": "RoleError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "research_nc_fit",
+   "kind": "background",
+   "cycle": "20080105T00Z",
+   "expected": "ALLOWED",
+   "actual": "ALLOWED",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "research_nc_val",
+   "kind": "background",
+   "cycle": "20171220T18Z",
+   "expected": "RoleError",
+   "actual": "RoleError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "research_nc_fit",
+   "kind": "background",
+   "cycle": "20171220T18Z",
+   "expected": "ALLOWED",
+   "actual": "ALLOWED",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "research_nc_fit",
+   "kind": "background",
+   "cycle": "20210105T00Z",
+   "expected": "RoleError",
+   "actual": "RoleError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "research_nc_val",
+   "kind": "background",
+   "cycle": "20210105T00Z",
+   "expected": "ALLOWED",
+   "actual": "ALLOWED",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "research_nc_fit",
+   "kind": "background",
+   "cycle": "20211220T18Z",
+   "expected": "RoleError",
+   "actual": "RoleError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "research_nc_val",
+   "kind": "background",
+   "cycle": "20211220T18Z",
+   "expected": "ALLOWED",
+   "actual": "ALLOWED",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "research_metadata",
+   "kind": "background",
+   "cycle": "20080105T00Z",
+   "expected": "RoleError",
+   "actual": "RoleError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "research_metadata",
+   "kind": "era5",
+   "cycle": "20080105T00Z",
+   "expected": "RoleError",
+   "actual": "RoleError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "research_metadata",
+   "kind": "numeric path",
+   "cycle": "2008 background",
+   "expected": "RoleError",
+   "actual": "RoleError",
+   "opener_calls": 0,
+   "pass": true
+  }
+ ],
+ "access_scope": {
+  "allowed_purposes": [
+   "research_nc_fit",
+   "research_nc_val",
+   "research_metadata"
+  ],
+  "refused_purposes": [
+   "research_r0_native",
+   "research_da"
+  ],
+  "numeric": "NC train 2008–2017 (D1 fit-192 diagnosis, D2 960 calibration, D3 ≤1 decade pass/seed) and 2021 validation 1,460 (acceptance / fixed checkpoints / strata / diagnosis only)",
+  "da_train_2018_2020": "metadata only — NO numeric read, fit or teacher inference this round (R0 r0_native whitelist not inherited)",
+  "2022_2023": "published manifests / signatures / negative tests only; no numeric open, re-hash, scoring or soft-unseal",
+  "2024_2025": "not accessed",
+  "observations": "none (no METAR / ACARS / drifter / masks / coverage / time-ID features); AIFS inference: none; forecast loss: none"
+ },
+ "background": "AIFS-single-1.1 +6h, N320→0.25°→7×7 box→121×240 (1.5°), 82 channels; target ERA5 1.5°; decade normalisation (state_stats f5c5902a…, loss_weights 78468c70…); static 8 fields standardised (npz 42db6378…)",
+ "targets": {
+  "channels": [
+   "2t",
+   "z_100",
+   "z_150",
+   "z_200",
+   "z_250",
+   "z_300"
+  ],
+  "non_targets_bitwise_copy": [
+   "10u",
+   "10v",
+   "msl",
+   "z_50",
+   "z_400",
+   "z_500",
+   "z_600",
+   "z_700",
+   "z_850",
+   "z_925",
+   "z_1000",
+   "u_50",
+   "u_100",
+   "u_150",
+   "u_200",
+   "u_250",
+   "u_300",
+   "u_400",
+   "u_500",
+   "u_600",
+   "u_700",
+   "u_850",
+   "u_925",
+   "u_1000",
+   "v_50",
+   "v_100",
+   "v_150",
+   "v_200",
+   "v_250",
+   "v_300",
+   "v_400",
+   "v_500",
+   "v_600",
+   "v_700",
+   "v_850",
+   "v_925",
+   "v_1000",
+   "t_50",
+   "t_100",
+   "t_150",
+   "t_200",
+   "t_250",
+   "t_300",
+   "t_400",
+   "t_500",
+   "t_600",
+   "t_700",
+   "t_850",
+   "t_925",
+   "t_1000",
+   "q_50",
+   "q_100",
+   "q_150",
+   "q_200",
+   "q_250",
+   "q_300",
+   "q_400",
+   "q_500",
+   "q_600",
+   "q_700",
+   "q_850",
+   "q_925",
+   "q_1000",
+   "w_50",
+   "w_100",
+   "w_150",
+   "w_200",
+   "w_250",
+   "w_300",
+   "w_400",
+   "w_500",
+   "w_600",
+   "w_700",
+   "w_850",
+   "w_925",
+   "w_1000"
+  ],
+  "masks": "frozen land/ocean (land_fraction ≥ 0.5) / high terrain (orography ≥ 1500 m) from the signed static fields; not data- or time-adaptive"
+ },
+ "D2": {
+  "recipe": "A0-CAL",
+  "formula": "x_new = xb + α_g(c,i)·d_c, d_c = σ_c·inc_norm,c (A0 EMA increment), r_c = ERA5_c − xb_c aligned in the signed normalised domain",
+  "groups": [
+   "2t_land",
+   "2t_ocean",
+   "z_100_300"
+  ],
+  "alpha_bounds": [
+   0.8,
+   1.2
+  ],
+  "alpha": "clip(B/A, 0.8, 1.2) with A=Σωd², B=Σωdr, C=Σωr² (float64; ω=cos-lat; the shared z group multiplies the frozen w_c)",
+  "fit_ids": {
+   "rule": "2008–2017 every year/month, days 5 and 20, 00/06/12/18Z",
+   "n": 960,
+   "sha256": "491f04019c37be6c1fb567567e55ef6442ac7db96b473e70b56c2f9745b841c3",
+   "first": "20080105T00Z",
+   "last": "20171220T18Z"
+  },
+  "order": "s42 train-fit → lock scale SHA → 2021 full check → s42 gate; s43 only after s42 passes (same samples / rule)",
+  "forbidden": "no 2021 fitting / threshold back-solving, no grid search, no hyperparameter choice from 2021"
+ },
+ "D3": {
+  "recipe": "A0-HEAD",
+  "d": 96,
+  "patch": 2,
+  "n_heads": 6,
+  "n_params": 2328,
+  "lr": 3e-05,
+  "wd": 0.01,
+  "betas": [
+   0.9,
+   0.999
+  ],
+  "eps": 1e-08,
+  "amsgrad": false,
+  "clip": 1.0,
+  "warmup": 200,
+  "floor": 0.05,
+  "ema_decay": 0.999,
+  "validate_every": 3653,
+  "max_updates": 14612,
+  "patience": 3,
+  "batch": 1,
+  "precision": "float32, TF32 off, deterministic kernels",
+  "structure": "6 zero-init Linear(96, 4) patch heads on detached decoder features (surface token 0 for 2t; upper tokens 1+level index for z_100…300); non-target channels copied bitwise; frozen A0 EMA eval/no_grad",
+  "order": "only after a D2 scientific failure; s42 → s43 only if s42 passes; at most one 14,612-update pass per seed; shuffle order sha preregistered per seed",
+  "smoke_samples_first8_fit192_date_asc": [
+   "20080107T12Z",
+   "20080126T00Z",
+   "20080217T18Z",
+   "20080221T06Z",
+   "20080301T12Z",
+   "20080405T00Z",
+   "20080420T18Z",
+   "20080502T06Z"
+  ]
+ },
+ "D4": {
+  "single_seed_gates": "R1a §7 unchanged: vs BG ≥ 0.1 %, vs same-seed old-A ≥ 0.1 %, U10/V10 not worse than BG and ≤ 0.5 % vs old-A, T2M/MSLP ≤ 0.5 % vs old-A, ocean×06/18Z U/V10 ≤ 1.0 % vs old-A, stability (D3) / determinism (D2), reload, 76-channel bitwise identity; target z group ≤ 1 % and no ≥3 adjacent z levels > 1 % required for PASS",
+  "t2m_hard_cap": {
+   "42": 0.373583743,
+   "43": 0.373716653
+  },
+  "two_seed": "same recipe s42+s43 all gates; 7-day circular paired bootstrap 5000 @ 20261223, lower bound of the mean relative gain vs old-A > 0; 3/14-day sensitivity; vs BG and vs A0 diagnostic",
+  "verdicts": [
+   "R1A4_CANDIDATE_PASS",
+   "R1A4_MANUAL_REVIEW",
+   "R1A4_FAIL",
+   "R1A4_INCONCLUSIVE",
+   "R1A4_BLOCKED"
+  ]
+ },
+ "thresholds": {
+  "vs_bg_pct": 0.1,
+  "vs_old_a_pct": 0.1,
+  "wind_vs_old_a_pct": 0.5,
+  "t2m_mslp_vs_old_a_pct": 0.5,
+  "ocean_06_18_wind_vs_old_a_pct": 1.0,
+  "group_vs_old_a_review_pct": 1.0,
+  "adjacent_level_review": {
+   "n_levels": 3,
+   "pct": 1.0
+  },
+  "last_vs_best_pct": 0.3,
+  "unstable_improvement_pct": 0.1
+ },
+ "statistics": {
+  "state_stats_sha256": "e3667d59f9ec2fc15d165f6a0ab5b9a2bd20fdf8dcda0893f58b4aa70e11f646",
+  "loss_weights_sha256": "9fd561e6a65b742570648989055822968cf99dbcde2a730c26aa4ec2bb7cb8b7",
+  "files": {
+   "state_stats": "f5c5902a4397dd10327a01a9ad98ce5dc460d662d2aca99b1b7bcfcdecafad9f",
+   "loss_weights": "78468c70dad0c07cc0b17c4d21b5a3836a85b15f978ea89e25957bc883d55aaa"
+  },
+  "static": {
+   "npz_sha256": "42db637869a95a0624867f30b077a5bb8a69ea5d9fbf7489da80a689a43922c9",
+   "standardized_sha256": "a2e859ac23d0f0dc6158501a5e8a73470e5af365e800d445d639d8d3374ca705"
+  }
+ },
+ "budget": {
+  "gpu_hours_total_new": 8.0,
+  "D1": 1.0,
+  "D2": 1.0,
+  "D3": 6.0,
+  "hdd_peak_GiB": 5.0,
+  "nvme_new_GiB": 0,
+  "hdd_io_MiB_s": 50,
+  "previous_run_gpu_hours": 22.525,
+  "parallel_plan": "GPU 2 and GPU 3 only (never 0/1); parallel only for independent diagnostics (D1 s42/s43, old-A forwards); seeds with a scientific dependency are never started early to fill a card; ≤4 CPU workers per task (≤8 heavy total); HDD ≈ 50 MiB/s shared baseline (25 MiB/s per process when two run in parallel); MemoryHigh ≤ 48 GiB; no NVMe writes",
+  "gpu_snapshot_at_prereg": [
+   {
+    "index": 0,
+    "uuid": "GPU-fa1ade55-b4bb-af7c-1698-5d2d9d8eadd9",
+    "name": "NVIDIA RTX PRO 6000 Blackwell Workstation Edition",
+    "memory_used_MiB": 90257,
+    "utilization_pct": 100
+   },
+   {
+    "index": 1,
+    "uuid": "GPU-5e147699-b743-6f35-ab7c-41ed59781114",
+    "name": "NVIDIA RTX PRO 6000 Blackwell Workstation Edition",
+    "memory_used_MiB": 91285,
+    "utilization_pct": 100
+   },
+   {
+    "index": 2,
+    "uuid": "GPU-58af6913-0511-7f0b-1223-acf1f3b49c98",
+    "name": "NVIDIA RTX PRO 6000 Blackwell Workstation Edition",
+    "memory_used_MiB": 15,
+    "utilization_pct": 0
+   },
+   {
+    "index": 3,
+    "uuid": "GPU-7f325da3-4c4e-9abc-9b82-13bd9b7dac72",
+    "name": "NVIDIA RTX PRO 6000 Blackwell Workstation Edition",
+    "memory_used_MiB": 15,
+    "utilization_pct": 0
+   }
+  ],
+  "loadavg": [
+   55.1279296875,
+   57.9208984375,
+   31.375
+  ],
+  "mem_GiB": {
+   "MemTotal": 219.88613891601562,
+   "MemAvailable": 201.25323486328125,
+   "SwapTotal": 1.9999961853027344
+  },
+  "hdd_free_GiB": 22608.8,
+  "nvme_free_GiB": 2508.3
+ },
+ "recovery": {
+  "interrupt": "exact resume only with the same configuration / data order / optimizer / EMA / RNG / step (signature-bound checkpoint); ≤ 2 engineering fixes per stage, resource-accounted, science unchanged",
+  "stop": "touch <run>/STOP (safe boundary) ; BLOCKED_* needs a human; budget check before every GPU job"
+ },
+ "code_sha256": "7bae9d0b130b483e3b48f52597c29f2c81de83f837763bfc1b8ebd71f326c573",
+ "ok": true,
+ "wall_s": 7.3
+}
