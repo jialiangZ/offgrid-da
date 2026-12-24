@@ -64,7 +64,8 @@ def stratum_den(mask_den_one_cycle: float, n: int) -> float:
 
 
 def rmse(sse: np.ndarray, den: float, std: np.ndarray, ch: str) -> float:
-    i = IDX[ch]; return float(math.sqrt(sse[i] / den) * std[i])
+    """Physical RMSE of a channel from PHYSICAL per-cycle SSE records (the records are physical; no further scaling)."""
+    i = IDX[ch]; return float(math.sqrt(sse[i] / den))
 
 
 def load_result(recipe: str, seed: int) -> dict:

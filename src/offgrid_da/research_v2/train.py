@@ -445,7 +445,7 @@ class Trainer:
         validation with the selected weights reproduces the recorded best score (pooled, from a fresh per-cycle pass)."""
         best = torch.load(self.out / "best.pt", map_location="cpu", weights_only=False)
         clone, _ = build_model(self.seed, self.droppath); clone.to(self.device); clone.load_state_dict({k: v.clone() for k, v in best["ema"]["shadow"].items()}, strict=True); clone.eval()
-        x = torch.randn(1, 82, 121, 240, device=self.device); g = self.static.tensor().to(self.device)
+        x = torch.randn(1, 82, 121, 240, device=self.device); g = self.static.tensor().to(self.device).expand(1, -1, -1, -1)
         with torch.inference_mode():
             o = clone(x, g)["analysis"]; inc = clone(x, g)["increment"]
         checks = {"best_reload_finite": bool(torch.isfinite(o).all()), "analysis_equals_xb_plus_increment_exact": bool(torch.equal(o, x + inc)), "best_step_in_checkpoint": best.get("best_step"), "best_score_in_checkpoint": best.get("best")}
