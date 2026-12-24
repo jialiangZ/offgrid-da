@@ -1,0 +1,2305 @@
+{
+ "experiment_id": "research_v2_r1b",
+ "stage": "B2",
+ "at": "2026-12-25T05:31:12",
+ "git_head": "3866b4e07949b4616b818aed913af5f46fd1e9e2",
+ "run_id": "20261225T182136Z",
+ "plan_commit": "94ed52b67bdb85b8fefbc8419f8f0ae580491420",
+ "invariants": {
+  "42": {
+   "ok": true,
+   "trained_heads": {
+    "real_ne_meta": true,
+    "meta_bitwise_invariant_to_perturbed_numerics": true,
+    "real_responds": true,
+    "meta_bitwise_invariant_to_nan_numerics": true,
+    "non_finite_numerics_refused_real": true,
+    "non_finite_numerics_refused_meta": true,
+    "empty_cycle_bitwise_nc_both_modes": true,
+    "background_equivalent_is_shared_conditioning": true,
+    "gradients_reach_every_encoder_after_step_1": true,
+    "base_unchanged": true,
+    "grad_rows": [
+     {
+      "step": 1,
+      "grad_sums": {
+       "metar_slot": 0.0010830345809154096,
+       "metar_attn": 0.00022763351262256037,
+       "metar_mlp": 0.00022407088567888422,
+       "acars_enc": 0.0019285101718651276,
+       "drifter_enc": 0.005211032107126812,
+       "cross.metar": 0.0019126889424181531,
+       "cross.aircraft": 0.0043459287017866,
+       "cross.drifter": 0.008802489465349728,
+       "query": 7.65528334056853e-08,
+       "fuse": 0.009623362217098475,
+       "head_surface": 1.2416718173481058,
+       "head_upper": 54.250411827117205
+      }
+     },
+     {
+      "step": 2,
+      "grad_sums": {
+       "metar_slot": 0.2744886176660657,
+       "metar_attn": 0.06269049423281103,
+       "metar_mlp": 0.06073748867493123,
+       "acars_enc": 0.45113812244380824,
+       "drifter_enc": 1.4000847691204399,
+       "cross.metar": 0.4608054279638907,
+       "cross.aircraft": 1.069924985552305,
+       "cross.drifter": 2.351810400337257,
+       "query": 1.7870810552267358e-05,
+       "fuse": 2.374692678451538,
+       "head_surface": 1.1093752685410436,
+       "head_upper": 612.644814491272
+      }
+     },
+     {
+      "step": 3,
+      "grad_sums": {
+       "metar_slot": 31.243860125541687,
+       "metar_attn": 7.091459184885025,
+       "metar_mlp": 6.908546224236488,
+       "acars_enc": 49.727090552449226,
+       "drifter_enc": 157.89884950220585,
+       "cross.metar": 52.13698032128377,
+       "cross.aircraft": 119.7926365157191,
+       "cross.drifter": 265.73575234540476,
+       "query": 0.002103002741932869,
+       "fuse": 266.6802673339844,
+       "head_surface": 1.0741657225662493,
+       "head_upper": 8313.051635742188
+      }
+     }
+    ]
+   },
+   "init_sha_real": "2a5e65cee1a8e85b71a62f33d5803310cefc02d4d6ac6ca6ccfe4f9f2be220e7",
+   "init_sha_meta": "2a5e65cee1a8e85b71a62f33d5803310cefc02d4d6ac6ca6ccfe4f9f2be220e7",
+   "init_identical": true,
+   "base": {
+    "seed": 42,
+    "path": "/home/user/hdd/jialiang/offgrid-da/data/research_v2_r0_r1a/20261223T144428Z/r1a/A0_s42/best.pt",
+    "sha256": "8bfdb03ac601b859bd949fca350db28e2680343c05863856e5894f9e20d8dbb3",
+    "base_state_sha256": "15e45e3941c0b6f54a507c16568ece23e0ef8c8cbf2e735c78cdb7ba0de167b3",
+    "params": 4209880,
+    "tensors": 255,
+    "dtype": "float32",
+    "step": 73060,
+    "best_score_recorded": 0.9146292425569487,
+    "plan_score_2021": 0.91462924255695
+   },
+   "params": {
+    "total": 385204,
+    "by_module": {
+     "query": 18528,
+     "metar_slot": 23520,
+     "metar_norm1": 192,
+     "metar_attn": 37248,
+     "metar_norm2": 192,
+     "metar_mlp": 37152,
+     "acars_enc": 24480,
+     "drifter_enc": 22176,
+     "cross": 111756,
+     "fuse": 27744,
+     "head_surface": 40336,
+     "head_upper": 41880
+    },
+    "trainable": 385204
+   }
+  },
+  "43": {
+   "ok": true,
+   "trained_heads": {
+    "real_ne_meta": true,
+    "meta_bitwise_invariant_to_perturbed_numerics": true,
+    "real_responds": true,
+    "meta_bitwise_invariant_to_nan_numerics": true,
+    "non_finite_numerics_refused_real": true,
+    "non_finite_numerics_refused_meta": true,
+    "empty_cycle_bitwise_nc_both_modes": true,
+    "background_equivalent_is_shared_conditioning": true,
+    "gradients_reach_every_encoder_after_step_1": true,
+    "base_unchanged": true,
+    "grad_rows": [
+     {
+      "step": 1,
+      "grad_sums": {
+       "metar_slot": 0.002003973593673436,
+       "metar_attn": 0.0005776828402304091,
+       "metar_mlp": 0.0005225157497079636,
+       "acars_enc": 0.004415387118342551,
+       "drifter_enc": 0.011603806361108582,
+       "cross.metar": 0.0030575393182268873,
+       "cross.aircraft": 0.007850581235534781,
+       "cross.drifter": 0.01926860210938297,
+       "query": 1.1821912693221748e-07,
+       "fuse": 0.020919079892337322,
+       "head_surface": 1.219569653061626,
+       "head_upper": 67.69262843579054
+      }
+     },
+     {
+      "step": 2,
+      "grad_sums": {
+       "metar_slot": 0.3705384377390146,
+       "metar_attn": 0.11135358014144003,
+       "metar_mlp": 0.1007178972940892,
+       "acars_enc": 0.7662407548632473,
+       "drifter_enc": 2.5111880449112505,
+       "cross.metar": 0.5807936963405922,
+       "cross.aircraft": 1.5040919009645677,
+       "cross.drifter": 4.013530409235386,
+       "query": 2.342414973099949e-05,
+       "fuse": 4.057870388031006,
+       "head_surface": 1.0833824003493646,
+       "head_upper": 772.8707189559937
+      }
+     },
+     {
+      "step": 3,
+      "grad_sums": {
+       "metar_slot": 44.2677244246006,
+       "metar_attn": 13.259179502725601,
+       "metar_mlp": 11.991534903645515,
+       "acars_enc": 91.45219504833221,
+       "drifter_enc": 291.7120708823204,
+       "cross.metar": 68.69122416513346,
+       "cross.aircraft": 176.65943007702572,
+       "cross.drifter": 468.84749209401707,
+       "query": 0.002764536766335368,
+       "fuse": 482.42140197753906,
+       "head_surface": 1.0470667740410136,
+       "head_upper": 10896.988525390625
+      }
+     }
+    ]
+   },
+   "init_sha_real": "0dcc6b9dc975af36f7479e15b21e0d824b3220665c9797c20e61432a63cba01b",
+   "init_sha_meta": "0dcc6b9dc975af36f7479e15b21e0d824b3220665c9797c20e61432a63cba01b",
+   "init_identical": true,
+   "base": {
+    "seed": 43,
+    "path": "/home/user/hdd/jialiang/offgrid-da/data/research_v2_r0_r1a/20261223T144428Z/r1a/A0_s43/best.pt",
+    "sha256": "5aa38cd5af0db883e7a09b81b16a83e165cc4dc993738ad76bc0ccd347df3990",
+    "base_state_sha256": "537ec6726d204f1d42e5e30f73de15d59734a57a1fa901ef71ef83b595db7153",
+    "params": 4209880,
+    "tensors": 255,
+    "dtype": "float32",
+    "step": 73060,
+    "best_score_recorded": 0.9144394647229878,
+    "plan_score_2021": 0.91443946472299
+   },
+   "params": {
+    "total": 385204,
+    "by_module": {
+     "query": 18528,
+     "metar_slot": 23520,
+     "metar_norm1": 192,
+     "metar_attn": 37248,
+     "metar_norm2": 192,
+     "metar_mlp": 37152,
+     "acars_enc": 24480,
+     "drifter_enc": 22176,
+     "cross": 111756,
+     "fuse": 27744,
+     "head_surface": 40336,
+     "head_upper": 41880
+    },
+    "trainable": 385204
+   }
+  }
+ },
+ "invariant_rows": {
+  "42": [
+   {
+    "sample_id": "20180105T00Z",
+    "role": "da_train",
+    "status": {
+     "metar": "ok",
+     "aircraft": "ok",
+     "drifter": "ok"
+    },
+    "n_tokens": {
+     "metar": 17578,
+     "aircraft": 44665,
+     "drifter": 4673
+    },
+    "knn": {
+     "metar": {
+      "n_tokens": 17578,
+      "status": "ok",
+      "K": 80,
+      "patches_with_neighbour": 4667,
+      "coverage_fraction": 0.6375683546066284,
+      "mean_neighbours": 24.745630264282227,
+      "mean_neighbours_where_any": 38.8125114440918,
+      "truncation_fraction": 0.187841534614563,
+      "dist_km_median_where_any": 543.6858681782567
+     },
+     "aircraft": {
+      "n_tokens": 44665,
+      "status": "ok",
+      "K": 48,
+      "patches_with_neighbour": 2592,
+      "coverage_fraction": 0.354098379611969,
+      "mean_neighbours": 10.064618110656738,
+      "mean_neighbours_where_any": 28.42322540283203,
+      "truncation_fraction": 0.1424863487482071,
+      "dist_km_median_where_any": 519.6342529489335
+     },
+     "drifter": {
+      "n_tokens": 4673,
+      "status": "ok",
+      "K": 24,
+      "patches_with_neighbour": 4760,
+      "coverage_fraction": 0.6502732634544373,
+      "mean_neighbours": 9.269808769226074,
+      "mean_neighbours_where_any": 14.25525188446045,
+      "truncation_fraction": 0.21038252115249634,
+      "dist_km_median_where_any": 614.6319823054167
+     }
+    },
+    "zero_head_identity_real": true,
+    "zero_head_identity_meta": true,
+    "knn_identical_real_meta": true,
+    "forward_s": 0.496
+   },
+   {
+    "sample_id": "20180105T06Z",
+    "role": "da_train",
+    "status": {
+     "metar": "ok",
+     "aircraft": "ok",
+     "drifter": "ok"
+    },
+    "n_tokens": {
+     "metar": 17372,
+     "aircraft": 40146,
+     "drifter": 4664
+    },
+    "knn": {
+     "metar": {
+      "n_tokens": 17372,
+      "status": "ok",
+      "K": 80,
+      "patches_with_neighbour": 4506,
+      "coverage_fraction": 0.6155737638473511,
+      "mean_neighbours": 24.125957489013672,
+      "mean_neighbours_where_any": 39.19263458251953,
+      "truncation_fraction": 0.17950820922851562,
+      "dist_km_median_where_any": 551.5107540833731
+     },
+     "aircraft": {
+      "n_tokens": 40146,
+      "status": "ok",
+      "K": 48,
+      "patches_with_neighbour": 3543,
+      "coverage_fraction": 0.48401641845703125,
+      "mean_neighbours": 12.281421661376953,
+      "mean_neighbours_where_any": 25.37397575378418,
+      "truncation_fraction": 0.1494535505771637,
+      "dist_km_median_where_any": 548.9540930684
+     },
+     "drifter": {
+      "n_tokens": 4664,
+      "status": "ok",
+      "K": 24,
+      "patches_with_neighbour": 4798,
+      "coverage_fraction": 0.6554645299911499,
+      "mean_neighbours": 9.420764923095703,
+      "mean_neighbours_where_any": 14.372654914855957,
+      "truncation_fraction": 0.2086065709590912,
+      "dist_km_median_where_any": 614.6319823054167
+     }
+    },
+    "zero_head_identity_real": true,
+    "zero_head_identity_meta": true,
+    "knn_identical_real_meta": true,
+    "forward_s": 0.165
+   },
+   {
+    "sample_id": "20180105T12Z",
+    "role": "da_train",
+    "status": {
+     "metar": "ok",
+     "aircraft": "ok",
+     "drifter": "ok"
+    },
+    "n_tokens": {
+     "metar": 17796,
+     "aircraft": 20057,
+     "drifter": 4566
+    },
+    "knn": {
+     "metar": {
+      "n_tokens": 17796,
+      "status": "ok",
+      "K": 80,
+      "patches_with_neighbour": 4543,
+      "coverage_fraction": 0.6206284165382385,
+      "mean_neighbours": 25.164892196655273,
+      "mean_neighbours_where_any": 40.54743576049805,
+      "truncation_fraction": 0.1912568360567093,
+      "dist_km_median_where_any": 551.9046240878034
+     },
+     "aircraft": {
+      "n_tokens": 20057,
+      "status": "ok",
+      "K": 48,
+      "patches_with_neighbour": 2947,
+      "coverage_fraction": 0.4025956392288208,
+      "mean_neighbours": 10.001230239868164,
+      "mean_neighbours_where_any": 24.841873168945312,
+      "truncation_fraction": 0.13469946384429932,
+      "dist_km_median_where_any": 543.2876662010608
+     },
+     "drifter": {
+      "n_tokens": 4566,
+      "status": "ok",
+      "K": 24,
+      "patches_with_neighbour": 4845,
+      "coverage_fraction": 0.6618852615356445,
+      "mean_neighbours": 9.017622947692871,
+      "mean_neighbours_where_any": 13.624149322509766,
+      "truncation_fraction": 0.18647541105747223,
+      "dist_km_median_where_any": 621.4548096272135
+     }
+    },
+    "zero_head_identity_real": true,
+    "zero_head_identity_meta": true,
+    "knn_identical_real_meta": true,
+    "forward_s": 0.142
+   },
+   {
+    "sample_id": "20180105T18Z",
+    "role": "da_train",
+    "status": {
+     "metar": "ok",
+     "aircraft": "ok",
+     "drifter": "ok"
+    },
+    "n_tokens": {
+     "metar": 17969,
+     "aircraft": 43865,
+     "drifter": 4728
+    },
+    "knn": {
+     "metar": {
+      "n_tokens": 17969,
+      "status": "ok",
+      "K": 80,
+      "patches_with_neighbour": 4657,
+      "coverage_fraction": 0.6362022161483765,
+      "mean_neighbours": 25.035930633544922,
+      "mean_neighbours_where_any": 39.35215759277344,
+      "truncation_fraction": 0.187841534614563,
+      "dist_km_median_where_any": 546.2857433139579
+     },
+     "aircraft": {
+      "n_tokens": 43865,
+      "status": "ok",
+      "K": 48,
+      "patches_with_neighbour": 2662,
+      "coverage_fraction": 0.3636612296104431,
+      "mean_neighbours": 10.561749458312988,
+      "mean_neighbours_where_any": 29.04282569885254,
+      "truncation_fraction": 0.14986339211463928,
+      "dist_km_median_where_any": 509.8308038664865
+     },
+     "drifter": {
+      "n_tokens": 4728,
+      "status": "ok",
+      "K": 24,
+      "patches_with_neighbour": 4765,
+      "coverage_fraction": 0.6509563326835632,
+      "mean_neighbours": 9.277459144592285,
+      "mean_neighbours_where_any": 14.252046585083008,
+      "truncation_fraction": 0.22144809365272522,
+      "dist_km_median_where_any": 608.6275960388872
+     }
+    },
+    "zero_head_identity_real": true,
+    "zero_head_identity_meta": true,
+    "knn_identical_real_meta": true,
+    "forward_s": 0.17
+   },
+   {
+    "sample_id": "20200720T00Z",
+    "role": "da_train",
+    "status": {
+     "metar": "ok",
+     "aircraft": "ok",
+     "drifter": "ok"
+    },
+    "n_tokens": {
+     "metar": 17303,
+     "aircraft": 28479,
+     "drifter": 5252
+    },
+    "knn": {
+     "metar": {
+      "n_tokens": 17303,
+      "status": "ok",
+      "K": 80,
+      "patches_with_neighbour": 4487,
+      "coverage_fraction": 0.6129781603813171,
+      "mean_neighbours": 24.047815322875977,
+      "mean_neighbours_where_any": 39.23111343383789,
+      "truncation_fraction": 0.18142077326774597,
+      "dist_km_median_where_any": 545.3902824239468
+     },
+     "aircraft": {
+      "n_tokens": 28479,
+      "status": "ok",
+      "K": 48,
+      "patches_with_neighbour": 1987,
+      "coverage_fraction": 0.2714481055736542,
+      "mean_neighbours": 7.06147575378418,
+      "mean_neighbours_where_any": 26.014089584350586,
+      "truncation_fraction": 0.090300552546978,
+      "dist_km_median_where_any": 557.8653287862916
+     },
+     "drifter": {
+      "n_tokens": 5252,
+      "status": "ok",
+      "K": 24,
+      "patches_with_neighbour": 2727,
+      "coverage_fraction": 0.37254101037979126,
+      "mean_neighbours": 4.75683069229126,
+      "mean_neighbours_where_any": 12.768610954284668,
+      "truncation_fraction": 0.11967213451862335,
+      "dist_km_median_where_any": 601.2414187259144
+     }
+    },
+    "zero_head_identity_real": true,
+    "zero_head_identity_meta": true,
+    "knn_identical_real_meta": true,
+    "forward_s": 0.15
+   },
+   {
+    "sample_id": "20200720T06Z",
+    "role": "da_train",
+    "status": {
+     "metar": "ok",
+     "aircraft": "ok",
+     "drifter": "ok"
+    },
+    "n_tokens": {
+     "metar": 17075,
+     "aircraft": 15824,
+     "drifter": 5259
+    },
+    "knn": {
+     "metar": {
+      "n_tokens": 17075,
+      "status": "ok",
+      "K": 80,
+      "patches_with_neighbour": 4470,
+      "coverage_fraction": 0.6106557846069336,
+      "mean_neighbours": 23.63920783996582,
+      "mean_neighbours_where_any": 38.711185455322266,
+      "truncation_fraction": 0.17185792326927185,
+      "dist_km_median_where_any": 553.1640802937451
+     },
+     "aircraft": {
+      "n_tokens": 15824,
+      "status": "ok",
+      "K": 48,
+      "patches_with_neighbour": 2961,
+      "coverage_fraction": 0.40450820326805115,
+      "mean_neighbours": 8.654098510742188,
+      "mean_neighbours_where_any": 21.394123077392578,
+      "truncation_fraction": 0.11243169754743576,
+      "dist_km_median_where_any": 564.2658942703329
+     },
+     "drifter": {
+      "n_tokens": 5259,
+      "status": "ok",
+      "K": 24,
+      "patches_with_neighbour": 2713,
+      "coverage_fraction": 0.3706284165382385,
+      "mean_neighbours": 4.869945526123047,
+      "mean_neighbours_where_any": 13.139698028564453,
+      "truncation_fraction": 0.12213115394115448,
+      "dist_km_median_where_any": 605.974396443394
+     }
+    },
+    "zero_head_identity_real": true,
+    "zero_head_identity_meta": true,
+    "knn_identical_real_meta": true,
+    "forward_s": 0.14
+   },
+   {
+    "sample_id": "20200720T12Z",
+    "role": "da_train",
+    "status": {
+     "metar": "ok",
+     "aircraft": "ok",
+     "drifter": "ok"
+    },
+    "n_tokens": {
+     "metar": 17212,
+     "aircraft": 5660,
+     "drifter": 5215
+    },
+    "knn": {
+     "metar": {
+      "n_tokens": 17212,
+      "status": "ok",
+      "K": 80,
+      "patches_with_neighbour": 4491,
+      "coverage_fraction": 0.6135246157646179,
+      "mean_neighbours": 24.561203002929688,
+      "mean_neighbours_where_any": 40.032955169677734,
+      "truncation_fraction": 0.18251366913318634,
+      "dist_km_median_where_any": 551.1997924686837
+     },
+     "aircraft": {
+      "n_tokens": 5660,
+      "status": "ok",
+      "K": 48,
+      "patches_with_neighbour": 2444,
+      "coverage_fraction": 0.3338797986507416,
+      "mean_neighbours": 6.722131252288818,
+      "mean_neighbours_where_any": 20.13338851928711,
+      "truncation_fraction": 0.0867486372590065,
+      "dist_km_median_where_any": 586.2281502135262
+     },
+     "drifter": {
+      "n_tokens": 5215,
+      "status": "ok",
+      "K": 24,
+      "patches_with_neighbour": 2782,
+      "coverage_fraction": 0.38005465269088745,
+      "mean_neighbours": 4.650136947631836,
+      "mean_neighbours_where_any": 12.235442161560059,
+      "truncation_fraction": 0.12117486447095871,
+      "dist_km_median_where_any": 600.5391559728515
+     }
+    },
+    "zero_head_identity_real": true,
+    "zero_head_identity_meta": true,
+    "knn_identical_real_meta": true,
+    "forward_s": 0.131
+   },
+   {
+    "sample_id": "20200720T18Z",
+    "role": "da_train",
+    "status": {
+     "metar": "ok",
+     "aircraft": "ok",
+     "drifter": "ok"
+    },
+    "n_tokens": {
+     "metar": 17820,
+     "aircraft": 24572,
+     "drifter": 5305
+    },
+    "knn": {
+     "metar": {
+      "n_tokens": 17820,
+      "status": "ok",
+      "K": 80,
+      "patches_with_neighbour": 4625,
+      "coverage_fraction": 0.631830632686615,
+      "mean_neighbours": 24.858333587646484,
+      "mean_neighbours_where_any": 39.34334945678711,
+      "truncation_fraction": 0.18456284701824188,
+      "dist_km_median_where_any": 547.1823730715424
+     },
+     "aircraft": {
+      "n_tokens": 24572,
+      "status": "ok",
+      "K": 48,
+      "patches_with_neighbour": 2274,
+      "coverage_fraction": 0.31065574288368225,
+      "mean_neighbours": 7.419399261474609,
+      "mean_neighbours_where_any": 23.883024215698242,
+      "truncation_fraction": 0.10259563475847244,
+      "dist_km_median_where_any": 542.8099919081062
+     },
+     "drifter": {
+      "n_tokens": 5305,
+      "status": "ok",
+      "K": 24,
+      "patches_with_neighbour": 2684,
+      "coverage_fraction": 0.36666667461395264,
+      "mean_neighbours": 4.761475563049316,
+      "mean_neighbours_where_any": 12.985841751098633,
+      "truncation_fraction": 0.12090164422988892,
+      "dist_km_median_where_any": 600.9910716991425
+     }
+    },
+    "zero_head_identity_real": true,
+    "zero_head_identity_meta": true,
+    "knn_identical_real_meta": true,
+    "forward_s": 0.148
+   },
+   {
+    "sample_id": "20210105T00Z",
+    "role": "validation",
+    "status": {
+     "metar": "ok",
+     "aircraft": "ok",
+     "drifter": "ok"
+    },
+    "n_tokens": {
+     "metar": 17363,
+     "aircraft": 31864,
+     "drifter": 10556
+    },
+    "knn": {
+     "metar": {
+      "n_tokens": 17363,
+      "status": "ok",
+      "K": 80,
+      "patches_with_neighbour": 4141,
+      "coverage_fraction": 0.5657104253768921,
+      "mean_neighbours": 24.496721267700195,
+      "mean_neighbours_where_any": 43.30258560180664,
+      "truncation_fraction": 0.18551912903785706,
+      "dist_km_median_where_any": 550.1910389314102
+     },
+     "aircraft": {
+      "n_tokens": 31864,
+      "status": "ok",
+      "K": 48,
+      "patches_with_neighbour": 2420,
+      "coverage_fraction": 0.3306010961532593,
+      "mean_neighbours": 7.823360919952393,
+      "mean_neighbours_where_any": 23.66404914855957,
+      "truncation_fraction": 0.11133880168199539,
+      "dist_km_median_where_any": 507.36043409397723
+     },
+     "drifter": {
+      "n_tokens": 10556,
+      "status": "ok",
+      "K": 24,
+      "patches_with_neighbour": 5563,
+      "coverage_fraction": 0.7599726915359497,
+      "mean_neighbours": 15.242623329162598,
+      "mean_neighbours_where_any": 20.056804656982422,
+      "truncation_fraction": 0.5286885499954224,
+      "dist_km_median_where_any": 470.9672667969591
+     }
+    },
+    "zero_head_identity_real": true,
+    "zero_head_identity_meta": true,
+    "knn_identical_real_meta": true,
+    "forward_s": 0.159
+   },
+   {
+    "sample_id": "20210105T06Z",
+    "role": "validation",
+    "status": {
+     "metar": "ok",
+     "aircraft": "ok",
+     "drifter": "ok"
+    },
+    "n_tokens": {
+     "metar": 16999,
+     "aircraft": 27799,
+     "drifter": 10423
+    },
+    "knn": {
+     "metar": {
+      "n_tokens": 16999,
+      "status": "ok",
+      "K": 80,
+      "patches_with_neighbour": 4585,
+      "coverage_fraction": 0.626366138458252,
+      "mean_neighbours": 23.975547790527344,
+      "mean_neighbours_where_any": 38.27720642089844,
+      "truncation_fraction": 0.1732240468263626,
+      "dist_km_median_where_any": 554.3293929272473
+     },
+     "aircraft": {
+      "n_tokens": 27799,
+      "status": "ok",
+      "K": 48,
+      "patches_with_neighbour": 3229,
+      "coverage_fraction": 0.4411202371120453,
+      "mean_neighbours": 10.165301322937012,
+      "mean_neighbours_where_any": 23.04428482055664,
+      "truncation_fraction": 0.12745901942253113,
+      "dist_km_median_where_any": 534.9565989750948
+     },
+     "drifter": {
+      "n_tokens": 10423,
+      "status": "ok",
+      "K": 24,
+      "patches_with_neighbour": 5553,
+      "coverage_fraction": 0.7586066126823425,
+      "mean_neighbours": 15.321175575256348,
+      "mean_neighbours_where_any": 20.196470260620117,
+      "truncation_fraction": 0.526366114616394,
+      "dist_km_median_where_any": 474.17354700783403
+     }
+    },
+    "zero_head_identity_real": true,
+    "zero_head_identity_meta": true,
+    "knn_identical_real_meta": true,
+    "forward_s": 0.155
+   },
+   {
+    "sample_id": "20210105T12Z",
+    "role": "validation",
+    "status": {
+     "metar": "ok",
+     "aircraft": "ok",
+     "drifter": "ok"
+    },
+    "n_tokens": {
+     "metar": 17405,
+     "aircraft": 10076,
+     "drifter": 10368
+    },
+    "knn": {
+     "metar": {
+      "n_tokens": 17405,
+      "status": "ok",
+      "K": 80,
+      "patches_with_neighbour": 4472,
+      "coverage_fraction": 0.610929012298584,
+      "mean_neighbours": 24.721721649169922,
+      "mean_neighbours_where_any": 40.46578598022461,
+      "truncation_fraction": 0.18319672346115112,
+      "dist_km_median_where_any": 554.9956095904777
+     },
+     "aircraft": {
+      "n_tokens": 10076,
+      "status": "ok",
+      "K": 48,
+      "patches_with_neighbour": 3302,
+      "coverage_fraction": 0.4510928988456726,
+      "mean_neighbours": 8.984426498413086,
+      "mean_neighbours_where_any": 19.91701889038086,
+      "truncation_fraction": 0.09672131389379501,
+      "dist_km_median_where_any": 588.5247934188
+     },
+     "drifter": {
+      "n_tokens": 10368,
+      "status": "ok",
+      "K": 24,
+      "patches_with_neighbour": 5525,
+      "coverage_fraction": 0.7547814249992371,
+      "mean_neighbours": 15.143716812133789,
+      "mean_neighbours_where_any": 20.063709259033203,
+      "truncation_fraction": 0.5224043726921082,
+      "dist_km_median_where_any": 472.05146438567164
+     }
+    },
+    "zero_head_identity_real": true,
+    "zero_head_identity_meta": true,
+    "knn_identical_real_meta": true,
+    "forward_s": 0.138
+   },
+   {
+    "sample_id": "20210105T18Z",
+    "role": "validation",
+    "status": {
+     "metar": "ok",
+     "aircraft": "ok",
+     "drifter": "ok"
+    },
+    "n_tokens": {
+     "metar": 17726,
+     "aircraft": 25871,
+     "drifter": 10387
+    },
+    "knn": {
+     "metar": {
+      "n_tokens": 17726,
+      "status": "ok",
+      "K": 80,
+      "patches_with_neighbour": 4632,
+      "coverage_fraction": 0.6327869296073914,
+      "mean_neighbours": 25.03948211669922,
+      "mean_neighbours_where_any": 39.57016372680664,
+      "truncation_fraction": 0.18483607470989227,
+      "dist_km_median_where_any": 550.578638662382
+     },
+     "aircraft": {
+      "n_tokens": 25871,
+      "status": "ok",
+      "K": 48,
+      "patches_with_neighbour": 2825,
+      "coverage_fraction": 0.3859289884567261,
+      "mean_neighbours": 8.170764923095703,
+      "mean_neighbours_where_any": 21.171680450439453,
+      "truncation_fraction": 0.10478142648935318,
+      "dist_km_median_where_any": 541.907120760062
+     },
+     "drifter": {
+      "n_tokens": 10387,
+      "status": "ok",
+      "K": 24,
+      "patches_with_neighbour": 5531,
+      "coverage_fraction": 0.7556011080741882,
+      "mean_neighbours": 15.308334350585938,
+      "mean_neighbours_where_any": 20.259809494018555,
+      "truncation_fraction": 0.5250000357627869,
+      "dist_km_median_where_any": 473.85009002868327
+     }
+    },
+    "zero_head_identity_real": true,
+    "zero_head_identity_meta": true,
+    "knn_identical_real_meta": true,
+    "forward_s": 0.153
+   },
+   {
+    "sample_id": "20210720T00Z",
+    "role": "validation",
+    "status": {
+     "metar": "ok",
+     "aircraft": "ok",
+     "drifter": "ok"
+    },
+    "n_tokens": {
+     "metar": 17384,
+     "aircraft": 33072,
+     "drifter": 11840
+    },
+    "knn": {
+     "metar": {
+      "n_tokens": 17384,
+      "status": "ok",
+      "K": 80,
+      "patches_with_neighbour": 4597,
+      "coverage_fraction": 0.6280055046081543,
+      "mean_neighbours": 24.319536209106445,
+      "mean_neighbours_where_any": 38.72503662109375,
+      "truncation_fraction": 0.1837431788444519,
+      "dist_km_median_where_any": 546.621841457674
+     },
+     "aircraft": {
+      "n_tokens": 33072,
+      "status": "ok",
+      "K": 48,
+      "patches_with_neighbour": 2268,
+      "coverage_fraction": 0.30983608961105347,
+      "mean_neighbours": 7.761885643005371,
+      "mean_neighbours_where_any": 25.051586151123047,
+      "truncation_fraction": 0.11338797956705093,
+      "dist_km_median_where_any": 497.0515840931543
+     },
+     "drifter": {
+      "n_tokens": 11840,
+      "status": "ok",
+      "K": 24,
+      "patches_with_neighbour": 5482,
+      "coverage_fraction": 0.7489071488380432,
+      "mean_neighbours": 15.059836387634277,
+      "mean_neighbours_where_any": 20.109085083007812,
+      "truncation_fraction": 0.5248634219169617,
+      "dist_km_median_where_any": 485.159370979317
+     }
+    },
+    "zero_head_identity_real": true,
+    "zero_head_identity_meta": true,
+    "knn_identical_real_meta": true,
+    "forward_s": 0.161
+   },
+   {
+    "sample_id": "20210720T06Z",
+    "role": "validation",
+    "status": {
+     "metar": "ok",
+     "aircraft": "ok",
+     "drifter": "ok"
+    },
+    "n_tokens": {
+     "metar": 17110,
+     "aircraft": 32948,
+     "drifter": 11808
+    },
+    "knn": {
+     "metar": {
+      "n_tokens": 17110,
+      "status": "ok",
+      "K": 80,
+      "patches_with_neighbour": 4581,
+      "coverage_fraction": 0.6258196830749512,
+      "mean_neighbours": 23.869672775268555,
+      "mean_neighbours_where_any": 38.14145278930664,
+      "truncation_fraction": 0.17076502740383148,
+      "dist_km_median_where_any": 555.1938639163994
+     },
+     "aircraft": {
+      "n_tokens": 32948,
+      "status": "ok",
+      "K": 48,
+      "patches_with_neighbour": 3188,
+      "coverage_fraction": 0.43551912903785706,
+      "mean_neighbours": 10.571311950683594,
+      "mean_neighbours_where_any": 24.272897720336914,
+      "truncation_fraction": 0.13770492374897003,
+      "dist_km_median_where_any": 510.56937683810537
+     },
+     "drifter": {
+      "n_tokens": 11808,
+      "status": "ok",
+      "K": 24,
+      "patches_with_neighbour": 5479,
+      "coverage_fraction": 0.7484973073005676,
+      "mean_neighbours": 15.162979125976562,
+      "mean_neighbours_where_any": 20.257892608642578,
+      "truncation_fraction": 0.5252732634544373,
+      "dist_km_median_where_any": 488.0803222505469
+     }
+    },
+    "zero_head_identity_real": true,
+    "zero_head_identity_meta": true,
+    "knn_identical_real_meta": true,
+    "forward_s": 0.166
+   },
+   {
+    "sample_id": "20210720T12Z",
+    "role": "validation",
+    "status": {
+     "metar": "ok",
+     "aircraft": "ok",
+     "drifter": "ok"
+    },
+    "n_tokens": {
+     "metar": 17573,
+     "aircraft": 16870,
+     "drifter": 11745
+    },
+    "knn": {
+     "metar": {
+      "n_tokens": 17573,
+      "status": "ok",
+      "K": 80,
+      "patches_with_neighbour": 4587,
+      "coverage_fraction": 0.6266393661499023,
+      "mean_neighbours": 25.037841796875,
+      "mean_neighbours_where_any": 39.95574188232422,
+      "truncation_fraction": 0.18633879721164703,
+      "dist_km_median_where_any": 552.1072330117647
+     },
+     "aircraft": {
+      "n_tokens": 16870,
+      "status": "ok",
+      "K": 48,
+      "patches_with_neighbour": 3189,
+      "coverage_fraction": 0.43565574288368225,
+      "mean_neighbours": 8.884699821472168,
+      "mean_neighbours_where_any": 20.39385223388672,
+      "truncation_fraction": 0.12008196860551834,
+      "dist_km_median_where_any": 530.7158984191503
+     },
+     "drifter": {
+      "n_tokens": 11745,
+      "status": "ok",
+      "K": 24,
+      "patches_with_neighbour": 5493,
+      "coverage_fraction": 0.7504098415374756,
+      "mean_neighbours": 15.218306541442871,
+      "mean_neighbours_where_any": 20.279993057250977,
+      "truncation_fraction": 0.5240437388420105,
+      "dist_km_median_where_any": 487.9448006495008
+     }
+    },
+    "zero_head_identity_real": true,
+    "zero_head_identity_meta": true,
+    "knn_identical_real_meta": true,
+    "forward_s": 0.145
+   },
+   {
+    "sample_id": "20210720T18Z",
+    "role": "validation",
+    "status": {
+     "metar": "ok",
+     "aircraft": "ok",
+     "drifter": "ok"
+    },
+    "n_tokens": {
+     "metar": 17713,
+     "aircraft": 34802,
+     "drifter": 11548
+    },
+    "knn": {
+     "metar": {
+      "n_tokens": 17713,
+      "status": "ok",
+      "K": 80,
+      "patches_with_neighbour": 4612,
+      "coverage_fraction": 0.6300546526908875,
+      "mean_neighbours": 24.76885414123535,
+      "mean_neighbours_where_any": 39.31222915649414,
+      "truncation_fraction": 0.1837431788444519,
+      "dist_km_median_where_any": 549.9881965893089
+     },
+     "aircraft": {
+      "n_tokens": 34802,
+      "status": "ok",
+      "K": 48,
+      "patches_with_neighbour": 2564,
+      "coverage_fraction": 0.3502732515335083,
+      "mean_neighbours": 8.434562683105469,
+      "mean_neighbours_where_any": 24.079954147338867,
+      "truncation_fraction": 0.12226776033639908,
+      "dist_km_median_where_any": 493.45889933190534
+     },
+     "drifter": {
+      "n_tokens": 11548,
+      "status": "ok",
+      "K": 24,
+      "patches_with_neighbour": 5522,
+      "coverage_fraction": 0.7543715834617615,
+      "mean_neighbours": 15.266667366027832,
+      "mean_neighbours_where_any": 20.23759651184082,
+      "truncation_fraction": 0.5321038365364075,
+      "dist_km_median_where_any": 487.4677031476651
+     }
+    },
+    "zero_head_identity_real": true,
+    "zero_head_identity_meta": true,
+    "knn_identical_real_meta": true,
+    "forward_s": 0.164
+   }
+  ],
+  "43": [
+   {
+    "sample_id": "20180105T00Z",
+    "role": "da_train",
+    "status": {
+     "metar": "ok",
+     "aircraft": "ok",
+     "drifter": "ok"
+    },
+    "n_tokens": {
+     "metar": 17578,
+     "aircraft": 44665,
+     "drifter": 4673
+    },
+    "knn": {
+     "metar": {
+      "n_tokens": 17578,
+      "status": "ok",
+      "K": 80,
+      "patches_with_neighbour": 4667,
+      "coverage_fraction": 0.6375683546066284,
+      "mean_neighbours": 24.745630264282227,
+      "mean_neighbours_where_any": 38.8125114440918,
+      "truncation_fraction": 0.187841534614563,
+      "dist_km_median_where_any": 543.6858681782567
+     },
+     "aircraft": {
+      "n_tokens": 44665,
+      "status": "ok",
+      "K": 48,
+      "patches_with_neighbour": 2592,
+      "coverage_fraction": 0.354098379611969,
+      "mean_neighbours": 10.064618110656738,
+      "mean_neighbours_where_any": 28.42322540283203,
+      "truncation_fraction": 0.1424863487482071,
+      "dist_km_median_where_any": 519.6342529489335
+     },
+     "drifter": {
+      "n_tokens": 4673,
+      "status": "ok",
+      "K": 24,
+      "patches_with_neighbour": 4760,
+      "coverage_fraction": 0.6502732634544373,
+      "mean_neighbours": 9.269808769226074,
+      "mean_neighbours_where_any": 14.25525188446045,
+      "truncation_fraction": 0.21038252115249634,
+      "dist_km_median_where_any": 614.6319823054167
+     }
+    },
+    "zero_head_identity_real": true,
+    "zero_head_identity_meta": true,
+    "knn_identical_real_meta": true,
+    "forward_s": 0.506
+   },
+   {
+    "sample_id": "20180105T06Z",
+    "role": "da_train",
+    "status": {
+     "metar": "ok",
+     "aircraft": "ok",
+     "drifter": "ok"
+    },
+    "n_tokens": {
+     "metar": 17372,
+     "aircraft": 40146,
+     "drifter": 4664
+    },
+    "knn": {
+     "metar": {
+      "n_tokens": 17372,
+      "status": "ok",
+      "K": 80,
+      "patches_with_neighbour": 4506,
+      "coverage_fraction": 0.6155737638473511,
+      "mean_neighbours": 24.125957489013672,
+      "mean_neighbours_where_any": 39.19263458251953,
+      "truncation_fraction": 0.17950820922851562,
+      "dist_km_median_where_any": 551.5107540833731
+     },
+     "aircraft": {
+      "n_tokens": 40146,
+      "status": "ok",
+      "K": 48,
+      "patches_with_neighbour": 3543,
+      "coverage_fraction": 0.48401641845703125,
+      "mean_neighbours": 12.281421661376953,
+      "mean_neighbours_where_any": 25.37397575378418,
+      "truncation_fraction": 0.1494535505771637,
+      "dist_km_median_where_any": 548.9540930684
+     },
+     "drifter": {
+      "n_tokens": 4664,
+      "status": "ok",
+      "K": 24,
+      "patches_with_neighbour": 4798,
+      "coverage_fraction": 0.6554645299911499,
+      "mean_neighbours": 9.420764923095703,
+      "mean_neighbours_where_any": 14.372654914855957,
+      "truncation_fraction": 0.2086065709590912,
+      "dist_km_median_where_any": 614.6319823054167
+     }
+    },
+    "zero_head_identity_real": true,
+    "zero_head_identity_meta": true,
+    "knn_identical_real_meta": true,
+    "forward_s": 0.166
+   },
+   {
+    "sample_id": "20180105T12Z",
+    "role": "da_train",
+    "status": {
+     "metar": "ok",
+     "aircraft": "ok",
+     "drifter": "ok"
+    },
+    "n_tokens": {
+     "metar": 17796,
+     "aircraft": 20057,
+     "drifter": 4566
+    },
+    "knn": {
+     "metar": {
+      "n_tokens": 17796,
+      "status": "ok",
+      "K": 80,
+      "patches_with_neighbour": 4543,
+      "coverage_fraction": 0.6206284165382385,
+      "mean_neighbours": 25.164892196655273,
+      "mean_neighbours_where_any": 40.54743576049805,
+      "truncation_fraction": 0.1912568360567093,
+      "dist_km_median_where_any": 551.9046240878034
+     },
+     "aircraft": {
+      "n_tokens": 20057,
+      "status": "ok",
+      "K": 48,
+      "patches_with_neighbour": 2947,
+      "coverage_fraction": 0.4025956392288208,
+      "mean_neighbours": 10.001230239868164,
+      "mean_neighbours_where_any": 24.841873168945312,
+      "truncation_fraction": 0.13469946384429932,
+      "dist_km_median_where_any": 543.2876662010608
+     },
+     "drifter": {
+      "n_tokens": 4566,
+      "status": "ok",
+      "K": 24,
+      "patches_with_neighbour": 4845,
+      "coverage_fraction": 0.6618852615356445,
+      "mean_neighbours": 9.017622947692871,
+      "mean_neighbours_where_any": 13.624149322509766,
+      "truncation_fraction": 0.18647541105747223,
+      "dist_km_median_where_any": 621.4548096272135
+     }
+    },
+    "zero_head_identity_real": true,
+    "zero_head_identity_meta": true,
+    "knn_identical_real_meta": true,
+    "forward_s": 0.141
+   },
+   {
+    "sample_id": "20180105T18Z",
+    "role": "da_train",
+    "status": {
+     "metar": "ok",
+     "aircraft": "ok",
+     "drifter": "ok"
+    },
+    "n_tokens": {
+     "metar": 17969,
+     "aircraft": 43865,
+     "drifter": 4728
+    },
+    "knn": {
+     "metar": {
+      "n_tokens": 17969,
+      "status": "ok",
+      "K": 80,
+      "patches_with_neighbour": 4657,
+      "coverage_fraction": 0.6362022161483765,
+      "mean_neighbours": 25.035930633544922,
+      "mean_neighbours_where_any": 39.35215759277344,
+      "truncation_fraction": 0.187841534614563,
+      "dist_km_median_where_any": 546.2857433139579
+     },
+     "aircraft": {
+      "n_tokens": 43865,
+      "status": "ok",
+      "K": 48,
+      "patches_with_neighbour": 2662,
+      "coverage_fraction": 0.3636612296104431,
+      "mean_neighbours": 10.561749458312988,
+      "mean_neighbours_where_any": 29.04282569885254,
+      "truncation_fraction": 0.14986339211463928,
+      "dist_km_median_where_any": 509.8308038664865
+     },
+     "drifter": {
+      "n_tokens": 4728,
+      "status": "ok",
+      "K": 24,
+      "patches_with_neighbour": 4765,
+      "coverage_fraction": 0.6509563326835632,
+      "mean_neighbours": 9.277459144592285,
+      "mean_neighbours_where_any": 14.252046585083008,
+      "truncation_fraction": 0.22144809365272522,
+      "dist_km_median_where_any": 608.6275960388872
+     }
+    },
+    "zero_head_identity_real": true,
+    "zero_head_identity_meta": true,
+    "knn_identical_real_meta": true,
+    "forward_s": 0.17
+   },
+   {
+    "sample_id": "20200720T00Z",
+    "role": "da_train",
+    "status": {
+     "metar": "ok",
+     "aircraft": "ok",
+     "drifter": "ok"
+    },
+    "n_tokens": {
+     "metar": 17303,
+     "aircraft": 28479,
+     "drifter": 5252
+    },
+    "knn": {
+     "metar": {
+      "n_tokens": 17303,
+      "status": "ok",
+      "K": 80,
+      "patches_with_neighbour": 4487,
+      "coverage_fraction": 0.6129781603813171,
+      "mean_neighbours": 24.047815322875977,
+      "mean_neighbours_where_any": 39.23111343383789,
+      "truncation_fraction": 0.18142077326774597,
+      "dist_km_median_where_any": 545.3902824239468
+     },
+     "aircraft": {
+      "n_tokens": 28479,
+      "status": "ok",
+      "K": 48,
+      "patches_with_neighbour": 1987,
+      "coverage_fraction": 0.2714481055736542,
+      "mean_neighbours": 7.06147575378418,
+      "mean_neighbours_where_any": 26.014089584350586,
+      "truncation_fraction": 0.090300552546978,
+      "dist_km_median_where_any": 557.8653287862916
+     },
+     "drifter": {
+      "n_tokens": 5252,
+      "status": "ok",
+      "K": 24,
+      "patches_with_neighbour": 2727,
+      "coverage_fraction": 0.37254101037979126,
+      "mean_neighbours": 4.75683069229126,
+      "mean_neighbours_where_any": 12.768610954284668,
+      "truncation_fraction": 0.11967213451862335,
+      "dist_km_median_where_any": 601.2414187259144
+     }
+    },
+    "zero_head_identity_real": true,
+    "zero_head_identity_meta": true,
+    "knn_identical_real_meta": true,
+    "forward_s": 0.15
+   },
+   {
+    "sample_id": "20200720T06Z",
+    "role": "da_train",
+    "status": {
+     "metar": "ok",
+     "aircraft": "ok",
+     "drifter": "ok"
+    },
+    "n_tokens": {
+     "metar": 17075,
+     "aircraft": 15824,
+     "drifter": 5259
+    },
+    "knn": {
+     "metar": {
+      "n_tokens": 17075,
+      "status": "ok",
+      "K": 80,
+      "patches_with_neighbour": 4470,
+      "coverage_fraction": 0.6106557846069336,
+      "mean_neighbours": 23.63920783996582,
+      "mean_neighbours_where_any": 38.711185455322266,
+      "truncation_fraction": 0.17185792326927185,
+      "dist_km_median_where_any": 553.1640802937451
+     },
+     "aircraft": {
+      "n_tokens": 15824,
+      "status": "ok",
+      "K": 48,
+      "patches_with_neighbour": 2961,
+      "coverage_fraction": 0.40450820326805115,
+      "mean_neighbours": 8.654098510742188,
+      "mean_neighbours_where_any": 21.394123077392578,
+      "truncation_fraction": 0.11243169754743576,
+      "dist_km_median_where_any": 564.2658942703329
+     },
+     "drifter": {
+      "n_tokens": 5259,
+      "status": "ok",
+      "K": 24,
+      "patches_with_neighbour": 2713,
+      "coverage_fraction": 0.3706284165382385,
+      "mean_neighbours": 4.869945526123047,
+      "mean_neighbours_where_any": 13.139698028564453,
+      "truncation_fraction": 0.12213115394115448,
+      "dist_km_median_where_any": 605.974396443394
+     }
+    },
+    "zero_head_identity_real": true,
+    "zero_head_identity_meta": true,
+    "knn_identical_real_meta": true,
+    "forward_s": 0.138
+   },
+   {
+    "sample_id": "20200720T12Z",
+    "role": "da_train",
+    "status": {
+     "metar": "ok",
+     "aircraft": "ok",
+     "drifter": "ok"
+    },
+    "n_tokens": {
+     "metar": 17212,
+     "aircraft": 5660,
+     "drifter": 5215
+    },
+    "knn": {
+     "metar": {
+      "n_tokens": 17212,
+      "status": "ok",
+      "K": 80,
+      "patches_with_neighbour": 4491,
+      "coverage_fraction": 0.6135246157646179,
+      "mean_neighbours": 24.561203002929688,
+      "mean_neighbours_where_any": 40.032955169677734,
+      "truncation_fraction": 0.18251366913318634,
+      "dist_km_median_where_any": 551.1997924686837
+     },
+     "aircraft": {
+      "n_tokens": 5660,
+      "status": "ok",
+      "K": 48,
+      "patches_with_neighbour": 2444,
+      "coverage_fraction": 0.3338797986507416,
+      "mean_neighbours": 6.722131252288818,
+      "mean_neighbours_where_any": 20.13338851928711,
+      "truncation_fraction": 0.0867486372590065,
+      "dist_km_median_where_any": 586.2281502135262
+     },
+     "drifter": {
+      "n_tokens": 5215,
+      "status": "ok",
+      "K": 24,
+      "patches_with_neighbour": 2782,
+      "coverage_fraction": 0.38005465269088745,
+      "mean_neighbours": 4.650136947631836,
+      "mean_neighbours_where_any": 12.235442161560059,
+      "truncation_fraction": 0.12117486447095871,
+      "dist_km_median_where_any": 600.5391559728515
+     }
+    },
+    "zero_head_identity_real": true,
+    "zero_head_identity_meta": true,
+    "knn_identical_real_meta": true,
+    "forward_s": 0.129
+   },
+   {
+    "sample_id": "20200720T18Z",
+    "role": "da_train",
+    "status": {
+     "metar": "ok",
+     "aircraft": "ok",
+     "drifter": "ok"
+    },
+    "n_tokens": {
+     "metar": 17820,
+     "aircraft": 24572,
+     "drifter": 5305
+    },
+    "knn": {
+     "metar": {
+      "n_tokens": 17820,
+      "status": "ok",
+      "K": 80,
+      "patches_with_neighbour": 4625,
+      "coverage_fraction": 0.631830632686615,
+      "mean_neighbours": 24.858333587646484,
+      "mean_neighbours_where_any": 39.34334945678711,
+      "truncation_fraction": 0.18456284701824188,
+      "dist_km_median_where_any": 547.1823730715424
+     },
+     "aircraft": {
+      "n_tokens": 24572,
+      "status": "ok",
+      "K": 48,
+      "patches_with_neighbour": 2274,
+      "coverage_fraction": 0.31065574288368225,
+      "mean_neighbours": 7.419399261474609,
+      "mean_neighbours_where_any": 23.883024215698242,
+      "truncation_fraction": 0.10259563475847244,
+      "dist_km_median_where_any": 542.8099919081062
+     },
+     "drifter": {
+      "n_tokens": 5305,
+      "status": "ok",
+      "K": 24,
+      "patches_with_neighbour": 2684,
+      "coverage_fraction": 0.36666667461395264,
+      "mean_neighbours": 4.761475563049316,
+      "mean_neighbours_where_any": 12.985841751098633,
+      "truncation_fraction": 0.12090164422988892,
+      "dist_km_median_where_any": 600.9910716991425
+     }
+    },
+    "zero_head_identity_real": true,
+    "zero_head_identity_meta": true,
+    "knn_identical_real_meta": true,
+    "forward_s": 0.147
+   },
+   {
+    "sample_id": "20210105T00Z",
+    "role": "validation",
+    "status": {
+     "metar": "ok",
+     "aircraft": "ok",
+     "drifter": "ok"
+    },
+    "n_tokens": {
+     "metar": 17363,
+     "aircraft": 31864,
+     "drifter": 10556
+    },
+    "knn": {
+     "metar": {
+      "n_tokens": 17363,
+      "status": "ok",
+      "K": 80,
+      "patches_with_neighbour": 4141,
+      "coverage_fraction": 0.5657104253768921,
+      "mean_neighbours": 24.496721267700195,
+      "mean_neighbours_where_any": 43.30258560180664,
+      "truncation_fraction": 0.18551912903785706,
+      "dist_km_median_where_any": 550.1910389314102
+     },
+     "aircraft": {
+      "n_tokens": 31864,
+      "status": "ok",
+      "K": 48,
+      "patches_with_neighbour": 2420,
+      "coverage_fraction": 0.3306010961532593,
+      "mean_neighbours": 7.823360919952393,
+      "mean_neighbours_where_any": 23.66404914855957,
+      "truncation_fraction": 0.11133880168199539,
+      "dist_km_median_where_any": 507.36043409397723
+     },
+     "drifter": {
+      "n_tokens": 10556,
+      "status": "ok",
+      "K": 24,
+      "patches_with_neighbour": 5563,
+      "coverage_fraction": 0.7599726915359497,
+      "mean_neighbours": 15.242623329162598,
+      "mean_neighbours_where_any": 20.056804656982422,
+      "truncation_fraction": 0.5286885499954224,
+      "dist_km_median_where_any": 470.9672667969591
+     }
+    },
+    "zero_head_identity_real": true,
+    "zero_head_identity_meta": true,
+    "knn_identical_real_meta": true,
+    "forward_s": 0.158
+   },
+   {
+    "sample_id": "20210105T06Z",
+    "role": "validation",
+    "status": {
+     "metar": "ok",
+     "aircraft": "ok",
+     "drifter": "ok"
+    },
+    "n_tokens": {
+     "metar": 16999,
+     "aircraft": 27799,
+     "drifter": 10423
+    },
+    "knn": {
+     "metar": {
+      "n_tokens": 16999,
+      "status": "ok",
+      "K": 80,
+      "patches_with_neighbour": 4585,
+      "coverage_fraction": 0.626366138458252,
+      "mean_neighbours": 23.975547790527344,
+      "mean_neighbours_where_any": 38.27720642089844,
+      "truncation_fraction": 0.1732240468263626,
+      "dist_km_median_where_any": 554.3293929272473
+     },
+     "aircraft": {
+      "n_tokens": 27799,
+      "status": "ok",
+      "K": 48,
+      "patches_with_neighbour": 3229,
+      "coverage_fraction": 0.4411202371120453,
+      "mean_neighbours": 10.165301322937012,
+      "mean_neighbours_where_any": 23.04428482055664,
+      "truncation_fraction": 0.12745901942253113,
+      "dist_km_median_where_any": 534.9565989750948
+     },
+     "drifter": {
+      "n_tokens": 10423,
+      "status": "ok",
+      "K": 24,
+      "patches_with_neighbour": 5553,
+      "coverage_fraction": 0.7586066126823425,
+      "mean_neighbours": 15.321175575256348,
+      "mean_neighbours_where_any": 20.196470260620117,
+      "truncation_fraction": 0.526366114616394,
+      "dist_km_median_where_any": 474.17354700783403
+     }
+    },
+    "zero_head_identity_real": true,
+    "zero_head_identity_meta": true,
+    "knn_identical_real_meta": true,
+    "forward_s": 0.153
+   },
+   {
+    "sample_id": "20210105T12Z",
+    "role": "validation",
+    "status": {
+     "metar": "ok",
+     "aircraft": "ok",
+     "drifter": "ok"
+    },
+    "n_tokens": {
+     "metar": 17405,
+     "aircraft": 10076,
+     "drifter": 10368
+    },
+    "knn": {
+     "metar": {
+      "n_tokens": 17405,
+      "status": "ok",
+      "K": 80,
+      "patches_with_neighbour": 4472,
+      "coverage_fraction": 0.610929012298584,
+      "mean_neighbours": 24.721721649169922,
+      "mean_neighbours_where_any": 40.46578598022461,
+      "truncation_fraction": 0.18319672346115112,
+      "dist_km_median_where_any": 554.9956095904777
+     },
+     "aircraft": {
+      "n_tokens": 10076,
+      "status": "ok",
+      "K": 48,
+      "patches_with_neighbour": 3302,
+      "coverage_fraction": 0.4510928988456726,
+      "mean_neighbours": 8.984426498413086,
+      "mean_neighbours_where_any": 19.91701889038086,
+      "truncation_fraction": 0.09672131389379501,
+      "dist_km_median_where_any": 588.5247934188
+     },
+     "drifter": {
+      "n_tokens": 10368,
+      "status": "ok",
+      "K": 24,
+      "patches_with_neighbour": 5525,
+      "coverage_fraction": 0.7547814249992371,
+      "mean_neighbours": 15.143716812133789,
+      "mean_neighbours_where_any": 20.063709259033203,
+      "truncation_fraction": 0.5224043726921082,
+      "dist_km_median_where_any": 472.05146438567164
+     }
+    },
+    "zero_head_identity_real": true,
+    "zero_head_identity_meta": true,
+    "knn_identical_real_meta": true,
+    "forward_s": 0.138
+   },
+   {
+    "sample_id": "20210105T18Z",
+    "role": "validation",
+    "status": {
+     "metar": "ok",
+     "aircraft": "ok",
+     "drifter": "ok"
+    },
+    "n_tokens": {
+     "metar": 17726,
+     "aircraft": 25871,
+     "drifter": 10387
+    },
+    "knn": {
+     "metar": {
+      "n_tokens": 17726,
+      "status": "ok",
+      "K": 80,
+      "patches_with_neighbour": 4632,
+      "coverage_fraction": 0.6327869296073914,
+      "mean_neighbours": 25.03948211669922,
+      "mean_neighbours_where_any": 39.57016372680664,
+      "truncation_fraction": 0.18483607470989227,
+      "dist_km_median_where_any": 550.578638662382
+     },
+     "aircraft": {
+      "n_tokens": 25871,
+      "status": "ok",
+      "K": 48,
+      "patches_with_neighbour": 2825,
+      "coverage_fraction": 0.3859289884567261,
+      "mean_neighbours": 8.170764923095703,
+      "mean_neighbours_where_any": 21.171680450439453,
+      "truncation_fraction": 0.10478142648935318,
+      "dist_km_median_where_any": 541.907120760062
+     },
+     "drifter": {
+      "n_tokens": 10387,
+      "status": "ok",
+      "K": 24,
+      "patches_with_neighbour": 5531,
+      "coverage_fraction": 0.7556011080741882,
+      "mean_neighbours": 15.308334350585938,
+      "mean_neighbours_where_any": 20.259809494018555,
+      "truncation_fraction": 0.5250000357627869,
+      "dist_km_median_where_any": 473.85009002868327
+     }
+    },
+    "zero_head_identity_real": true,
+    "zero_head_identity_meta": true,
+    "knn_identical_real_meta": true,
+    "forward_s": 0.152
+   },
+   {
+    "sample_id": "20210720T00Z",
+    "role": "validation",
+    "status": {
+     "metar": "ok",
+     "aircraft": "ok",
+     "drifter": "ok"
+    },
+    "n_tokens": {
+     "metar": 17384,
+     "aircraft": 33072,
+     "drifter": 11840
+    },
+    "knn": {
+     "metar": {
+      "n_tokens": 17384,
+      "status": "ok",
+      "K": 80,
+      "patches_with_neighbour": 4597,
+      "coverage_fraction": 0.6280055046081543,
+      "mean_neighbours": 24.319536209106445,
+      "mean_neighbours_where_any": 38.72503662109375,
+      "truncation_fraction": 0.1837431788444519,
+      "dist_km_median_where_any": 546.621841457674
+     },
+     "aircraft": {
+      "n_tokens": 33072,
+      "status": "ok",
+      "K": 48,
+      "patches_with_neighbour": 2268,
+      "coverage_fraction": 0.30983608961105347,
+      "mean_neighbours": 7.761885643005371,
+      "mean_neighbours_where_any": 25.051586151123047,
+      "truncation_fraction": 0.11338797956705093,
+      "dist_km_median_where_any": 497.0515840931543
+     },
+     "drifter": {
+      "n_tokens": 11840,
+      "status": "ok",
+      "K": 24,
+      "patches_with_neighbour": 5482,
+      "coverage_fraction": 0.7489071488380432,
+      "mean_neighbours": 15.059836387634277,
+      "mean_neighbours_where_any": 20.109085083007812,
+      "truncation_fraction": 0.5248634219169617,
+      "dist_km_median_where_any": 485.159370979317
+     }
+    },
+    "zero_head_identity_real": true,
+    "zero_head_identity_meta": true,
+    "knn_identical_real_meta": true,
+    "forward_s": 0.161
+   },
+   {
+    "sample_id": "20210720T06Z",
+    "role": "validation",
+    "status": {
+     "metar": "ok",
+     "aircraft": "ok",
+     "drifter": "ok"
+    },
+    "n_tokens": {
+     "metar": 17110,
+     "aircraft": 32948,
+     "drifter": 11808
+    },
+    "knn": {
+     "metar": {
+      "n_tokens": 17110,
+      "status": "ok",
+      "K": 80,
+      "patches_with_neighbour": 4581,
+      "coverage_fraction": 0.6258196830749512,
+      "mean_neighbours": 23.869672775268555,
+      "mean_neighbours_where_any": 38.14145278930664,
+      "truncation_fraction": 0.17076502740383148,
+      "dist_km_median_where_any": 555.1938639163994
+     },
+     "aircraft": {
+      "n_tokens": 32948,
+      "status": "ok",
+      "K": 48,
+      "patches_with_neighbour": 3188,
+      "coverage_fraction": 0.43551912903785706,
+      "mean_neighbours": 10.571311950683594,
+      "mean_neighbours_where_any": 24.272897720336914,
+      "truncation_fraction": 0.13770492374897003,
+      "dist_km_median_where_any": 510.56937683810537
+     },
+     "drifter": {
+      "n_tokens": 11808,
+      "status": "ok",
+      "K": 24,
+      "patches_with_neighbour": 5479,
+      "coverage_fraction": 0.7484973073005676,
+      "mean_neighbours": 15.162979125976562,
+      "mean_neighbours_where_any": 20.257892608642578,
+      "truncation_fraction": 0.5252732634544373,
+      "dist_km_median_where_any": 488.0803222505469
+     }
+    },
+    "zero_head_identity_real": true,
+    "zero_head_identity_meta": true,
+    "knn_identical_real_meta": true,
+    "forward_s": 0.161
+   },
+   {
+    "sample_id": "20210720T12Z",
+    "role": "validation",
+    "status": {
+     "metar": "ok",
+     "aircraft": "ok",
+     "drifter": "ok"
+    },
+    "n_tokens": {
+     "metar": 17573,
+     "aircraft": 16870,
+     "drifter": 11745
+    },
+    "knn": {
+     "metar": {
+      "n_tokens": 17573,
+      "status": "ok",
+      "K": 80,
+      "patches_with_neighbour": 4587,
+      "coverage_fraction": 0.6266393661499023,
+      "mean_neighbours": 25.037841796875,
+      "mean_neighbours_where_any": 39.95574188232422,
+      "truncation_fraction": 0.18633879721164703,
+      "dist_km_median_where_any": 552.1072330117647
+     },
+     "aircraft": {
+      "n_tokens": 16870,
+      "status": "ok",
+      "K": 48,
+      "patches_with_neighbour": 3189,
+      "coverage_fraction": 0.43565574288368225,
+      "mean_neighbours": 8.884699821472168,
+      "mean_neighbours_where_any": 20.39385223388672,
+      "truncation_fraction": 0.12008196860551834,
+      "dist_km_median_where_any": 530.7158984191503
+     },
+     "drifter": {
+      "n_tokens": 11745,
+      "status": "ok",
+      "K": 24,
+      "patches_with_neighbour": 5493,
+      "coverage_fraction": 0.7504098415374756,
+      "mean_neighbours": 15.218306541442871,
+      "mean_neighbours_where_any": 20.279993057250977,
+      "truncation_fraction": 0.5240437388420105,
+      "dist_km_median_where_any": 487.9448006495008
+     }
+    },
+    "zero_head_identity_real": true,
+    "zero_head_identity_meta": true,
+    "knn_identical_real_meta": true,
+    "forward_s": 0.145
+   },
+   {
+    "sample_id": "20210720T18Z",
+    "role": "validation",
+    "status": {
+     "metar": "ok",
+     "aircraft": "ok",
+     "drifter": "ok"
+    },
+    "n_tokens": {
+     "metar": 17713,
+     "aircraft": 34802,
+     "drifter": 11548
+    },
+    "knn": {
+     "metar": {
+      "n_tokens": 17713,
+      "status": "ok",
+      "K": 80,
+      "patches_with_neighbour": 4612,
+      "coverage_fraction": 0.6300546526908875,
+      "mean_neighbours": 24.76885414123535,
+      "mean_neighbours_where_any": 39.31222915649414,
+      "truncation_fraction": 0.1837431788444519,
+      "dist_km_median_where_any": 549.9881965893089
+     },
+     "aircraft": {
+      "n_tokens": 34802,
+      "status": "ok",
+      "K": 48,
+      "patches_with_neighbour": 2564,
+      "coverage_fraction": 0.3502732515335083,
+      "mean_neighbours": 8.434562683105469,
+      "mean_neighbours_where_any": 24.079954147338867,
+      "truncation_fraction": 0.12226776033639908,
+      "dist_km_median_where_any": 493.45889933190534
+     },
+     "drifter": {
+      "n_tokens": 11548,
+      "status": "ok",
+      "K": 24,
+      "patches_with_neighbour": 5522,
+      "coverage_fraction": 0.7543715834617615,
+      "mean_neighbours": 15.266667366027832,
+      "mean_neighbours_where_any": 20.23759651184082,
+      "truncation_fraction": 0.5321038365364075,
+      "dist_km_median_where_any": 487.4677031476651
+     }
+    },
+    "zero_head_identity_real": true,
+    "zero_head_identity_meta": true,
+    "knn_identical_real_meta": true,
+    "forward_s": 0.163
+   }
+  ]
+ },
+ "a0_replay_2021": {
+  "42": {
+   "seed": 42,
+   "cycles": 1460,
+   "den": 26767059.262622215,
+   "score_nc": 0.9146292425569487,
+   "score_nc_plan": 0.91462924255695,
+   "score_nc_rel_diff": 1.4566204179364333e-15,
+   "score_bg": 1.0048160898638465,
+   "score_bg_r1a_record": 1.0048160898638465,
+   "t2m_rmse_nc": 0.3749040553765801,
+   "t2m_rmse_nc_plan": 0.374904055,
+   "zero_head_identity_every_cycle_both_modes": true,
+   "n_cycles_without_any_observation": 0,
+   "per_cycle_vs_r1a_record": {
+    "n_compared": 1460,
+    "max_rel_diff": 0.0
+   },
+   "seconds": 187.9,
+   "gpu_seconds": 180.1,
+   "workers": 4,
+   "val_seconds_per_cycle_with_observations": 0.129,
+   "gpu_seconds_per_cycle_two_modes": 0.123,
+   "ok": true
+  },
+  "43": {
+   "seed": 43,
+   "cycles": 1460,
+   "den": 26767059.262622215,
+   "score_nc": 0.9144394647229878,
+   "score_nc_plan": 0.91443946472299,
+   "score_nc_rel_diff": 2.4282045284681038e-15,
+   "score_bg": 1.0048160898638465,
+   "score_bg_r1a_record": 1.0048160898638465,
+   "t2m_rmse_nc": 0.3748772175552248,
+   "t2m_rmse_nc_plan": 0.374877218,
+   "zero_head_identity_every_cycle_both_modes": true,
+   "n_cycles_without_any_observation": 0,
+   "per_cycle_vs_r1a_record": {
+    "n_compared": 1460,
+    "max_rel_diff": 0.0
+   },
+   "seconds": 187.7,
+   "gpu_seconds": 179.7,
+   "workers": 4,
+   "val_seconds_per_cycle_with_observations": 0.129,
+   "gpu_seconds_per_cycle_two_modes": 0.123,
+   "ok": true
+  }
+ },
+ "timing": {
+  "REAL_s42": {
+   "mode": "REAL",
+   "seed": 42,
+   "init_sha256": "2a5e65cee1a8e85b71a62f33d5803310cefc02d4d6ac6ca6ccfe4f9f2be220e7",
+   "params": 385204,
+   "status256": "STOP_AFTER_STEPS",
+   "step256": 256,
+   "peak_MiB": 6784.44677734375,
+   "gpu_hours_256": 0.019031448033120898,
+   "train_seconds_256": 56.60218834434636,
+   "data_wait_seconds_256": 5.914229599526152,
+   "loss_first": 1.2024917602539062,
+   "loss_last": 1.1184221506118774,
+   "loss_min": 0.5201235413551331,
+   "loss_max": 1.2024917602539062,
+   "grad_norm_max": 3.490259885787964,
+   "all_finite": true,
+   "clip_fraction": 0.3384615384615385,
+   "step_s_mean_128": 0.43845280821745597,
+   "step_s_median_128": 0.544623568537645,
+   "step_s_median_256": 0.5438189120031893,
+   "data_wait_s_mean_128": 0.0008092701512699326,
+   "data_wait_s_mean_256": 0.0008627615713824829,
+   "total_s_per_step_256": 0.244204757593252,
+   "inc_rms_last": 0.0010126266861334443,
+   "tokens_mean": {
+    "metar": 17546.092307692306,
+    "aircraft": 27663.89230769231,
+    "drifter": 5386.107692307693
+   },
+   "resume": {
+    "steps_a": 50,
+    "steps_b": 50,
+    "u_bitwise_equal": true,
+    "ema_bitwise_equal": true,
+    "optimizer_moments_bitwise_equal": true,
+    "resumed_from": {
+     "path": "/home/user/hdd/jialiang/offgrid-da/data/research_v2_r1b/20261225T182136Z/b2/timing_REAL_s42/step40.pt",
+     "sha256": "daf15cae8dbe619dd34148a88c253898f224d8f5e3ad981236c70de538200ec6",
+     "step": 40
+    },
+    "ok": true
+   },
+   "determinism_two_launches": {
+    "u_bitwise_equal": true,
+    "ema_bitwise_equal": true,
+    "ok": true
+   },
+   "wall_s": 126.7,
+   "gpu_seconds_this_phase": 68.5,
+   "ok": true
+  },
+  "META_s42": {
+   "mode": "META",
+   "seed": 42,
+   "init_sha256": "2a5e65cee1a8e85b71a62f33d5803310cefc02d4d6ac6ca6ccfe4f9f2be220e7",
+   "params": 385204,
+   "status256": "STOP_AFTER_STEPS",
+   "step256": 256,
+   "peak_MiB": 6784.44677734375,
+   "gpu_hours_256": 0.019027393327818977,
+   "train_seconds_256": 56.660311782266945,
+   "data_wait_seconds_256": 5.974239441100508,
+   "loss_first": 1.2024917602539062,
+   "loss_last": 1.1185177564620972,
+   "loss_min": 0.5206590294837952,
+   "loss_max": 1.2024917602539062,
+   "grad_norm_max": 3.4902455806732178,
+   "all_finite": true,
+   "clip_fraction": 0.40816326530612246,
+   "step_s_mean_128": 0.40900245619316894,
+   "step_s_median_128": 0.4098138535628095,
+   "step_s_median_256": 0.2915946969296783,
+   "data_wait_s_mean_128": 0.0008240743773058057,
+   "data_wait_s_mean_256": 0.0008255545722527637,
+   "total_s_per_step_256": 0.2446662157162791,
+   "inc_rms_last": 0.0010232697241008282,
+   "tokens_mean": {
+    "metar": 17585.20408163265,
+    "aircraft": 28314.918367346938,
+    "drifter": 5338.897959183673
+   },
+   "resume": {
+    "steps_a": 50,
+    "steps_b": 50,
+    "u_bitwise_equal": true,
+    "ema_bitwise_equal": true,
+    "optimizer_moments_bitwise_equal": true,
+    "resumed_from": {
+     "path": "/home/user/hdd/jialiang/offgrid-da/data/research_v2_r1b/20261225T182136Z/b2/timing_META_s42/step40.pt",
+     "sha256": "8e53dacaac03804371f10c60579e1a39b909d62a52ebad9b24ac1e1ebbecadee",
+     "step": 40
+    },
+    "ok": true
+   },
+   "determinism_two_launches": {
+    "u_bitwise_equal": true,
+    "ema_bitwise_equal": true,
+    "ok": true
+   },
+   "wall_s": 127.0,
+   "gpu_seconds_this_phase": 68.5,
+   "ok": true
+  },
+  "REAL_s43": {
+   "mode": "REAL",
+   "seed": 43,
+   "init_sha256": "0dcc6b9dc975af36f7479e15b21e0d824b3220665c9797c20e61432a63cba01b",
+   "params": 385204,
+   "status256": "STOP_AFTER_STEPS",
+   "step256": 256,
+   "peak_MiB": 6864.328125,
+   "gpu_hours_256": 0.02005768318970998,
+   "train_seconds_256": 60.062393645523116,
+   "data_wait_seconds_256": 6.186795409070328,
+   "loss_first": 1.1948870420455933,
+   "loss_last": 1.1288715600967407,
+   "loss_min": 0.5270825028419495,
+   "loss_max": 1.2012180089950562,
+   "grad_norm_max": 2.1193771362304688,
+   "all_finite": true,
+   "clip_fraction": 0.27692307692307694,
+   "step_s_mean_128": 0.43606848157166195,
+   "step_s_median_128": 0.536080630030483,
+   "step_s_median_256": 0.5384085519472137,
+   "data_wait_s_mean_128": 0.0007964347023516893,
+   "data_wait_s_mean_256": 0.0008007687089654306,
+   "total_s_per_step_256": 0.25878589474450564,
+   "inc_rms_last": 0.0009968627709895372,
+   "tokens_mean": {
+    "metar": 17543.33846153846,
+    "aircraft": 34808.78461538462,
+    "drifter": 5452.846153846154
+   },
+   "resume": {
+    "steps_a": 50,
+    "steps_b": 50,
+    "u_bitwise_equal": true,
+    "ema_bitwise_equal": true,
+    "optimizer_moments_bitwise_equal": true,
+    "resumed_from": {
+     "path": "/home/user/hdd/jialiang/offgrid-da/data/research_v2_r1b/20261225T182136Z/b2/timing_REAL_s43/step40.pt",
+     "sha256": "859acb19f5f676349079872086b4889e9af8bc63a182f1f8b8d33d652e7685b0",
+     "step": 40
+    },
+    "ok": true
+   },
+   "determinism_two_launches": {
+    "u_bitwise_equal": true,
+    "ema_bitwise_equal": true,
+    "ok": true
+   },
+   "wall_s": 132.8,
+   "gpu_seconds_this_phase": 72.2,
+   "ok": true
+  },
+  "META_s43": {
+   "mode": "META",
+   "seed": 43,
+   "init_sha256": "0dcc6b9dc975af36f7479e15b21e0d824b3220665c9797c20e61432a63cba01b",
+   "params": 385204,
+   "status256": "STOP_AFTER_STEPS",
+   "step256": 256,
+   "peak_MiB": 6864.328125,
+   "gpu_hours_256": 0.02002202332019806,
+   "train_seconds_256": 60.09741951758042,
+   "data_wait_seconds_256": 6.150731416186318,
+   "loss_first": 1.1948870420455933,
+   "loss_last": 1.1288208961486816,
+   "loss_min": 0.5271953344345093,
+   "loss_max": 1.2012752294540405,
+   "grad_norm_max": 2.086543560028076,
+   "all_finite": true,
+   "clip_fraction": 0.24,
+   "step_s_mean_128": 0.4066707507202712,
+   "step_s_median_128": 0.41854829352814704,
+   "step_s_median_256": 0.3033099410822615,
+   "data_wait_s_mean_128": 0.0008809703479831418,
+   "data_wait_s_mean_256": 0.0008671726251992842,
+   "total_s_per_step_256": 0.2587818395850263,
+   "inc_rms_last": 0.001013237633742392,
+   "tokens_mean": {
+    "metar": 17526.18,
+    "aircraft": 35456.48,
+    "drifter": 5264.58
+   },
+   "resume": {
+    "steps_a": 50,
+    "steps_b": 50,
+    "u_bitwise_equal": true,
+    "ema_bitwise_equal": true,
+    "optimizer_moments_bitwise_equal": true,
+    "resumed_from": {
+     "path": "/home/user/hdd/jialiang/offgrid-da/data/research_v2_r1b/20261225T182136Z/b2/timing_META_s43/step40.pt",
+     "sha256": "8d981fc271edae87ca5d37f03508f818bba22f6f2477121e2e6d6781388da91b",
+     "step": 40
+    },
+    "ok": true
+   },
+   "determinism_two_launches": {
+    "u_bitwise_equal": true,
+    "ema_bitwise_equal": true,
+    "ok": true
+   },
+   "wall_s": 132.9,
+   "gpu_seconds_this_phase": 72.1,
+   "ok": true
+  }
+ },
+ "budget": {
+  "per_arm": {
+   "REAL_s42": {
+    "train_gpu_h": 6.64,
+    "validation_gpu_h": 0.52,
+    "total_gpu_h": 7.17
+   },
+   "REAL_s43": {
+    "train_gpu_h": 6.64,
+    "validation_gpu_h": 0.52,
+    "total_gpu_h": 7.17
+   },
+   "META_s42": {
+    "train_gpu_h": 5.0,
+    "validation_gpu_h": 0.52,
+    "total_gpu_h": 5.52
+   },
+   "META_s43": {
+    "train_gpu_h": 5.0,
+    "validation_gpu_h": 0.52,
+    "total_gpu_h": 5.52
+   }
+  },
+  "four_arms_gpu_h": 25.38,
+  "used_before_b3_gpu_h": 1.222,
+  "b4_allowance_gpu_h": 1.5,
+  "projected_total_gpu_h": 28.1,
+  "limit_gpu_h": 36.0,
+  "fits": true,
+  "wall_parallel": "two arms in parallel on GPU 2 / 3 → ≈ max(arm) per seed pair, two pairs sequential",
+  "assumptions": {
+   "step_s": "median of the 128-step formal segment (GPU step incl. A0 forward + U fwd/bwd; kernel warm-up excluded)",
+   "data_wait_s": "mean of the same segment (4 workers; the 32-cycle smoke set is cache-warm — epoch 1 of the formal run is HDD-bound and slower)",
+   "validation_s_per_cycle": "A0 + two zero-head U passes per cycle (upper bound for one EMA pass)"
+  },
+  "hdd_peak_GiB_now": 0.175
+ },
+ "regression": {
+  "generated": "2026-12-25T05:30:10",
+  "git_head": "3866b4e07949b4616b818aed913af5f46fd1e9e2",
+  "cmd": "-m pytest tests/test_research_v2.py tests/test_research_v2_r1a4.py tests/test_research_v2_r1b.py tests/test_research_v2_r1b_model.py tests/test_phase1a_nc.py tests/test_dataset_v1.py tests/test_dataset_v1_cache.py tests/test_dataset_v2_plan_e_v2.py tests/test_dataset_v2_plan_e_d53b.py tests/test_dataset_v2_cplus.py -q -m not slow and not requires_gcs -p no:cacheprovider --junitxml /home/user/hdd/jialiang/offgrid-da/data/research_v2_r1b/20261225T182136Z/logs/pytest_b2.xml -rA",
+  "n_passed": 210,
+  "failed": 0,
+  "n_skipped": 0,
+  "deselected": 2,
+  "skipped": [],
+  "failed_names": [],
+  "per_module": {
+   "tests.test_research_v2": 19,
+   "tests.test_research_v2_r1a4": 11,
+   "tests.test_research_v2_r1b": 14,
+   "tests.test_research_v2_r1b_model": 15,
+   "tests.test_phase1a_nc": 37,
+   "tests.test_dataset_v1": 18,
+   "tests.test_dataset_v1_cache": 11,
+   "tests.test_dataset_v2_plan_e_v2": 33,
+   "tests.test_dataset_v2_plan_e_d53b": 17,
+   "tests.test_dataset_v2_cplus": 35
+  },
+  "wall_s": 362.0,
+  "junit_xml": "/home/user/hdd/jialiang/offgrid-da/data/research_v2_r1b/20261225T182136Z/logs/pytest_b2.xml",
+  "log": "/home/user/hdd/jialiang/offgrid-da/data/research_v2_r1b/20261225T182136Z/logs/pytest_b2.log",
+  "scope": "research_v2 (R0/R1a), R1a.4, R1b data + model, Phase 1A NC, Dataset V1 (+cache), D5 plan E (v2 + D5.3b), Dataset V2 C+; 'not slow and not requires_gcs' — slow / GCS items deselected (not run)",
+  "passed": true
+ },
+ "nc_scores_verified": {
+  "42": 0.9146292425569487,
+  "43": 0.9144394647229878
+ },
+ "nc_scores_plan": {
+  "42": 0.91462924255695,
+  "43": 0.91443946472299
+ },
+ "structure": {
+  "params": {
+   "total": 385204,
+   "by_module": {
+    "query": 18528,
+    "metar_slot": 23520,
+    "metar_norm1": 192,
+    "metar_attn": 37248,
+    "metar_norm2": 192,
+    "metar_mlp": 37152,
+    "acars_enc": 24480,
+    "drifter_enc": 22176,
+    "cross": 111756,
+    "fuse": 27744,
+    "head_surface": 40336,
+    "head_upper": 41880
+   },
+   "trainable": 385204
+  },
+  "config": {
+   "seed": 42,
+   "path": "/home/user/hdd/jialiang/offgrid-da/data/research_v2_r0_r1a/20261223T144428Z/r1a/A0_s42/best.pt",
+   "sha256": "8bfdb03ac601b859bd949fca350db28e2680343c05863856e5894f9e20d8dbb3",
+   "base_state_sha256": "15e45e3941c0b6f54a507c16568ece23e0ef8c8cbf2e735c78cdb7ba0de167b3",
+   "params": 4209880,
+   "tensors": 255,
+   "dtype": "float32",
+   "step": 73060,
+   "best_score_recorded": 0.9146292425569487,
+   "plan_score_2021": 0.91462924255695
+  },
+  "K": {
+   "metar": 80,
+   "aircraft": 48,
+   "drifter": 24
+  },
+  "radius_km": 1000.0
+ },
+ "checks": {
+  "invariants_both_seeds": true,
+  "zero_head_identity_all_1460_both_modes_both_seeds": true,
+  "timing_resume_determinism": true,
+  "init_sha_identical_real_meta_per_seed": true,
+  "same_param_count_everywhere": true,
+  "regression_passed": true,
+  "budget_fits": true
+ },
+ "budget_snapshot": {
+  "gpu_hours_used": 1.3425,
+  "gpu_limit_hours": 36.0,
+  "hdd_on_disk_GiB": 0.175,
+  "hdd_peak_limit_GiB": 35,
+  "lru_cache_GiB": 0.0,
+  "lru_cache_limit_GiB": 12,
+  "nvme_new_GiB": 0.0,
+  "n_events": 43
+ },
+ "ok": true
+}

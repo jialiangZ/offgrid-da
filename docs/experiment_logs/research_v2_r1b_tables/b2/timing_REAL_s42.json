@@ -1,0 +1,79 @@
+{
+ "mode": "REAL",
+ "seed": 42,
+ "init_sha256": "2a5e65cee1a8e85b71a62f33d5803310cefc02d4d6ac6ca6ccfe4f9f2be220e7",
+ "params": 385204,
+ "status256": "STOP_AFTER_STEPS",
+ "step256": 256,
+ "peak_MiB": 6784.44677734375,
+ "gpu_hours_256": 0.019031448033120898,
+ "train_seconds_256": 56.60218834434636,
+ "data_wait_seconds_256": 5.914229599526152,
+ "val_step0": {
+  "step": 0,
+  "epoch": -1,
+  "label": "step0",
+  "score": 0.9036503640703284,
+  "score_nc": 0.9036503640703284,
+  "score_bg": 0.9948447621170275,
+  "den": 73334.40893869061,
+  "cycles": 4,
+  "t2m_rmse": 0.3853471825414297,
+  "t2m_rmse_nc": 0.38534718254142963,
+  "u10_rmse": 0.3257189870713876,
+  "v10_rmse": 0.3391061526317879,
+  "mslp_rmse": 21.298790513792696,
+  "lr": 6e-07,
+  "val_seconds": 6.6,
+  "val_gpu_seconds": 0.6,
+  "n_empty_cycles": 0,
+  "coverage_mean": {
+   "metar": 0.6089481264352798,
+   "aircraft": 0.4021858051419258,
+   "drifter": 0.7572404593229294
+  },
+  "u_weight_l2": 18.471689224243164,
+  "ema_weight_l2": 18.471689224243164,
+  "at": "2026-12-25T03:41:26"
+ },
+ "loss_first": 1.2024917602539062,
+ "loss_last": 1.1184221506118774,
+ "loss_min": 0.5201235413551331,
+ "loss_max": 1.2024917602539062,
+ "grad_norm_max": 3.490259885787964,
+ "all_finite": true,
+ "clip_fraction": 0.3384615384615385,
+ "step_s_mean_128": 0.43845280821745597,
+ "step_s_median_128": 0.544623568537645,
+ "step_s_median_256": 0.5438189120031893,
+ "data_wait_s_mean_128": 0.0008092701512699326,
+ "data_wait_s_mean_256": 0.0008627615713824829,
+ "total_s_per_step_256": 0.244204757593252,
+ "inc_rms_last": 0.0010126266861334443,
+ "tokens_mean": {
+  "metar": 17546.092307692306,
+  "aircraft": 27663.89230769231,
+  "drifter": 5386.107692307693
+ },
+ "resume": {
+  "steps_a": 50,
+  "steps_b": 50,
+  "u_bitwise_equal": true,
+  "ema_bitwise_equal": true,
+  "optimizer_moments_bitwise_equal": true,
+  "resumed_from": {
+   "path": "/home/user/hdd/jialiang/offgrid-da/data/research_v2_r1b/20261225T182136Z/b2/timing_REAL_s42/step40.pt",
+   "sha256": "daf15cae8dbe619dd34148a88c253898f224d8f5e3ad981236c70de538200ec6",
+   "step": 40
+  },
+  "ok": true
+ },
+ "determinism_two_launches": {
+  "u_bitwise_equal": true,
+  "ema_bitwise_equal": true,
+  "ok": true
+ },
+ "wall_s": 126.7,
+ "gpu_seconds_this_phase": 68.5,
+ "ok": true
+}

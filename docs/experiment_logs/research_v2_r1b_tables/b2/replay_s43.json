@@ -1,0 +1,24 @@
+{
+ "seed": 43,
+ "cycles": 1460,
+ "den": 26767059.262622215,
+ "score_nc": 0.9144394647229878,
+ "score_nc_plan": 0.91443946472299,
+ "score_nc_rel_diff": 2.4282045284681038e-15,
+ "score_bg": 1.0048160898638465,
+ "score_bg_r1a_record": 1.0048160898638465,
+ "t2m_rmse_nc": 0.3748772175552248,
+ "t2m_rmse_nc_plan": 0.374877218,
+ "zero_head_identity_every_cycle_both_modes": true,
+ "n_cycles_without_any_observation": 0,
+ "per_cycle_vs_r1a_record": {
+  "n_compared": 1460,
+  "max_rel_diff": 0.0
+ },
+ "seconds": 187.7,
+ "gpu_seconds": 179.7,
+ "workers": 4,
+ "val_seconds_per_cycle_with_observations": 0.129,
+ "gpu_seconds_per_cycle_two_modes": 0.123,
+ "ok": true
+}

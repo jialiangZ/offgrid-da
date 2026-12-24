@@ -244,3 +244,64 @@ def test_param_report_and_fixed_constants():
         model(torch.zeros(1, 13, 61, 120, 96), xc, xc_phys, empty, "REAL")                              # wrong feature shape
     with pytest.raises(ValueError):
         model(torch.zeros(1, 14, 61, 120, 96), xc, xc_phys, empty, "meta")                              # mode must be REAL / META
+
+
+def test_non_finite_measurement_numerics_are_refused_before_the_encoder():
+    model, _, _ = _model(); feats, xc, xc_phys = _inputs()
+    obs = _obs(); obs["aircraft"]["values"]["T"] = obs["aircraft"]["values"]["T"].astype(np.float32).copy(); obs["aircraft"]["values"]["T"][5] = np.nan
+    with pytest.raises(ValueError, match="non-finite"):
+        M.prepare_batch(obs, "cpu", model.static_raw, model.q_unit)                                     # data STOP for both arms — never masked away
+    obs2 = _obs(); obs2["metar"]["slot_values"] = obs2["metar"]["slot_values"].astype(np.float32).copy(); obs2["metar"]["slot_values"][3, 2] = np.inf
+    with pytest.raises(ValueError, match="non-finite"):
+        M.prepare_batch(obs2, "cpu", model.static_raw, model.q_unit)
+    obs3 = _obs(); obs3["drifter"]["lat"] = obs3["drifter"]["lat"].astype(np.float32).copy(); obs3["drifter"]["lat"][0] = np.nan
+    with pytest.raises(ValueError, match="non-finite"):
+        M.prepare_batch(obs3, "cpu", model.static_raw, model.q_unit)
+
+
+def test_nullable_station_and_platform_statics_are_flagged_not_imputed():
+    """Drifter SELV / station elevation / aircraft IALT may be missing: the validity flag is kept, the value is written as 0, the
+    output stays finite and the zero-head identity holds (the 2026-12-25 B2 replay caught NaN drifter elevations)."""
+    model, _, _ = _model(); feats, xc, xc_phys = _inputs(); obs = _obs()
+    obs["drifter"]["elev_m"] = obs["drifter"]["elev_m"].astype(np.float32).copy(); obs["drifter"]["elev_m"][:20] = np.nan
+    obs["metar"]["elev_m"] = obs["metar"]["elev_m"].astype(np.float32).copy(); obs["metar"]["elev_m"][:7] = np.nan
+    obs["aircraft"]["ialt_m"] = obs["aircraft"]["ialt_m"].astype(np.float32).copy(); obs["aircraft"]["ialt_m"][:9] = np.nan
+    prep = M.prepare_batch(obs, "cpu", model.static_raw, model.q_unit)
+    assert int(prep["drifter"].elev_ok.sum()) == prep["drifter"].n - 20 and int(prep["metar"].elev_ok.sum()) == prep["metar"].n - 7 and int(prep["aircraft"].ialt_ok.sum()) == prep["aircraft"].n - 9
+    assert torch.isfinite(prep["drifter"].elev).all() and torch.isfinite(prep["aircraft"].ialt_orog).all() and torch.isfinite(prep["metar"].elev).all()
+    out = model(feats, xc, xc_phys, prep, "REAL")
+    assert torch.isfinite(out["analysis"]).all() and torch.equal(out["analysis"], xc)
+    assert model.METAR_IN == 25 and model.ACARS_IN == 30 and model.DRIFTER_IN == 18
+
+
+def test_dense_masked_local_attention_equals_the_gathered_reference_in_values_and_gradients():
+    """The default (dense-masked, recompute-in-backward) local attention is the same function as the gathered reference: outputs and
+    every gradient (queries, tokens, distance bias) agree to float32 round-off; the distance feature is r / 1000 km."""
+    torch.manual_seed(0); h, Q, N, K, dh = 4, 300, 700, 24, 24
+    lat = np.random.default_rng(1).uniform(-80, 80, N); lon = np.random.default_rng(2).uniform(0, 360, N); qlat, qlon = M.patch_centres()
+    idx, dist, valid = M.knn_chunked(M.unit_vectors(qlat.ravel()[:Q], qlon.ravel()[:Q]), M.unit_vectors(lat, lon), K)
+    ref = M.LocalCrossAttention(4 * dh, h); ref.gathered = True
+    with torch.no_grad():
+        ref.dist_bias.normal_(0, 0.3)
+    new = M.LocalCrossAttention(4 * dh, h); new.load_state_dict(ref.state_dict())
+    q0 = torch.randn(1, Q, 4 * dh); t0 = torch.randn(1, N, 4 * dh); g = torch.randn(1, Q, 4 * dh)
+    qa, ta = q0.clone().requires_grad_(True), t0.clone().requires_grad_(True); qb, tb = q0.clone().requires_grad_(True), t0.clone().requires_grad_(True)
+    o1 = ref(qa, ta, idx, dist, valid); o2 = new(qb, tb, idx, dist, valid)
+    assert (o1 - o2).abs().max() < 1e-5 and torch.isfinite(o2).all()                                            # float32 round-off (measured 1.8e-7)
+    o1.backward(g); o2.backward(g)
+    for (n1, p1), (n2, p2) in zip(ref.named_parameters(), new.named_parameters()):
+        assert p1.grad is not None and p2.grad is not None and (p1.grad - p2.grad).abs().max() < 1e-4, n1         # measured ≤ 6e-6 (reduction order differs)
+    assert (qa.grad - qb.grad).abs().max() < 1e-5 and (ta.grad - tb.grad).abs().max() < 1e-5 and ref.dist_bias.grad.abs().sum() > 0
+    # the distance feature is r / 1000 km: with q = k = 0 the logits are b·r/1000, so w1/w2 = exp(b·(r1 − r2)/1000)
+    h2, dh2, N2, K2 = 1, 2, 2, 2
+    qz = torch.zeros(1, 1, dh2); kz = torch.zeros(1, N2, dh2); vz = torch.eye(N2)[None]                               # v = identity → out = attention weights
+    idx2 = torch.tensor([[0, 1]]); dist2 = torch.tensor([[250.0, 750.0]]); valid2 = torch.ones(1, 2, dtype=torch.bool); bias2 = torch.tensor([2.0])
+    mask2 = torch.tensor([[True, True]]); dr2 = dist2 / M.RADIUS_KM
+    o = M._LocalAttentionFn.apply(qz, kz, vz, idx2, dr2, valid2, bias2, mask2, 1.0 / math.sqrt(dh2), 256)
+    ratio = float(o[0, 0, 0] / o[0, 0, 1]); expected = math.exp(2.0 * (250.0 - 750.0) / 1000.0)
+    assert abs(ratio - expected) < 1e-5, (ratio, expected)
+    # a query without any neighbour → exactly zero output and zero gradient rows; invalid slots never mask a real neighbour (idx 0)
+    valid2 = valid.clone(); valid2[5] = False; o3 = new(qb.detach(), tb.detach(), idx, dist, valid2)
+    assert torch.equal(o3[0, 5], torch.zeros(4 * dh)) and not torch.isnan(o3).any()
+    keep = valid.any(-1).clone(); keep[5] = False
+    assert torch.equal(o3[0][keep], o2.detach()[0][keep])

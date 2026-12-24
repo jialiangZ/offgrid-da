@@ -30,10 +30,12 @@ from .. import stats as ST
 from .. import metrics as MT
 from .. import train as T
 from .. import loader as RL
+from . import binding as XB
 from .binding import assert_train_batch, assert_eval_batch
 
 SAVE_EVERY = 1000
 DETERMINISTIC = T.DETERMINISTIC
+_PROFILE = os.environ.get("OFFGRID_DA_R1B_PROFILE") == "1"                                                    # optional per-part step timing (engineering diagnostics only)
 
 
 def enable_deterministic() -> dict:
@@ -77,7 +79,7 @@ class System:
         self.u = M.ObsIncrement(static.raw, obs_stats, seed, self.mean, self.std).to(device)
         self.static = static; self.g = static.tensor().to(device)
         self.mean_t = torch.as_tensor(self.mean, device=device)[None, :, None, None]; self.std_t = torch.as_tensor(self.std, device=device)[None, :, None, None]
-        self.base_state_sha256 = B.a0_state_sha(self.base); self.u_init_sha256 = param_sha(self.u)
+        self.base_state_sha256 = B.a0_state_sha(self.base); self.u_init_sha256 = param_sha(self.u); self.n_params = self.u.param_report()["total"]
 
     def forward(self, xb_norm: torch.Tensor, obs: dict, want_diagnostics: bool = False) -> dict:
         with torch.no_grad():
@@ -117,6 +119,10 @@ def evaluate(system: System, loader, strata: dict[str, np.ndarray], per_cycle: l
         s_a = MT.sse_channels(ap, yp, latw).cpu().numpy(); s_c = MT.sse_channels(cp, yp, latw).cpu().numpy(); s_b = MT.sse_channels(xp, yp, latw).cpu().numpy()
         d_b = float(MT.DEN_UNIT) * x.shape[0]; sse += s_a; sse_nc += s_c; sse_bg += s_b; den += d_b; n += x.shape[0]
         sid = batch["sample_id"][0]
+        w_ = latw[0, 0, :, 0][:, None].expand(121, 240)[None]                                              # cos-lat weights for the increment diagnostics
+        inc_phys = ap - cp                                                                                   # the observation increment in physical units (0 where no neighbour)
+        inc_rms_c = torch.sqrt((((inc_phys.double() ** 2) * w_).sum((1, 2)) / MT.DEN_UNIT)).cpu().numpy()
+        bias_a = (((ap.double() - yp.double()) * w_).sum((1, 2)) / MT.DEN_UNIT).cpu().numpy(); bias_c = (((cp.double() - yp.double()) * w_).sum((1, 2)) / MT.DEN_UNIT).cpu().numpy()
         for s in X.SOURCES:
             st_ = batch["source_status"][s]; status_count[f"{s}:{st_}"] = status_count.get(f"{s}:{st_}", 0) + 1
             cov[s].append(out["diagnostics"]["knn"][s]["coverage_fraction"])
@@ -124,7 +130,7 @@ def evaluate(system: System, loader, strata: dict[str, np.ndarray], per_cycle: l
         if per_cycle is not None:
             rec = {"sample_id": sid, "hour": int(batch["hour"][0]), "month": int(batch["month"][0]), "den": d_b, "sse": s_a.tolist(), "sse_nc": s_c.tolist(), "sse_bg": s_b.tolist(),
                    "any_obs": bool(out["any_observation"]), "status": dict(batch["source_status"]), "n_tokens": out["diagnostics"]["n_tokens"], "coverage": {s: out["diagnostics"]["knn"][s]["coverage_fraction"] for s in X.SOURCES},
-                   "inc_rms_norm": out["diagnostics"]["increment_rms_norm"], "strata": {}}
+                   "inc_rms_norm": out["diagnostics"]["increment_rms_norm"], "inc_rms_phys": inc_rms_c.tolist(), "bias_arm": bias_a.tolist(), "bias_nc": bias_c.tolist(), "strata": {}}
         for k, m in strat_t.items():
             e = MT.sse_masked(ap, yp, m, latw).cpu().numpy(); c = MT.sse_masked(cp, yp, m, latw).cpu().numpy(); b = MT.sse_masked(xp, yp, m, latw).cpu().numpy()
             strat_acc[k]["sse"] += e; strat_acc[k]["sse_nc"] += c; strat_acc[k]["sse_bg"] += b
@@ -172,13 +178,14 @@ class Trainer:
     per_cycle_val_<step>.jsonl, last.pt, best.pt (EMA best), result.json."""
 
     def __init__(self, mode: str, seed: int, out: Path, workers: int = X.BUDGET["cpu_workers"], io_rate_MiB_s: float | None = None, trial: bool = False, train_ids: list[str] | None = None,
-                 val_ids: list[str] | None = None, verify_shards: bool = True, obs_stats_path: Path | None = None):
+                 val_ids: list[str] | None = None, verify_shards: bool = True, obs_stats_path: Path | None = None, guard: bool = True):
         if mode not in X.R1B["modes"] or seed not in X.R1B["seeds"]:
             raise ValueError("mode must be META / REAL and seed 42 / 43 (the frozen matrix)")
         self.mode, self.seed, self.out, self.trial = mode, int(seed), Path(out), bool(trial); self.out.mkdir(parents=True, exist_ok=True)
         self.device = torch.device("cuda:0"); torch.set_num_threads(4)
         torch.backends.cuda.matmul.allow_tf32 = False; torch.backends.cudnn.allow_tf32 = False
-        self.deterministic = enable_deterministic(); self.device_info = R.device_guard()
+        self.deterministic = enable_deterministic()
+        self.device_info = R.device_guard() if guard else {"note": "device guard already passed by the calling smoke process (same card, same process)", "cuda_visible_devices": os.environ.get("CUDA_VISIBLE_DEVICES")}
         random.seed(self.seed); np.random.seed(self.seed); torch.manual_seed(self.seed)
         self.stats = ST.decade_stats(); self.weights = self.stats["weights"]; self.std = self.stats["std"]; self.mean = self.stats["mean"]
         self.static = ST.StaticFields(); self.strata = self.static.strata()
@@ -308,14 +315,21 @@ class Trainer:
                 assert_train_batch([{k: batch[k][i] for k in ("sample_id", "role", "purpose", "eval_only")} for i in range(1)], self.train.binding)
                 x = batch["background_normalized"].to(self.device, non_blocking=True); y = batch["target_normalized"].to(self.device, non_blocking=True)
                 torch.cuda.synchronize(); t1 = time.perf_counter(); data_wait = t1 - t_prev_end; data_s += data_wait
+                prof = {"fwd": 0.0, "bwd": 0.0, "opt": 0.0} if _PROFILE else None
                 self.optim.zero_grad(set_to_none=True)
                 out = self.system.forward(x, batch["observations"])
+                if _PROFILE:
+                    torch.cuda.synchronize(); prof["fwd"] = time.perf_counter() - t1
                 loss = balanced_loss(out["analysis"], y, self.weights)
                 if not torch.isfinite(loss):
                     raise ValueError("non-finite training loss")
                 loss.backward(); gn = torch.nn.utils.clip_grad_norm_(self.system.u.train_parameters(), X.R1B["grad_clip"], error_if_nonfinite=True)
+                if _PROFILE:
+                    torch.cuda.synchronize(); prof["bwd"] = time.perf_counter() - t1 - prof["fwd"]
                 self.optim.step(); self.ema.update(self.system.u); self.sched.step(); torch.cuda.synchronize()
                 t2 = time.perf_counter(); train_s += t2 - t1; t_prev_end = time.perf_counter(); self.step += 1
+                if _PROFILE:
+                    prof["opt"] = (t2 - t1) - prof["fwd"] - prof["bwd"]
                 acc["loss"] += float(loss); acc["gn"] += float(gn); acc["clip"] += int(gn > X.R1B["grad_clip"]); acc["n"] += 1
                 acc["inc"] += float(out["obs_increment"].detach().square().mean().sqrt()); acc["empty"] += int(not out["any_observation"])
                 for s in X.SOURCES:
@@ -323,10 +337,12 @@ class Trainer:
                 if self.step % 20 == 0 or self.step == 1:
                     with (self.out / "training.jsonl").open("a") as f:
                         f.write(json.dumps({"step": self.step, "epoch": epoch, "loss": float(loss), "grad_norm": float(gn), "lr": self.optim.param_groups[0]["lr"], "step_s": t2 - t1,
-                                            "data_wait_s": data_wait, "peak_MiB": torch.cuda.max_memory_allocated() / 2 ** 20, "inc_rms": float(out["obs_increment"].detach().square().mean().sqrt()),
+                                            "data_wait_s": data_wait, "peak_MiB": torch.cuda.max_memory_allocated() / 2 ** 20, "inc_rms": float(out["obs_increment"].detach().square().mean().sqrt()), **({"prof_s": prof} if _PROFILE else {}),
                                             "tokens": {s: int(out["prep"][s].n) for s in X.SOURCES}, "status": dict(batch["source_status"]), "any_obs": bool(out["any_observation"])}) + "\n")
                 if X.stop_requested() and self.step % 500 == 0:
-                    self.save("last.pt"); print("STOP requested — saved last.pt at step", self.step, flush=True); return {"status": "STOPPED", "step": self.step}
+                    self.save("last.pt"); print("STOP requested — saved last.pt at step", self.step, flush=True)
+                    return {"status": "STOPPED", "step": self.step, "best": self.best, "best_step": self.best_step, "train_seconds": train_s, "data_seconds": data_s, "gpu_hours_segment": (time.time() - t_gpu0) / 3600,
+                            "gpu_hours_total": self.gpu_hours_before + (time.time() - t_gpu0) / 3600, "wall_s": time.time() - t_start, "peak_MiB": torch.cuda.max_memory_allocated() / 2 ** 20}
                 if self.step % SAVE_EVERY == 0:
                     self.save("last.pt")
                 if self.step % X.R1B["validate_every"] == 0 or self.step == X.R1B["max_updates"]:
@@ -341,7 +357,9 @@ class Trainer:
                     self.save("last.pt"); acc = {"loss": 0.0, "gn": 0.0, "clip": 0, "n": 0, "inc": 0.0, "tokens": {s: 0 for s in X.SOURCES}, "empty": 0}
                     X.ledger_add("inference", phase="B3", stage=f"B3-validation-{self.mode}-s{self.seed}", mode=self.mode, seed=self.seed, step=self.step, score=rec["score"], score_nc=rec["score_nc"], gpu_seconds=rec["val_seconds"])
                 if stop_after_steps and (self.step - start_step) >= stop_after_steps:
-                    self.save("last.pt"); print("STOP_AFTER_STEPS", self.step, flush=True); return {"status": "STOP_AFTER_STEPS", "step": self.step}
+                    self.save("last.pt"); print("STOP_AFTER_STEPS", self.step, flush=True)
+                    return {"status": "STOP_AFTER_STEPS", "step": self.step, "best": self.best, "best_step": self.best_step, "train_seconds": train_s, "data_seconds": data_s, "gpu_hours_segment": (time.time() - t_gpu0) / 3600,
+                            "gpu_hours_total": self.gpu_hours_before + (time.time() - t_gpu0) / 3600, "wall_s": time.time() - t_start, "peak_MiB": torch.cuda.max_memory_allocated() / 2 ** 20}
                 if self.step >= X.R1B["max_updates"]:
                     break
             self.epochs_done += 1; epoch += 1; offset = 0

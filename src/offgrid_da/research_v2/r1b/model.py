@@ -39,7 +39,8 @@ LEVEL_CH = {v: [N_SURFACE + LEVEL_VAR_IDX[v] * 13 + k for k in range(13)] for v 
 METAR_VARS = ("T2M", "U10", "V10", "Td", "MSLP"); ACARS_VARS = ("T", "U", "V"); DRIFTER_VARS = ("T2M", "MSLP")
 CFG = X.R1B["model"]; K_OF = CFG["K"]; RADIUS_KM = CFG["radius_km"]; D = CFG["d"]; HEADS = CFG["heads"]; MLP_H = CFG["mlp_hidden"]
 SURFACE_CLAMP_HPA = CFG["surface_clamp_hpa"]; METAR_SLOTS = CFG["metar_slots"]; Q_CHUNK = CFG["knn_query_chunk"]
-TIE_EPS = 1e-12                                                                                          # sub-millimetre near-ties resolve toward the lower token index
+TIE_EPS = 1e-12
+ATT_CHUNK = 1024                                                                                       # query chunk of the local attention: transient [h, c, N] scores, never a resident [Q, N] matrix                                                                                          # sub-millimetre near-ties resolve toward the lower token index
 PH, PW = 61, 120; Q = PH * PW
 
 
@@ -161,20 +162,30 @@ class PreparedSource:
         self.sin_lat, self.cos_lat, self.sin_lon, self.cos_lon = torch.sin(la), torch.cos(la), torch.sin(lo), torch.cos(lo)
         self.age = _t(toks["age_h"], device, torch.float32) / 6.0; self.latency = _t(toks["latency_min"], device, torch.float32) / 60.0
         self.funnel = toks.get("funnel_summary", {})
+        for k in ("age_h", "latency_min", "lat", "lon"):
+            if not np.isfinite(np.asarray(toks[k], np.float64)).all():
+                raise ValueError(f"{src}: non-finite {k} — data STOP (plan §2.3 strict finite check)")
         if src == "metar":
             self.var = F.one_hot(_t(toks["variable"], device, torch.long), 5).float(); self.var_idx = _t(toks["variable"], device, torch.long)
-            self.elev = _t(toks["elev_m"], device, torch.float32) / 1000.0
+            e_raw = _t(toks["elev_m"], device, torch.float32); self.elev_ok = torch.isfinite(e_raw).float(); self.elev = torch.nan_to_num(e_raw, nan=0.0) / 1000.0
             self.slot_mask = _t(toks["slot_mask"], device); self.slot_age = _t(toks["slot_age_h"], device, torch.float32) / 6.0
             self.slot_latency = _t(toks["slot_latency_min"], device, torch.float32) / 60.0; self.slot_values = _t(toks["slot_values"], device, torch.float32)
+            if not torch.isfinite(self.slot_values).all() or not torch.isfinite(self.slot_age).all():
+                raise ValueError("metar: non-finite measurement value / age — data STOP (plan §2.3 strict finite check; zero-fill then mask is the data layer's rule)")
         elif src == "aircraft":
             self.p_ratio = ((_t(toks["p_hpa"], device).double().log() - LOGP_MEAN) / LOGP_STD).float()
             self.p_source = F.one_hot(_t(toks["p_source_code"], device, torch.long).clamp(0, 5), 6).float()
             self.p_gt_1000 = _t(toks["p_gt_1000"], device, torch.float32)[:, None]
-            ialt = _t(toks["ialt_m"], device, torch.float32); self.below_orog = ((ialt < self.orog) & torch.isfinite(ialt)).float()[:, None]; self.ialt_orog = ((ialt - self.orog) / 1000.0)[:, None]
+            ialt = _t(toks["ialt_m"], device, torch.float32); self.ialt_ok = torch.isfinite(ialt).float()[:, None]; self.below_orog = ((ialt < self.orog) & torch.isfinite(ialt)).float()[:, None]
+            self.ialt_orog = ((torch.nan_to_num(ialt, nan=0.0) - self.orog) / 1000.0 * self.ialt_ok[:, 0])[:, None]
             self.masks = {v: _t(toks["masks"][v], device) for v in ACARS_VARS}; self.values = {v: _t(toks["values"][v], device, torch.float32) for v in ACARS_VARS}
+            if not all(torch.isfinite(v_).all() for v_ in self.values.values()) or not torch.isfinite(self.p_ratio).all():
+                raise ValueError("aircraft: non-finite measurement value / pressure — data STOP (plan §2.3 strict finite check)")
         else:
-            self.elev = _t(toks["elev_m"], device, torch.float32) / 1000.0
+            e_raw = _t(toks["elev_m"], device, torch.float32); self.elev_ok = torch.isfinite(e_raw).float()[:, None]; self.elev = torch.nan_to_num(e_raw, nan=0.0) / 1000.0
             self.masks = {v: _t(toks["masks"][v], device) for v in DRIFTER_VARS}; self.values = {v: _t(toks["values"][v], device, torch.float32) for v in DRIFTER_VARS}
+            if not all(torch.isfinite(v_).all() for v_ in self.values.values()):
+                raise ValueError("drifter: non-finite measurement value — data STOP (plan §2.3 strict finite check)")
 
     def knn_summary(self) -> dict:
         if self.n == 0:
@@ -219,30 +230,83 @@ class MaskedSelfAttention(nn.Module):
         return self.proj(o.reshape(B, N, self.h, L, self.dh).permute(0, 1, 3, 2, 4).reshape(B, N, L, d))
 
 
+class _LocalAttentionFn(torch.autograd.Function):
+    """Exact local cross-attention over the K gathered neighbours of each query, computed chunk-wise with DENSE matmuls over all N tokens
+    masked to the selected neighbours (one-hot [c, N] mask built from the index table).  Forward: scores = q·kᵀ/√dh, the learned distance
+    bias added at the selected positions, masked softmax, out = w·v.  Backward recomputes the chunk and obtains every gradient from
+    matmuls (d(w) = g·vᵀ, d(v) = wᵀ·g, d(sc) = w⊙(dw − Σ dw·w), d(q) = d(sc)·k, d(k) = d(sc)ᵀ·q, d(bias) = Σ d(sc)_sel·r) — only the
+    narrow [c, K] score / bias scatters remain; the wide [Q, K, h, dh] key / value gather (whose scatter backward dominated the step
+    time) is never formed.  B = 1 (one cycle per batch in this round)."""
+
+    @staticmethod
+    def forward(ctx, q, k, v, idx, dr, valid, dist_bias, mask, scale, chunk):
+        """Forward through the gathered neighbours (K-long softmax, cheap); the backward recomputes chunk-wise with dense matmuls."""
+        h, Q, dh = q.shape; N = k.shape[1]; K = idx.shape[1]
+        has = valid.any(-1)
+        k_sel = k[:, idx]; v_sel = v[:, idx]                                                                # [h, Q, K, dh]
+        att = torch.matmul(q[:, :, None, :], k_sel.transpose(-1, -2))[:, :, 0, :] * scale + dist_bias.view(1, h, 1, 1)[0] * dr[None]
+        att = att.masked_fill(~valid[None], float("-inf"))
+        w = torch.softmax(att, dim=-1); w = torch.where(has[None, :, None], w, torch.zeros_like(w))
+        out = torch.matmul(w[:, :, None, :], v_sel)[:, :, 0, :]
+        ctx.save_for_backward(q, k, v, idx, dr, valid, dist_bias, mask, has); ctx.scale = scale; ctx.chunk = chunk
+        return out
+
+    @staticmethod
+    def backward(ctx, gout):
+        q, k, v, idx, dr, valid, dist_bias, mask, has = ctx.saved_tensors; scale = ctx.scale; chunk = ctx.chunk
+        h, Q, dh = q.shape; K = idx.shape[1]
+        gq = torch.empty_like(q); gk = torch.zeros_like(k); gv = torch.zeros_like(v); gb = torch.zeros_like(dist_bias)
+        for s0 in range(0, Q, chunk):
+            e = min(Q, s0 + chunk); c = e - s0; ix = idx[s0:e]
+            sc = torch.bmm(q[:, s0:e], k.transpose(1, 2)) * scale
+            sel = sc.gather(2, ix[None].expand(h, c, K)) + dist_bias.view(1, h, 1, 1)[0] * dr[s0:e][None]
+            sc = sc.scatter(2, ix[None].expand(h, c, K), sel).masked_fill(~mask[s0:e][None], float("-inf"))
+            w = torch.softmax(sc, dim=-1); w = torch.where(has[s0:e][None, :, None], w, torch.zeros_like(w))
+            dw = torch.bmm(gout[:, s0:e], v.transpose(1, 2))                                                 # [h, c, N]
+            gv += torch.bmm(w.transpose(1, 2), gout[:, s0:e])                                               # d(v) = wᵀ·g
+            dsc = w * (dw - (dw * w).sum(-1, keepdim=True))                                                  # softmax backward (zero where w = 0)
+            gb += (dsc.gather(2, ix[None].expand(h, c, K)) * dr[s0:e][None]).sum((1, 2))                     # d(bias_h) = Σ d(sc)_sel · r
+            gq[:, s0:e] = torch.bmm(dsc, k) * scale                                                          # d(q) = d(sc)·k
+            gk += torch.bmm(dsc.transpose(1, 2), q[:, s0:e]) * scale                                         # d(k) = d(sc)ᵀ·q
+        return gq, gk, gv, None, None, None, gb, None, None, None
+
+
 class LocalCrossAttention(nn.Module):
     """Queries attend over their K gathered neighbours of ONE source: 4 heads, learned per-head additive bias on the fixed r / 1000 km
-    distance (zero-initialised), key-padding mask; a query without any valid neighbour yields exactly zero."""
+    distance (zero-initialised), key-padding mask; a query without any valid neighbour yields exactly zero.  ``gathered`` (reference
+    implementation: forms the [Q, K, h, dh] key / value gather) and the default dense-masked path are the same function."""
 
     def __init__(self, d, heads):
         super().__init__(); self.h = heads; self.dh = d // heads
         self.q = nn.Linear(d, d); self.kv = nn.Linear(d, 2 * d); self.proj = nn.Linear(d, d); self.dist_bias = nn.Parameter(torch.zeros(heads))
+        self.gathered = False; self.chunk = ATT_CHUNK
 
     def forward(self, q_in, tok, idx, dist, valid):                                                   # q [B, Q, d], tok [B, N, d], idx / dist / valid [Q, K]
-        B, nq, d = q_in.shape; K = idx.shape[1]
-        if tok.shape[1] == 0 or K == 0:
+        B, nq, d = q_in.shape; N = tok.shape[1]; K = idx.shape[1]
+        if N == 0 or K == 0:
             return torch.zeros_like(q_in)
-        q = self.q(q_in).view(B, nq, self.h, self.dh).permute(0, 2, 1, 3).reshape(B * self.h, nq, self.dh)
-        kv = self.kv(tok).view(B, tok.shape[1], 2, self.h, self.dh)
-        sel = kv[:, idx]                                                                              # [B, Q, K, 2, h, dh]
-        k = sel[:, :, :, 0].permute(0, 3, 1, 2, 4).reshape(B * self.h, nq, K, self.dh)               # [B*h, Q, K, dh]
-        v = sel[:, :, :, 1].permute(0, 3, 1, 2, 4).reshape(B * self.h, nq, K, self.dh)
-        att = torch.matmul(q[:, :, None, :], k.transpose(-1, -2))[:, :, 0, :] / math.sqrt(self.dh)     # [B*h, Q, K]
-        att = att.view(B, self.h, nq, K) + self.dist_bias[None, :, None, None] * torch.nan_to_num(dist, posinf=0.0).to(att.dtype)[None, None]   # r / 1000 km
-        att = att.masked_fill(~valid[None, None], float("-inf"))
-        has = valid.any(-1)                                                                           # [Q]
-        w = torch.softmax(att, dim=-1); w = torch.where(has[None, None, :, None], w, torch.zeros_like(w))   # all-masked → exact zero (no NaN)
-        o = torch.matmul(w[:, :, :, None, :], v.reshape(B, self.h, nq, K, self.dh))[:, :, :, 0, :]        # [B, h, Q, dh]
-        o = self.proj(o.permute(0, 2, 1, 3).reshape(B, nq, d))
+        if B != 1:
+            raise NotImplementedError("the local attention of this round is written for one cycle per batch")
+        q = self.q(q_in).view(nq, self.h, self.dh).transpose(0, 1)                                      # [h, Q, dh]
+        kv = self.kv(tok).view(N, 2, self.h, self.dh)
+        has = valid.any(-1)
+        if self.gathered:
+            sel = kv[idx]                                                                                    # [Q, K, 2, h, dh]
+            k = sel[:, :, 0].permute(2, 0, 1, 3)                                                            # [h, Q, K, dh]
+            v = sel[:, :, 1].permute(2, 0, 1, 3)
+            att = torch.matmul(q[:, :, None, :], k.transpose(-1, -2))[:, :, 0, :] / math.sqrt(self.dh)
+            att = att + self.dist_bias[:, None, None] * (torch.nan_to_num(dist, posinf=0.0) / RADIUS_KM).to(att.dtype)[None]
+            att = att.masked_fill(~valid[None], float("-inf"))
+            w = torch.softmax(att, dim=-1); w = torch.where(has[None, :, None], w, torch.zeros_like(w))
+            o = torch.matmul(w[:, :, None, :], v)[:, :, 0, :]
+        else:
+            k = kv[:, 0].transpose(0, 1).contiguous(); v = kv[:, 1].transpose(0, 1).contiguous()           # [h, N, dh]
+            dr = torch.nan_to_num(dist, posinf=0.0).to(q.dtype) / RADIUS_KM * valid                        # r / 1000 km, 0 where invalid
+            mask = torch.zeros(nq, N, dtype=torch.bool, device=q.device)
+            rows = torch.arange(nq, device=q.device)[:, None].expand(nq, K)
+            mask[rows[valid], idx[valid]] = True                                                           # one-hot [Q, N] of the VALID neighbours only (invalid slots carry idx 0 and must not overwrite a real neighbour)
+            o = _LocalAttentionFn.apply(q, k, v, idx, dr, valid, self.dist_bias, mask, 1.0 / math.sqrt(self.dh), self.chunk)
+        o = self.proj(o.transpose(0, 1).reshape(nq, d)[None])
         return o * has[None, :, None].to(o.dtype)
 
 
@@ -250,7 +314,7 @@ class LocalCrossAttention(nn.Module):
 class ObsIncrement(nn.Module):
     """The U branch.  Only its parameters train; the frozen A0 is held by the caller (eval / no_grad) and never registered here."""
 
-    METAR_IN, ACARS_IN, DRIFTER_IN = 24, 29, 17
+    METAR_IN, ACARS_IN, DRIFTER_IN = 25, 30, 18
 
     def __init__(self, static_raw: np.ndarray, obs_stats: dict, seed: int, state_mean: np.ndarray, state_std: np.ndarray):
         super().__init__()
@@ -278,6 +342,7 @@ class ObsIncrement(nn.Module):
         for c in self.cross.values():
             nn.init.zeros_(c.dist_bias)
         self.config = {**CFG, "seed": int(seed), "inputs": {"metar_slot": self.METAR_IN, "aircraft": self.ACARS_IN, "drifter": self.DRIFTER_IN},
+                       "nullable_statics": "station / platform elevation and aircraft IALT altitude: validity flag kept, missing value written as 0 (never imputed)",
                        "obs_stats_sha256": self.obs_stats_sha256, "earth_radius_km": EARTH_RADIUS_KM, "tie_eps": TIE_EPS, "surface_clamp_hpa": SURFACE_CLAMP_HPA,
                        "td_numeric_dims": "zero in both arms (no operator)", "distance_feature": "r / 1000 km, learned per-head additive bias (zero init)",
                        "query": "Linear(192, 96) of concat(F_surface, mean over the 14 column tokens) per 2×2 patch", "precision": "float32 (TF32 off), deterministic kernels"}
@@ -321,7 +386,9 @@ class ObsIncrement(nn.Module):
         ex = lambda t: t[:, None, :].expand(-1, METAR_SLOTS, -1) if t.dim() == 2 else t[:, None].expand(-1, METAR_SLOTS)   # noqa: E731
         x = torch.cat([yn[..., None], dn[..., None], ps.slot_age[..., None], ps.slot_latency[..., None], valid[..., None], torch.eye(METAR_SLOTS, device=ps.device)[None].expand(N, -1, -1),
                        ex(hcol)[..., None], ex(ps.var), ex(torch.stack([ps.sin_lat, ps.cos_lat, ps.sin_lon, ps.cos_lon], 1)), ex(ps.elev)[..., None],
-                       ex(ps.elev - ps.orog / 1000.0)[..., None], ex(ps.land)[..., None]], dim=-1)           # 24 dims
+                       ex(ps.elev - ps.orog / 1000.0)[..., None], ex(ps.elev_ok)[..., None], ex(ps.land)[..., None]], dim=-1)   # 25 dims (elev_ok: station height available)
+        if not torch.isfinite(x).all():
+            raise ValueError("metar: non-finite encoder input — data STOP (plan §2.3 strict finite check)")
         h = (self.metar_slot(x) * valid[..., None])[None]                                               # [1, N, 6, 96]
         pad = ~ps.slot_mask																	        # [N, 6]
         h = h + self.metar_attn(self.metar_norm1(h), pad)
@@ -336,13 +403,15 @@ class ObsIncrement(nn.Module):
             md, sd = st[f"{ps.src}/{var}"]["d"]; dn = (((ps.values[var] - h[0] - md) / sd) * (m & ok[0])) if real else torch.zeros_like(ps.values[var])
             cols += [yn[:, None], dn[:, None], (h[0] * ok[0])[..., None], m.float()[:, None]]
         x = torch.cat(cols + extra + [ps.age[:, None], ps.latency[:, None], torch.stack([ps.sin_lat, ps.cos_lat, ps.sin_lon, ps.cos_lon], 1), ps.land[:, None]], dim=1)
+        if not torch.isfinite(x).all():
+            raise ValueError(f"{ps.src}: non-finite encoder input — data STOP (plan §2.3 strict finite check)")
         return enc(x)[None]																	        # [1, N, 96]
 
     def _encode_acars(self, ps, hxc, real):
-        return self._encode_reports(ps, hxc, real, ACARS_VARS, self.acars_enc, [ps.p_ratio[:, None], ps.p_source, ps.p_gt_1000, ps.below_orog, ps.ialt_orog])
+        return self._encode_reports(ps, hxc, real, ACARS_VARS, self.acars_enc, [ps.p_ratio[:, None], ps.p_source, ps.p_gt_1000, ps.below_orog, ps.ialt_orog, ps.ialt_ok])
 
     def _encode_drifter(self, ps, hxc, real):
-        return self._encode_reports(ps, hxc, real, DRIFTER_VARS, self.drifter_enc, [ps.elev[:, None], (ps.elev - ps.orog / 1000.0)[:, None]])
+        return self._encode_reports(ps, hxc, real, DRIFTER_VARS, self.drifter_enc, [ps.elev[:, None], (ps.elev - ps.orog / 1000.0)[:, None], ps.elev_ok])
 
     # ---- the forward -----------------------------------------------------------------------------------------
     def forward(self, features: torch.Tensor, xc_norm: torch.Tensor, xc_phys: torch.Tensor, prep: dict, mode: str, want_diagnostics: bool = False) -> dict:

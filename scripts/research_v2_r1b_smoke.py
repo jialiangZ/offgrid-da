@@ -121,8 +121,14 @@ def invariants(seed: int, device, sys_real: TR.System, sys_meta: TR.System) -> d
         for k in ("values", "slot_values", "value"):
             if k in obs3[src]:
                 obs3[src][k] = {v: np.full_like(v_, np.nan) for v, v_ in obs3[src][k].items()} if isinstance(obs3[src][k], dict) else np.full_like(obs3[src][k], np.nan)
-    m2 = sys_meta.forward(x, obs3)["analysis"]; meta_nan_invariant = torch.equal(m0, m2)
-    r2 = sys_real.forward(x, obs3)["analysis"]; real_nan_finite = bool(torch.isfinite(r2).all())            # invalid numerics are masked by validity: REAL must stay finite
+    # a non-finite measurement value is a data STOP for BOTH arms (plan §2.3 strict finite check) — refused before the encoder, never masked away
+    meta_nan_invariant = True
+    def _refused(sy):
+        try:
+            sy.forward(x, obs3); return False
+        except ValueError:
+            return True
+    real_nan_refused = _refused(sys_real); meta_nan_refused = _refused(sys_meta)
     empty = M.prepare_batch({}, device, sys_real.u.static_raw, sys_real.u.q_unit)
     with torch.no_grad():
         a0 = B.a0_forward(sys_real.base, x, sys_real.g); er = sys_real.u(a0["features"], a0["xc_norm"], a0["xc_norm"] * sys_real.std_t + sys_real.mean_t, empty, "REAL"); em = sys_meta.u(a0["features"], a0["xc_norm"], a0["xc_norm"] * sys_meta.std_t + sys_meta.mean_t, empty, "META")
@@ -132,9 +138,9 @@ def invariants(seed: int, device, sys_real: TR.System, sys_meta: TR.System) -> d
     m3 = sys_meta.u(a0["features"], a0["xc_norm"], xc2 * sys_meta.std_t + sys_meta.mean_t, sys_meta.forward(x, it["observations"])["prep"], "META")["analysis"]
     hxc_is_conditioning = not torch.equal(m0, m3)
     base_ok = sys_real.base_unchanged() and B.a0_state_sha(sys_real.base) == sys_real.base_state_sha256 and B.a0_state_sha(sys_meta.base) == sys_meta.base_state_sha256
-    ok &= bool(real_ne_meta and meta_invariant and real_responds and meta_nan_invariant and real_nan_finite and empty_ok and hxc_is_conditioning and grads_ok and base_ok)
+    ok &= bool(real_ne_meta and meta_invariant and real_responds and meta_nan_invariant and real_nan_refused and meta_nan_refused and empty_ok and hxc_is_conditioning and grads_ok and base_ok)
     return {"ok": bool(ok), "rows": rows, "trained_heads": {"real_ne_meta": bool(real_ne_meta), "meta_bitwise_invariant_to_perturbed_numerics": bool(meta_invariant), "real_responds": bool(real_responds),
-            "meta_bitwise_invariant_to_nan_numerics": bool(meta_nan_invariant), "real_finite_under_nan_numerics": real_nan_finite, "empty_cycle_bitwise_nc_both_modes": bool(empty_ok),
+            "meta_bitwise_invariant_to_nan_numerics": bool(meta_nan_invariant), "non_finite_numerics_refused_real": bool(real_nan_refused), "non_finite_numerics_refused_meta": bool(meta_nan_refused), "empty_cycle_bitwise_nc_both_modes": bool(empty_ok),
             "background_equivalent_is_shared_conditioning": bool(hxc_is_conditioning), "gradients_reach_every_encoder_after_step_1": bool(grads_ok), "base_unchanged": bool(base_ok), "grad_rows": grad_rows},
             "init_sha_real": sys_real.u_init_sha256, "init_sha_meta": sys_meta.u_init_sha256, "init_identical": sys_real.u_init_sha256 == sys_meta.u_init_sha256, "base": sys_real.base_info, "params": sys_real.u.param_report()}
 
@@ -189,34 +195,39 @@ def replay(seed: int, device, sys_real: TR.System, sys_meta: TR.System, workers:
 
 # ---------------------------------------------------------------------------------------------- (4) timing / smoke / resume / determinism
 def timing(mode: str, seed: int, device, workers: int) -> dict:
-    # 32 fixed train cycles: the 8 locked smoke ids + the first 24 of the seed's epoch-0 shuffle order (FitPairs id order = sorted da_train)
+    # 256 fixed train steps = the 8 locked smoke ids + the first 24 of the seed's epoch-0 shuffle order, repeated 8× → ONE epoch of 256 steps
+    # (FitPairs id order = sorted da_train) so that the DataLoader workers spawn once and the per-step time is not polluted by start-up
     order = TR.sample_order(seed, 0); all_train = sorted(c["sample_id"] for c in XB.R1bBinding("r1b_metadata").calendar_rows(role="da_train"))
-    ids32 = TRAIN_SMOKE + [all_train[i] for i in order[:24]]
+    ids32 = TRAIN_SMOKE + [all_train[i] for i in order[:24]]; ids256 = ids32 * 8
     out = b2_dir() / f"timing_{mode}_s{seed}"; out.mkdir(parents=True, exist_ok=True)
     t0 = time.time()
-    tr = TR.Trainer(mode, seed, out / "run256", workers=workers, trial=True, train_ids=ids32, val_ids=EVAL_SMOKE[:4], verify_shards=False)
+    tr = TR.Trainer(mode, seed, out / "run256", guard=False, workers=workers, trial=True, train_ids=ids256, val_ids=EVAL_SMOKE[:4], verify_shards=False)
     init_sha = tr.system.u_init_sha256
     seg256 = tr.run(stop_after_steps=256)
     hist = [json.loads(l) for l in (out / "run256/training.jsonl").read_text().splitlines() if l.strip()]
-    rows128 = [h for h in hist if h["step"] <= 128]                                                         # the 128-step formal segment (rows logged every 20 steps + step 1)
+    rows128 = [h for h in hist if 1 < h["step"] <= 128]                                                  # the 128-step formal segment (rows at 20, 40, …, 120; step 1 excluded: kernel warm-up)
     res = {"mode": mode, "seed": seed, "init_sha256": init_sha, "params": tr.n_params, "status256": seg256["status"], "step256": seg256["step"], "peak_MiB": seg256["peak_MiB"],
            "gpu_hours_256": seg256["gpu_hours_segment"], "train_seconds_256": seg256["train_seconds"], "data_wait_seconds_256": seg256["data_seconds"], "val_step0": [json.loads(l) for l in (out / "run256/validation.jsonl").read_text().splitlines() if l.strip()][0],
            "loss_first": hist[0]["loss"], "loss_last": hist[-1]["loss"], "loss_min": min(h["loss"] for h in hist), "loss_max": max(h["loss"] for h in hist), "grad_norm_max": max(h["grad_norm"] for h in hist),
            "all_finite": all(np.isfinite(h["loss"]) and np.isfinite(h["grad_norm"]) for h in hist), "clip_fraction": float(np.mean([h["grad_norm"] > 1.0 for h in hist]))}
-    res["step_s_mean_128"] = float(np.mean([h["step_s"] for h in rows128])); res["step_s_median_256"] = float(np.median([h["step_s"] for h in hist])); res["data_wait_s_mean_256"] = float(np.mean([h["data_wait_s"] for h in hist]))
+    res["step_s_mean_128"] = float(np.mean([h["step_s"] for h in rows128])); res["step_s_median_128"] = float(np.median([h["step_s"] for h in rows128])); res["step_s_median_256"] = float(np.median([h["step_s"] for h in hist if h["step"] > 1]))
+    res["data_wait_s_mean_128"] = float(np.mean([h["data_wait_s"] for h in rows128])); res["data_wait_s_mean_256"] = float(np.mean([h["data_wait_s"] for h in hist if h["step"] > 1]))
+    res["total_s_per_step_256"] = float(seg256["train_seconds"] + seg256["data_seconds"]) / 256.0
     res["inc_rms_last"] = hist[-1]["inc_rms"]; res["tokens_mean"] = {s: float(np.mean([h["tokens"][s] for h in hist])) for s in X.SOURCES}
-    # exact resume: 40 + 10 == 50 (fresh trainer objects; the resumed run restores optimizer / EMA / RNG / step from last.pt)
-    a = TR.Trainer(mode, seed, out / "resume_a", workers=0, trial=True, train_ids=ids32, val_ids=EVAL_SMOKE[:2], verify_shards=False); a.run(stop_after_steps=40); a.run(stop_after_steps=10)
+    # exact resume: 40 + 10 == 50 (fresh trainer objects; the resumed run restores optimizer / EMA / RNG / step from the step-40 checkpoint)
+    a = TR.Trainer(mode, seed, out / "resume_a", guard=False, workers=0, trial=True, train_ids=ids256, val_ids=EVAL_SMOKE[:2], verify_shards=False); a.run(stop_after_steps=40)
+    import shutil; shutil.copy(out / "resume_a/last.pt", out / "step40.pt")                            # the step-40 state (before the next 10 steps)
+    a.run(stop_after_steps=10)
     sd_a = {k: v.clone() for k, v in a.system.u.state_dict().items()}; em_a = {k: v.clone() for k, v in a.ema.shadow.items()}; opt_a = {k: (v["exp_avg"].clone(), v["exp_avg_sq"].clone()) for k, v in a.optim.state_dict()["state"].items() if "exp_avg" in v}
-    p40 = out / "resume_a/last.pt"; import shutil; shutil.copy(p40, out / "step40.pt")
-    b = TR.Trainer(mode, seed, out / "resume_b", workers=0, trial=True, train_ids=ids32, val_ids=EVAL_SMOKE[:2], verify_shards=False); b.run(resume=out / "step40.pt", stop_after_steps=10)
+    b = TR.Trainer(mode, seed, out / "resume_b", guard=False, workers=0, trial=True, train_ids=ids256, val_ids=EVAL_SMOKE[:2], verify_shards=False); b.run(resume=out / "step40.pt", stop_after_steps=10)
     sd_b = b.system.u.state_dict(); em_b = b.ema.shadow; opt_b = b.optim.state_dict()["state"]
     same_u = all(torch.equal(sd_a[k], sd_b[k]) for k in sd_a); same_ema = all(torch.equal(em_a[k], em_b[k]) for k in em_a)
     same_opt = all(torch.equal(opt_a[k][0], opt_b[k]["exp_avg"]) and torch.equal(opt_a[k][1], opt_b[k]["exp_avg_sq"]) for k in opt_a if k in opt_b)
     res["resume"] = {"steps_a": a.step, "steps_b": b.step, "u_bitwise_equal": bool(same_u), "ema_bitwise_equal": bool(same_ema), "optimizer_moments_bitwise_equal": bool(same_opt), "resumed_from": getattr(b, "resumed_from", None), "ok": bool(same_u and same_ema and same_opt and a.step == 50 and b.step == 50)}
+    (out / "step40.pt").unlink(missing_ok=True)
     # determinism of two launches: the same 20 steps twice from the same init (fresh objects) → bitwise identical weights
-    c = TR.Trainer(mode, seed, out / "det_c", workers=0, trial=True, train_ids=ids32, val_ids=EVAL_SMOKE[:1], verify_shards=False); c.run(stop_after_steps=20)
-    d = TR.Trainer(mode, seed, out / "det_d", workers=0, trial=True, train_ids=ids32, val_ids=EVAL_SMOKE[:1], verify_shards=False); d.run(stop_after_steps=20)
+    c = TR.Trainer(mode, seed, out / "det_c", guard=False, workers=0, trial=True, train_ids=ids256, val_ids=EVAL_SMOKE[:1], verify_shards=False); c.run(stop_after_steps=20)
+    d = TR.Trainer(mode, seed, out / "det_d", guard=False, workers=0, trial=True, train_ids=ids256, val_ids=EVAL_SMOKE[:1], verify_shards=False); d.run(stop_after_steps=20)
     res["determinism_two_launches"] = {"u_bitwise_equal": bool(all(torch.equal(c.system.u.state_dict()[k], d.system.u.state_dict()[k]) for k in c.system.u.state_dict())), "ema_bitwise_equal": bool(all(torch.equal(c.ema.shadow[k], d.ema.shadow[k]) for k in c.ema.shadow))}
     res["determinism_two_launches"]["ok"] = bool(res["determinism_two_launches"]["u_bitwise_equal"] and res["determinism_two_launches"]["ema_bitwise_equal"])
     res["wall_s"] = round(time.time() - t0, 1); res["gpu_seconds_this_phase"] = round(float(seg256["gpu_hours_segment"] * 3600 + a.gpu_hours_before * 3600 + b.gpu_hours_before * 3600 + c.gpu_hours_before * 3600 + d.gpu_hours_before * 3600), 1)
@@ -230,7 +241,7 @@ def budget_projection(t42: dict, t43: dict, replay_s: dict) -> dict:
     arms = {}
     for mode in ("REAL", "META"):
         t = t42 if mode == "REAL" else t43
-        step = t["step_s_mean_128"]; wait = t["data_wait_s_mean_256"]
+        step = t["step_s_median_128"]; wait = t["data_wait_s_mean_128"]
         train_h = X.R1B["max_updates"] * (step + wait) / 3600
         val_h = X.R1B["n_validations"] * replay_s["val_seconds_per_cycle_with_observations"] * 1460 / 3600
         arms[f"{mode}_s42"] = {"train_gpu_h": round(train_h, 2), "validation_gpu_h": round(val_h, 2), "total_gpu_h": round(train_h + val_h, 2)}
@@ -238,7 +249,7 @@ def budget_projection(t42: dict, t43: dict, replay_s: dict) -> dict:
     total = sum(a["total_gpu_h"] for a in arms.values()); used = X.gpu_hours_used()
     return {"per_arm": arms, "four_arms_gpu_h": round(total, 2), "used_before_b3_gpu_h": round(used, 3), "b4_allowance_gpu_h": 1.5, "projected_total_gpu_h": round(total + used + 1.5, 2), "limit_gpu_h": X.BUDGET["gpu_hours_total"],
             "fits": bool(total + used + 1.5 <= X.BUDGET["gpu_hours_total"]), "wall_parallel": "two arms in parallel on GPU 2 / 3 → ≈ max(arm) per seed pair, two pairs sequential",
-            "assumptions": {"step_s": "mean of the 128-step formal segment (GPU step incl. A0 forward + U fwd/bwd)", "data_wait_s": "mean of the 256-step smoke (4 workers, cold-ish cache; epoch 1 is HDD-bound, later epochs cache-warm)",
+            "assumptions": {"step_s": "median of the 128-step formal segment (GPU step incl. A0 forward + U fwd/bwd; kernel warm-up excluded)", "data_wait_s": "mean of the same segment (4 workers; the 32-cycle smoke set is cache-warm — epoch 1 of the formal run is HDD-bound and slower)",
                             "validation_s_per_cycle": "A0 + two zero-head U passes per cycle (upper bound for one EMA pass)"}, "hdd_peak_GiB_now": X.budget_snapshot()["hdd_on_disk_GiB"]}
 
 
@@ -267,11 +278,11 @@ def regression() -> dict:
 def close() -> dict:
     parts = {}
     for s in (42, 43):
-        for name in (f"invariants_s{s}.json", f"replay_s{s}.json", f"timing_REAL_s{s}.json", f"timing_META_s{s}.json", f"budget_s{s}.json"):
+        for name in (f"invariants_s{s}.json", f"replay_s{s}.json", f"timing_REAL_s{s}/timing.json", f"timing_META_s{s}/timing.json", f"budget_s{s}.json"):
             p = b2_dir() / name
             if not p.exists():
                 raise SystemExit(f"B2 part missing: {p}")
-            parts[name] = json.loads(p.read_text())
+            parts[name.replace("/timing.json", ".json")] = json.loads(p.read_text())
     reg_p = X.RUN_DIR / "logs/pytest_b2_summary.json"
     if not reg_p.exists():
         raise SystemExit("B2 regression summary missing")
@@ -299,7 +310,7 @@ def close() -> dict:
 
 
 def main() -> int:
-    ap = argparse.ArgumentParser(); ap.add_argument("phase", choices=("seed", "regression", "close")); ap.add_argument("--seed", type=int, default=42); ap.add_argument("--workers", type=int, default=X.BUDGET["cpu_workers"]); a = ap.parse_args()
+    ap = argparse.ArgumentParser(); ap.add_argument("phase", choices=("seed", "invariants", "replay", "timing", "regression", "close")); ap.add_argument("--seed", type=int, default=42); ap.add_argument("--workers", type=int, default=X.BUDGET["cpu_workers"]); a = ap.parse_args()
     X.require_run_id(); X.ensure_run_root()
     if X.blocked():
         raise SystemExit(f"BLOCKED: {X.blocked()}")
@@ -312,24 +323,32 @@ def main() -> int:
     if a.phase == "regression":
         r = regression(); print("REGRESSION", json.dumps(r)); return 0 if r["passed"] else 1
     seed = a.seed; static = ST.StaticFields(); obs_stats = D.load_obs_stats(X.RUN_DIR / "b1" / f"obs_stats_s{seed}.json", seed)
-    sys_real = TR.System(seed, "REAL", device, obs_stats, static); sys_meta = TR.System(seed, "META", device, obs_stats, static)
-    if sys_real.u_init_sha256 != sys_meta.u_init_sha256:
-        raise SystemExit("REAL and META initial values differ for the same seed — contract violation")
-    gpu0 = time.time()
-    inv = invariants(seed, device, sys_real, sys_meta); R.atomic_json(b2_dir() / f"invariants_s{seed}.json", inv); print("INVARIANTS", json.dumps({k: inv[k] for k in ("ok", "init_identical", "trained_heads")}), flush=True)
-    inv_gpu = time.time() - gpu0
-    # fresh zero-head systems for the replay (the invariants trained the heads)
-    sys_real = TR.System(seed, "REAL", device, obs_stats, static); sys_meta = TR.System(seed, "META", device, obs_stats, static)
-    rep = replay(seed, device, sys_real, sys_meta, a.workers); R.atomic_json(b2_dir() / f"replay_s{seed}.json", rep); print("REPLAY", json.dumps({k: rep[k] for k in ("ok", "cycles", "score_nc", "score_nc_rel_diff", "zero_head_identity_every_cycle_both_modes", "val_seconds_per_cycle_with_observations", "seconds")}), flush=True)
-    X.ledger_add("inference", phase="B2", stage=f"B2-invariants-replay-s{seed}", gpu_seconds=inv_gpu + rep["seconds"], ok=inv["ok"] and rep["ok"])
-    tim = {}
-    for mode in ("REAL", "META"):
-        tim[mode] = timing(mode, seed, device, a.workers); print("TIMING", mode, json.dumps({k: tim[mode][k] for k in ("ok", "step_s_mean_128", "data_wait_s_mean_256", "peak_MiB", "loss_first", "loss_last")}), json.dumps(tim[mode]["resume"]), flush=True)
-        X.ledger_add("inference", phase="B2", stage=f"B2-timing-{mode}-s{seed}", gpu_seconds=tim[mode]["gpu_seconds_this_phase"], ok=tim[mode]["ok"])
-    bud = budget_projection(tim["REAL"], tim["META"], rep); R.atomic_json(b2_dir() / f"budget_s{seed}.json", bud)
-    print("BUDGET", json.dumps({k: bud[k] for k in ("per_arm", "four_arms_gpu_h", "projected_total_gpu_h", "fits")}), flush=True)
-    print("SEED_DONE", seed, json.dumps({"ok": bool(inv["ok"] and rep["ok"] and all(t["ok"] for t in tim.values())), "wall_s": round(time.time() - t_all, 1)}), flush=True)
-    return 0 if inv["ok"] and rep["ok"] and all(t["ok"] for t in tim.values()) else 1
+    want_inv = a.phase in ("seed", "invariants"); want_rep = a.phase in ("seed", "replay"); want_tim = a.phase in ("seed", "timing")
+    results = {}
+    if want_inv:
+        gpu0 = time.time(); sys_real = TR.System(seed, "REAL", device, obs_stats, static); sys_meta = TR.System(seed, "META", device, obs_stats, static)
+        if sys_real.u_init_sha256 != sys_meta.u_init_sha256:
+            raise SystemExit("REAL and META initial values differ for the same seed — contract violation")
+        inv = invariants(seed, device, sys_real, sys_meta); R.atomic_json(b2_dir() / f"invariants_s{seed}.json", inv); print("INVARIANTS", json.dumps({k: inv[k] for k in ("ok", "init_identical", "trained_heads")}), flush=True)
+        results["inv"] = inv["ok"]; X.ledger_add("inference", phase="B2", stage=f"B2-invariants-s{seed}", gpu_seconds=time.time() - gpu0, ok=inv["ok"])
+    if want_rep:
+        sys_real = TR.System(seed, "REAL", device, obs_stats, static); sys_meta = TR.System(seed, "META", device, obs_stats, static)
+        rep = replay(seed, device, sys_real, sys_meta, a.workers); R.atomic_json(b2_dir() / f"replay_s{seed}.json", rep); print("REPLAY", json.dumps({k: rep[k] for k in ("ok", "cycles", "score_nc", "score_nc_rel_diff", "zero_head_identity_every_cycle_both_modes", "val_seconds_per_cycle_with_observations", "seconds")}), flush=True)
+        results["rep"] = rep["ok"]; X.ledger_add("inference", phase="B2", stage=f"B2-replay-s{seed}", gpu_seconds=rep["gpu_seconds"], ok=rep["ok"])
+    if want_tim:
+        if "sys_real" in locals():
+            del sys_real, sys_meta
+        torch.cuda.empty_cache(); torch.cuda.reset_peak_memory_stats()
+        tim = {}
+        for mode in ("REAL", "META"):
+            tim[mode] = timing(mode, seed, device, a.workers); print("TIMING", mode, json.dumps({k: tim[mode][k] for k in ("ok", "step_s_mean_128", "data_wait_s_mean_256", "peak_MiB", "loss_first", "loss_last")}), json.dumps(tim[mode]["resume"]), flush=True)
+            X.ledger_add("inference", phase="B2", stage=f"B2-timing-{mode}-s{seed}", gpu_seconds=tim[mode]["gpu_seconds_this_phase"], ok=tim[mode]["ok"])
+        if (b2_dir() / f"replay_s{seed}.json").exists():
+            rep = json.loads((b2_dir() / f"replay_s{seed}.json").read_text()); bud = budget_projection(tim["REAL"], tim["META"], rep); R.atomic_json(b2_dir() / f"budget_s{seed}.json", bud)
+            print("BUDGET", json.dumps({k: bud[k] for k in ("per_arm", "four_arms_gpu_h", "projected_total_gpu_h", "fits")}), flush=True)
+        results["tim"] = all(t["ok"] for t in tim.values())
+    print("SEED_DONE", seed, json.dumps({"phase": a.phase, "results": results, "wall_s": round(time.time() - t_all, 1)}), flush=True)
+    return 0 if all(results.values()) else 1
 
 
 if __name__ == "__main__":

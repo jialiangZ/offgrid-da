@@ -1,0 +1,79 @@
+{
+ "mode": "META",
+ "seed": 43,
+ "init_sha256": "0dcc6b9dc975af36f7479e15b21e0d824b3220665c9797c20e61432a63cba01b",
+ "params": 385204,
+ "status256": "STOP_AFTER_STEPS",
+ "step256": 256,
+ "peak_MiB": 6864.328125,
+ "gpu_hours_256": 0.02002202332019806,
+ "train_seconds_256": 60.09741951758042,
+ "data_wait_seconds_256": 6.150731416186318,
+ "val_step0": {
+  "step": 0,
+  "epoch": -1,
+  "label": "step0",
+  "score": 0.9046736301056326,
+  "score_nc": 0.9046736301056326,
+  "score_bg": 0.9948447621170275,
+  "den": 73334.40893869061,
+  "cycles": 4,
+  "t2m_rmse": 0.38698397818631175,
+  "t2m_rmse_nc": 0.3869839781863117,
+  "u10_rmse": 0.32591526746960786,
+  "v10_rmse": 0.3399838224787903,
+  "mslp_rmse": 21.30123226650818,
+  "lr": 6e-07,
+  "val_seconds": 5.6,
+  "val_gpu_seconds": 0.3,
+  "n_empty_cycles": 0,
+  "coverage_mean": {
+   "metar": 0.6089481264352798,
+   "aircraft": 0.4021858051419258,
+   "drifter": 0.7572404593229294
+  },
+  "u_weight_l2": 18.48275375366211,
+  "ema_weight_l2": 18.48275375366211,
+  "at": "2026-12-25T03:51:31"
+ },
+ "loss_first": 1.1948870420455933,
+ "loss_last": 1.1288208961486816,
+ "loss_min": 0.5271953344345093,
+ "loss_max": 1.2012752294540405,
+ "grad_norm_max": 2.086543560028076,
+ "all_finite": true,
+ "clip_fraction": 0.24,
+ "step_s_mean_128": 0.4066707507202712,
+ "step_s_median_128": 0.41854829352814704,
+ "step_s_median_256": 0.3033099410822615,
+ "data_wait_s_mean_128": 0.0008809703479831418,
+ "data_wait_s_mean_256": 0.0008671726251992842,
+ "total_s_per_step_256": 0.2587818395850263,
+ "inc_rms_last": 0.001013237633742392,
+ "tokens_mean": {
+  "metar": 17526.18,
+  "aircraft": 35456.48,
+  "drifter": 5264.58
+ },
+ "resume": {
+  "steps_a": 50,
+  "steps_b": 50,
+  "u_bitwise_equal": true,
+  "ema_bitwise_equal": true,
+  "optimizer_moments_bitwise_equal": true,
+  "resumed_from": {
+   "path": "/home/user/hdd/jialiang/offgrid-da/data/research_v2_r1b/20261225T182136Z/b2/timing_META_s43/step40.pt",
+   "sha256": "8d981fc271edae87ca5d37f03508f818bba22f6f2477121e2e6d6781388da91b",
+   "step": 40
+  },
+  "ok": true
+ },
+ "determinism_two_launches": {
+  "u_bitwise_equal": true,
+  "ema_bitwise_equal": true,
+  "ok": true
+ },
+ "wall_s": 132.9,
+ "gpu_seconds_this_phase": 72.1,
+ "ok": true
+}

@@ -239,11 +239,11 @@ def collate_r1b(items: list[dict]) -> dict:
     it = items[0]
     if "heldout" in it or it.get("purpose") == "r1b_eval_heldout":
         raise EvalOnlyError("an item carrying held-out records (or issued by the held-out purpose) cannot be collated into a model batch")
-    out = {k: it[k] for k in ("sample_id", "role", "purpose", "eval_only", "hour", "month", "year", "index", "observations", "source_status")}
+    out = {"sample_id": [it["sample_id"]], "role": [it["role"]], "purpose": [it["purpose"]], "eval_only": [bool(it["eval_only"])], "observations": it["observations"], "source_status": it["source_status"],
+           "hour": torch.tensor([int(it["hour"])]), "month": torch.tensor([int(it["month"])]), "year": torch.tensor([int(it["year"])]), "index": torch.tensor([int(it["index"])])}
     for k in ("background", "background_normalized", "target", "target_normalized"):
         if k in it:
             out[k] = _t(it[k])[None]
-    out["hour"] = torch.tensor([out["hour"]]); out["month"] = torch.tensor([out["month"]]); out["year"] = torch.tensor([out["year"]]); out["index"] = torch.tensor([out["index"]])
     return out
 
 
