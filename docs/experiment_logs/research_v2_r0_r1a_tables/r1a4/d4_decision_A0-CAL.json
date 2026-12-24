@@ -1,0 +1,45 @@
+{
+ "experiment_id": "research_v2_r0_r1a",
+ "stage": "R1a.4 D4",
+ "recipe": "A0-CAL",
+ "decided_at": "2026-12-24T23:01:13",
+ "git_head": "840ef271315ec17e6aca10dd59cf2bf2c248a771",
+ "single_seed": {
+  "42": {
+   "verdict": "FAIL",
+   "score": 0.9146445876520536,
+   "score_a0": 0.9146292425569511,
+   "score_old_a": 0.9163944867595817,
+   "score_bg": 1.0048160898638492,
+   "hard_failures": [
+    "wind:2t",
+    "target z group / adjacent layers not resolved"
+   ],
+   "manual_review_flags": [
+    "adjacent_levels:z",
+    "adjacent_levels:z",
+    "adjacent_levels:z"
+   ],
+   "t2m": {
+    "rmse": 0.37493588248775617,
+    "a0": 0.3749040553765811,
+    "old_a": 0.3717251173920547,
+    "bg": 0.42980786962087997,
+    "degradation_vs_old_a_pct": 0.8637471468776455,
+    "hard_cap": 0.373583743,
+    "cap_ok": false
+   }
+  }
+ },
+ "not_run": [
+  "43"
+ ],
+ "bootstrap_vs_old_a": null,
+ "verdict": "R1A4_FAIL",
+ "reasons": [
+  "s42 FAIL; s43 NOT_RUN (s43 only runs after s42 passes)"
+ ],
+ "limits": [
+  "two-seed bootstrap not computed: the s42 single-seed gate did not pass"
+ ]
+}

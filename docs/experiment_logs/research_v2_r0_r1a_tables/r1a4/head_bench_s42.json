@@ -1,0 +1,11 @@
+{
+ "step_wait_s": 0.2949902175972238,
+ "step_compute_s": 0.03164842694532126,
+ "step_wall_s": 0.3266386445425451,
+ "validation_s": 499.2532551288605,
+ "projected_hours_per_seed": 1.8971824707141975,
+ "two_seeds_h": 3.794364941428395,
+ "gpu_hours_used_D3_before": 0.0,
+ "budget_D3_h": 6.0,
+ "within_budget": true
+}
