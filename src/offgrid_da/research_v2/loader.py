@@ -27,10 +27,10 @@ def set_io_rate(mib_s: float | None, per_worker: bool = False) -> None:
     """Cap this process's background + target reads at ``mib_s`` MiB/s (sleep so that the running average stays ≤ cap).  With ``per_worker``
     the value is also exported so that spawned DataLoader workers apply the same per-process cap."""
     _IO_RATE["bytes_per_s"] = None if not mib_s else float(mib_s) * 2 ** 20; _IO_RATE["read"] = 0; _IO_RATE["t0"] = None
-    if per_worker:
+    if per_worker and mib_s:
         os.environ["OFFGRID_DA_RESEARCH_IO_RATE_MIB_S"] = str(mib_s)
     else:
-        os.environ.pop("OFFGRID_DA_RESEARCH_IO_RATE_MIB_S", None)
+        os.environ.pop("OFFGRID_DA_RESEARCH_IO_RATE_MIB_S", None)                                                  # no cap → workers must not parse a stale / 'None' value
 
 
 def worker_init_fn(_: int) -> None:                                                                   # DataLoader workers (spawn) re-import the module: re-apply the pace

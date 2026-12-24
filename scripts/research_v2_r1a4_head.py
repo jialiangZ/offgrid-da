@@ -76,6 +76,34 @@ class HeadEMA:
             self.shadow[k].mul_(self.decay).add_(v.detach(), alpha=1 - self.decay)
 
 
+@torch.inference_mode()
+def eval_head_both(head_raw, shadow: dict, loader, device, base, stats, strata) -> tuple[dict, dict]:
+    """One pass over the loader: per-cycle physical SSE of the EMA head (full record incl. strata + 76-channel identity vs the base alone)
+    and pooled SSE of the RAW head on the same batches — the two never see different data."""
+    mean = torch.as_tensor(stats["mean"], dtype=torch.float32, device=device)[:, None, None]; std = torch.as_tensor(stats["std"], dtype=torch.float32, device=device)[:, None, None]
+    clone = X.A0Head(base, device); clone.heads.load_state_dict({k: v.clone() for k, v in shadow.items()}, strict=True); clone.eval(); head_raw.eval()
+    g = X.static_tensor(device); latw = MT.lat_weights(device); strat_t = {k: torch.as_tensor(v, device=device) for k, v in strata.items()}
+    nt = [X.IDX[c] for c in X.NON_TARGETS]
+    sse = np.zeros(82); sse_bg = np.zeros(82); sse_a0 = np.zeros(82); sse_raw = np.zeros(82); den = 0.0; n = 0; t0 = time.time(); per = []; identity_ok = True; checks = 0
+    strat_acc = {k: {"sse": np.zeros(82), "sse_bg": np.zeros(82), "sse_a0": np.zeros(82), "den": MT.den_of_mask(v, latw)} for k, v in strata.items()}
+    for batch in loader:
+        x = batch["background_normalized"].to(device, non_blocking=True); y = batch["target_normalized"].to(device, non_blocking=True); g1 = g.expand(x.shape[0], -1, -1, -1)
+        o = clone(x, g1); o_raw = head_raw(x, g1); ref = X.a0_forward(base, x, g)
+        ok = all(torch.equal(t_[:, nt], ref["inc_norm"][:, nt]) for t_ in (o["inc_norm"], o["inc_norm_a0"], o_raw["inc_norm"], o_raw["inc_norm_a0"])) and all(torch.equal(t_[:, nt], ref["analysis_norm"][:, nt]) for t_ in (o["analysis_norm"], o["analysis_norm_a0"], o_raw["analysis_norm"], o_raw["analysis_norm_a0"]))
+        identity_ok &= bool(ok); checks += 1
+        xp = X.to_phys(x, mean, std); yp = X.to_phys(y, mean, std); pp = X.to_phys(o["analysis_norm"], mean, std); pp0 = X.to_phys(o["analysis_norm_a0"], mean, std); pr = X.to_phys(o_raw["analysis_norm"], mean, std)
+        s_m = MT.sse_channels(pp, yp, latw).cpu().numpy(); s_b = MT.sse_channels(xp, yp, latw).cpu().numpy(); s_0 = MT.sse_channels(pp0, yp, latw).cpu().numpy(); s_r = MT.sse_channels(pr, yp, latw).cpu().numpy()
+        d_b = float(MT.DEN_UNIT) * x.shape[0]; sse += s_m; sse_bg += s_b; sse_a0 += s_0; sse_raw += s_r; den += d_b; n += 1
+        rec_ = {"sample_id": batch["sample_id"][0], "hour": int(batch["hour"][0]), "month": int(batch["month"][0]), "den": d_b, "sse": s_m.tolist(), "sse_a0": s_0.tolist(), "sse_bg": s_b.tolist(), "strata": {}}
+        for k, mk in strat_t.items():
+            e = MT.sse_masked(pp, yp, mk, latw).cpu().numpy(); e0 = MT.sse_masked(pp0, yp, mk, latw).cpu().numpy(); b_ = MT.sse_masked(xp, yp, mk, latw).cpu().numpy()
+            strat_acc[k]["sse"] += e; strat_acc[k]["sse_a0"] += e0; strat_acc[k]["sse_bg"] += b_; rec_["strata"][k] = {"sse": e.tolist(), "sse_a0": e0.tolist(), "sse_bg": b_.tolist()}
+        per.append(rec_)
+    ev = {"sse": sse, "sse_bg": sse_bg, "sse_a0": sse_a0, "den": den, "cycles": n, "seconds": round(time.time() - t0, 1), "strata": strat_acc, "per_cycle": per, "identity_76_ok": bool(identity_ok), "identity_checks": checks}
+    ev_raw = {"sse": sse_raw, "den": den, "cycles": n, "seconds": ev["seconds"], "identity_76_ok": bool(identity_ok)}
+    return ev, ev_raw
+
+
 def eval_head_with(head, shadow: dict, loader, device, base, stats, strata):
     """Full validation of the EMA (or raw) head weights on a fresh A0Head clone (frozen base shared): per-cycle physical SSE, strata,
     76-channel identity vs the base alone on every batch."""
@@ -139,8 +167,12 @@ def smoke(seed: int, device, workers: int, pace: float | None, out: Path) -> dic
 def main() -> int:
     ap = argparse.ArgumentParser(); ap.add_argument("--seed", type=int, required=True, choices=(42, 43)); ap.add_argument("--workers", type=int, default=4); ap.add_argument("--pace", type=float, default=50.0)
     ap.add_argument("--smoke", action="store_true"); ap.add_argument("--resume", action="store_true"); ap.add_argument("--final-only", action="store_true"); ap.add_argument("--bench-only", action="store_true")
-    ap.add_argument("--authorized-reason", default=None)
+    ap.add_argument("--authorized-reason", default=None); ap.add_argument("--dry-run", action="store_true", help="exercise the full loop on tiny subsets (outputs under A0_HEAD_s{seed}_dryrun; never a candidate)")
     a = ap.parse_args(); R.ensure_run_root(); s = a.seed; out = X.out_dir(); rd = run_dir(s); t_all = time.time()
+    dry_ids = None
+    if a.dry_run:
+        X.HEAD.update({"validate_every": 8, "max_updates": 16, "warmup": 4}); rd = X.out_dir() / f"A0_HEAD_s{s}_dryrun"; rd.mkdir(exist_ok=True); a.workers = 0; a.pace = None
+        dry_ids = {"train": sorted(T.fit192())[:24], "val": sorted(c["sample_id"] for c in C.active_calendar()["cycles"] if c["role"] == "validation")[:32]}
     if R.blocked():
         raise SystemExit(f"BLOCKED: {R.blocked()}")
     d2 = json.loads((out / f"d2_decision_s{s}.json").read_text()) if (out / f"d2_decision_s{s}.json").exists() else None
@@ -152,8 +184,13 @@ def main() -> int:
     if a.smoke:
         rec = smoke(s, device, a.workers, a.pace, out); return 0 if rec["ok"] else 1
     # ---- data, order, signature
-    train, val = X.datasets(workers=a.workers, pace_mib_s=a.pace)
+    if dry_ids:
+        train, val = X.datasets(workers=0, pace_mib_s=None, train_ids=dry_ids["train"], val_ids=dry_ids["val"])
+    else:
+        train, val = X.datasets(workers=a.workers, pace_mib_s=a.pace)
     order = T.sample_order(s, 0, n=len(train)); order_sha = T.order_digest(order); sig = signature(s, info, order_sha, stats)
+    if a.dry_run:
+        sig["dry_run"] = True
     vloader = loader_of(val, a.workers)
     def cfg_doc():
         return {"recipe": "A0-HEAD", "seed": s, "head": X.HEAD, "targets": X.TARGETS, "token_index": head_token, "order_sha256": order_sha, "n_train": len(train), "signature": sig, "device": dev, "git_head": R.git_head(), "created": R.timestamp(),
@@ -194,11 +231,15 @@ def main() -> int:
             print("already finished"); return 0
         torch.cuda.reset_peak_memory_stats(); t_gpu0 = time.time()
         if step == 0:
-            # step-0 anchor: the zero head IS A0 (identity verified on real batches) — not a candidate; record the A0 score for reference only
-            ev0 = eval_head_with(head, ema.shadow, vloader, device, base, stats, strata); sc0 = MT.score_from_sse(ev0["sse"], ev0["den"], w, stats["std"])
-            R.ledger_add("inference", phase="D3", stage="D3-validation", seed=s, step=0, score=sc0, score_a0=MT.score_from_sse(ev0["sse_a0"], ev0["den"], w, stats["std"]), identity_ok=ev0["identity_76_ok"], gpu_seconds=ev0["seconds"])
-            hist.append({"step": 0, "score": sc0, "score_raw": sc0, "score_a0": MT.score_from_sse(ev0["sse_a0"], ev0["den"], w, stats["std"]), "label": "step0_anchor", "t2m_rmse": float(np.sqrt(ev0["sse"][X.IDX["2t"]] / ev0["den"])), "lr": X.head_lr(0), "val_seconds": ev0["seconds"], "identity_76_ok": ev0["identity_76_ok"]})
-            R.atomic_json(rd / "validation_step0_anchor.json", {"history": hist[-1], "strata": X.score_terms(ev0, w, stats["std"])["strata"]})
+            # step-0 anchor: the zero head IS A0 (identity verified on real batches) — not a candidate; reference only.  Deterministic → an existing anchor is reused.
+            ap_ = rd / "validation_step0_anchor.json"
+            if ap_.exists():
+                hist.append(json.loads(ap_.read_text())["history"]); print("step-0 anchor reused (deterministic)", flush=True)
+            else:
+                ev0 = eval_head_with(head, ema.shadow, vloader, device, base, stats, strata); sc0 = MT.score_from_sse(ev0["sse"], ev0["den"], w, stats["std"])
+                R.ledger_add("inference", phase="D3", stage="D3-validation", seed=s, step=0, score=sc0, score_a0=MT.score_from_sse(ev0["sse_a0"], ev0["den"], w, stats["std"]), identity_ok=ev0["identity_76_ok"], gpu_seconds=ev0["seconds"])
+                hist.append({"step": 0, "score": sc0, "score_raw": sc0, "score_a0": MT.score_from_sse(ev0["sse_a0"], ev0["den"], w, stats["std"]), "label": "step0_anchor", "t2m_rmse": float(np.sqrt(ev0["sse"][X.IDX["2t"]] / ev0["den"])), "lr": X.head_lr(0), "val_seconds": ev0["seconds"], "identity_76_ok": ev0["identity_76_ok"]})
+                R.atomic_json(ap_, {"history": hist[-1], "strata": X.score_terms(ev0, w, stats["std"])["strata"]})
         acc = {"loss": 0.0, "gn": 0.0, "clip": 0, "n": 0, "delta": 0.0}
         while step < X.HEAD["max_updates"] and not stopped:
             tl = loader_of(train, a.workers, order[step:]); t_prev = time.perf_counter()
@@ -220,15 +261,14 @@ def main() -> int:
                 if step % X.HEAD["validate_every"] == 0 or step == X.HEAD["max_updates"]:
                     if X._sha_state(base.state_dict()) != base_sha:
                         raise PermissionError("frozen A0 base changed during head training")
-                    ev = eval_head_with(head, ema.shadow, vloader, device, base, stats, strata)
-                    sc = MT.score_from_sse(ev["sse"], ev["den"], w, stats["std"]); sc_a0 = MT.score_from_sse(ev["sse_a0"], ev["den"], w, stats["std"])
-                    raw_l = loader_of(val, 0); ev_raw = X.eval_candidate(head, raw_l, device, stats, strata, base_model=base); shutdown(raw_l); sc_raw = MT.score_from_sse(ev_raw["sse"], ev_raw["den"], w, stats["std"])
+                    ev, ev_raw = eval_head_both(head, ema.shadow, vloader, device, base, stats, strata)     # EMA + RAW on the same batches (one I/O pass)
+                    sc = MT.score_from_sse(ev["sse"], ev["den"], w, stats["std"]); sc_a0 = MT.score_from_sse(ev["sse_a0"], ev["den"], w, stats["std"]); sc_raw = MT.score_from_sse(ev_raw["sse"], ev_raw["den"], w, stats["std"])
                     hrec = {"step": step, "label": f"step{step}", "score": sc, "score_raw": sc_raw, "score_a0": sc_a0, "score_bg": MT.score_from_sse(ev["sse_bg"], ev["den"], w, stats["std"]), "t2m_rmse": float(np.sqrt(ev["sse"][X.IDX["2t"]] / ev["den"])),
                             "t2m_rmse_a0": float(np.sqrt(ev["sse_a0"][X.IDX["2t"]] / ev["den"])), "u10_rmse": float(np.sqrt(ev["sse"][0] / ev["den"])), "v10_rmse": float(np.sqrt(ev["sse"][1] / ev["den"])), "mslp_rmse": float(np.sqrt(ev["sse"][3] / ev["den"])),
                             "lr": opt.param_groups[0]["lr"], "val_seconds": ev["seconds"], "identity_76_ok": ev["identity_76_ok"], "train_loss_mean": acc["loss"] / max(acc["n"], 1), "grad_norm_mean": acc["gn"] / max(acc["n"], 1), "clip_fraction": acc["clip"] / max(acc["n"], 1),
                             "delta_max_abs_mean": acc["delta"] / max(acc["n"], 1), "head_l2": float(torch.sqrt(sum((p ** 2).sum() for p in head.head_parameters()))), "fit_gap_note": "fit-192 gap recorded in head_fit192.jsonl at each validation"}
                     # train-side fixed-192 gap (diagnostic only) under the same EMA head
-                    fit_l = loader_of(Subset(train, [train.ids.index(i) for i in T.fit192()]), a.workers); ef = eval_head_with(head, ema.shadow, fit_l, device, base, stats, strata); shutdown(fit_l)
+                    fit_ids = [i for i in T.fit192() if i in train.ids]; fit_l = loader_of(Subset(train, [train.ids.index(i) for i in fit_ids]), 2); ef = eval_head_with(head, ema.shadow, fit_l, device, base, stats, strata); shutdown(fit_l)
                     hrec["fit192_score"] = MT.score_from_sse(ef["sse"], ef["den"], w, stats["std"]); hrec["fit192_score_a0"] = MT.score_from_sse(ef["sse_a0"], ef["den"], w, stats["std"])
                     with (rd / "head_fit192.jsonl").open("a") as f:
                         f.write(json.dumps({"step": step, "fit192_score": hrec["fit192_score"], "fit192_score_a0": hrec["fit192_score_a0"], "val_score": sc, "val_score_a0": sc_a0}) + "\n")
@@ -249,7 +289,7 @@ def main() -> int:
                     save("last.pt"); acc = {"loss": 0.0, "gn": 0.0, "clip": 0, "n": 0, "delta": 0.0}
                     if bad >= X.HEAD["patience"]:
                         stopped = True; break
-                if step >= X.HEAD["max_steps"]:
+                if step >= X.HEAD["max_updates"]:
                     break
             shutdown(tl)
         gpu_before += (time.time() - t_gpu0) / 3600
@@ -268,9 +308,10 @@ def main() -> int:
     with (rd / "d3_cycle_sse_selected.jsonl").open("w") as f:
         for p in ev["per_cycle"]:
             f.write(json.dumps(p) + "\n")
-    R.atomic_json(rd / "result.json", dec); R.atomic_json(out / f"d3_decision_s{s}.json", dec)
+    R.atomic_json(rd / "result.json", dec)
+    if not a.dry_run:
+        R.atomic_json(out / f"d3_decision_s{s}.json", dec); R.set_state("R1A4_D3_S42" if s == 42 else "R1A4_D3_DONE", d3_s=s, verdict=dec["verdict"], best_step=best_step)
     pd.DataFrame(hist).to_csv(rd / "head_validation_curves.csv", index=False)
-    R.set_state("R1A4_D3_S42" if s == 42 else "R1A4_D3_DONE", d3_s=s, verdict=dec["verdict"], best_step=best_step)
     print(json.dumps({"seed": s, "verdict": dec["verdict"], "hard_failures": dec["hard_failures"], "manual_review_flags": dec["manual_review_flags"], "best_step": best_step, "score": sc, "score_a0": dec["score_a0"], "score_old_a": dec["score_old_a"], "t2m": dec["t2m"],
                       "target_z": {k: dec["target_layer_review"][k] for k in ("z_group_degradation_pct", "z_group_flag", "z_adjacent_flag", "target_resolved", "w_1000_degradation_pct")}, "early_stopped": stopped, "steps": step, "reload_ok": dec["reload_reproduces_best"], "identity": ev["identity_76_ok"], "gpu_hours_D3": R.gpu_hours_used("D3")}, indent=1, default=str))
     return 0
