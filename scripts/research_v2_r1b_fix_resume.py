@@ -236,9 +236,15 @@ def authorize(revision: int, reason: str, consistency: str | None = None) -> dic
     proto = json.loads((X.RUN_DIR / "f0/protocol.json").read_text()); bi = proto["branch_identity"]; caps = RS["budget_gpu_seconds"]
     # the per-stage accounting boundary is the FIRST authorization and never moves: a re-binding must not reclassify seconds spent in the
     # resumed run as "historical" (that would reset the new-F1 allowance — an under-count the protocol forbids)
-    since = prev["accounting_since"] if (revision > 1 and prev) else R.timestamp()
+    # the earliest authorization (revision 1, kept as resume_01/authorization_rev1.json) fixes the boundary even when a later revision
+    # written before this rule lacks the field
+    earliest = None
     if revision > 1 and prev:
-        hist_seconds = dict(prev["historical_gpu_seconds"])
+        cands = [prev] + [json.loads(q.read_text()) for q in sorted(rdir().glob("authorization_rev*.json"))]
+        earliest = min(cands, key=lambda c_: c_.get("accounting_since") or c_["authorized_at"])
+    since = (earliest.get("accounting_since") or earliest["authorized_at"]) if earliest else R.timestamp()
+    if earliest:
+        hist_seconds = dict(earliest["historical_gpu_seconds"])
     else:
         hist_seconds = {"F0": X.gpu_seconds_used("F0"), "F1": X.gpu_seconds_used("F1"), "F2": 0.0, "F3": 0.0}; hist_seconds["total"] = X.gpu_seconds_used()
     files = {rel: R.sha256_file(X.RUN_DIR / rel) for rel in man if (X.RUN_DIR / rel).exists() and not rel.startswith("logs/") and rel not in ("state.json", "ledger/events.jsonl")}
