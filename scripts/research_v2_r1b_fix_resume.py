@@ -234,7 +234,7 @@ def authorize(revision: int, reason: str) -> dict:
             "code": {"git_head": head, "origin_main": origin, "research_code_sha256": X.research_code_sha256()["sha256"], "research_code_files": X.research_code_sha256()["files"], "clean": True},
             "historical_evidence": {"files": files, "ledger_n_events": len(ev), "ledger_prefix_sha256": R.sha256_text("\n".join(lines)), "state_history_before": hist, "block": {"name": RS["allowed_block"], "sha256": blk_sha, "text": blk_text},
                                     "snapshot_manifest": str(rdir() / "history_snapshot/manifest.json")},
-            "historical_gpu_seconds": {**hist_seconds, "n_gpu_events": len(gpu), "by_stage": {e["stage"]: float(e["gpu_seconds"]) for e in gpu}, "reported_hours_at_stop": RS["historical_gpu_hours_reported"]},
+            "historical_gpu_seconds": {**hist_seconds, "n_gpu_events": len(gpu), "by_stage": {e["stage"]: float(e["gpu_seconds"]) for e in gpu}, "reported_hours_at_stop": round(hist_seconds["total"] / 3600, 4)},
             "remaining_seconds": {"F1": caps["F1"], "F2": caps["F2"], "F3": caps["F3"], "total_cap": caps["total"], "cumulative_remaining_at_authorization": caps["total"] - hist_seconds["total"],
                                   "rule": "stage remaining = min(cap − used since authorization, 6 h − used − reserved later stages); F3's allowance is never borrowed"},
             "allowed_recovery": {"from_state": RS["allowed_from_state"], "block": RS["allowed_block"], "to_state": RS["state_resumed"], "scope": "this run id only; any new STOP / BLOCKED after the resume takes effect immediately"},

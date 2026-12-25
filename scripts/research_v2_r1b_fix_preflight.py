@@ -89,11 +89,8 @@ def b_loaders():
     for ctx_name in ("fork", "spawn"):
         t = time.time(); kw = {"multiprocessing_context": ctx_name, "worker_init_fn": D.worker_init_fn} if ctx_name else {}
         dl = torch.utils.data.DataLoader(Spy(ds), batch_size=1, shuffle=False, num_workers=2, collate_fn=first, **kw)
-        if ctx_name == "spawn":
-            try:
-                list(torch.utils.data.DataLoader(Spy(ds), batch_size=1, shuffle=False, num_workers=2, collate_fn=lambda its: its[0], **kw)); out["lambda_collate_spawn"] = "unexpectedly worked"
-            except Exception as e:  # noqa: BLE001
-                out["lambda_collate_spawn"] = f"refused as expected: {type(e).__name__}"
+        # (a lambda collate under spawn is not picklable — the F1 attempts 1 / 2 crash, logs f1_audit_attempt{1,2}_spawn_lambda_crash.log; not re-run here because the
+        #  failed worker iterators re-raise at garbage collection)
         items = list(dl); assert len(items) == 2
         keys = sorted(items[0].keys()); ok = (not any(it["_worker_cuda_initialised"] or it["_worker_cuda_available"] for it in items) and all(it["sample_id"] == s for it, s in zip(items, EVAL_SMOKE[:2]))
                                               and all(k in items[0] for k in ("background_normalized", "target_normalized", "observations", "hour", "month", "source_status")))
@@ -172,14 +169,14 @@ def d_stats_cpu():
                     if not OB.SUPPORTED[(src, var_)]:
                         continue
                     h, ok = hp[var_]; h = h[0].numpy(); ok = ok[0].numpy(); m = toks["slot_mask"][sel] & ok[sel][:, None]; acc_t[f"metar/{var_}"].add((vals - h[sel][:, None])[m])
-                    h3 = hp32[var_][0].numpy()[sel]; acc_t32[f"metar/{var_}"].add((vals - h3)[m])
+                    h3 = hp32[var_][0][0].numpy()[sel]; acc_t32[f"metar/{var_}"].add((vals - h3)[m])
             else:
                 for var_ in (OB.ACARS_VARS if src == "aircraft" else OB.DRIFTER_VARS):
                     m = toks["masks"][var_]
                     if not m.any():
                         continue
                     h, ok = hp[var_]; h = h[0].numpy(); ok = ok[0].numpy(); vals = toks["values"][var_]; acc_y[f"{src}/{var_}"].add(vals[m]); mm = m & ok; acc_t[f"{src}/{var_}"].add((vals - h)[mm])
-                    acc_t32[f"{src}/{var_}"].add((vals - hp32[var_][0].numpy())[mm])
+                    acc_t32[f"{src}/{var_}"].add((vals - hp32[var_][0][0].numpy())[mm])
         t_ind += time.time() - ta
     rows = {}
     for k in sorted(acc_np):
