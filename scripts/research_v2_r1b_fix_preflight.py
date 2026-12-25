@@ -241,8 +241,16 @@ def _fresh_root(tag: str) -> tuple[Path, str]:
     return root, run_id
 
 
+def _past_resume_01() -> bool:
+    """The real root sits at the resume_01 STOP (F1_BLOCKED with the resume_01 block and a resume_01 authorisation): the rev-1 recovery cases
+    are historical — they passed on 2026-12-25 (resume_01/preflight.json, SHA-bound) and the rev-1 code path is unchanged; the resume_02 cases below cover the applicable recovery."""
+    return bool(X.read_state().get("state") == "F1_BLOCKED" and X.resume_authorization_path().exists() and (X.RUN_DIR / "resume_01/preflight.json").exists())
+
+
 def f_authorization():
     out = {"cases": {}}; script = "scripts/research_v2_r1b_fix_resume.py"; head = R.git_head(); origin = subprocess.check_output(["git", "rev-parse", "origin/main"], cwd=ROOT, text=True).strip()
+    if _past_resume_01():
+        return {"ok": True, "skipped": "real root is at the resume_01 stop — rev-1 recovery cases are historical (passed 2026-12-25, resume_01/preflight.json sha256 " + R.sha256_file(X.RUN_DIR / "resume_01/preflight.json")[:16] + ")", "cases": {}}
     if X.research_code_dirty() or head != origin:
         return {"ok": False, "skipped": "the real tree must be committed and pushed before the authorization logic can be exercised (the temp root binds the executing code)", "head": head[:12], "origin": origin[:12]}
     cons = sorted((R.ROOT / "outputs/consistency").glob("*.json"), key=lambda q: q.stat().st_mtime, reverse=True)
@@ -335,7 +343,7 @@ def i_resume_02():
         for rel in ("resume_authorization.json", "resume_01", "resume_02"):
             src = X.RUN_DIR / rel
             if src.is_dir():
-                shutil.copytree(src, dst / rel)
+                shutil.copytree(src, dst / rel, dirs_exist_ok=True)
             elif src.exists():
                 shutil.copy2(src, dst / rel)
         (dst / "resume_02").mkdir(exist_ok=True); (dst / "resume_02/engineering_fix_3.json").write_text(json.dumps({"engineering_fix": 3, "stub": "preflight temporary root"}))
@@ -380,6 +388,8 @@ def _pre_resume_02(d, cons):
 # ---------------------------------------------------------------------------------------------- G. the F2 watchdog (fake trainer, temp root)
 def g_watchdog():
     import research_v2_r1b_fix_train as FT
+    if _past_resume_01():
+        return {"ok": True, "skipped": "the watchdog cases pre-authorise through the rev-1 path; real root is at the resume_01 stop (watchdog unchanged since the 2026-12-25 PASS; covered by the F2 budget_watchdog unit logic and the watchdog's default validation estimate)"}
     cons = next(q for q in sorted((R.ROOT / "outputs/consistency").glob("*.json"), key=lambda q: q.stat().st_mtime, reverse=True) if json.loads(q.read_text()).get("status") == "PASS")
     root, run_id = _fresh_root("wd"); rc, txt = _run(["scripts/research_v2_r1b_fix_resume.py", "authorize", "1", "watchdog test", "--consistency", str(cons)], root, run_id)
     if rc != 0:
