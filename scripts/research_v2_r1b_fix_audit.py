@@ -106,7 +106,7 @@ def stats_replay(ctx, workers) -> dict:
             if not toks.get("n"):
                 continue
             with torch.no_grad():
-                u = sysr.u; fake = M.PreparedSource(src, toks, "cpu", u.static_raw.cpu(), u.q_unit)
+                u = sysr.u; fake = M.PreparedSource(src, toks, "cpu", u.static_raw.cpu(), u.q_unit.cpu())
                 hp = u._hxc_phys(xc64_t, fake)
             if src == "metar":
                 lat = toks["lat"].astype(np.float64); lon = toks["lon"].astype(np.float64); var = toks["variable"]
