@@ -180,8 +180,21 @@ def snapshot_history() -> dict:
     R.atomic_json(dst / "manifest.json", {"at": R.timestamp(), "files": man, "n": len(man)}); return man
 
 
-def authorize(revision: int, reason: str) -> dict:
-    X.require_run_id(); X.ensure_run_root(); head = R.git_head(); origin = git("rev-parse", "origin/main")
+def consistency_record(path: str | None) -> dict:
+    """The PASS record of scripts/consistency_check.py that the resumed run is launched under (AGENTS.md 'Scientific Consistency Check'): an
+    explicit path, or the newest record in outputs/consistency whose git_head is HEAD; its sha256 is re-computed and bound."""
+    cands = [R.ROOT / path] if path else sorted((R.ROOT / "outputs/consistency").glob("*.json"), key=lambda q: q.stat().st_mtime, reverse=True)
+    for p in cands:
+        if not p.exists():
+            continue
+        rec = json.loads(p.read_text())
+        if rec.get("status") == "PASS" and (path or rec.get("git_head") == R.git_head()):
+            return {"record": str(p.relative_to(R.ROOT)), "sha256": R.sha256_file(p), "git_head": rec["git_head"], "diff_ref": rec.get("diff_ref"), "status": "PASS", "areas": rec.get("areas"), "tests": {k: rec.get("tests", {}).get(k) for k in ("passed", "failed", "skipped", "errors")}}
+    raise SystemExit(f"no PASS consistency record at HEAD ({R.git_head()}) — run scripts/consistency_check.py --diff <base> first (AGENTS.md: FAIL / no record blocks the launch)")
+
+
+def authorize(revision: int, reason: str, consistency: str | None = None) -> dict:
+    X.require_run_id(); X.ensure_run_root(); head = R.git_head(); origin = git("rev-parse", "origin/main"); cons = consistency_record(consistency)
     pc = X.resume_plan_checks(); oc = X.plan_checks()
     if not (pc["ok"] and oc["ok"]):
         raise SystemExit(f"plan checks failed: resume {pc} original {oc}")
@@ -241,7 +254,7 @@ def authorize(revision: int, reason: str) -> dict:
             "frozen": {"a0_s42_best_sha256": X.A0_BEST[SEED]["sha256"], "u_init_sha256": bi["init_sha256_new"], "obs_stats_s42_sha256": F["obs_stats_s42_sha256"], "stations_csv_sha256": F["stations_csv_sha256"], "old_meta_s42_best_sha256": F["old_meta_s42_best_sha256"],
                        "innovation_contract": F["innovation_contract"], "parameters": 385204, "steps": 43840, "epochs": 10, "selection": "min EMA composite per full 2021 validation", "verdict_thresholds": {"main_gain_min_pct": F["main_gain_min_pct"], "boot": F["boot"]}},
             "not_authorised": ["A0 retraining", "architecture / loss / data / KNN change", "reading 2008–2017 / 2022 / 2023 numerics", "2024+", "seed 43", "R2", "AIFS forecast / cycling", "META retraining", "warm start from the old buggy REAL", "relaxing any scientific gate or the F3 allowance"],
-            "m0_verification_sha256": R.sha256_file(ver_p), "preflight_sha256": R.sha256_file(pre_p) if pre_p.exists() else None, "engineering_fixes_so_far": revision - 1}
+            "m0_verification_sha256": R.sha256_file(ver_p), "preflight_sha256": R.sha256_file(pre_p) if pre_p.exists() else None, "engineering_fixes_so_far": revision - 1, "consistency": cons}
     R.atomic_json(prev_p, auth)
     if revision == 1:
         os.replace(X.RUN_DIR / RS["allowed_block"], rdir() / "BLOCKED_RESOURCE.archived")                                               # archive (atomic rename), never delete
@@ -253,7 +266,7 @@ def authorize(revision: int, reason: str) -> dict:
     chk = X.resume_authorization()
     R.atomic_json(rdir() / "resume_preflight.json", {"at": R.timestamp(), "authorization_sha256": R.sha256_file(prev_p), "authorization_checks": chk["_checks"], "m0_verification_sha256": auth["m0_verification_sha256"], "preflight_sha256": auth["preflight_sha256"],
                                                      "state": X.read_state()["state"], "budget": X.resume_budget(), "engineering_fixes_so_far": revision - 1})
-    print(json.dumps({"authorized": True, "revision": revision, "state": X.read_state()["state"], "checks": chk["_checks"], "budget": {k: round(v, 1) for k, v in X.resume_budget()["remaining"].items()}}, default=str))
+    print(json.dumps({"authorized": True, "revision": revision, "state": X.read_state()["state"], "checks": chk["_checks"], "budget": {k: round(v, 1) for k, v in X.resume_budget()["remaining"].items()}, "consistency": cons}, default=str))
     return auth
 
 
@@ -271,11 +284,12 @@ def status() -> dict:
 
 def main() -> int:
     ap = argparse.ArgumentParser(); ap.add_argument("cmd", choices=("verify", "authorize", "status")); ap.add_argument("revision", nargs="?", type=int, default=1); ap.add_argument("reason", nargs="?", default="")
+    ap.add_argument("--consistency", default=None, help="PASS record of scripts/consistency_check.py (default: newest PASS record at HEAD)")
     a = ap.parse_args()
     if a.cmd == "verify":
         v = verify(); return 0 if v["ok"] else 1
     if a.cmd == "authorize":
-        authorize(a.revision, a.reason or "resume per the supplementary protocol"); return 0
+        authorize(a.revision, a.reason or "resume per the supplementary protocol", a.consistency); return 0
     status(); return 0
 
 

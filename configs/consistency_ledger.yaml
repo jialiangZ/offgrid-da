@@ -374,6 +374,7 @@ areas:
       - src/offgrid_da/research_v2/r1b/base.py
       - src/offgrid_da/research_v2/common.py
       - src/offgrid_da/research_v2/r1b/common.py
+      - scripts/research_v2_r1b_fix_train.py
       - src/offgrid_da/research_v2/writeback.py
       - src/offgrid_da/research_v2/r1a4.py
       - src/offgrid_da/data/forecast_contract.py

@@ -334,6 +334,10 @@ def resume_authorization(require: bool = True) -> dict | None:
     chk["ledger_prefix_unchanged"] = isinstance(n, int) and len(lines) >= n and R.sha256_text("\n".join(lines[:n])) == hist.get("ledger_prefix_sha256")
     chk["historical_block_archived_not_deleted"] = (RUN_DIR / RESUME["dir"] / "BLOCKED_RESOURCE.archived").exists() and not (RUN_DIR / RESUME["allowed_block"]).exists()
     chk["state_after_resume"] = read_state().get("state") not in STATES_BEFORE_RESUME
+    cons = a.get("consistency") or {}; rp = R.ROOT / cons.get("record", "__none__") if cons.get("record") else None
+    chk["consistency_record_pass"] = bool(cons.get("status") == "PASS" and rp is not None and rp.exists() and R.sha256_file(rp) == cons.get("sha256")
+                                          and json.loads(rp.read_text()).get("status") == "PASS"
+                                          and subprocess.run(["git", "merge-base", "--is-ancestor", cons.get("git_head", "__none__"), "HEAD"], cwd=R.ROOT).returncode == 0)
     chk["frozen_references"] = (R.sha256_file(A0_BEST[42]["path"]) == A0_BEST[42]["sha256"] and R.sha256_file(OLD_R1B_RUN_DIR / "b3/META_s42/best.pt") == R1BFIX["old_meta_s42_best_sha256"]
                                       and R.sha256_file(ROOT / "outputs/dataset_v1/cycles/metar/stations.csv") == R1BFIX["stations_csv_sha256"]
                                       and D_load_obs_stats_sha(OLD_R1B_RUN_DIR / "b1/obs_stats_s42.json") == R1BFIX["obs_stats_s42_sha256"]
