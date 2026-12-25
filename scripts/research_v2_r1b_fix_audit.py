@@ -58,6 +58,11 @@ def gpu_setup():
     return R.device_guard(), torch.device("cuda:0")
 
 
+def _first(items):
+    """collate for single-item batches with spawn workers (a lambda is not picklable)."""
+    return items[0]
+
+
 def ledger(stage, t0, **kw):
     X.ledger_add("inference", phase="F1", stage=stage, gpu_seconds=round(time.time() - t0, 1), **kw)
 
