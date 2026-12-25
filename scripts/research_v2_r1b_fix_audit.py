@@ -612,7 +612,8 @@ def bench(ctx, steps: int = 128, smoke: bool = False, replay_doc: dict | None = 
     tr = TR.Trainer("REAL", SEED, out, guard=False, workers=4, trial=True, train_ids=ids, val_ids=EVAL_SMOKE[:1], verify_shards=False, obs_stats_path=OLD / "b1/obs_stats_s42.json", ledger_phase="F1")
     init_sha = tr.system.u_init_sha256; t_init = time.time() - t_init
     seg = tr.run(stop_after_steps=steps); hist = [json.loads(l) for l in (out / "training.jsonl").read_text().splitlines() if l.strip()]
-    rows = [h for h in hist if h["step"] > 1]; step_med = float(np.median([h["step_s"] for h in rows])); step_p90 = float(np.quantile([h["step_s"] for h in rows], 0.9)); step_max = float(np.max([h["step_s"] for h in rows]))
+    rows = [h for h in hist if h["step"] > 1] or hist                                                                     # training.jsonl logs every 20th step + step 1: a short smoke has only step 1
+    step_med = float(np.median([h["step_s"] for h in rows])); step_p90 = float(np.quantile([h["step_s"] for h in rows], 0.9)); step_max = float(np.max([h["step_s"] for h in rows]))
     wait = float(np.mean([h["data_wait_s"] for h in rows])); wait_p90 = float(np.quantile([h["data_wait_s"] for h in rows], 0.9)); wait_max = float(np.max([h["data_wait_s"] for h in rows]))
     cold = max(0.0, seg["data_seconds"] / max(seg["step"], 1) - step_med)                                                     # data wait per step over the whole segment (first epoch = cold cache)
     per_cycle_train = (time.time() - t0 - t_init) / max(seg["step"], 1)                                                       # everything inside run(): steps + checkpoint saves
