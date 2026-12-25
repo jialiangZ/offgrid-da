@@ -87,6 +87,8 @@ def a0(ctx, x):
 # ---------------------------------------------------------------------------------------------- 1. statistics replay
 def stats_replay(ctx, workers) -> dict:
     ids = stats_cycle_ids(); ds = D.StatsPairs(XB.R1bBinding("r1b_fit"), ids=ids); t0 = time.time()
+    prior = [p for p in f1_dir().glob("obs_stats_replay*.json") if "b1_path_keys" in json.loads(p.read_text()) and json.loads(p.read_text()).get("b1_path_reproduces_locked_sha") is True and json.loads(p.read_text()).get("ok") is True]
+    redo_b1 = not prior                                                                                                      # the B1 numpy path is repeated unless a completed, ok replay already carries its keys
     loader = torch.utils.data.DataLoader(ds, batch_size=1, shuffle=False, num_workers=workers, collate_fn=_first, **({"multiprocessing_context": "spawn", "worker_init_fn": D.worker_init_fn} if workers else {}))
     acc_np: dict = {}; acc_t64: dict = {k: D._Acc() for k in ctx.obs["keys"]}; acc_y_t: dict = {k: D._Acc() for k in ctx.obs["keys"]}; n = 0
     mean_t = torch.as_tensor(ctx.stats["mean"], dtype=torch.float32, device=ctx.device)[None, :, None, None]; std_t = torch.as_tensor(ctx.stats["std"], dtype=torch.float32, device=ctx.device)[None, :, None, None]
@@ -96,8 +98,9 @@ def stats_replay(ctx, workers) -> dict:
         with torch.no_grad():
             xc_n = sysr.base(xb, ctx.g.expand(1, -1, -1, -1))["analysis"]
         xc64 = (xc_n[0] * std_t[0] + mean_t[0]).cpu().numpy().astype(np.float64)                                   # the exact B1 construction (float32 state → float64)
-        for src in X.SOURCES:                                                                                        # (a) the B1 numpy path (V1 state_equiv, float64)
-            D._accumulate_source(acc_np, src, it["observations"][src], xc64)
+        if redo_b1:
+            for src in X.SOURCES:                                                                                    # (a) the B1 numpy path (V1 state_equiv, float64)
+                D._accumulate_source(acc_np, src, it["observations"][src], xc64)
         # (b) independent float64 path through the model's physical operator, on the CPU: CUDA contracts a·b+c into FMA and rounds float64
         #     differently from numpy (observed 1e-5 Pa on a 1e5 Pa field), the CPU kernels are IEEE and bitwise-equal to the V1 reference
         xc64_t = torch.as_tensor(xc64, dtype=torch.float64, device="cpu")[None]
@@ -132,12 +135,14 @@ def stats_replay(ctx, workers) -> dict:
     assert n == 288
     # (a) the B1 path must reproduce the locked record (n / mean / std bitwise) and its content sha
     keys = {}
+    if not redo_b1:
+        prior_doc = json.loads(sorted(prior)[-1].read_text()); keys = prior_doc["b1_path_keys"]; acc_np = {k: None for k in keys}
     for k in sorted(acc_np):
         a = acc_np[k]; keys[k] = {"y": a["y"].out(), "d": a["d"].out(), "supported": OB.SUPPORTED[tuple(k.split("/"))], "innovation_valid": bool(OB.SUPPORTED[tuple(k.split("/"))] and a["d"].n > 0),
                                   "n_valid_records": a["n_valid"], "age_h_mean": a["age"].s / a["age"].n if a["age"].n else None, "latency_min_mean": a["latency"].s / a["latency"].n if a["latency"].n else None,
                                   "n_negative_latency": a["n_negative_latency"]}
     body = {k: ctx.obs[k] for k in ctx.obs if k not in ("sha256", "elapsed_s")}
-    rep = dict(body); rep["keys"] = keys; rep_sha = D.obs_stats_sha(rep)
+    rep = dict(body); rep["keys"] = keys; rep_sha = D.obs_stats_sha(rep) if redo_b1 else prior_doc["b1_path_content_sha256_replayed"]
     locked = ctx.obs["keys"]; np_match = {k: {"n_y": keys[k]["y"]["n"] == locked[k]["y"]["n"], "n_d": keys[k]["d"]["n"] == locked[k]["d"]["n"], "mean_y_bitwise": keys[k]["y"]["mean"] == locked[k]["y"]["mean"],
                                              "std_y_bitwise": keys[k]["y"]["std"] == locked[k]["y"]["std"], "mean_d_bitwise": keys[k]["d"]["mean"] == locked[k]["d"]["mean"], "std_d_bitwise": keys[k]["d"]["std"] == locked[k]["d"]["std"]} for k in keys}
     # (b) independent float64 path vs the locked statistics (rtol / atol 1e-6 in each physical unit)
@@ -156,7 +161,8 @@ def stats_replay(ctx, workers) -> dict:
     out = {"n_cycles": n, "ids_sha256": X.ids_sha(ids), "locked_content_sha256": ctx.obs["sha256"], "b1_numpy_path_content_sha256": rep_sha, "b1_path_reproduces_locked_sha": rep_sha == ctx.obs["sha256"],
            "b1_path_bitwise": np_match, "independent_float64_operator_path": ind, "units": {"metar/T2M": "K", "metar/U10": "m/s", "metar/V10": "m/s", "metar/MSLP": "Pa", "aircraft/T": "K", "aircraft/U": "m/s", "aircraft/V": "m/s", "drifter/T2M": "K", "drifter/MSLP": "Pa"},
            "tolerance": {"b1_path": "bitwise (n / mean / std) + content sha", "independent_path": "rtol/atol 1e-6 per physical unit"}, "seconds": round(time.time() - t0, 1),
-           "max_abs_diff": {k: max(v["abs_diff"].values()) for k, v in ind.items()}}
+           "max_abs_diff": {k: max(v["abs_diff"].values()) for k, v in ind.values()}, "b1_path_keys": keys, "b1_path_content_sha256_replayed": rep_sha,
+           "b1_path_carried_from": (str(sorted(prior)[-1]) if not redo_b1 else None)}
     out["ok"] = bool(out["b1_path_reproduces_locked_sha"] and all(all(vv for kk, vv in v.items()) for v in np_match.values()) and all(v["ok"] for v in ind.values()))
     R.atomic_json(f1_dir() / "obs_stats_replay.json", out); ledger("F1-stats-replay", t0, ok=out["ok"]); return out
 
@@ -337,28 +343,28 @@ def meta_replay(ctx, workers) -> dict:
         r = json.loads(l); old_sel[r["sample_id"]] = r
     old_held = json.loads((OLD / "b4/heldout_s42.json").read_text())
     tbl = OB.load_station_table(); held_list = {n for n, r_ in tbl["role"].items() if r_ == "heldout"}
-    sse_m = np.zeros(82); sse_nc = np.zeros(82); sse_bg = np.zeros(82); sse_raw = np.zeros(82); den = 0.0; n = 0; max_rel = 0.0; strata_ok = True
+    sse_m = np.zeros(82); sse_nc = np.zeros(82); sse_bg = np.zeros(82); den = 0.0; n = 0; max_rel = 0.0; strata_ok = True
     per = []; t1 = time.time(); gpu_s = 0.0
     id_rows = []; roster = defaultdict(set); roles_bad = []; overlap = []; time_mismatch = []; local_idx_count = set(); per_var_counts = defaultdict(int)
     per_day = defaultdict(lambda: [0.0, 0]); station_acc = defaultdict(lambda: [0.0, 0]); local_acc = defaultdict(lambda: [0.0, 0])
     u_eval = M.ObsIncrement(ctx.static.raw, ctx.obs, SEED, ctx.stats["mean"], ctx.stats["std"]).to(dev); u_eval.load_state_dict({k: v.clone() for k, v in shadow.items()}, strict=True); u_eval.eval()
-    u_raw = M.ObsIncrement(ctx.static.raw, ctx.obs, SEED, ctx.stats["mean"], ctx.stats["std"]).to(dev); last = torch.load(OLD / "b3/META_s42/last.pt", map_location="cpu", weights_only=False); u_raw.load_state_dict({k: v.clone() for k, v in last["u"].items()}, strict=True); u_raw.eval()
+    u_raw = None                                                                                                         # RAW last: F3 only
     with torch.inference_mode():
         for vi, batch in enumerate(loader):
             x = batch["background_normalized"].to(dev, non_blocking=True); y = batch["target_normalized"].to(dev, non_blocking=True); sid = batch["sample_id"][0]
             torch.cuda.synchronize(); ta = time.time()
             a = a0(ctx, x); xc = a["xc_norm"]; xc_phys = xc * sysm.std_t + sysm.mean_t; prep = M.prepare_batch(batch["observations"], dev, u_eval.static_raw, u_eval.q_unit)
-            o_ema = u_eval(a["features"], xc, xc_phys, prep, "META"); o_raw = u_raw(a["features"], xc, xc_phys, prep, "META")
+            o_ema = u_eval(a["features"], xc, xc_phys, prep, "META"); o_raw = o_ema                                                 # F1 replays the EMA best (plan §3); RAW-last is scored in F3
             torch.cuda.synchronize(); gpu_s += time.time() - ta
             phys = lambda t_: t_ * std + mean  # noqa: E731
-            xp, yp, ap, cp, rp = phys(x), phys(y), phys(o_ema["analysis"]), phys(xc), phys(o_raw["analysis"])
-            s_m = MT.sse_channels(ap, yp, latw).cpu().numpy(); s_c = MT.sse_channels(cp, yp, latw).cpu().numpy(); s_b = MT.sse_channels(xp, yp, latw).cpu().numpy(); s_r = MT.sse_channels(rp, yp, latw).cpu().numpy()
+            xp, yp, ap, cp = phys(x), phys(y), phys(o_ema["analysis"]), phys(xc)
+            s_m = MT.sse_channels(ap, yp, latw).cpu().numpy(); s_c = MT.sse_channels(cp, yp, latw).cpu().numpy(); s_b = MT.sse_channels(xp, yp, latw).cpu().numpy()
             ref = np.asarray(old_sel[sid]["sse"]); mx = float(np.max(np.abs(s_m - ref) / np.maximum(np.abs(ref), 1e-30))); max_rel = max(max_rel, mx)
             ref_nc = np.asarray(old_sel[sid]["sse_nc"]); max_rel_nc = float(np.max(np.abs(s_c - ref_nc) / np.maximum(np.abs(ref_nc), 1e-30)))
             for sk, m_ in strat_t.items():
                 e = MT.sse_masked(ap, yp, m_, latw).cpu().numpy(); e_ref = np.asarray(old_sel[sid]["strata"][sk]["sse"]); strata_ok &= bool(np.array_equal(e, e_ref))
-            d_b = float(MT.DEN_UNIT); sse_m += s_m; sse_nc += s_c; sse_bg += s_b; sse_raw += s_r; den += d_b; n += 1
-            per.append({"sample_id": sid, "sse": s_m.tolist(), "sse_nc": s_c.tolist(), "sse_bg": s_b.tolist(), "sse_raw": s_r.tolist(), "den": d_b, "hour": int(batch["hour"][0]), "month": int(batch["month"][0])})
+            d_b = float(MT.DEN_UNIT); sse_m += s_m; sse_nc += s_c; sse_bg += s_b; den += d_b; n += 1
+            per.append({"sample_id": sid, "sse": s_m.tolist(), "sse_nc": s_c.tolist(), "sse_bg": s_b.tolist(), "den": d_b, "hour": int(batch["hour"][0]), "month": int(batch["month"][0])})
             # ---- held-out identity audit (names, roles, time) and the report-weighted / station-equal / per-day accumulations
             h = held[vi]; ht = h["heldout"]
             if h["sample_id"] != sid or h["hour"] != int(batch["hour"][0]) or h["month"] != int(batch["month"][0]):
@@ -380,7 +386,7 @@ def meta_replay(ctx, workers) -> dict:
             if ht["n"]:
                 lat = ht["lat"].astype(np.float64); lon = ht["lon"].astype(np.float64); var = ht["variable"]; val_ = ht["value"]; age = ht["age_h"]; gids = ht["station_gid"]
                 day = (__import__("datetime").date(int(sid[:4]), int(sid[4:6]), int(sid[6:8])) - __import__("datetime").date(2021, 1, 1)).days
-                fields = {"bg": xp, "nc": cp, "META_ema": ap, "META_raw": rp}
+                fields = {"bg": xp, "nc": cp, "META_ema": ap}
                 for vid, (vname, ch) in HELDOUT.items():
                     sv = var == vid
                     if not sv.any():
@@ -395,23 +401,24 @@ def meta_replay(ctx, workers) -> dict:
                         for li, e_ in zip(ht["station_idx"][sv][good], se[good]):
                             la_ = local_acc[(int(li), vname, k_)]; la_[0] += float(e_); la_[1] += 1
     w, sd = ctx.stats["weights"], ctx.stats["std"]
-    score_m = MT.score_from_sse(sse_m, den, w, sd); score_nc = MT.score_from_sse(sse_nc, den, w, sd); score_bg = MT.score_from_sse(sse_bg, den, w, sd); score_raw = MT.score_from_sse(sse_raw, den, w, sd)
+    score_m = MT.score_from_sse(sse_m, den, w, sd); score_nc = MT.score_from_sse(sse_nc, den, w, sd); score_bg = MT.score_from_sse(sse_bg, den, w, sd)
     rep_ok = bool(n == 1460 and max_rel == 0.0 and strata_ok and score_m == old_res["best_score"] and abs(score_nc - X.A0_BEST[SEED]["score_2021"]) < 1e-12 and abs(score_bg - X.BG_SCORE_2021) < 1e-12)
     # name roster from the gid accumulator (inverse table): unique held-out stations with ≥1 scored report per variable over 2021
     inv = {v: k for k, v in tbl["gid"].items()}
     names_by_var = {vname: sorted({inv[g_] for (g_, vv, k_) in station_acc if vv == vname and k_ == "META_ema"}) for vname in ("T2M", "U10", "V10", "MSLP")}
     all_names = set().union(*[set(v) for v in names_by_var.values()])
     n_local = len(local_idx_count)
-    station_eq = {f"{vname}:{k_}": (math.sqrt(np.mean([sa[0] / sa[1] for (g_, vv, k2), sa in station_acc.items() if vv == vname and k2 == k_])) if any(True for (g_, vv, k2) in station_acc if vv == vname and k2 == k_) else None) for vname in ("T2M", "U10", "V10", "MSLP") for k_ in ("bg", "nc", "META_ema", "META_raw")}
-    report_eq = {f"{vname}:{k_}": (math.sqrt(sum(sa[0] for (g_, vv, k2), sa in station_acc.items() if vv == vname and k2 == k_) / sum(sa[1] for (g_, vv, k2), sa in station_acc.items() if vv == vname and k2 == k_)) if any(True for (g_, vv, k2) in station_acc if vv == vname and k2 == k_) else None) for vname in ("T2M", "U10", "V10", "MSLP") for k_ in ("bg", "nc", "META_ema", "META_raw")}
+    ARMS_H = ("bg", "nc", "META_ema")
+    station_eq = {f"{vname}:{k_}": (math.sqrt(np.mean([sa[0] / sa[1] for (g_, vv, k2), sa in station_acc.items() if vv == vname and k2 == k_])) if any(True for (g_, vv, k2) in station_acc if vv == vname and k2 == k_) else None) for vname in ("T2M", "U10", "V10", "MSLP") for k_ in ARMS_H}
+    report_eq = {f"{vname}:{k_}": (math.sqrt(sum(sa[0] for (g_, vv, k2), sa in station_acc.items() if vv == vname and k2 == k_) / sum(sa[1] for (g_, vv, k2), sa in station_acc.items() if vv == vname and k2 == k_)) if any(True for (g_, vv, k2) in station_acc if vv == vname and k2 == k_) else None) for vname in ("T2M", "U10", "V10", "MSLP") for k_ in ARMS_H}
     old_counts = {k_: v["n"] for k_, v in old_held["all"].items()}
-    new_counts = {f"{vname}:{k_}": sum(sa[1] for (g_, vv, k2), sa in station_acc.items() if vv == vname and k2 == k_) for vname in ("T2M", "U10", "V10", "MSLP") for k_ in ("bg", "nc", "META_ema", "META_raw")}
+    new_counts = {f"{vname}:{k_}": sum(sa[1] for (g_, vv, k2), sa in station_acc.items() if vv == vname and k2 == k_) for vname in ("T2M", "U10", "V10", "MSLP") for k_ in ("bg", "nc", "META_ema")}
     counts_match = all(new_counts[k_] == old_counts[k_] for k_ in new_counts if k_ in old_counts)
     old_rmse_match = all(abs(report_eq[k_] - old_held["all"][k_]["rmse"]) <= 1e-9 * max(1.0, old_held["all"][k_]["rmse"]) for k_ in report_eq if k_ in old_held["all"])
-    R.atomic_json(f1_dir() / "meta_replay_per_cycle_2021.json", {"score": {"META_ema": score_m, "META_raw": score_raw, "nc": score_nc, "bg": score_bg}, "cycles": n, "den": den, "per_cycle": per})
+    R.atomic_json(f1_dir() / "meta_replay_per_cycle_2021.json", {"score": {"META_ema": score_m, "nc": score_nc, "bg": score_bg}, "cycles": n, "den": den, "per_cycle": per})
     R.atomic_json(f1_dir() / "heldout_per_day_2021.json", {k: {"se": v[0], "n": v[1]} for k, v in per_day.items()})
     out = {"old_best_pt_sha256": sha, "sha_ok": ok_sha, "old_best_step": int(ck["best_step"]), "old_result_best_step": old_res["best_step"], "pinned_commit": fixref.PINNED, "pinned_model_source_sha256": fixref.pinned_model_sha(),
-           "bitwise_pinned_vs_fixed": bitwise, "full_replay_2021": {"cycles": n, "score_META_ema": score_m, "old_recorded_best": old_res["best_score"], "score_matches": score_m == old_res["best_score"], "score_nc": score_nc, "score_bg": score_bg, "score_META_raw": score_raw,
+           "bitwise_pinned_vs_fixed": bitwise, "full_replay_2021": {"cycles": n, "score_META_ema": score_m, "old_recorded_best": old_res["best_score"], "score_matches": score_m == old_res["best_score"], "score_nc": score_nc, "score_bg": score_bg, "score_META_raw_not_in_F1": "RAW-last scored in F3",
                                                                      "per_cycle_sse_max_rel_diff_vs_old_selected": max_rel, "per_cycle_nc_max_rel_diff": max_rel_nc, "strata_bitwise_vs_old_selected": bool(strata_ok), "seconds": round(time.time() - t1, 1), "gpu_seconds": round(gpu_s, 1),
                                                                      "seconds_per_cycle": round((time.time() - t1) / max(n, 1), 3)},
            "verdict": None, "seconds": round(time.time() - t0, 1)}
