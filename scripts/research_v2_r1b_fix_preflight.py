@@ -271,7 +271,8 @@ def f_authorization():
     case("rev1_when_block_text_differs", "n7", lambda d: (d / "BLOCKED_RESOURCE").write_text("2026-12-25 something else"), ["authorize", "1", "x"], False, "not the historical F1 resource block")
     # fail-closed verification on the positive copy
     rc0, _ = _run([script, "status"], dst.parent, X.RUN_ID)
-    led = dst / "ledger/events.jsonl"; orig = led.read_text(); lines = orig.splitlines(); lines[5] = lines[5].replace('"event": "note"', '"event": "tampered"', 1); led.write_text("\n".join(lines) + "\n")
+    led = dst / "ledger/events.jsonl"; orig = led.read_text(); lines = orig.splitlines(); lines[5] = lines[5].replace(", ", ",  ", 1)             # any byte change inside a historical event must be detected
+    assert lines[5] != orig.splitlines()[5]; led.write_text("\n".join(lines) + "\n")
     rc, txt = _run([script, "status"], dst.parent, X.RUN_ID); out["cases"]["ledger_prefix_tamper_detected"] = {"ok": bool(rc == 0 and '"ledger_prefix_unchanged": false' in txt)}
     led.write_text(orig)
     ps = dst / "f1/partial_summary.json"; origp = ps.read_text(); ps.write_text(origp + " "); rc, txt = _run([script, "status"], dst.parent, X.RUN_ID); out["cases"]["evidence_tamper_detected"] = {"ok": bool(rc == 0 and '"historical_evidence_files_unchanged": false' in txt)}; ps.write_text(origp)
