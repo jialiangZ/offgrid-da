@@ -371,6 +371,7 @@ def f3_precheck() -> dict:
     if X.blocked():
         raise SystemExit(f"BLOCKED: {X.blocked()}")
     auth = X.resume_authorization(); st = X.read_state()
+    X.require_formal_authorization(auth, "F3 final scoring")
     if st.get("state") != "F2_REAL_S42_FIX_DONE":
         raise SystemExit(f"F3 requires F2_REAL_S42_FIX_DONE, found {st.get('state')!r}")
     ready = json.loads((X.RUN_DIR / "f1/ready.json").read_text())

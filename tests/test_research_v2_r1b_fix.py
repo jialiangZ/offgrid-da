@@ -430,3 +430,69 @@ time.sleep(30)
     hang = [e for e in led if str(e.get("stage", "")).endswith("-HANG")]
     assert len(hang) == 1 and hang[0]["ok"] is False and "diagnostic" in hang[0]["note"] and "HANG" in hang[0]["error"]
     assert (run / "logs/hang_unit.trace").exists() and "HANG unit: fake hang" in (run / "logs/hang_unit.trace").read_text() and "Thread" in (run / "logs/hang_unit.trace").read_text()
+
+
+def _replay_rec(cycles, resumed, whole_pass, per_cycle=None, verdict="META_REUSE_VERIFIED", smoke=False, limit=None, seconds=None):
+    return {"verdict": verdict, "smoke": smoke, "limit": limit, "full_replay_2021": {"cycles": cycles, "resumed_cycles_from_partial": resumed, "seconds": seconds, "seconds_per_cycle": per_cycle if per_cycle is not None else whole_pass, "seconds_per_cycle_whole_pass": whole_pass}}
+
+
+def test_bench_cost_inputs_must_be_measured_and_representative(monkeypatch, tmp_path):
+    """Engineering fix 4 (resume_02 stop: two ``None`` cost inputs raised after the 128 steps).  Validation cost = the COMPLETE FRESH replay's per-cycle time;
+    the final record resumed from the per-cycle partials (residual wall ÷ 1,460 → under-estimate), a 3-cycle smoke, a failed verdict and non-finite values
+    are refused.  F3 cost: the 3-cycle resume_01 stand-in is start-up dominated (not comparable) → the four-arm entry is probed; the two-point steady state
+    is derived, not guessed.  Unmeasured defaults / anchors / guesses never reach the projection."""
+    import research_v2_r1b_fix_audit as A
+    fresh = _replay_rec(1460, 0, 0.1508, seconds=220.2)
+    assert A.fresh_replay_timing(fresh, 1460) == (True, 0.1508)
+    resumed = _replay_rec(1460, 1460, 0.0702, per_cycle=102.5296)                                     # the resume_02 final record: residual accumulation only
+    assert A.fresh_replay_timing(resumed, 1460)[0] is False                                           # counter-example: the under-estimate
+    assert A.fresh_replay_timing(_replay_rec(3, 0, 2.1477, smoke=True), 1460)[0] is False                # smoke
+    assert A.fresh_replay_timing(_replay_rec(1460, 0, 0.1508, verdict="META_REUSE_FAILED"), 1460)[0] is False
+    assert A.fresh_replay_timing(_replay_rec(1460, 0, float("nan")), 1460)[0] is False
+    assert A.fresh_replay_timing(_replay_rec(1460, 0, 0.1508, limit=3), 1460)[0] is False
+    # the resolved replay cost: evidence record + fresh timing source (files), with the under-estimating record explicitly listed as not used
+    d = tmp_path / "f1"; (d / "run1_replay_double_count").mkdir(parents=True); fresh_rel = A.FRESH_REPLAY_TIMING.split("/", 1)[1]
+    ev = {**fresh, "ok": True, "full_replay_2021": {**fresh["full_replay_2021"], "score_matches": True, "score_META_ema": 0.913}}
+    (d / "meta_reuse.json").write_text(json.dumps({**resumed, "ok": True, "full_replay_2021": {**resumed["full_replay_2021"], "score_matches": True, "score_META_ema": 0.913}}))
+    (d / fresh_rel).write_text(json.dumps({**fresh, "git_head": "g"})); monkeypatch.setattr(A, "f1_dir", lambda: d); monkeypatch.setattr(X, "RUN_DIR", tmp_path)
+    monkeypatch.setattr(X, "ledger_events", lambda: [{"stage": "F1-replay", "git_head": "g", "ok": False, "gpu_seconds": 236.0}, {"stage": "F1-replay", "git_head": "g", "ok": False, "gpu_seconds": 3.1}])
+    rc = A.replay_cost_input()
+    assert rc["ok"] and rc["seconds_per_cycle"] == 0.1508 and rc["timing_source"]["ledger_whole_process_wall_s_of_that_run"] == 236.0 and rc["not_used"]["f1/meta_reuse.json (final record, resumed 1460 from partials)"] == 0.0702
+    (d / fresh_rel).write_text(json.dumps(resumed))
+    with pytest.raises(PermissionError):
+        A.replay_cost_input()                                                                          # no fresh timing → refused before the GPU is occupied
+    # F3 stand-in comparability and the measured-cost rule
+    assert A.f3_standin_usable({"stand_in": True, "cycles": 3, "seconds_per_cycle": 3.4667})[0] is False  # the resume_01 record: 3 cycles, start-up dominated
+    assert A.f3_standin_usable({"stand_in": True, "cycles": 60, "seconds_per_cycle": 0.31}) == (True, 0.31)
+    assert A.f3_standin_usable({"stand_in": False, "cycles": 60, "seconds_per_cycle": 0.31})[0] is False
+    assert A.measured_cost((37.0 - 17.0) / (48 - 24), "F3") == pytest.approx(20.0 / 24.0)                    # two-point steady state from T(24) = 17 s, T(48) = 37 s
+    for bad in (None, 0.0, -1.0, float("inf"), float("nan"), True, "0.5"):
+        with pytest.raises(PermissionError):
+            A.measured_cost(bad, "x")
+
+
+def test_resume_03_authorisation_two_states_and_inherited_counter(tmp_path):
+    """resume_03 (GPU_FINAL_EXECUTION_PLAN §2.1): the rev5 authorisation inherits rev4's caps verbatim — the F1 counter is never reset (used ≥ resume_02's
+    exact used at its stop; cap = resume_01 used + 900); the resume_02 block is archived, fix #4 is sha-bound; ``diagnostic`` carries NO consistency
+    claim and never authorises close / F2 / F3; ``formal`` needs the PASS record.  Counter-examples: a raised / reset cap, an under-reported resume_02
+    use, an unknown mode, a PASS claim inside the diagnostic state."""
+    from offgrid_da.research_v2.r1b import common as C
+    run = tmp_path / "run"; d3 = run / C.RESUME3["dir"]; d3.mkdir(parents=True); (d3 / "BLOCKED_F1.archived").write_text("x"); (d3 / "resume_02_evidence.json").write_text("{}")
+    (d3 / C.RESUME3["engineering_fix_record"]).write_text("fix 4"); fix_sha = C.R.sha256_file(d3 / C.RESUME3["engineering_fix_record"])
+    caps = {"F1": 378.3 + 900.0, "F2": 16200.0, "F3": 1800.0, "total": 21600.0}
+    a = {"resume_id": "resume_03", "mode": "diagnostic", "consistency": None, "caps": dict(caps), "resume_02": {"resume_01_used_seconds_at_stop": 378.3},
+         "resume_03": {"resume_02_used_seconds_at_stop": 530.1, "rev4_caps": dict(caps), "engineering_fix_4_sha256": fix_sha}}
+    chk = C.resume3_checks(a, 378.3 + 530.1, {}, run)
+    assert all(v is True for v in chk.values()), chk                                                      # 908.4 s used of the 1,278.3 s cap → 369.9 s left, nothing reset
+    assert C.resume3_checks({**a, "mode": "formal"}, 908.4, {"status": "PASS"}, run)["resume3_diagnostic_makes_no_pass_claim"] is True
+    assert C.resume3_checks(a, 908.4, {"status": "PASS"}, run)["resume3_diagnostic_makes_no_pass_claim"] is False     # a PASS claim inside the diagnostic state
+    assert C.resume3_checks({**a, "mode": "trial"}, 908.4, {}, run)["resume3_authorization_mode_known"] is False
+    raised = {**a, "caps": {**caps, "F1": caps["F1"] + 369.9}}; assert C.resume3_checks(raised, 908.4, {}, run)["resume3_f1_counter_inherited_never_reset"] is False   # counter-example: adding the balance to the cap
+    assert C.resume3_checks(a, 400.0, {}, run)["resume3_f1_counter_inherited_never_reset"] is False                 # counter-example: under-reporting resume_02's use
+    assert C.resume3_checks({**a, "resume_03": {**a["resume_03"], "engineering_fix_4_sha256": "0" * 64}}, 908.4, {}, run)["resume3_engineering_fix_4_record_bound"] is False
+    (run / "BLOCKED_F1").write_text("still active"); assert C.resume3_checks(a, 908.4, {}, run)["resume3_resume_02_block_archived_not_deleted"] is False
+    (run / "BLOCKED_F1").unlink()
+    with pytest.raises(PermissionError):
+        C.require_formal_authorization(a, "F2 REAL s42 retraining")
+    C.require_formal_authorization({**a, "mode": "formal"}, "F2 REAL s42 retraining")
+    C.require_formal_authorization({"resume_id": "resume_02"}, "F2 (rev ≤ 4 carry no mode → formal)")

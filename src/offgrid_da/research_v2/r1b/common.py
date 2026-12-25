@@ -285,6 +285,24 @@ RESUME2 = {
 }
 
 
+# ---------------------------------------------------------------------------------------------- GPU-only closeout (docs/RESEARCH_V2_R1BFix_GPU_FINAL_EXECUTION_PLAN.md — resume_03)
+# The authorised minimal closeout of the F1 gate: the standalone bench's two missing cost inputs (engineering fix #4), the F1 evidence that
+# already passed re-used, then REAL s42 from the original init + F3 in one go.  Only the recovery authorisation changes: the caps are
+# INHERITED from the rev4 authorisation verbatim (F1 = resume_01 used + 900 s counted from the FIRST authorisation — never reset; F2 16,200 /
+# F3 1,800 / total 21,600 s); every scientific / data / reuse / scoring / stopping condition is inherited.  One rev5 authorisation, two states:
+# ``diagnostic`` (the F1 bench only, on the pinned GPU, before the formal consistency gate of the changed tree — no PASS claim, no ready
+# certificate, no F2 / F3) and ``formal`` (the PASS record with the pinned-GPU bench evidence bound in; close / F2 / F3 require it).
+RESUME3 = {
+    "resume_id": "resume_03", "plan_path": "docs/RESEARCH_V2_R1BFix_GPU_FINAL_EXECUTION_PLAN.md", "plan_commit": "be5b53a03bacbdde2870e9bfa5c95a7e560cb6b1",
+    "plan_content_sha256": "bae48de5e41d74d282aa291bb5ef15c5f105ee7da159177ba82b53a35d99333c", "plan_index_commit": "fbf4fb0f3bcea5f0187d79060f12a3e4e524778a",
+    "stop_baseline": "d08d147fda108326844bad3a8856027d8a687d2c", "rules_baseline": "c01b80cf584ece7746a1731e8b222b79db63c306", "user_approval_at": "2026-12-26 02:04 HKT",
+    "dir": "resume_03", "allowed_from_state": "F1_BLOCKED", "allowed_block": "BLOCKED_F1", "block_text_marker": "projection has no F3 per-cycle cost input",
+    "engineering_fix_record": "engineering_fix_4.json", "modes": ("diagnostic", "formal"),
+    "not_authorised": ["any engineering fix beyond #4 (the bench cost inputs + this wiring)", "a new acceptance / preflight / smoke layer", "model / loss / data / scoring / gate / Skill change",
+                       "seed 43", "R2", "AIFS forecast / cycling", "reading 2008–2017 / 2022 / 2023 numerics", "2024+", "resetting or raising any counter / cap", "relaxing any scientific gate"],
+}
+
+
 def gpu_seconds_used(stage: str | None = None, since: str | None = None) -> float:
     """Exact sum of the ledgered GPU seconds (never rounded).  ``stage``: stage prefix; ``since``: only events stamped after this ISO time (= the resumed run)."""
     ev = ledger_events()
@@ -327,6 +345,44 @@ def resume2_plan_checks() -> dict:
 
 def resume_authorization_path() -> Path:
     return RUN_DIR / RESUME["authorization_file"]
+
+
+def resume3_plan_checks() -> dict:
+    """The resume_03 plan file is the one at ``RESUME3.plan_commit`` (content sha); the plan, its index commit, the stop baseline and the rules baseline are ancestors of HEAD."""
+    p = R.ROOT / RESUME3["plan_path"]; sha = R.sha256_file(p) if p.exists() else None
+    anc = lambda c: subprocess.run(["git", "merge-base", "--is-ancestor", c, "HEAD"], cwd=R.ROOT).returncode == 0  # noqa: E731
+    return {"path": RESUME3["plan_path"], "content_sha256": sha, "content_sha256_ok": sha == RESUME3["plan_content_sha256"], "plan_commit": RESUME3["plan_commit"],
+            "plan_commit_is_ancestor": anc(RESUME3["plan_commit"]), "plan_index_commit_is_ancestor": anc(RESUME3["plan_index_commit"]), "stop_baseline": RESUME3["stop_baseline"],
+            "stop_baseline_is_ancestor": anc(RESUME3["stop_baseline"]), "rules_baseline": RESUME3["rules_baseline"], "rules_baseline_is_ancestor": anc(RESUME3["rules_baseline"]),
+            "ok": bool(sha == RESUME3["plan_content_sha256"] and anc(RESUME3["plan_commit"]) and anc(RESUME3["plan_index_commit"]) and anc(RESUME3["stop_baseline"]) and anc(RESUME3["rules_baseline"]))}
+
+
+def resume3_checks(a: dict, used_f1_since: float, cons: dict, run_dir: Path) -> dict:
+    """resume_03 (GPU_FINAL_EXECUTION_PLAN §2.1): the caps are the rev4 caps verbatim (the F1 counter is never reset — used since the FIRST
+    authorisation ≥ resume_02's exact used at its stop, F1 cap = resume_01 used + 900, F2 / F3 / total unchanged), the resume_02 block + evidence are
+    archived (not deleted), engineering fix #4's record is bound by sha, the state is one of the two known modes, and ``diagnostic`` never carries
+    a consistency PASS claim (the formal gate has not run on the changed tree yet)."""
+    r3 = a.get("resume_03", {}); caps = a.get("caps", {}); rev4 = r3.get("rev4_caps", {}); mode = a.get("mode", "formal")
+    try:
+        f1_cap = float(caps.get("F1")); r1_used = float(a.get("resume_02", {}).get("resume_01_used_seconds_at_stop"))
+        inherited = abs(f1_cap - float(rev4.get("F1"))) <= 1e-6 and all(abs(float(caps.get(k)) - float(rev4.get(k))) <= 1e-6 and abs(float(caps.get(k)) - RESUME2[v]) <= 1e-6 for k, v in (("F2", "f2_cap"), ("F3", "f3_cap"), ("total", "total_cap")))
+        counter = r3.get("resume_02_used_seconds_at_stop") is not None and used_f1_since >= float(r3["resume_02_used_seconds_at_stop"]) - 1e-6 and abs(f1_cap - r1_used - RESUME2["f1_remaining_from_authorization"]) <= 1e-6
+    except (TypeError, ValueError, KeyError):
+        inherited = False; counter = False
+    archived = run_dir / RESUME3["dir"]
+    return {"resume3_plan": resume3_plan_checks()["ok"],
+            "resume3_caps_inherited_from_rev4": inherited,
+            "resume3_f1_counter_inherited_never_reset": bool(inherited and counter),
+            "resume3_resume_02_block_archived_not_deleted": (archived / "BLOCKED_F1.archived").exists() and not (run_dir / RESUME3["allowed_block"]).exists() and (archived / "resume_02_evidence.json").exists(),
+            "resume3_engineering_fix_4_record_bound": bool(r3.get("engineering_fix_4_sha256")) and (archived / RESUME3["engineering_fix_record"]).exists() and R.sha256_file(archived / RESUME3["engineering_fix_record"]) == r3.get("engineering_fix_4_sha256"),
+            "resume3_authorization_mode_known": mode in ("formal",) + RESUME3["modes"],
+            "resume3_diagnostic_makes_no_pass_claim": (mode != "diagnostic") or not cons}
+
+
+def require_formal_authorization(auth: dict, what: str) -> None:
+    """resume_03: a ``diagnostic`` authorisation (the F1 bench on the pinned GPU before the formal gate) never authorises close / F2 / F3."""
+    if auth.get("mode", "formal") != "formal":
+        raise PermissionError(f"{what} requires the formal authorisation mode — found {auth.get('mode')!r} (diagnostic = the F1 bench only: no PASS claim, no ready certificate)")
 
 
 def resume_authorization(require: bool = True) -> dict | None:
@@ -373,9 +429,16 @@ def resume_authorization(require: bool = True) -> dict | None:
         chk["resume2_resume_01_archived"] = (RUN_DIR / RESUME2["dir"] / "BLOCKED_RESOURCE.archived").exists() and (RUN_DIR / RESUME2["dir"] / "resume_01_evidence.json").exists()
         chk["resume2_engineering_fix_3_record_bound"] = bool(r2.get("engineering_fix_3_sha256")) and (RUN_DIR / RESUME2["dir"] / RESUME2["engineering_fix_record"]).exists() \
             and R.sha256_file(RUN_DIR / RESUME2["dir"] / RESUME2["engineering_fix_record"]) == r2.get("engineering_fix_3_sha256")
-    chk["consistency_record_pass"] = bool(cons.get("status") == "PASS" and rp is not None and rp.exists() and R.sha256_file(rp) == cons.get("sha256")
-                                          and json.loads(rp.read_text()).get("status") == "PASS"
-                                          and subprocess.run(["git", "merge-base", "--is-ancestor", cons.get("git_head", "__none__"), "HEAD"], cwd=R.ROOT).returncode == 0)
+    if a.get("resume_id") == RESUME3["resume_id"]:
+        # resume_03 (GPU_FINAL_EXECUTION_PLAN §2.1): caps inherited from rev4 verbatim, F1 counter never reset, resume_02 archived, fix #4 bound,
+        # two states of the one rev5 authorisation — diagnostic (F1 bench only, no PASS claim) and formal (the gate's PASS record bound).
+        chk.update(resume3_checks(a, gpu_seconds_used("F1", since=a.get("accounting_since")), cons, RUN_DIR))
+    if a.get("mode", "formal") == "diagnostic":
+        chk["diagnostic_mode_bench_only_no_formal_launch"] = a.get("resume_id") == RESUME3["resume_id"] and not cons          # no PASS claim while diagnostic: formal launches stay refused
+    else:
+        chk["consistency_record_pass"] = bool(cons.get("status") == "PASS" and rp is not None and rp.exists() and R.sha256_file(rp) == cons.get("sha256")
+                                              and json.loads(rp.read_text()).get("status") == "PASS"
+                                              and subprocess.run(["git", "merge-base", "--is-ancestor", cons.get("git_head", "__none__"), "HEAD"], cwd=R.ROOT).returncode == 0)
     chk["frozen_references"] = (R.sha256_file(A0_BEST[42]["path"]) == A0_BEST[42]["sha256"] and R.sha256_file(OLD_R1B_RUN_DIR / "b3/META_s42/best.pt") == R1BFIX["old_meta_s42_best_sha256"]
                                       and R.sha256_file(ROOT / "outputs/dataset_v1/cycles/metar/stations.csv") == R1BFIX["stations_csv_sha256"]
                                       and D_load_obs_stats_sha(OLD_R1B_RUN_DIR / "b1/obs_stats_s42.json") == R1BFIX["obs_stats_s42_sha256"]

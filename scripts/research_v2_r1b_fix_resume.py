@@ -4,6 +4,9 @@
     CUDA_VISIBLE_DEVICES="" .venv/bin/python scripts/research_v2_r1b_fix_resume.py verify                  # M0.1 → resume_01/m0_verification.json
     CUDA_VISIBLE_DEVICES="" .venv/bin/python scripts/research_v2_r1b_fix_resume.py authorize 1 "<reason>"   # M0.2 → resume_authorization.json; BLOCKED_RESOURCE archived; F1_RESUMED
     CUDA_VISIBLE_DEVICES="" .venv/bin/python scripts/research_v2_r1b_fix_resume.py authorize 2 "<engineering fix n>"  # re-binding after an allowed pure-engineering fix
+    CUDA_VISIBLE_DEVICES="" .venv/bin/python scripts/research_v2_r1b_fix_resume.py authorize --resume-02 "<reason>"  # FINAL_RESUME_PLAN (resume_02): archives resume_01, F1 cap = resume_01 used + 900 s
+    CUDA_VISIBLE_DEVICES="" .venv/bin/python scripts/research_v2_r1b_fix_resume.py authorize --resume-03 "<reason>"  # GPU_FINAL_EXECUTION_PLAN (resume_03): rev5 DIAGNOSTIC (F1 bench only), caps inherited
+    CUDA_VISIBLE_DEVICES="" .venv/bin/python scripts/research_v2_r1b_fix_resume.py authorize --resume-03 --complete --consistency <PASS record>  # rev5 FORMAL: the gate's PASS (bench evidence bound) completes the same authorisation
     CUDA_VISIBLE_DEVICES="" .venv/bin/python scripts/research_v2_r1b_fix_resume.py status
 
 ``verify``: the invariant chain re-checked without any numeric read of sealed years (D5.3b / 2023 seal successor / CURRENT / NC_READY via the R0.0
@@ -38,7 +41,7 @@ from research_v2_r0_prereg import version_audit  # noqa: E402
 from research_v2_r1b_fix_prereg import gate_matrix  # noqa: E402
 from research_v2_r1b_prereg import stats_cycle_ids  # noqa: E402
 
-F = X.R1BFIX; RS = X.RESUME; RS2 = X.RESUME2; OLD = X.OLD_R1B_RUN_DIR; SEED = 42
+F = X.R1BFIX; RS = X.RESUME; RS2 = X.RESUME2; RS3 = X.RESUME3; OLD = X.OLD_R1B_RUN_DIR; SEED = 42
 EQUIV_SENS_COMMIT = "6b5f774"                                                                                               # HEAD when physical_feature_equivalence / sensitivity were computed (ledger 16:00:20 / 16:00:36)
 HISTORY_FILES = ("f0/protocol.json", "f0/f0_close.json", "f0/f0_close_attempt1_2failed.json", "f1/partial_summary.json", "f1/completion_checks_at_stop.json",
                  "f1/physical_feature_equivalence.json", "f1/sensitivity_gradients.json", "f1/obs_stats_replay_attempt3_pure_atol_check.json", "f1/obs_stats_replay_attempt4_gpu_fma_residual.json", "BLOCKED_RESOURCE")
@@ -51,6 +54,10 @@ def rdir() -> Path:
 
 def rdir2() -> Path:
     d = X.RUN_DIR / RS2["dir"]; d.mkdir(parents=True, exist_ok=True); return d
+
+
+def rdir3() -> Path:
+    d = X.RUN_DIR / RS3["dir"]; d.mkdir(parents=True, exist_ok=True); return d
 
 
 def git(*args) -> str:
@@ -364,6 +371,128 @@ def authorize_resume_02(reason: str, consistency: str | None) -> dict:
     return auth
 
 
+def authorize_resume_03(reason: str, consistency: str | None, complete: bool = False) -> dict:
+    """GPU_FINAL_EXECUTION_PLAN (resume_03) — ONE rev5 authorisation with two states.
+
+    diagnostic (default): from this baseline's F1_BLOCKED / BLOCKED_F1 (the resume_02 bench stop: the standalone bench lacked its two cost inputs) with
+    F2 / F3 not started; archives the resume_02 block + authorisation + evidence (SHAs, never rewritten); the caps are rev4's verbatim (F1 counter
+    never reset; boundary = the FIRST authorisation); NO consistency claim (the changed tree has no PASS record yet) → the F1 bench phase only, on the
+    pinned GPU, labelled unchecked.  The M0.1 verification (148/148 gate, shard ledger, pinned originals) is re-used sha-bound from resume_01; the
+    code-identity proof of the numeric paths is re-checked with git only (no historical CPU preflight is re-run, none is required).
+
+    complete (--complete): after the formal consistency gate bound the pinned-GPU bench evidence → ``mode: formal`` with the PASS record; the ledger
+    prefix grows to include the bench events (never shrinks); close / F2 / F3 require this state."""
+    X.require_run_id(); X.ensure_run_root(); head = R.git_head(); origin = git("rev-parse", "origin/main")
+    pc3 = X.resume3_plan_checks(); pc2 = X.resume2_plan_checks(); pc1 = X.resume_plan_checks(); oc = X.plan_checks()
+    if not (pc3["ok"] and pc2["ok"] and pc1["ok"] and oc["ok"]):
+        raise SystemExit(f"plan checks failed: resume_03 {pc3} final {pc2} resume {pc1} original {oc}")
+    if X.research_code_dirty():
+        raise SystemExit("the executed research code has uncommitted changes — commit (and push) the tree that will execute, then authorize")
+    if head != origin:
+        raise SystemExit(f"HEAD {head[:12]} != origin/main {origin[:12]}: push the executing tree first (fail-closed)")
+    ver_p = rdir() / "m0_verification.json"; fix4_p = rdir3() / RS3["engineering_fix_record"]
+    if not ver_p.exists() or not json.loads(ver_p.read_text())["ok"]:
+        raise SystemExit("M0.1 verification (re-used from resume_01, sha-bound in every authorisation) missing or failed")
+    if not fix4_p.exists():
+        raise SystemExit(f"engineering fix #4 record missing: {fix4_p}")
+    rp = reuse_proof()
+    if not rp["ok"]:
+        raise SystemExit("the numeric paths (obs / base / data / binding / fixref) are no longer byte-identical since the F1 equivalence / sensitivity evidence — the F1 evidence cannot be re-used")
+    st = X.read_state(); blocks = sorted(p_.name for p_ in X.RUN_DIR.glob("BLOCKED*") if p_.is_file()); hist = st["history"]
+    prev_p = X.resume_authorization_path(); prev = json.loads(prev_p.read_text()) if prev_p.exists() else None
+    d3 = rdir3(); code = {"git_head": head, "origin_main": origin, "research_code_sha256": X.research_code_sha256()["sha256"], "research_code_files": X.research_code_sha256()["files"], "clean": True}
+    if not complete:
+        if prev is None or prev.get("resume_id") != RS2["resume_id"]:
+            raise SystemExit("resume_03 requires the resume_02 authorisation (rev4) in place and has no second diagnostic edition (after the formal gate use --resume-03 --complete)")
+        if st["state"] != RS3["allowed_from_state"] or blocks != [RS3["allowed_block"]]:
+            raise SystemExit(f"the only authorised recovery is {RS3['allowed_from_state']} / {RS3['allowed_block']} (the resume_02 bench stop); found {st['state']!r} / {blocks}")
+        bt = (X.RUN_DIR / RS3["allowed_block"]).read_text()
+        if RS3["block_text_marker"] not in bt:
+            raise SystemExit("the active BLOCKED_F1 is not the resume_02 bench stop — refusing")
+        if (X.RUN_DIR / "f2/REAL_s42_fix").exists() or (X.RUN_DIR / "f3").exists() or (X.RUN_DIR / "f1/resource_bench.json").exists():
+            raise SystemExit("F1 bench / F2 / F3 artefacts already exist — resume_03 only covers the missing bench cost inputs and the formal close")
+        bad = [rel for rel, sha in prev["historical_evidence"]["files"].items() if not (X.RUN_DIR / rel).exists() or R.sha256_file(X.RUN_DIR / rel) != sha]
+        if bad:
+            raise SystemExit(f"historical evidence bound by rev4 changed: {bad[:5]}")
+        # ---- archive resume_02 (never rewrite): authorisation, block, evidence with SHAs
+        shutil.copy2(prev_p, d3 / f"authorization_resume_02_rev{prev['revision']}.json")
+        blk = X.RUN_DIR / RS3["allowed_block"]; blk_sha = R.sha256_file(blk); blk_text = blk.read_text().strip()
+        ev_files = {}
+        for q in sorted(list((X.RUN_DIR / "f1").glob("*.json")) + list((X.RUN_DIR / "f1/smoke").glob("*.json")) + list((X.RUN_DIR / "f1/run1_replay_double_count").glob("*.json")) + list(rdir2().glob("*.json"))):
+            if q.is_file() and q.name != "ready.json":
+                ev_files[str(q.relative_to(X.RUN_DIR))] = R.sha256_file(q)
+        R.atomic_json(d3 / "resume_02_evidence.json", {"at": R.timestamp(), "resume_id": RS2["resume_id"], "stop_state": "F1_BLOCKED / BLOCKED_F1 of 2026-12-26 00:32", "files": ev_files,
+                                                        "authorization_sha256_at_stop": R.sha256_file(prev_p), "ledger_events_at_stop": len(X.ledger_events()),
+                                                        "passed_in_resume_02": ["short GPU check after spawn (bitwise)", "xc-dump 288 lossless", "independent statistics bitwise vs locked", "META full 1,460 replay META_REUSE_VERIFIED (bitwise)", "held-out true-station identity audit ok"],
+                                                        "not_completed": ["resource bench projection (two None cost inputs)", "close / ready"]})
+        os.replace(blk, d3 / "BLOCKED_F1.archived")
+        # ---- accounting: the boundary NEVER moves; the F1 counter is never reset; the caps are rev4's verbatim
+        since = prev["accounting_since"]; r2_used = X.gpu_seconds_used("F1", since=since); caps = dict(prev["caps"])
+        ev = X.ledger_events(); lines = (X.RUN_DIR / "ledger/events.jsonl").read_text().splitlines()
+        files = dict(prev["historical_evidence"]["files"]); files[RS3["dir"] + "/BLOCKED_F1.archived"] = blk_sha; files.update(ev_files); files[RS3["dir"] + "/resume_02_evidence.json"] = R.sha256_file(d3 / "resume_02_evidence.json")
+        files[RS3["dir"] + "/authorization_resume_02_rev" + str(prev["revision"]) + ".json"] = R.sha256_file(d3 / f"authorization_resume_02_rev{prev['revision']}.json")
+        auth = {**prev, "revision": int(prev["revision"]) + 1, "authorized_at": R.timestamp(), "accounting_since": since, "resume_id": RS3["resume_id"], "mode": "diagnostic", "reason": reason,
+                "supersedes": {"revision": prev["revision"], "authorization_sha256": R.sha256_file(d3 / f"authorization_resume_02_rev{prev['revision']}.json"), "resume_id": RS2["resume_id"]},
+                "plan3": {"path": RS3["plan_path"], "commit": RS3["plan_commit"], "content_sha256": RS3["plan_content_sha256"], "checks": pc3},
+                "user_approval": {**prev.get("user_approval", {}), "resume_03_approval_at": RS3["user_approval_at"], "scope": "minimal closeout: fix the standalone bench's two cost inputs → F1 close → REAL s42 from the original init → F3; no new acceptance layer, no further engineering fix, no counter reset"},
+                "code": code,
+                "historical_evidence": {"files": files, "ledger_n_events": len(ev), "ledger_prefix_sha256": R.sha256_text("\n".join(lines)), "state_history_before": hist,
+                                        "block": {"name": RS3["allowed_block"], "sha256": blk_sha, "text": blk_text, "archived_to": RS3["dir"] + "/BLOCKED_F1.archived"}},
+                "historical_gpu_seconds": prev["historical_gpu_seconds"],
+                "resume_03": {"resume_02_used_seconds_at_stop": r2_used, "rev4_caps": dict(prev["caps"]), "engineering_fix_4_sha256": R.sha256_file(fix4_p), "engineering_fixes_resume_03": 1,
+                              "stop_state_of_resume_02": "F1_BLOCKED / BLOCKED_F1 of 2026-12-26 00:32", "f1_remaining_rule": "rev4 cap − used since the FIRST authorization; never reset by this re-issue",
+                              "numeric_path_reuse_proof_git_only": {f: {k: v for k, v in rp["files"][f].items() if k in ("byte_identical", "changed_lines", "only_inside_PreparedSource_class", "only_inside_Trainer_class", "only_STATES_lines_and_appended_resume_section")} for f in rp["files"]}},
+                "caps": caps, "remaining_seconds": {"F1": caps["F1"] - r2_used, "F2": caps["F2"], "F3": caps["F3"], "total_cap": caps["total"], "cumulative_remaining_at_authorization": caps["total"] - X.gpu_seconds_used(),
+                                                    "rule": "stage remaining = min(cap − used since the FIRST authorization, 6 h − used − reserved later stages); F3's allowance is never borrowed; no re-issue resets any counter"},
+                "allowed_recovery": {"from_state": RS3["allowed_from_state"], "block": RS3["allowed_block"], "to_state": RS["state_resumed"], "resume_id": RS3["resume_id"],
+                                     "scope": "this run id only; diagnostic = the F1 bench only (no PASS claim, no ready); formal = close / F2 / F3 after the gate bound the bench evidence; any new STOP / BLOCKED takes effect immediately"},
+                "not_authorised": RS3["not_authorised"], "consistency": None, "m0_verification_sha256": R.sha256_file(ver_p), "preflight_sha256": None, "engineering_fixes_so_far": 4}
+        R.atomic_json(prev_p, auth)
+        X.ledger_add("note", stage="resume-03-authorized-diagnostic", revision=auth["revision"], authorization_sha256=R.sha256_file(prev_p), archived_block_sha256=blk_sha, resume_02_used_seconds_at_stop=round(r2_used, 1), caps=caps, mode="diagnostic")
+        X.set_state(RS["state_resumed"], resume_id=RS3["resume_id"], authorization_sha256=R.sha256_file(prev_p), authorization_revision=auth["revision"], authorization_mode="diagnostic")
+        chk = X.resume_authorization()
+        R.atomic_json(d3 / "resume_authorization_checks.json", {"at": R.timestamp(), "mode": "diagnostic", "authorization_sha256": R.sha256_file(prev_p), "authorization_checks": chk["_checks"], "m0_verification_sha256": auth["m0_verification_sha256"],
+                                                                "state": X.read_state()["state"], "budget": X.resume_budget(), "resume_02_used_seconds_at_stop": r2_used})
+        print(json.dumps({"authorized": True, "resume_id": RS3["resume_id"], "mode": "diagnostic", "revision": auth["revision"], "state": X.read_state()["state"], "checks": chk["_checks"], "resume_02_used_s": round(r2_used, 1), "caps": caps,
+                          "remaining": {k: round(v, 1) for k, v in X.resume_budget()["remaining"].items()}}, default=str))
+        return auth
+    # ---- complete: the diagnostic rev5 → the formal rev5 (the formal consistency gate bound the pinned-GPU bench evidence)
+    if prev is None or prev.get("resume_id") != RS3["resume_id"] or prev.get("mode") != "diagnostic":
+        raise SystemExit("--complete requires the resume_03 authorisation in its diagnostic state (rev5, mode diagnostic)")
+    if st["state"] != RS["state_resumed"] or blocks:
+        raise SystemExit(f"--complete requires {RS['state_resumed']} with no active block; found {st['state']!r} / {blocks}")
+    rb_p = X.RUN_DIR / "f1/resource_bench.json"; rb = json.loads(rb_p.read_text()) if rb_p.exists() else {}
+    if not (rb.get("ok") and (rb.get("cost_provenance") or {}).get("ok") and rb.get("steps") == 128):
+        raise SystemExit("the standalone bench has not produced an ok 128-step resource_bench.json with a complete cost provenance — run the F1 bench (diagnostic) first")
+    cons = consistency_record(consistency)
+    try:
+        from offgrid_da.consistency.guard import require_pass_record
+        rec = require_pass_record(cons["record"], repo_root=R.ROOT, quiet=True, require_gpu_evidence=True)
+        if not rec.get("gpu_evidence"):
+            raise SystemExit("the PASS record carries no pinned-GPU evidence — re-run the gate with --gpu-evidence <bench evidence>:r1b_fix_bench")
+        cons = {**cons, "require_pass_record_ok": True, "code_fingerprint": rec.get("code_fingerprint"), "tool_version": rec.get("tool_version"), "gpu_evidence": rec.get("gpu_evidence"), "gpu_code_touched": rec.get("gpu_code_touched")}
+    except SystemExit:
+        raise
+    except Exception as e:  # noqa: BLE001
+        raise SystemExit(f"consistency record not valid for the current tree: {e}")
+    bench_files = {str(q.relative_to(X.RUN_DIR)): R.sha256_file(q) for q in sorted(d3.glob("bench_evidence/**/*")) if q.is_file()}
+    shutil.copy2(prev_p, d3 / "authorization_rev5_diagnostic.json")
+    ev = X.ledger_events(); lines = (X.RUN_DIR / "ledger/events.jsonl").read_text().splitlines()
+    files = dict(prev["historical_evidence"]["files"]); files["f1/resource_bench.json"] = R.sha256_file(rb_p); files.update(bench_files)
+    auth = {**prev, "completed_at": R.timestamp(), "mode": "formal", "reason": reason or prev.get("reason"), "consistency": cons, "code": code,
+            "historical_evidence": {**prev["historical_evidence"], "files": files, "ledger_n_events": len(ev), "ledger_prefix_sha256": R.sha256_text("\n".join(lines)), "diagnostic_ledger_n_events": prev["historical_evidence"]["ledger_n_events"]},
+            "resume_03": {**prev["resume_03"], "formal_completed_at": R.timestamp(), "bench_evidence_sha256": files["f1/resource_bench.json"], "gpu_evidence": [e.get("path") for e in rec.get("gpu_evidence") or []]},
+            "allowed_recovery": {**prev["allowed_recovery"], "scope": "this run id only; formal: close / F2 / F3 under the PASS record that bound the bench evidence; any new STOP / BLOCKED takes effect immediately"}}
+    R.atomic_json(prev_p, auth)
+    X.ledger_add("note", stage="resume-03-completed-formal", revision=auth["revision"], authorization_sha256=R.sha256_file(prev_p), consistency=cons["record"], consistency_sha256=cons["sha256"], bench_evidence_sha256=files["f1/resource_bench.json"], mode="formal")
+    chk = X.resume_authorization()
+    R.atomic_json(d3 / "resume_authorization_checks.json", {"at": R.timestamp(), "mode": "formal", "authorization_sha256": R.sha256_file(prev_p), "authorization_checks": chk["_checks"], "m0_verification_sha256": auth["m0_verification_sha256"],
+                                                            "state": X.read_state()["state"], "budget": X.resume_budget(), "consistency": cons, "resume_02_used_seconds_at_stop": prev["resume_03"]["resume_02_used_seconds_at_stop"]})
+    print(json.dumps({"authorized": True, "resume_id": RS3["resume_id"], "mode": "formal", "revision": auth["revision"], "state": X.read_state()["state"], "checks": chk["_checks"], "consistency": {k: cons.get(k) for k in ("record", "sha256", "require_pass_record_ok", "gpu_evidence")},
+                      "remaining": {k: round(v, 1) for k, v in X.resume_budget()["remaining"].items()}}, default=str))
+    return auth
+
+
 def status() -> dict:
     X.require_run_id(); st = X.read_state(); out = {"state": st["state"], "blocks": sorted(p.name for p in X.RUN_DIR.glob("BLOCKED*") if p.is_file())}; a = None
     try:
@@ -380,10 +509,16 @@ def status() -> dict:
 def main() -> int:
     ap = argparse.ArgumentParser(); ap.add_argument("cmd", choices=("verify", "authorize", "status")); ap.add_argument("revision", nargs="?", type=int, default=1); ap.add_argument("reason", nargs="?", default="")
     ap.add_argument("--resume-02", action="store_true", help="FINAL_RESUME_PLAN: the last authorised continuation (archives resume_01, F1 cap = resume_01 used + 900 s)")
+    ap.add_argument("--resume-03", action="store_true", help="GPU_FINAL_EXECUTION_PLAN: rev5 DIAGNOSTIC (F1 bench only; caps inherited from rev4) — with --complete: rev5 FORMAL after the gate bound the bench evidence")
+    ap.add_argument("--complete", action="store_true", help="with --resume-03: complete the diagnostic rev5 → formal (binds the PASS record that carried the pinned-GPU bench evidence)")
     ap.add_argument("--consistency", default=None, help="PASS record of scripts/consistency_check.py (default: newest PASS record at HEAD)")
     a = ap.parse_args()
     if a.cmd == "verify":
         v = verify(); return 0 if v["ok"] else 1
+    if a.cmd == "authorize" and a.resume_03:
+        if a.complete:
+            authorize_resume_03(a.reason or "formal completion of rev5 after the consistency gate bound the pinned-GPU bench evidence", a.consistency, complete=True); return 0
+        authorize_resume_03(a.reason or "minimal closeout per docs/RESEARCH_V2_R1BFix_GPU_FINAL_EXECUTION_PLAN.md", a.consistency); return 0
     if a.cmd == "authorize" and a.resume_02:
         authorize_resume_02(a.reason or "final continuation per docs/RESEARCH_V2_R1BFix_FINAL_RESUME_PLAN.md", a.consistency); return 0
     if a.cmd == "authorize":

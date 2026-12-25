@@ -75,7 +75,7 @@ F = X.R1BFIX; OLD = X.OLD_R1B_RUN_DIR; SEED = 42; RS = X.RESUME; RS2 = X.RESUME2
 HELDOUT = {0: ("T2M", 2), 1: ("U10", 0), 2: ("V10", 1), 4: ("MSLP", 3)}                                      # METAR variable id → (name, surface channel); Td (3) unscored
 ARMS_H = ("bg", "nc", "META_ema"); HVARS = ("T2M", "U10", "V10", "MSLP")
 GPU_PHASES = ("smoke", "xc-dump", "replay", "bench", "equiv", "sens"); CPU_PHASES = ("stats-cpu", "close")
-PLAN_EST = {"smoke": 200.0, "xc-dump": 150.0, "replay": 480.0, "bench": 180.0, "equiv": 60.0, "sens": 60.0}   # conservative GPU-seconds for the pre-reservation check
+PLAN_EST = {"smoke": 200.0, "xc-dump": 150.0, "replay": 480.0, "bench": 240.0, "equiv": 60.0, "sens": 60.0}   # conservative GPU-seconds for the pre-reservation check (bench: F3 two-point cost probe + 128 steps + resume round-trip)
 PHASE_DEADLINE = {"smoke": 300.0, "xc-dump": 420.0, "replay": 1500.0, "bench": 720.0, "equiv": 300.0, "sens": 300.0}   # whole-process wall-clock deadlines (HangGuard never heartbeated; an outer `timeout` backs them up)
 
 
@@ -663,33 +663,143 @@ def meta_replay(ctx, workers, limit: int | None = None, smoke: bool = False, gua
 
 
 # ---------------------------------------------------------------------------------------------- 6. resource bench
-def bench(ctx, steps: int = 128, smoke: bool = False, replay_doc: dict | None = None, f3_per_cycle: float | None = None) -> dict:
+# Engineering fix #4 (GPU_FINAL_EXECUTION_PLAN §2.2): the standalone bench phase must hand ``bench()`` its two MEASURED cost inputs — resolved and
+# verified BEFORE the Trainer is built — instead of the two ``None`` defaults that raised after the 128 steps (resume_02 stop).
+FRESH_REPLAY_TIMING = "f1/run1_replay_double_count/meta_reuse.json"                                   # the complete FRESH 1,460-cycle replay of resume_02 (run 1): its held-out counts were double-added (history), its timing is the whole-pass measurement
+F3_STANDIN_RECORD = "f1/smoke_attempt1_bench_quantile_crash/f3/final_s42.json"                          # resume_01 attempt 1: the F3 code path on 3 cycles (stand-in weights)
+F3_PROBE_LIMITS = (24, 48)                                                                             # two-point steady-state cost of the real four-arm scoring entry on the fixed eval sample
+F3_STANDIN_MIN_CYCLES = 48                                                                             # below this the per-cycle figure is dominated by process / loader start-up → not comparable with the projection semantics
+
+
+def fresh_replay_timing(tr: dict, n_cycles: int) -> tuple[bool, float | None]:
+    """(usable, per-cycle whole-pass seconds) of a META replay record as a VALIDATION-COST measurement: a complete fresh pass over all
+    ``n_cycles`` cycles (verdict verified, not smoke / limited, nothing resumed from the per-cycle partials, positive finite).  A record resumed
+    from the partials covers the residual accumulation only — its wall ÷ 1,460 would under-estimate (counter-example)."""
+    ft = tr.get("full_replay_2021", {}); vpc = ft.get("seconds_per_cycle_whole_pass")
+    try:
+        ok = bool(tr.get("verdict") == "META_REUSE_VERIFIED" and not tr.get("smoke") and not tr.get("limit") and ft.get("cycles") == n_cycles and ft.get("resumed_cycles_from_partial") == 0
+                  and isinstance(vpc, (int, float)) and math.isfinite(vpc) and vpc > 0 and abs(float(ft.get("seconds_per_cycle")) - float(vpc)) <= 1e-9)
+    except (TypeError, ValueError):
+        ok = False
+    return ok, (float(vpc) if ok else None)
+
+
+def f3_standin_usable(s: dict) -> tuple[bool, float | None]:
+    """(usable, per-cycle seconds) of an F3 stand-in record as a COST measurement: enough cycles to amortise start-up, positive finite."""
+    v = s.get("seconds_per_cycle")
+    try:
+        ok = bool(s.get("stand_in") is True and int(s.get("cycles", 0)) >= F3_STANDIN_MIN_CYCLES and isinstance(v, (int, float)) and math.isfinite(v) and v > 0)
+    except (TypeError, ValueError):
+        ok = False
+    return ok, (float(v) if ok else None)
+
+
+def measured_cost(v, name: str) -> float:
+    """A per-cycle cost must be a measured positive finite number — smoke defaults, anchors and guesses are refused."""
+    if not (isinstance(v, (int, float)) and not isinstance(v, bool) and math.isfinite(v) and v > 0):
+        raise PermissionError(f"the projection needs a MEASURED positive finite per-cycle cost for {name}, got {v!r} (sources: the complete fresh 2021 replay and the four-arm F3 scoring entry)")
+    return float(v)
+
+
+def replay_cost_input() -> dict:
+    """The full-replay evidence (``f1/meta_reuse.json``: META_REUSE_VERIFIED on all 1,460 cycles) and a per-cycle time that represents the
+    COMPLETE pass.  The resume_02 final record was resumed from the per-cycle partials (its wall time covers the residual accumulation only), so the
+    timing comes from the preserved fresh full replay; the ledgered whole-process wall of that run is reported for reference."""
+    ev_p = f1_dir() / "meta_reuse.json"; ev = json.loads(ev_p.read_text()); fe = ev.get("full_replay_2021", {}); n = X.R1B["val_cycles"]
+    if not (ev.get("ok") and ev.get("verdict") == "META_REUSE_VERIFIED" and fe.get("cycles") == n and fe.get("score_matches") is True):
+        raise PermissionError(f"{ev_p}: the full 2021 META replay is not verified (verdict {ev.get('verdict')!r}, cycles {fe.get('cycles')})")
+    final_fresh, _ = fresh_replay_timing(ev, n)
+    tp = X.RUN_DIR / FRESH_REPLAY_TIMING; tr = json.loads(tp.read_text()); fresh, vpc = fresh_replay_timing(tr, n)            # run-root-relative (provenance paths in the record)
+    if not fresh:
+        raise PermissionError(f"{tp}: not a complete fresh {n}-cycle replay timing (cycles {tr.get('full_replay_2021', {}).get('cycles')}, resumed {tr.get('full_replay_2021', {}).get('resumed_cycles_from_partial')}, whole-pass {vpc})")
+    vpc = measured_cost(vpc, "validation (replay)")
+    ft = tr["full_replay_2021"]
+    wall = [e for e in X.ledger_events() if e.get("stage") == "F1-replay" and e.get("git_head") == tr.get("git_head") and e.get("ok") is False and float(e.get("gpu_seconds") or 0) > 0]
+    return {"ok": True, "seconds_per_cycle": vpc, "evidence": {"path": "f1/meta_reuse.json", "sha256": R.sha256_file(ev_p), "verdict": ev["verdict"], "score_META_ema": fe.get("score_META_ema"), "cycles": fe.get("cycles"), "resumed_cycles_from_partial": fe.get("resumed_cycles_from_partial")},
+            "timing_source": {"path": FRESH_REPLAY_TIMING, "sha256": R.sha256_file(tp), "git_head": tr.get("git_head"), "cycles": ft.get("cycles"), "resumed_cycles_from_partial": ft.get("resumed_cycles_from_partial"), "seconds": ft.get("seconds"), "gpu_seconds": ft.get("gpu_seconds"),
+                              "seconds_per_cycle_whole_pass": vpc, "seconds_per_cycle_gpu_only": ft.get("gpu_seconds_per_cycle"), "ledger_whole_process_wall_s_of_that_run": max(wall, key=lambda e: float(e["gpu_seconds"]))["gpu_seconds"] if wall else None},
+            "not_used": {"f1/meta_reuse.json (final record, resumed 1460 from partials)": fe.get("seconds_per_cycle_whole_pass"), "final_record_is_a_fresh_timing": final_fresh, "f1/smoke/meta_reuse_smoke.json (3 cycles)": None,
+                         "reason": "the resumed record's wall covers the residual accumulation only and a 3-cycle smoke is start-up dominated — both would mis-estimate the per-cycle cost"},
+            "measurement": "wall clock per cycle over the complete fresh pass (A0 + U forward, SSE ×3 arms + strata, held-out interpolation, per-cycle npz; spawn loader, 4 workers); the ledgered whole-process wall (incl. imports) is reported for reference; the F2 Trainer validation is lighter (no held-out audit) → conservative"}
+
+
+def f3_cost_input(ctx) -> dict:
+    """``f3_seconds_per_cycle`` for the projection (``60 s start-up + 1,460 × per-cycle × 1.15 + 120 s``): the resume_01 stand-in record is used only
+    if it is comparable (≥ F3_STANDIN_MIN_CYCLES cycles); otherwise the real four-arm scoring entry is timed on the fixed eval sample at two points
+    → steady-state per-cycle wall (the start-up is a separate term of the formula).  The stand-in REAL (old buggy REAL s42) is a COST PROBE only:
+    nothing is ledgered as F3, no number enters the scientific scoring."""
+    rejected = {"path": F3_STANDIN_RECORD, "reason": "missing"}; sp = X.RUN_DIR / F3_STANDIN_RECORD
+    if sp.exists():
+        s = json.loads(sp.read_text()); usable, v = f3_standin_usable(s)
+        if usable:
+            return {"ok": True, "seconds_per_cycle": measured_cost(v, "F3 (stand-in record)"), "source": {"kind": "resume_01 F3 stand-in record", "path": F3_STANDIN_RECORD, "sha256": R.sha256_file(sp), "cycles": s.get("cycles"), "seconds": s.get("seconds"), "seconds_per_cycle": v}}
+        rejected = {"path": F3_STANDIN_RECORD, "cycles": s.get("cycles"), "seconds": s.get("seconds"), "seconds_per_cycle": s.get("seconds_per_cycle"), "gpu_seconds": s.get("gpu_seconds"),
+                    "reason": f"only {s.get('cycles')} cycles (< {F3_STANDIN_MIN_CYCLES}): the per-cycle figure is dominated by process / loader start-up, not comparable with the projection semantics"}
+    import research_v2_r1b_fix_score as SC
+    from offgrid_da.consistency.guard import label_unchecked
+    label_unchecked("F3 cost probe (resume_03): real four-arm scoring entry on the fixed eval sample with stand-in REAL weights — cost only, results discarded")
+    runs = {}
+    for nl in F3_PROBE_LIMITS:
+        od = X.RUN_DIR / X.RESUME3["dir"] / "bench_evidence" / f"f3_cost_probe_limit{nl}"; t = time.time()
+        r = SC.final(X.BUDGET["cpu_workers"], limit=nl, out_dir=od, real_dir=OLD / "b3/REAL_s42", device=ctx.device, stand_in=True)
+        R.atomic_json(od / "DIAGNOSTIC_COST_PROBE_ONLY.json", {"note": "cost probe of the four-arm F3 scoring entry; stand-in REAL = old buggy REAL s42; nothing here is a scientific number", "limit": nl, "at": R.timestamp()})
+        runs[nl] = {"limit": nl, "cycles": r["cycles"], "seconds": r["seconds"], "gpu_seconds": r["gpu_seconds"], "seconds_per_cycle_incl_startup": r["seconds_per_cycle"], "code_path_ok": r["smoke_ok"], "process_s": round(time.time() - t, 1),
+                    "out_dir": str(od.relative_to(X.RUN_DIR)), "final_json_sha256": R.sha256_file(od / "final_s42.json")}
+        print(f"F3_COST_PROBE limit={nl} cycles={r['cycles']} seconds={r['seconds']} gpu_seconds={r['gpu_seconds']} per_cycle_incl_startup={r['seconds_per_cycle']}", flush=True)
+    (n1, a), (n2, b) = sorted(runs.items()); steady = (b["seconds"] - a["seconds"]) / max(n2 - n1, 1); startup = a["seconds"] - n1 * steady
+    if not all(r_["cycles"] == r_["limit"] and r_["code_path_ok"] for r_ in runs.values()):
+        raise PermissionError(f"F3 cost probe: the scoring entry did not complete its fixed sample {runs}")
+    steady = measured_cost(steady, "F3 (two-point steady state)")
+    return {"ok": True, "seconds_per_cycle": steady, "source": {"kind": "two-point steady-state probe of scripts/research_v2_r1b_fix_score.py::final (stand_in=True; cost only, results discarded)", "limits": list(F3_PROBE_LIMITS), "runs": runs,
+            "startup_s_estimated": round(startup, 1), "upper_bound_per_cycle_incl_startup": b["seconds_per_cycle_incl_startup"], "rejected_stand_in_record": rejected, "device": str(ctx.device), "cuda_visible_devices": os.environ.get("CUDA_VISIBLE_DEVICES"),
+            "measurement": "steady-state wall per cycle = (T(48) − T(24)) / 24 on the fixed eval sample (its first 24 / 48 cycles), six arms BG/NC/META×2/REAL×2, spawn loader, 4 workers; the 60 s start-up is a separate term of the projection formula"}}
+
+
+def bench(ctx, steps: int = 128, smoke: bool = False, replay_doc: dict | None = None, f3_per_cycle: float | None = None, costs: dict | None = None) -> dict:
+    """128-step timing of the REAL Trainer (same Trainer / data order / loaders as F2), the 2-step exact-resume round-trip, the init-restored check and
+    the projection (unchanged formula / thresholds).  ``costs`` (standalone phase, fix #4): the two verified cost inputs resolved BEFORE the Trainer
+    was built, with their provenance.  The raw timing records are persisted under ``resume_03/bench_evidence`` BEFORE anything is cleaned up —
+    also when a later step fails (the resume_02 stop deleted them first)."""
     t0 = time.time(); order = TR.sample_order(SEED, 0); all_train = sorted(c["sample_id"] for c in XB.R1bBinding("r1b_metadata").calendar_rows(role="da_train"))
     ids = [all_train[i] for i in order[:32]] * 4
     out = (smoke_dir() if smoke else f1_dir()) / "bench_run"; shutil.rmtree(out, ignore_errors=True)
-    t_init = time.time()
-    tr = TR.Trainer("REAL", SEED, out, guard=False, workers=4, trial=True, train_ids=ids, val_ids=EVAL_SMOKE[:1], verify_shards=False, obs_stats_path=OLD / "b1/obs_stats_s42.json", ledger_phase="F1")
-    init_sha = tr.system.u_init_sha256; t_init = time.time() - t_init
-    seg = tr.run(stop_after_steps=steps); hist = [json.loads(l) for l in (out / "training.jsonl").read_text().splitlines() if l.strip()]
-    rows = [h for h in hist if h["step"] > 1] or hist                                                                     # training.jsonl logs every 20th step + step 1: a short smoke has only step 1
-    step_med = float(np.median([h["step_s"] for h in rows])); step_p90 = float(np.quantile([h["step_s"] for h in rows], 0.9)); step_max = float(np.max([h["step_s"] for h in rows]))
-    wait = float(np.mean([h["data_wait_s"] for h in rows])); wait_p90 = float(np.quantile([h["data_wait_s"] for h in rows], 0.9)); wait_max = float(np.max([h["data_wait_s"] for h in rows]))
-    cold = max(0.0, seg["data_seconds"] / max(seg["step"], 1) - step_med)                                                     # data wait per step over the whole segment (first epoch = cold cache)
-    per_cycle_train = (time.time() - t0 - t_init) / max(seg["step"], 1)                                                       # everything inside run(): steps + checkpoint saves
-    # trainer resume round-trip (the exact-resume mechanics F2 depends on): 2 more steps from last.pt must continue the step count and the signature must match
-    t_r = time.time(); tr2 = TR.Trainer("REAL", SEED, out, guard=False, workers=0, trial=True, train_ids=ids, val_ids=EVAL_SMOKE[:1], verify_shards=False, obs_stats_path=OLD / "b1/obs_stats_s42.json", ledger_phase="F1")
-    assert tr2.sig == tr.sig; tr2.run(resume=out / "last.pt", stop_after_steps=2); resume_ok = bool(tr2.step == seg["step"] + 2); resume_s = time.time() - t_r
-    # the step-0 validation of the bench trainer is a full validation on 1 cycle: its per-cycle cost
-    vhist = [json.loads(l) for l in (out / "validation.jsonl").read_text().splitlines() if l.strip()]; val_1 = vhist[0]["val_seconds"]
-    # the bench weights are discarded; a fresh U must carry the original init SHA
-    u_chk = M.ObsIncrement(tr.static.raw, tr.obs_stats, SEED, tr.mean, tr.std); init_restored = TR.param_sha(u_chk) == init_sha == json.loads((X.RUN_DIR / "f0/protocol.json").read_text())["branch_identity"]["init_sha256_new"]
-    del tr, tr2, u_chk; shutil.rmtree(out, ignore_errors=True)
-    vpc = (replay_doc or {}).get("full_replay_2021", {}).get("seconds_per_cycle_whole_pass") if replay_doc else None
-    f3_vpc = f3_per_cycle
-    if smoke and (vpc is None or f3_vpc is None):
-        vpc = vpc or 0.5; f3_vpc = f3_vpc or 1.0
-    if vpc is None or f3_vpc is None:
-        raise PermissionError("the projection needs the full replay and the F3 smoke per-cycle costs")
+    ev = None if smoke else X.RUN_DIR / X.RESUME3["dir"] / "bench_evidence"
+    raw = {"steps_requested": steps, "train_ids": ids, "val_ids": EVAL_SMOKE[:1], "started_at": R.timestamp(), "git_head": R.git_head(), "cuda_visible_devices": os.environ.get("CUDA_VISIBLE_DEVICES"), "device": str(ctx.device), "smoke": smoke}
+    try:
+        t_init = time.time()
+        tr = TR.Trainer("REAL", SEED, out, guard=False, workers=4, trial=True, train_ids=ids, val_ids=EVAL_SMOKE[:1], verify_shards=False, obs_stats_path=OLD / "b1/obs_stats_s42.json", ledger_phase="F1")
+        init_sha = tr.system.u_init_sha256; t_init = time.time() - t_init
+        seg = tr.run(stop_after_steps=steps); hist = [json.loads(l) for l in (out / "training.jsonl").read_text().splitlines() if l.strip()]
+        rows = [h for h in hist if h["step"] > 1] or hist                                                                     # training.jsonl logs every 20th step + step 1: a short smoke has only step 1
+        step_med = float(np.median([h["step_s"] for h in rows])); step_p90 = float(np.quantile([h["step_s"] for h in rows], 0.9)); step_max = float(np.max([h["step_s"] for h in rows]))
+        wait = float(np.mean([h["data_wait_s"] for h in rows])); wait_p90 = float(np.quantile([h["data_wait_s"] for h in rows], 0.9)); wait_max = float(np.max([h["data_wait_s"] for h in rows]))
+        cold = max(0.0, seg["data_seconds"] / max(seg["step"], 1) - step_med)                                                     # data wait per step over the whole segment (first epoch = cold cache)
+        per_cycle_train = (time.time() - t0 - t_init) / max(seg["step"], 1)                                                       # everything inside run(): steps + checkpoint saves
+        # trainer resume round-trip (the exact-resume mechanics F2 depends on): 2 more steps from last.pt must continue the step count and the signature must match
+        t_r = time.time(); tr2 = TR.Trainer("REAL", SEED, out, guard=False, workers=0, trial=True, train_ids=ids, val_ids=EVAL_SMOKE[:1], verify_shards=False, obs_stats_path=OLD / "b1/obs_stats_s42.json", ledger_phase="F1")
+        assert tr2.sig == tr.sig; tr2.run(resume=out / "last.pt", stop_after_steps=2); resume_ok = bool(tr2.step == seg["step"] + 2); resume_s = time.time() - t_r
+        # the step-0 validation of the bench trainer is a full validation on 1 cycle: its per-cycle cost
+        vhist = [json.loads(l) for l in (out / "validation.jsonl").read_text().splitlines() if l.strip()]; val_1 = vhist[0]["val_seconds"]
+        # the bench weights are discarded; a fresh U must carry the original init SHA
+        u_chk = M.ObsIncrement(tr.static.raw, tr.obs_stats, SEED, tr.mean, tr.std); init_restored = TR.param_sha(u_chk) == init_sha == json.loads((X.RUN_DIR / "f0/protocol.json").read_text())["branch_identity"]["init_sha256_new"]
+        raw.update({"steps_done": seg["step"], "resume_roundtrip_ok": resume_ok, "init_restored_after_bench": init_restored, "init_sha256": init_sha, "segment": {k: seg[k] for k in ("status", "step", "train_seconds", "data_seconds", "wall_s", "peak_MiB")},
+                    "training_rows": hist, "validation_rows": vhist, "trainer_init_s": t_init, "resume_roundtrip_s": resume_s, "signature": {k: tr.sig[k] for k in ("research_code_sha256", "innovation_contract") if k in tr.sig}})
+        del tr, tr2, u_chk
+    finally:
+        if ev is not None:                                                                                                        # the raw timing records land on disk first — also on failure
+            ev.mkdir(parents=True, exist_ok=True); rawdir = ev / "bench_run_raw"; rawdir.mkdir(exist_ok=True)
+            for name in ("training.jsonl", "validation.jsonl", "config.json", "epochs.jsonl"):
+                if (out / name).exists():
+                    shutil.copy2(out / name, rawdir / name)
+            raw["raw_files_sha256"] = {p.name: R.sha256_file(p) for p in sorted(rawdir.iterdir())}; raw["finished_at"] = R.timestamp()
+            R.atomic_json(ev / "bench_timing_raw.json", raw)
+    if costs is not None:                                                                                                         # the standalone phase: measured, verified, provenanced (fix #4)
+        vpc = measured_cost(costs.get("val_seconds_per_cycle_replay"), "validation (replay)"); f3_vpc = measured_cost(costs.get("f3_seconds_per_cycle"), "F3"); prov = costs
+    else:
+        vpc = (replay_doc or {}).get("full_replay_2021", {}).get("seconds_per_cycle_whole_pass") if replay_doc else None; f3_vpc = f3_per_cycle; prov = None
+        if smoke and (vpc is None or f3_vpc is None):
+            vpc = vpc if vpc is not None else 0.5; f3_vpc = f3_vpc if f3_vpc is not None else 1.0                                                   # smoke defaults — mechanics only, never a projection of record
+        vpc = measured_cost(vpc, "validation (replay)"); f3_vpc = measured_cost(f3_vpc, "F3")
     startup = 60.0; n_steps = X.R1B["max_updates"]; n_val = X.R1B["n_validations"]; margin = 1.15
     val_est = n_val * 1460 * vpc * margin + 1460 * vpc                                                                    # 10 validations + final_checks (one more full validation)
     f2_train = startup + n_steps * (step_p90 + max(wait_p90, cold)) / 1.0 + val_est + 120.0                                  # p90 step + p90 wait, checkpoint saves / result writing
@@ -698,17 +808,21 @@ def bench(ctx, steps: int = 128, smoke: bool = False, replay_doc: dict | None = 
     b = X.resume_budget(); used_total = b["used_total_seconds"] + (time.time() - T_IMPORT0)
     proj = {"steps": seg["step"], "step_s_median": step_med, "step_s_p90": step_p90, "step_s_max": step_max, "data_wait_s_mean": wait, "data_wait_s_p90": wait_p90, "data_wait_s_max": wait_max,
             "segment_data_wait_s_per_step_minus_step": cold, "per_cycle_train_wall_s": per_cycle_train, "trainer_init_s": t_init, "resume_roundtrip_ok": resume_ok, "resume_roundtrip_s": resume_s, "validation_1cycle_s": val_1,
-            "val_seconds_per_cycle_replay": vpc, "f3_seconds_per_cycle_smoke": f3_vpc, "margin": margin, "peak_MiB": seg["peak_MiB"], "init_restored_after_bench": init_restored, "init_sha256": init_sha,
+            "val_seconds_per_cycle_replay": vpc, "f3_seconds_per_cycle_smoke": f3_vpc, "cost_provenance": prov, "margin": margin, "peak_MiB": seg["peak_MiB"], "init_restored_after_bench": init_restored, "init_sha256": init_sha,
             "F2_real_s42_estimate_s": round(f2_train, 1), "F2_real_s42_estimate_h": round(f2_train / 3600, 3), "F3_estimate_s": round(f3_est, 1), "F3_estimate_h": round(f3_est / 3600, 3),
             "remaining_seconds_at_bench": {k: round(v, 1) for k, v in b["remaining"].items()}, "remaining_total_seconds_at_bench": round(b["remaining_total"] - (time.time() - T_IMPORT0), 1), "gpu_seconds_used_total_incl_this_process": round(used_total, 1),
             "caps_s": b["caps"], "reserve_s": RS["reserve_seconds"], "old_s42_arm_anchor_h": f2_anchor,
-            "note": "conservative: p90 step time + p90 data wait (or the whole-segment cold-cache wait if larger) × 43,840 + 60 s start-up + 11 full 2021 validations × 1.15 + 120 s saves; F3 = 1,460 × measured multi-arm smoke per-cycle × 1.15 + 180 s; the old 3.29 h per arm is an anchor only"}
+            "note": "conservative: p90 step time + p90 data wait (or the whole-segment cold-cache wait if larger) × 43,840 + 60 s start-up + 11 full 2021 validations × 1.15 + 120 s saves; F3 = 1,460 × measured per-cycle × 1.15 + 180 s; the old 3.29 h per arm is an anchor only; both per-cycle costs are measured (cost_provenance), never defaults"}
     proj["F2_fits"] = bool(f2_train + RS["reserve_seconds"]["F2_safe_exit"] <= b["remaining"]["F2"] - (time.time() - T_IMPORT0))
     proj["F3_fits"] = bool(f3_est + RS["reserve_seconds"]["F3_safe_exit"] <= min(b["remaining"]["F3"], b["remaining_total"] - (time.time() - T_IMPORT0) - f2_train))
     proj["total_fits"] = bool(used_total + f2_train + f3_est <= b["caps"]["total"] - RS["reserve_seconds"]["F2_safe_exit"])
-    proj["ok"] = bool(((proj["F2_fits"] and proj["F3_fits"] and proj["total_fits"]) if not smoke else True) and resume_ok and init_restored and seg["step"] == steps)   # the smoke bench checks the mechanics (resume round trip, init restored); the projection is judged from the full replay + bench only
-    proj["seconds"] = round(time.time() - t0, 1); proj["git_head"] = R.git_head()
-    R.atomic_json((smoke_dir() if smoke else f1_dir()) / ("resource_bench_smoke.json" if smoke else "resource_bench.json"), proj); return proj
+    proj["ok"] = bool(((proj["F2_fits"] and proj["F3_fits"] and proj["total_fits"]) if not smoke else True) and resume_ok and init_restored and seg["step"] == steps and (prov is None or prov.get("ok") is True))   # the smoke bench checks the mechanics (resume round trip, init restored); the projection is judged from the full replay + bench only
+    proj["seconds"] = round(time.time() - t0, 1); proj["git_head"] = R.git_head(); proj["smoke"] = smoke
+    R.atomic_json((smoke_dir() if smoke else f1_dir()) / ("resource_bench_smoke.json" if smoke else "resource_bench.json"), proj)
+    if ev is not None:
+        R.atomic_json(ev / "resource_bench.json", proj)
+    shutil.rmtree(out, ignore_errors=True)                                                                                    # only now are the trial weights discarded (the records are persisted)
+    return proj
 
 
 # ---------------------------------------------------------------------------------------------- 7. smoke (fixed smoke ids only; counted in new F1)
@@ -764,6 +878,8 @@ def close() -> dict:
             raise SystemExit(f"F1 part missing: {p}")
         parts[name] = json.loads(p.read_text())
     auth = X.resume_authorization(); b = X.resume_budget(); caps = b["caps"]
+    if auth.get("mode", "formal") != "formal":                                                                                   # resume_03: the diagnostic state never signs the ready certificate
+        raise SystemExit(f"F1 close requires the formal authorisation mode (found {auth.get('mode')!r}): complete rev5 after the formal consistency gate bound the pinned-GPU bench evidence")
     f0 = json.loads((X.RUN_DIR / "f0/f0_close.json").read_text()) if (X.RUN_DIR / "f0/f0_close.json").exists() else {"n_passed": 0, "failed": 1}
     pre = json.loads((X.RUN_DIR / RS["dir"] / "preflight.json").read_text()) if (X.RUN_DIR / RS["dir"] / "preflight.json").exists() else {}
     pre2 = json.loads((X.RUN_DIR / RS2["dir"] / "preflight.json").read_text()) if (X.RUN_DIR / RS2["dir"] / "preflight.json").exists() else {}
@@ -798,12 +914,14 @@ def close() -> dict:
               "resume_01_gpu_evidence_valid_and_sha_bound": bool(a1_ok and a1_bound), "resume_02_short_gpu_check_bitwise_after_spawn": bool(s2_ok),
               "meta_reuse": parts["meta_reuse.json"]["ok"], "meta_verdict": parts["meta_reuse.json"]["verdict"], "heldout_identity": parts["heldout_identity_audit.json"]["ok"], "resource": parts["resource_bench.json"]["ok"],
               "F1_new_within_cap": bool(b["used_seconds"]["F1"] <= F1_cap + 1e-9), "cumulative_within_6h": bool(b["used_total_seconds"] <= caps["total"] - RS["reserve_seconds"]["F2_safe_exit"]),
-              "F2_F3_fit_remaining": bool(parts["resource_bench.json"]["F2_fits"] and parts["resource_bench.json"]["F3_fits"] and parts["resource_bench.json"]["total_fits"])}
+              "F2_F3_fit_remaining": bool(parts["resource_bench.json"]["F2_fits"] and parts["resource_bench.json"]["F3_fits"] and parts["resource_bench.json"]["total_fits"]),
+              "authorization_mode_formal": auth.get("mode", "formal") == "formal", "resource_bench_cost_provenance": bool((parts["resource_bench.json"].get("cost_provenance") or {}).get("ok") is True and parts["resource_bench.json"].get("steps") == 128 and not parts["resource_bench.json"].get("smoke"))}
     deviations = {"F0_stage_cap_exceeded_h": round(X.gpu_hours_used("F0") - F["budget_gpu_h"]["F0"], 4), "historical_F1_engineering_attempts": 7, "historical_F0_F1_gpu_seconds": auth["historical_gpu_seconds"]["total"],
                   "historical_blocks": "F1_BLOCKED / BLOCKED_RESOURCE of 2026-12-25 18:22 (resume_01/history_snapshot) and of 22:11 (resume_02/BLOCKED_RESOURCE.archived) — history kept; not retroactively compliant",
-                  "engineering_fixes_resume_01": 2, "engineering_fix_resume_02": 1, "resume_01_used_seconds_at_stop": auth.get("resume_02", {}).get("resume_01_used_seconds_at_stop")}
+                  "engineering_fixes_resume_01": 2, "engineering_fix_resume_02": 1, "engineering_fix_resume_03": max(0, int(auth.get("engineering_fixes_so_far", 3)) - 3), "resume_01_used_seconds_at_stop": auth.get("resume_02", {}).get("resume_01_used_seconds_at_stop"),
+                  "resume_02_used_seconds_at_stop": auth.get("resume_03", {}).get("resume_02_used_seconds_at_stop"), "resume_03_block": "F1_BLOCKED / BLOCKED_F1 of 2026-12-26 00:32 archived as resume_03/BLOCKED_F1.archived (the bench cost-input stop) — history kept"}
     ready = {"experiment_id": F["exp_id"], "stage": "F1", "resumed": True, "at": R.timestamp(), "git_head": R.git_head(), "run_id": X.RUN_ID, "checks": checks, "deviations": deviations,
-             "resume_authorization_sha256": R.sha256_file(X.resume_authorization_path()), "resume_id": auth.get("resume_id", "resume_01"), "research_code_sha256": X.research_code_sha256()["sha256"], "evidence_sha256": {n: _evidence_sha(n) for n in names},
+             "resume_authorization_sha256": R.sha256_file(X.resume_authorization_path()), "resume_id": auth.get("resume_id", "resume_01"), "authorization_mode": auth.get("mode", "formal"), "authorization_revision": auth.get("revision"), "research_code_sha256": X.research_code_sha256()["sha256"], "evidence_sha256": {n: _evidence_sha(n) for n in names},
              "short_check_sha256": R.sha256_file(f1_dir() / "smoke/meta_reuse_smoke.json") if (f1_dir() / "smoke/meta_reuse_smoke.json").exists() else None,
              "consistency_record": {"record": auth.get("consistency", {}).get("record"), "sha256": auth.get("consistency", {}).get("sha256"), "require_pass_record_ok": rec_ok, "code_fingerprint": rec.get("code_fingerprint")},
              "gpu_seconds": {"used_since_first_authorization": {k: round(v, 1) for k, v in b["used_seconds"].items()}, "resume_01_used_at_stop": auth.get("resume_02", {}).get("resume_01_used_seconds_at_stop"), "historical": round(b["historical_seconds"], 1), "used_total": round(b["used_total_seconds"], 1),
@@ -843,26 +961,33 @@ def main() -> int:
             OUT_TAG = "preflight_cpu"; dev, device = setup(False)                                                       # preflight: no authorization needed (nothing real is written)
         else:
             auth = X.resume_authorization()                                                                             # fail-closed: run id / plans / code / history / ledger prefix / archived block
+            mode = auth.get("mode", "formal")                                                                            # resume_03: 'diagnostic' = the F1 bench only (before the formal gate of the changed tree); rev ≤ 4 are 'formal'
             if st.get("state") == "F1_RESUMED":
                 pass
             elif st.get("state") == "F1_READY_FOR_S42" and a.phase == "close":
                 pass
             else:
                 raise SystemExit(f"F1 (resumed) requires state F1_RESUMED (close may re-run from F1_READY_FOR_S42), found {st.get('state')!r}")
+            if mode == "diagnostic" and (a.phase != "bench" or a.limit):
+                raise SystemExit(f"diagnostic authorisation ({auth.get('resume_id')}): only the standalone F1 bench phase is allowed (no --limit, no other phase, no close) — found {a.phase} --limit {a.limit}")
             if gpu:
                 X.check_resume_budget("F1", PLAN_EST[a.phase] * (0.5 if a.limit else 1.0))                                          # the planned occupancy must fit the remaining new-F1 allowance
-                if a.limit:                                                                                                    # a short diagnostic check is labelled, never cited as a result (AGENTS.md rule 3)
-                    from offgrid_da.consistency.guard import label_unchecked
-                    label_unchecked(f"diagnostic short check {a.phase} --limit {a.limit}")
+                if a.limit or mode == "diagnostic":
+                    from offgrid_da.consistency.guard import label_unchecked                                             # a short diagnostic check / a pre-gate bench is labelled, never cited as a result (AGENTS.md rule 3)
+                    label_unchecked(f"diagnostic short check {a.phase} --limit {a.limit}" if a.limit else f"resume_03 diagnostic authorisation: F1 {a.phase} on the pinned GPU before the formal gate of this tree — pinned-GPU evidence for the gate, not a formal result")
                 else:                                                                                                          # formal phases: the v3 record must be valid for THIS tree (launch_guarded.py checks the same)
                     from offgrid_da.consistency.guard import enforce_formal_launch
                     enforce_formal_launch(auth.get("consistency", {}).get("record"), repo_root=R.ROOT, what=f"F1 {a.phase}")
-                dev, device = setup(True); X.ledger_add("note", stage=f"{stage}-start", device=dev, git_head=R.git_head(), code_sha256=X.research_code_sha256()["sha256"], authorization_sha256=R.sha256_file(X.resume_authorization_path()), limit=a.limit)
+                dev, device = setup(True); X.ledger_add("note", stage=f"{stage}-start", device=dev, git_head=R.git_head(), code_sha256=X.research_code_sha256()["sha256"], authorization_sha256=R.sha256_file(X.resume_authorization_path()), limit=a.limit, authorization_mode=mode)
         if a.phase == "close":
             g = close(); print("F1_CLOSE", json.dumps({"ok": g["ok"], "checks": g["checks"], "gpu_seconds": g["gpu_seconds"]}, default=str)); return 0 if g["ok"] else 1
         if a.phase == "stats-cpu":
             s1 = stats_cpu(a.workers, smoke=smoke_outputs); print("STATS", json.dumps({"ok": s1["ok"], "sha_reproduced": s1["b1_path_reproduces_locked_sha"], "max_abs_diff": s1["max_abs_diff"], "bitwise": all(all(v["bitwise_vs_locked"].values()) for v in s1["independent_float64_operator_path"].values()), "seconds": s1["seconds"]}), flush=True)
             outcome["ok"] = s1["ok"] if not smoke_outputs else True; return 0
+        costs = None
+        if a.phase == "bench" and gpu:                                                                                    # fix #4: the replay cost is resolved from the records BEFORE anything occupies the card
+            costs = {"replay": replay_cost_input()}; costs["val_seconds_per_cycle_replay"] = costs["replay"]["seconds_per_cycle"]
+            print("BENCH_COST_INPUTS replay", json.dumps({"seconds_per_cycle": costs["replay"]["seconds_per_cycle"], "timing_source": costs["replay"]["timing_source"]["path"], "fresh_cycles": costs["replay"]["timing_source"]["cycles"], "seconds": costs["replay"]["timing_source"]["seconds"]}), flush=True)
         ctx = Ctx(device); ctx.device_info = dev
         def guard():
             X.resume_guard("F1", running_unledgered=time.time() - T_IMPORT0)
@@ -891,7 +1016,9 @@ def main() -> int:
                                          "local_vs_true": s5["local_index_error_reproduction"], "counts_match": s5["report_weighted_counts"]["match"], "old_rmse_match": s5["old_report_weighted_rmse_match"], "station_equal_T2M": {k: v for k, v in s5["station_equal_rmse_by_gid"].items() if k.startswith("T2M")}}), flush=True)
             outcome["ok"] = bool(s4["ok"] and s5["ok"]) if not smoke_outputs else True; return 0
         if a.phase == "bench":
-            s6 = bench(ctx, steps=a.steps); guard(); print("BENCH", json.dumps({k: s6[k] for k in ("ok", "steps", "step_s_median", "step_s_p90", "data_wait_s_mean", "data_wait_s_p90", "val_seconds_per_cycle_replay", "f3_seconds_per_cycle_smoke", "F2_real_s42_estimate_h", "F3_estimate_h", "remaining_seconds_at_bench", "F2_fits", "F3_fits", "total_fits", "resume_roundtrip_ok", "init_restored_after_bench")}), flush=True)
+            if gpu:                                                                                                            # fix #4: the F3 cost is probed on the real four-arm entry (stand-in weights, cost only) before the Trainer is built
+                costs["f3"] = f3_cost_input(ctx); costs["f3_seconds_per_cycle"] = costs["f3"]["seconds_per_cycle"]; costs["ok"] = True
+            s6 = bench(ctx, steps=a.steps, costs=costs); guard(); print("BENCH", json.dumps({k: s6[k] for k in ("ok", "steps", "step_s_median", "step_s_p90", "data_wait_s_mean", "data_wait_s_p90", "val_seconds_per_cycle_replay", "f3_seconds_per_cycle_smoke", "F2_real_s42_estimate_h", "F3_estimate_h", "remaining_seconds_at_bench", "F2_fits", "F3_fits", "total_fits", "resume_roundtrip_ok", "init_restored_after_bench")}), flush=True)
             outcome["ok"] = s6["ok"]; return 0 if s6["ok"] else 1
         raise SystemExit(f"unknown phase {a.phase}")
     except SystemExit as e:
@@ -901,7 +1028,7 @@ def main() -> int:
     finally:
         X.ledger_add("inference", phase="F1", stage=stage, gpu_seconds=round(time.time() - T_IMPORT0, 1) if gpu else 0.0, wall_seconds=round(time.time() - T_IMPORT0, 1), ok=outcome["ok"], error=outcome["error"],
                      git_head=R.git_head(), device=(os.environ.get("CUDA_VISIBLE_DEVICES") if gpu else "cpu"), smoke=smoke_outputs, preflight=pre, authorized=(st.get("state") == "F1_RESUMED" and not pre),
-                     resume_id=(auth.get("resume_id") if not pre else None), gap_timeout_s=a.gap_timeout, phase_timeout_s=(a.phase_timeout or (120.0 if a.limit else PHASE_DEADLINE.get(a.phase, 0.0))))
+                     resume_id=(auth.get("resume_id") if not pre else None), authorization_mode=(auth.get("mode", "formal") if not pre else None), gap_timeout_s=a.gap_timeout, phase_timeout_s=(a.phase_timeout or (120.0 if a.limit else PHASE_DEADLINE.get(a.phase, 0.0))))
 
 
 if __name__ == "__main__":
