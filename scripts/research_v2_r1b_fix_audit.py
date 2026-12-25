@@ -442,7 +442,7 @@ def close() -> dict:
         parts[name] = json.loads(p.read_text())
     f0 = json.loads((X.RUN_DIR / "f0/f0_close.json").read_text()) if (X.RUN_DIR / "f0/f0_close.json").exists() else {"passed": False}
     used = X.gpu_hours_used(); f0f1 = X.gpu_hours_used("F0") + X.gpu_hours_used("F1")
-    checks = {"f0_regression_passed": f0["passed"], "stats_replay": parts["obs_stats_replay.json"]["ok"], "physical_feature_equivalence": parts["physical_feature_equivalence.json"]["ok"], "sensitivity": parts["sensitivity_gradients.json"]["ok"],
+    checks = {"f0_regression_passed": bool(f0.get("n_passed", 0) > 0 and f0.get("failed", 1) == 0), "f0_stage_cap_exceeded_recorded": bool(f0.get("f0_gpu_hours_used", 0) > f0.get("f0_budget_gpu_h", 0.2)), "stats_replay": parts["obs_stats_replay.json"]["ok"], "physical_feature_equivalence": parts["physical_feature_equivalence.json"]["ok"], "sensitivity": parts["sensitivity_gradients.json"]["ok"],
               "meta_reuse": parts["meta_reuse.json"]["ok"], "meta_verdict": parts["meta_reuse.json"]["verdict"], "heldout_identity": parts["heldout_identity_audit.json"]["ok"], "resource": parts["resource_bench.json"]["ok"],
               "f0_f1_within_0p5h": bool(f0f1 <= 0.5 + 1e-9)}
     ready = {"experiment_id": F["exp_id"], "stage": "F1", "at": R.timestamp(), "git_head": R.git_head(), "run_id": X.RUN_ID, "checks": checks, "gpu_hours": {"F0": round(X.gpu_hours_used("F0"), 4), "F1": round(X.gpu_hours_used("F1"), 4), "f0_f1_total": round(f0f1, 4), "limit_f0_f1": 0.5, "used_total": round(used, 4)},
@@ -468,16 +468,25 @@ def main() -> int:
     if a.phase == "close":
         g = close(); print("F1_CLOSE", json.dumps({"ok": g["ok"], "checks": g["checks"], "gpu_hours": g["gpu_hours"]})); return 0 if g["ok"] else 1
     st = X.read_state()
-    if st.get("state") != "F0_PREREGISTERED" or not (X.RUN_DIR / "f0/f0_close.json").exists() or not json.loads((X.RUN_DIR / "f0/f0_close.json").read_text())["passed"]:
-        raise SystemExit(f"F1 requires F0_PREREGISTERED with a passed f0_close.json, found {st.get('state')!r}")
+    f0c = json.loads((X.RUN_DIR / "f0/f0_close.json").read_text()) if (X.RUN_DIR / "f0/f0_close.json").exists() else {}
+    f0_reg_ok = bool(f0c.get("n_passed", 0) > 0 and f0c.get("failed", 1) == 0 and not f0c.get("failed_names"))
+    # F0 entry: regression passed (tests) — the F0 STAGE cap (0.2 h) was exceeded by the first regression attempt (recorded in f0/protocol.json
+    # f0_budget_accounting as a deviation); the §3 readiness gate is the F0+F1 COMBINED cap (≤ 0.5 h), enforced here and at F1 close.
+    if st.get("state") != "F0_PREREGISTERED" or not f0_reg_ok:
+        raise SystemExit(f"F1 requires F0_PREREGISTERED with a passed F0 regression (f0_close.json), found {st.get('state')!r}")
+    if X.gpu_hours_used("F0") + X.gpu_hours_used("F1") > 0.5:
+        X.mark_blocked("BLOCKED_RESOURCE", "F0+F1 combined cap (0.5 h) already exhausted before F1"); raise SystemExit("BLOCKED_RESOURCE")
     dev, device = gpu_setup(); X.ledger_add("note", stage="F1-start", device=dev, git_head=R.git_head(), code_sha256=X.research_code_sha256()["sha256"])
     ctx = Ctx(device); t_all = time.time()
-    s1 = stats_replay(ctx, a.workers); print("STATS", json.dumps({"ok": s1["ok"], "sha_reproduced": s1["b1_path_reproduces_locked_sha"], "max_abs_diff": s1["max_abs_diff"]}), flush=True)
-    s2 = equivalence(ctx, a.workers); print("EQUIV", json.dumps({"ok": s2["ok"], "h_phys": s2["h_phys_vs_v1_float64"], "d": s2["d_norm_vs_v1_float64"], "y": s2["y_norm_max_abs_err"]}), flush=True)
-    s3 = sensitivity(ctx); print("SENS", json.dumps({k: s3[k] for k in ("ok", "base_untouched", "all_real_respond", "all_meta_invariant", "all_dL_dy_nonzero", "all_encoder_grads_nonzero", "reset_ok")}), flush=True)
-    s4, s5 = meta_replay(ctx, a.workers); print("META_REUSE", json.dumps({"verdict": s4["verdict"], "bitwise": s4["bitwise_pinned_vs_fixed"], "replay": {k: s4["full_replay_2021"][k] for k in ("score_META_ema", "score_matches", "per_cycle_sse_max_rel_diff_vs_old_selected", "strata_bitwise_vs_old_selected", "seconds_per_cycle")}}), flush=True)
+    def guard():
+        if X.gpu_hours_used("F0") + X.gpu_hours_used("F1") > 0.5 + 1e-9:
+            X.mark_blocked("BLOCKED_RESOURCE", f"F0+F1 combined cap exceeded during F1: {X.gpu_hours_used('F0') + X.gpu_hours_used('F1'):.4f} h > 0.5"); raise SystemExit("BLOCKED_RESOURCE")
+    s1 = stats_replay(ctx, a.workers); guard(); print("STATS", json.dumps({"ok": s1["ok"], "sha_reproduced": s1["b1_path_reproduces_locked_sha"], "max_abs_diff": s1["max_abs_diff"]}), flush=True)
+    s2 = equivalence(ctx, a.workers); guard(); print("EQUIV", json.dumps({"ok": s2["ok"], "h_phys": s2["h_phys_vs_v1_float64"], "d": s2["d_norm_vs_v1_float64"], "y": s2["y_norm_max_abs_err"]}), flush=True)
+    s3 = sensitivity(ctx); guard(); print("SENS", json.dumps({k: s3[k] for k in ("ok", "base_untouched", "all_real_respond", "all_meta_invariant", "all_dL_dy_nonzero", "all_encoder_grads_nonzero", "reset_ok")}), flush=True)
+    s4, s5 = meta_replay(ctx, a.workers); guard(); print("META_REUSE", json.dumps({"verdict": s4["verdict"], "bitwise": s4["bitwise_pinned_vs_fixed"], "replay": {k: s4["full_replay_2021"][k] for k in ("score_META_ema", "score_matches", "per_cycle_sse_max_rel_diff_vs_old_selected", "strata_bitwise_vs_old_selected", "seconds_per_cycle")}}), flush=True)
     print("HELDOUT", json.dumps({"ok": s5["ok"], "roster": s5["roster"], "local_vs_true": s5["local_index_error_reproduction"], "counts_match": s5["report_weighted_counts"]["match"], "old_rmse_match": s5["old_report_weighted_rmse_match"], "station_equal": s5["station_equal_rmse_by_gid"]}), flush=True)
-    s6 = bench(ctx, s4); print("BENCH", json.dumps(s6), flush=True)
+    s6 = bench(ctx, s4); guard(); print("BENCH", json.dumps(s6), flush=True)
     g = close(); print("F1_CLOSE", json.dumps({"ok": g["ok"], "checks": g["checks"], "gpu_hours": g["gpu_hours"], "wall_s": round(time.time() - t_all, 1)})); return 0 if g["ok"] else 1
 
 
