@@ -1,0 +1,1713 @@
+{
+ "experiment_id": "research_v2_r1b_fix",
+ "stage": "F0",
+ "registered_at": "2026-12-25T15:49:17",
+ "git_head": "540f69d6310d50cca6ac0ca22bb3a43e3a79fa7b",
+ "origin_main": "540f69d6310d50cca6ac0ca22bb3a43e3a79fa7b",
+ "run_id": "20261225T072101Z",
+ "run_root": {
+  "run_dir": "/home/user/hdd/jialiang/offgrid-da/data/research_v2_r1b_fix/20261225T072101Z",
+  "logical": "/home/user/ssd/jialiang/Projects/offgrid-da/outputs/research_v2_r1b_fix/20261225T072101Z",
+  "resolved": "/home/user/hdd/jialiang/offgrid-da/data/research_v2_r1b_fix/20261225T072101Z",
+  "device": {
+   "exists": true,
+   "resolved": "/home/user/hdd/jialiang/offgrid-da/data/research_v2_r1b_fix",
+   "st_dev": 2048,
+   "mount": "/home/user/hdd",
+   "source": "/dev/sda",
+   "fstype": "ext4"
+  },
+  "hdd_free_TiB": 22.076,
+  "mode": "0o775"
+ },
+ "old_r1b_run_dir_read_only": "/home/user/hdd/jialiang/offgrid-da/data/research_v2_r1b/20261225T182136Z",
+ "plan": {
+  "plan_path": "docs/RESEARCH_V2_R1BFix_INNOVATION_UNIT_PLAN.md",
+  "plan_commit": "d91a6e26464af5faa6f991ace7829b0c3cb1f7c3",
+  "plan_index_commit": "852d9847fb3ef5f56b5aa7c188efc82e13982332",
+  "plan_content_sha256": "0503b6f4f1e859b1a67dbc283d72ccf4c96df7f193dbb322836b70fb9e2db87d",
+  "baseline": "3870194932b279ab68bbbcbe9ed8f2ff831f641f",
+  "content_sha256_now": "0503b6f4f1e859b1a67dbc283d72ccf4c96df7f193dbb322836b70fb9e2db87d",
+  "commit_is_ancestor": true,
+  "index_commit_is_ancestor": true,
+  "baseline_is_ancestor": true
+ },
+ "version_audit": {
+  "release": {
+   "state": "READY_FOR_D5",
+   "signature": "1b6ffde3be94e34fbcb1db8dd51e069d987c1c740e7acf52738dd1c27068d026",
+   "signature_expected": "1b6ffde3be94e34fbcb1db8dd51e069d987c1c740e7acf52738dd1c27068d026",
+   "signature_ok": true,
+   "run_code_sha256": "772b4ae07e0051b1fe284be5c78fffb13cc048b355f56adb0db3bc9945de39b3",
+   "pipeline_code_now": "772b4ae07e0051b1fe284be5c78fffb13cc048b355f56adb0db3bc9945de39b3",
+   "pipeline_ok": true,
+   "ready_copy_equals_release": true,
+   "git_head_at_issue": "84005c2840d5d3e7053c58afa6c2fa23b4617779",
+   "n_history": 23,
+   "reissue_reason": "binding corrected before first use",
+   "require_ready_signature": "1b6ffde3be94e34fbcb1db8dd51e069d987c1c740e7acf52738dd1c27068d026"
+  },
+  "nc_freeze": {
+   "status": "NC_READY",
+   "reload_ok": true,
+   "reload_pending": false,
+   "terminal": true,
+   "nc_ready_json_equals_status": true,
+   "n_samples": 14612,
+   "per_phase": {
+    "0": 3653,
+    "6": 3653,
+    "12": 3653,
+    "18": 3653
+   },
+   "counts_ok": true,
+   "ids_unique": true,
+   "cross_month_frame_continuity": true,
+   "release_signature": "c46743745f7461a13d476e1f10ccb84c65a13a461e3085535006bac8641a027f",
+   "release_signature_expected": "c46743745f7461a13d476e1f10ccb84c65a13a461e3085535006bac8641a027f",
+   "release_signature_ok": true,
+   "active_calendar_signature": "45eba7152e0c7ddb01c1e98778ebf1f464f6f2e74cb930d8e0909c09022bff72",
+   "thresholds_e2_sha256": "1422a6bcad6552da859829be958322168d56eafa854c74d0ec626a258ed25a7e",
+   "thresholds_ok": true,
+   "n_month_manifests": 120,
+   "loader_signature": "e3667d59f9ec2fc15d165f6a0ab5b9a2bd20fdf8dcda0893f58b4aa70e11f6469fd561e6a65b742570648989055822968cf99dbcde2a730c26aa4ec2bb7cb8b7",
+   "reload_in_new_process": {
+    "loaded": true,
+    "train_cycles": 14612,
+    "reload_test": {
+     "checks": {
+      "20180101T00Z": "refused: RoleError",
+      "20210101T00Z": "refused: RoleError",
+      "20230101T00Z": "refused: RoleError",
+      "20080101T00Z": "resolved"
+     },
+     "ok": true
+    }
+   }
+  },
+  "stats_files": {
+   "state_stats": {
+    "path": "/home/user/hdd/jialiang/offgrid-da/data/dataset_v2_plan_e/20261221b/stats/state_stats.json",
+    "sha256": "f5c5902a4397dd10327a01a9ad98ce5dc460d662d2aca99b1b7bcfcdecafad9f",
+    "recorded_in_freeze": "f5c5902a4397dd10327a01a9ad98ce5dc460d662d2aca99b1b7bcfcdecafad9f",
+    "ok": true
+   },
+   "loss_weights": {
+    "path": "/home/user/hdd/jialiang/offgrid-da/data/dataset_v2_plan_e/20261221b/stats/loss_weights.json",
+    "sha256": "78468c70dad0c07cc0b17c4d21b5a3836a85b15f978ea89e25957bc883d55aaa",
+    "recorded_in_freeze": "78468c70dad0c07cc0b17c4d21b5a3836a85b15f978ea89e25957bc883d55aaa",
+    "ok": true
+   }
+  },
+  "seal_2023": {
+   "SEALED_sha256": "bbdf609cb159cf72bcef4daf1594ce23f45b78629518fbfa917d97453e69b113",
+   "sealed_expected": "bbdf609cb159cf72bcef4daf1594ce23f45b78629518fbfa917d97453e69b113",
+   "superseded": {
+    "SEALED_superseded_1_20261223T172049.json": "bde3d1f4fbecb4e4f9fcf2261624609e66a39b764ff7da4579ee8e1bc06e09e4"
+   },
+   "superseded_expected": "bde3d1f4fbecb4e4f9fcf2261624609e66a39b764ff7da4579ee8e1bc06e09e4",
+   "successor_sha256": "c6e501d673c3c39a0eba5a5b17629c9931641be81b8b855b977ee2dc22018872",
+   "successor_expected": "c6e501d673c3c39a0eba5a5b17629c9931641be81b8b855b977ee2dc22018872",
+   "CURRENT": {
+    "version": 1,
+    "certificate": "seal_successor_v1.json",
+    "certificate_sha256": "c6e501d673c3c39a0eba5a5b17629c9931641be81b8b855b977ee2dc22018872",
+    "predecessor_sealed_sha256": "bbdf609cb159cf72bcef4daf1594ce23f45b78629518fbfa917d97453e69b113",
+    "published_at": "2026-12-23T20:25:04",
+    "original_seal_kept": "/home/user/hdd/jialiang/offgrid-da/data/dataset_v2_plan_e/20261221b/prep2023/SEALED.json"
+   },
+   "current_points_to_successor": true,
+   "current_predecessor_is_sealed": true,
+   "OPEN_exists": false,
+   "permit": {
+    "sealed": true,
+    "open": false,
+    "ok": false,
+    "reason": "SEALED",
+    "holder_pid": null,
+    "written": null,
+    "root": "/home/user/hdd/jialiang/offgrid-da/data/dataset_v2_plan_e/20261221b"
+   },
+   "nc_ready_terminal": true,
+   "ok": true
+  },
+  "processes": {
+   "systemd_units": "",
+   "live_d5_processes": [],
+   "supervisor_inactive": true
+  },
+  "ok": true
+ },
+ "pinned_refs": {
+  "a0_s42_best": {
+   "path": "/home/user/hdd/jialiang/offgrid-da/data/research_v2_r0_r1a/20261223T144428Z/r1a/A0_s42/best.pt",
+   "sha256": "8bfdb03ac601b859bd949fca350db28e2680343c05863856e5894f9e20d8dbb3",
+   "expected": "8bfdb03ac601b859bd949fca350db28e2680343c05863856e5894f9e20d8dbb3",
+   "ok": true
+  },
+  "old_meta_s42_best": {
+   "path": "/home/user/hdd/jialiang/offgrid-da/data/research_v2_r1b/20261225T182136Z/b3/META_s42/best.pt",
+   "sha256": "d10edc7bb7882187b9f0193af2642b276676c0379ffcbf6680cb6fbec984a922",
+   "expected": "d10edc7bb7882187b9f0193af2642b276676c0379ffcbf6680cb6fbec984a922",
+   "ok": true
+  },
+  "old_real_s42_best_diagnostic_only": {
+   "path": "/home/user/hdd/jialiang/offgrid-da/data/research_v2_r1b/20261225T182136Z/b3/REAL_s42/best.pt",
+   "sha256": "adcd9e5ed881f5568e54279d96d7563094a3a7517bcbde4ce7bc5b563fb32e98",
+   "expected": "adcd9e5ed881f5568e54279d96d7563094a3a7517bcbde4ce7bc5b563fb32e98",
+   "ok": true
+  },
+  "obs_stats_s42": {
+   "path": "/home/user/hdd/jialiang/offgrid-da/data/research_v2_r1b/20261225T182136Z/b1/obs_stats_s42.json",
+   "file_sha256": "fa52463542455cce228ca7b06e03638480d14b5929e2062122bebe281f37ef11",
+   "sha256": "f17ca2d67040a1139deb91faf9b4ec93f1911cf5d866cfdf75b41ce8fb89f7f2",
+   "expected": "f17ca2d67040a1139deb91faf9b4ec93f1911cf5d866cfdf75b41ce8fb89f7f2",
+   "note": "expected = the record's internal content sha (B1 lock), not the file sha",
+   "ok": true
+  },
+  "stations_csv": {
+   "path": "/home/user/ssd/jialiang/Projects/offgrid-da/outputs/dataset_v1/cycles/metar/stations.csv",
+   "sha256": "74ae9963d276e49bab4a24bba73f7d01191a6b933e239c5e1f80bbcc5825cc87",
+   "expected": "74ae9963d276e49bab4a24bba73f7d01191a6b933e239c5e1f80bbcc5825cc87",
+   "ok": true
+  }
+ },
+ "branch_identity": {
+  "init_sha256_new": "2a5e65cee1a8e85b71a62f33d5803310cefc02d4d6ac6ca6ccfe4f9f2be220e7",
+  "init_sha256_pinned_old": "2a5e65cee1a8e85b71a62f33d5803310cefc02d4d6ac6ca6ccfe4f9f2be220e7",
+  "init_sha256_old_REAL_s42_result": "2a5e65cee1a8e85b71a62f33d5803310cefc02d4d6ac6ca6ccfe4f9f2be220e7",
+  "init_sha256_old_META_s42_result": "2a5e65cee1a8e85b71a62f33d5803310cefc02d4d6ac6ca6ccfe4f9f2be220e7",
+  "state_dict_keys_identical": true,
+  "parameters": 385204,
+  "innovation_contract": "unit_correct_v1",
+  "pinned_model_source_sha256": "09f504d9093729f347e48f1a6f5f8b3b4c538cca383a7b47718bc01024a3053d"
+ },
+ "old_results_for_reference": {
+  "META_s42": {
+   "best_score": 0.9130958890252976,
+   "best_step": 43840,
+   "steps": 43840,
+   "best_pt_sha256": "d10edc7bb7882187b9f0193af2642b276676c0379ffcbf6680cb6fbec984a922",
+   "last_pt_sha256": "b6b86c1a96bf8dc542916b272a32c0b10e96c5ed778610fc6db8cd45f86d3b9b",
+   "u_init_sha256": "2a5e65cee1a8e85b71a62f33d5803310cefc02d4d6ac6ca6ccfe4f9f2be220e7"
+  },
+  "REAL_s42_old_buggy_diagnostic_only": {
+   "best_score": 0.9131365758981561,
+   "best_step": 43840,
+   "steps": 43840,
+   "best_pt_sha256": "adcd9e5ed881f5568e54279d96d7563094a3a7517bcbde4ce7bc5b563fb32e98",
+   "u_init_sha256": "2a5e65cee1a8e85b71a62f33d5803310cefc02d4d6ac6ca6ccfe4f9f2be220e7"
+  },
+  "per_cycle_selected_meta": "/home/user/hdd/jialiang/offgrid-da/data/research_v2_r1b/20261225T182136Z/b3/META_s42/per_cycle_val_selected.jsonl",
+  "per_cycle_selected_meta_sha256": "6f779d2a08ce697350e2304a189494ba451fd4c07d81d711f8c80f0cdd6bb8a0"
+ },
+ "gate_matrix": {
+  "checks": 148,
+  "passed": 148,
+  "failed": 0,
+  "opener_calls_total": 0,
+  "by_expected": {
+   "SealedYearError": 105,
+   "RoleError": 26,
+   "PurposeError": 17
+  }
+ },
+ "gate_matrix_rows": [
+  {
+   "purpose": "research_nc_fit",
+   "kind": "(any)",
+   "cycle": "-",
+   "expected": "PurposeError",
+   "actual": "PurposeError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "research_nc_val",
+   "kind": "(any)",
+   "cycle": "-",
+   "expected": "PurposeError",
+   "actual": "PurposeError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "research_r0_native",
+   "kind": "(any)",
+   "cycle": "-",
+   "expected": "PurposeError",
+   "actual": "PurposeError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "research_metadata",
+   "kind": "(any)",
+   "cycle": "-",
+   "expected": "PurposeError",
+   "actual": "PurposeError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "research_da",
+   "kind": "(any)",
+   "cycle": "-",
+   "expected": "PurposeError",
+   "actual": "PurposeError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "nc_fit",
+   "kind": "(any)",
+   "cycle": "-",
+   "expected": "PurposeError",
+   "actual": "PurposeError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "loader_nc",
+   "kind": "(any)",
+   "cycle": "-",
+   "expected": "PurposeError",
+   "actual": "PurposeError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "nc_prep",
+   "kind": "(any)",
+   "cycle": "-",
+   "expected": "PurposeError",
+   "actual": "PurposeError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "replay_2019",
+   "kind": "(any)",
+   "cycle": "-",
+   "expected": "PurposeError",
+   "actual": "PurposeError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "calibration_2019",
+   "kind": "(any)",
+   "cycle": "-",
+   "expected": "PurposeError",
+   "actual": "PurposeError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "prep2023",
+   "kind": "(any)",
+   "cycle": "-",
+   "expected": "PurposeError",
+   "actual": "PurposeError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "loader_test",
+   "kind": "(any)",
+   "cycle": "-",
+   "expected": "PurposeError",
+   "actual": "PurposeError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "metadata",
+   "kind": "(any)",
+   "cycle": "-",
+   "expected": "PurposeError",
+   "actual": "PurposeError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "nc_fit",
+   "kind": "(any)",
+   "cycle": "-",
+   "expected": "PurposeError",
+   "actual": "PurposeError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "prep2023",
+   "kind": "(any)",
+   "cycle": "-",
+   "expected": "PurposeError",
+   "actual": "PurposeError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "loader_test",
+   "kind": "(any)",
+   "cycle": "-",
+   "expected": "PurposeError",
+   "actual": "PurposeError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "research_da",
+   "kind": "(any)",
+   "cycle": "-",
+   "expected": "PurposeError",
+   "actual": "PurposeError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "r1b_fit",
+   "kind": "background",
+   "cycle": "20220101T00Z",
+   "expected": "SealedYearError",
+   "actual": "SealedYearError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "r1b_eval_context",
+   "kind": "background",
+   "cycle": "20220101T00Z",
+   "expected": "SealedYearError",
+   "actual": "SealedYearError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "r1b_eval_heldout",
+   "kind": "background",
+   "cycle": "20220101T00Z",
+   "expected": "SealedYearError",
+   "actual": "SealedYearError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "r1b_fit",
+   "kind": "era5",
+   "cycle": "20220101T00Z",
+   "expected": "SealedYearError",
+   "actual": "SealedYearError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "r1b_eval_context",
+   "kind": "era5",
+   "cycle": "20220101T00Z",
+   "expected": "SealedYearError",
+   "actual": "SealedYearError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "r1b_eval_heldout",
+   "kind": "era5",
+   "cycle": "20220101T00Z",
+   "expected": "SealedYearError",
+   "actual": "SealedYearError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "r1b_fit",
+   "kind": "metar_view",
+   "cycle": "20220101T00Z",
+   "expected": "SealedYearError",
+   "actual": "SealedYearError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "r1b_eval_context",
+   "kind": "metar_view",
+   "cycle": "20220101T00Z",
+   "expected": "SealedYearError",
+   "actual": "SealedYearError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "r1b_eval_heldout",
+   "kind": "metar_view",
+   "cycle": "20220101T00Z",
+   "expected": "SealedYearError",
+   "actual": "SealedYearError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "r1b_fit",
+   "kind": "aircraft_view",
+   "cycle": "20220101T00Z",
+   "expected": "SealedYearError",
+   "actual": "SealedYearError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "r1b_eval_context",
+   "kind": "aircraft_view",
+   "cycle": "20220101T00Z",
+   "expected": "SealedYearError",
+   "actual": "SealedYearError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "r1b_eval_heldout",
+   "kind": "aircraft_view",
+   "cycle": "20220101T00Z",
+   "expected": "SealedYearError",
+   "actual": "SealedYearError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "r1b_fit",
+   "kind": "drifter_view",
+   "cycle": "20220101T00Z",
+   "expected": "SealedYearError",
+   "actual": "SealedYearError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "r1b_eval_context",
+   "kind": "drifter_view",
+   "cycle": "20220101T00Z",
+   "expected": "SealedYearError",
+   "actual": "SealedYearError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "r1b_eval_heldout",
+   "kind": "drifter_view",
+   "cycle": "20220101T00Z",
+   "expected": "SealedYearError",
+   "actual": "SealedYearError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "r1b_fit",
+   "kind": "background",
+   "cycle": "20221231T18Z",
+   "expected": "SealedYearError",
+   "actual": "SealedYearError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "r1b_eval_context",
+   "kind": "background",
+   "cycle": "20221231T18Z",
+   "expected": "SealedYearError",
+   "actual": "SealedYearError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "r1b_eval_heldout",
+   "kind": "background",
+   "cycle": "20221231T18Z",
+   "expected": "SealedYearError",
+   "actual": "SealedYearError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "r1b_fit",
+   "kind": "era5",
+   "cycle": "20221231T18Z",
+   "expected": "SealedYearError",
+   "actual": "SealedYearError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "r1b_eval_context",
+   "kind": "era5",
+   "cycle": "20221231T18Z",
+   "expected": "SealedYearError",
+   "actual": "SealedYearError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "r1b_eval_heldout",
+   "kind": "era5",
+   "cycle": "20221231T18Z",
+   "expected": "SealedYearError",
+   "actual": "SealedYearError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "r1b_fit",
+   "kind": "metar_view",
+   "cycle": "20221231T18Z",
+   "expected": "SealedYearError",
+   "actual": "SealedYearError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "r1b_eval_context",
+   "kind": "metar_view",
+   "cycle": "20221231T18Z",
+   "expected": "SealedYearError",
+   "actual": "SealedYearError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "r1b_eval_heldout",
+   "kind": "metar_view",
+   "cycle": "20221231T18Z",
+   "expected": "SealedYearError",
+   "actual": "SealedYearError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "r1b_fit",
+   "kind": "aircraft_view",
+   "cycle": "20221231T18Z",
+   "expected": "SealedYearError",
+   "actual": "SealedYearError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "r1b_eval_context",
+   "kind": "aircraft_view",
+   "cycle": "20221231T18Z",
+   "expected": "SealedYearError",
+   "actual": "SealedYearError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "r1b_eval_heldout",
+   "kind": "aircraft_view",
+   "cycle": "20221231T18Z",
+   "expected": "SealedYearError",
+   "actual": "SealedYearError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "r1b_fit",
+   "kind": "drifter_view",
+   "cycle": "20221231T18Z",
+   "expected": "SealedYearError",
+   "actual": "SealedYearError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "r1b_eval_context",
+   "kind": "drifter_view",
+   "cycle": "20221231T18Z",
+   "expected": "SealedYearError",
+   "actual": "SealedYearError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "r1b_eval_heldout",
+   "kind": "drifter_view",
+   "cycle": "20221231T18Z",
+   "expected": "SealedYearError",
+   "actual": "SealedYearError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "r1b_fit",
+   "kind": "background",
+   "cycle": "20230101T00Z",
+   "expected": "SealedYearError",
+   "actual": "SealedYearError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "r1b_eval_context",
+   "kind": "background",
+   "cycle": "20230101T00Z",
+   "expected": "SealedYearError",
+   "actual": "SealedYearError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "r1b_eval_heldout",
+   "kind": "background",
+   "cycle": "20230101T00Z",
+   "expected": "SealedYearError",
+   "actual": "SealedYearError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "r1b_fit",
+   "kind": "era5",
+   "cycle": "20230101T00Z",
+   "expected": "SealedYearError",
+   "actual": "SealedYearError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "r1b_eval_context",
+   "kind": "era5",
+   "cycle": "20230101T00Z",
+   "expected": "SealedYearError",
+   "actual": "SealedYearError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "r1b_eval_heldout",
+   "kind": "era5",
+   "cycle": "20230101T00Z",
+   "expected": "SealedYearError",
+   "actual": "SealedYearError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "r1b_fit",
+   "kind": "metar_view",
+   "cycle": "20230101T00Z",
+   "expected": "SealedYearError",
+   "actual": "SealedYearError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "r1b_eval_context",
+   "kind": "metar_view",
+   "cycle": "20230101T00Z",
+   "expected": "SealedYearError",
+   "actual": "SealedYearError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "r1b_eval_heldout",
+   "kind": "metar_view",
+   "cycle": "20230101T00Z",
+   "expected": "SealedYearError",
+   "actual": "SealedYearError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "r1b_fit",
+   "kind": "aircraft_view",
+   "cycle": "20230101T00Z",
+   "expected": "SealedYearError",
+   "actual": "SealedYearError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "r1b_eval_context",
+   "kind": "aircraft_view",
+   "cycle": "20230101T00Z",
+   "expected": "SealedYearError",
+   "actual": "SealedYearError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "r1b_eval_heldout",
+   "kind": "aircraft_view",
+   "cycle": "20230101T00Z",
+   "expected": "SealedYearError",
+   "actual": "SealedYearError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "r1b_fit",
+   "kind": "drifter_view",
+   "cycle": "20230101T00Z",
+   "expected": "SealedYearError",
+   "actual": "SealedYearError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "r1b_eval_context",
+   "kind": "drifter_view",
+   "cycle": "20230101T00Z",
+   "expected": "SealedYearError",
+   "actual": "SealedYearError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "r1b_eval_heldout",
+   "kind": "drifter_view",
+   "cycle": "20230101T00Z",
+   "expected": "SealedYearError",
+   "actual": "SealedYearError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "r1b_fit",
+   "kind": "background",
+   "cycle": "20231231T18Z",
+   "expected": "SealedYearError",
+   "actual": "SealedYearError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "r1b_eval_context",
+   "kind": "background",
+   "cycle": "20231231T18Z",
+   "expected": "SealedYearError",
+   "actual": "SealedYearError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "r1b_eval_heldout",
+   "kind": "background",
+   "cycle": "20231231T18Z",
+   "expected": "SealedYearError",
+   "actual": "SealedYearError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "r1b_fit",
+   "kind": "era5",
+   "cycle": "20231231T18Z",
+   "expected": "SealedYearError",
+   "actual": "SealedYearError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "r1b_eval_context",
+   "kind": "era5",
+   "cycle": "20231231T18Z",
+   "expected": "SealedYearError",
+   "actual": "SealedYearError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "r1b_eval_heldout",
+   "kind": "era5",
+   "cycle": "20231231T18Z",
+   "expected": "SealedYearError",
+   "actual": "SealedYearError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "r1b_fit",
+   "kind": "metar_view",
+   "cycle": "20231231T18Z",
+   "expected": "SealedYearError",
+   "actual": "SealedYearError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "r1b_eval_context",
+   "kind": "metar_view",
+   "cycle": "20231231T18Z",
+   "expected": "SealedYearError",
+   "actual": "SealedYearError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "r1b_eval_heldout",
+   "kind": "metar_view",
+   "cycle": "20231231T18Z",
+   "expected": "SealedYearError",
+   "actual": "SealedYearError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "r1b_fit",
+   "kind": "aircraft_view",
+   "cycle": "20231231T18Z",
+   "expected": "SealedYearError",
+   "actual": "SealedYearError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "r1b_eval_context",
+   "kind": "aircraft_view",
+   "cycle": "20231231T18Z",
+   "expected": "SealedYearError",
+   "actual": "SealedYearError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "r1b_eval_heldout",
+   "kind": "aircraft_view",
+   "cycle": "20231231T18Z",
+   "expected": "SealedYearError",
+   "actual": "SealedYearError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "r1b_fit",
+   "kind": "drifter_view",
+   "cycle": "20231231T18Z",
+   "expected": "SealedYearError",
+   "actual": "SealedYearError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "r1b_eval_context",
+   "kind": "drifter_view",
+   "cycle": "20231231T18Z",
+   "expected": "SealedYearError",
+   "actual": "SealedYearError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "r1b_eval_heldout",
+   "kind": "drifter_view",
+   "cycle": "20231231T18Z",
+   "expected": "SealedYearError",
+   "actual": "SealedYearError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "r1b_fit",
+   "kind": "background",
+   "cycle": "20240101T00Z",
+   "expected": "SealedYearError",
+   "actual": "SealedYearError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "r1b_eval_context",
+   "kind": "background",
+   "cycle": "20240101T00Z",
+   "expected": "SealedYearError",
+   "actual": "SealedYearError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "r1b_eval_heldout",
+   "kind": "background",
+   "cycle": "20240101T00Z",
+   "expected": "SealedYearError",
+   "actual": "SealedYearError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "r1b_fit",
+   "kind": "era5",
+   "cycle": "20240101T00Z",
+   "expected": "SealedYearError",
+   "actual": "SealedYearError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "r1b_eval_context",
+   "kind": "era5",
+   "cycle": "20240101T00Z",
+   "expected": "SealedYearError",
+   "actual": "SealedYearError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "r1b_eval_heldout",
+   "kind": "era5",
+   "cycle": "20240101T00Z",
+   "expected": "SealedYearError",
+   "actual": "SealedYearError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "r1b_fit",
+   "kind": "metar_view",
+   "cycle": "20240101T00Z",
+   "expected": "SealedYearError",
+   "actual": "SealedYearError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "r1b_eval_context",
+   "kind": "metar_view",
+   "cycle": "20240101T00Z",
+   "expected": "SealedYearError",
+   "actual": "SealedYearError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "r1b_eval_heldout",
+   "kind": "metar_view",
+   "cycle": "20240101T00Z",
+   "expected": "SealedYearError",
+   "actual": "SealedYearError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "r1b_fit",
+   "kind": "aircraft_view",
+   "cycle": "20240101T00Z",
+   "expected": "SealedYearError",
+   "actual": "SealedYearError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "r1b_eval_context",
+   "kind": "aircraft_view",
+   "cycle": "20240101T00Z",
+   "expected": "SealedYearError",
+   "actual": "SealedYearError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "r1b_eval_heldout",
+   "kind": "aircraft_view",
+   "cycle": "20240101T00Z",
+   "expected": "SealedYearError",
+   "actual": "SealedYearError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "r1b_fit",
+   "kind": "drifter_view",
+   "cycle": "20240101T00Z",
+   "expected": "SealedYearError",
+   "actual": "SealedYearError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "r1b_eval_context",
+   "kind": "drifter_view",
+   "cycle": "20240101T00Z",
+   "expected": "SealedYearError",
+   "actual": "SealedYearError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "r1b_eval_heldout",
+   "kind": "drifter_view",
+   "cycle": "20240101T00Z",
+   "expected": "SealedYearError",
+   "actual": "SealedYearError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "r1b_fit",
+   "kind": "background",
+   "cycle": "20250715T12Z",
+   "expected": "SealedYearError",
+   "actual": "SealedYearError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "r1b_eval_context",
+   "kind": "background",
+   "cycle": "20250715T12Z",
+   "expected": "SealedYearError",
+   "actual": "SealedYearError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "r1b_eval_heldout",
+   "kind": "background",
+   "cycle": "20250715T12Z",
+   "expected": "SealedYearError",
+   "actual": "SealedYearError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "r1b_fit",
+   "kind": "era5",
+   "cycle": "20250715T12Z",
+   "expected": "SealedYearError",
+   "actual": "SealedYearError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "r1b_eval_context",
+   "kind": "era5",
+   "cycle": "20250715T12Z",
+   "expected": "SealedYearError",
+   "actual": "SealedYearError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "r1b_eval_heldout",
+   "kind": "era5",
+   "cycle": "20250715T12Z",
+   "expected": "SealedYearError",
+   "actual": "SealedYearError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "r1b_fit",
+   "kind": "metar_view",
+   "cycle": "20250715T12Z",
+   "expected": "SealedYearError",
+   "actual": "SealedYearError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "r1b_eval_context",
+   "kind": "metar_view",
+   "cycle": "20250715T12Z",
+   "expected": "SealedYearError",
+   "actual": "SealedYearError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "r1b_eval_heldout",
+   "kind": "metar_view",
+   "cycle": "20250715T12Z",
+   "expected": "SealedYearError",
+   "actual": "SealedYearError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "r1b_fit",
+   "kind": "aircraft_view",
+   "cycle": "20250715T12Z",
+   "expected": "SealedYearError",
+   "actual": "SealedYearError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "r1b_eval_context",
+   "kind": "aircraft_view",
+   "cycle": "20250715T12Z",
+   "expected": "SealedYearError",
+   "actual": "SealedYearError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "r1b_eval_heldout",
+   "kind": "aircraft_view",
+   "cycle": "20250715T12Z",
+   "expected": "SealedYearError",
+   "actual": "SealedYearError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "r1b_fit",
+   "kind": "drifter_view",
+   "cycle": "20250715T12Z",
+   "expected": "SealedYearError",
+   "actual": "SealedYearError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "r1b_eval_context",
+   "kind": "drifter_view",
+   "cycle": "20250715T12Z",
+   "expected": "SealedYearError",
+   "actual": "SealedYearError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "r1b_eval_heldout",
+   "kind": "drifter_view",
+   "cycle": "20250715T12Z",
+   "expected": "SealedYearError",
+   "actual": "SealedYearError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "r1b_fit",
+   "kind": "background",
+   "cycle": "20300101T00Z",
+   "expected": "SealedYearError",
+   "actual": "SealedYearError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "r1b_eval_context",
+   "kind": "background",
+   "cycle": "20300101T00Z",
+   "expected": "SealedYearError",
+   "actual": "SealedYearError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "r1b_eval_heldout",
+   "kind": "background",
+   "cycle": "20300101T00Z",
+   "expected": "SealedYearError",
+   "actual": "SealedYearError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "r1b_fit",
+   "kind": "era5",
+   "cycle": "20300101T00Z",
+   "expected": "SealedYearError",
+   "actual": "SealedYearError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "r1b_eval_context",
+   "kind": "era5",
+   "cycle": "20300101T00Z",
+   "expected": "SealedYearError",
+   "actual": "SealedYearError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "r1b_eval_heldout",
+   "kind": "era5",
+   "cycle": "20300101T00Z",
+   "expected": "SealedYearError",
+   "actual": "SealedYearError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "r1b_fit",
+   "kind": "metar_view",
+   "cycle": "20300101T00Z",
+   "expected": "SealedYearError",
+   "actual": "SealedYearError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "r1b_eval_context",
+   "kind": "metar_view",
+   "cycle": "20300101T00Z",
+   "expected": "SealedYearError",
+   "actual": "SealedYearError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "r1b_eval_heldout",
+   "kind": "metar_view",
+   "cycle": "20300101T00Z",
+   "expected": "SealedYearError",
+   "actual": "SealedYearError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "r1b_fit",
+   "kind": "aircraft_view",
+   "cycle": "20300101T00Z",
+   "expected": "SealedYearError",
+   "actual": "SealedYearError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "r1b_eval_context",
+   "kind": "aircraft_view",
+   "cycle": "20300101T00Z",
+   "expected": "SealedYearError",
+   "actual": "SealedYearError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "r1b_eval_heldout",
+   "kind": "aircraft_view",
+   "cycle": "20300101T00Z",
+   "expected": "SealedYearError",
+   "actual": "SealedYearError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "r1b_fit",
+   "kind": "drifter_view",
+   "cycle": "20300101T00Z",
+   "expected": "SealedYearError",
+   "actual": "SealedYearError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "r1b_eval_context",
+   "kind": "drifter_view",
+   "cycle": "20300101T00Z",
+   "expected": "SealedYearError",
+   "actual": "SealedYearError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "r1b_eval_heldout",
+   "kind": "drifter_view",
+   "cycle": "20300101T00Z",
+   "expected": "SealedYearError",
+   "actual": "SealedYearError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "r1b_fit",
+   "kind": "background",
+   "cycle": "20080105T00Z",
+   "expected": "RoleError",
+   "actual": "RoleError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "r1b_fit",
+   "kind": "era5",
+   "cycle": "20080105T00Z",
+   "expected": "RoleError",
+   "actual": "RoleError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "r1b_eval_context",
+   "kind": "background",
+   "cycle": "20080105T00Z",
+   "expected": "RoleError",
+   "actual": "RoleError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "r1b_eval_context",
+   "kind": "era5",
+   "cycle": "20080105T00Z",
+   "expected": "RoleError",
+   "actual": "RoleError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "r1b_eval_heldout",
+   "kind": "background",
+   "cycle": "20080105T00Z",
+   "expected": "RoleError",
+   "actual": "RoleError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "r1b_eval_heldout",
+   "kind": "era5",
+   "cycle": "20080105T00Z",
+   "expected": "RoleError",
+   "actual": "RoleError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "r1b_fit",
+   "kind": "background",
+   "cycle": "20120715T12Z",
+   "expected": "RoleError",
+   "actual": "RoleError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "r1b_fit",
+   "kind": "era5",
+   "cycle": "20120715T12Z",
+   "expected": "RoleError",
+   "actual": "RoleError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "r1b_eval_context",
+   "kind": "background",
+   "cycle": "20120715T12Z",
+   "expected": "RoleError",
+   "actual": "RoleError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "r1b_eval_context",
+   "kind": "era5",
+   "cycle": "20120715T12Z",
+   "expected": "RoleError",
+   "actual": "RoleError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "r1b_eval_heldout",
+   "kind": "background",
+   "cycle": "20120715T12Z",
+   "expected": "RoleError",
+   "actual": "RoleError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "r1b_eval_heldout",
+   "kind": "era5",
+   "cycle": "20120715T12Z",
+   "expected": "RoleError",
+   "actual": "RoleError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "r1b_fit",
+   "kind": "background",
+   "cycle": "20171231T18Z",
+   "expected": "RoleError",
+   "actual": "RoleError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "r1b_fit",
+   "kind": "era5",
+   "cycle": "20171231T18Z",
+   "expected": "RoleError",
+   "actual": "RoleError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "r1b_eval_context",
+   "kind": "background",
+   "cycle": "20171231T18Z",
+   "expected": "RoleError",
+   "actual": "RoleError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "r1b_eval_context",
+   "kind": "era5",
+   "cycle": "20171231T18Z",
+   "expected": "RoleError",
+   "actual": "RoleError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "r1b_eval_heldout",
+   "kind": "background",
+   "cycle": "20171231T18Z",
+   "expected": "RoleError",
+   "actual": "RoleError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "r1b_eval_heldout",
+   "kind": "era5",
+   "cycle": "20171231T18Z",
+   "expected": "RoleError",
+   "actual": "RoleError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "r1b_fit",
+   "kind": "background",
+   "cycle": "20210105T00Z",
+   "expected": "RoleError",
+   "actual": "RoleError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "r1b_eval_context",
+   "kind": "background",
+   "cycle": "20180105T00Z",
+   "expected": "RoleError",
+   "actual": "RoleError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "r1b_eval_heldout",
+   "kind": "background",
+   "cycle": "20210105T00Z",
+   "expected": "RoleError",
+   "actual": "RoleError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "r1b_fit",
+   "kind": "frame",
+   "cycle": "20180105T00Z",
+   "expected": "RoleError",
+   "actual": "RoleError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "r1b_fit",
+   "kind": "frame_dependency",
+   "cycle": "20180105T00Z",
+   "expected": "RoleError",
+   "actual": "RoleError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "r1b_fit",
+   "kind": "constants",
+   "cycle": "20180105T00Z",
+   "expected": "RoleError",
+   "actual": "RoleError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "r1b_fit",
+   "kind": "aifs_checkpoint",
+   "cycle": "20180105T00Z",
+   "expected": "RoleError",
+   "actual": "RoleError",
+   "opener_calls": 0,
+   "pass": true
+  },
+  {
+   "purpose": "r1b_fit",
+   "kind": "derived",
+   "cycle": "20180105T00Z",
+   "expected": "RoleError",
+   "actual": "RoleError",
+   "opener_calls": 0,
+   "pass": true
+  }
+ ],
+ "access_scope": {
+  "numeric": "r1b_fit 2018–2020 4,384 (U training, statistics replay, sensitivity) / r1b_eval_context 2021 1,460 (validation, META replay) / r1b_eval_heldout 2021 (identity audit + scoring only)",
+  "2008_2017": "0 numeric (NC-year gate refuses before any path / IO)",
+  "2022_2023": "0 numeric — metadata / negative tests only",
+  "2024_plus": "not accessed",
+  "old_r1b_run_root": "read-only (old checkpoints, statistics, per-cycle records); never written, never used as a warm start",
+  "aifs": "no forecast call, no cycling, no R2"
+ },
+ "repair_scope": {
+  "F0_1": "d_norm = (y_phys − H(xc_phys) − μ_d)/σ_d (support-masked); h_norm = H(xc_norm) kept bitwise as the background-condition feature; dims 25/30/18, parameters, init, state_dict unchanged",
+  "F0_2": "held-out evaluator carries the real station name + a stable gid from the frozen stations.csv (sorted names); aggregation by (gid, variable, arm); names never enter the model path",
+  "unchanged": "A0, 385,204-param DA branch, KNN (K80/48/24 @1000 km), data / loader / position rule, loss, optimizer, epoch order (seed 42), selection rule, Td zero"
+ },
+ "recipe_F2": {
+  "mode": "REAL",
+  "seed": 42,
+  "max_updates": 43840,
+  "epochs": 10,
+  "validate_every": 4384,
+  "batch_size": 1,
+  "lr": 0.0003,
+  "wd": 0.01,
+  "betas": [
+   0.9,
+   0.999
+  ],
+  "eps": 1e-08,
+  "clip": 1.0,
+  "warmup": 500,
+  "lr_floor": 0.05,
+  "ema": 0.999,
+  "init": "the original seed-42 initial values (sha verified above); NO warm start from the old REAL",
+  "selection": "min EMA composite on the full 1,460 (ties → earlier)"
+ },
+ "thresholds": {
+  "main_gain_min_pct": 0.01,
+  "boot": {
+   "n": 5000,
+   "seed": 20261223,
+   "block_days": 7,
+   "sensitivity_blocks": [
+    3,
+    14
+   ]
+  },
+  "protection_surface_pct": 0.5,
+  "protection_ocean_06_18_wind_pct": 1.0,
+  "group_review_pct": 1.0,
+  "adjacent_levels": 3,
+  "last_vs_best_pct": 0.3,
+  "last_interval_improvement_pct": 0.1
+ },
+ "budget": {
+  "F0": 0.2,
+  "F1": 0.3,
+  "F2": 5.0,
+  "F3": 0.5,
+  "total": 6.0,
+  "gpu_hours_total_new": 6.0,
+  "hdd_peak_GiB": 5,
+  "gpu_snapshot_at_prereg": [
+   {
+    "index": 0,
+    "uuid": "GPU-fa1ade55-b4bb-af7c-1698-5d2d9d8eadd9",
+    "name": "NVIDIA RTX PRO 6000 Blackwell Workstation Edition",
+    "memory_used_MiB": 90657,
+    "utilization_pct": 100
+   },
+   {
+    "index": 1,
+    "uuid": "GPU-5e147699-b743-6f35-ab7c-41ed59781114",
+    "name": "NVIDIA RTX PRO 6000 Blackwell Workstation Edition",
+    "memory_used_MiB": 15,
+    "utilization_pct": 0
+   },
+   {
+    "index": 2,
+    "uuid": "GPU-58af6913-0511-7f0b-1223-acf1f3b49c98",
+    "name": "NVIDIA RTX PRO 6000 Blackwell Workstation Edition",
+    "memory_used_MiB": 15,
+    "utilization_pct": 0
+   },
+   {
+    "index": 3,
+    "uuid": "GPU-7f325da3-4c4e-9abc-9b82-13bd9b7dac72",
+    "name": "NVIDIA RTX PRO 6000 Blackwell Workstation Edition",
+    "memory_used_MiB": 15,
+    "utilization_pct": 0
+   }
+  ],
+  "loadavg": [
+   1.35595703125,
+   1.55224609375,
+   1.78955078125
+  ],
+  "gpu_indices_allowed": [
+   2,
+   3
+  ],
+  "cpu_workers_per_task": 4,
+  "cpu_workers_total": 8,
+  "nvme_new_GiB": 0,
+  "external_downloads": 0
+ },
+ "recovery": {
+  "interrupt": "exact resume with the same configuration / order / optimizer / EMA / RNG / step (signature-bound; the signature carries the innovation contract → old checkpoints are refused)",
+  "stop": "touch <run>/STOP; BLOCKED_* needs a human",
+  "engineering_fixes_before_formal_gate": "≤ 2 per stage, science unchanged, accounted; beyond → stop and hand to the research side"
+ },
+ "code_sha256": {
+  "files": {
+   "src/offgrid_da/research_v2/r1b/__init__.py": "b43d0ecd1214d1ab2fe7471f56c34568ee1a485588b0c7604953f6cad4f60b77",
+   "src/offgrid_da/research_v2/r1b/base.py": "1ef1863deb451cc6983716f4336a4403f851697a365eeaf423d8676643eef538",
+   "src/offgrid_da/research_v2/r1b/binding.py": "6c27c806e8a4fc96a1b4c04acd89af1808636e5f9145b7888bbb0ede87085252",
+   "src/offgrid_da/research_v2/r1b/common.py": "67f90361fbdca7e667df7a9b2309e43a0ef27516f8fb77636781061c746f9eef",
+   "src/offgrid_da/research_v2/r1b/data.py": "245d0a655fbf25447d05b4b92bd857b8523b083c7acd00c79293e4e8602bbec1",
+   "src/offgrid_da/research_v2/r1b/fixref.py": "9a8926ed6394a3ac03b27aca3a074f5ac107324d08949915a3b56556c9bdfecf",
+   "src/offgrid_da/research_v2/r1b/model.py": "cc7e8eb20c7094bf60ac37e93db063f0a96bb2fbdd9c1d579b40e2e4f316145f",
+   "src/offgrid_da/research_v2/r1b/obs.py": "d7057aacd218c8bbc9c704cf66df1c91f11325bb0427979963e6ca2ad9a36cb9",
+   "src/offgrid_da/research_v2/r1b/train.py": "64d4b3ef6fbfd891be319bb49312c9e20fb314d152063931bcd2bed6aa94ee7c",
+   "scripts/research_v2_r1b_audit.py": "415da4f68160fbd567356ce2adfc5c941cc8b48443a88de62525d1d6394ec361",
+   "scripts/research_v2_r1b_fix_audit.py": "0e4db783bcb99fa7bbad4f66ac82c6affa5df2d895ff78760b386fff3193b150",
+   "scripts/research_v2_r1b_fix_prereg.py": "3b66688f03569f6c5a274445ac7fad1849f785715dfb2f34dbad8b17ca15cbb0",
+   "scripts/research_v2_r1b_fix_score.py": "24aac4e895b875ffbc0d5b09c52eeb939013e519823107717e89c7d1f13d3826",
+   "scripts/research_v2_r1b_fix_train.py": "e7e1248e6a918408408bf4c6137059dc79feba28a50182761b057030252a515e",
+   "scripts/research_v2_r1b_prereg.py": "3f0fa7281f09e1d74ac2a670076d7839c346e4b3709bf7b3cdc459693113f7c4",
+   "scripts/research_v2_r1b_score.py": "34ee7cd7720d9b1579243063d6076e6a5d7a6bafce00077c00c89b89e482972b",
+   "scripts/research_v2_r1b_smoke.py": "cb572f2d77d48ce4e621f268b1fcce580eea1e81712e5f1acbf55f0e13f9dbe2",
+   "scripts/research_v2_r1b_train.py": "6b9d8922fdde9bdf2b2ecfea6d88b2e5a5a9942cb4a590ca66131dbfb53fd235"
+  },
+  "sha256": "7c7cf06a8f929e5c5a7424f4243292e74fd639a9207f1155c022db1d9d51e038"
+ },
+ "tests": {
+  "tests/test_research_v2_r1b_fix.py": "F0.3 synthetic operator / encoder inputs / worked example / META bitwise reuse vs pinned / REAL sensitivity / identity & contract / held-out identity",
+  "GPU regression (F0 close)": "tests/test_research_v2_r1b_fix.py (incl. the trainer signature / resume test) + R1b / R1a.4 / R0 / Phase 1A / Dataset V1 / D5 suites"
+ },
+ "ok": true,
+ "wall_s": null,
+ "era5_shard_ledger_seeded": {
+  "source": "/home/user/hdd/jialiang/offgrid-da/data/research_v2_r1b/20261225T182136Z/b1/era5_shard_shas.json",
+  "sha256": "86292e81e968c42fe87977f7e9926369b7613e70ad9e20a2bb79e1eccf786a89",
+  "n_entries": 16,
+  "copied_sha256": "86292e81e968c42fe87977f7e9926369b7613e70ad9e20a2bb79e1eccf786a89",
+  "ok": true,
+  "note": "if a partial ledger (shards hashed during a test run) existed it is kept as b1/era5_shard_shas_*_from_first_regression.json and the complete original ledger is restored"
+ },
+ "f0_budget_accounting": {
+  "f0_gpu_hours_ledgered": 0.2948,
+  "f0_stage_cap": 0.2,
+  "stage_cap_exceeded": true,
+  "f0_f1_combined_cap": 0.5,
+  "f1_remaining_allowance": 0.2052,
+  "events": [
+   {
+    "stage": "F0-regression",
+    "gpu_seconds": 677.4968152046204
+   },
+   {
+    "stage": "F0-regression",
+    "gpu_seconds": 383.8066155910492
+   }
+  ],
+  "deviation_note": "F0 stage cap exceeded by the first regression attempt (GPU idle while four ERA5 shards were re-hashed because the fresh root had no shard ledger; harness failures, no numeric run). §3 of the plan makes the F0+F1 combined cap (≤ 0.5 h) the readiness gate; F1 is restricted to the remaining allowance and the overage is reported to the research side for adjudication."
+ }
+}

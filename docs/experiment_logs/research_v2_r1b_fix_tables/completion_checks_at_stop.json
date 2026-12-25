@@ -1,0 +1,51 @@
+{
+ "version_audit_ok": true,
+ "seal_2023": {
+  "SEALED_sha256": "bbdf609cb159cf72bcef4daf1594ce23f45b78629518fbfa917d97453e69b113",
+  "successor_sha256": "c6e501d673c3c39a0eba5a5b17629c9931641be81b8b855b977ee2dc22018872",
+  "current_points_to_successor": true,
+  "OPEN_exists": false
+ },
+ "a0_s42_sha_ok": true,
+ "old_r1b_run_root_unchanged": true,
+ "old_meta_s42_best_sha_ok": true,
+ "obs_stats_s42_content_sha_ok": true,
+ "nc_stats_unchanged": true,
+ "stations_csv_sha_ok": true,
+ "numeric_read_accounting": {
+  "2008_2017": "0 (F0 gate matrix 148/148, opener 0; F1 only r1b_fit 2018–2020 / r1b_eval_context 2021 / r1b_eval_heldout 2021)",
+  "2022_2023": "0 numeric",
+  "2024_plus": "not accessed",
+  "aifs_forecast_calls": 0,
+  "R2": "not started",
+  "seed43": "not started"
+ },
+ "tmux_sessions": "no server running on /tmp/tmux-1006/default",
+ "gpu_2_3": [
+  {
+   "index": 2,
+   "uuid": "GPU-58af6913-0511-7f0b-1223-acf1f3b49c98",
+   "name": "NVIDIA RTX PRO 6000 Blackwell Workstation Edition",
+   "memory_used_MiB": 15,
+   "utilization_pct": 0
+  },
+  {
+   "index": 3,
+   "uuid": "GPU-7f325da3-4c4e-9abc-9b82-13bd9b7dac72",
+   "name": "NVIDIA RTX PRO 6000 Blackwell Workstation Edition",
+   "memory_used_MiB": 15,
+   "utilization_pct": 0
+  }
+ ],
+ "ledger_gpu_hours": {
+  "F0": 0.2948,
+  "F1": 0.2363,
+  "total": 0.5311,
+  "limit": 6.0
+ },
+ "hdd": 0.0,
+ "blocked_files": [
+  "BLOCKED_RESOURCE"
+ ],
+ "state": "F1_BLOCKED"
+}

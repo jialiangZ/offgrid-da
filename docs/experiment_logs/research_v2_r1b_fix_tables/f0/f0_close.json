@@ -1,0 +1,47 @@
+{
+ "at": "2026-12-25T15:43:20",
+ "git_head": "806d50d0791136836c362f643a5767838e7e1fc8",
+ "device": {
+  "physical_index": 2,
+  "uuid": "58af6913-0511-7f0b-1223-acf1f3b49c98",
+  "name": "NVIDIA RTX PRO 6000 Blackwell Workstation Edition",
+  "cuda_visible_devices": "2",
+  "memory_used_MiB_at_start": 15,
+  "memory_total_MiB": 97247,
+  "utilization_percent_at_start": 0,
+  "torch_cuda_version": "13.0",
+  "total_memory_GiB": 94.97,
+  "torch_version": "2.13.0+cu130",
+  "inside_process_device": "cuda:0"
+ },
+ "cmd": "-m pytest tests/test_research_v2_r1b_fix.py tests/test_research_v2_r1b.py tests/test_research_v2_r1b_model.py tests/test_research_v2.py tests/test_research_v2_r1a4.py tests/test_phase1a_nc.py tests/test_dataset_v1.py tests/test_dataset_v1_cache.py tests/test_dataset_v2_plan_e_v2.py tests/test_dataset_v2_plan_e_d53b.py tests/test_dataset_v2_cplus.py -q -m not slow and not requires_gcs -p no:cacheprovider --junitxml /home/user/hdd/jialiang/offgrid-da/data/research_v2_r1b_fix/20261225T072101Z/logs/f0_pytest.xml -rA",
+ "n_passed": 218,
+ "failed": 0,
+ "n_skipped": 1,
+ "deselected": 2,
+ "skipped": [
+  [
+   "tests.test_phase1a_nc::test_device_guard_accepts_single_allowed_card",
+   "pinned card busy"
+  ]
+ ],
+ "failed_names": [],
+ "per_module": {
+  "tests.test_research_v2_r1b_fix": 8,
+  "tests.test_research_v2_r1b": 15,
+  "tests.test_research_v2_r1b_model": 15,
+  "tests.test_research_v2": 19,
+  "tests.test_research_v2_r1a4": 11,
+  "tests.test_phase1a_nc": 37,
+  "tests.test_dataset_v1": 18,
+  "tests.test_dataset_v1_cache": 11,
+  "tests.test_dataset_v2_plan_e_v2": 33,
+  "tests.test_dataset_v2_plan_e_d53b": 17,
+  "tests.test_dataset_v2_cplus": 35
+ },
+ "wall_s": 383.8,
+ "f0_gpu_hours_used": 0.2948,
+ "f0_budget_gpu_h": 0.2,
+ "scope": "R1b-fix F0.3 suite (synthetic operator / encoder inputs vs V1 reference, worked example, META bitwise reuse vs the pinned implementation, REAL sensitivity, identity & contract, held-out identity; trainer signature test on GPU) + R1b / R0 / R1a.4 / Phase 1A NC / Dataset V1 (+cache) / D5 plan E (v2 + D5.3b) / V2 C+; 'not slow and not requires_gcs'",
+ "passed": false
+}

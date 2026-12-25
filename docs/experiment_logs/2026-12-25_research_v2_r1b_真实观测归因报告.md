@@ -2,6 +2,8 @@
 
 > 实验 ID `research_v2_r1b` ｜ 报告日期 **2026-12-25**（运行 2026-12-25 CST 02:15 → 14:17 完成）｜ 计划 [`docs/RESEARCH_V2_R1B_OBSERVATION_ATTRIBUTION_PLAN.md`](../RESEARCH_V2_R1B_OBSERVATION_ATTRIBUTION_PLAN.md) @ `94ed52b67bdb85b8fefbc8419f8f0ae580491420` ｜ 交付 SHA `a1d839ec43aa885f2e2f286ef7d598ffc8479fe2`（同步起点，仅快进）｜ 运行 ID `20261225T182136Z` ｜ 运行记录 [`2026-12-25_research_v2_r1b_运行记录.md`](2026-12-25_research_v2_r1b_运行记录.md) ｜ 小表 `research_v2_r1b_tables/`
 
+> **勘误指向（2026-12-25，研究端复核 + R1b-fix F0/F1，正文与数字不改）**：本报告的 REAL 臂**物理新息归因解释**已标记 `INVALIDATED_BY_UNIT_BUG`——正式训练版 `model.py` 把归一化背景等价值 `H(xc_norm)` 从物理观测 y 中相减（应为 `H(xc_phys)`），REAL 的 d_norm 量级 10²–10⁴ 而非 ≈1；§3–§5 中"两臂逐 epoch 训练 loss 4 位小数一致 / REAL ≈ META"的解释由此作废（META 不受影响，NC/META 工程证据与原始权重保留为待复核参照）。本报告的**跨周期留出站数（5,150）与 station-equal 评分**已标记 `INVALIDATED_BY_STATION_ID_BUG`——评分器按每周期局部 `station_idx` 跨周期累计，真实站名身份未知（冻结名单 1,137）。按报等权 / 时序 bootstrap 不依赖该局部 ID，仍待对账。修复与单种子快验见 [`2026-12-25_research_v2_r1b_fix_新息修复快验报告.md`](2026-12-25_research_v2_r1b_fix_新息修复快验报告.md)（F1 `BLOCKED_RESOURCE`，修复版 REAL 未重训）与 [执行计划](../RESEARCH_V2_R1BFix_INNOVATION_UNIT_PLAN.md) @ `d91a6e2`。
+
 ## 0. 裁决
 
 **`R1B_INCONCLUSIVE`**——四项训练完整、配对通过；两主比较两种子均值均为正且 7 日块 bootstrap 95 % 区间下界 > 0，但 **REAL vs META 在 seed 42 为负**（−0.0045 %，seed 43 +0.0098 %），"两种子均正"的交集判据不成立，效应量 ≈ 0.003 %（约为 META vs NC 收益的 2 %），证据不稳定；硬保护、稳定性、保真全部通过；留出站 T2M 方向冲突（两臂均劣于 NC、REAL ≈ META）。**H1（真实数值带来优于仅元数据的增量）在预注册容量/预算下未得到支持**：相对冻结 A0 的 +0.16 % 收益由"观测在哪里/何时可用 + 冻结特征"承载，仅元数据的 META 已取得同等收益。按协议：不冻结研究候选、不追加实验、止于 R1b；不改默认生产 NC，不追认 R1A_FAIL / R1A4_FAIL。

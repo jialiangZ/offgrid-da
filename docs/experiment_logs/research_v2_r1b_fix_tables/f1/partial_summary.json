@@ -1,0 +1,17 @@
+{
+ "stage": "F1",
+ "status": "F1_BLOCKED / BLOCKED_RESOURCE",
+ "completed_ok": [
+  "physical_feature_equivalence",
+  "sensitivity_gradients",
+  "statistics replay: B1 numpy path bitwise + content sha (recorded in attempt files)"
+ ],
+ "not_completed": [
+  "META full-replay reuse verification (meta_reuse.json)",
+  "held-out identity audit over 2021 (heldout_identity_audit.json)",
+  "resource bench (resource_bench.json)"
+ ],
+ "reason": "F0+F1 ledger 0.5311 h > 0.5 h cap: F0 0.2948 (first regression idle while re-hashing ERA5 shards), F1 0.2363 (six crashed/killed harness attempts before the replay; no scientific failure observed)",
+ "at": "2026-12-25T18:23:01",
+ "git_head": "8b6e64114fb41f65ceda99ef2da70bd2f80d1d1a"
+}

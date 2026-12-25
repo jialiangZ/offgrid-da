@@ -1,0 +1,1 @@
+2026-12-25T18:22:23 F1 stopped at the pre-registered resource gate: F0+F1 ledger 0.5311 h > 0.5 h (F0 0.2948 incl. first regression shard re-hash; F1 0.2363 incl. six crashed/killed harness attempts) before the META full-replay reuse verification and the resource bench completed
