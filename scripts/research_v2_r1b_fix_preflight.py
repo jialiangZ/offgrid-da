@@ -356,7 +356,7 @@ def i_resume_02():
             ok = ok and check(dst, txt)
         out["cases"][name] = {"ok": bool(ok), "rc": rc, "expected_ok": expect_ok, "tail": txt[-240:]}
         return dst
-    auth = ["authorize", "--resume-02", "preflight temp root"]
+    auth = ["authorize", "--resume-02", "1", "preflight temp root"]                                                      # positional `revision` is unused by --resume-02
     def budget_check(dst, txt):
         try:
             a = json.loads((dst / "resume_authorization.json").read_text()); r = json.loads(txt[txt.index("{"):])
@@ -383,7 +383,7 @@ def i_resume_02():
 
 
 def _pre_resume_02(d, cons):
-    e = _env(d.parent, X.RUN_ID); subprocess.run([sys.executable, "scripts/research_v2_r1b_fix_resume.py", "authorize", "--resume-02", "pre", "--consistency", str(cons)], cwd=ROOT, env=e, capture_output=True, text=True, timeout=300)
+    e = _env(d.parent, X.RUN_ID); subprocess.run([sys.executable, "scripts/research_v2_r1b_fix_resume.py", "authorize", "--resume-02", "1", "pre", "--consistency", str(cons)], cwd=ROOT, env=e, capture_output=True, text=True, timeout=300)
 
 # ---------------------------------------------------------------------------------------------- G. the F2 watchdog (fake trainer, temp root)
 def g_watchdog():
