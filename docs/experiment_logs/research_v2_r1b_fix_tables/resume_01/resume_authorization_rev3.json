@@ -1,0 +1,239 @@
+{
+ "experiment_id": "research_v2_r1b_fix",
+ "run_id": "20261225T072101Z",
+ "revision": 3,
+ "authorized_at": "2026-12-25T22:01:50",
+ "accounting_since": "2026-12-25T21:46:13",
+ "reason": "engineering fix 2 of 2 before the F1 gate (tooling, 0 GPU·s): per-stage accounting boundary fixed at the first authorization (completed for revisions written before the rule); gate PASS from a clean worktree of HEAD af8d6fc",
+ "user_approval": {
+  "research_decision_at": "2026-12-25 19:00 HKT",
+  "channel": "explicit user approval in the executing session (RESUME_PLAN header: 用户已明确批准续跑)",
+  "scope": "one bounded continuation per the supplementary protocol; not unlimited engineering retries; no relaxed scientific success condition"
+ },
+ "plans": {
+  "original": {
+   "path": "docs/RESEARCH_V2_R1BFix_INNOVATION_UNIT_PLAN.md",
+   "commit": "d91a6e26464af5faa6f991ace7829b0c3cb1f7c3",
+   "content_sha256": "0503b6f4f1e859b1a67dbc283d72ccf4c96df7f193dbb322836b70fb9e2db87d",
+   "checks": {
+    "path": "docs/RESEARCH_V2_R1B_OBSERVATION_ATTRIBUTION_PLAN.md",
+    "content_sha256": "ec4f0795cf7315f79b4b4af09b89df085f1310d99984db5059e72ac857f5b108",
+    "content_sha256_ok": true,
+    "plan_commit": "94ed52b67bdb85b8fefbc8419f8f0ae580491420",
+    "commit_is_ancestor_of_HEAD": true,
+    "git_head": "af8d6fc41fe026831a6739ef1abd5b37f7225d75",
+    "delivery_sha": "a1d839ec43aa885f2e2f286ef7d598ffc8479fe2",
+    "head_is_delivery_or_descendant": true,
+    "ok": true
+   }
+  },
+  "resume": {
+   "path": "docs/RESEARCH_V2_R1BFix_RESUME_PLAN.md",
+   "commit": "a752e968c1423305d731936d5c669cba32c1e928",
+   "content_sha256": "5b1469362d2af4177178826d385e7b59c2c665492c3550c4665e0fc7a6a8c0b1",
+   "checks": {
+    "path": "docs/RESEARCH_V2_R1BFix_RESUME_PLAN.md",
+    "content_sha256": "5b1469362d2af4177178826d385e7b59c2c665492c3550c4665e0fc7a6a8c0b1",
+    "content_sha256_ok": true,
+    "plan_commit": "a752e968c1423305d731936d5c669cba32c1e928",
+    "plan_commit_is_ancestor": true,
+    "baseline": "26361ed2d3f29fbc84e25bd130f3afa155a6cc01",
+    "baseline_is_ancestor": true,
+    "git_head": "af8d6fc41fe026831a6739ef1abd5b37f7225d75",
+    "ok": true
+   }
+  }
+ },
+ "baseline": {
+  "stop_delivery_sha": "26361ed2d3f29fbc84e25bd130f3afa155a6cc01",
+  "resume_delivery_sha": "e9c710e1affa09b71e86ceb67ca137f8e136ded0",
+  "executing_head": "af8d6fc41fe026831a6739ef1abd5b37f7225d75",
+  "origin_main": "af8d6fc41fe026831a6739ef1abd5b37f7225d75"
+ },
+ "code": {
+  "git_head": "af8d6fc41fe026831a6739ef1abd5b37f7225d75",
+  "origin_main": "af8d6fc41fe026831a6739ef1abd5b37f7225d75",
+  "research_code_sha256": "b22c2fda3cff97877d1458bfd79576144f6fa0958ec3ee4f99533e10d12caa3f",
+  "research_code_files": {
+   "src/offgrid_da/research_v2/r1b/__init__.py": "b43d0ecd1214d1ab2fe7471f56c34568ee1a485588b0c7604953f6cad4f60b77",
+   "src/offgrid_da/research_v2/r1b/base.py": "1ef1863deb451cc6983716f4336a4403f851697a365eeaf423d8676643eef538",
+   "src/offgrid_da/research_v2/r1b/binding.py": "6c27c806e8a4fc96a1b4c04acd89af1808636e5f9145b7888bbb0ede87085252",
+   "src/offgrid_da/research_v2/r1b/common.py": "039e34a6a220328f992423767c5fa31e4c84b8b0d76e2dd6466bb092af9e08fb",
+   "src/offgrid_da/research_v2/r1b/data.py": "245d0a655fbf25447d05b4b92bd857b8523b083c7acd00c79293e4e8602bbec1",
+   "src/offgrid_da/research_v2/r1b/fixref.py": "9a8926ed6394a3ac03b27aca3a074f5ac107324d08949915a3b56556c9bdfecf",
+   "src/offgrid_da/research_v2/r1b/model.py": "bfc54857eb26247ad8961197be37837400c1e1fc65789e8b42439e3e80e14105",
+   "src/offgrid_da/research_v2/r1b/obs.py": "d7057aacd218c8bbc9c704cf66df1c91f11325bb0427979963e6ca2ad9a36cb9",
+   "src/offgrid_da/research_v2/r1b/train.py": "e2018fb037ecffbdae73e86cea8dbaacbbf422a59fed1af1bdcfa6a4ad717772",
+   "scripts/research_v2_r1b_audit.py": "415da4f68160fbd567356ce2adfc5c941cc8b48443a88de62525d1d6394ec361",
+   "scripts/research_v2_r1b_fix_audit.py": "6875b1a3219ee56ee48e0fe4c0432d65ea837f38809faf69ca0c751ea92e3940",
+   "scripts/research_v2_r1b_fix_preflight.py": "e183fa74a21e0b926c7f774f303e449167869d132289b547f4f4c4669e9a993d",
+   "scripts/research_v2_r1b_fix_prereg.py": "3b66688f03569f6c5a274445ac7fad1849f785715dfb2f34dbad8b17ca15cbb0",
+   "scripts/research_v2_r1b_fix_resume.py": "17d5a7b2c1d5d93d0a982fe2a7b80ab132a685ca18de626efc3db2930daa8869",
+   "scripts/research_v2_r1b_fix_score.py": "202fb09c78bf84b5951f195694103c1cd1dd0f1b0c42f765cc1ba4448a81d6b4",
+   "scripts/research_v2_r1b_fix_train.py": "11e256a7999fc98e5476fa3c5624b410756a301f6ca6da642e264341a015c740",
+   "scripts/research_v2_r1b_prereg.py": "3f0fa7281f09e1d74ac2a670076d7839c346e4b3709bf7b3cdc459693113f7c4",
+   "scripts/research_v2_r1b_score.py": "34ee7cd7720d9b1579243063d6076e6a5d7a6bafce00077c00c89b89e482972b",
+   "scripts/research_v2_r1b_smoke.py": "cb572f2d77d48ce4e621f268b1fcce580eea1e81712e5f1acbf55f0e13f9dbe2",
+   "scripts/research_v2_r1b_train.py": "6b9d8922fdde9bdf2b2ecfea6d88b2e5a5a9942cb4a590ca66131dbfb53fd235"
+  },
+  "clean": true
+ },
+ "historical_evidence": {
+  "files": {
+   "f0/protocol.json": "b9c769239bee7f88e4e1497b24c49d44fc831c34891ed24eb69392ae483b63e7",
+   "f0/f0_close.json": "e4ddd8fbe54ca67d73e1773fa62e7cd50c53c01e21cbc1a18182a33679ee5c6d",
+   "f0/f0_close_attempt1_2failed.json": "15b41f1ec8d0f5a28a1b541c38255494f298e8116012faab45c6e7d1e37d2d27",
+   "f1/partial_summary.json": "4bc81cdd9ee8c0e58b180b98c3e10eabc2304882e6be28eccff1521606ce302c",
+   "f1/completion_checks_at_stop.json": "c8021bc913b5f351a414b2b737883fde9083623b60938e2899cfe161799826e4",
+   "f1/physical_feature_equivalence.json": "780642b2d102125fa7e774b9f03d7cd0582f366304bac6e9073902a8aaf3a0f1",
+   "f1/sensitivity_gradients.json": "b273325b0ab88a816ed6e68fdc18feac960f63ec62713cf3aff6ce98d188fb5b",
+   "f1/obs_stats_replay_attempt3_pure_atol_check.json": "aed1de033fcd6500ca5faffb417a6718b89c1a92a3569314a44380332fb77224",
+   "f1/obs_stats_replay_attempt4_gpu_fma_residual.json": "b406c8e85e8d3dcb9641568fe03d414471a70c4ece529bc423e46cdb7eab8546",
+   "resume_01/BLOCKED_RESOURCE.archived": "622852ae7ddc02d5a22159f185ec6442ef8849343f325669a0fb045d637de010"
+  },
+  "ledger_n_events": 54,
+  "ledger_prefix_sha256": "6de73e959e0ff9290d596d4827fc7488f6fdeb6ed382759360112c57642929b6",
+  "state_history_before": [
+   {
+    "state": "PREREGISTERED",
+    "at": "2026-12-25T15:21:16",
+    "git_head": "852d9847fb3ef5f56b5aa7c188efc82e13982332"
+   },
+   {
+    "state": "F0_BLOCKED",
+    "at": "2026-12-25T15:21:29",
+    "git_head": "852d9847fb3ef5f56b5aa7c188efc82e13982332"
+   },
+   {
+    "state": "F0_BLOCKED",
+    "at": "2026-12-25T15:21:55",
+    "git_head": "6c17c954ee55bb04f5656ecce9b3635f5037fd9a"
+   },
+   {
+    "state": "F0_PREREGISTERED",
+    "at": "2026-12-25T15:36:53",
+    "git_head": "806d50d0791136836c362f643a5767838e7e1fc8"
+   },
+   {
+    "state": "F0_PREREGISTERED",
+    "at": "2026-12-25T15:49:03",
+    "git_head": "806d50d0791136836c362f643a5767838e7e1fc8"
+   },
+   {
+    "state": "F0_BLOCKED",
+    "at": "2026-12-25T15:49:17",
+    "git_head": "540f69d6310d50cca6ac0ca22bb3a43e3a79fa7b"
+   },
+   {
+    "state": "F0_PREREGISTERED",
+    "at": "2026-12-25T18:22:23",
+    "git_head": "8b6e64114fb41f65ceda99ef2da70bd2f80d1d1a"
+   },
+   {
+    "state": "F1_BLOCKED",
+    "at": "2026-12-25T21:46:13",
+    "git_head": "f9c5d225d5a8e42d2e9cbac0323693030d9429d0"
+   }
+  ],
+  "block": {
+   "name": "BLOCKED_RESOURCE",
+   "sha256": "622852ae7ddc02d5a22159f185ec6442ef8849343f325669a0fb045d637de010",
+   "text": "2026-12-25T18:22:23 F1 stopped at the pre-registered resource gate: F0+F1 ledger 0.5311 h > 0.5 h (F0 0.2948 incl. first regression shard re-hash; F1 0.2363 incl. six crashed/killed harness attempts) before the META full-replay reuse verification and the resource bench completed"
+  },
+  "snapshot_manifest": "/home/user/hdd/jialiang/offgrid-da/data/research_v2_r1b_fix/20261225T072101Z/resume_01/history_snapshot/manifest.json"
+ },
+ "historical_gpu_seconds": {
+  "F0": 1061.3034307956696,
+  "F1": 850.8,
+  "F2": 0.0,
+  "F3": 0.0,
+  "total": 1912.1034307956695,
+  "n_gpu_events": 14,
+  "by_stage": {
+   "F0-regression": 383.8066155910492,
+   "F1-attempt1-crash-before-any-result": 75.0,
+   "F1-attempt2-crash-before-any-result": 75.0,
+   "F1-stats-replay": 41.1,
+   "F1-physical-feature-equivalence": 6.1,
+   "F1-sensitivity-gradients": 15.0,
+   "F1-attempt3-crash-replay-worker-abort": 60.0,
+   "F1-attempt4-crash-replay-heldout-unpack": 60.0,
+   "F1-attempt5-crash-cpu-device-mismatch": 25.0,
+   "F1-attempt6-killed-stats-in-progress": 80.0,
+   "F1-attempt7-killed-cpu-knn-in-stats-path": 373.0,
+   "F1-smoke-smoke": 49.3
+  },
+  "reported_hours_at_stop": 0.5311
+ },
+ "remaining_seconds": {
+  "F1": 720.0,
+  "F2": 17100.0,
+  "F3": 1800.0,
+  "total_cap": 21600.0,
+  "cumulative_remaining_at_authorization": 19687.89656920433,
+  "rule": "stage remaining = min(cap − used since authorization, 6 h − used − reserved later stages); F3's allowance is never borrowed"
+ },
+ "allowed_recovery": {
+  "from_state": "F1_BLOCKED",
+  "block": "BLOCKED_RESOURCE",
+  "to_state": "F1_RESUMED",
+  "scope": "this run id only; any new STOP / BLOCKED after the resume takes effect immediately"
+ },
+ "frozen": {
+  "a0_s42_best_sha256": "8bfdb03ac601b859bd949fca350db28e2680343c05863856e5894f9e20d8dbb3",
+  "u_init_sha256": "2a5e65cee1a8e85b71a62f33d5803310cefc02d4d6ac6ca6ccfe4f9f2be220e7",
+  "obs_stats_s42_sha256": "f17ca2d67040a1139deb91faf9b4ec93f1911cf5d866cfdf75b41ce8fb89f7f2",
+  "stations_csv_sha256": "74ae9963d276e49bab4a24bba73f7d01191a6b933e239c5e1f80bbcc5825cc87",
+  "old_meta_s42_best_sha256": "d10edc7bb7882187b9f0193af2642b276676c0379ffcbf6680cb6fbec984a922",
+  "innovation_contract": "unit_correct_v1",
+  "parameters": 385204,
+  "steps": 43840,
+  "epochs": 10,
+  "selection": "min EMA composite per full 2021 validation",
+  "verdict_thresholds": {
+   "main_gain_min_pct": 0.01,
+   "boot": {
+    "n": 5000,
+    "seed": 20261223,
+    "block_days": 7,
+    "sensitivity_blocks": [
+     3,
+     14
+    ]
+   }
+  }
+ },
+ "not_authorised": [
+  "A0 retraining",
+  "architecture / loss / data / KNN change",
+  "reading 2008–2017 / 2022 / 2023 numerics",
+  "2024+",
+  "seed 43",
+  "R2",
+  "AIFS forecast / cycling",
+  "META retraining",
+  "warm start from the old buggy REAL",
+  "relaxing any scientific gate or the F3 allowance"
+ ],
+ "m0_verification_sha256": "e2b336e45ed87a7a4190a8a758f639bba89087b1d3159851fc07cc74fe8a19e8",
+ "preflight_sha256": "3e23d7faaa80d3a894f0bb06365aea3315d673fa7a49c026d07711b4ac555250",
+ "engineering_fixes_so_far": 2,
+ "consistency": {
+  "record": "outputs/consistency/20261225T140138Z_af8d6fc.json",
+  "sha256": "e0192bb9c81e87ee0f631dbedee396b9c9dfc72d34c7a6af5af4e3c8752ad751",
+  "git_head": "af8d6fc41fe026831a6739ef1abd5b37f7225d75",
+  "diff_ref": "e9c710e",
+  "status": "PASS",
+  "areas": [
+   "core.layout_and_single_source",
+   "identity.stable_ids",
+   "training.checkpoint_and_signature"
+  ],
+  "tests": {
+   "passed": 43,
+   "failed": 0,
+   "skipped": 0,
+   "errors": 0
+  }
+ }
+}

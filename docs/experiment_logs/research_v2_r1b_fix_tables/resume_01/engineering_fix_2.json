@@ -1,0 +1,11 @@
+{
+ "engineering_fix": 2,
+ "at": "2026-12-25T22:00:00+08:00",
+ "stage": "resume tooling (no GPU run under revision 2)",
+ "what_failed": "authorize(revision>1) re-computed the per-stage accounting boundary from the new authorized_at, which reclassified the 49.3 GPU·s of smoke attempt 1 as 'historical' and reset the new-F1 allowance to 720 s — an under-count of the resumed F1 usage (RESUME_PLAN §1 forbids under-counting). Found by resume.py status right after re-binding 2, before any run used revision 2.",
+ "gpu_seconds_spent": 0.0,
+ "what_changed": "the per-stage boundary is the FIRST authorization's accounting_since and never moves; historical seconds stay frozen at revision 1; resume_budget() uses accounting_since; resume_authorization() checks the boundary is present and not later than the authorization (fail-closed)",
+ "why_not_scientific": "accounting only",
+ "fix_quota": "this is engineering fix 2 of the maximum 2 before the F1 gate (fix 1: bench smoke timing rows, 49.3 GPU·s). No further engineering fix is authorised before the F1 gate; a third failure means STOP.",
+ "addendum": "revision 3 was first refused (KeyError accounting_since on the revision-2 file written before the fix); completed by reading the boundary and the frozen historical seconds from the earliest kept authorization (resume_01/authorization_rev1.json). Same defect class, same re-binding, 0 GPU·s, no run under revision 2."
+}

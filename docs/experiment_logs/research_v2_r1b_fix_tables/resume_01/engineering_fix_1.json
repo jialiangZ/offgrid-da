@@ -1,0 +1,11 @@
+{
+  "engineering_fix": 1,
+  "at": "2026-12-25T21:50:00+08:00",
+  "stage": "F1-resume GPU smoke (fixed smoke ids, GPU 3)",
+  "what_failed": "research_v2_r1b_fix_audit.py bench(): np.quantile over an empty list — training.jsonl logs every 20th step (+ step 1) so an 8-step smoke has no step>1 record (IndexError: index -1 is out of bounds). The parts before the bench all PASSED on the GPU: xc-dump ×3 (lossless), stats ×3 (B1 numpy == float64 operator bitwise), replay ×3 (pinned-vs-fixed bitwise; per-cycle SSE / NC / strata BITWISE equal to the old selected record; held-out structure clean: 956 held-out / 4,114 context names in 3 cycles, no mismatch / overlap / role / alias), F3 final ×3 stand-in (META per-cycle bitwise).",
+  "gpu_seconds_spent": 49.3,
+  "what_changed": "one line: rows = [h for h in hist if h['step'] > 1] or hist (the 128-step bench keeps excluding the warm-up step; a short smoke falls back to all logged records)",
+  "why_not_scientific": "no numeric path touched; the bench timing statistics of the smoke only",
+  "remaining_new_F1_seconds_after": 670.7,
+  "not_caught_by": "the CPU preflight (the Trainer is CUDA-only, so the bench part is skipped on the CPU) — the GPU smoke is exactly for this"
+}

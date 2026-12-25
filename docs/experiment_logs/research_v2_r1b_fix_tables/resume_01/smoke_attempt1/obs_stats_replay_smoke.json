@@ -1,0 +1,736 @@
+{
+ "n_cycles": 3,
+ "ids_sha256": "920aad7082122672b6876bf4091c3632bca01ef79ffc06ae9688bd74676ea570",
+ "locked_content_sha256": "f17ca2d67040a1139deb91faf9b4ec93f1911cf5d866cfdf75b41ce8fb89f7f2",
+ "b1_numpy_path_content_sha256": null,
+ "b1_path_reproduces_locked_sha": null,
+ "b1_path_bitwise": {
+  "aircraft/T": {
+   "n_y": false,
+   "n_d": false,
+   "mean_y_bitwise": false,
+   "std_y_bitwise": false,
+   "mean_d_bitwise": false,
+   "std_d_bitwise": false
+  },
+  "aircraft/U": {
+   "n_y": false,
+   "n_d": false,
+   "mean_y_bitwise": false,
+   "std_y_bitwise": false,
+   "mean_d_bitwise": false,
+   "std_d_bitwise": false
+  },
+  "aircraft/V": {
+   "n_y": false,
+   "n_d": false,
+   "mean_y_bitwise": false,
+   "std_y_bitwise": false,
+   "mean_d_bitwise": false,
+   "std_d_bitwise": false
+  },
+  "drifter/MSLP": {
+   "n_y": false,
+   "n_d": false,
+   "mean_y_bitwise": false,
+   "std_y_bitwise": false,
+   "mean_d_bitwise": false,
+   "std_d_bitwise": false
+  },
+  "drifter/T2M": {
+   "n_y": false,
+   "n_d": false,
+   "mean_y_bitwise": false,
+   "std_y_bitwise": false,
+   "mean_d_bitwise": false,
+   "std_d_bitwise": false
+  },
+  "metar/MSLP": {
+   "n_y": false,
+   "n_d": false,
+   "mean_y_bitwise": false,
+   "std_y_bitwise": false,
+   "mean_d_bitwise": false,
+   "std_d_bitwise": false
+  },
+  "metar/T2M": {
+   "n_y": false,
+   "n_d": false,
+   "mean_y_bitwise": false,
+   "std_y_bitwise": false,
+   "mean_d_bitwise": false,
+   "std_d_bitwise": false
+  },
+  "metar/Td": {
+   "n_y": false,
+   "n_d": true,
+   "mean_y_bitwise": false,
+   "std_y_bitwise": false,
+   "mean_d_bitwise": true,
+   "std_d_bitwise": true
+  },
+  "metar/U10": {
+   "n_y": false,
+   "n_d": false,
+   "mean_y_bitwise": false,
+   "std_y_bitwise": false,
+   "mean_d_bitwise": false,
+   "std_d_bitwise": false
+  },
+  "metar/V10": {
+   "n_y": false,
+   "n_d": false,
+   "mean_y_bitwise": false,
+   "std_y_bitwise": false,
+   "mean_d_bitwise": false,
+   "std_d_bitwise": false
+  }
+ },
+ "independent_float64_operator_path": {
+  "aircraft/T": {
+   "n_d": 104868,
+   "n_y": 104868,
+   "mean_d": 0.110675677788611,
+   "std_d": 1.4544634533931071,
+   "mean_y": 246.92644082522753,
+   "std_y": 23.694412584563093,
+   "abs_diff": {
+    "mean_d": 0.05678616032983476,
+    "std_d": 0.11569271301262751,
+    "mean_y": 4.557479430125369,
+    "std_y": 3.0334187453557355
+   },
+   "bitwise_vs_locked": {
+    "mean_d": false,
+    "std_d": false,
+    "mean_y": false,
+    "std_y": false
+   },
+   "allclose": {
+    "mean_d": false,
+    "std_d": false,
+    "mean_y": false,
+    "std_y": false
+   },
+   "ok": false
+  },
+  "aircraft/U": {
+   "n_d": 104266,
+   "n_y": 104266,
+   "mean_d": -0.5663656208249785,
+   "std_d": 4.477152863676735,
+   "mean_y": 18.235533096525533,
+   "std_y": 16.01734619777374,
+   "abs_diff": {
+    "mean_d": 0.6520503139436334,
+    "std_d": 0.5619095844048609,
+    "mean_y": 4.501814215983275,
+    "std_y": 0.24101150289653006
+   },
+   "bitwise_vs_locked": {
+    "mean_d": false,
+    "std_d": false,
+    "mean_y": false,
+    "std_y": false
+   },
+   "allclose": {
+    "mean_d": false,
+    "std_d": false,
+    "mean_y": false,
+    "std_y": false
+   },
+   "ok": false
+  },
+  "aircraft/V": {
+   "n_d": 104266,
+   "n_y": 104266,
+   "mean_d": -0.1757534215575229,
+   "std_d": 4.211983979702198,
+   "mean_y": -5.625300644949249,
+   "std_y": 13.994244512220838,
+   "abs_diff": {
+    "mean_d": 0.14308036423510614,
+    "std_d": 0.4658422262946482,
+    "mean_y": 6.494540342494947,
+    "std_y": 1.5039552458744634
+   },
+   "bitwise_vs_locked": {
+    "mean_d": false,
+    "std_d": false,
+    "mean_y": false,
+    "std_y": false
+   },
+   "allclose": {
+    "mean_d": false,
+    "std_d": false,
+    "mean_y": false,
+    "std_y": false
+   },
+   "ok": false
+  },
+  "drifter/MSLP": {
+   "n_d": 12383,
+   "n_y": 12383,
+   "mean_d": -91.00737774618246,
+   "std_d": 475.9291270360787,
+   "mean_y": 101051.2622143261,
+   "std_y": 1330.6203722735804,
+   "abs_diff": {
+    "mean_d": 90.04932170248765,
+    "std_d": 122.37207944809865,
+    "mean_y": 516.82473424208,
+    "std_y": 436.3912915790181
+   },
+   "bitwise_vs_locked": {
+    "mean_d": false,
+    "std_d": false,
+    "mean_y": false,
+    "std_y": false
+   },
+   "allclose": {
+    "mean_d": false,
+    "std_d": false,
+    "mean_y": false,
+    "std_y": false
+   },
+   "ok": false
+  },
+  "drifter/T2M": {
+   "n_d": 9635,
+   "n_y": 9635,
+   "mean_d": 0.47506151728710283,
+   "std_d": 2.894432055537453,
+   "mean_y": 283.56118846471657,
+   "std_y": 11.942845383845247,
+   "abs_diff": {
+    "mean_d": 0.2683644634667403,
+    "std_d": 0.5912632512036704,
+    "mean_y": 6.521420061456354,
+    "std_y": 2.971382544060816
+   },
+   "bitwise_vs_locked": {
+    "mean_d": false,
+    "std_d": false,
+    "mean_y": false,
+    "std_y": false
+   },
+   "allclose": {
+    "mean_d": false,
+    "std_d": false,
+    "mean_y": false,
+    "std_y": false
+   },
+   "ok": false
+  },
+  "metar/MSLP": {
+   "n_d": 26535,
+   "n_y": 26535,
+   "mean_d": -0.5062147537363683,
+   "std_d": 309.0835097519751,
+   "mean_y": 101812.4842660637,
+   "std_y": 1374.4965789581665,
+   "abs_diff": {
+    "mean_d": 2.6169424550892053,
+    "std_d": 97.67912602148476,
+    "mean_y": 200.0759681617783,
+    "std_y": 550.7366827898796
+   },
+   "bitwise_vs_locked": {
+    "mean_d": false,
+    "std_d": false,
+    "mean_y": false,
+    "std_y": false
+   },
+   "allclose": {
+    "mean_d": false,
+    "std_d": false,
+    "mean_y": false,
+    "std_y": false
+   },
+   "ok": false
+  },
+  "metar/T2M": {
+   "n_d": 68069,
+   "n_y": 68069,
+   "mean_d": 0.4404327613033083,
+   "std_d": 2.925171438409407,
+   "mean_y": 274.0625925327903,
+   "std_y": 14.588115836359396,
+   "abs_diff": {
+    "mean_d": 0.2613556791499837,
+    "std_d": 0.5292781525044492,
+    "mean_y": 11.95834725199063,
+    "std_y": 1.7401908592638566
+   },
+   "bitwise_vs_locked": {
+    "mean_d": false,
+    "std_d": false,
+    "mean_y": false,
+    "std_y": false
+   },
+   "allclose": {
+    "mean_d": false,
+    "std_d": false,
+    "mean_y": false,
+    "std_y": false
+   },
+   "ok": false
+  },
+  "metar/Td": {
+   "n_d": 0,
+   "n_y": 67612,
+   "mean_d": 0.0,
+   "std_d": 1.0,
+   "mean_y": 268.3985262545074,
+   "std_y": 13.951145272178554,
+   "abs_diff": {
+    "mean_d": 0.0,
+    "std_d": 0.0,
+    "mean_y": 11.225017664224879,
+    "std_y": 2.1242867686141373
+   },
+   "bitwise_vs_locked": {
+    "mean_d": true,
+    "std_d": true,
+    "mean_y": false,
+    "std_y": false
+   },
+   "allclose": {
+    "mean_d": true,
+    "std_d": true,
+    "mean_y": false,
+    "std_y": false
+   },
+   "ok": false
+  },
+  "metar/U10": {
+   "n_d": 65815,
+   "n_y": 65815,
+   "mean_d": -0.0928609728880168,
+   "std_d": 2.386841092958274,
+   "mean_y": 0.47705508211776576,
+   "std_y": 3.7049106034749935,
+   "abs_diff": {
+    "mean_d": 0.08435781867607614,
+    "std_d": 0.19217441260015589,
+    "mean_y": 0.21197941596797037,
+    "std_y": 0.5683707492429435
+   },
+   "bitwise_vs_locked": {
+    "mean_d": false,
+    "std_d": false,
+    "mean_y": false,
+    "std_y": false
+   },
+   "allclose": {
+    "mean_d": false,
+    "std_d": false,
+    "mean_y": false,
+    "std_y": false
+   },
+   "ok": false
+  },
+  "metar/V10": {
+   "n_d": 65815,
+   "n_y": 65815,
+   "mean_d": 0.08680052066937831,
+   "std_d": 2.2908018640595027,
+   "mean_y": -0.35927370456327323,
+   "std_y": 3.119551200780668,
+   "abs_diff": {
+    "mean_d": 0.13953525029587063,
+    "std_d": 0.11137174521142734,
+    "mean_y": 0.4291984086588058,
+    "std_y": 0.00022729064799875687
+   },
+   "bitwise_vs_locked": {
+    "mean_d": false,
+    "std_d": false,
+    "mean_y": false,
+    "std_y": false
+   },
+   "allclose": {
+    "mean_d": false,
+    "std_d": false,
+    "mean_y": false,
+    "std_y": false
+   },
+   "ok": false
+  }
+ },
+ "independent_path_device": "cpu (Points operator in float64 without the _hxc_phys float32 output cast; reproduces the V1 numpy operator bitwise)",
+ "knn_false_skips_neighbour_search_only": true,
+ "n_tokens_independent_path": 171517,
+ "independent_path_seconds": 0.1,
+ "model_float32_operator_path_hxc_phys_diagnostic": {
+  "note": "the model's _hxc_phys returns float32 (its own numerics); the float32 rounding of h_phys is the whole residual of the 2026-12-25 16:00 / 16:06 attempts (not CUDA FMA); covered by the F0 equivalence tolerance; NOT a gate here",
+  "max_abs_h_float32_minus_float64_per_cycle_max": 0.0039056070672813803,
+  "per_key": {
+   "aircraft/T": {
+    "n": 104868,
+    "mean_d": 0.11067565505899381,
+    "std_d": 1.4544634863388461,
+    "abs_diff_vs_locked": {
+     "mean_d": 0.05678613760021757,
+     "std_d": 0.11569268006688849
+    },
+    "abs_diff_vs_float64_operator": {
+     "mean_d": 2.27296171884106e-08,
+     "std_d": 3.2945739025791454e-08
+    },
+    "allclose_vs_locked_1e-6": false
+   },
+   "aircraft/U": {
+    "n": 104266,
+    "mean_d": -0.5663656206855239,
+    "std_d": 4.477152863518545,
+    "abs_diff_vs_locked": {
+     "mean_d": 0.6520503138041788,
+     "std_d": 0.561909584246671
+    },
+    "abs_diff_vs_float64_operator": {
+     "mean_d": 1.3945467003395606e-10,
+     "std_d": 1.581899056191105e-10
+    },
+    "allclose_vs_locked_1e-6": false
+   },
+   "aircraft/V": {
+    "n": 104266,
+    "mean_d": -0.17575342283700907,
+    "std_d": 4.2119839787356534,
+    "abs_diff_vs_locked": {
+     "mean_d": 0.1430803655145923,
+     "std_d": 0.4658422272611924
+    },
+    "abs_diff_vs_float64_operator": {
+     "mean_d": 1.2794861559140003e-09,
+     "std_d": 9.665441780271067e-10
+    },
+    "allclose_vs_locked_1e-6": false
+   },
+   "drifter/MSLP": {
+    "n": 12383,
+    "mean_d": -91.00752922353226,
+    "std_d": 475.929162368725,
+    "abs_diff_vs_locked": {
+     "mean_d": 90.04947317983745,
+     "std_d": 122.37211478074494
+    },
+    "abs_diff_vs_float64_operator": {
+     "mean_d": 0.00015147734980303085,
+     "std_d": 3.533264629140831e-05
+    },
+    "allclose_vs_locked_1e-6": false
+   },
+   "drifter/T2M": {
+    "n": 9635,
+    "mean_d": 0.4750619663620589,
+    "std_d": 2.89443257067237,
+    "abs_diff_vs_locked": {
+     "mean_d": 0.26836491254169637,
+     "std_d": 0.5912637663385873
+    },
+    "abs_diff_vs_float64_operator": {
+     "mean_d": 4.4907495605484016e-07,
+     "std_d": 5.151349169452146e-07
+    },
+    "allclose_vs_locked_1e-6": false
+   },
+   "metar/MSLP": {
+    "n": 26535,
+    "mean_d": -0.5061663840211043,
+    "std_d": 309.08349158597196,
+    "abs_diff_vs_locked": {
+     "mean_d": 2.616894085373941,
+     "std_d": 97.67910785548162
+    },
+    "abs_diff_vs_float64_operator": {
+     "mean_d": 4.836971526400724e-05,
+     "std_d": 1.81660031444153e-05
+    },
+    "allclose_vs_locked_1e-6": false
+   },
+   "metar/T2M": {
+    "n": 68069,
+    "mean_d": 0.4404328114842568,
+    "std_d": 2.9251714840146237,
+    "abs_diff_vs_locked": {
+     "mean_d": 0.2613557293309322,
+     "std_d": 0.5292781068992327
+    },
+    "abs_diff_vs_float64_operator": {
+     "mean_d": 5.018094850761656e-08,
+     "std_d": 4.560521649210614e-08
+    },
+    "allclose_vs_locked_1e-6": false
+   },
+   "metar/Td": {
+    "n": 0
+   },
+   "metar/U10": {
+    "n": 65815,
+    "mean_d": -0.09286097315052298,
+    "std_d": 2.3868410913174145,
+    "abs_diff_vs_locked": {
+     "mean_d": 0.08435781893858232,
+     "std_d": 0.19217441095929644
+    },
+    "abs_diff_vs_float64_operator": {
+     "mean_d": 2.6250618345713406e-10,
+     "std_d": 1.6408594483152683e-09
+    },
+    "allclose_vs_locked_1e-6": false
+   },
+   "metar/V10": {
+    "n": 65815,
+    "mean_d": 0.08680052081790281,
+    "std_d": 2.290801864333029,
+    "abs_diff_vs_locked": {
+     "mean_d": 0.13953525044439513,
+     "std_d": 0.11137174548495343
+    },
+    "abs_diff_vs_float64_operator": {
+     "mean_d": 1.485244982557532e-10,
+     "std_d": 2.7352609066610967e-10
+    },
+    "allclose_vs_locked_1e-6": false
+   }
+  },
+  "n_keys_not_within_1e-6_of_locked": [
+   "aircraft/T",
+   "aircraft/U",
+   "aircraft/V",
+   "drifter/MSLP",
+   "drifter/T2M",
+   "metar/MSLP",
+   "metar/T2M",
+   "metar/U10",
+   "metar/V10"
+  ]
+ },
+ "xc_dump": {
+  "ids_sha256": "920aad7082122672b6876bf4091c3632bca01ef79ffc06ae9688bd74676ea570",
+  "file_sha256": "ab027ad81b02623b38d05564804b48c3a7f3fe0ba9fc9419a3de3875dfc72dd9",
+  "lossless_float32": true,
+  "a0_sha256": "8bfdb03ac601b859bd949fca350db28e2680343c05863856e5894f9e20d8dbb3",
+  "state_stats_sha256": "e3667d59f9ec2fc15d165f6a0ab5b9a2bd20fdf8dcda0893f58b4aa70e11f646"
+ },
+ "units": {
+  "metar/T2M": "K",
+  "metar/U10": "m/s",
+  "metar/V10": "m/s",
+  "metar/MSLP": "Pa",
+  "aircraft/T": "K",
+  "aircraft/U": "m/s",
+  "aircraft/V": "m/s",
+  "drifter/T2M": "K",
+  "drifter/MSLP": "Pa"
+ },
+ "tolerance": {
+  "b1_path": "bitwise (n / mean / std) + content sha",
+  "independent_path": "rtol/atol 1e-6 per physical unit"
+ },
+ "seconds": 0.5,
+ "git_head": "f9c5d225d5a8e42d2e9cbac0323693030d9429d0",
+ "cpu_only": true,
+ "max_abs_diff": {
+  "aircraft/T": 4.557479430125369,
+  "aircraft/U": 4.501814215983275,
+  "aircraft/V": 6.494540342494947,
+  "drifter/MSLP": 516.82473424208,
+  "drifter/T2M": 6.521420061456354,
+  "metar/MSLP": 550.7366827898796,
+  "metar/T2M": 11.95834725199063,
+  "metar/Td": 11.225017664224879,
+  "metar/U10": 0.5683707492429435,
+  "metar/V10": 0.4291984086588058
+ },
+ "b1_path_keys": {
+  "aircraft/T": {
+   "y": {
+    "n": 104868,
+    "mean": 246.92644082522753,
+    "std": 23.694412584563093
+   },
+   "d": {
+    "n": 104868,
+    "mean": 0.110675677788611,
+    "std": 1.4544634533931071
+   },
+   "supported": true,
+   "innovation_valid": true,
+   "n_valid_records": 104868,
+   "age_h_mean": 3.4064234975212946,
+   "latency_min_mean": 8.12636044165815,
+   "n_negative_latency": 3
+  },
+  "aircraft/U": {
+   "y": {
+    "n": 104266,
+    "mean": 18.235533096525533,
+    "std": 16.01734619777374
+   },
+   "d": {
+    "n": 104266,
+    "mean": -0.5663656208249785,
+    "std": 4.477152863676735
+   },
+   "supported": true,
+   "innovation_valid": true,
+   "n_valid_records": 104266,
+   "age_h_mean": 3.4080600196211037,
+   "latency_min_mean": 8.12325366654333,
+   "n_negative_latency": 3
+  },
+  "aircraft/V": {
+   "y": {
+    "n": 104266,
+    "mean": -5.625300644949249,
+    "std": 13.994244512220838
+   },
+   "d": {
+    "n": 104266,
+    "mean": -0.1757534215575229,
+    "std": 4.211983979702198
+   },
+   "supported": true,
+   "innovation_valid": true,
+   "n_valid_records": 104266,
+   "age_h_mean": 3.4080600196211037,
+   "latency_min_mean": 8.12325366654333,
+   "n_negative_latency": 3
+  },
+  "drifter/MSLP": {
+   "y": {
+    "n": 12383,
+    "mean": 101051.2622143261,
+    "std": 1330.6203722735804
+   },
+   "d": {
+    "n": 12383,
+    "mean": -91.00737774618246,
+    "std": 475.9291270360787
+   },
+   "supported": true,
+   "innovation_valid": true,
+   "n_valid_records": 12383,
+   "age_h_mean": 2.8820762314571144,
+   "latency_min_mean": 34.98764435112655,
+   "n_negative_latency": 112
+  },
+  "drifter/T2M": {
+   "y": {
+    "n": 9635,
+    "mean": 283.56118846471657,
+    "std": 11.942845383845247
+   },
+   "d": {
+    "n": 9635,
+    "mean": 0.47506151728710283,
+    "std": 2.894432055537453
+   },
+   "supported": true,
+   "innovation_valid": true,
+   "n_valid_records": 9635,
+   "age_h_mean": 2.8591748808433755,
+   "latency_min_mean": 30.809756097560975,
+   "n_negative_latency": 112
+  },
+  "metar/MSLP": {
+   "y": {
+    "n": 26535,
+    "mean": 101812.4842660637,
+    "std": 1374.4965789581665
+   },
+   "d": {
+    "n": 26535,
+    "mean": -0.5062147537363683,
+    "std": 309.0835097519751
+   },
+   "supported": true,
+   "innovation_valid": true,
+   "n_valid_records": 26535,
+   "age_h_mean": 2.5752389865422516,
+   "latency_min_mean": 6.769700395703787,
+   "n_negative_latency": 3
+  },
+  "metar/T2M": {
+   "y": {
+    "n": 68069,
+    "mean": 274.0625925327903,
+    "std": 14.588115836359396
+   },
+   "d": {
+    "n": 68069,
+    "mean": 0.4404327613033083,
+    "std": 2.925171438409407
+   },
+   "supported": true,
+   "innovation_valid": true,
+   "n_valid_records": 68069,
+   "age_h_mean": 2.5728324698896268,
+   "latency_min_mean": 7.489077259839281,
+   "n_negative_latency": 1435
+  },
+  "metar/Td": {
+   "y": {
+    "n": 67612,
+    "mean": 268.3985262545074,
+    "std": 13.951145272178554
+   },
+   "d": {
+    "n": 0,
+    "mean": 0.0,
+    "std": 1.0
+   },
+   "supported": false,
+   "innovation_valid": false,
+   "n_valid_records": 67612,
+   "age_h_mean": 2.573045466199262,
+   "latency_min_mean": 7.461515707270899,
+   "n_negative_latency": 1429
+  },
+  "metar/U10": {
+   "y": {
+    "n": 65815,
+    "mean": 0.47705508211776576,
+    "std": 3.7049106034749935
+   },
+   "d": {
+    "n": 65815,
+    "mean": -0.0928609728880168,
+    "std": 2.386841092958274
+   },
+   "supported": true,
+   "innovation_valid": true,
+   "n_valid_records": 65815,
+   "age_h_mean": 2.57519385235485,
+   "latency_min_mean": 7.449851857479298,
+   "n_negative_latency": 1379
+  },
+  "metar/V10": {
+   "y": {
+    "n": 65815,
+    "mean": -0.35927370456327323,
+    "std": 3.119551200780668
+   },
+   "d": {
+    "n": 65815,
+    "mean": 0.08680052066937831,
+    "std": 2.2908018640595027
+   },
+   "supported": true,
+   "innovation_valid": true,
+   "n_valid_records": 65815,
+   "age_h_mean": 2.57519385235485,
+   "latency_min_mean": 7.449851857479298,
+   "n_negative_latency": 1379
+  }
+ },
+ "b1_path_content_sha256_replayed": null,
+ "historical_b1_reproductions": [
+  "obs_stats_replay_attempt3_pure_atol_check.json",
+  "obs_stats_replay_attempt4_gpu_fma_residual.json"
+ ],
+ "ok": false
+}

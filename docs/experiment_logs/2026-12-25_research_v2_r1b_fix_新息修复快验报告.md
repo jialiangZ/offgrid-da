@@ -1,4 +1,6 @@
 # research_v2_r1b_fix ｜ 新息修复快验报告（观测新息量纲修复与留出站身份纠正，seed42）
+> **续跑指向（2026-12-25 21:46–22:11，resume_01）**：按 [续跑补充协议](../RESEARCH_V2_R1BFix_RESUME_PLAN.md) 续跑后 F1 再次 `BLOCKED_RESOURCE`（新增 F1 额度不足 + 工程修正额度用尽）；F1 独立统计残差根因已定位为 `_hxc_phys` 的 float32 输出转换（非 CUDA FMA），GPU 冒烟上 META 逐周期逐位复现；REAL s42 修复版仍未重训。本报告正文与数字不改，见 [续跑快验报告](2026-12-25_research_v2_r1b_fix_续跑快验报告.md)。
+
 
 > 实验 ID `research_v2_r1b_fix` ｜ 报告日期 **2026-12-25**（运行 2026-12-25 CST 15:10 → 18:22 停止）｜ 计划 [`docs/RESEARCH_V2_R1BFix_INNOVATION_UNIT_PLAN.md`](../RESEARCH_V2_R1BFix_INNOVATION_UNIT_PLAN.md) @ `d91a6e26464af5faa6f991ace7829b0c3cb1f7c3`（交付 SHA `852d9847fb3ef5f56b5aa7c188efc82e13982332`，仅快进）｜ 运行 ID `20261225T072101Z` ｜ 运行记录 [`2026-12-25_research_v2_r1b_fix_运行记录.md`](2026-12-25_research_v2_r1b_fix_运行记录.md) ｜ 小表 `research_v2_r1b_fix_tables/`
 

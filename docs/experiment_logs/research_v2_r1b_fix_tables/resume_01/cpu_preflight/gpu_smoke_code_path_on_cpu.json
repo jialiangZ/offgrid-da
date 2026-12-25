@@ -1,0 +1,155 @@
+{
+ "parts": {
+  "xc_dump": {
+   "ok": true,
+   "n": 3,
+   "lossless_float32": true,
+   "seconds": 21.3
+  },
+  "stats": {
+   "n_cycles": 3,
+   "seconds": 0.5,
+   "independent_path_seconds": 0.1,
+   "b1_vs_independent_per_key": {
+    "aircraft/T": {
+     "n_y": true,
+     "n_d": true,
+     "y_mean_bitwise": true,
+     "y_std_bitwise": true,
+     "d_mean_bitwise": true,
+     "d_std_bitwise": true
+    },
+    "aircraft/U": {
+     "n_y": true,
+     "n_d": true,
+     "y_mean_bitwise": true,
+     "y_std_bitwise": true,
+     "d_mean_bitwise": true,
+     "d_std_bitwise": true
+    },
+    "aircraft/V": {
+     "n_y": true,
+     "n_d": true,
+     "y_mean_bitwise": true,
+     "y_std_bitwise": true,
+     "d_mean_bitwise": true,
+     "d_std_bitwise": true
+    },
+    "drifter/MSLP": {
+     "n_y": true,
+     "n_d": true,
+     "y_mean_bitwise": true,
+     "y_std_bitwise": true,
+     "d_mean_bitwise": true,
+     "d_std_bitwise": true
+    },
+    "drifter/T2M": {
+     "n_y": true,
+     "n_d": true,
+     "y_mean_bitwise": true,
+     "y_std_bitwise": true,
+     "d_mean_bitwise": true,
+     "d_std_bitwise": true
+    },
+    "metar/MSLP": {
+     "n_y": true,
+     "n_d": true,
+     "y_mean_bitwise": true,
+     "y_std_bitwise": true,
+     "d_mean_bitwise": true,
+     "d_std_bitwise": true
+    },
+    "metar/T2M": {
+     "n_y": true,
+     "n_d": true,
+     "y_mean_bitwise": true,
+     "y_std_bitwise": true,
+     "d_mean_bitwise": true,
+     "d_std_bitwise": true
+    },
+    "metar/Td": {
+     "n_y": true,
+     "n_d": true,
+     "y_mean_bitwise": true,
+     "y_std_bitwise": true,
+     "d_mean_bitwise": true,
+     "d_std_bitwise": true
+    },
+    "metar/U10": {
+     "n_y": true,
+     "n_d": true,
+     "y_mean_bitwise": true,
+     "y_std_bitwise": true,
+     "d_mean_bitwise": true,
+     "d_std_bitwise": true
+    },
+    "metar/V10": {
+     "n_y": true,
+     "n_d": true,
+     "y_mean_bitwise": true,
+     "y_std_bitwise": true,
+     "d_mean_bitwise": true,
+     "d_std_bitwise": true
+    }
+   },
+   "ok": true
+  },
+  "replay": {
+   "verdict_smoke": "META_REUSE_FAILED",
+   "bitwise": {
+    "forward": true,
+    "h_norm_features": true,
+    "n_samples": 4,
+    "grads": true,
+    "optimizer_trajectory_3_steps": true
+   },
+   "cycles": 3,
+   "per_cycle_sse_bitwise_vs_old": false,
+   "seconds_per_cycle": 7.1921,
+   "heldout_audit_smoke": {
+    "cycles": 3,
+    "time_mismatches": [],
+    "context_heldout_name_overlaps": [],
+    "heldout_roles_not_in_frozen_list": [],
+    "context_roles_not_in_frozen_list": [],
+    "alias_excluded_names_observed": []
+   },
+   "roster_smoke": {
+    "n_unique_heldout_names_reporting_2021": 956,
+    "subset_of_frozen_1137": true,
+    "context_subset_of_frozen_4748": true,
+    "gid_minus1_names": []
+   },
+   "seconds": 200.0,
+   "ok": true,
+   "bitwise_vs_old_record_is_a_cuda_kernel_property": "gated on the GPU; on the CPU the float32 kernels differ in the last bits (recorded above, not gated)"
+  },
+  "f3_final": {
+   "ok": true,
+   "meta_per_cycle_bitwise_vs_old": false,
+   "cycles": 3,
+   "seconds_per_cycle": 10.8667,
+   "seconds": 32.6,
+   "note": "stand-in REAL weights = old buggy REAL s42 (diagnostic only; smoke of the code path, results discarded); the META per-cycle bitwise reproduction is gated on the GPU only"
+  },
+  "bench": {
+   "ok": true,
+   "skipped": "Trainer is CUDA-only; the bench smoke runs on the GPU"
+  },
+  "equiv_row_reproduction": {
+   "rows": 18,
+   "recorded_rows_same_ids": 18,
+   "all_bitwise": false,
+   "recorded_ok": true,
+   "recorded_git_head": null,
+   "ok": true
+  }
+ },
+ "ok": true,
+ "seconds": 273.3,
+ "git_head": "d1dd82f09700c47a9b88349d802401ed93557720",
+ "device": "cpu",
+ "device_info": {
+  "note": "CPU-only phase / preflight (CUDA hidden)"
+ }
+}

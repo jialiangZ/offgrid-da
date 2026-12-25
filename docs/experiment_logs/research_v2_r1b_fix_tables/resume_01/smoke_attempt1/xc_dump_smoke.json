@@ -1,0 +1,33 @@
+{
+ "ids": [
+  "20180105T00Z",
+  "20180105T06Z",
+  "20180105T12Z"
+ ],
+ "ids_sha256": "920aad7082122672b6876bf4091c3632bca01ef79ffc06ae9688bd74676ea570",
+ "n": 3,
+ "path": "/home/user/hdd/jialiang/offgrid-da/data/research_v2_r1b_fix/20261225T072101Z/f1/smoke/xc32_smoke.npy",
+ "file_sha256": "ab027ad81b02623b38d05564804b48c3a7f3fe0ba9fc9419a3de3875dfc72dd9",
+ "lossless_float32": true,
+ "per_cycle": [
+  {
+   "sample_id": "20180105T00Z",
+   "sha256_float32": "28140188db950176114716625c3a4a77eea53b033effb080942d7929efd19219"
+  },
+  {
+   "sample_id": "20180105T06Z",
+   "sha256_float32": "092388d9a66a02ea32c0cd0df9e5f378cb313c8445deee09973538d5ce8966a8"
+  },
+  {
+   "sample_id": "20180105T12Z",
+   "sha256_float32": "693e85c5e0d289ae5630da88364de6c9bc0619b154f992142705e1ced9481298"
+  }
+ ],
+ "construction": "xc_n = A0(background_normalized)['analysis'] (float32, deterministic kernels); xc64 = (xc_n * std + mean).astype(float64) as in fit_obs_stats / the F1 replays of 2026-12-25 16:00 / 16:06",
+ "a0_sha256": "8bfdb03ac601b859bd949fca350db28e2680343c05863856e5894f9e20d8dbb3",
+ "state_stats_sha256": "e3667d59f9ec2fc15d165f6a0ab5b9a2bd20fdf8dcda0893f58b4aa70e11f646",
+ "git_head": "f9c5d225d5a8e42d2e9cbac0323693030d9429d0",
+ "seconds": 7.2,
+ "device": "cuda:0",
+ "ok": true
+}
