@@ -22,6 +22,7 @@
 | 实验目录/命名/权重依赖速查 | `EXPERIMENTS.md`（表格索引）|
 | 当前实现到哪一步了 | `IMPLEMENTATION_STATUS.md`（能力地图 + 核心数字）|
 | 已知的坑 | `KNOWN_ISSUES.md`（含观测 ID 映射、MSLP 长尾等新条目）|
+| **代码 / 数据语义改动前后要做哪些一致性检查、正式实验启动前的门禁怎么跑** | [SCIENTIFIC_CONSISTENCY_CHECK.md](SCIENTIFIC_CONSISTENCY_CHECK.md)（项目级 Skill `.opencode/skills/scientific-consistency-check/`；账本 `configs/consistency_ledger.yaml`；门禁 `scripts/consistency_check.py`；规则见根目录 `AGENTS.md`「Scientific Consistency Check」） |
 | 仓库长期规则（日志归档、最低记录字段） | 根目录 `AGENTS.md` |
 
 ## 主题文档（规范 / 协议 / 接口，留在本目录）
@@ -37,6 +38,7 @@
 | `TRADITIONAL_DA_V1.md` | 传统 DA 对比技术报告（**脚本生成**，`scripts/traditional_da/make_report.py` 固定写入此路径，勿搬动）| 有效 |
 | `MIGRATION_GUIDE.md` | 新机重建流程 | 有效 |
 | `NORMS_V2_REPIN_NOTE.md` | 归一化统计 v2-regen 版本记录 | 有效 |
+| `SCIENTIFIC_CONSISTENCY_CHECK.md` | 科学一致性检查：Skill 程序、账本、门禁脚本、记录与约束力（规则在 `AGENTS.md`）| 持续维护 |
 | `IMPLEMENTATION_STATUS.md` / `KNOWN_ISSUES.md` | 能力地图 / 已知问题 | 持续维护 |
 | `EXPERIMENT_REGISTRY.md` / `EXPERIMENTS.md` | 叙事总册 / 目录索引 | 持续维护 |
 | `renames.json` | outputs 目录新旧名映射（2026-11-03）| 有效 |

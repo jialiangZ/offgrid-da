@@ -1,0 +1,567 @@
+# Scientific-consistency ledger of offgrid-da (schema consistency_ledger/1) — read by scripts/consistency_check.py
+# and tests/test_consistency_contracts.py; procedure in .opencode/skills/scientific-consistency-check/SKILL.md.
+#
+# Each area = one part of the computation pipeline.  Every invariant states the mathematical / physical contract its code must
+# preserve and names the CPU-only tests that prove it.  Evidence types:
+#   reference       a second, independent implementation (e.g. the float64 numpy operator vs the torch port, numpy vs torch layouts)
+#   analytic        a case with a known answer (constant field, y = H(x), single cell, two levels with different denominators)
+#   counter_example the plausible wrong formula / layout / identity must FAIL the same tolerance (keeps the test non-vacuous)
+#   invariance      an oracle that must hold regardless of inputs (identity at zero head, control arm bitwise unchanged, permutation)
+# The gate runs the invariants of every area whose `paths` match a changed file (plus `core.*`); a changed library module that no
+# area claims is a FAIL.  Add a line here when you add a module or change a contract — never weaken a statement to make a test pass.
+
+schema: consistency_ledger/1
+
+areas:
+  # -------------------------------------------------------------------------------------------- always checked
+  - id: core.layout_and_single_source
+    title: Channel layout, pressure levels, grid and the constants declared in several modules
+    paths:
+      - src/offgrid_da/data/full_state_data.py
+      - src/offgrid_da/data/variables.py
+      - src/offgrid_da/models/nc_static.py
+      - src/offgrid_da/dataset_v1/io.py
+      - src/offgrid_da/dataset_v1/operator.py
+      - src/offgrid_da/dataset_v2/plan_e/common.py
+      - src/offgrid_da/consistency/**
+      - scripts/consistency_check.py
+      - configs/consistency_ledger.yaml
+    invariants:
+      - id: channel_order_levels_grid
+        statement: >-
+          82 channels = 4 surface (10u, 10v, 2t, msl) + 6 level variables (z, u, v, t, q, w) × 13 levels (50…1000 hPa, top→bottom),
+          variable-major / level-minor; grid 121 × 240 (lat 90→−90, lon 0→358.5, 1.5°); identical in data.full_state_data,
+          dataset_v1.io, dataset_v2.plan_e.common, models.nc_static, dataset_v1.operator and research_v2.metrics.  Variable ids are
+          NOT channel indices (METAR id 0 = T2M = channel 2).
+        tests:
+          - tests/test_consistency_contracts.py::test_static_single_source_checks_pass
+          - tests/test_full_state_data.py::test_flat_channel_order_is_surface_then_variable_major_pressure_minor
+          - tests/test_phase1a_nc.py::test_torch_split_flatten_match_numpy_reference
+          - tests/test_variable_mapping.py::test_registry_ids_unique
+          - tests/test_channels82_da12.py::test_channel_units_follow_channel_order
+        evidence: [reference, analytic, counter_example]
+      - id: patch_to_cell_and_head_layout
+        statement: >-
+          Every 2×2 patch (i, j) of the 61 × 120 patch grid writes cells (2i+a, 2j+b), a, b ∈ {0,1}; the padded 122nd row is
+          cropped, never wrapped; upper-air token (p, var) lands in flat channel 4 + var·13 + p.
+        tests:
+          - tests/test_phase1a_nc.py::test_heads_map_levels_and_variables_to_channels_order
+          - tests/test_phase1a_nc.py::test_pole_rows_are_cropped_not_wrapped
+          - tests/test_research_v2_r1b_model.py::test_zero_head_identity_and_layout
+        evidence: [analytic, counter_example, invariance]
+
+  # -------------------------------------------------------------------------------------------- data layer
+  - id: data.window_and_receipt
+    title: Observation window, hourly slots and receipt cutoff
+    paths:
+      - src/offgrid_da/dataset_v1/views.py
+      - src/offgrid_da/dataset_v1/common.py
+      - src/offgrid_da/dataset_v1/metar_view.py
+      - src/offgrid_da/data/qc.py
+      - src/offgrid_da/obs_time/metar_timeline.py
+      - src/offgrid_da/obs_time/common.py
+      - src/offgrid_da/obs_sources/common.py
+    invariants:
+      - id: obs_window_bounds
+        statement: >-
+          t − 6 h < obs_time ≤ t (open lower bound, closed upper), receipt ≤ t + 30 min; METAR slot k ∈ 1..6 ↔ (t − k h, t − (k−1) h];
+          future reports never enter; a record outside the rule is refused, not silently clipped.
+        tests:
+          - tests/test_consistency_contracts.py::test_token_builder_enforces_window_and_receipt_boundaries
+          - tests/test_dataset_v1.py::test_view_window_receipt_and_dedup_rules
+          - tests/test_observation_window.py::test_obs_within_window_and_cutoff
+          - tests/test_observation_window.py::test_no_future_observation_leakage
+          - tests/test_dataset_v2_cplus.py::test_obs_window_bounds_equality_and_future_obs
+          - tests/test_dataset_v2_cplus.py::test_receipt_deadline_equality_and_missing
+          - tests/test_obs_time_pilot.py::test_hour_bin_endpoints_are_half_open_and_cross_midnight
+          - tests/test_research_v2_r1b.py::test_metar_tokens_slots_alias_and_heldout
+        evidence: [analytic, counter_example]
+      - id: window_file_coverage
+        statement: >-
+          The files read for a cycle must cover the whole window: an NNJA same-name file covers ≈ t−3h15…t only, so t−6h, t and t+6h
+          are read (t+6h contributes 0 records); the decoded inputs are part of the cache signature.
+        tests:
+          - tests/test_h6_sources.py::test_read_range_files_and_cache_signature_change
+          - tests/test_h6_sources.py::test_source_signature_depends_on_params
+        evidence: [analytic, counter_example]
+
+  - id: data.observation_operator
+    title: Observation operator H(x) at arbitrary points
+    paths:
+      - src/offgrid_da/dataset_v1/operator.py
+      - src/offgrid_da/research_v2/r1b/model.py
+      - src/offgrid_da/data/observations.py
+      - src/offgrid_da/data/analysis.py
+      - src/offgrid_da/traditional/obsops.py
+      - src/offgrid_da/obs_selection/common.py
+    invariants:
+      - id: operator_semantics
+        statement: >-
+          H(x) = periodic-longitude bilinear (invalid poleward / NaN); level quantities linear in log p between the bracketing
+          levels, exactly on a level, invalid outside [50, 1000] hPa (no extrapolation), (1000, 1050] hPa clamped to 1000 hPa;
+          dew point has no state counterpart (supported = False, never substituted).  The torch port must equal the float64 numpy
+          reference `state_equiv(..., surface_clamp_hpa=1050)` — the reference's default has NO clamp.
+        tests:
+          - tests/test_dataset_v1.py::test_operator_constant_and_analytic_fields
+          - tests/test_dataset_v1.py::test_operator_logp_exact_levels_brackets_and_limits
+          - tests/test_dataset_v1.py::test_operator_periodic_longitude_seam_and_poles
+          - tests/test_dataset_v1.py::test_operator_surface_and_unsupported_quantity
+          - tests/test_research_v2_r1b_model.py::test_points_operator_matches_dataset_v1_operator
+          - tests/test_research_v2_r1b_fix.py::test_physical_equivalents_and_encoder_inputs_against_v1_operator
+          - tests/test_background_interpolation.py::test_periodic_longitude_gridpoint_exact
+          - tests/test_background_interpolation.py::test_pole_clamp_no_extrapolation
+          - tests/test_background_interpolation.py::test_numpy_torch_consistency_and_differentiable
+          - tests/test_consistency_contracts.py::test_reference_operator_clamp_is_explicit
+        evidence: [reference, analytic, counter_example]
+      - id: operator_adjoint_traditional
+        statement: The traditional-DA observation operator (and background models) have the documented adjoint / PSD structure.
+        tests:
+          - tests/test_traditional_da.py::test_obs_operator_adjoint
+          - tests/test_traditional_da.py::test_obs_operator_matches_alignment_and_seam
+          - tests/test_traditional_da.py::test_obs_operator_poles
+        evidence: [analytic, invariance]
+
+  - id: data.masks_and_missing
+    title: Masks and missing values are applied before any arithmetic
+    paths:
+      - src/offgrid_da/data/collate.py
+      - src/offgrid_da/dataset_v1/features.py
+      - src/offgrid_da/dataset_v1/canonical.py
+      - src/offgrid_da/research_v2/r1b/model.py
+      - src/offgrid_da/models/observation_encoder.py
+    invariants:
+      - id: masks_before_arithmetic
+        statement: >-
+          An invalid / padded / unsupported record contributes exactly zero to every feature (value, innovation, attention key);
+          invalid values are written as 0 with the mask False (never NaN); masked platforms are never merged into one station.
+        tests:
+          - tests/test_consistency_contracts.py::test_masked_token_contributes_exactly_zero
+          - tests/test_h6_sources.py::test_non_finite_tokens_are_masked_not_propagated
+          - tests/test_observation_padding.py::test_padding_is_zero_and_excluded
+          - tests/test_step8_heldout_station.py::test_mask_dewpoint_masks_exactly_dewpoint_and_keeps_shapes
+          - tests/test_obs_time_pilot.py::test_radiosonde_encoder_masks_rows
+          - tests/test_dataset_v1.py::test_view_masked_platforms_are_not_merged
+        evidence: [analytic, counter_example, invariance]
+
+  - id: data.decoding_and_units
+    title: Decoded quantities, variable identity and SI units of the raw / canonical layers
+    paths:
+      - src/offgrid_da/obs_selection/**
+      - src/offgrid_da/obs_sources/**
+      - src/offgrid_da/obs_time/**
+      - src/offgrid_da/dataset_v1/canonical.py
+      - src/offgrid_da/dataset_v1/decode.py
+      - src/offgrid_da/dataset_v1/raw.py
+      - src/offgrid_da/data/metar.py
+      - src/offgrid_da/data/metar_multivar.py
+    invariants:
+      - id: decoded_quantity_identity
+        statement: >-
+          Every decoded column is the quantity its name says, in K / m/s / Pa / m: wind u = −s·sin(dir), v = −s·cos(dir) ("from"
+          convention); NCEP 011031–011033 are turbulence, not wind; station pressure is never MSLP, SST never air temperature,
+          altimeter never assimilated; a missing pressure removes no other variable.
+        tests:
+          - tests/test_obs_selection_h6_b2.py::test_surface_decoder_field_map_turbulence_not_wind
+          - tests/test_obs_selection_h6_b2.py::test_aircraft_qc_height_rule_ranges_dedup
+          - tests/test_obs_selection_h6.py::test_select_strict_drops_future_late_and_noreceipt
+          - tests/test_metar_multivar.py::test_five_types_si_units_and_wind_from_convention
+          - tests/test_metar_multivar.py::test_missing_pressure_does_not_remove_other_variables_or_use_altimeter
+          - tests/test_obs_time_pilot.py::test_wind_conversion_and_missing_direction
+          - tests/test_obs_time_pilot.py::test_radiosonde_pressure_units_wind_and_bands
+          - tests/test_dataset_v1.py::test_canonical_qc_flags_and_wind_convention
+        evidence: [analytic, counter_example]
+
+  - id: data.cache_signature
+    title: Cache / derived-product keys cover every parameter that changes the content
+    paths:
+      - src/offgrid_da/dataset_v1/dataset.py
+      - src/offgrid_da/dataset_v1/features.py
+      - src/offgrid_da/obs_sources/cache.py
+      - src/offgrid_da/obs_time/cache_builder.py
+      - src/offgrid_da/dataset_v2/manifest.py
+    invariants:
+      - id: cache_key_covers_every_content_parameter
+        statement: >-
+          A cache key includes the sorted source set, strict mode, held-out flag, format version and the signed source files;
+          the hit path applies the same strict checks as the miss path; a stale / corrupt cache is refused or rebuilt.
+        tests:
+          - tests/test_dataset_v1_cache.py::test_invalid_sources_rejected_and_order_equivalent_sets_share_signature
+          - tests/test_dataset_v1.py::test_dataset_empty_source_bad_cache_signature_and_workers
+          - tests/test_dataset_v2_cplus.py::test_cache_signature_rejects_stale_and_recovers
+          - tests/test_dataset_v2_cplus.py::test_signature_is_order_independent_and_content_sensitive
+          - tests/test_h6_sources.py::test_source_signature_depends_on_params
+        evidence: [analytic, counter_example]
+
+  - id: data.split_and_access
+    title: Train / validation / held-out isolation and sealed-year access
+    paths:
+      - src/offgrid_da/research_v2/binding.py
+      - src/offgrid_da/research_v2/r1b/binding.py
+      - src/offgrid_da/research_v2/loader.py
+      - src/offgrid_da/dataset_v2/plan_e/binding.py
+      - src/offgrid_da/dataset_v2/access.py
+      - src/offgrid_da/dataset_v2/split.py
+      - src/offgrid_da/data/dataset.py
+      - src/offgrid_da/data/stations.py
+      - src/offgrid_da/dataset_v1/dataset.py
+    invariants:
+      - id: split_isolation_and_sealed_years
+        statement: >-
+          Held-out stations and alias groups never enter model inputs; an eval-only item is refused before any optimizer step;
+          sealed years are refused from the id alone before any path / IO; fit scopes are asserted, never assumed.
+        tests:
+          - tests/test_research_v2.py::test_validation_items_are_refused_before_any_optimizer_step
+          - tests/test_research_v2.py::test_wrong_sha_bad_content_and_wrong_valid_time_are_refused
+          - tests/test_research_v2.py::test_unpublished_artefact_and_path_escape_are_refused
+          - tests/test_research_v2.py::test_fake_bound_and_stale_cache_are_dead
+          - tests/test_research_v2_r1b.py::test_loader_constructors_and_batch_guards
+          - tests/test_dataset_v2_cplus.py::test_sealed_access_is_refused_before_the_file_is_opened
+          - tests/test_dataset_v2_cplus.py::test_partition_isolation_mixed_years_and_cross_partition_labels
+          - tests/test_dataset_v2_plan_e_d53b.py::test_f1_gate_refuses_every_legal_2023_kind_before_path_or_io
+          - tests/test_station_split.py::test_heldout_never_in_model_input
+          - tests/test_station_split.py::test_split_disjoint_and_complete
+          - tests/test_observation_padding.py::test_heldout_observations_are_collated_separately_from_inputs
+          - tests/test_dataset_v1.py::test_metar_view_heldout_never_in_input_and_latency_consistent
+          - tests/test_dataset_v1.py::test_dataset_interface_layouts_and_isolation
+        evidence: [analytic, counter_example]
+
+  - id: identity.stable_ids
+    title: Stable identity of stations / platforms across cycles and files
+    paths:
+      - src/offgrid_da/dataset_v1/metar_view.py
+      - src/offgrid_da/research_v2/r1b/obs.py
+      - src/offgrid_da/obs_time/aliases.py
+      - src/offgrid_da/obs_time/metar_timeline.py
+      - scripts/research_v2_r1b_fix_audit.py
+      - scripts/research_v2_r1b_score.py
+      - scripts/research_v2_r1b_fix_score.py
+      - scripts/summarize_step8_heldout.py
+    invariants:
+      - id: stable_identity_across_cycles
+        statement: >-
+          A cross-cycle / cross-file aggregation key is a frozen global identifier (station name or the sha-checked gid table),
+          never an index local to one file / batch / cycle; context ∩ held-out = ∅ by name including alias groups; identifiers never
+          enter the model path.
+        tests:
+          - tests/test_research_v2_r1b_fix.py::test_heldout_identity_accumulators_use_the_stable_gid_not_the_local_index
+          - tests/test_consistency_contracts.py::test_identity_keys_are_invariant_to_per_cycle_ordering
+          - tests/test_obs_time_pilot.py::test_station_aliases_flag_mixed_roles
+          - tests/test_obs_time_training.py::test_cache_file_invariants_and_alias_exclusion
+        evidence: [analytic, counter_example, invariance]
+
+  # -------------------------------------------------------------------------------------------- normalisation
+  - id: normalization.innovation_and_units
+    title: Unit-correct innovations and observation statistics
+    paths:
+      - src/offgrid_da/research_v2/r1b/model.py
+      - src/offgrid_da/research_v2/r1b/data.py
+      - src/offgrid_da/research_v2/r1b/obs.py
+      - src/offgrid_da/models/source_branch.py
+      - src/offgrid_da/obs_selection/common.py
+    invariants:
+      - id: innovation_unit_contract
+        statement: >-
+          d_phys = y_phys − H(x_phys) in the channel's unit; d_norm = (d_phys − μ_d) / σ_d with the declared train-only statistics;
+          y_norm = (y_phys − μ_y) / σ_y; h_norm = H(x_norm) is a background-condition FEATURE only.  The physical innovation is
+          invariant to the state normalisation constants; a normalised quantity is never subtracted from a physical one.
+        tests:
+          - tests/test_research_v2_r1b_fix.py::test_worked_example_of_the_plan
+          - tests/test_research_v2_r1b_fix.py::test_physical_equivalents_and_encoder_inputs_against_v1_operator
+          - tests/test_consistency_contracts.py::test_innovation_is_invariant_to_the_state_normalisation
+          - tests/test_h6_sources.py::test_acars_innovation_consistency_against_background
+          - tests/test_dataset_v1.py::test_dataset_innovations_and_ages
+        evidence: [reference, analytic, counter_example, invariance]
+      - id: obs_stats_contract
+        statement: μ and σ of y and d are fitted per source × variable on fixed train cycles with the physical operator; sha-bound; Td has no innovation statistics.
+        tests:
+          - tests/test_research_v2_r1b.py::test_stats_accumulator_means_and_td_rule
+          - tests/test_dataset_v1.py::test_stats_are_train_only_and_complete
+          - tests/test_obs_selection_h6.py::test_point_tokens_layout_and_normalisation
+        evidence: [analytic, counter_example]
+
+  - id: normalization.statistics_scope
+    title: Scope and provenance of normalisation statistics and loss weights
+    paths:
+      - src/offgrid_da/research_v2/stats.py
+      - src/offgrid_da/dataset_v1/stats.py
+      - src/offgrid_da/dataset_v2/plan_e/stats_freeze.py
+      - src/offgrid_da/dataset_v2/plan_e/loader.py
+      - src/offgrid_da/utils/normalization.py
+      - scripts/error_balanced.py
+    invariants:
+      - id: train_only_sha_bound_stats
+        statement: >-
+          Statistics are fitted on the declared split only (train years / train cycles), carried with their sha, verified by the
+          consumer, and never refitted on validation / test; a new flow refuses the old statistics; normalise → denormalise is a
+          float32 round trip.
+        tests:
+          - tests/test_research_v2.py::test_old_statistics_are_reference_only_and_scanned
+          - tests/test_research_v2.py::test_non_terminal_nc_ready_and_edited_statistics_are_refused
+          - tests/test_dataset_v2_cplus.py::test_fit_scope_rules
+          - tests/test_dataset_v2_cplus.py::test_unit_round_trip_and_scale_reconciliation
+          - tests/test_normalization.py::test_normalize_uses_training_mean_and_sample_std
+          - tests/test_normalization.py::test_batch_updates_match_numpy_statistics
+          - tests/test_normalization.py::test_save_load_roundtrip
+          - tests/test_phase1a_nc.py::test_static_standardisation_is_frozen_and_shared
+        evidence: [analytic, counter_example, invariance]
+      - id: loss_weights_frozen_and_equal_groups
+        statement: The 10-group loss weights are the frozen artefact; each group contributes 0.1 on the training background; the loss is an area average, not a sum of channel weights.
+        tests:
+          - tests/test_error_balanced.py::test_training_baseline_group_contributions_are_equal_with_floor
+          - tests/test_error_balanced.py::test_loss_uses_area_average_not_sum_of_channel_weights
+          - tests/test_error_balanced.py::test_reporting_score_and_contributions_match
+        evidence: [analytic, invariance]
+
+  # -------------------------------------------------------------------------------------------- evaluation
+  - id: evaluation.denominators_and_pooling
+    title: Pooled SSE, single denominator, metric semantics and comparison direction
+    paths:
+      - src/offgrid_da/research_v2/metrics.py
+      - src/offgrid_da/research_v2/evaluate.py
+      - src/offgrid_da/evaluation/**
+      - scripts/phase1a_1_audit_lib.py
+      - scripts/phase1a_2_lib.py
+      - scripts/phase1a_nc_lib.py
+      - scripts/summarize_nc_gain_da12.py
+      - scripts/summarize_step8_heldout.py
+      - scripts/summarize_channels82_da12.py
+    invariants:
+      - id: pooled_sse_single_denominator
+        statement: >-
+          score = sqrt(Σ_c w_c · SSE_c / D / σ_c²) with SSE pooled over cycles in float64 and ONE denominator D = Σcosφ · n_lon ·
+          n_cycles (strata: Σcosφ over the masked cells × n_cycles); never a mean of per-cycle RMSEs; channel RMSE in the channel's
+          unit = sqrt(MSE_n) · σ_c; wind = pooled u/v SSE.  Numbers with different denominators / subsets are never compared.
+        tests:
+          - tests/test_research_v2.py::test_pooled_score_and_single_seed_gate_logic_on_synthetic_records
+          - tests/test_research_v2.py::test_static_fields_frozen_tensor_and_metric_identity
+          - tests/test_research_v2_r1a4.py::test_static_masks_partition_and_strata_denominators
+          - tests/test_evaluation_metrics.py::test_uniform_grid_weighted_equals_unweighted
+          - tests/test_evaluation_metrics.py::test_single_cell_exact
+          - tests/test_phase1a_1_audit.py::test_hand_calculated_two_levels_different_denominators
+          - tests/test_nc_gain_da12_eval.py::test_rmse_from_pools_sse_before_sqrt
+          - tests/test_nc_gain_da12_eval.py::test_stratified_delta_uses_the_stratum_denominator
+          - tests/test_channels82_da12.py::test_per_channel_rmse_pools_before_sqrt_per_seed
+          - tests/test_dataset_v1.py::test_physical_rmse_and_wind_vector_pooling
+          - tests/test_phase1a_nc.py::test_evaluate_pools_sse_before_sqrt_and_uses_state_scale
+        evidence: [reference, analytic, counter_example]
+      - id: comparison_direction_and_sign
+        statement: >-
+          Relative gain is fixed by name: r = 100 · (J_ref − J_new) / J_ref > 0 means improvement; direction never depends on
+          sort order; group metrics are named (contribution sqrt / in-group RMS / share) and never conflated.
+        tests:
+          - tests/test_phase1a_2_fix.py::test_named_bootstrap_direction_is_fixed_by_name_not_by_sorting
+          - tests/test_phase1a_2_fix.py::test_single_phase_reversed_keeps_negative_sign
+          - tests/test_phase1a_2_fix.py::test_deltas_and_deterioration_identities
+          - tests/test_nc_gain_da12_eval.py::test_deltas_sign_convention
+          - tests/test_step8_heldout_station.py::test_delta_sign_conventions
+          - tests/test_phase1a_1_audit.py::test_group_metrics_non_unit_weight_sums
+        evidence: [analytic, counter_example]
+      - id: time_axis_alignment
+        statement: Per-cycle records of every arm are aligned on the same strict UTC 6 h axis with identical denominators and backgrounds; misalignment, duplicates, missing phases and timezone shifts are refused even when annual totals match.
+        tests:
+          - tests/test_phase1a_1_audit.py::test_align_rejects_denominator_baseline_and_background_mismatch
+          - tests/test_phase1a_1_audit.py::test_time_axis_shifted_timezone_fails
+          - tests/test_phase1a_1_audit.py::test_time_axis_missing_phase_and_duplicate_other_phase_fails
+          - tests/test_nc_gain_da12_eval.py::test_aggregate_aligns_by_group_name_not_by_position
+          - tests/test_phase1a_2_fix.py::test_strata_seed_sqrt_mean_is_mean_of_sqrt
+        evidence: [analytic, counter_example]
+
+  # -------------------------------------------------------------------------------------------- training / checkpoints
+  - id: training.checkpoint_and_signature
+    title: Signatures, checkpoints and the analysis identity
+    paths:
+      - src/offgrid_da/research_v2/train.py
+      - src/offgrid_da/research_v2/r1b/train.py
+      - src/offgrid_da/research_v2/r1b/fixref.py
+      - src/offgrid_da/research_v2/r1b/base.py
+      - src/offgrid_da/research_v2/common.py
+      - src/offgrid_da/research_v2/r1b/common.py
+      - src/offgrid_da/research_v2/writeback.py
+      - src/offgrid_da/research_v2/r1a4.py
+      - src/offgrid_da/data/forecast_contract.py
+    invariants:
+      - id: signature_covers_every_behavioural_argument
+        statement: >-
+          A checkpoint / run signature carries every non-parameter determinant of behaviour (model config incl. the innovation
+          contract, schedules, statistics sha, code sha, seed); resume / load refuses any mismatch; an evaluator restores structure
+          from the checkpoint's own config, never from hard-coded hyperparameters; only validation-selected weights are accepted.
+        tests:
+          - tests/test_consistency_contracts.py::test_signature_changes_with_every_behavioural_argument
+          - tests/test_research_v2_r1b_fix.py::test_identity_contract_and_signature_guards
+          - tests/test_research_v2_r1b_model.py::test_determinism_init_identity_and_reload
+          - tests/test_nc_gain_da12_eval.py::test_nc_loader_uses_training_wrapper_and_strict_state_dict
+          - tests/test_nc_gain_da12_eval.py::test_nc_loader_rejects_config_mismatch
+          - tests/test_nc_gain_da12_eval.py::test_nc_loader_rejects_da_checkpoint
+          - tests/test_frozen_test_selection.py::test_accepts_only_validation_selected_weights
+          - tests/test_step8_heldout_station.py::test_load_records_refuses_partial_arms
+          - tests/test_research_v2_r1b.py::test_static_scan_and_frozen_constants
+        evidence: [analytic, counter_example]
+      - id: analysis_equals_background_plus_increment
+        statement: xa = xc + Δ exactly (bitwise, incl. signed zero); with zero increment / zero head / empty observations the analysis is the background bitwise; α = 1 calibration is the bitwise identity; the forecast write-back conserves a constant increment and changes only the written field.
+        tests:
+          - tests/test_research_v2.py::test_writeback_chain_zero_increment_is_bitwise_identical_incl_negative_zero
+          - tests/test_research_v2.py::test_writeback_chain_constant_increment_conservation_and_single_field_change
+          - tests/test_research_v2.py::test_writeback_downsample_and_seam_pole_checks
+          - tests/test_nc_gain_da12_eval.py::test_background_correction_ignores_observations
+          - tests/test_research_v2_r1a4.py::test_a0cal_alpha_one_is_bitwise_identity_and_non_targets_copied
+          - tests/test_traditional_da.py::test_var3d_empty_obs_returns_background
+        evidence: [analytic, invariance]
+
+  # -------------------------------------------------------------------------------------------- models
+  - id: model.control_arm_invariance
+    title: Control arms, empty sources and masked attention
+    paths:
+      - src/offgrid_da/research_v2/r1b/model.py
+      - src/offgrid_da/models/multisource_analysis.py
+      - src/offgrid_da/models/source_branch.py
+      - src/offgrid_da/models/observation_encoder.py
+      - src/offgrid_da/models/analysis.py
+      - src/offgrid_da/models/temporal_encoder.py
+      - src/offgrid_da/models/radiosonde_encoder.py
+      - src/offgrid_da/models/full_state_t2m.py
+      - src/offgrid_da/data/collate.py
+    invariants:
+      - id: control_arm_bitwise_invariance
+        statement: >-
+          A control arm (META / NC / masked source) differs from the treatment ONLY in the declared factor: its outputs and
+          gradients are bitwise unchanged by any finite change of the masked-out inputs; a cycle without observations, a patch
+          without neighbours and an empty source return the NC output bitwise; the collate content is permutation invariant.
+        tests:
+          - tests/test_research_v2_r1b_model.py::test_empty_sources_return_nc_bitwise_even_with_trained_heads
+          - tests/test_research_v2_r1b_model.py::test_meta_is_bitwise_invariant_to_measurement_values_real_responds
+          - tests/test_research_v2_r1b_model.py::test_dense_masked_local_attention_equals_the_gathered_reference_in_values_and_gradients
+          - tests/test_research_v2_r1b_fix.py::test_meta_bitwise_reuse_against_pinned_implementation_and_real_sensitivity
+          - tests/test_observation_padding.py::test_permutation_invariance_of_collate_content
+          - tests/test_h6_sources.py::test_model_backward_compatibility_paired_init_and_modes
+          - tests/test_h6_sources.py::test_forward_identities_sensitivities_and_gradients
+          - tests/test_obs_time_training.py::test_empty_source_gap_cycle_is_identity_for_all_arms
+          - tests/test_obs_time_pilot.py::test_multisource_old_path_is_bitwise_identical_and_strict_load
+          - tests/test_obs_time_pilot.py::test_late_report_content_cannot_change_inputs
+        evidence: [reference, analytic, counter_example, invariance]
+      - id: gradient_flow_and_identity_init
+        statement: Zero-initialised heads give the identity at init; gradients reach every encoder once the head moves; attention masks exclude invalid keys and the dateline / poles are handled.
+        tests:
+          - tests/test_research_v2_r1a4.py::test_head_zero_init_identity_routing_gradients_and_one_step_invariance
+          - tests/test_local_attention.py::test_zero_initialization_and_empty_identity_after_update
+          - tests/test_local_attention.py::test_dateline_poles_and_no_neighbor
+          - tests/test_cross_attention.py::test_order_padding_and_observation_sensitivity
+          - tests/test_phase1a_nc.py::test_identity_initialisation_full_grid
+          - tests/test_phase1a_nc.py::test_gradient_flow_first_and_second_step
+        evidence: [analytic, invariance]
+
+  - id: models.nc_static_architecture
+    title: Periodic-longitude / pole boundary handling and frozen parameter counts of the NC arms
+    paths:
+      - src/offgrid_da/models/nc_static.py
+    invariants:
+      - id: periodic_lon_pole_padding_window_partition
+        statement: Convolutions are cyclic in longitude and zero-padded (never wrapped) in latitude; the shifted-window partition round-trips and keeps poles isolated; the windowed attention equals the dense masked reference.
+        tests:
+          - tests/test_phase1a_nc.py::test_periodic_conv_is_cyclic_in_longitude_and_zero_padded_in_latitude
+          - tests/test_phase1a_nc.py::test_pole_rows_are_cropped_not_wrapped
+          - tests/test_phase1a_nc.py::test_window_partition_round_trip_and_pole_isolation
+          - tests/test_phase1a_nc.py::test_windowed_attention_matches_dense_masked_reference
+          - tests/test_phase1a_nc.py::test_parameter_counts_frozen_and_matched
+          - tests/test_phase1a_nc.py::test_same_seed_same_initialisation_and_order
+        evidence: [reference, analytic, counter_example, invariance]
+
+  # -------------------------------------------------------------------------------------------- dataset V2 / forecast contract / traditional DA
+  - id: dataset_v2.partition_and_calendar
+    title: Dataset V2 partition, trusted calendar, terminal-only loaders
+    paths:
+      - src/offgrid_da/dataset_v2/**
+    invariants:
+      - id: calendar_roles_and_denominators
+        statement: Every cycle belongs to exactly one partition / role; the calendar carries the denominators (cycles per phase / year); public loaders accept terminal states only; tampering is rejected.
+        tests:
+          - tests/test_dataset_v2_cplus.py::test_calendar_totals_and_roles
+          - tests/test_dataset_v2_cplus.py::test_year_boundary_roles_and_first_cycle_frames
+          - tests/test_dataset_v2_cplus.py::test_forecast_leads_grouped_by_init_year_and_denominators
+          - tests/test_dataset_v2_cplus.py::test_dependency_times_obs_window_and_receipt
+          - tests/test_dataset_v2_cplus.py::test_tampered_calendar_or_manifest_is_rejected
+          - tests/test_dataset_v2_plan_e_d53b.py::test_f4_public_loader_terminal_only
+        evidence: [analytic, counter_example]
+
+  - id: forecast_contract
+    title: "Forecast contract: initialisation, lead time, valid time, grid and write-back"
+    paths:
+      - src/offgrid_da/data/forecast.py
+      - src/offgrid_da/data/alignment.py
+      - configs/forecast/**
+    invariants:
+      - id: lead_time_init_valid_and_writeback
+        statement: A forecast is identified by (init, lead) with valid = init + lead; the shortest available 6 h / 12 h lead is selected per valid time; end dates are exclusive; the state round-trips through the contract grid; bad leads / timezones / non-finite fields are refused.
+        tests:
+          - tests/test_forecast_contract.py::test_physical_grid_time_and_full_state_roundtrip
+          - tests/test_forecast_contract.py::test_reject_bad_lead
+          - tests/test_forecast_contract.py::test_timezone_and_nonfinite_checks
+          - tests/test_forecast_contract.py::test_bfloat16_does_not_round_normalization_mean
+          - tests/test_time_alignment.py::test_index_time_rule
+          - tests/test_sample_index_boundaries.py::test_shortest_available_lead_covers_each_six_hour_valid_time
+          - tests/test_sample_index_boundaries.py::test_date_end_is_exclusive_and_includes_full_days
+        evidence: [analytic, counter_example, invariance]
+
+  - id: traditional_da.reference
+    title: Traditional DA (3D-Var / LETKF) as an analytic reference
+    paths:
+      - src/offgrid_da/traditional/**
+    invariants:
+      - id: analytic_optimal_interpolation_reference
+        statement: On small systems 3D-Var / LETKF reproduce the analytic OI / Kalman solution; the grid implementation equals the naive loop; empty observations return the background; R is built in the observed units with elevation dependence; thinning is block-invariant.
+        tests:
+          - tests/test_traditional_da.py::test_var3d_small_system_matches_analytic_oi
+          - tests/test_traditional_da.py::test_letkf_small_system_matches_analytic_kalman
+          - tests/test_traditional_da.py::test_letkf_grid_matches_naive_loop
+          - tests/test_traditional_da.py::test_letkf_permutation_invariance
+          - tests/test_traditional_da.py::test_letkf_empty_obs_returns_background
+          - tests/test_traditional_da.py::test_build_r_diag_units_and_elevation
+          - tests/test_traditional_da.py::test_thinning_block_invariance_and_time_choice
+          - tests/test_single_cycle_controls.py::test_oi_single_observation_analytic_and_mask_and_longitude_seam
+        evidence: [reference, analytic, invariance]
+
+  # -------------------------------------------------------------------------------------------- dataset V1 build products, legacy inputs, utilities
+  - id: dataset_v1.build_freeze_static
+    title: Dataset V1 static fields, archive status classes and the legacy H6 reproduction
+    paths:
+      - src/offgrid_da/dataset_v1/**
+    invariants:
+      - id: static_fields_and_legacy_tokens
+        statement: >-
+          The 8 static channels and scoring masks are one versioned copy in the fixed order; archive gaps are explicit status classes
+          (never silently empty); the V1 METAR view rebuilds the production H6 token block bitwise.
+        tests:
+          - tests/test_dataset_v1.py::test_view_archive_status_classes
+          - tests/test_dataset_v1.py::test_static_fields_channels_and_masks
+          - tests/test_dataset_v1.py::test_metar_view_reproduces_h6_tokens
+          - tests/test_research_v2.py::test_static_fields_frozen_tensor_and_metric_identity
+        evidence: [reference, analytic, counter_example]
+
+  - id: legacy.single_cycle_inputs
+    title: Legacy single-cycle inputs (ArchesWeather-era datasets, five-variable METAR view, loss package)
+    paths:
+      - src/offgrid_da/data/arches_dataset.py
+      - src/offgrid_da/data/arches_training.py
+      - src/offgrid_da/data/multivar_dataset.py
+      - src/offgrid_da/losses/**
+    invariants:
+      - id: legacy_inputs_keep_targets_and_isolate_stations
+        statement: An input mask changes only the model inputs (targets, observations, physical T2M background unchanged); the five-variable view shares training scales, isolates stations and pads like the main path.
+        tests:
+          - tests/test_full_state_data.py::test_input_mask_preserves_targets_observations_and_new_t2m_background
+          - tests/test_metar_multivar.py::test_shared_training_scales_station_isolation_and_padding_encoder_backward
+          - tests/test_full_state_t2m.py::test_full_input_only_t2m_output_and_empty_identity_after_learning
+        evidence: [analytic, invariance]
+
+  - id: utils.config_and_reproducibility
+    title: Configuration paths and seeding helpers
+    paths:
+      - src/offgrid_da/utils/**
+    invariants:
+      - id: config_paths_are_stable_and_seeds_reproducible
+        statement: >-
+          Config paths resolve relative to the project root with the parent chain resolved and the final component kept as written
+          (symlinked ``outputs/`` entries must not change historical signatures), independent of the cwd; overrides never mutate the
+          base; the same seed gives the same random / numpy draws.
+        tests:
+          - tests/test_consistency_contracts.py::test_config_paths_are_cwd_stable_and_seeds_reproducible
+        evidence: [analytic, invariance]

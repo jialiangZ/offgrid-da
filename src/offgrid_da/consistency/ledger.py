@@ -1,0 +1,342 @@
+"""Scientific-consistency ledger: the machine-readable map from code paths to the contracts they must preserve.
+
+The ledger (``configs/consistency_ledger.yaml``) lists *areas* of the research computation pipeline.  Each area states the
+mathematical / physical contract its code must preserve (units, domain — physical or normalised — shape, dim order, identity,
+denominator …), the library / script paths that implement it, and the CPU-only tests that prove the contract with an independent
+reference or analytic known-answer case AND a counter-example (or an invariance oracle).
+
+This module only loads / validates the ledger and maps a set of changed files onto areas and tests.  It never runs code of the
+pipeline itself and never touches a GPU.  ``scripts/consistency_check.py`` is the command-line entry point; the skill
+``.opencode/skills/scientific-consistency-check/`` describes the procedure around it.
+"""
+from __future__ import annotations
+
+import ast
+import fnmatch
+import subprocess
+from dataclasses import dataclass, field
+from pathlib import Path
+
+import yaml
+
+REPO_ROOT = Path(__file__).resolve().parents[3]          # src/offgrid_da/consistency/ledger.py → repo root
+DEFAULT_LEDGER_PATH = REPO_ROOT / "configs" / "consistency_ledger.yaml"
+SCHEMA = "consistency_ledger/1"
+# the four kinds of evidence a contract test may provide (see the skill): a second, independent implementation or an analytic
+# known-answer case prove the implementation; a counter-example (the plausible wrong formula / layout must FAIL the same tolerance)
+# or an invariance oracle (identity / control arm / permutation) proves the test is not vacuous.
+EVIDENCE_TYPES = ("reference", "analytic", "counter_example", "invariance")
+CORE_AREA = "core.layout_and_single_source"            # always checked, whatever the diff touched
+SRC_PREFIX = "src/offgrid_da/"
+
+
+class LedgerError(ValueError):
+    """The ledger itself is malformed (not a scientific finding, a tooling failure)."""
+
+
+@dataclass(frozen=True)
+class Invariant:
+    id: str
+    statement: str
+    tests: tuple[str, ...]
+    evidence: tuple[str, ...] = ()
+
+
+@dataclass(frozen=True)
+class Area:
+    id: str
+    title: str
+    paths: tuple[str, ...]
+    invariants: tuple[Invariant, ...] = field(default_factory=tuple)
+
+    @property
+    def tests(self) -> tuple[str, ...]:
+        out: list[str] = []
+        for inv in self.invariants:
+            out.extend(t for t in inv.tests if t not in out)
+        return tuple(out)
+
+
+@dataclass(frozen=True)
+class Ledger:
+    path: Path
+    areas: tuple[Area, ...]
+
+    def area(self, area_id: str) -> Area | None:
+        return next((a for a in self.areas if a.id == area_id), None)
+
+    def glob_matches(self, pattern: str, rel_files: list[str]) -> list[str]:
+        pat = pattern.rstrip("/")
+        if pat.endswith("/**"):
+            head = pat[:-3]
+            return [f for f in rel_files if f.startswith(head + "/")]
+        return [f for f in rel_files if fnmatch.fnmatchcase(f, pat)]
+
+
+# ---------------------------------------------------------------------------------------------- loading / validation
+def _require_str_list(obj, key: str, where: str) -> list[str]:
+    v = obj.get(key)
+    if not isinstance(v, list) or not v or not all(isinstance(x, str) and x.strip() for x in v):
+        raise LedgerError(f"{where}: '{key}' must be a non-empty list of strings")
+    return [x.strip() for x in v]
+
+
+def parse_ledger(doc: dict, path: Path) -> Ledger:
+    if not isinstance(doc, dict) or doc.get("schema") != SCHEMA:
+        raise LedgerError(f"{path}: 'schema' must be {SCHEMA!r}")
+    raw_areas = doc.get("areas")
+    if not isinstance(raw_areas, list) or not raw_areas:
+        raise LedgerError(f"{path}: 'areas' must be a non-empty list")
+    areas: list[Area] = []
+    seen_areas: set[str] = set()
+    seen_inv: set[str] = set()
+    for i, a in enumerate(raw_areas):
+        where = f"{path.name} areas[{i}]"
+        if not isinstance(a, dict):
+            raise LedgerError(f"{where}: must be a mapping")
+        aid = a.get("id")
+        if not isinstance(aid, str) or not aid.strip():
+            raise LedgerError(f"{where}: 'id' must be a non-empty string")
+        aid = aid.strip()
+        if aid in seen_areas:
+            raise LedgerError(f"{where}: duplicate area id {aid!r}")
+        seen_areas.add(aid)
+        title = a.get("title")
+        if not isinstance(title, str) or not title.strip():
+            raise LedgerError(f"{where}: 'title' must be a string")
+        paths = _require_str_list(a, "paths", where)
+        raw_inv = a.get("invariants")
+        if not isinstance(raw_inv, list) or not raw_inv:
+            raise LedgerError(f"{where}: 'invariants' must be a non-empty list")
+        invs: list[Invariant] = []
+        for j, iv in enumerate(raw_inv):
+            iwhere = f"{where} invariants[{j}]"
+            if not isinstance(iv, dict):
+                raise LedgerError(f"{iwhere}: must be a mapping")
+            iid = iv.get("id")
+            if not isinstance(iid, str) or not iid.strip():
+                raise LedgerError(f"{iwhere}: 'id' must be a non-empty string")
+            iid = iid.strip()
+            if iid in seen_inv:
+                raise LedgerError(f"{iwhere}: duplicate invariant id {iid!r}")
+            seen_inv.add(iid)
+            statement = iv.get("statement")
+            if not isinstance(statement, str) or not statement.strip():
+                raise LedgerError(f"{iwhere}: 'statement' (the mathematical contract) must be a string")
+            tests = _require_str_list(iv, "tests", iwhere)
+            for t in tests:
+                if "::" not in t or not t.startswith("tests/"):
+                    raise LedgerError(f"{iwhere}: test {t!r} must be a node id 'tests/<file>.py::<name>'")
+            ev = iv.get("evidence", [])
+            if not isinstance(ev, list) or any(e not in EVIDENCE_TYPES for e in ev):
+                raise LedgerError(f"{iwhere}: 'evidence' entries must be among {EVIDENCE_TYPES}")
+            if not ({"reference", "analytic"} & set(ev)):
+                raise LedgerError(f"{iwhere}: an invariant needs a 'reference' or 'analytic' evidence entry (what proves it)")
+            if not ({"counter_example", "invariance"} & set(ev)):
+                raise LedgerError(f"{iwhere}: an invariant needs a 'counter_example' or 'invariance' evidence entry (what makes the test non-vacuous)")
+            invs.append(Invariant(iid, statement.strip(), tuple(tests), tuple(ev)))
+        areas.append(Area(aid, title.strip(), tuple(paths), tuple(invs)))
+    led = Ledger(path, tuple(areas))
+    if led.area(CORE_AREA) is None:
+        raise LedgerError(f"{path}: the core area {CORE_AREA!r} is required (it is always checked)")
+    return led
+
+
+def load_ledger(path: Path | str | None = None) -> Ledger:
+    p = Path(path) if path else DEFAULT_LEDGER_PATH
+    if not p.is_file():
+        raise LedgerError(f"ledger not found: {p}")
+    try:
+        doc = yaml.safe_load(p.read_text(encoding="utf-8"))
+    except yaml.YAMLError as e:  # pragma: no cover - tooling failure
+        raise LedgerError(f"{p}: not valid YAML: {e}") from e
+    return parse_ledger(doc, p)
+
+
+# ---------------------------------------------------------------------------------------------- test discovery (AST, no import)
+def test_names_in_file(test_file: Path) -> set[str]:
+    """Top-level ``test_*`` function names (parametrised tests share the base name) — found by AST, so nothing is imported."""
+    try:
+        tree = ast.parse(test_file.read_text(encoding="utf-8"))
+    except (OSError, SyntaxError) as e:
+        raise LedgerError(f"cannot read test file {test_file}: {e}") from e
+    names: set[str] = set()
+    for node in tree.body:
+        if isinstance(node, ast.FunctionDef) and node.name.startswith("test_"):
+            names.add(node.name)
+        elif isinstance(node, ast.ClassDef):
+            for sub in node.body:
+                if isinstance(sub, ast.FunctionDef) and sub.name.startswith("test_"):
+                    names.add(f"{node.name}::{sub.name}")
+    return names
+
+
+def _split_node_id(node_id: str) -> tuple[str, str]:
+    file_part, _, name = node_id.partition("::")
+    name = name.split("[", 1)[0]
+    return file_part, name
+
+
+def test_decorations(test_file: Path) -> dict[str, tuple[bool, bool]]:
+    """{test name: (needs CUDA, depends on an artefact path)} from the decorators' source text (``cuda`` / ``.exists()`` / ``.is_file()``),
+    following module-level marker aliases such as ``requires_data = pytest.mark.skipif(not (...).exists(), ...)``."""
+    try:
+        src = test_file.read_text(encoding="utf-8"); tree = ast.parse(src)
+    except (OSError, SyntaxError) as e:
+        raise LedgerError(f"cannot read test file {test_file}: {e}") from e
+    aliases = {node.targets[0].id: ast.get_source_segment(src, node.value) or "" for node in tree.body
+               if isinstance(node, ast.Assign) and isinstance(node.targets[0], ast.Name) and "skipif" in (ast.get_source_segment(src, node.value) or "")}
+    out: dict[str, tuple[bool, bool]] = {}
+
+    def flags(text: str) -> tuple[bool, bool]:
+        for name, alias in aliases.items():                      # expand `@requires_data`-style aliases
+            if name in text:
+                text += " " + alias
+        return "cuda" in text, (".exists()" in text or ".is_file()" in text)
+
+    def visit(fn: ast.FunctionDef, prefix: str = ""):
+        if fn.name.startswith("test_"):
+            out[prefix + fn.name] = flags(" ".join(ast.get_source_segment(src, d) or "" for d in fn.decorator_list))
+
+    for node in tree.body:
+        if isinstance(node, ast.FunctionDef):
+            visit(node)
+        elif isinstance(node, ast.ClassDef):
+            for sub in node.body:
+                if isinstance(sub, ast.FunctionDef):
+                    visit(sub, f"{node.name}::")
+    return out
+
+
+def validate_ledger_tests(ledger: Ledger, repo_root: Path = REPO_ROOT) -> list[str]:
+    """Findings for every referenced test that does not exist, needs a GPU (it could never pass this CPU gate), or skips on a missing
+    artefact (WARNING: such a test is unverified on a machine without the data and the gate then reports FAIL)."""
+    findings: list[str] = []
+    cache: dict[str, set[str]] = {}
+    deco: dict[str, dict[str, tuple[bool, bool]]] = {}
+    for area in ledger.areas:
+        for inv in area.invariants:
+            for t in inv.tests:
+                f, name = _split_node_id(t)
+                fp = repo_root / f
+                if f not in cache:
+                    cache[f] = test_names_in_file(fp) if fp.is_file() else set()
+                    deco[f] = test_decorations(fp) if fp.is_file() else {}
+                if name not in cache[f]:
+                    findings.append(f"{area.id}/{inv.id}: test {t!r} does not exist")
+                    continue
+                if deco[f].get(name, (False, False))[0]:
+                    findings.append(f"{area.id}/{inv.id}: test {t!r} needs a GPU — the consistency gate is CPU-only; reference a CPU test instead")
+                elif deco[f].get(name, (False, False))[1]:
+                    findings.append(f"WARNING {area.id}/{inv.id}: test {t!r} skips when an artefact is missing (unverified → FAIL on a machine without it)")
+    return findings
+
+
+def validate_ledger_paths(ledger: Ledger, repo_root: Path = REPO_ROOT) -> list[str]:
+    """Findings for path globs that match no file in the work tree (a stale mapping silently disables an area)."""
+    files = git_ls_files(repo_root)
+    untracked = git_untracked_files(repo_root)
+    all_files = sorted(set(files) | set(untracked))
+    findings: list[str] = []
+    for area in ledger.areas:
+        for pat in area.paths:
+            if not ledger.glob_matches(pat, all_files):
+                findings.append(f"{area.id}: path pattern {pat!r} matches no file")
+    return findings
+
+
+# ---------------------------------------------------------------------------------------------- git helpers
+def _git(args: list[str], repo_root: Path) -> str:
+    try:
+        return subprocess.run(["git", "-C", str(repo_root), *args], check=True, capture_output=True, text=True).stdout
+    except (subprocess.CalledProcessError, FileNotFoundError) as e:  # pragma: no cover - tooling failure
+        raise LedgerError(f"git {' '.join(args)} failed: {getattr(e, 'stderr', e)}") from e
+
+
+def git_ls_files(repo_root: Path = REPO_ROOT) -> list[str]:
+    return [l for l in _git(["ls-files"], repo_root).splitlines() if l]
+
+
+def git_untracked_files(repo_root: Path = REPO_ROOT) -> list[str]:
+    return [l for l in _git(["ls-files", "--others", "--exclude-standard"], repo_root).splitlines() if l]
+
+
+def git_head(repo_root: Path = REPO_ROOT) -> str:
+    return _git(["rev-parse", "HEAD"], repo_root).strip()
+
+
+def git_dirty(repo_root: Path = REPO_ROOT) -> bool:
+    return bool(_git(["status", "--porcelain", "--untracked-files=no"], repo_root).strip())
+
+
+def resolve_ref(ref: str | None, repo_root: Path = REPO_ROOT) -> str:
+    """``None`` → ``origin/main`` when that remote-tracking ref exists, else ``HEAD`` (uncommitted work only)."""
+    if ref:
+        return ref
+    try:
+        _git(["rev-parse", "--verify", "--quiet", "origin/main"], repo_root)
+        return "origin/main"
+    except LedgerError:
+        return "HEAD"
+
+
+def changed_files(ref: str, repo_root: Path = REPO_ROOT) -> list[str]:
+    """Files that differ from ``ref`` (tracked, renamed → new path) plus every untracked non-ignored file."""
+    out = _git(["diff", "--name-only", "--no-renames", ref, "--"], repo_root)
+    files = {l for l in out.splitlines() if l}
+    files |= set(git_untracked_files(repo_root))
+    return sorted(files)
+
+
+# ---------------------------------------------------------------------------------------------- impact mapping
+@dataclass(frozen=True)
+class Impact:
+    areas: tuple[Area, ...]                       # areas whose path globs match a changed file (core always included)
+    unmapped_src: tuple[str, ...]                 # changed library files no area claims  → FAIL
+    unmapped_other: tuple[str, ...]               # changed scripts / configs / docs no area claims → WARN only
+    touched_test_files: tuple[str, ...]           # changed test files → run them as a whole
+
+
+def _classify(rel: str) -> str:
+    if rel.startswith(SRC_PREFIX) and rel.endswith(".py") and not rel.endswith("__init__.py"):
+        return "src"
+    if rel.startswith("tests/") and rel.endswith(".py") and not rel.endswith("conftest.py"):
+        return "test"
+    if rel.startswith(("scripts/", "configs/")) and rel.endswith((".py", ".yaml", ".yml", ".json", ".sh")):
+        return "other"
+    return "ignore"
+
+
+def map_changes(ledger: Ledger, files: list[str]) -> Impact:
+    hit: dict[str, Area] = {}
+    unmapped_src: list[str] = []
+    unmapped_other: list[str] = []
+    touched_tests: list[str] = []
+    for rel in files:
+        cls = _classify(rel)
+        if cls == "test":
+            touched_tests.append(rel)
+            continue
+        if cls == "ignore":
+            continue
+        owners = [a for a in ledger.areas if any(ledger.glob_matches(p, [rel]) for p in a.paths)]
+        if owners:
+            for a in owners:
+                hit.setdefault(a.id, a)
+        elif cls == "src":
+            unmapped_src.append(rel)
+        else:
+            unmapped_other.append(rel)
+    core = ledger.area(CORE_AREA)
+    if core is not None:
+        hit.setdefault(core.id, core)
+    return Impact(tuple(hit.values()), tuple(unmapped_src), tuple(unmapped_other), tuple(touched_tests))
+
+
+def select_tests(ledger: Ledger, impact: Impact) -> list[str]:
+    """Node ids to run: every invariant test of every hit area, plus the changed test files themselves (whole file)."""
+    ids: list[str] = []
+    for a in impact.areas:
+        ids.extend(t for t in a.tests if t not in ids)
+    ids.extend(f for f in impact.touched_test_files if f not in ids)
+    return ids
