@@ -3,6 +3,8 @@
 Use one line per boundary: `quantity | unit / domain | shape + dim order | identity namespace | mask / denominator`.
 A question you cannot answer from the code and its docstrings is a finding, not a footnote.
 
+For GPU paths, verify the relevant contracts directly through the actual pinned GPU 2/3 path; no mandatory CPU-first or duplicate CPU smoke is needed. Use analytic references or intentionally CPU-only unit tests where they add independent evidence, not as a prerequisite to starting GPU diagnostics.
+
 ## 1. Data processing and loading
 
 **Source and version**
