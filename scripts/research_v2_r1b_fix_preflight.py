@@ -347,6 +347,7 @@ def i_resume_02():
             elif src.exists():
                 shutil.copy2(src, dst / rel)
         (dst / "resume_02").mkdir(exist_ok=True); (dst / "resume_02/engineering_fix_3.json").write_text(json.dumps({"engineering_fix": 3, "stub": "preflight temporary root"}))
+        (dst / "resume_02/preflight.json").write_text(json.dumps({"ok": True, "stub": "preflight temporary root (the real authorisation binds the real preflight.json)"}))
         if mutate:
             mutate(dst)
         return dst
