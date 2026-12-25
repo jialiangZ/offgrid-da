@@ -22,6 +22,10 @@ implementation is correct: in this project every one of those held while the phy
 structure). Evidence = an independent reference or an analytic known-answer case **plus** a counter-example that the plausible wrong
 implementation fails, or an invariance oracle.
 
+## Execution device policy (2026-12-26)
+
+Debug GPU workloads **directly on an idle permitted physical GPU 2 or 3**. No mandatory CPU-first preflight, CPU smoke or CPU duplicate replay before GPU debugging. Use a small time-bounded run through the *actual* device, loader, process model and command; verify the result on the same path intended for production. CPU-only static/reference/unit checks remain legitimate scientific evidence where appropriate and the formal consistency gate still applies before formal launch; they do not block the start of GPU diagnostics. Record targeted GPU results with the gate evidence and avoid redundant tests. Follow AGENTS.md device, budget, data-access and authorization rules. Historic pinned protocols remain unchanged.
+
 ## When to apply
 
 - Any new or modified code on the data path: `src/offgrid_da/**`, pipeline scripts under `scripts/`, dataset / forecast configs.
@@ -41,13 +45,12 @@ implementation fails, or an invariance oracle.
    identity namespace (global frozen id vs per-file index) | denominator / mask`. Mark every point where the domain changes
    (physical ↔ normalised), where an index is reused, where a mask is applied, where a shape is reshaped or broadcast. Use
    `references/checklist.md` for the questions per area. This trace is part of the change's record.
-3. **Secure the evidence.** For every contract the trace crosses, make sure a CPU-only synthetic test in the matching ledger area
+3. **Secure the evidence.** For every contract the trace crosses, make sure a relevant contract test or targeted GPU integration witness in the matching area
    provides (a) an independent reference or an analytic known-answer case and (b) a counter-example or invariance oracle. Reuse the
    existing tests the ledger references; add a test only for a gap (put it in `tests/test_consistency_contracts.py`, marker
-   `consistency`, or next to the module's tests and reference it from the ledger). Every referenced test must exist and must not need
-   a GPU (ledger validation refuses both).
+   `consistency`, or next to the module's tests and reference it from the ledger). The current ledger references device-independent tests and validates their existence. For GPU code, use the real pinned-GPU path directly for diagnostic testing and record the targeted GPU evidence separately rather than requiring a CPU replica first.
 4. **Run the gate.** `python scripts/consistency_check.py` while the change is still uncommitted / unpushed, or with `--diff <the
-   commit before the change>` (default `--diff origin/main`; CPU only, no GPU reserved, seconds to a few minutes). Read the printed
+   commit before the change>` (default `--diff origin/main`; device-independent formal regression, not a preflight for GPU debugging). Read the printed
    status and the record (`outputs/consistency/<UTC>_<head7>_<status>.json`, sha256 printed):
    - `PASS` — every static check holds, every changed library / script / config file is mapped, pytest exited 0 and every collected
      test ran exactly once and passed. The record is bound to the effective code (sha256 over src/, scripts/, configs/, tests/, the
@@ -123,5 +126,5 @@ the ledger (GPU regression tests inside a touched test file are listed in the re
 - The skill verifies contracts; it never changes a frozen scientific contract (Dataset V1.0.1, D5 release, protocol thresholds,
   model architectures, seeds, recipes). A check that disagrees with a frozen contract is a finding for the research side.
 - Not model- or method-specific: new models / training methods add an area or invariant to the ledger with their own evidence.
-- CPU only, no GPU reservation; a run takes seconds (core) to a few minutes (many areas).
+- GPU debugging starts on the actual permitted GPU without a CPU-first stage. The formal ledger regression uses device-independent checks and normally takes seconds to minutes. It is not a substitute for actual GPU execution evidence.
 - Incidents this generalises from: `references/incident-patterns.md`.
