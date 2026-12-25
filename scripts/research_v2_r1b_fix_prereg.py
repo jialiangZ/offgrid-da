@@ -181,7 +181,13 @@ def prereg() -> int:
     if not (X.RUN_DIR / "b1/era5_shard_shas.json").exists():
         (X.RUN_DIR / "b1/era5_shard_shas.json").write_bytes((old / "b1/era5_shard_shas.json").read_bytes())
     seed["copied_sha256"] = R.sha256_file(X.RUN_DIR / "b1/era5_shard_shas.json"); seed["ok"] = seed["copied_sha256"] == seed["sha256"]
+    seed["note"] = "if a partial ledger (shards hashed during a test run) existed it is kept as b1/era5_shard_shas_*_from_first_regression.json and the complete original ledger is restored"
     proto["era5_shard_ledger_seeded"] = seed
+    # ---- budget accounting of the F0 stage (ledgered; failures / retries included) — recorded as a deviation if the stage cap is exceeded
+    f0_used = X.gpu_hours_used("F0"); f0_cap = X.R1BFIX["budget_gpu_h"]["F0"]
+    proto["f0_budget_accounting"] = {"f0_gpu_hours_ledgered": round(f0_used, 4), "f0_stage_cap": f0_cap, "stage_cap_exceeded": bool(f0_used > f0_cap), "f0_f1_combined_cap": 0.5, "f1_remaining_allowance": round(0.5 - f0_used, 4),
+                                    "events": [{"stage": e.get("stage"), "gpu_seconds": e.get("gpu_seconds")} for e in X.ledger_events() if e.get("phase") == "F0"],
+                                    "deviation_note": "F0 stage cap exceeded by the first regression attempt (GPU idle while four ERA5 shards were re-hashed because the fresh root had no shard ledger; harness failures, no numeric run). §3 of the plan makes the F0+F1 combined cap (≤ 0.5 h) the readiness gate; F1 is restricted to the remaining allowance and the overage is reported to the research side for adjudication." if f0_used > f0_cap else None}
     R.atomic_json(out / "protocol.json", proto)
     X.set_state("F0_PREREGISTERED" if ok else "F0_BLOCKED", protocol_sha256=R.sha256_file(out / "protocol.json"))
     if not ok:
