@@ -39,6 +39,7 @@ from offgrid_da.research_v2 import stats as ST  # noqa: E402
 from offgrid_da.research_v2 import metrics as MT  # noqa: E402
 from offgrid_da.dataset_v2.plan_e import common as C  # noqa: E402
 from offgrid_da.dataset_v1.operator import bilinear  # noqa: E402
+from research_v2_r1b_audit import EVAL_SMOKE  # noqa: E402
 
 ARMS = ("META", "REAL"); SEEDS = (42, 43); BOOT = X.R1B["boot"]; N_CYCLES = 1460
 FIELDS = ("bg", "nc", "META_ema", "REAL_ema", "META_raw", "REAL_raw")
@@ -59,14 +60,14 @@ def _acc():
 
 
 # ---------------------------------------------------------------------------------------------- GPU: final passes of one seed
-def final(seed: int, workers: int) -> dict:
+def final(seed: int, workers: int, limit: int | None = None) -> dict:
     torch = __import__("torch"); torch.set_num_threads(4); torch.backends.cuda.matmul.allow_tf32 = False; torch.backends.cudnn.allow_tf32 = False; TR.enable_deterministic()
     R.device_guard(); device = torch.device("cuda:0"); t0 = time.time()
     static = ST.StaticFields(); obs_stats = D.load_obs_stats(X.RUN_DIR / "b1" / f"obs_stats_s{seed}.json", seed); strata = static.strata()
     base, base_info = B.load_a0_ema(seed, device); stats = ST.decade_stats(); w, sd = stats["weights"], stats["std"]
     g = static.tensor().to(device); mean_t = torch.as_tensor(stats["mean"], dtype=torch.float32, device=device)[None, :, None, None]; std_t = torch.as_tensor(stats["std"], dtype=torch.float32, device=device)[None, :, None, None]
     latw = MT.lat_weights(device); strat_t = {k: torch.as_tensor(v, device=device) for k, v in strata.items()}
-    wgrid = latw[0, 0, :, 0][:, None].expand(121, 240)[None]; cell_coslat = latw[0, 0, :, 0][:, None].expand(121, 240)
+    wgrid = latw[0, 0, :, 0][:, None].expand(121, 240)[None, None]; cell_coslat = latw[0, 0, :, 0][:, None].expand(121, 240)   # [1,1,121,240] cos-lat weights; [121,240] per-cell
     us, ck_info = {}, {}
     for mode in ARMS:
         out = X.RUN_DIR / "b3" / f"{mode}_s{seed}"; best = torch.load(out / "best.pt", map_location="cpu", weights_only=False); last = torch.load(out / "last.pt", map_location="cpu", weights_only=False)
@@ -74,7 +75,8 @@ def final(seed: int, workers: int) -> dict:
             u = M.ObsIncrement(static.raw, obs_stats, seed, stats["mean"], stats["std"]).to(device); u.load_state_dict({k: v.clone() for k, v in sd_.items()}, strict=True); u.eval(); us[f"{mode}_{tag}"] = u
         ck_info[mode] = {"best_step": int(best["best_step"]), "best_score_recorded": float(best["best"]), "last_step": int(last["step"]), "best_pt_sha256": R.sha256_file(out / "best.pt"), "last_pt_sha256": R.sha256_file(out / "last.pt"),
                          "result_best_step": json.loads((out / "result.json").read_text())["best_step"]}
-    val = D.EvalPairs(); TR.set_eval_binding(val.binding); held = D.HeldoutMetar(XB.R1bBinding("r1b_eval_heldout"))
+    val = D.EvalPairs(ids=(EVAL_SMOKE[:limit] if limit else None)); TR.set_eval_binding(val.binding)                  # limit: engineering smoke on the locked eval smoke ids only
+    held = D.HeldoutMetar(XB.R1bBinding("r1b_eval_heldout"), ids=(EVAL_SMOKE[:limit] if limit else None))
     kw = {"multiprocessing_context": "spawn", "prefetch_factor": 4, "worker_init_fn": D.worker_init_fn} if workers else {}
     vloader = torch.utils.data.DataLoader(val, batch_size=1, shuffle=False, num_workers=workers, collate_fn=D.collate_r1b, pin_memory=True, **kw)
     acc = {k: np.zeros(82) for k in FIELDS}; den = 0.0; n = 0
@@ -110,21 +112,21 @@ def final(seed: int, workers: int) -> dict:
                 for sk, m_ in strat_t.items():
                     ss = MT.sse_masked(f, yp, m_, latw).cpu().numpy(); s_acc[sk][k_] += ss; rec["strata"].setdefault(sk, {})[k_] = ss.tolist()
             for sk in strata:
-                s_den[sk] += MT.den_of_mask(strat_t[sk], latw)
+                s_den[sk] += MT.den_of_mask(strata[sk], MT.lat_weights())                                              # cos-lat denominator of the stratum (numpy mask), accumulated per cycle
             for m in ARMS:                                                                                       # EMA reproduces the training-time selected records bitwise
                 mx = float(np.max(np.abs(np.asarray(rec["sse"][f"{m}_ema"]) - np.asarray(sel[m][sid]["sse"])) / np.maximum(np.abs(np.asarray(sel[m][sid]["sse"])), 1e-30)))
                 sel_max[m] = max(sel_max[m], mx); sel_match[m] &= mx == 0.0
             for k_ in inc:                                                                                        # increment diagnostics (physical, cos-lat): RMS of (arm − NC), bias change vs NC
                 d_phys = fields[k_] - fields["nc"]
-                inc[k_]["se"] += ((d_phys.double() ** 2) * wgrid).sum((1, 2)).cpu().numpy()
-                inc[k_]["bias"] += ((((fields[k_].double() - yp.double()) * wgrid).sum((1, 2)) - ((fields["nc"].double() - yp.double()) * wgrid).sum((1, 2)))).cpu().numpy(); inc[k_]["n"] += 1
+                inc[k_]["se"] += ((d_phys.double() ** 2) * wgrid).sum((2, 3))[0].cpu().numpy()
+                inc[k_]["bias"] += (((fields[k_].double() - yp.double()) * wgrid).sum((2, 3))[0] - ((fields["nc"].double() - yp.double()) * wgrid).sum((2, 3))[0]).cpu().numpy(); inc[k_]["n"] += 1
             for src in X.SOURCES:                                                                                 # SSE inside / outside patches with a neighbour of that source
                 ha = prep[src].has_any.view(61, 120) if prep[src].n else torch.zeros(61, 120, dtype=torch.bool, device=device)
                 cells = ha[:, None, :, None].expand(61, 2, 120, 2).reshape(122, 240)[:121]
                 for lab, cm in (("with", cells), ("without", ~cells)):
                     nbhd[src][(lab, "nc")]["cells_coslat"] += float(cell_coslat[cm].sum()); nbhd[src][(lab, "nc")]["cells"] += int(cm.sum())
                     for k_ in ("nc", "META_ema", "REAL_ema"):
-                        nbhd[src][(lab, k_)]["sse"] += MT.sse_masked(fields[k_], yp, cm[None, None], latw).cpu().numpy()
+                        nbhd[src][(lab, k_)]["sse"] += MT.sse_masked(fields[k_], yp, cm, latw).cpu().numpy()
             h = held[vi]                                                                                          # held-out stations: V1 bilinear model equivalents at the station at t
             if h["heldout"]["n"] == 0:
                 n_cycles_no_heldout += 1
@@ -147,7 +149,8 @@ def final(seed: int, workers: int) -> dict:
             per.append(rec)
     score = {k: MT.score_from_sse(acc[k], den, w, sd) for k in FIELDS}
     rmse = {k: {c: float(np.sqrt(acc[k][i] / den)) for i, c in enumerate(MT.IDX)} for k in FIELDS}
-    with (b4_dir() / f"final_s{seed}.jsonl").open("w") as f:
+    tag = f"_smoke{limit}" if limit else ""
+    with (b4_dir() / f"final_s{seed}{tag}.jsonl").open("w") as f:
         for r_ in per:
             f.write(json.dumps(r_) + "\n")
     held_summary = {lab: {k: {"n": v["n"], "rmse": math.sqrt(v["se"] / v["n"]) if v["n"] else None} for k, v in sorted(held_acc[lab].items())} for lab in held_acc}
@@ -156,7 +159,7 @@ def final(seed: int, workers: int) -> dict:
         station_eq[k]["stations"] += 1; station_eq[k]["s"] += v["se"] / v["n"]
     held_summary["station_equal"] = {k: {"stations": v["stations"], "rmse": math.sqrt(v["s"] / v["stations"]) if v["stations"] else None} for k, v in sorted(station_eq.items())}
     held_summary["per_day"] = {k: dict(v) for k, v in sorted(day_acc.items())}; held_summary["n_records"] = n_held; held_summary["n_cycles_without_heldout"] = n_cycles_no_heldout; held_summary["n_stations_with_reports"] = len(n_stations_with)
-    R.atomic_json(b4_dir() / f"heldout_s{seed}.json", held_summary)
+    R.atomic_json(b4_dir() / f"heldout_s{seed}{tag}.json", held_summary)
     nbhd_out = {src: {f"{lab}:{k}": {"cells": v["cells"], "cos_lat_den": v["cells_coslat"], "rmse": {c: (math.sqrt(v["sse"][i] / v["cells_coslat"]) if v["cells_coslat"] > 0 else None) for i, c in enumerate(MT.IDX)},
                                 "rmse_t_100_300": math.sqrt(v["sse"][UPPER_T].sum() / (5 * v["cells_coslat"])) if v["cells_coslat"] > 0 else None,
                                 "rmse_u_100_300": math.sqrt(v["sse"][UPPER_U].sum() / (5 * v["cells_coslat"])) if v["cells_coslat"] > 0 else None,
@@ -168,8 +171,9 @@ def final(seed: int, workers: int) -> dict:
            "increment": {k: {"rms": np.sqrt(inc[k]["se"] / inc[k]["n"] / MT.DEN_UNIT).tolist(), "bias_change_vs_nc": (inc[k]["bias"] / inc[k]["n"] / MT.DEN_UNIT).tolist(), "n": inc[k]["n"]} for k in inc},
            "selected_records_reproduced_bitwise": sel_match, "selected_max_rel_diff": sel_max, "checkpoints": ck_info, "base": base_info, "status_counts_2021": dict(status_count),
            "gpu_seconds": round(gpu_s, 1), "seconds": round(time.time() - t0, 1)}
-    R.atomic_json(b4_dir() / f"final_s{seed}.json", out)
-    X.ledger_add("inference", phase="B4", stage=f"B4-final-s{seed}", gpu_seconds=out["seconds"], score_ema={m: score[f"{m}_ema"] for m in ARMS}, score_raw={m: score[f"{m}_raw"] for m in ARMS}, score_nc=score["nc"], score_bg=score["bg"])
+    R.atomic_json(b4_dir() / f"final_s{seed}{tag}.json", out)
+    if not limit:
+        X.ledger_add("inference", phase="B4", stage=f"B4-final-s{seed}", gpu_seconds=out["seconds"], score_ema={m: score[f"{m}_ema"] for m in ARMS}, score_raw={m: score[f"{m}_raw"] for m in ARMS}, score_nc=score["nc"], score_bg=score["bg"])
     return out
 
 
@@ -400,7 +404,8 @@ def close() -> dict:
 
 
 def main() -> int:
-    ap = argparse.ArgumentParser(); ap.add_argument("phase", choices=("final", "paired", "close")); ap.add_argument("--seed", type=int, default=42); ap.add_argument("--workers", type=int, default=X.BUDGET["cpu_workers"]); a = ap.parse_args()
+    ap = argparse.ArgumentParser(); ap.add_argument("phase", choices=("final", "paired", "close")); ap.add_argument("--seed", type=int, default=42); ap.add_argument("--workers", type=int, default=X.BUDGET["cpu_workers"])
+    ap.add_argument("--limit", type=int, default=None, help="engineering smoke: first N locked eval ids only (writes *_smokeN files, no ledger)"); a = ap.parse_args()
     X.require_run_id(); X.ensure_run_root()
     if X.blocked():
         raise SystemExit(f"BLOCKED: {X.blocked()}")
@@ -408,7 +413,9 @@ def main() -> int:
         st = X.read_state()
         if not str(st.get("state", "")).startswith("B3_PAIR_s43"):
             raise SystemExit(f"B4 final passes require both seed pairs verified (state B3_PAIR_s43_VERIFIED), found {st.get('state')!r}")
-        X.check_gpu_budget(1800); out = final(a.seed, a.workers)
+        if not a.limit:
+            X.check_gpu_budget(1800)
+        out = final(a.seed, a.workers, a.limit)
         print("FINAL", json.dumps({"seed": a.seed, "score": out["score"], "t2m": out["t2m_rmse"], "selected_reproduced": out["selected_records_reproduced_bitwise"], "gpu_seconds": out["gpu_seconds"]}), flush=True)
         return 0 if all(out["selected_records_reproduced_bitwise"].values()) else 1
     if a.phase == "paired":
