@@ -101,6 +101,10 @@
 
 配方：AdamW lr 3e-4、wd 0.01、betas (0.9, 0.999)、eps 1e-8、clip 1.0、500 步 warmup → 余弦至 0.05×lr @ 43,840；batch 1；EMA 0.999（仅 U 参数）；每 4,384 步完整 1,460 验证（EMA）；选最小 composite、平分取早；无早停；HDD 每进程 25 MiB/s（按存储层实际读取计，页缓存命中不计）。
 
+**首次启动（05:34:37 CST）与数据 STOP**：（首次启动命令曾被状态门拒绝一次——`B2_READY_FOR_TRAINING` 未列入 s42 入口，修正入口后重启，被拒日志 `*_gate_refused.log`，提交 `8e7291f`，无 GPU 消耗。）正式首次启动后两臂同步前进，step-0 验证 score = NC 0.9146292425569487（恒等），至 **step 3240 同时停止**：`metar_tokens` 的严格一致性检查在 da_train 周期 `20200918T18Z` 触发 `METAR lat differs between slots of one token`。全量扫描（5,844 个 METAR 视图、102,214,060 个 context token，`b1/metar_position_consistency.json`）：**仅此一个周期**的 271 条记录 / 20 个站 ID（DBBB、DGTK、DXXX、FASI、FAUP、FDBB、FDPP、FMCZ、FOGM、FOOK、FOOR、FOOT、FQIN、FQTT、FWKI、FYOA、FYWE、MRLM、MROC、NCMK）位置与同站其他小时槽不一致（最大经度差 226°、纬度差 70.7°、高度差 2,954 m——WB2/MADIS 源端异常，V1.0.1 校验未覆盖此项）；其余 5,843 周期逐位一致、无抖动；288 个统计周期与冒烟周期均不受影响（观测统计 SHA 不变）。处置（**元数据规则、不读数值、两臂完全相同、不删周期**）：同一 (站, 变量) token 内位置与最新记录相差 > 1e-4° / 1 m 的记录不并入 token，逐周期记录排除数与站名单（held-out 评估器同规则）；冻结 V1.0.1 原件不改；作为 Dataset V1 复核项上报研究端。新增测试；B2 在最终代码上重跑（不变量 / 重放 / 恢复 / 回归 211 过）后再次 `B2_READY_FOR_TRAINING`，提交 `f5a4d4c`。首次启动的 GPU 消耗（2 × ≈38 min ≈ 1.27 h）计入账本（`B3-first-launch-crash`）；权重弃用，产物移至 `b3/{META,REAL}_s42_attempt1_crashed_3240/`（旧 config.json 被新运行覆盖，以 best.pt 内签名保留）。
+
+**正式启动（06:40:35 CST）**：同上命令；step-0 score = NC 0.9146292425569487（两臂）；首 300 步约 0.35 s/步（页缓存热），峰值显存 7.2 GB。
+
 （结果待填写。）
 
 ## 5. B4 ｜ 匹配单周期分析评分、H1 裁决与候选登记
