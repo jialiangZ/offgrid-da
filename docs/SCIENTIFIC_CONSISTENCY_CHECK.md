@@ -1,7 +1,11 @@
 # 科学一致性检查（项目级 Skill `scientific-consistency-check`）
 
-更新：2026-12-25。适用范围：仅本仓库（`.opencode/skills/scientific-consistency-check/`，OpenCode 自动发现；其他代理按本文档执行同样的流程）。
+更新：2026-12-26。适用范围：仅本仓库（`.opencode/skills/scientific-consistency-check/`，OpenCode 自动发现；其他代理按本文档执行同样的流程）。
 本机制**只增加验证**，不修改任何已冻结的科学合同（Dataset V1.0.1、D5 发布件、协议阈值、模型结构、种子与配方）。
+
+## GPU-first 调试规则（2026-12-26 起）
+
+所有未来 GPU 实验、代码修改与故障定位，直接使用空闲的授权物理 GPU 2/3，在实际设备、DataLoader、进程及正式入口对应路径上做小规模限时调试。**取消强制 CPU 预检、CPU 冒烟和 CPU→GPU 重复验证阶段；GPU 调试不需要先取得 CPU 测试 PASS。** 纯静态检查、文件签名、CPU 固有计算或有独立价值的数学参考与单元测试仍可按需执行，不为 GPU 调试设置前置阻碍。正式训练 / 评价 / 数据构建仍须有一致性 PASS、实际 GPU 相关证据及实验自身的数据/权限/封存/预算门禁；调试结果不可冒充正式实验。GPU 0/1 保留给他人。历史预注册及已停止实验不追溯改写或自动恢复。
 
 ## 1. 目的
 
@@ -19,7 +23,7 @@
 | 组件 | 路径 | 作用 |
 |---|---|---|
 | Skill 程序 | `.opencode/skills/scientific-consistency-check/SKILL.md` + `references/{checklist,incident-patterns}.md` | 代理执行程序：确定范围 → 沿数据流追踪定义 → 固定证据 → 运行门禁 → 处理发现；分领域检查清单；事故模式目录 |
-| 账本 | `configs/consistency_ledger.yaml` | 20 个区域（数据层 / 归一化 / 评估 / 训练与检查点 / 模型 / 数据集 V2 / 预报契约 / 传统 DA / 工具），每条契约给出数学陈述、实现的代码路径、证明它的 CPU 测试与证据类型 |
+| 账本 | `configs/consistency_ledger.yaml` | 20 个区域（数据层 / 归一化 / 评估 / 训练与检查点 / 模型 / 数据集 V2 / 预报契约 / 传统 DA / 工具），每条契约给出数学陈述、实现的代码路径、证明它的契约测试与证据类型 |
 | 门禁脚本 | `scripts/consistency_check.py`（tool version 3） | 把 git diff 映射到区域，先收集应执行测试集合（含/不含标记过滤），再运行静态"单一事实来源"交叉校验 + 相关契约测试，核对 pytest 退出码与"全部实际执行"，写出记录 JSON（含 sha256），退出码 0/1；`--require-record [PATH|auto]` 为启动时复核 |
 | 启动校验器 | `src/offgrid_da/consistency/guard.py` | `require_pass_record`：记录必须为 PASS、无 finding、pytest 退出 0 且全部收集到的测试各执行一次并通过、**代码指纹 == 当前工作树**、账本 sha 未变、head 为 HEAD 或其祖先、python/torch 版本一致、冻结数据清单 sha 未变；否则 `PermissionError` |
 | 启动包装器 | `scripts/launch_guarded.py` | tmux 形式启动的统一入口：先校验记录，打印一行绑定（记录路径、sha256、代码指纹、head）到日志，再 `exec` 命令；`--gpu 2|3` 钉卡；无有效记录则拒绝启动（退出码 2） |
@@ -35,7 +39,7 @@
 2. **正式实验启动前**（训练、评估、数据构建 / 冻结 / 缓存）：**在改动尚未提交 / 推送时**运行门禁（或 `--diff <改动前的提交>`），`PASS` 记录的路径 + sha256 写入运行记录 / 预注册（`consistency: outputs/consistency/… sha256 …`）。然后经 `scripts/launch_guarded.py`（或自带校验的入口）启动。`FAIL` / `NO_CHANGES` 阻止启动。
 3. **提交结果前**：同上；没有记录的数字必须标注"一致性未检查"，不得作为结论引用。
 4. **复核结果时**：对照臂与处理臂相同、闭合异常干净、指标与 trainer 自身数字矛盾——先当作缺陷假设，对涉及区域运行门禁。
-5. **研究端**：设计/评审时按 `references/checklist.md` 逐项提问；在无数据的机器上门禁会因数据依赖测试跳过而 `FAIL`（=未验证），记录为"未验证"即可——门禁的约束力落在启动实验的执行端。
+5. **研究端**：设计/评审时按 `references/checklist.md` 逐项提问；在无数据的机器上正式门禁会因数据依赖测试跳过而 `FAIL`（=未验证），记录为"未验证"即可；GPU 调试直接在服务器按实际执行路径进行——门禁的约束力落在启动实验的执行端。
 
 ## 4. 运行与读记录
 
@@ -43,7 +47,7 @@
 python scripts/consistency_check.py --list            # 当前 diff（默认 origin/main）会触发哪些区域与测试
 python scripts/consistency_check.py --diff HEAD~1    # 改动已提交时：覆盖它（HEAD~N / 计划或基线 SHA）
 python scripts/consistency_check.py --area evaluation.denominators_and_pooling   # 强制追加区域
-python scripts/consistency_check.py                   # 门禁本体：CPU、不占 GPU；核心集数秒，多区域数分钟
+python scripts/consistency_check.py                   # 门禁本体：CPU、不占 GPU；独立契约回归（不作为 GPU 调试前置）
 python scripts/consistency_check.py --audit          # 账本覆盖视图：区域、测试数、未映射的库 / 脚本 / 配置文件
 python scripts/consistency_check.py --require-record auto   # 启动前复核：对当前代码指纹有效的新 PASS 记录
 python scripts/launch_guarded.py --id <id> --gpu 2 -- <命令>   # 形式运行的 tmux 启动包装器（无有效记录不启动）
@@ -100,5 +104,5 @@ pytest -m consistency -q                              # 只跑契约测试
 
 - 不修改冻结合同；与冻结合同冲突的检查结果是交给研究端的发现。
 - 不限定未来模型结构或训练方法：新模型 / 方法在账本中增加区域或契约及其证据即可。
-- 不占用 GPU；账本不接受 GPU-only 测试（相关 GPU 回归仍按 `AGENTS.md` 在 GPU 2/3 上另行运行并记录）。
-- 不替代预注册 / 预检 / 预算门禁（`research_v2_*_prereg / preflight / audit`）：它是这些门禁的**输入**。
+- 不强制 CPU 预检：GPU 路径调试直接在空闲 GPU 2/3 进行，相关 GPU 集成与回归结果单独记录。现有账本面向设备无关的正式契约回归；不要求先运行该回归才能开展 GPU 调试。
+- 不替代预注册、数据访问门禁和预算门禁；未来的实验计划不得再把 CPU-first 冒烟或重复 CPU 预检列作必经阶段。
