@@ -245,9 +245,14 @@ def f_authorization():
     out = {"cases": {}}; script = "scripts/research_v2_r1b_fix_resume.py"; head = R.git_head(); origin = subprocess.check_output(["git", "rev-parse", "origin/main"], cwd=ROOT, text=True).strip()
     if X.research_code_dirty() or head != origin:
         return {"ok": False, "skipped": "the real tree must be committed and pushed before the authorization logic can be exercised (the temp root binds the executing code)", "head": head[:12], "origin": origin[:12]}
+    cons = sorted((R.ROOT / "outputs/consistency").glob("*.json"), key=lambda q: q.stat().st_mtime, reverse=True)
+    cons = next((q for q in cons if json.loads(q.read_text()).get("status") == "PASS"), None)
+    if cons is None:
+        return {"ok": False, "skipped": "no PASS consistency record under outputs/consistency — run scripts/consistency_check.py first (authorize binds one)"}
+    out["consistency_record_bound_in_tests"] = str(cons.relative_to(R.ROOT))
     def case(name, root_tag, mutate, args, expect_ok, expect_text=None):
         root, run_id = _fresh_root(root_tag); dst = root / run_id; mutate(dst)
-        rc, txt = _run([script, *args], root, run_id); ok = (rc == 0) if expect_ok else (rc != 0)
+        rc, txt = _run([script, *args, "--consistency", str(cons)], root, run_id); ok = (rc == 0) if expect_ok else (rc != 0)
         if expect_text:
             ok = ok and expect_text in txt
         out["cases"][name] = {"ok": bool(ok), "rc": rc, "expected_ok": expect_ok, "tail": txt[-300:]}
@@ -313,13 +318,15 @@ def _set_state(d, state):
 
 
 def _pre_authorize(d):
-    e = _env(d.parent, X.RUN_ID); subprocess.run([sys.executable, "scripts/research_v2_r1b_fix_resume.py", "authorize", "1", "pre"], cwd=ROOT, env=e, capture_output=True, text=True, timeout=300)
+    cons = next(q for q in sorted((R.ROOT / "outputs/consistency").glob("*.json"), key=lambda q: q.stat().st_mtime, reverse=True) if json.loads(q.read_text()).get("status") == "PASS")
+    e = _env(d.parent, X.RUN_ID); subprocess.run([sys.executable, "scripts/research_v2_r1b_fix_resume.py", "authorize", "1", "pre", "--consistency", str(cons)], cwd=ROOT, env=e, capture_output=True, text=True, timeout=300)
 
 
 # ---------------------------------------------------------------------------------------------- G. the F2 watchdog (fake trainer, temp root)
 def g_watchdog():
     import research_v2_r1b_fix_train as FT
-    root, run_id = _fresh_root("wd"); rc, txt = _run(["scripts/research_v2_r1b_fix_resume.py", "authorize", "1", "watchdog test"], root, run_id)
+    cons = next(q for q in sorted((R.ROOT / "outputs/consistency").glob("*.json"), key=lambda q: q.stat().st_mtime, reverse=True) if json.loads(q.read_text()).get("status") == "PASS")
+    root, run_id = _fresh_root("wd"); rc, txt = _run(["scripts/research_v2_r1b_fix_resume.py", "authorize", "1", "watchdog test", "--consistency", str(cons)], root, run_id)
     if rc != 0:
         return {"ok": False, "error": txt[-300:]}
     code = r'''
