@@ -146,9 +146,9 @@ def main():
     args = parser.parse_args()
     from offgrid_da.consistency.guard import enforce_formal_launch, label_unchecked
     if args.trial:
-        label_unchecked("trial run")
+        label_unchecked("trial / diagnostic run")
     else:
-        enforce_formal_launch(args.consistency_record, what="train_single_cycle formal run")
+        enforce_formal_launch(args.consistency_record, what="train_single_cycle formal run", require_gpu_evidence=True)
     cfg = json.loads(args.config.read_text())
     config_sha = hashlib.sha256(args.config.read_bytes()).hexdigest()
     seed = cfg["seed"]

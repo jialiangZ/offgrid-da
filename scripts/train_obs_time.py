@@ -115,9 +115,9 @@ def main():
     args = ap.parse_args()
     from offgrid_da.consistency.guard import enforce_formal_launch, label_unchecked
     if args.trial:
-        label_unchecked("trial run")
+        label_unchecked("trial / diagnostic run")
     else:
-        enforce_formal_launch(args.consistency_record, what="train_obs_time formal run")
+        enforce_formal_launch(args.consistency_record, what="train_obs_time formal run", require_gpu_evidence=True)
     cfg = json.loads(args.config.read_text())
     if cfg["arm"] != args.arm:
         raise ValueError("config arm mismatch")

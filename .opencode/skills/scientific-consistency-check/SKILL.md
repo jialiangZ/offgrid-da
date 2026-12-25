@@ -5,11 +5,14 @@ description: >-
   quantity consistent along the whole research computation pipeline — data loading / preprocessing / variable mapping / units /
   time-space alignment / sampling / masks / splits, normalisation and statistics scope, model tensor operations (shape, dim order,
   channels, pressure levels, reshape / permute / broadcast / attention / residual / write-back), training and evaluation (gradients,
-  frozen parts, control arms, targets, metric formulas, units, denominators), and the interfaces between modules. Use it whenever code
-  that carries data is added or changed (src/, scripts/, configs/), BEFORE launching a formal training / evaluation / data build, and
-  when a result looks too clean, contradictory, or "shape ok but wrong". Triggers: 一致性检查, 科学一致性, 新息, 归一化, 单位, 量纲,
-  张量语义, shape, 站点身份, 分母, 契约, 数据流, consistency check, contract, innovation, normalisation, unit, layout, identity,
-  denominator, interface.
+  frozen parts, control arms, targets, metric formulas, units, denominators), and the interfaces between modules. Also carries the
+  project's device policy (2026-12-26): GPU code is debugged ONLY on an idle permitted GPU 2/3, NEVER on the CPU — a CPU run of GPU code
+  is not a debugging step and not evidence; the consistency gate is a formal-launch requirement, not a precondition for GPU debugging.
+  Use it whenever code that carries data is added or changed (src/, scripts/, configs/), when debugging or smoke-testing anything that
+  runs on a GPU, BEFORE launching a formal training / evaluation / data build, and when a result looks too clean, contradictory, or
+  "shape ok but wrong". Triggers: 一致性检查, 科学一致性, 新息, 归一化, 单位, 量纲, 张量语义, shape, 站点身份, 分母, 契约, 数据流,
+  调试, 冒烟, 预检, CPU 调试, GPU 2, GPU 3, debug, smoke, preflight, CPU, GPU-first, launch, 启动, consistency check, contract,
+  innovation, normalisation, unit, layout, identity, denominator, interface.
 ---
 
 # Scientific consistency check (offgrid-da)
@@ -24,7 +27,7 @@ implementation fails, or an invariance oracle.
 
 ## Execution device policy (2026-12-26)
 
-Debug GPU workloads **directly on an idle permitted physical GPU 2 or 3**. No mandatory CPU-first preflight, CPU smoke or CPU duplicate replay before GPU debugging. Use a small time-bounded run through the *actual* device, loader, process model and command; verify the result on the same path intended for production. CPU-only static/reference/unit checks remain legitimate scientific evidence where appropriate and the formal consistency gate still applies before formal launch; they do not block the start of GPU diagnostics. Record targeted GPU results with the gate evidence and avoid redundant tests. Follow AGENTS.md device, budget, data-access and authorization rules. Historic pinned protocols remain unchanged.
+Debug GPU workloads **directly on an idle permitted physical GPU 2 or 3**. **Never debug on the CPU**: for code that will execute on a GPU, a CPU run (dry-run, smoke, replay, forward pass, "CPU-equivalent" check) is not a debugging step, is not evidence about GPU behaviour, and must not be written, requested or accepted as one. No CPU-first preflight, CPU smoke or CPU duplicate replay before GPU debugging. Use a small time-bounded run through the *actual* device, loader, process model and command; verify the result on the same path intended for production. Device-independent static/reference/unit checks remain legitimate scientific evidence where appropriate and the formal consistency gate still applies before formal launch; they do not block the start of GPU diagnostics and are not a debugging stage. Record targeted GPU results with the gate evidence and avoid redundant tests. Follow AGENTS.md device, budget, data-access and authorization rules. Historic pinned protocols remain unchanged.
 
 ## When to apply
 
@@ -56,7 +59,9 @@ Debug GPU workloads **directly on an idle permitted physical GPU 2 or 3**. No ma
      test ran exactly once and passed. The record is bound to the effective code (sha256 over src/, scripts/, configs/, tests/, the
      skill), the environment, the ledger and the frozen data manifests. Attach path + sha to the run record / preregistration
      (`consistency: <path> sha256 <sha>`) and launch through `scripts/launch_guarded.py` (or an entry that calls
-     `require_pass_record`); proceed.
+     `require_pass_record`); proceed. For a change to the GPU execution path (`gpu_code_touched`), a FORMAL GPU launch also needs the
+     targeted pinned-GPU results bound into the record (`--gpu-evidence PATH[:LABEL]`, e.g. the JUnit XML / log of the small run on
+     GPU 2/3) — the wrapper refuses otherwise; GPU debugging itself never needs the record.
    - `FAIL` — do not launch. Every line after `FINDING` is a contract violation, an unmapped file, a failing / skipped (= unverified)
      / missing test, or a non-zero pytest exit code. Fix, re-run. `STATIC_PASS` (`--no-tests`) is informational and never sufficient.
    - `NO_CHANGES` — nothing differs from the ref (e.g. already pushed and compared with `origin/main`): the change was NOT covered.
@@ -114,6 +119,7 @@ python scripts/consistency_check.py --area evaluation.denominators_and_pooling  
 python scripts/consistency_check.py                  # the gate: static checks + collection-verified contract tests → outputs/consistency/*.json
 python scripts/consistency_check.py --audit          # ledger coverage: areas, tests, unmapped library / script / config files
 python scripts/consistency_check.py --require-record auto   # launch-time re-verification of the newest PASS record for THIS code
+python scripts/consistency_check.py --gpu-evidence <junit-or-log>:<label>   # bind a targeted pinned-GPU result into the record (formal GPU launch)
 python scripts/launch_guarded.py --id <id> --gpu 2 -- <command>   # formal launch wrapper (tmux): no valid record → nothing starts
 pytest -m consistency -q                              # the contract tests alone (CPU)
 ```
@@ -126,5 +132,5 @@ the ledger (GPU regression tests inside a touched test file are listed in the re
 - The skill verifies contracts; it never changes a frozen scientific contract (Dataset V1.0.1, D5 release, protocol thresholds,
   model architectures, seeds, recipes). A check that disagrees with a frozen contract is a finding for the research side.
 - Not model- or method-specific: new models / training methods add an area or invariant to the ledger with their own evidence.
-- GPU debugging starts on the actual permitted GPU without a CPU-first stage. The formal ledger regression uses device-independent checks and normally takes seconds to minutes. It is not a substitute for actual GPU execution evidence.
+- GPU debugging happens on the actual permitted GPU 2/3 only — never on the CPU, never with a CPU-first stage. The formal ledger regression uses device-independent checks and normally takes seconds to minutes. It is not a substitute for actual GPU execution evidence.
 - Incidents this generalises from: `references/incident-patterns.md`.

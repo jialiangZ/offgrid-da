@@ -2,7 +2,7 @@
 
 The ledger (``configs/consistency_ledger.yaml``) lists *areas* of the research computation pipeline.  Each area states the
 mathematical / physical contract its code must preserve (units, domain — physical or normalised — shape, dim order, identity,
-denominator …), the library / script paths that implement it, and the CPU-only tests that prove the contract with an independent
+denominator …), the library / script paths that implement it, and the device-independent regression tests that prove the contract with an independent
 reference or analytic known-answer case AND a counter-example (or an invariance oracle).
 
 This module only loads / validates the ledger and maps a set of changed files onto areas and tests.  It never runs code of the
@@ -224,8 +224,9 @@ def test_decorations(test_file: Path) -> dict[str, tuple[bool, bool, bool]]:
 
 def validate_ledger_tests(ledger: Ledger, repo_root: Path = REPO_ROOT) -> list[str]:
     """Findings for every referenced test that does not exist, needs a GPU or is deselected by the gate's marker filter (``slow`` /
-    ``requires_gcs``) — such a test could never pass this CPU gate — or skips on a missing artefact (WARNING: unverified → FAIL on a
-    machine without the data)."""
+    ``requires_gcs``) — the ledger holds device-independent regression tests, such a test could never pass this gate — or skips on a
+    missing artefact (WARNING: unverified → FAIL on a machine without the data).  GPU integration evidence is attached to the record
+    separately (``--gpu-evidence``), never as a ledger test."""
     findings: list[str] = []
     cache: dict[str, set[str]] = {}
     deco: dict[str, dict[str, tuple[bool, bool, bool]]] = {}
@@ -242,7 +243,7 @@ def validate_ledger_tests(ledger: Ledger, repo_root: Path = REPO_ROOT) -> list[s
                     continue
                 flags = deco[f].get(name, (False, False, False))
                 if flags[0]:
-                    findings.append(f"{area.id}/{inv.id}: test {t!r} needs a GPU — the consistency gate is CPU-only; reference a CPU test instead")
+                    findings.append(f"{area.id}/{inv.id}: test {t!r} needs a GPU — the ledger holds device-independent regression tests; attach GPU integration evidence with --gpu-evidence instead")
                 elif flags[2]:
                     findings.append(f"{area.id}/{inv.id}: test {t!r} is marked slow / requires_gcs and is deselected by the gate; reference an unmarked test instead")
                 elif flags[1]:
@@ -373,6 +374,12 @@ def gpu_regression_tests(test_file: Path) -> tuple[str, ...]:
 # content-hashed, so a record produced before an edit (of code, scripts, configs, tests or the skill) can never be reused after it.
 FINGERPRINT_PREFIXES = ("src/", "scripts/", "configs/", "tests/", ".opencode/skills/")
 FINGERPRINT_FILES = ("pyproject.toml", "requirements-lock.txt")
+# Files whose change touches the GPU execution path (see gpu_code_touched)
+GPU_EXEC_PREFIXES = ("src/offgrid_da/models/", "src/offgrid_da/research_v2/", "src/offgrid_da/traditional/", "src/offgrid_da/losses/")
+GPU_EXEC_GLOBS = ("src/offgrid_da/data/collate.py", "src/offgrid_da/data/dataset.py", "src/offgrid_da/dataset_v1/dataset.py", "scripts/train_*.py", "scripts/run_*.py", "scripts/run_*.sh",
+                  "scripts/launch_*.sh", "scripts/*_launch*.sh", "scripts/research_v2_*_train.py", "scripts/research_v2_*_smoke.py", "scripts/research_v2_*_resume.py",
+                  "scripts/phase1a_nc_train.py", "scripts/phase1a_nc_lib.py", "scripts/step8_5_scaling_lib.py", "scripts/error_balanced_trainer.py", "scripts/traditional_da/run_*.py",
+                  "scripts/dispatch_*.py", "scripts/monitor_*.py", "scripts/wait_and_run_confirmation_2023.py", "scripts/launch_guarded.py")
 
 
 def code_fingerprint(repo_root: Path = REPO_ROOT) -> dict:
@@ -409,6 +416,13 @@ def artefact_sha256(ledger: Ledger, repo_root: Path = REPO_ROOT) -> dict:
         p = repo_root / rel
         out[rel] = hashlib.sha256(p.read_bytes()).hexdigest() if p.is_file() else None
     return out
+
+
+def gpu_code_touched(files: list[str]) -> list[str]:
+    """Changed files whose execution path runs on a GPU (models, trainers, launchers, research_v2, torch backends).  When any of them
+    changed, a FORMAL GPU launch needs targeted GPU integration evidence attached to the PASS record (AGENTS.md GPU rule 4 and
+    consistency rule 5); debugging on the pinned card itself never needs the record."""
+    return sorted(f for f in files if f.startswith(GPU_EXEC_PREFIXES) or any(fnmatch.fnmatchcase(f, p) for p in GPU_EXEC_GLOBS))
 
 
 def select_tests(ledger: Ledger, impact: Impact) -> list[str]:

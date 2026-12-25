@@ -5,7 +5,9 @@
 
 ## GPU-first 调试规则（2026-12-26 起）
 
-所有未来 GPU 实验、代码修改与故障定位，直接使用空闲的授权物理 GPU 2/3，在实际设备、DataLoader、进程及正式入口对应路径上做小规模限时调试。**取消强制 CPU 预检、CPU 冒烟和 CPU→GPU 重复验证阶段；GPU 调试不需要先取得 CPU 测试 PASS。** 纯静态检查、文件签名、CPU 固有计算或有独立价值的数学参考与单元测试仍可按需执行，不为 GPU 调试设置前置阻碍。正式训练 / 评价 / 数据构建仍须有一致性 PASS、实际 GPU 相关证据及实验自身的数据/权限/封存/预算门禁；调试结果不可冒充正式实验。GPU 0/1 保留给他人。历史预注册及已停止实验不追溯改写或自动恢复。
+所有未来 GPU 实验、代码修改与故障定位，直接使用空闲的授权物理 GPU 2/3，在实际设备、DataLoader、进程及正式入口对应路径上做小规模限时调试。**不要在 CPU 上调试**：凡将在 GPU 上执行的代码，CPU 上的试跑、冒烟、重放、前向或"CPU 等价"检查都不是调试步骤，不能说明 GPU 行为，也不得写入计划、脚本、评审或交接中作为阶段或证据；GPU 2/3 都忙时等待或协调，不退回 CPU。**取消强制 CPU 预检、CPU 冒烟和 CPU→GPU 重复验证阶段；GPU 调试不需要先取得 CPU 测试 PASS。** 纯静态检查、文件签名、CPU 固有计算或有独立价值的数学参考与设备无关单元测试仍可按需执行，不为 GPU 调试设置前置阻碍，也不构成 GPU 代码的调试阶段。正式训练 / 评价 / 数据构建仍须有一致性 PASS、实际 GPU 相关证据及实验自身的数据/权限/封存/预算门禁；调试结果不可冒充正式实验。GPU 0/1 保留给他人。历史预注册及已停止实验不追溯改写或自动恢复。
+
+机制对应："实际 GPU 相关证据"用 `consistency_check.py --gpu-evidence PATH[:LABEL]` 绑定进 PASS 记录（记录同时标记 `gpu_code_touched`：本次改动是否触及 GPU 执行路径）；`launch_guarded.py --gpu` 与训练入口的形式路径在 `gpu_code_touched` 时要求该证据，CPU 形式运行与任何 GPU 调试都不要求。门禁本身是设备无关的正式回归，不是 GPU 调试的前置。
 
 ## 1. 目的
 
@@ -25,8 +27,8 @@
 | Skill 程序 | `.opencode/skills/scientific-consistency-check/SKILL.md` + `references/{checklist,incident-patterns}.md` | 代理执行程序：确定范围 → 沿数据流追踪定义 → 固定证据 → 运行门禁 → 处理发现；分领域检查清单；事故模式目录 |
 | 账本 | `configs/consistency_ledger.yaml` | 20 个区域（数据层 / 归一化 / 评估 / 训练与检查点 / 模型 / 数据集 V2 / 预报契约 / 传统 DA / 工具），每条契约给出数学陈述、实现的代码路径、证明它的契约测试与证据类型 |
 | 门禁脚本 | `scripts/consistency_check.py`（tool version 3） | 把 git diff 映射到区域，先收集应执行测试集合（含/不含标记过滤），再运行静态"单一事实来源"交叉校验 + 相关契约测试，核对 pytest 退出码与"全部实际执行"，写出记录 JSON（含 sha256），退出码 0/1；`--require-record [PATH|auto]` 为启动时复核 |
-| 启动校验器 | `src/offgrid_da/consistency/guard.py` | `require_pass_record`：记录必须为 PASS、无 finding、pytest 退出 0 且全部收集到的测试各执行一次并通过、**代码指纹 == 当前工作树**、账本 sha 未变、head 为 HEAD 或其祖先、python/torch 版本一致、冻结数据清单 sha 未变；否则 `PermissionError` |
-| 启动包装器 | `scripts/launch_guarded.py` | tmux 形式启动的统一入口：先校验记录，打印一行绑定（记录路径、sha256、代码指纹、head）到日志，再 `exec` 命令；`--gpu 2|3` 钉卡；无有效记录则拒绝启动（退出码 2） |
+| 启动校验器 | `src/offgrid_da/consistency/guard.py` | `require_pass_record`：记录必须为 PASS、无 finding、pytest 退出 0 且全部收集到的测试各执行一次并通过、**代码指纹 == 当前工作树**、账本 sha 未变、head 为 HEAD 或其祖先、python/torch 版本一致、冻结数据清单 sha 未变；形式 GPU 启动（`require_gpu_evidence`）在记录标记 `gpu_code_touched` 时还要求附带的 GPU 见证文件存在且 sha 未变；否则 `PermissionError` |
+| 启动包装器 | `scripts/launch_guarded.py` | tmux 形式启动的统一入口：先校验记录（带 `--gpu` 即按形式 GPU 启动校验），打印一行绑定（记录路径、sha256、代码指纹、head、GPU 见证）到日志，再 `exec` 命令；`--gpu 2|3` 钉卡；无有效记录则拒绝启动（退出码 2） |
 | 静态校验 | `src/offgrid_da/consistency/static_checks.py` | 跨模块比较通道顺序 / 气压层 / 变量身份 / 网格 / 窗口与截断规则 / 单位（当前 262 条等式） |
 | 契约测试 | `tests/test_consistency_contracts.py`（标记 `consistency`，15 项） | 只补既有测试未覆盖的缺口：静态校验 + 反例、令牌构建器的窗口/到报守卫、参考算子截断需显式、新息对归一化常数的不变量、身份键对周期内顺序的不变量、**最终评分器按 gid 聚合（AST 契约）**、签名覆盖全部行为参数、掩码先于算术、配置路径稳定、账本完整性与全仓库映射覆盖、影响映射、收集核对 / JUnit 解析 / NO_CHANGES、记录校验器的全部绑定、启动包装器的拒绝与执行 |
 | 记录 | `outputs/consistency/<UTC>_<head7>_<status>.json`（HDD，不入库） | 变更文件、区域、静态校验、每个测试的通过/失败/跳过/缺失及原因、pytest 退出码、**代码指纹**（src/scripts/configs/tests/skill 的内容 sha）、环境版本、账本 sha、冻结数据清单 sha、状态 |
@@ -48,6 +50,7 @@ python scripts/consistency_check.py --list            # 当前 diff（默认 ori
 python scripts/consistency_check.py --diff HEAD~1    # 改动已提交时：覆盖它（HEAD~N / 计划或基线 SHA）
 python scripts/consistency_check.py --area evaluation.denominators_and_pooling   # 强制追加区域
 python scripts/consistency_check.py                   # 门禁本体：CPU、不占 GPU；独立契约回归（不作为 GPU 调试前置）
+python scripts/consistency_check.py --gpu-evidence outputs/<run>/gpu_smoke.xml:pinned-GPU3-smoke   # 形式 GPU 启动前：把定向 GPU 结果绑进记录
 python scripts/consistency_check.py --audit          # 账本覆盖视图：区域、测试数、未映射的库 / 脚本 / 配置文件
 python scripts/consistency_check.py --require-record auto   # 启动前复核：对当前代码指纹有效的新 PASS 记录
 python scripts/launch_guarded.py --id <id> --gpu 2 -- <命令>   # 形式运行的 tmux 启动包装器（无有效记录不启动）
@@ -104,5 +107,5 @@ pytest -m consistency -q                              # 只跑契约测试
 
 - 不修改冻结合同；与冻结合同冲突的检查结果是交给研究端的发现。
 - 不限定未来模型结构或训练方法：新模型 / 方法在账本中增加区域或契约及其证据即可。
-- 不强制 CPU 预检：GPU 路径调试直接在空闲 GPU 2/3 进行，相关 GPU 集成与回归结果单独记录。现有账本面向设备无关的正式契约回归；不要求先运行该回归才能开展 GPU 调试。
-- 不替代预注册、数据访问门禁和预算门禁；未来的实验计划不得再把 CPU-first 冒烟或重复 CPU 预检列作必经阶段。
+- 不要求、也不接受 CPU 调试阶段：GPU 相关代码只在空闲 GPU 2/3 上调试，CPU 上的试跑 / 冒烟 / 重放不是调试步骤；相关 GPU 集成与回归结果单独记录。现有账本面向设备无关的正式契约回归；不要求先运行该回归才能开展 GPU 调试。
+- 不替代预注册、数据访问门禁和预算门禁；未来的实验计划不得再把 CPU 调试、CPU-first 冒烟、CPU 等价检查或重复 CPU 预检列为任何阶段，也不得以旧计划为模板。

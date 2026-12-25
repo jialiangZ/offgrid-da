@@ -1,6 +1,6 @@
 """Scientific-consistency contracts (project skill ``scientific-consistency-check``; ledger ``configs/consistency_ledger.yaml``).
 
-CPU-only, synthetic, no artefacts: every test here either (a) cross-checks a constant / mapping that several modules declare
+Device-independent (CPU-runnable), synthetic, no artefacts: every test here either (a) cross-checks a constant / mapping that several modules declare
 (static single-source checks), (b) states an analytic identity with a counter-example that the plausible wrong implementation
 violates, or (c) validates the gate tooling itself (ledger integrity, impact mapping, JUnit parsing).  Tests that duplicate existing
 regression tests are NOT repeated here — the ledger references them by node id.
@@ -412,7 +412,8 @@ def _pass_record(ledger, **over) -> dict:
            "tests": {"ran": True, "returncode": 0, "passed": 7, "failed": 0, "skipped": 0, "errors": 0, "missing": [], "unexpected": [], "duplicated": []},
            "changed_files": ["src/offgrid_da/research_v2/r1b/model.py"], "git_head": LEDGER.git_head(ROOT), "code_fingerprint": LEDGER.code_fingerprint(ROOT)["sha256"],
            "ledger": "configs/consistency_ledger.yaml", "ledger_sha256": hashlib.sha256((ROOT / "configs/consistency_ledger.yaml").read_bytes()).hexdigest(),
-           "environment": LEDGER.environment(), "artefact_sha256": LEDGER.artefact_sha256(ledger, ROOT), "areas": ["core.layout_and_single_source"]}
+           "environment": LEDGER.environment(), "artefact_sha256": LEDGER.artefact_sha256(ledger, ROOT), "areas": ["core.layout_and_single_source"],
+           "gpu_code_touched": [], "gpu_evidence": []}
     rec.update(over); return rec
 
 
@@ -438,6 +439,27 @@ def test_require_pass_record_binds_code_ledger_environment_head_and_artefacts(tm
     assert any("no changed file" in s for s in problems(changed_files=[]))
     assert any("tool version" in s for s in problems(tool_version="2"))                                    # pre-binding records must be re-run
     assert GUARD.check_record({"schema": "x"}, None) and isinstance(GUARD.check_record({"schema": "x"}, None)[0], str)
+    # GPU integration evidence (AGENTS.md GPU rule 4 / rule 5): required only for a FORMAL GPU launch and only when GPU code changed
+    gpu_rec = _pass_record(ledger, gpu_code_touched=["src/offgrid_da/research_v2/r1b/model.py"])
+    assert GUARD.check_record(gpu_rec, None) == [] and GUARD.check_record(gpu_rec, None, require_gpu_evidence=False) == []
+    assert any("no GPU integration evidence" in s for s in GUARD.check_record(gpu_rec, None, require_gpu_evidence=True))
+    assert GUARD.check_record(good, None, require_gpu_evidence=True) == []                                   # GPU code untouched → nothing to attach
+    ev = tmp_path / "gpu_smoke.xml"; ev.write_text("<testsuite/>")
+    with_ev = _pass_record(ledger, gpu_code_touched=["src/offgrid_da/research_v2/r1b/model.py"],
+                           gpu_evidence=[{"path": str(ev), "label": "pinned GPU 3 smoke", "sha256": hashlib.sha256(ev.read_bytes()).hexdigest(), "bytes": ev.stat().st_size}])
+    assert GUARD.check_record(with_ev, None, require_gpu_evidence=True) == []
+    ev.write_text("<testsuite><testcase/></testsuite>")                                                       # the evidence changed after the record → refused
+    assert any("GPU evidence" in s and "changed" in s for s in GUARD.check_record(with_ev, None, require_gpu_evidence=True))
+    assert GUARD.check_record(_pass_record(ledger, gpu_code_touched=[], gpu_evidence=[{"path": "nope.xml", "sha256": None}]), None, require_gpu_evidence=True)  # vanished evidence → refused
+    # which changes count as "GPU execution path changed"
+    assert LEDGER.gpu_code_touched(["src/offgrid_da/models/nc_static.py", "scripts/train_x.py", "scripts/research_v2_r1b_fix_train.py"]) == ["scripts/research_v2_r1b_fix_train.py", "scripts/train_x.py", "src/offgrid_da/models/nc_static.py"]
+    assert LEDGER.gpu_code_touched(["docs/x.md", "configs/consistency_ledger.yaml", "src/offgrid_da/dataset_v1/views.py"]) == []
+    rec4 = GATE.evaluate(ledger, ["src/offgrid_da/models/nc_static.py", "src/offgrid_da/research_v2/r1b/model.py"], run_tests=False, gpu_evidence=(f"{ev}:pinned GPU 2 smoke", "missing_evidence.json"))
+    assert rec4["gpu_code_touched"] == ["src/offgrid_da/models/nc_static.py", "src/offgrid_da/research_v2/r1b/model.py"]
+    assert rec4["gpu_evidence"][0]["path"] == str(ev) and rec4["gpu_evidence"][0]["label"] == "pinned GPU 2 smoke" and rec4["gpu_evidence"][0]["sha256"] == hashlib.sha256(ev.read_bytes()).hexdigest()
+    assert any("GPU evidence file missing: missing_evidence.json" in f for f in rec4["findings"])
+    rec5 = GATE.evaluate(ledger, ["src/offgrid_da/models/nc_static.py"], run_tests=False)
+    assert any("no --gpu-evidence attached" in w for w in rec5["warnings"])                                      # the gate warns; the GPU launch refuses
     with pytest.raises(GUARD.ConsistencyRecordError):
         GUARD.require_pass_record(p.with_name("missing.json"), repo_root=ROOT, quiet=True)
     # auto mode: the newest record valid for the CURRENT tree is chosen; a stale one is skipped and reported when nothing is valid
@@ -468,4 +490,15 @@ def test_launch_guarded_wrapper_refuses_without_a_valid_record_and_execs_with_on
     assert r.returncode == 2                                                                               # GPU 0 / 1 are never allowed
     r = subprocess.run([sys.executable, wrap, "--record", str(good)], capture_output=True, text=True)
     assert r.returncode == 2                                                                               # no command → usage error, nothing launched
+    # a formal GPU launch of a change to the GPU execution path needs the targeted GPU evidence attached (CPU launches and debugging do not)
+    gpu_rec = tmp_path / "gpu.json"; gpu_rec.write_text(json.dumps(_pass_record(ledger, gpu_code_touched=["src/offgrid_da/models/nc_static.py"])))
+    r = subprocess.run([sys.executable, wrap, "--record", str(gpu_rec), "--gpu", "3", "--dry-run", "--", "true"], capture_output=True, text=True)
+    assert r.returncode == 2 and "no GPU integration evidence" in r.stderr
+    r = subprocess.run([sys.executable, wrap, "--record", str(gpu_rec), "--dry-run", "--", "true"], capture_output=True, text=True)
+    assert r.returncode == 0 and "gpu=unset" in r.stdout                                                    # not a GPU launch → evidence only verified, not required
+    ev = tmp_path / "gpu_smoke.json"; ev.write_text("{}")
+    gpu_rec.write_text(json.dumps(_pass_record(ledger, gpu_code_touched=["src/offgrid_da/models/nc_static.py"],
+                                               gpu_evidence=[{"path": str(ev), "label": "pinned GPU 3 smoke", "sha256": hashlib.sha256(ev.read_bytes()).hexdigest(), "bytes": 2}])))
+    r = subprocess.run([sys.executable, wrap, "--record", str(gpu_rec), "--gpu", "3", "--dry-run", "--", "true"], capture_output=True, text=True)
+    assert r.returncode == 0 and "gpu_smoke.json" in r.stdout
 

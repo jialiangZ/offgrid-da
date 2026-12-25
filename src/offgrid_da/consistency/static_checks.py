@@ -1,6 +1,6 @@
 """Static single-source-of-truth checks: constants that are defined in more than one module must agree.
 
-These checks import the library modules on the CPU (no data, no GPU, ≈1 s) and compare the channel / variable / grid /
+These checks import the library modules without a GPU and without data (≈1 s) and compare the channel / variable / grid /
 window / clamp / unit definitions that the data layer, the operators, the models, the metrics and the statistics each declare.
 A mapping that drifts between modules is exactly the class of error that no shape check, no successful run and no falling loss
 can reveal (see the skill's incident catalogue: variable-id mix-ups, local vs global identities, unit-mismatched innovations).

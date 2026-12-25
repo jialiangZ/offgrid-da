@@ -42,5 +42,5 @@ addopts = "-ra"
 markers = [
     "slow: marks tests as slow (deselect with '-m \"not slow\"')",
     "requires_gcs: tests that need network access to gs://weatherbench2",
-    "consistency: scientific-consistency contract tests (CPU-only, synthetic; ledger configs/consistency_ledger.yaml, gate scripts/consistency_check.py)",
+    "consistency: scientific-consistency contract tests (device-independent, synthetic; ledger configs/consistency_ledger.yaml, gate scripts/consistency_check.py)",
 ]

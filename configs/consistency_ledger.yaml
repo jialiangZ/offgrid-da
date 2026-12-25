@@ -2,7 +2,7 @@
 # and tests/test_consistency_contracts.py; procedure in .opencode/skills/scientific-consistency-check/SKILL.md.
 #
 # Each area = one part of the computation pipeline.  Every invariant states the mathematical / physical contract its code must
-# preserve and names the CPU-only tests that prove it.  Evidence types:
+# preserve and names the device-independent regression tests that prove it.  Evidence types:
 #   reference       a second, independent implementation (e.g. the float64 numpy operator vs the torch port, numpy vs torch layouts)
 #   analytic        a case with a known answer (constant field, y = H(x), single cell, two levels with different denominators)
 #   counter_example the plausible wrong formula / layout / identity must FAIL the same tolerance (keeps the test non-vacuous)
