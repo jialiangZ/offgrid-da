@@ -97,7 +97,11 @@ def make_watchdog(tr, ledgered_f2_before_run: float):
         if b["remaining"]["F2"] < reserve or b["remaining_total"] < reserve:
             return f"BUDGET: F2 live remaining {b['remaining']['F2']:.1f} s / total {b['remaining_total']:.1f} s < reserve {reserve:.0f} s (step {self.step})"
         if before_validation:
-            v_est = (self._last_val_s if getattr(self, "_last_val_s", None) else float(json.loads((X.RUN_DIR / 'f1/ready.json').read_text())["summary"]["resource"]["val_seconds_per_cycle_replay"]) * 1460 * 1.2)
+            try:
+                v_est = float(json.loads((X.RUN_DIR / 'f1/ready.json').read_text())["summary"]["resource"]["val_seconds_per_cycle_replay"]) * 1460 * 1.2
+            except Exception:  # noqa: BLE001
+                v_est = 730.0                                                                                                   # conservative default (0.5 s × 1,460 cycles) when no bench record is readable
+            v_est = self._last_val_s * 1.2 if getattr(self, "_last_val_s", None) else v_est
             if b["remaining"]["F2"] < v_est + reserve or b["remaining_total"] < v_est + reserve:
                 return f"BUDGET: validation (~{v_est:.0f} s) + reserve would exceed the allowance (F2 live {b['remaining']['F2']:.1f} s, total {b['remaining_total']:.1f} s) at step {self.step}"
         return None

@@ -116,7 +116,7 @@ def b_loaders():
     roles = {str(n): OB.load_station_table()["role"].get(str(n)) for n in ht["station_name"].tolist()}
     out["heldout"] = {"ok": True, "n": int(ht["n"]), "n_scored": n_sum, "n_Td_unscored": n_td, "keys": sorted(ht.keys()), "roles_all_heldout": all(v == "heldout" for v in roles.values()), "n_names": len(roles), "collate_refuses_heldout": refused, "dtypes": {k: str(ht[k].dtype) for k in ("station_gid", "station_idx", "variable", "value")}}
     # the statistics pairs loader (no target) with spawn and the single-item collate
-    sds = D.StatsPairs(XB.R1bBinding("r1b_fit"), ids=stats_cycle_ids()[:2]); dl = torch.utils.data.DataLoader(sds, batch_size=1, shuffle=False, num_workers=2, collate_fn=lambda its: its[0], multiprocessing_context="spawn", worker_init_fn=D.worker_init_fn)
+    sds = D.StatsPairs(XB.R1bBinding("r1b_fit"), ids=stats_cycle_ids()[:2]); dl = torch.utils.data.DataLoader(sds, batch_size=1, shuffle=False, num_workers=2, collate_fn=first, multiprocessing_context="spawn", worker_init_fn=D.worker_init_fn)
     its = list(dl); assert len(its) == 2 and "target_normalized" not in its[0] and its[0]["observations"]["aircraft"]["n"] > 0
     out["stats_pairs_spawn"] = {"ok": True, "n": 2, "aircraft_tokens": [int(it["observations"]["aircraft"]["n"]) for it in its]}
     return out
@@ -169,7 +169,7 @@ def d_stats_cpu():
                     if not OB.SUPPORTED[(src, var_)]:
                         continue
                     h, ok = hp[var_]; h = h[0].numpy(); ok = ok[0].numpy(); m = toks["slot_mask"][sel] & ok[sel][:, None]; acc_t[f"metar/{var_}"].add((vals - h[sel][:, None])[m])
-                    h3 = hp32[var_][0][0].numpy()[sel]; acc_t32[f"metar/{var_}"].add((vals - h3)[m])
+                    h3 = hp32[var_][0][0].numpy()[sel][:, None]; acc_t32[f"metar/{var_}"].add((vals - h3)[m])
             else:
                 for var_ in (OB.ACARS_VARS if src == "aircraft" else OB.DRIFTER_VARS):
                     m = toks["masks"][var_]

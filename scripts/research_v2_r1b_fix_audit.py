@@ -183,7 +183,7 @@ def stats_cpu(workers, smoke: bool = False) -> dict:
                     continue                                                                                   # Td: no operator → no innovation (locked statistics have d.n = 0)
                 h, ok = hp[var_]; h = h[0].numpy(); ok = ok[0].numpy(); m = toks["slot_mask"][sel] & ok[sel][:, None]
                 acc_t64[f"metar/{var_}"].add((vals - h[sel][:, None])[m])
-                h3, _ = hp32[var_]; h3 = h3[0].numpy()[sel]; h_s = h[sel]; acc_t32[f"metar/{var_}"].add((vals - h3)[m]); mx = max(mx, float(np.abs(h3 - h_s)[m].max()) if m.any() else 0.0)
+                h3, _ = hp32[var_]; h3 = h3[0].numpy()[sel][:, None]; h_s = h[sel]; acc_t32[f"metar/{var_}"].add((vals - h3)[m]); mx = max(mx, float(np.abs(h3 - h_s)[m].max()) if m.any() else 0.0)
             return mx
             for var_ in (OB.ACARS_VARS if src == "aircraft" else OB.DRIFTER_VARS):
                 m = toks["masks"][var_]
