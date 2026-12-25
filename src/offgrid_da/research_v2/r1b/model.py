@@ -345,6 +345,7 @@ class ObsIncrement(nn.Module):
                        "nullable_statics": "station / platform elevation and aircraft IALT altitude: validity flag kept, missing value written as 0 (never imputed)",
                        "obs_stats_sha256": self.obs_stats_sha256, "earth_radius_km": EARTH_RADIUS_KM, "tie_eps": TIE_EPS, "surface_clamp_hpa": SURFACE_CLAMP_HPA,
                        "td_numeric_dims": "zero in both arms (no operator)", "distance_feature": "r / 1000 km, learned per-head additive bias (zero init)",
+                       "innovation_contract": X.R1BFIX["innovation_contract"], "innovation": "d_norm = (y_phys − H(xc_phys) − μ_d)/σ_d (support-masked); h_norm = H(xc_norm) is the background-condition feature only",
                        "query": "Linear(192, 96) of concat(F_surface, mean over the 14 column tokens) per 2×2 patch", "precision": "float32 (TF32 off), deterministic kernels"}
 
     def param_report(self) -> dict:
@@ -355,6 +356,12 @@ class ObsIncrement(nn.Module):
         return list(self.parameters())
 
     # ---- background equivalent of the corrected state at the points (common to both arms) ----------------------------
+    # R1b-fix (F0.1, plan docs/RESEARCH_V2_R1BFix_INNOVATION_UNIT_PLAN.md): TWO named equivalents with explicit units.
+    #   _hxc      → h_norm = H(xc_norm): the original R1b implementation, kept BITWISE (normalise the physical state with the decade
+    #               mean/std per level, then interpolate) — only the background-condition feature dimension.
+    #   _hxc_phys → h_phys = H(xc_phys): the same V1 interpolation (periodic-longitude bilinear, ACARS log-p, 1050 hPa clamp) on the
+    #               PHYSICAL state, K / Pa / m s⁻¹ — the ONLY quantity a physical observation may be subtracted from:
+    #               d_norm = (y_phys − h_phys − μ_d) / σ_d.  (The original R1b subtracted h_norm from y_phys — unit mismatch.)
     def _hxc(self, xc_phys: torch.Tensor, ps: PreparedSource) -> dict:
         """{var: (normalised background equivalent [B, N] float32, valid [B, N])} of the corrected state at the points (both arms)."""
         out = {}; mean = self.state_mean.view(1, 82, 1, 1); std = self.state_std.view(1, 82, 1, 1); xcn = (xc_phys - mean) / std
@@ -369,17 +376,39 @@ class ObsIncrement(nn.Module):
                 v, ok, _ = ps.points.level(xcn, LEVEL_CH[{"T": "t", "U": "u", "V": "v"}[var]]); out[var] = (v.float(), ok)
         return out
 
+    def _hxc_phys(self, xc_phys: torch.Tensor, ps: PreparedSource) -> dict:
+        """{var: (PHYSICAL background equivalent [B, N] float32 in the channel's unit, valid [B, N])} — same interpolation as ``_hxc``
+        applied to the physical state; Td has no operator (zeros / invalid)."""
+        out = {}
+        if ps.src == "metar" or ps.src == "drifter":
+            for var in (METAR_VARS if ps.src == "metar" else DRIFTER_VARS):
+                if var == "Td":
+                    out[var] = (torch.zeros(xc_phys.shape[0], ps.n, device=ps.device), torch.zeros(xc_phys.shape[0], ps.n, dtype=torch.bool, device=ps.device)); continue
+                v = ps.points.bilinear(xc_phys[:, SURF_CH[var]]); ok = ps.points.inside[None] & torch.isfinite(v)
+                out[var] = (v.float(), ok)
+        else:
+            for var in ACARS_VARS:
+                v, ok, _ = ps.points.level(xc_phys, LEVEL_CH[{"T": "t", "U": "u", "V": "v"}[var]]); out[var] = (v.float(), ok)
+        return out
+
     # ---- encoders ---------------------------------------------------------------------------------------------
-    def _encode_metar(self, ps: PreparedSource, hxc: dict, real: bool) -> torch.Tensor:
-        N = ps.n; st = self.obs_stats; y = ps.slot_values                                                    # [N, 6]
+    def _encode_metar(self, ps: PreparedSource, hxc: dict, real: bool, hxc_phys: dict | None = None) -> torch.Tensor:
+        x = self._metar_inputs(ps, hxc, real, hxc_phys)
+        return self._metar_encode(ps, x)
+
+    def _metar_inputs(self, ps: PreparedSource, hxc: dict, real: bool, hxc_phys: dict | None = None) -> torch.Tensor:
+        """The exact feature tensor fed to the METAR slot encoder [N, 6, 25]: y_norm, d_norm, slot age, slot latency, valid, slot one-hot (6),
+        h_norm, var one-hot (5), sin/cos lat/lon (4), elev, elev−orog, elev_ok, land."""
+        N = ps.n; st = self.obs_stats; y = ps.slot_values                                                    # [N, 6] physical
         yn = torch.zeros(N, METAR_SLOTS, device=ps.device); dn = torch.zeros(N, METAR_SLOTS, device=ps.device); hcol = torch.zeros(N, device=ps.device)
         for vid, var in enumerate(METAR_VARS):
             sel = ps.var[:, vid] > 0                                                                   # [N]
             if var != "Td":                                                                            # Td: numeric dims zero in both arms (no operator)
                 my, sy = st[f"metar/{var}"]["y"]; yn = yn + sel[:, None] * ((y - my) / sy)
-                h, ok = hxc[var]; hcol = hcol + sel * h[0] * ok[0].float()
+                h, ok = hxc[var]; hcol = hcol + sel * h[0] * ok[0].float()                            # background-condition feature: h_norm (unchanged)
                 if st[f"metar/{var}"]["innovation_valid"]:
-                    md, sd = st[f"metar/{var}"]["d"]; dn = dn + sel[:, None] * ((y - h[0][:, None] - md) / sd) * ps.slot_mask
+                    md, sd = st[f"metar/{var}"]["d"]; hp, okp = hxc_phys[var]
+                    dn = dn + sel[:, None] * ((y - hp[0][:, None] - md) / sd) * ps.slot_mask * okp[0][:, None].float()   # physical innovation, support-masked
         if not real:
             yn = torch.zeros_like(yn); dn = torch.zeros_like(dn)
         valid = ps.slot_mask.float()
@@ -389,29 +418,39 @@ class ObsIncrement(nn.Module):
                        ex(ps.elev - ps.orog / 1000.0)[..., None], ex(ps.elev_ok)[..., None], ex(ps.land)[..., None]], dim=-1)   # 25 dims (elev_ok: station height available)
         if not torch.isfinite(x).all():
             raise ValueError("metar: non-finite encoder input — data STOP (plan §2.3 strict finite check)")
+        return x
+
+    def _metar_encode(self, ps: PreparedSource, x: torch.Tensor) -> torch.Tensor:
+        valid = ps.slot_mask.float(); N = ps.n
         h = (self.metar_slot(x) * valid[..., None])[None]                                               # [1, N, 6, 96]
         pad = ~ps.slot_mask																	        # [N, 6]
         h = h + self.metar_attn(self.metar_norm1(h), pad)
         h = h + self.metar_mlp(self.metar_norm2(h)) * valid[None, ..., None]
         return ((h * valid[None, ..., None]).sum(2) / valid.sum(1, keepdim=True).clamp(min=1.0)[None])   # valid-slot mean → [1, N, 96]
 
-    def _encode_reports(self, ps: PreparedSource, hxc: dict, real: bool, vars_: tuple, enc: nn.Module, extra: list) -> torch.Tensor:
+    def _encode_reports(self, ps: PreparedSource, hxc: dict, real: bool, vars_: tuple, enc: nn.Module, extra: list, hxc_phys: dict | None = None) -> torch.Tensor:
+        return enc(self._report_inputs(ps, hxc, real, vars_, extra, hxc_phys))[None]                     # [1, N, 96]
+
+    def _report_inputs(self, ps: PreparedSource, hxc: dict, real: bool, vars_: tuple, extra: list, hxc_phys: dict | None = None) -> torch.Tensor:
+        """The exact feature tensor fed to an ACARS / drifter report encoder [N, ·]: per variable y_norm, d_norm, h_norm, valid; then the
+        source extras, age, latency, sin/cos lat/lon, land."""
         st = self.obs_stats; cols = []
         for var in vars_:
             m = ps.masks[var]; my, sy = st[f"{ps.src}/{var}"]["y"]; h, ok = hxc[var]
             yn = ((ps.values[var] - my) / sy) * m if real else torch.zeros_like(ps.values[var])
-            md, sd = st[f"{ps.src}/{var}"]["d"]; dn = (((ps.values[var] - h[0] - md) / sd) * (m & ok[0])) if real else torch.zeros_like(ps.values[var])
+            md, sd = st[f"{ps.src}/{var}"]["d"]; hp, okp = hxc_phys[var]
+            dn = (((ps.values[var] - hp[0] - md) / sd) * (m & okp[0])) if real else torch.zeros_like(ps.values[var])   # physical innovation, support-masked
             cols += [yn[:, None], dn[:, None], (h[0] * ok[0])[..., None], m.float()[:, None]]
         x = torch.cat(cols + extra + [ps.age[:, None], ps.latency[:, None], torch.stack([ps.sin_lat, ps.cos_lat, ps.sin_lon, ps.cos_lon], 1), ps.land[:, None]], dim=1)
         if not torch.isfinite(x).all():
             raise ValueError(f"{ps.src}: non-finite encoder input — data STOP (plan §2.3 strict finite check)")
-        return enc(x)[None]																	        # [1, N, 96]
+        return x
 
-    def _encode_acars(self, ps, hxc, real):
-        return self._encode_reports(ps, hxc, real, ACARS_VARS, self.acars_enc, [ps.p_ratio[:, None], ps.p_source, ps.p_gt_1000, ps.below_orog, ps.ialt_orog, ps.ialt_ok])
+    def _encode_acars(self, ps, hxc, real, hxc_phys=None):
+        return self._encode_reports(ps, hxc, real, ACARS_VARS, self.acars_enc, [ps.p_ratio[:, None], ps.p_source, ps.p_gt_1000, ps.below_orog, ps.ialt_orog, ps.ialt_ok], hxc_phys)
 
-    def _encode_drifter(self, ps, hxc, real):
-        return self._encode_reports(ps, hxc, real, DRIFTER_VARS, self.drifter_enc, [ps.elev[:, None], (ps.elev - ps.orog / 1000.0)[:, None], ps.elev_ok])
+    def _encode_drifter(self, ps, hxc, real, hxc_phys=None):
+        return self._encode_reports(ps, hxc, real, DRIFTER_VARS, self.drifter_enc, [ps.elev[:, None], (ps.elev - ps.orog / 1000.0)[:, None], ps.elev_ok], hxc_phys)
 
     # ---- the forward -----------------------------------------------------------------------------------------
     def forward(self, features: torch.Tensor, xc_norm: torch.Tensor, xc_phys: torch.Tensor, prep: dict, mode: str, want_diagnostics: bool = False) -> dict:
@@ -427,8 +466,8 @@ class ObsIncrement(nn.Module):
             ps = prep[src]
             if ps.n == 0:
                 ctxs.append(torch.zeros(B, Q, D, device=features.device)); has.append(ps.has_any); continue
-            hxc = self._hxc(xc_phys, ps)
-            tok = enc(ps, hxc, real)                                                                    # [1, N, 96] (B = 1: the loader yields one cycle)
+            hxc = self._hxc(xc_phys, ps); hxc_phys = self._hxc_phys(xc_phys, ps)
+            tok = enc(ps, hxc, real, hxc_phys)                                                          # [1, N, 96] (B = 1: the loader yields one cycle)
             if B != 1:
                 tok = tok.expand(B, -1, -1)
             ctxs.append(self.cross[src](q_feat, tok, ps.idx, ps.dist, ps.valid)); has.append(ps.has_any)

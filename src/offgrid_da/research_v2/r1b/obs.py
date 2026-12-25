@@ -31,6 +31,36 @@ ACARS_P_SOURCES = ("prlc_direct", "flvl_std_atm", "flvlst_std_atm", "psal_std_at
 EPOCH_NAIVE = pd.Timestamp("2018-01-01T00:00:00"); EPOCH_UTC = pd.Timestamp("2018-01-01T00:00:00Z")
 GAP_STATUS = ("partial_archive", "archive_missing", "empty", "decode_failed", "view_missing")
 POSITION_TOL_DEG = 1e-4; POSITION_TOL_M = 1.0                                                   # beyond float rounding; the V1.0.1 scan found no jitter at all
+
+# ---------------------------------------------------------------------------------------------- stable station identity (R1b-fix F0.2)
+# The V1 METAR view rebuilds ``station_id`` per cycle, so ``station_idx`` is a LOCAL index that cannot be compared across cycles.
+# The held-out evaluator therefore carries the real station NAME and a stable integer from the frozen split table
+# (outputs/dataset_v1/cycles/metar/stations.csv: sorted unique names → gid; role per name).  Names / gids never enter the model,
+# a normalisation, training, selection or any context cache — they exist only on the held-out scoring path.
+_STATION_TABLE: dict | None = None
+
+
+def load_station_table() -> dict:
+    """{name: gid} over the sorted unique names of the frozen stations.csv (sha-checked against the plan), plus role and sha."""
+    global _STATION_TABLE
+    if _STATION_TABLE is None:
+        import csv
+        from . import common as X
+        from .. import common as R
+        p = X.V1C.OUT / "cycles/metar/stations.csv" if hasattr(X, "V1C") else R.ROOT / "outputs/dataset_v1/cycles/metar/stations.csv"
+        sha = R.sha256_file(p)
+        if sha != X.R1BFIX["stations_csv_sha256"]:
+            raise PermissionError(f"stations.csv sha {sha} differs from the frozen table of the plan {X.R1BFIX['stations_csv_sha256']}")
+        rows = list(csv.DictReader(open(p)))
+        names = sorted({r["station"] for r in rows}); role = {r["station"]: r["role"] for r in rows}
+        _STATION_TABLE = {"gid": {n: i for i, n in enumerate(names)}, "role": role, "sha256": sha, "path": str(p), "n": len(names),
+                          "n_heldout": sum(1 for n in names if role[n] == "heldout"), "n_context": sum(1 for n in names if role[n] == "context")}
+    return _STATION_TABLE
+
+
+def station_gid(names) -> np.ndarray:
+    g = load_station_table()["gid"]
+    return np.asarray([g[str(n)] for n in names], dtype=np.int32)
 # which observed quantity has a state counterpart through the V1 operator (plan §2.3): Td has none → innovation_valid False, numeric dims zero
 SUPPORTED = {("metar", "T2M"): True, ("metar", "U10"): True, ("metar", "V10"): True, ("metar", "Td"): False, ("metar", "MSLP"): True,
              ("aircraft", "T"): True, ("aircraft", "U"): True, ("aircraft", "V"): True, ("drifter", "T2M"): True, ("drifter", "MSLP"): True}
@@ -85,7 +115,8 @@ def metar_tokens(z, valid, heldout: bool = False, window_h: int = METAR_SLOTS) -
     idx = np.flatnonzero(ctx)
     status, funnel = view_status(z, "metar")
     if not len(idx):
-        return {**_empty("metar", "empty" if status == "ok" else status, funnel), "heldout": heldout, "n_position_inconsistent_records_excluded": 0, "position_inconsistent_stations": []}
+        return {**_empty("metar", "empty" if status == "ok" else status, funnel), "heldout": heldout, "n_position_inconsistent_records_excluded": 0, "position_inconsistent_stations": [],
+                **({"station_name": np.array([], dtype=object), "station_gid": np.array([], dtype=np.int32)} if heldout else {})}
     # group by (station, variable): tokens = distinct pairs, in the view's deterministic (station, variable) order
     st = z["station_idx"][idx].astype(np.int64); var = z["variable"][idx].astype(np.int8); b = z["bin"][idx].astype(np.int64)
     key = st * 8 + var
@@ -119,13 +150,17 @@ def metar_tokens(z, valid, heldout: bool = False, window_h: int = METAR_SLOTS) -
     value = slot_values[rows, latest]; age = slot_age[rows, latest]; latency = slot_lat[rows, latest]
     if (age[latest >= 0] < 0).any():
         raise ValueError("negative age")
-    return {"source": "metar", "n": int(n), "status": status, "heldout": bool(heldout), "funnel_summary": funnel_summary(funnel),
+    out = {"source": "metar", "n": int(n), "status": status, "heldout": bool(heldout), "funnel_summary": funnel_summary(funnel),
             "station_idx": (tok_key // 8).astype(np.int32), "variable": (tok_key % 8).astype(np.int8), "lat": lat.astype(np.float32), "lon": lon.astype(np.float32), "elev_m": elev.astype(np.float32),
             "value": value.astype(np.float64), "age_h": age.astype(np.float32), "latency_min": latency.astype(np.float32), "latest_slot": latest.astype(np.int8),
             "slot_values": slot_values, "slot_age_h": slot_age, "slot_latency_min": slot_lat, "slot_mask": slot_mask, "slot_quality": slot_quality,
             "n_negative_latency_records": int((slot_lat[slot_mask] < 0).sum()),
             "n_position_inconsistent_records_excluded": n_inc, "n_position_inconsistent_tokens": inc_tokens, "position_inconsistent_stations": inc_stations,
             "position_rule": f"records of a (station, variable) token whose lat / lon / elev disagree with the token's latest record by > {POSITION_TOL_DEG} deg / {POSITION_TOL_M} m are not merged (metadata only, both arms)"}
+    if heldout:                                                                                          # stable identity for the independent evaluator ONLY (never on the model path)
+        names = np.asarray([str(z["station_id"][int(k)]) for k in (tok_key // 8)], dtype=object)
+        out["station_name"] = names; out["station_gid"] = station_gid(names)
+    return out
 
 
 # ---------------------------------------------------------------------------------------------- ACARS / drifter

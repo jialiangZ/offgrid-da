@@ -74,15 +74,35 @@ BUDGET = {"gpu_hours_total": 36.0, "cpu_workers": 4, "cpu_workers_total": 8, "me
           "hdd_io_MiB_s": 50, "hdd_io_MiB_s_per_parallel_process": 25, "gpu_indices_allowed": (2, 3), "external_downloads": 0}
 STATES = ["B0_PREREGISTERED", "B0_BLOCKED", "B1_DATA_PASS", "B1_BLOCKED", "B2_READY_FOR_TRAINING", "B2_BLOCKED", "B3_META+REAL_s42", "B3_PAIR_s42_VERIFIED", "B3_META+REAL_s43", "B3_PAIR_s43_VERIFIED",
           "B4_H1_DEV_PASS", "B4_MANUAL_REVIEW", "B4_H1_FAIL", "B4_INCONCLUSIVE", "B4_BLOCKED",
-          "R1B_H1_DEV_PASS", "R1B_MANUAL_REVIEW", "R1B_H1_FAIL", "R1B_INCONCLUSIVE", "R1B_BLOCKED", "STOPPED"]   # §5.2 verdict names (final states)
+          "R1B_H1_DEV_PASS", "R1B_MANUAL_REVIEW", "R1B_H1_FAIL", "R1B_INCONCLUSIVE", "R1B_BLOCKED", "STOPPED",   # §5.2 verdict names (final states)
+          "F0_PREREGISTERED", "F0_BLOCKED", "F1_READY_FOR_S42", "F1_BLOCKED", "F2_REAL_S42_FIX_RUNNING", "F2_REAL_S42_FIX_DONE", "F2_BLOCKED",
+          "R1BFIX_PASS_S42", "R1BFIX_INCONCLUSIVE", "R1BFIX_FAIL", "R1BFIX_BLOCKED"]                               # R1b-fix states (plan RESEARCH_V2_R1BFix §1/§5.1)
 
 # ---------------------------------------------------------------------------------------------- run root (HDD, device-guarded)
 HDD_MOUNT = R.HDD_MOUNT
-HDD_RESEARCH_ROOT = HDD_MOUNT / "jialiang/offgrid-da/data/research_v2_r1b"                               # independent R1b research HDD root
+# independent R1b research HDD root; R1b-fix (2026-12-25) sets OFFGRID_DA_R1B_HDD_ROOT to its own root ``…/research_v2_r1b_fix`` so the ledger /
+# state / run dir of the repair never touch the original R1b run root (read-only in the fix)
+HDD_RESEARCH_ROOT = Path(os.environ["OFFGRID_DA_R1B_HDD_ROOT"]) if os.environ.get("OFFGRID_DA_R1B_HDD_ROOT") else (HDD_MOUNT / "jialiang/offgrid-da/data/research_v2_r1b")
 RUN_ID = os.environ.get("OFFGRID_DA_R1B_RUN_ID")                                                        # UTC run id fixed at pre-registration (required)
 RUN_DIR = HDD_RESEARCH_ROOT / RUN_ID if RUN_ID else None
-LOGICAL_ROOT = R.ROOT / "outputs/research_v2_r1b"
+LOGICAL_ROOT = R.ROOT / "outputs" / HDD_RESEARCH_ROOT.name
 LOGICAL_RUN_DIR = LOGICAL_ROOT / RUN_ID if RUN_ID else None
+
+# ---------------------------------------------------------------------------------------------- R1b-fix (plan docs/RESEARCH_V2_R1BFix_INNOVATION_UNIT_PLAN.md)
+R1BFIX = {
+    "exp_id": "research_v2_r1b_fix", "plan_path": "docs/RESEARCH_V2_R1BFix_INNOVATION_UNIT_PLAN.md", "plan_commit": "d91a6e26464af5faa6f991ace7829b0c3cb1f7c3",
+    "plan_content_sha256": "0503b6f4f1e859b1a67dbc283d72ccf4c96df7f193dbb322836b70fb9e2db87d", "plan_index_commit": "852d9847fb3ef5f56b5aa7c188efc82e13982332",
+    "baseline": "3870194932b279ab68bbbcbe9ed8f2ff831f641f", "old_r1b_run_id": "20261225T182136Z", "pinned_old_model_commit": "f5a4d4ccb45cf7816225c6a91829d950eb9cd1c9",
+    "old_meta_s42_best_sha256": "d10edc7bb7882187b9f0193af2642b276676c0379ffcbf6680cb6fbec984a922", "old_real_s42_best_sha256": "adcd9e5ed881f5568e54279d96d7563094a3a7517bcbde4ce7bc5b563fb32e98",
+    "old_meta_s42_score": 0.9130958890252976, "old_real_s42_score": 0.9131365758981561,
+    "obs_stats_s42_sha256": "f17ca2d67040a1139deb91faf9b4ec93f1911cf5d866cfdf75b41ce8fb89f7f2", "obs_stats_ids_sha256": "b2cb39d87de381bccb592b08e825917a267858ea12a10aecf0374cc0391ed9f7",
+    "stations_csv_sha256": "74ae9963d276e49bab4a24bba73f7d01191a6b933e239c5e1f80bbcc5825cc87", "n_heldout_list": 1137, "n_context_list": 4748,
+    "main_gain_min_pct": 0.01, "boot": {"n": 5000, "seed": 20261223, "block_days": 7, "sensitivity_blocks": (3, 14)},
+    "budget_gpu_h": {"F0": 0.2, "F1": 0.3, "F2": 5.0, "F3": 0.5, "total": 6.0}, "hdd_peak_GiB": 5,
+    "innovation_contract": "unit_correct_v1",   # d_norm = (y_phys − H(xc_phys) − μ_d)/σ_d; h_norm kept bitwise as the background-condition feature
+}
+OLD_R1B_HDD_ROOT = R.HDD_MOUNT / "jialiang/offgrid-da/data/research_v2_r1b"
+OLD_R1B_RUN_DIR = OLD_R1B_HDD_ROOT / R1BFIX["old_r1b_run_id"]                                                  # the original R1b run root — READ-ONLY in the fix
 
 timestamp, utc_stamp, sha256_file, sha256_text, sha256_bytes, sha256_array = R.timestamp, R.utc_stamp, R.sha256_file, R.sha256_text, R.sha256_bytes, R.sha256_array
 read_json, atomic_json, git_head, git_dirty = R.read_json, R.atomic_json, R.git_head, R.git_dirty

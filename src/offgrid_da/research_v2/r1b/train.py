@@ -189,7 +189,8 @@ class Trainer:
         random.seed(self.seed); np.random.seed(self.seed); torch.manual_seed(self.seed)
         self.stats = ST.decade_stats(); self.weights = self.stats["weights"]; self.std = self.stats["std"]; self.mean = self.stats["mean"]
         self.static = ST.StaticFields(); self.strata = self.static.strata()
-        obs_p = obs_stats_path or (X.RUN_DIR / "b1" / f"obs_stats_s{self.seed}.json"); self.obs_stats = D.load_obs_stats(obs_p, self.seed); self.obs_stats_sha256 = self.obs_stats["sha256"]
+        obs_p = obs_stats_path or (X.RUN_DIR / "b1" / f"obs_stats_s{self.seed}.json"); self.obs_stats_path = Path(obs_p)       # R1b-fix: the locked statistics may live in the read-only old run root
+        self.obs_stats = D.load_obs_stats(obs_p, self.seed); self.obs_stats_sha256 = self.obs_stats["sha256"]
         self.train = D.FitPairs(binding=XB.R1bBinding("r1b_fit"), ids=train_ids) if train_ids is not None else D.FitPairs()
         self.val = D.EvalPairs(ids=val_ids)
         if (train_ids or val_ids) and not trial:
@@ -289,7 +290,7 @@ class Trainer:
             raise PermissionError("decade statistics changed since the run started")
         if X.research_code_sha256()["sha256"] != self.sig["research_code_sha256"]["sha256"]:
             raise PermissionError("research code changed since the run started (签名漂移) — refusing to continue")
-        if D.obs_stats_sha(D.load_obs_stats(X.RUN_DIR / "b1" / f"obs_stats_s{self.seed}.json", self.seed)) != self.obs_stats_sha256:
+        if D.obs_stats_sha(D.load_obs_stats(self.obs_stats_path, self.seed)) != self.obs_stats_sha256:
             raise PermissionError("observation statistics changed since the run started")
         for b in (self.train.binding, self.val.binding):
             if b._views.manifest_sha256 != self.sig["train"]["view_manifest_sha256"] and b._views.manifest_sha256 != self.sig["val"]["view_manifest_sha256"]:
