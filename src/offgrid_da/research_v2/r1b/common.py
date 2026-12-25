@@ -338,6 +338,7 @@ def resume_authorization(require: bool = True) -> dict | None:
     chk["historical_block_archived_not_deleted"] = (RUN_DIR / RESUME["dir"] / "BLOCKED_RESOURCE.archived").exists() and not (RUN_DIR / RESUME["allowed_block"]).exists()
     chk["state_after_resume"] = read_state().get("state") not in STATES_BEFORE_RESUME
     cons = a.get("consistency") or {}; rp = R.ROOT / cons.get("record", "__none__") if cons.get("record") else None
+    chk["accounting_boundary_at_first_authorization"] = bool(isinstance(a.get("accounting_since"), str)) and (int(a.get("revision", 1)) == 1 or a.get("accounting_since") == a.get("authorized_at") or a.get("accounting_since") < a.get("authorized_at"))
     chk["consistency_record_pass"] = bool(cons.get("status") == "PASS" and rp is not None and rp.exists() and R.sha256_file(rp) == cons.get("sha256")
                                           and json.loads(rp.read_text()).get("status") == "PASS"
                                           and subprocess.run(["git", "merge-base", "--is-ancestor", cons.get("git_head", "__none__"), "HEAD"], cwd=R.ROOT).returncode == 0)
@@ -365,7 +366,7 @@ def resume_budget(running: dict | None = None) -> dict:
     """Exact seconds: used since the authorization per stage, used in total (historical + new), the per-stage caps and the remaining allowance
     min(cap − used, 6 h − used − reserved later stages) — the F3 allowance can never be borrowed by F1 / F2.  ``running`` adds not-yet-ledgered
     seconds of live processes (e.g. the current training segment) so the check includes the actual occupancy."""
-    a = resume_authorization(); since = a["authorized_at"]; caps = RESUME["budget_gpu_seconds"]; running = running or {}
+    a = resume_authorization(); since = a.get("accounting_since") or a["authorized_at"]; caps = RESUME["budget_gpu_seconds"]; running = running or {}   # the boundary never moves across re-bindings
     used = {s: gpu_seconds_used(s, since) + float(running.get(s, 0.0)) for s in ("F1", "F2", "F3")}
     used_all = gpu_seconds_used() + sum(float(v) for v in running.values())
     later = {"F1": caps["F2"] + caps["F3"], "F2": caps["F3"], "F3": 0.0}

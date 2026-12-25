@@ -234,13 +234,19 @@ def authorize(revision: int, reason: str, consistency: str | None = None) -> dic
     man = snapshot_history() if revision == 1 else prev["historical_evidence"]["files"]
     ev = X.ledger_events(); lines = (X.RUN_DIR / "ledger/events.jsonl").read_text().splitlines(); gpu = [e for e in ev if float(e.get("gpu_seconds", 0) or 0) > 0]
     proto = json.loads((X.RUN_DIR / "f0/protocol.json").read_text()); bi = proto["branch_identity"]; caps = RS["budget_gpu_seconds"]
-    hist_seconds = {"F0": X.gpu_seconds_used("F0"), "F1": X.gpu_seconds_used("F1"), "F2": 0.0, "F3": 0.0}; hist_seconds["total"] = X.gpu_seconds_used()
+    # the per-stage accounting boundary is the FIRST authorization and never moves: a re-binding must not reclassify seconds spent in the
+    # resumed run as "historical" (that would reset the new-F1 allowance — an under-count the protocol forbids)
+    since = prev["accounting_since"] if (revision > 1 and prev) else R.timestamp()
+    if revision > 1 and prev:
+        hist_seconds = dict(prev["historical_gpu_seconds"])
+    else:
+        hist_seconds = {"F0": X.gpu_seconds_used("F0"), "F1": X.gpu_seconds_used("F1"), "F2": 0.0, "F3": 0.0}; hist_seconds["total"] = X.gpu_seconds_used()
     files = {rel: R.sha256_file(X.RUN_DIR / rel) for rel in man if (X.RUN_DIR / rel).exists() and not rel.startswith("logs/") and rel not in ("state.json", "ledger/events.jsonl")}
     if revision == 1:
         blk = X.RUN_DIR / RS["allowed_block"]; blk_sha = R.sha256_file(blk); blk_text = blk.read_text().strip()
     else:
         blk = rdir() / "BLOCKED_RESOURCE.archived"; blk_sha = R.sha256_file(blk); blk_text = blk.read_text().strip(); files[RS["dir"] + "/BLOCKED_RESOURCE.archived"] = blk_sha
-    auth = {"experiment_id": F["exp_id"], "run_id": X.RUN_ID, "revision": revision, "authorized_at": R.timestamp(), "reason": reason,
+    auth = {"experiment_id": F["exp_id"], "run_id": X.RUN_ID, "revision": revision, "authorized_at": R.timestamp(), "accounting_since": since, "reason": reason,
             "user_approval": {"research_decision_at": RS["research_decision_at"], "channel": "explicit user approval in the executing session (RESUME_PLAN header: 用户已明确批准续跑)", "scope": "one bounded continuation per the supplementary protocol; not unlimited engineering retries; no relaxed scientific success condition"},
             "plans": {"original": {"path": F["plan_path"], "commit": F["plan_commit"], "content_sha256": F["plan_content_sha256"], "checks": oc}, "resume": {"path": RS["plan_path"], "commit": RS["plan_commit"], "content_sha256": RS["plan_content_sha256"], "checks": pc}},
             "baseline": {"stop_delivery_sha": RS["baseline"], "resume_delivery_sha": RS["delivery_sha"], "executing_head": head, "origin_main": origin},
