@@ -37,7 +37,6 @@ areas:
           - tests/test_consistency_contracts.py::test_static_single_source_checks_pass
           - tests/test_full_state_data.py::test_flat_channel_order_is_surface_then_variable_major_pressure_minor
           - tests/test_phase1a_nc.py::test_torch_split_flatten_match_numpy_reference
-          - tests/test_variable_mapping.py::test_registry_ids_unique
           - tests/test_channels82_da12.py::test_channel_units_follow_channel_order
         evidence: [reference, analytic, counter_example]
       - id: patch_to_cell_and_head_layout
@@ -69,8 +68,7 @@ areas:
         tests:
           - tests/test_consistency_contracts.py::test_token_builder_enforces_window_and_receipt_boundaries
           - tests/test_dataset_v1.py::test_view_window_receipt_and_dedup_rules
-          - tests/test_observation_window.py::test_obs_within_window_and_cutoff
-          - tests/test_observation_window.py::test_no_future_observation_leakage
+          - tests/test_obs_time_pilot.py::test_strict_window_and_latency_and_revision_rules
           - tests/test_dataset_v2_cplus.py::test_obs_window_bounds_equality_and_future_obs
           - tests/test_dataset_v2_cplus.py::test_receipt_deadline_equality_and_missing
           - tests/test_obs_time_pilot.py::test_hour_bin_endpoints_are_half_open_and_cross_midnight
@@ -218,8 +216,8 @@ areas:
           - tests/test_dataset_v2_cplus.py::test_sealed_access_is_refused_before_the_file_is_opened
           - tests/test_dataset_v2_cplus.py::test_partition_isolation_mixed_years_and_cross_partition_labels
           - tests/test_dataset_v2_plan_e_d53b.py::test_f1_gate_refuses_every_legal_2023_kind_before_path_or_io
-          - tests/test_station_split.py::test_heldout_never_in_model_input
-          - tests/test_station_split.py::test_split_disjoint_and_complete
+          - tests/test_research_v2_r1b.py::test_metar_tokens_slots_alias_and_heldout
+          - tests/test_obs_time_pilot.py::test_station_aliases_flag_mixed_roles
           - tests/test_observation_padding.py::test_heldout_observations_are_collated_separately_from_inputs
           - tests/test_dataset_v1.py::test_metar_view_heldout_never_in_input_and_latency_consistent
           - tests/test_dataset_v1.py::test_dataset_interface_layouts_and_isolation
@@ -496,7 +494,6 @@ areas:
           - tests/test_forecast_contract.py::test_reject_bad_lead
           - tests/test_forecast_contract.py::test_timezone_and_nonfinite_checks
           - tests/test_forecast_contract.py::test_bfloat16_does_not_round_normalization_mean
-          - tests/test_time_alignment.py::test_index_time_rule
           - tests/test_sample_index_boundaries.py::test_shortest_available_lead_covers_each_six_hour_valid_time
           - tests/test_sample_index_boundaries.py::test_date_end_is_exclusive_and_includes_full_days
         evidence: [analytic, counter_example, invariance]
