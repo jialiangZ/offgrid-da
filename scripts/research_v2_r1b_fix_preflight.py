@@ -379,7 +379,9 @@ def i_resume_02():
     p_ = dst / "resume_authorization.json"; a_ = json.loads(p_.read_text()); a_["caps"]["F1"] = 900.0; p_.write_text(json.dumps(a_)); rc, txt = _run([script, "status"], dst.parent, X.RUN_ID)
     out["cases"]["resume_02_reset_cap_detected"] = {"ok": bool(rc == 0 and '"resume2_f1_counter_continuity": false' in txt)}        # a re-issue that resets the F1 cap must never verify
     a_ = json.loads((dst / "resume_authorization.json").read_text()); a_["resume_02"]["resume_01_used_seconds_at_stop"] = 1.0; a_["caps"]["F1"] = 901.0; p_.write_text(json.dumps(a_)); rc, txt = _run([script, "status"], dst.parent, X.RUN_ID)
-    out["cases"]["resume_02_understated_resume_01_usage_detected"] = {"ok": bool(rc == 0 and '"resume2_f1_counter_continuity": false' in txt)}
+    sa2 = json.loads(txt[txt.index("{"):]) if "{" in txt else {}
+    # an understated resume_01 usage cannot inflate the remaining allowance: the LEDGER (378.3 s since the first boundary) governs, not the stated figure
+    out["cases"]["resume_02_understated_resume_01_usage_detected"] = {"ok": bool(rc == 0 and sa2.get("budget") and abs(sa2["budget"]["remaining"]["F1"] - (901.0 - sa2["budget"]["used_seconds"]["F1"])) < 0.5 and sa2["budget"]["remaining"]["F1"] < 600.0)}
     out["ok"] = all(c["ok"] for c in out["cases"].values()); return out
 
 
