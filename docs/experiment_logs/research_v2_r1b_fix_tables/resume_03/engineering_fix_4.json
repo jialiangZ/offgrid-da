@@ -1,0 +1,56 @@
+{
+ "engineering_fix": 4,
+ "resume_id": "resume_03",
+ "at": "2026-12-26T02:27:19",
+ "git_head": "1fe549abe516ae0b6a1bf4f581bbfc8058def298",
+ "what_failed": {
+  "where": "scripts/research_v2_r1b_fix_audit.py bench phase (baseline d08d147 L666-711 / L893-895)",
+  "symptom": "PermissionError('the projection needs the full replay and the F3 smoke per-cycle costs') raised AFTER the 128 steps + exact-resume round-trip + init restore completed: the standalone phase called bench(ctx, steps=a.steps) with replay_doc=None and f3_per_cycle=None (only the smoke combination passed them); L686 deleted the temporary training dir before the projection, so the raw timing records were lost",
+  "gpu_seconds_spent_on_the_failure": [
+   {
+    "at": "2026-12-26T00:29:51",
+    "event": "inference",
+    "git_head": "a8827012969417620a3114e0d2fa1812d3c93bbd",
+    "pid": 708590,
+    "phase": "F1",
+    "stage": "F1-bench",
+    "gpu_seconds": 51.8,
+    "wall_seconds": 51.8,
+    "ok": false,
+    "error": "PermissionError: the projection needs the full replay and the F3 smoke per-cycle costs",
+    "device": "3",
+    "smoke": false,
+    "preflight": false,
+    "authorized": true,
+    "resume_id": "resume_02",
+    "gap_timeout_s": 60.0,
+    "phase_timeout_s": 720.0
+   }
+  ],
+  "ledgered_in": "resume_02 (F1-bench 51.8 s, 2026-12-26T00:29:51)"
+ },
+ "what_changed": [
+  "standalone bench: the two cost inputs are resolved and verified BEFORE the Trainer is built — validation cost = the complete FRESH 1,460-cycle replay's whole-pass per-cycle time (f1/run1_replay_double_count/meta_reuse.json: resumed 0, 220.2 s, 0.1508 s/cycle; the final record resumed 1,460 from the partials is explicitly not used: residual wall ÷ 1,460 = 0.0702 would under-estimate); F3 cost = two-point steady-state probe (24 / 48 cycles) of scripts/research_v2_r1b_fix_score.py::final on the fixed eval sample with stand-in REAL weights (cost probe only; nothing ledgered as F3; results discarded) because the resume_01 stand-in record covers 3 cycles (3.47 s/cycle incl. start-up — not comparable)",
+  "unmeasured / non-positive / non-finite costs are refused (measured_cost): smoke defaults, anchors and guesses never reach the projection",
+  "the raw timing records (training.jsonl, validation.jsonl, config) + bench_timing_raw.json are persisted under resume_03/bench_evidence BEFORE the trial weights are removed — also when a later step fails",
+  "the 128-step benchmark, Trainer / data order, 2-step exact resume, A0 / init SHA check, p90 step / wait, validation count, safety margins and the projection formula / thresholds are unchanged",
+  "authorisation wiring: common.py RESUME3 + resume3_checks (caps inherited from rev4 verbatim, F1 counter never reset, resume_02 block archived, fix #4 sha-bound, diagnostic = no PASS claim) + require_formal_authorization; resume.py authorize --resume-03 (diagnostic) / --resume-03 --complete (formal); audit main: diagnostic mode = bench phase only, labelled unchecked; close / train / score require the formal mode; F2 launcher strings → resume_03",
+  "tests: test_bench_cost_inputs_must_be_measured_and_representative (counter-examples), test_resume_03_authorisation_two_states_and_inherited_counter"
+ ],
+ "not_changed": [
+  "model",
+  "operators",
+  "data",
+  "loss",
+  "scoring",
+  "gate tooling",
+  "Skill",
+  "A0",
+  "META reuse",
+  "scientific thresholds",
+  "any counter / cap"
+ ],
+ "diff_stat": "7 files, +442 / −49 (commit 1fe549abe516ae0b6a1bf4f581bbfc8058def298)",
+ "plan": "docs/RESEARCH_V2_R1BFix_GPU_FINAL_EXECUTION_PLAN.md",
+ "plan_commit": "be5b53a03bacbdde2870e9bfa5c95a7e560cb6b1"
+}

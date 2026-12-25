@@ -1,0 +1,461 @@
+{
+ "experiment_id": "research_v2_r1b_fix",
+ "run_id": "20261225T072101Z",
+ "revision": 5,
+ "authorized_at": "2026-12-26T02:27:38",
+ "accounting_since": "2026-12-25T21:46:13",
+ "reason": "formal completion of rev5: consistency gate PASS 20261225T183132Z_1fe549a (sha 4e6f1d68…) with the pinned-GPU bench evidence bound",
+ "user_approval": {
+  "research_decision_at": "2026-12-25 19:00 HKT",
+  "channel": "explicit user approval in the executing session (RESUME_PLAN header: 用户已明确批准续跑)",
+  "scope": "minimal closeout: fix the standalone bench's two cost inputs → F1 close → REAL s42 from the original init → F3; no new acceptance layer, no further engineering fix, no counter reset",
+  "final_resume_approval_at": "2026-12-25 22:57 HKT",
+  "resume_03_approval_at": "2026-12-26 02:04 HKT"
+ },
+ "plans": {
+  "original": {
+   "path": "docs/RESEARCH_V2_R1BFix_INNOVATION_UNIT_PLAN.md",
+   "commit": "d91a6e26464af5faa6f991ace7829b0c3cb1f7c3",
+   "content_sha256": "0503b6f4f1e859b1a67dbc283d72ccf4c96df7f193dbb322836b70fb9e2db87d",
+   "checks": {
+    "path": "docs/RESEARCH_V2_R1B_OBSERVATION_ATTRIBUTION_PLAN.md",
+    "content_sha256": "ec4f0795cf7315f79b4b4af09b89df085f1310d99984db5059e72ac857f5b108",
+    "content_sha256_ok": true,
+    "plan_commit": "94ed52b67bdb85b8fefbc8419f8f0ae580491420",
+    "commit_is_ancestor_of_HEAD": true,
+    "git_head": "af8d6fc41fe026831a6739ef1abd5b37f7225d75",
+    "delivery_sha": "a1d839ec43aa885f2e2f286ef7d598ffc8479fe2",
+    "head_is_delivery_or_descendant": true,
+    "ok": true
+   }
+  },
+  "resume": {
+   "path": "docs/RESEARCH_V2_R1BFix_RESUME_PLAN.md",
+   "commit": "a752e968c1423305d731936d5c669cba32c1e928",
+   "content_sha256": "5b1469362d2af4177178826d385e7b59c2c665492c3550c4665e0fc7a6a8c0b1",
+   "checks": {
+    "path": "docs/RESEARCH_V2_R1BFix_RESUME_PLAN.md",
+    "content_sha256": "5b1469362d2af4177178826d385e7b59c2c665492c3550c4665e0fc7a6a8c0b1",
+    "content_sha256_ok": true,
+    "plan_commit": "a752e968c1423305d731936d5c669cba32c1e928",
+    "plan_commit_is_ancestor": true,
+    "baseline": "26361ed2d3f29fbc84e25bd130f3afa155a6cc01",
+    "baseline_is_ancestor": true,
+    "git_head": "af8d6fc41fe026831a6739ef1abd5b37f7225d75",
+    "ok": true
+   }
+  }
+ },
+ "baseline": {
+  "stop_delivery_sha": "26361ed2d3f29fbc84e25bd130f3afa155a6cc01",
+  "resume_delivery_sha": "e9c710e1affa09b71e86ceb67ca137f8e136ded0",
+  "executing_head": "af8d6fc41fe026831a6739ef1abd5b37f7225d75",
+  "origin_main": "af8d6fc41fe026831a6739ef1abd5b37f7225d75"
+ },
+ "code": {
+  "git_head": "1fe549abe516ae0b6a1bf4f581bbfc8058def298",
+  "origin_main": "1fe549abe516ae0b6a1bf4f581bbfc8058def298",
+  "research_code_sha256": "6607b0e5f2218df4087435bf0944f4104abfe94a063ae4fb411092272f3ebca4",
+  "research_code_files": {
+   "src/offgrid_da/research_v2/r1b/__init__.py": "b43d0ecd1214d1ab2fe7471f56c34568ee1a485588b0c7604953f6cad4f60b77",
+   "src/offgrid_da/research_v2/r1b/base.py": "1ef1863deb451cc6983716f4336a4403f851697a365eeaf423d8676643eef538",
+   "src/offgrid_da/research_v2/r1b/binding.py": "6c27c806e8a4fc96a1b4c04acd89af1808636e5f9145b7888bbb0ede87085252",
+   "src/offgrid_da/research_v2/r1b/common.py": "a0e024dbb6573d3901931ec78092fdae119f629f8f0631c4531ecf66eabca82d",
+   "src/offgrid_da/research_v2/r1b/data.py": "245d0a655fbf25447d05b4b92bd857b8523b083c7acd00c79293e4e8602bbec1",
+   "src/offgrid_da/research_v2/r1b/fixref.py": "9a8926ed6394a3ac03b27aca3a074f5ac107324d08949915a3b56556c9bdfecf",
+   "src/offgrid_da/research_v2/r1b/model.py": "bfc54857eb26247ad8961197be37837400c1e1fc65789e8b42439e3e80e14105",
+   "src/offgrid_da/research_v2/r1b/obs.py": "d7057aacd218c8bbc9c704cf66df1c91f11325bb0427979963e6ca2ad9a36cb9",
+   "src/offgrid_da/research_v2/r1b/train.py": "e2018fb037ecffbdae73e86cea8dbaacbbf422a59fed1af1bdcfa6a4ad717772",
+   "scripts/research_v2_r1b_audit.py": "415da4f68160fbd567356ce2adfc5c941cc8b48443a88de62525d1d6394ec361",
+   "scripts/research_v2_r1b_fix_audit.py": "1b6c2c3ba674b79bb00cdd542f60d4df48ae0a1c4746589587bc7cdfb4519abe",
+   "scripts/research_v2_r1b_fix_preflight.py": "2f952e0617ca2237661367c62a0bcc5b2a619a7fa1e07eae67c40dd5de6fe813",
+   "scripts/research_v2_r1b_fix_prereg.py": "3b66688f03569f6c5a274445ac7fad1849f785715dfb2f34dbad8b17ca15cbb0",
+   "scripts/research_v2_r1b_fix_resume.py": "d9beedbd623bec3df2be3dbbdb0cad70a4b1a53324fcad632681e69146d820de",
+   "scripts/research_v2_r1b_fix_score.py": "82875373e14ddb196a864265fb88b8e3ed20af1565501c0dc63aa3c6e25b3282",
+   "scripts/research_v2_r1b_fix_train.py": "55eef2b83714cd35b6ecff82aff6a8e50151b6f95e182c5e5ca594cb8e522128",
+   "scripts/research_v2_r1b_prereg.py": "3f0fa7281f09e1d74ac2a670076d7839c346e4b3709bf7b3cdc459693113f7c4",
+   "scripts/research_v2_r1b_score.py": "34ee7cd7720d9b1579243063d6076e6a5d7a6bafce00077c00c89b89e482972b",
+   "scripts/research_v2_r1b_smoke.py": "cb572f2d77d48ce4e621f268b1fcce580eea1e81712e5f1acbf55f0e13f9dbe2",
+   "scripts/research_v2_r1b_train.py": "6b9d8922fdde9bdf2b2ecfea6d88b2e5a5a9942cb4a590ca66131dbfb53fd235"
+  },
+  "clean": true
+ },
+ "historical_evidence": {
+  "files": {
+   "f0/protocol.json": "b9c769239bee7f88e4e1497b24c49d44fc831c34891ed24eb69392ae483b63e7",
+   "f0/f0_close.json": "e4ddd8fbe54ca67d73e1773fa62e7cd50c53c01e21cbc1a18182a33679ee5c6d",
+   "f0/f0_close_attempt1_2failed.json": "15b41f1ec8d0f5a28a1b541c38255494f298e8116012faab45c6e7d1e37d2d27",
+   "f1/partial_summary.json": "4bc81cdd9ee8c0e58b180b98c3e10eabc2304882e6be28eccff1521606ce302c",
+   "f1/completion_checks_at_stop.json": "c8021bc913b5f351a414b2b737883fde9083623b60938e2899cfe161799826e4",
+   "f1/physical_feature_equivalence.json": "780642b2d102125fa7e774b9f03d7cd0582f366304bac6e9073902a8aaf3a0f1",
+   "f1/sensitivity_gradients.json": "b273325b0ab88a816ed6e68fdc18feac960f63ec62713cf3aff6ce98d188fb5b",
+   "f1/obs_stats_replay_attempt3_pure_atol_check.json": "aed1de033fcd6500ca5faffb417a6718b89c1a92a3569314a44380332fb77224",
+   "f1/obs_stats_replay_attempt4_gpu_fma_residual.json": "b406c8e85e8d3dcb9641568fe03d414471a70c4ece529bc423e46cdb7eab8546",
+   "resume_01/BLOCKED_RESOURCE.archived": "622852ae7ddc02d5a22159f185ec6442ef8849343f325669a0fb045d637de010",
+   "resume_02/BLOCKED_RESOURCE.archived": "c3348255cc0324d87bce11e7bd219c643abdacc8061b3d88666014ad3fcd6b87",
+   "f1/preflight_cpu/heldout_identity_audit_smoke.json": "15c998992002b3979b7bf51c39b1a0b0c8b395744ed3e4316554fb1a3857557b",
+   "f1/preflight_cpu/meta_reuse_smoke.json": "e7e6ea94f969cf91a981b9a12131d6a5448c1386704f43a71334cd069707f245",
+   "f1/preflight_cpu/obs_stats_replay_smoke.json": "63dd981a36a1bf8bedaac7fe835f04877929e56f232d7a9a8f056a858556e614",
+   "f1/preflight_cpu/smoke.json": "275aae8f5db461599cc061dd261e685f47225af2a926c93012ee9a924a0a4917",
+   "f1/preflight_cpu/xc_dump_smoke.json": "3cbf46d50d1112c1ee5f3d8f17b1833d2f07ddcad7605fb2195483903c2f3083",
+   "f1/smoke_attempt1_bench_quantile_crash/f3/final_s42.json": "65fb03677e19b710aa58a47a3b7831d42c7c5f85ed165176789e0a5bb9221f7a",
+   "f1/smoke_attempt1_bench_quantile_crash/f3/heldout_per_day.json": "cccb6feeda5e459dde965254d2ffb10c6b9928ce181dfeaa13d6c40e9609deb2",
+   "f1/smoke_attempt1_bench_quantile_crash/f3/heldout_per_station_gid.json": "30c88a39518db948c8a656f0c09ecf016e0c75f5730260ba3680ea4a89acf10d",
+   "f1/smoke_attempt1_bench_quantile_crash/f3/heldout_s42.json": "c8e32e5ee81bbb251812f8cc9a1d17973f7420bf1f92824d643dd28b4006894e",
+   "f1/smoke_attempt1_bench_quantile_crash/heldout_identity_audit_smoke.json": "79943a294abbcefee9046c08a8e3e11e393df66b157a10850be0deba992db1f9",
+   "f1/smoke_attempt1_bench_quantile_crash/meta_reuse_smoke.json": "ca3773247ad86b066fd8d3631e54a3c097e0f96a56ec44495b1096c5fa5d02f4",
+   "f1/smoke_attempt1_bench_quantile_crash/obs_stats_replay_smoke.json": "b18f69396d07778c6e951dee45f548861fe5986685f8a60f18f19e0b9ccad7c1",
+   "f1/smoke_attempt1_bench_quantile_crash/xc_dump_smoke.json": "7fd90c2d287efa71ff0e778e1643e741d91ee27ad41c63ddf1fb6c92e797ba59",
+   "f1/smoke_attempt2_worktree_symlinks_missing/obs_stats_replay_smoke.json": "da8f7f5cd22ab76c7ed5c48d944fc74f4f0667c8d4489e39cc612e95f744bb73",
+   "f1/smoke_attempt2_worktree_symlinks_missing/xc_dump_smoke.json": "8fa84fa62142a903fd311521ee6e19e0406e23f1735558c4fc70bff66b85d2a5",
+   "f1/smoke_attempt3_replay_hung_killed/obs_stats_replay_smoke.json": "5582509db4fe020aa6dbbeb6be01964674b3d3e07d0c792150bcf1cee41ab0c0",
+   "f1/smoke_attempt3_replay_hung_killed/xc_dump_smoke.json": "b0529e6b6c829635c4afc459634c4a442d04225886c828a0144fdb62555fe763",
+   "resume_01/authorization_rev1.json": "91ee4dcb8875b30b13941353c6c231eab160df1ee0327ab086d03ac8d9e9016a",
+   "resume_01/authorization_rev2.json": "48a97a1aa823b94a6d82864cdb311a702f915fc0daa0feaa013aede2ef3add16",
+   "resume_01/completion_checks_at_stop.json": "a302427ab13a30e61a8194f08f38c09088c303bd56e94bf5fd0be643e02510f5",
+   "resume_01/engineering_fix_1.json": "31da8cc07a5cba482d8c450913ad84c44e2d08940d753a74a86fe6a6815cd363",
+   "resume_01/engineering_fix_2.json": "89b279d194a2cde1fcac2ff4279c7e4404d25625831e2980399e9de1ed49d12d",
+   "resume_01/m0_verification.json": "588e3e3f2b39a75a6d01eaf1cf38160e50973eb3c9891699c346d4dce4688733",
+   "resume_01/preflight.json": "217cf5b795cf7704f61ea4ff502d7947750cc8cb6f1b7a363d698ed85483d57e",
+   "resume_01/resume_preflight.json": "fa9d9aaa779b559bc10f653b595f324868e45251ce599efeb618cc482e6c9747",
+   "resume_02/resume_01_evidence.json": "639f78b11137690f286777fce9b236fbd5a26c884bd09f09c5b29bb2890bc1b0",
+   "resume_03/BLOCKED_F1.archived": "849444c1b7426d91f07a4f833afbf16fa3dd24a5ac9ac8692b4a22e21fc4c04d",
+   "f1/heldout_identity_audit.json": "ea9de00b9a96f5cd854cb67eb6fa2d8238d8d2c2ff8bab79379c9b7893cae8f6",
+   "f1/heldout_per_day_2021.json": "1e6968313dd01b329060beaabcf9e88068d19ca08d3debb4b3528ff2dee7e266",
+   "f1/meta_replay_per_cycle_2021.json": "281b750750114ed1b8d266164412ba4f34915da8dfe8a97a7fa9b4dd05e2b2ef",
+   "f1/meta_reuse.json": "d9733fb6cc107788f668fe0c08b84e754bc3d9000a93321899404c7d63a5867d",
+   "f1/obs_stats_replay.json": "d41019fb99fb10406c3e618c91507166a95315d537bf68964e307a9f340500ac",
+   "f1/run1_replay_double_count/heldout_identity_audit.json": "27aadfce9472002a55e0e5f68d7a2c3cf902c5f1d6a5ca073ac11208cb70fd46",
+   "f1/run1_replay_double_count/heldout_per_day_2021.json": "98e27bbc1955d80f1630b3c28410e256d90bd3a4537a08c51dae858d6c856fc0",
+   "f1/run1_replay_double_count/meta_replay_per_cycle_2021.json": "281b750750114ed1b8d266164412ba4f34915da8dfe8a97a7fa9b4dd05e2b2ef",
+   "f1/run1_replay_double_count/meta_reuse.json": "926c3929c980924724c4cee41b8d3cee483852571c31302eb2da16e90b3a8e21",
+   "f1/smoke/heldout_identity_audit_smoke.json": "8b09d5662975d829c3f607d9bce2942349c9f589fe34ca781d8c0d8e715eeebd",
+   "f1/smoke/meta_reuse_smoke.json": "862648751bd5de8685872058cb494bdd5d257f81a8f22c39498789639ac88b8a",
+   "f1/xc_dump.json": "e7998c70b3e25cc2c0a26e4a57ebe250a2bbeb2da40d4dab8f7ef31a3a584d33",
+   "resume_02/authorization_resume_01_rev3.json": "d14931c14f380fc85dee0944f9bae676e7f5ac77fa86e8d036be5a3f9b2bc43b",
+   "resume_02/completion_checks_at_stop.json": "6818ae8f30abeb4636ac9fa6e7b6b3f01140a4250cfa44b3aa39d344b0a80cba",
+   "resume_02/engineering_fix_3.json": "d818c107fb5d11b05d136202972bc05bf3df1ce511b9f92237bc331f735b78c9",
+   "resume_02/preflight.json": "217cf5b795cf7704f61ea4ff502d7947750cc8cb6f1b7a363d698ed85483d57e",
+   "resume_02/resume_01_authorization_rev1.json": "91ee4dcb8875b30b13941353c6c231eab160df1ee0327ab086d03ac8d9e9016a",
+   "resume_02/resume_01_authorization_rev2.json": "48a97a1aa823b94a6d82864cdb311a702f915fc0daa0feaa013aede2ef3add16",
+   "resume_02/resume_preflight.json": "4936bd764e6e3f3e9b3fe93c833146ac2c37aa67b3afa9935ebf214a96252606",
+   "resume_03/resume_02_evidence.json": "9b6af3a5fd850bc5bdc6f6c2e19a2ded47e3a55dd713c57ab4de1f9926c6c1c0",
+   "resume_03/authorization_resume_02_rev4.json": "85a9bb61710394a52d2e5e0276d423531aa16b74dd6048aeb44797ed041009e1",
+   "f1/resource_bench.json": "18308b02d9d32ce9d918d57df15de244aa4371433d98e19df34921287f71b636",
+   "resume_03/bench_evidence/bench_run_raw/config.json": "eb534e2fe61b3b9e0e5311d7b82a7cf3b1d8118c47a313a4fb1771a5e03fdeb5",
+   "resume_03/bench_evidence/bench_run_raw/training.jsonl": "0009b5e6d4c00fc7570796d6ace720bed2b3986a4d89c054594b94f4e91a68b3",
+   "resume_03/bench_evidence/bench_run_raw/validation.jsonl": "96c51b88a93a7de9e9457979966ffb71ae623ee1fa22db5ae5e4af780c518e30",
+   "resume_03/bench_evidence/bench_timing_raw.json": "a0ea018f8e5b4b0193e9ef5b3d19d17e4fbd4893c19de5a436b98b0c1df0c7dd",
+   "resume_03/bench_evidence/f3_cost_probe_limit24/DIAGNOSTIC_COST_PROBE_ONLY.json": "370298bf087aaa0b9f5ce05c675941da5020f2e1049a7c1197f31dc8329db9df",
+   "resume_03/bench_evidence/f3_cost_probe_limit24/final_s42.json": "5915d1add81621c6efe812c64517bcf65e994fce7b0a0d16122e4440cb9372e9",
+   "resume_03/bench_evidence/f3_cost_probe_limit24/final_s42.jsonl": "4fc98239d6560616d07670ea9ec75584b99cfe379318b2f81df1198b6574346a",
+   "resume_03/bench_evidence/f3_cost_probe_limit24/heldout_per_day.json": "528ed3ef956fd26a1f6610e01efd33f2088125142528aba6aded00a8fc21688e",
+   "resume_03/bench_evidence/f3_cost_probe_limit24/heldout_per_station_gid.json": "e14732a2f7a4a9ea8210afe838160340eea7cb4b577834db7524cdfb7b896282",
+   "resume_03/bench_evidence/f3_cost_probe_limit24/heldout_s42.json": "1809372f968d0fdb2fdb0d0b090623e30213fb828fe5754f88a0fc488b18be39",
+   "resume_03/bench_evidence/f3_cost_probe_limit48/DIAGNOSTIC_COST_PROBE_ONLY.json": "ab73008e54934832b153ea6b65cab257cfc8e2d2a033333897a4dfd887c0af28",
+   "resume_03/bench_evidence/f3_cost_probe_limit48/final_s42.json": "27a14365c3d20a6443fde077fcf0630d15fd88d263ec322db7e6ce2fb6a914f1",
+   "resume_03/bench_evidence/f3_cost_probe_limit48/final_s42.jsonl": "d5325c1b5cd50496e51f3ebb740bdb9a2dd379a2b29616ff408f1bc9c030796e",
+   "resume_03/bench_evidence/f3_cost_probe_limit48/heldout_per_day.json": "a678e75ccf9d9717fec8929216b7b75d3b2a51b76e7a575354121594cd37d282",
+   "resume_03/bench_evidence/f3_cost_probe_limit48/heldout_per_station_gid.json": "567e458190b19c0dc64d893e59ff4955dd271e2279c5b2c9161e513d3cb66dbc",
+   "resume_03/bench_evidence/f3_cost_probe_limit48/heldout_s42.json": "9776661f366c042ccaa528591c5d7551ca4cefb23e7eab11439d26d00c53f43e",
+   "resume_03/bench_evidence/resource_bench.json": "18308b02d9d32ce9d918d57df15de244aa4371433d98e19df34921287f71b636"
+  },
+  "ledger_n_events": 91,
+  "ledger_prefix_sha256": "436193258027440439803896aff30fcfdd2f1701141c4390cb69508e2b6d1cdd",
+  "state_history_before": [
+   {
+    "state": "PREREGISTERED",
+    "at": "2026-12-25T15:21:16",
+    "git_head": "852d9847fb3ef5f56b5aa7c188efc82e13982332"
+   },
+   {
+    "state": "F0_BLOCKED",
+    "at": "2026-12-25T15:21:29",
+    "git_head": "852d9847fb3ef5f56b5aa7c188efc82e13982332"
+   },
+   {
+    "state": "F0_BLOCKED",
+    "at": "2026-12-25T15:21:55",
+    "git_head": "6c17c954ee55bb04f5656ecce9b3635f5037fd9a"
+   },
+   {
+    "state": "F0_PREREGISTERED",
+    "at": "2026-12-25T15:36:53",
+    "git_head": "806d50d0791136836c362f643a5767838e7e1fc8"
+   },
+   {
+    "state": "F0_PREREGISTERED",
+    "at": "2026-12-25T15:49:03",
+    "git_head": "806d50d0791136836c362f643a5767838e7e1fc8"
+   },
+   {
+    "state": "F0_BLOCKED",
+    "at": "2026-12-25T15:49:17",
+    "git_head": "540f69d6310d50cca6ac0ca22bb3a43e3a79fa7b"
+   },
+   {
+    "state": "F0_PREREGISTERED",
+    "at": "2026-12-25T18:22:23",
+    "git_head": "8b6e64114fb41f65ceda99ef2da70bd2f80d1d1a"
+   },
+   {
+    "state": "F1_BLOCKED",
+    "at": "2026-12-25T21:46:13",
+    "git_head": "f9c5d225d5a8e42d2e9cbac0323693030d9429d0"
+   },
+   {
+    "state": "F1_RESUMED",
+    "at": "2026-12-25T22:19:03",
+    "git_head": "8f58ae54cd7ebdb272973e4d328c8c7ed8a6b4be"
+   },
+   {
+    "state": "F1_BLOCKED",
+    "at": "2026-12-25T23:54:42",
+    "git_head": "a8827012969417620a3114e0d2fa1812d3c93bbd"
+   },
+   {
+    "state": "F1_RESUMED",
+    "at": "2026-12-26T00:32:50",
+    "git_head": "a8827012969417620a3114e0d2fa1812d3c93bbd"
+   }
+  ],
+  "block": {
+   "name": "BLOCKED_F1",
+   "sha256": "849444c1b7426d91f07a4f833afbf16fa3dd24a5ac9ac8692b4a22e21fc4c04d",
+   "text": "2026-12-26T00:32:50 resume_02 F1 stopped at the resource bench: the standalone bench phase ran its 128 steps + exact-resume round-trip (init restored) but its projection has no F3 per-cycle cost input (only the smoke combination passes one) → PermissionError before resource_bench.json; fixing that plumbing is a FOURTH engineering fix, not authorised by the FINAL_RESUME_PLAN (§1) and excluded by the user → STOP. resume_02 F1 use 530.1 s of 900 (remaining 369.9 s); completed & verified: short GPU check (spawn, bitwise), xc-dump 288, independent statistics (bitwise vs locked), META full 1,460 replay (META_REUSE_VERIFIED, bitwise), held-out identity audit ok; NOT completed: resource bench, close/ready; F2/F3 not started",
+   "archived_to": "resume_03/BLOCKED_F1.archived"
+  },
+  "diagnostic_ledger_n_events": 87
+ },
+ "historical_gpu_seconds": {
+  "F0": 1061.3034307956696,
+  "F1": 850.8,
+  "F2": 0.0,
+  "F3": 0.0,
+  "total": 1912.1034307956695,
+  "n_gpu_events": 14,
+  "by_stage": {
+   "F0-regression": 383.8066155910492,
+   "F1-attempt1-crash-before-any-result": 75.0,
+   "F1-attempt2-crash-before-any-result": 75.0,
+   "F1-stats-replay": 41.1,
+   "F1-physical-feature-equivalence": 6.1,
+   "F1-sensitivity-gradients": 15.0,
+   "F1-attempt3-crash-replay-worker-abort": 60.0,
+   "F1-attempt4-crash-replay-heldout-unpack": 60.0,
+   "F1-attempt5-crash-cpu-device-mismatch": 25.0,
+   "F1-attempt6-killed-stats-in-progress": 80.0,
+   "F1-attempt7-killed-cpu-knn-in-stats-path": 373.0,
+   "F1-smoke-smoke": 49.3
+  },
+  "reported_hours_at_stop": 0.5311
+ },
+ "remaining_seconds": {
+  "F1": 369.9,
+  "F2": 16200.0,
+  "F3": 1800.0,
+  "total_cap": 21600.0,
+  "cumulative_remaining_at_authorization": 18779.49656920433,
+  "rule": "stage remaining = min(cap − used since the FIRST authorization, 6 h − used − reserved later stages); F3's allowance is never borrowed; no re-issue resets any counter"
+ },
+ "allowed_recovery": {
+  "from_state": "F1_BLOCKED",
+  "block": "BLOCKED_F1",
+  "to_state": "F1_RESUMED",
+  "resume_id": "resume_03",
+  "scope": "this run id only; formal: close / F2 / F3 under the PASS record that bound the bench evidence; any new STOP / BLOCKED takes effect immediately"
+ },
+ "frozen": {
+  "a0_s42_best_sha256": "8bfdb03ac601b859bd949fca350db28e2680343c05863856e5894f9e20d8dbb3",
+  "u_init_sha256": "2a5e65cee1a8e85b71a62f33d5803310cefc02d4d6ac6ca6ccfe4f9f2be220e7",
+  "obs_stats_s42_sha256": "f17ca2d67040a1139deb91faf9b4ec93f1911cf5d866cfdf75b41ce8fb89f7f2",
+  "stations_csv_sha256": "74ae9963d276e49bab4a24bba73f7d01191a6b933e239c5e1f80bbcc5825cc87",
+  "old_meta_s42_best_sha256": "d10edc7bb7882187b9f0193af2642b276676c0379ffcbf6680cb6fbec984a922",
+  "innovation_contract": "unit_correct_v1",
+  "parameters": 385204,
+  "steps": 43840,
+  "epochs": 10,
+  "selection": "min EMA composite per full 2021 validation",
+  "verdict_thresholds": {
+   "main_gain_min_pct": 0.01,
+   "boot": {
+    "n": 5000,
+    "seed": 20261223,
+    "block_days": 7,
+    "sensitivity_blocks": [
+     3,
+     14
+    ]
+   }
+  }
+ },
+ "not_authorised": [
+  "any engineering fix beyond #4 (the bench cost inputs + this wiring)",
+  "a new acceptance / preflight / smoke layer",
+  "model / loss / data / scoring / gate / Skill change",
+  "seed 43",
+  "R2",
+  "AIFS forecast / cycling",
+  "reading 2008–2017 / 2022 / 2023 numerics",
+  "2024+",
+  "resetting or raising any counter / cap",
+  "relaxing any scientific gate"
+ ],
+ "m0_verification_sha256": "588e3e3f2b39a75a6d01eaf1cf38160e50973eb3c9891699c346d4dce4688733",
+ "preflight_sha256": null,
+ "engineering_fixes_so_far": 4,
+ "consistency": {
+  "record": "outputs/consistency/20261225T183132Z_1fe549a_PASS.json",
+  "sha256": "4e6f1d68f67a1a77b77ae418bf11e2cf8d5199e4e8356726fdd093b42f7e19d2",
+  "git_head": "1fe549abe516ae0b6a1bf4f581bbfc8058def298",
+  "diff_ref": "d08d147fda108326844bad3a8856027d8a687d2c",
+  "status": "PASS",
+  "areas": [
+   "core.layout_and_single_source",
+   "identity.stable_ids",
+   "training.checkpoint_and_signature",
+   "evaluation.denominators_and_pooling"
+  ],
+  "tests": {
+   "passed": 72,
+   "failed": 0,
+   "skipped": 0,
+   "errors": 0
+  },
+  "require_pass_record_ok": true,
+  "code_fingerprint": "cf6d826bfe715c7d31df2a756be11469b3138053985364c1a7ae61b82450f0aa",
+  "tool_version": "3",
+  "gpu_evidence": [
+   {
+    "path": "outputs/research_v2_r1b_fix/20261225T072101Z/resume_03/bench_evidence/resource_bench.json",
+    "label": "r1b_fix_bench",
+    "sha256": "18308b02d9d32ce9d918d57df15de244aa4371433d98e19df34921287f71b636",
+    "bytes": 5162
+   },
+   {
+    "path": "outputs/research_v2_r1b_fix/20261225T072101Z/resume_03/bench_evidence/bench_timing_raw.json",
+    "label": "r1b_fix_bench",
+    "sha256": "a0ea018f8e5b4b0193e9ef5b3d19d17e4fbd4893c19de5a436b98b0c1df0c7dd",
+    "bytes": 9736
+   }
+  ],
+  "gpu_code_touched": [
+   "scripts/launch_guarded.py",
+   "scripts/research_v2_r1b_fix_launch_f2.sh",
+   "scripts/research_v2_r1b_fix_resume.py",
+   "scripts/research_v2_r1b_fix_train.py",
+   "scripts/train_obs_time.py",
+   "scripts/train_single_cycle.py",
+   "src/offgrid_da/research_v2/r1b/common.py"
+  ]
+ },
+ "resume_id": "resume_03",
+ "supersedes": {
+  "revision": 4,
+  "authorization_sha256": "85a9bb61710394a52d2e5e0276d423531aa16b74dd6048aeb44797ed041009e1",
+  "resume_id": "resume_02"
+ },
+ "plan2": {
+  "path": "docs/RESEARCH_V2_R1BFix_FINAL_RESUME_PLAN.md",
+  "commit": "d84f505a4b3ffa1a011c3584fe788d48e2befabf",
+  "content_sha256": "f3cc4eac93cc67e81f15ac75122cefcd63f130e50ce8d77a7de91bd0ae8e1cad",
+  "checks": {
+   "path": "docs/RESEARCH_V2_R1BFix_FINAL_RESUME_PLAN.md",
+   "content_sha256": "f3cc4eac93cc67e81f15ac75122cefcd63f130e50ce8d77a7de91bd0ae8e1cad",
+   "content_sha256_ok": true,
+   "plan_commit": "d84f505a4b3ffa1a011c3584fe788d48e2befabf",
+   "plan_commit_is_ancestor": true,
+   "baseline": "d4e40924816e5a9e41e7543186565e39431c849a",
+   "baseline_is_ancestor": true,
+   "ok": true
+  }
+ },
+ "resume_02": {
+  "resume_01_used_seconds_at_stop": 378.3,
+  "f1_remaining_from_authorization": 900.0,
+  "engineering_fix_3_sha256": "d818c107fb5d11b05d136202972bc05bf3df1ce511b9f92237bc331f735b78c9",
+  "engineering_fixes_resume_01": 2,
+  "engineering_fixes_resume_02": 1,
+  "stop_state_of_resume_01": "F1_BLOCKED / BLOCKED_RESOURCE of 2026-12-25 22:11",
+  "cumulative_f1_cap_rule": "resume_01 exact used since the first authorization + 900 s; never reset by re-issue"
+ },
+ "caps": {
+  "F1": 1278.3,
+  "F2": 16200.0,
+  "F3": 1800.0,
+  "total": 21600.0
+ },
+ "mode": "formal",
+ "plan3": {
+  "path": "docs/RESEARCH_V2_R1BFix_GPU_FINAL_EXECUTION_PLAN.md",
+  "commit": "be5b53a03bacbdde2870e9bfa5c95a7e560cb6b1",
+  "content_sha256": "bae48de5e41d74d282aa291bb5ef15c5f105ee7da159177ba82b53a35d99333c",
+  "checks": {
+   "path": "docs/RESEARCH_V2_R1BFix_GPU_FINAL_EXECUTION_PLAN.md",
+   "content_sha256": "bae48de5e41d74d282aa291bb5ef15c5f105ee7da159177ba82b53a35d99333c",
+   "content_sha256_ok": true,
+   "plan_commit": "be5b53a03bacbdde2870e9bfa5c95a7e560cb6b1",
+   "plan_commit_is_ancestor": true,
+   "plan_index_commit_is_ancestor": true,
+   "stop_baseline": "d08d147fda108326844bad3a8856027d8a687d2c",
+   "stop_baseline_is_ancestor": true,
+   "rules_baseline": "c01b80cf584ece7746a1731e8b222b79db63c306",
+   "rules_baseline_is_ancestor": true,
+   "ok": true
+  }
+ },
+ "resume_03": {
+  "resume_02_used_seconds_at_stop": 908.4,
+  "rev4_caps": {
+   "F1": 1278.3,
+   "F2": 16200.0,
+   "F3": 1800.0,
+   "total": 21600.0
+  },
+  "engineering_fix_4_sha256": "6b3df8cd376548ca1a397b1cbaab1e08f39b2e84d6bc495bbe9d331fbd56425e",
+  "engineering_fixes_resume_03": 1,
+  "stop_state_of_resume_02": "F1_BLOCKED / BLOCKED_F1 of 2026-12-26 00:32",
+  "f1_remaining_rule": "rev4 cap − used since the FIRST authorization; never reset by this re-issue",
+  "numeric_path_reuse_proof_git_only": {
+   "obs.py": {
+    "changed_lines": 0,
+    "byte_identical": true
+   },
+   "base.py": {
+    "changed_lines": 0,
+    "byte_identical": true
+   },
+   "data.py": {
+    "changed_lines": 0,
+    "byte_identical": true
+   },
+   "binding.py": {
+    "changed_lines": 0,
+    "byte_identical": true
+   },
+   "fixref.py": {
+    "changed_lines": 0,
+    "byte_identical": true
+   },
+   "model.py": {
+    "changed_lines": 8,
+    "only_inside_PreparedSource_class": true
+   },
+   "train.py": {
+    "changed_lines": 39,
+    "only_inside_Trainer_class": true
+   },
+   "common.py": {
+    "changed_lines": 240,
+    "only_STATES_lines_and_appended_resume_section": true
+   }
+  },
+  "formal_completed_at": "2026-12-26T02:31:44",
+  "bench_evidence_sha256": "18308b02d9d32ce9d918d57df15de244aa4371433d98e19df34921287f71b636",
+  "gpu_evidence": [
+   "outputs/research_v2_r1b_fix/20261225T072101Z/resume_03/bench_evidence/resource_bench.json",
+   "outputs/research_v2_r1b_fix/20261225T072101Z/resume_03/bench_evidence/bench_timing_raw.json"
+  ]
+ },
+ "completed_at": "2026-12-26T02:31:44"
+}

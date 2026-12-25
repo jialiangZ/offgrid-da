@@ -1,0 +1,135 @@
+{
+ "steps": 128,
+ "step_s_median": 0.19422813900746405,
+ "step_s_p90": 0.2889267085120082,
+ "step_s_max": 0.28957235300913453,
+ "data_wait_s_mean": 0.0007141189804921547,
+ "data_wait_s_p90": 0.0007412154227495193,
+ "data_wait_s_max": 0.0007448659744113684,
+ "segment_data_wait_s_per_step_minus_step": 0.0,
+ "per_cycle_train_wall_s": 0.3302729558199644,
+ "trainer_init_s": 2.338040590286255,
+ "resume_roundtrip_ok": true,
+ "resume_roundtrip_s": 3.393868923187256,
+ "validation_1cycle_s": 5.6,
+ "val_seconds_per_cycle_replay": 0.1508,
+ "f3_seconds_per_cycle_smoke": 0.11250000000000004,
+ "cost_provenance": {
+  "replay": {
+   "ok": true,
+   "seconds_per_cycle": 0.1508,
+   "evidence": {
+    "path": "f1/meta_reuse.json",
+    "sha256": "d9733fb6cc107788f668fe0c08b84e754bc3d9000a93321899404c7d63a5867d",
+    "verdict": "META_REUSE_VERIFIED",
+    "score_META_ema": 0.9130958890252976,
+    "cycles": 1460,
+    "resumed_cycles_from_partial": 1460
+   },
+   "timing_source": {
+    "path": "f1/run1_replay_double_count/meta_reuse.json",
+    "sha256": "926c3929c980924724c4cee41b8d3cee483852571c31302eb2da16e90b3a8e21",
+    "git_head": "a8827012969417620a3114e0d2fa1812d3c93bbd",
+    "cycles": 1460,
+    "resumed_cycles_from_partial": 0,
+    "seconds": 220.2,
+    "gpu_seconds": 113.1,
+    "seconds_per_cycle_whole_pass": 0.1508,
+    "seconds_per_cycle_gpu_only": 0.0775,
+    "ledger_whole_process_wall_s_of_that_run": 236.0
+   },
+   "not_used": {
+    "f1/meta_reuse.json (final record, resumed 1460 from partials)": 0.0702,
+    "final_record_is_a_fresh_timing": false,
+    "f1/smoke/meta_reuse_smoke.json (3 cycles)": null,
+    "reason": "the resumed record's wall covers the residual accumulation only and a 3-cycle smoke is start-up dominated — both would mis-estimate the per-cycle cost"
+   },
+   "measurement": "wall clock per cycle over the complete fresh pass (A0 + U forward, SSE ×3 arms + strata, held-out interpolation, per-cycle npz; spawn loader, 4 workers); the ledgered whole-process wall (incl. imports) is reported for reference; the F2 Trainer validation is lighter (no held-out audit) → conservative"
+  },
+  "val_seconds_per_cycle_replay": 0.1508,
+  "f3": {
+   "ok": true,
+   "seconds_per_cycle": 0.11250000000000004,
+   "source": {
+    "kind": "two-point steady-state probe of scripts/research_v2_r1b_fix_score.py::final (stand_in=True; cost only, results discarded)",
+    "limits": [
+     24,
+     48
+    ],
+    "runs": {
+     "24": {
+      "limit": 24,
+      "cycles": 24,
+      "seconds": 14.1,
+      "gpu_seconds": 2.9,
+      "seconds_per_cycle_incl_startup": 0.5875,
+      "code_path_ok": true,
+      "process_s": 14.1,
+      "out_dir": "resume_03/bench_evidence/f3_cost_probe_limit24",
+      "final_json_sha256": "5915d1add81621c6efe812c64517bcf65e994fce7b0a0d16122e4440cb9372e9"
+     },
+     "48": {
+      "limit": 48,
+      "cycles": 48,
+      "seconds": 16.8,
+      "gpu_seconds": 4.9,
+      "seconds_per_cycle_incl_startup": 0.35,
+      "code_path_ok": true,
+      "process_s": 16.9,
+      "out_dir": "resume_03/bench_evidence/f3_cost_probe_limit48",
+      "final_json_sha256": "27a14365c3d20a6443fde077fcf0630d15fd88d263ec322db7e6ce2fb6a914f1"
+     }
+    },
+    "startup_s_estimated": 11.4,
+    "upper_bound_per_cycle_incl_startup": 0.35,
+    "rejected_stand_in_record": {
+     "path": "f1/smoke_attempt1_bench_quantile_crash/f3/final_s42.json",
+     "cycles": 3,
+     "seconds": 10.4,
+     "seconds_per_cycle": 3.4667,
+     "gpu_seconds": 0.3,
+     "reason": "only 3 cycles (< 48): the per-cycle figure is dominated by process / loader start-up, not comparable with the projection semantics"
+    },
+    "device": "cuda:0",
+    "cuda_visible_devices": "3",
+    "measurement": "steady-state wall per cycle = (T(48) − T(24)) / 24 on the fixed eval sample (its first 24 / 48 cycles), six arms BG/NC/META×2/REAL×2, spawn loader, 4 workers; the 60 s start-up is a separate term of the projection formula"
+   }
+  },
+  "f3_seconds_per_cycle": 0.11250000000000004,
+  "ok": true
+ },
+ "margin": 1.15,
+ "peak_MiB": 6783.7470703125,
+ "init_restored_after_bench": true,
+ "init_sha256": "2a5e65cee1a8e85b71a62f33d5803310cefc02d4d6ac6ca6ccfe4f9f2be220e7",
+ "F2_real_s42_estimate_s": 15631.1,
+ "F2_real_s42_estimate_h": 4.342,
+ "F3_estimate_s": 368.9,
+ "F3_estimate_h": 0.102,
+ "remaining_seconds_at_bench": {
+  "F1": 369.9,
+  "F2": 16200.0,
+  "F3": 1800.0
+ },
+ "remaining_total_seconds_at_bench": 18696.5,
+ "gpu_seconds_used_total_incl_this_process": 2903.5,
+ "caps_s": {
+  "F1": 1278.3,
+  "F2": 16200.0,
+  "F3": 1800.0,
+  "total": 21600.0
+ },
+ "reserve_s": {
+  "F2_safe_exit": 300.0,
+  "F3_safe_exit": 120.0
+ },
+ "old_s42_arm_anchor_h": 3.29,
+ "note": "conservative: p90 step time + p90 data wait (or the whole-segment cold-cache wait if larger) × 43,840 + 60 s start-up + 11 full 2021 validations × 1.15 + 120 s saves; F3 = 1,460 × measured per-cycle × 1.15 + 180 s; the old 3.29 h per arm is an anchor only; both per-cycle costs are measured (cost_provenance), never defaults",
+ "F2_fits": true,
+ "F3_fits": true,
+ "total_fits": true,
+ "ok": true,
+ "seconds": 49.0,
+ "git_head": "1fe549abe516ae0b6a1bf4f581bbfc8058def298",
+ "smoke": false
+}

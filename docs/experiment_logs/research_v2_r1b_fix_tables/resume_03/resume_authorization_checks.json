@@ -1,0 +1,100 @@
+{
+ "at": "2026-12-26T02:31:44",
+ "mode": "formal",
+ "authorization_sha256": "3455cf3e45f014dfd590bc2ac9f714a79cf8519012e4f338e3e96aa65015cea0",
+ "authorization_checks": {
+  "run_id": true,
+  "experiment_id": true,
+  "resume_plan": true,
+  "original_plan": true,
+  "git_head_descends_from_authorization": true,
+  "research_code_sha256": true,
+  "research_code_committed": true,
+  "historical_evidence_files_unchanged": true,
+  "ledger_prefix_unchanged": true,
+  "historical_block_archived_not_deleted": true,
+  "state_after_resume": true,
+  "accounting_boundary_at_first_authorization": true,
+  "resume3_plan": true,
+  "resume3_caps_inherited_from_rev4": true,
+  "resume3_f1_counter_inherited_never_reset": true,
+  "resume3_resume_02_block_archived_not_deleted": true,
+  "resume3_engineering_fix_4_record_bound": true,
+  "resume3_authorization_mode_known": true,
+  "resume3_diagnostic_makes_no_pass_claim": true,
+  "consistency_record_pass": true,
+  "frozen_references": true
+ },
+ "m0_verification_sha256": "588e3e3f2b39a75a6d01eaf1cf38160e50973eb3c9891699c346d4dce4688733",
+ "state": "F1_RESUMED",
+ "budget": {
+  "authorized_at": "2026-12-25T21:46:13",
+  "used_seconds": {
+   "F1": 991.7,
+   "F2": 0.0,
+   "F3": 0.0
+  },
+  "used_total_seconds": 2903.8034307956696,
+  "historical_seconds": 1912.1034307956695,
+  "caps": {
+   "F1": 1278.3,
+   "F2": 16200.0,
+   "F3": 1800.0,
+   "total": 21600.0
+  },
+  "remaining": {
+   "F1": 286.5999999999999,
+   "F2": 16200.0,
+   "F3": 1800.0
+  },
+  "remaining_total": 18696.19656920433,
+  "running": {},
+  "ok": true
+ },
+ "consistency": {
+  "record": "outputs/consistency/20261225T183132Z_1fe549a_PASS.json",
+  "sha256": "4e6f1d68f67a1a77b77ae418bf11e2cf8d5199e4e8356726fdd093b42f7e19d2",
+  "git_head": "1fe549abe516ae0b6a1bf4f581bbfc8058def298",
+  "diff_ref": "d08d147fda108326844bad3a8856027d8a687d2c",
+  "status": "PASS",
+  "areas": [
+   "core.layout_and_single_source",
+   "identity.stable_ids",
+   "training.checkpoint_and_signature",
+   "evaluation.denominators_and_pooling"
+  ],
+  "tests": {
+   "passed": 72,
+   "failed": 0,
+   "skipped": 0,
+   "errors": 0
+  },
+  "require_pass_record_ok": true,
+  "code_fingerprint": "cf6d826bfe715c7d31df2a756be11469b3138053985364c1a7ae61b82450f0aa",
+  "tool_version": "3",
+  "gpu_evidence": [
+   {
+    "path": "outputs/research_v2_r1b_fix/20261225T072101Z/resume_03/bench_evidence/resource_bench.json",
+    "label": "r1b_fix_bench",
+    "sha256": "18308b02d9d32ce9d918d57df15de244aa4371433d98e19df34921287f71b636",
+    "bytes": 5162
+   },
+   {
+    "path": "outputs/research_v2_r1b_fix/20261225T072101Z/resume_03/bench_evidence/bench_timing_raw.json",
+    "label": "r1b_fix_bench",
+    "sha256": "a0ea018f8e5b4b0193e9ef5b3d19d17e4fbd4893c19de5a436b98b0c1df0c7dd",
+    "bytes": 9736
+   }
+  ],
+  "gpu_code_touched": [
+   "scripts/launch_guarded.py",
+   "scripts/research_v2_r1b_fix_launch_f2.sh",
+   "scripts/research_v2_r1b_fix_resume.py",
+   "scripts/research_v2_r1b_fix_train.py",
+   "scripts/train_obs_time.py",
+   "scripts/train_single_cycle.py",
+   "src/offgrid_da/research_v2/r1b/common.py"
+  ]
+ },
+ "resume_02_used_seconds_at_stop": 908.4
+}

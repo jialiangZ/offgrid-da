@@ -1,0 +1,554 @@
+{
+ "experiment_id": "research_v2_r1b_fix",
+ "stage": "F1",
+ "resumed": true,
+ "at": "2026-12-26T02:31:55",
+ "git_head": "1fe549abe516ae0b6a1bf4f581bbfc8058def298",
+ "run_id": "20261225T072101Z",
+ "checks": {
+  "resume_authorization_valid": true,
+  "consistency_record_valid_for_launch": true,
+  "f0_regression_passed": true,
+  "stats_replay": true,
+  "physical_feature_equivalence": true,
+  "sensitivity": true,
+  "equiv_sens_reuse_code_identity_proof": true,
+  "resume_01_gpu_evidence_valid_and_sha_bound": true,
+  "resume_02_short_gpu_check_bitwise_after_spawn": true,
+  "meta_reuse": true,
+  "meta_verdict": "META_REUSE_VERIFIED",
+  "heldout_identity": true,
+  "resource": true,
+  "F1_new_within_cap": true,
+  "cumulative_within_6h": true,
+  "F2_F3_fit_remaining": true,
+  "authorization_mode_formal": true,
+  "resource_bench_cost_provenance": true
+ },
+ "deviations": {
+  "F0_stage_cap_exceeded_h": 0.0948,
+  "historical_F1_engineering_attempts": 7,
+  "historical_F0_F1_gpu_seconds": 1912.1034307956695,
+  "historical_blocks": "F1_BLOCKED / BLOCKED_RESOURCE of 2026-12-25 18:22 (resume_01/history_snapshot) and of 22:11 (resume_02/BLOCKED_RESOURCE.archived) — history kept; not retroactively compliant",
+  "engineering_fixes_resume_01": 2,
+  "engineering_fix_resume_02": 1,
+  "engineering_fix_resume_03": 1,
+  "resume_01_used_seconds_at_stop": 378.3,
+  "resume_02_used_seconds_at_stop": 908.4,
+  "resume_03_block": "F1_BLOCKED / BLOCKED_F1 of 2026-12-26 00:32 archived as resume_03/BLOCKED_F1.archived (the bench cost-input stop) — history kept"
+ },
+ "resume_authorization_sha256": "3455cf3e45f014dfd590bc2ac9f714a79cf8519012e4f338e3e96aa65015cea0",
+ "resume_id": "resume_03",
+ "authorization_mode": "formal",
+ "authorization_revision": 5,
+ "research_code_sha256": "6607b0e5f2218df4087435bf0944f4104abfe94a063ae4fb411092272f3ebca4",
+ "evidence_sha256": {
+  "obs_stats_replay.json": "d41019fb99fb10406c3e618c91507166a95315d537bf68964e307a9f340500ac",
+  "physical_feature_equivalence.json": "780642b2d102125fa7e774b9f03d7cd0582f366304bac6e9073902a8aaf3a0f1",
+  "sensitivity_gradients.json": "b273325b0ab88a816ed6e68fdc18feac960f63ec62713cf3aff6ce98d188fb5b",
+  "meta_reuse.json": "d9733fb6cc107788f668fe0c08b84e754bc3d9000a93321899404c7d63a5867d",
+  "heldout_identity_audit.json": "ea9de00b9a96f5cd854cb67eb6fa2d8238d8d2c2ff8bab79379c9b7893cae8f6",
+  "resource_bench.json": "18308b02d9d32ce9d918d57df15de244aa4371433d98e19df34921287f71b636",
+  "xc_dump.json": "e7998c70b3e25cc2c0a26e4a57ebe250a2bbeb2da40d4dab8f7ef31a3a584d33"
+ },
+ "short_check_sha256": "862648751bd5de8685872058cb494bdd5d257f81a8f22c39498789639ac88b8a",
+ "consistency_record": {
+  "record": "outputs/consistency/20261225T183132Z_1fe549a_PASS.json",
+  "sha256": "4e6f1d68f67a1a77b77ae418bf11e2cf8d5199e4e8356726fdd093b42f7e19d2",
+  "require_pass_record_ok": true,
+  "code_fingerprint": "cf6d826bfe715c7d31df2a756be11469b3138053985364c1a7ae61b82450f0aa"
+ },
+ "gpu_seconds": {
+  "used_since_first_authorization": {
+   "F1": 991.7,
+   "F2": 0.0,
+   "F3": 0.0
+  },
+  "resume_01_used_at_stop": 378.3,
+  "historical": 1912.1,
+  "used_total": 2903.8,
+  "caps": {
+   "F1": 1278.3,
+   "F2": 16200.0,
+   "F3": 1800.0,
+   "total": 21600.0
+  },
+  "remaining": {
+   "F1": 286.6,
+   "F2": 16200.0,
+   "F3": 1800.0
+  }
+ },
+ "summary": {
+  "stats_replay": {
+   "b1_path_reproduces_locked_sha": true,
+   "max_abs_diff_independent": {
+    "aircraft/T": 0.0,
+    "aircraft/U": 0.0,
+    "aircraft/V": 0.0,
+    "drifter/MSLP": 0.0,
+    "drifter/T2M": 0.0,
+    "metar/MSLP": 0.0,
+    "metar/T2M": 0.0,
+    "metar/Td": 0.0,
+    "metar/U10": 0.0,
+    "metar/V10": 0.0
+   },
+   "independent_device": "cpu (Points operator in float64 without the _hxc_phys float32 output cast; reproduces the V1 numpy operator bitwise)"
+  },
+  "equivalence": {
+   "h_phys_vs_v1_float64": {
+    "abs": 0.020007983781397343,
+    "rel": 2.600517903038192e-07
+   },
+   "h_norm_vs_v1_float64": {
+    "abs": 1.954802632653241e-06
+   },
+   "d_norm_vs_v1_float64": {
+    "abs": 9.466533651103504e-05,
+    "rel": 8.319942035101025
+   },
+   "y_norm_max_abs_err": 5.932403240649364e-06
+  },
+  "d_norm_REAL": {
+   "metar/T2M": {
+    "n": 363795,
+    "mean": -0.015675809234380722,
+    "std": 0.9888896346092224,
+    "q": {
+     "p0.1": -4.670613765716553,
+     "p1": -3.0088281631469727,
+     "p50": 0.013569473288953304,
+     "p99": 2.3898940086364746,
+     "p99.9": 3.688232898712158
+    },
+    "min": -19.293054580688477,
+    "max": 15.001007080078125,
+    "frac_abs_gt_10": 7.971522423342816e-05,
+    "frac_abs_gt_50": 0.0
+   },
+   "metar/U10": {
+    "n": 340614,
+    "mean": -0.027852751314640045,
+    "std": 0.9915801286697388,
+    "q": {
+     "p0.1": -4.4888811111450195,
+     "p1": -2.6098315715789795,
+     "p50": -0.02715792879462242,
+     "p99": 2.564709186553955,
+     "p99.9": 4.507116794586182
+    },
+    "min": -37.35346603393555,
+    "max": 30.1259708404541,
+    "frac_abs_gt_10": 7.926861491306875e-05,
+    "frac_abs_gt_50": 0.0
+   },
+   "metar/V10": {
+    "n": 340614,
+    "mean": 0.031091324985027313,
+    "std": 0.990498423576355,
+    "q": {
+     "p0.1": -5.549454689025879,
+     "p1": -2.6301915645599365,
+     "p50": 0.04451816529035568,
+     "p99": 2.5268337726593018,
+     "p99.9": 4.0632805824279785
+    },
+    "min": -28.605419158935547,
+    "max": 16.738365173339844,
+    "frac_abs_gt_10": 7.04609910338389e-05,
+    "frac_abs_gt_50": 0.0
+   },
+   "metar/MSLP": {
+    "n": 142111,
+    "mean": 0.037900567054748535,
+    "std": 1.0616258382797241,
+    "q": {
+     "p0.1": -6.121331691741943,
+     "p1": -2.620953321456909,
+     "p50": 0.015958264470100403,
+     "p99": 3.177578926086426,
+     "p99.9": 6.774250030517578
+    },
+    "min": -23.984067916870117,
+    "max": 14.391213417053223,
+    "frac_abs_gt_10": 0.000182955576978559,
+    "frac_abs_gt_50": 0.0
+   },
+   "aircraft/T": {
+    "n": 436566,
+    "mean": 0.025556862354278564,
+    "std": 0.9435315728187561,
+    "q": {
+     "p0.1": -5.122704029083252,
+     "p1": -2.7430331707000732,
+     "p50": 0.03368549421429634,
+     "p99": 2.504030704498291,
+     "p99.9": 4.259389400482178
+    },
+    "min": -8.348523139953613,
+    "max": 30.623018264770508,
+    "frac_abs_gt_10": 3.894027478090369e-05,
+    "frac_abs_gt_50": 0.0
+   },
+   "aircraft/U": {
+    "n": 433499,
+    "mean": -0.050616759806871414,
+    "std": 0.9643278121948242,
+    "q": {
+     "p0.1": -4.947598457336426,
+     "p1": -2.735093116760254,
+     "p50": -0.05297606810927391,
+     "p99": 2.5771570205688477,
+     "p99.9": 4.464440822601318
+    },
+    "min": -13.092225074768066,
+    "max": 10.532369613647461,
+    "frac_abs_gt_10": 2.9988535152330224e-05,
+    "frac_abs_gt_50": 0.0
+   },
+   "aircraft/V": {
+    "n": 433499,
+    "mean": 0.008824349381029606,
+    "std": 0.9276229739189148,
+    "q": {
+     "p0.1": -4.080445766448975,
+     "p1": -2.3924925327301025,
+     "p50": -0.01671699620783329,
+     "p99": 2.909458875656128,
+     "p99.9": 6.042348861694336
+    },
+    "min": -17.222360610961914,
+    "max": 11.162335395812988,
+    "frac_abs_gt_10": 4.844301832299498e-05,
+    "frac_abs_gt_50": 0.0
+   },
+   "drifter/T2M": {
+    "n": 70667,
+    "mean": -0.035791344940662384,
+    "std": 0.971745491027832,
+    "q": {
+     "p0.1": -8.807284355163574,
+     "p1": -2.975491523742676,
+     "p50": 0.04988656938076019,
+     "p99": 2.360530376434326,
+     "p99.9": 5.999807834625244
+    },
+    "min": -12.623600006103516,
+    "max": 12.290724754333496,
+    "frac_abs_gt_10": 0.0009905613652765788,
+    "frac_abs_gt_50": 0.0
+   },
+   "drifter/MSLP": {
+    "n": 115150,
+    "mean": -0.06468363106250763,
+    "std": 1.0871257781982422,
+    "q": {
+     "p0.1": -13.754380226135254,
+     "p1": -1.6406277418136597,
+     "p50": -0.0050241369754076,
+     "p99": 1.2115206718444824,
+     "p99.9": 3.182375431060791
+    },
+    "min": -40.41575622558594,
+    "max": 6.176681995391846,
+    "frac_abs_gt_10": 0.0012071211463308728,
+    "frac_abs_gt_50": 0.0
+   }
+  },
+  "sensitivity": {
+   "base_untouched": true,
+   "all_real_respond": true,
+   "all_meta_invariant": true,
+   "all_dL_dy_nonzero": true,
+   "all_encoder_grads_nonzero": true,
+   "reset_ok": true,
+   "init_sha_after_reset": "2a5e65cee1a8e85b71a62f33d5803310cefc02d4d6ac6ca6ccfe4f9f2be220e7"
+  },
+  "meta_reuse": {
+   "verdict": "META_REUSE_VERIFIED",
+   "bitwise_pinned_vs_fixed": {
+    "forward": true,
+    "h_norm_features": true,
+    "n_samples": 16,
+    "grads": true,
+    "optimizer_trajectory_3_steps": true
+   },
+   "full_replay_2021": {
+    "cycles": 1460,
+    "expected": 1460,
+    "resumed_cycles_from_partial": 1460,
+    "score_META_ema": 0.9130958890252976,
+    "old_recorded_best": 0.9130958890252976,
+    "score_matches": true,
+    "score_nc": 0.9146292425569487,
+    "score_bg": 1.0048160898638465,
+    "score_META_raw_not_in_F1": "RAW-last scored in F3",
+    "per_cycle_sse_max_rel_diff_vs_old_selected": 0.0,
+    "per_cycle_nc_max_rel_diff": 0.0,
+    "strata_bitwise_vs_old_selected": true,
+    "seconds": 102.5,
+    "gpu_seconds": 0.0,
+    "seconds_per_cycle": 102.5296,
+    "gpu_seconds_per_cycle": 0.0,
+    "seconds_per_cycle_whole_pass": 0.0702
+   }
+  },
+  "heldout": {
+   "roster": {
+    "n_unique_heldout_names_reporting_2021": 1084,
+    "per_variable": {
+     "T2M": 1083,
+     "U10": 1082,
+     "V10": 1082,
+     "MSLP": 388
+    },
+    "sha256_sorted_names": "54c72a0d68bfb240a609d68d65dd97d90a504aaf7ac2869add6f8d0512dee7ea",
+    "per_variable_sha256": {
+     "T2M": "a6d8eedfa252b6e64d63ced5be7247c6a4b646a3c80eee65448cc2457836105a",
+     "U10": "3d6742d48f1ebe23a56512fe82234bde23f2a209a5a285af1c1bc76475f6418a",
+     "V10": "3d6742d48f1ebe23a56512fe82234bde23f2a209a5a285af1c1bc76475f6418a",
+     "MSLP": "8f35cf762c688e1ab9807399977187b133ea2b0235a80c996d0a6fd307f5e630"
+    },
+    "subset_of_frozen_1137": true,
+    "frozen_list_sha256_sorted_heldout": "81cf8a373397f1e43f21c341c3fe9bffb7294e4aadef72feb3760f264a09b12b",
+    "n_frozen_heldout": 1137,
+    "n_frozen_context": 4748,
+    "n_unique_context_names_observed_2021": 4549,
+    "context_subset_of_frozen_4748": true,
+    "context_names_sha256": "ce51ac7a3eee1788cefe6d06ef02cbe87851893017e3d02f70c3924f3520db21",
+    "gid_minus1_names": []
+   },
+   "local_index_error_reproduction": {
+    "distinct_local_station_idx_across_2021": 5150,
+    "true_unique_stations_by_gid": 1084,
+    "old_report_claimed_stations": 5150,
+    "old_n_stations_with_reports_record": 5150,
+    "local_index_equal_rmse_historical_error": {
+     "T2M:bg": 2.2820153078105303,
+     "T2M:nc": 2.249156560921874,
+     "T2M:META_ema": 2.2508331226678555,
+     "U10:bg": 2.052311904547344,
+     "U10:nc": 2.061048116538011,
+     "U10:META_ema": 2.0610166175744977,
+     "V10:bg": 2.3099719742471576,
+     "V10:nc": 2.321944081322616,
+     "V10:META_ema": 2.321465122011893,
+     "MSLP:bg": 157.67369980060468,
+     "MSLP:nc": 156.5310346291074,
+     "MSLP:META_ema": 156.41452902471158
+    },
+    "note": "the original scorer aggregated by the per-cycle LOCAL station_idx: distinct local positions ≠ stations; the old station-equal numbers are history only"
+   },
+   "report_weighted_counts": {
+    "new": {
+     "T2M:bg": 1323833,
+     "T2M:nc": 1323833,
+     "T2M:META_ema": 1323833,
+     "U10:bg": 1155777,
+     "U10:nc": 1155777,
+     "U10:META_ema": 1155777,
+     "V10:bg": 1155777,
+     "V10:nc": 1155777,
+     "V10:META_ema": 1155777,
+     "MSLP:bg": 506834,
+     "MSLP:nc": 506834,
+     "MSLP:META_ema": 506834
+    },
+    "old_record": {
+     "MSLP:META_ema": 506834,
+     "MSLP:META_raw": 506834,
+     "MSLP:REAL_ema": 506834,
+     "MSLP:REAL_raw": 506834,
+     "MSLP:bg": 506834,
+     "MSLP:nc": 506834,
+     "T2M:META_ema": 1323833,
+     "T2M:META_raw": 1323833,
+     "T2M:REAL_ema": 1323833,
+     "T2M:REAL_raw": 1323833,
+     "T2M:bg": 1323833,
+     "T2M:nc": 1323833,
+     "U10:META_ema": 1155777,
+     "U10:META_raw": 1155777,
+     "U10:REAL_ema": 1155777,
+     "U10:REAL_raw": 1155777,
+     "U10:bg": 1155777,
+     "U10:nc": 1155777,
+     "V10:META_ema": 1155777,
+     "V10:META_raw": 1155777,
+     "V10:REAL_ema": 1155777,
+     "V10:REAL_raw": 1155777,
+     "V10:bg": 1155777,
+     "V10:nc": 1155777
+    },
+    "match": true,
+    "per_variable_report_counts": {
+     "T2M": 1323833,
+     "U10": 1155777,
+     "V10": 1155777,
+     "MSLP": 506834
+    }
+   },
+   "station_equal_rmse_by_gid": {
+    "T2M:bg": 2.3402834535049695,
+    "T2M:nc": 2.305371799694657,
+    "T2M:META_ema": 2.3073749766930267,
+    "U10:bg": 2.096447405987545,
+    "U10:nc": 2.105404610169556,
+    "U10:META_ema": 2.10535745901907,
+    "V10:bg": 2.410472513223671,
+    "V10:nc": 2.4216253859953256,
+    "V10:META_ema": 2.4211395712718446,
+    "MSLP:bg": 155.16210567542836,
+    "MSLP:nc": 153.49233685809472,
+    "MSLP:META_ema": 153.4217910101035
+   }
+  },
+  "resource": {
+   "steps": 128,
+   "step_s_median": 0.19422813900746405,
+   "step_s_p90": 0.2889267085120082,
+   "step_s_max": 0.28957235300913453,
+   "data_wait_s_mean": 0.0007141189804921547,
+   "data_wait_s_p90": 0.0007412154227495193,
+   "data_wait_s_max": 0.0007448659744113684,
+   "segment_data_wait_s_per_step_minus_step": 0.0,
+   "per_cycle_train_wall_s": 0.3302729558199644,
+   "trainer_init_s": 2.338040590286255,
+   "resume_roundtrip_ok": true,
+   "resume_roundtrip_s": 3.393868923187256,
+   "validation_1cycle_s": 5.6,
+   "val_seconds_per_cycle_replay": 0.1508,
+   "f3_seconds_per_cycle_smoke": 0.11250000000000004,
+   "cost_provenance": {
+    "replay": {
+     "ok": true,
+     "seconds_per_cycle": 0.1508,
+     "evidence": {
+      "path": "f1/meta_reuse.json",
+      "sha256": "d9733fb6cc107788f668fe0c08b84e754bc3d9000a93321899404c7d63a5867d",
+      "verdict": "META_REUSE_VERIFIED",
+      "score_META_ema": 0.9130958890252976,
+      "cycles": 1460,
+      "resumed_cycles_from_partial": 1460
+     },
+     "timing_source": {
+      "path": "f1/run1_replay_double_count/meta_reuse.json",
+      "sha256": "926c3929c980924724c4cee41b8d3cee483852571c31302eb2da16e90b3a8e21",
+      "git_head": "a8827012969417620a3114e0d2fa1812d3c93bbd",
+      "cycles": 1460,
+      "resumed_cycles_from_partial": 0,
+      "seconds": 220.2,
+      "gpu_seconds": 113.1,
+      "seconds_per_cycle_whole_pass": 0.1508,
+      "seconds_per_cycle_gpu_only": 0.0775,
+      "ledger_whole_process_wall_s_of_that_run": 236.0
+     },
+     "not_used": {
+      "f1/meta_reuse.json (final record, resumed 1460 from partials)": 0.0702,
+      "final_record_is_a_fresh_timing": false,
+      "f1/smoke/meta_reuse_smoke.json (3 cycles)": null,
+      "reason": "the resumed record's wall covers the residual accumulation only and a 3-cycle smoke is start-up dominated — both would mis-estimate the per-cycle cost"
+     },
+     "measurement": "wall clock per cycle over the complete fresh pass (A0 + U forward, SSE ×3 arms + strata, held-out interpolation, per-cycle npz; spawn loader, 4 workers); the ledgered whole-process wall (incl. imports) is reported for reference; the F2 Trainer validation is lighter (no held-out audit) → conservative"
+    },
+    "val_seconds_per_cycle_replay": 0.1508,
+    "f3": {
+     "ok": true,
+     "seconds_per_cycle": 0.11250000000000004,
+     "source": {
+      "kind": "two-point steady-state probe of scripts/research_v2_r1b_fix_score.py::final (stand_in=True; cost only, results discarded)",
+      "limits": [
+       24,
+       48
+      ],
+      "runs": {
+       "24": {
+        "limit": 24,
+        "cycles": 24,
+        "seconds": 14.1,
+        "gpu_seconds": 2.9,
+        "seconds_per_cycle_incl_startup": 0.5875,
+        "code_path_ok": true,
+        "process_s": 14.1,
+        "out_dir": "resume_03/bench_evidence/f3_cost_probe_limit24",
+        "final_json_sha256": "5915d1add81621c6efe812c64517bcf65e994fce7b0a0d16122e4440cb9372e9"
+       },
+       "48": {
+        "limit": 48,
+        "cycles": 48,
+        "seconds": 16.8,
+        "gpu_seconds": 4.9,
+        "seconds_per_cycle_incl_startup": 0.35,
+        "code_path_ok": true,
+        "process_s": 16.9,
+        "out_dir": "resume_03/bench_evidence/f3_cost_probe_limit48",
+        "final_json_sha256": "27a14365c3d20a6443fde077fcf0630d15fd88d263ec322db7e6ce2fb6a914f1"
+       }
+      },
+      "startup_s_estimated": 11.4,
+      "upper_bound_per_cycle_incl_startup": 0.35,
+      "rejected_stand_in_record": {
+       "path": "f1/smoke_attempt1_bench_quantile_crash/f3/final_s42.json",
+       "cycles": 3,
+       "seconds": 10.4,
+       "seconds_per_cycle": 3.4667,
+       "gpu_seconds": 0.3,
+       "reason": "only 3 cycles (< 48): the per-cycle figure is dominated by process / loader start-up, not comparable with the projection semantics"
+      },
+      "device": "cuda:0",
+      "cuda_visible_devices": "3",
+      "measurement": "steady-state wall per cycle = (T(48) − T(24)) / 24 on the fixed eval sample (its first 24 / 48 cycles), six arms BG/NC/META×2/REAL×2, spawn loader, 4 workers; the 60 s start-up is a separate term of the projection formula"
+     }
+    },
+    "f3_seconds_per_cycle": 0.11250000000000004,
+    "ok": true
+   },
+   "margin": 1.15,
+   "peak_MiB": 6783.7470703125,
+   "init_restored_after_bench": true,
+   "init_sha256": "2a5e65cee1a8e85b71a62f33d5803310cefc02d4d6ac6ca6ccfe4f9f2be220e7",
+   "F2_real_s42_estimate_s": 15631.1,
+   "F2_real_s42_estimate_h": 4.342,
+   "F3_estimate_s": 368.9,
+   "F3_estimate_h": 0.102,
+   "remaining_seconds_at_bench": {
+    "F1": 369.9,
+    "F2": 16200.0,
+    "F3": 1800.0
+   },
+   "remaining_total_seconds_at_bench": 18696.5,
+   "gpu_seconds_used_total_incl_this_process": 2903.5,
+   "caps_s": {
+    "F1": 1278.3,
+    "F2": 16200.0,
+    "F3": 1800.0,
+    "total": 21600.0
+   },
+   "reserve_s": {
+    "F2_safe_exit": 300.0,
+    "F3_safe_exit": 120.0
+   },
+   "old_s42_arm_anchor_h": 3.29,
+   "note": "conservative: p90 step time + p90 data wait (or the whole-segment cold-cache wait if larger) × 43,840 + 60 s start-up + 11 full 2021 validations × 1.15 + 120 s saves; F3 = 1,460 × measured per-cycle × 1.15 + 180 s; the old 3.29 h per arm is an anchor only; both per-cycle costs are measured (cost_provenance), never defaults",
+   "F2_fits": true,
+   "F3_fits": true,
+   "total_fits": true,
+   "ok": true,
+   "seconds": 49.0,
+   "git_head": "1fe549abe516ae0b6a1bf4f581bbfc8058def298",
+   "smoke": false
+  }
+ },
+ "budget_snapshot": {
+  "gpu_hours_used": 0.8066,
+  "gpu_limit_hours": 36.0,
+  "hdd_on_disk_GiB": 3.395,
+  "hdd_peak_limit_GiB": 35,
+  "lru_cache_GiB": 0.0,
+  "lru_cache_limit_GiB": 12,
+  "nvme_new_GiB": 0.0,
+  "n_events": 92
+ },
+ "ok": true
+}
