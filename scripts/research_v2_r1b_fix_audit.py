@@ -81,8 +81,11 @@ def f1_dir() -> Path:
     d = X.RUN_DIR / "f1"; d.mkdir(parents=True, exist_ok=True); return d
 
 
+OUT_TAG = "smoke"                                                                                                          # GPU smoke → f1/smoke (cleared first); CPU preflight → f1/preflight_cpu
+
+
 def smoke_dir() -> Path:
-    d = f1_dir() / "smoke"; d.mkdir(parents=True, exist_ok=True); return d
+    d = f1_dir() / OUT_TAG; d.mkdir(parents=True, exist_ok=True); return d
 
 
 def setup(cuda: bool):
@@ -183,16 +186,17 @@ def stats_cpu(workers, smoke: bool = False) -> dict:
                     continue                                                                                   # Td: no operator → no innovation (locked statistics have d.n = 0)
                 h, ok = hp[var_]; h = h[0].numpy(); ok = ok[0].numpy(); m = toks["slot_mask"][sel] & ok[sel][:, None]
                 acc_t64[f"metar/{var_}"].add((vals - h[sel][:, None])[m])
-                h3, _ = hp32[var_]; h3 = h3[0].numpy()[sel][:, None]; h_s = h[sel]; acc_t32[f"metar/{var_}"].add((vals - h3)[m]); mx = max(mx, float(np.abs(h3 - h_s)[m].max()) if m.any() else 0.0)
+                h3, _ = hp32[var_]; h3 = h3[0].numpy()[sel][:, None]; h_s = h[sel][:, None]; acc_t32[f"metar/{var_}"].add((vals - h3)[m])
+                dif = np.abs(h3[:, 0] - h_s[:, 0]); mx = max(mx, float(dif[m.any(1)].max()) if m.any() else 0.0)
             return mx
-            for var_ in (OB.ACARS_VARS if src == "aircraft" else OB.DRIFTER_VARS):
-                m = toks["masks"][var_]
-                if not m.any():
-                    continue
-                h, ok = hp[var_]; h = h[0].numpy(); ok = ok[0].numpy(); vals = toks["values"][var_]
-                acc_y_t[f"{src}/{var_}"].add(vals[m]); mm = m & ok; acc_t64[f"{src}/{var_}"].add((vals - h)[mm])
-                h3, _ = hp32[var_]; h3 = h3[0].numpy(); acc_t32[f"{src}/{var_}"].add((vals - h3)[mm]); mx = max(mx, float(np.abs(h3 - h)[mm].max()) if mm.any() else 0.0)
-            return mx
+        for var_ in (OB.ACARS_VARS if src == "aircraft" else OB.DRIFTER_VARS):
+            m = toks["masks"][var_]
+            if not m.any():
+                continue
+            h, ok = hp[var_]; h = h[0].numpy(); ok = ok[0].numpy(); vals = toks["values"][var_]
+            acc_y_t[f"{src}/{var_}"].add(vals[m]); mm = m & ok; acc_t64[f"{src}/{var_}"].add((vals - h)[mm])
+            h3, _ = hp32[var_]; h3 = h3[0].numpy(); acc_t32[f"{src}/{var_}"].add((vals - h3)[mm]); mx = max(mx, float(np.abs(h3 - h)[mm].max()) if mm.any() else 0.0)
+        return mx
     for i, it in enumerate(loader):
         xc64 = np.asarray(arr[i], dtype=np.float64)
         for src in X.SOURCES:                                                                                      # (a) the B1 numpy path (V1 state_equiv, float64)
@@ -491,7 +495,7 @@ def meta_replay(ctx, workers, limit: int | None = None, smoke: bool = False, gua
     id_rows = []; roles_bad = []; overlap = []; time_mismatch = []; alias_hits = []; ctx_roles_bad = []; ctx_names_all = set(); held_names_all = set(); status_counts = defaultdict(int)
     acc = heldout_accumulators(); t1 = time.time(); gpu_s = 0.0; n_gpu_cycles = 0
     def rebuild(r):
-        nonlocal sse_m, sse_nc, sse_bg, den, n, max_rel, max_rel_nc, strata_ok
+        nonlocal sse_m, sse_nc, sse_bg, den, n, max_rel, max_rel_nc, strata_ok, held_names_all, ctx_names_all
         sse_m += np.asarray(r["sse"]); sse_nc += np.asarray(r["sse_nc"]); sse_bg += np.asarray(r["sse_bg"]); den += float(r["den"]); n += 1; max_rel = max(max_rel, float(r["max_rel"])); max_rel_nc = max(max_rel_nc, float(r["max_rel_nc"])); strata_ok &= bool(r["strata_ok"])
         if (pdir / f"{r['sample_id']}.npz").exists():
             z = np.load(pdir / f"{r['sample_id']}.npz", allow_pickle=True)
@@ -501,7 +505,7 @@ def meta_replay(ctx, workers, limit: int | None = None, smoke: bool = False, gua
         if ir["intersection"]: overlap.append({"sample_id": r["sample_id"], "n": ir["intersection"]})
         if ir["alias_hits"]: alias_hits.append({"sample_id": r["sample_id"], "names": ir["alias_hits"]})
         if ir["ctx_roles_bad"]: ctx_roles_bad.append({"sample_id": r["sample_id"], "n": len(ir["ctx_roles_bad"])})
-        status_counts[ir["status"]] += 1
+        status_counts[ir["status"]] += 1                                                                                    # the held-out view status string of the cycle
     for sid in sorted(done):
         rebuild(done[sid]); n_resumed += 1
     u_eval = M.ObsIncrement(ctx.static.raw, ctx.obs, SEED, ctx.stats["mean"], ctx.stats["std"]).to(dev); u_eval.load_state_dict({k: v.clone() for k, v in shadow.items()}, strict=True); u_eval.eval()
@@ -553,7 +557,7 @@ def meta_replay(ctx, workers, limit: int | None = None, smoke: bool = False, gua
                 for k_, v_ in cyc_acc["per_day"].items(): acc["per_day"][k_][0] += v_[0]; acc["per_day"][k_][1] += v_[1]
                 for k_, v_ in cyc_acc["per_var_counts"].items(): acc["per_var_counts"][k_] += v_
             ir = {"sample_id": sid, "n_heldout_tokens": int(ht["n"]), "n_heldout_names": len(held_names), "n_context_names": len(ctx_names), "heldout_names": sorted(held_names), "ctx_names": sorted(ctx_names), "intersection": len(inter),
-                  "roles_ok": not bad, "roles_bad": bad, "ctx_roles_bad": cbad, "alias_hits": ali, "roster_names_sha256_cycle": R.sha256_text("\n".join(sorted(held_names))), "status": h["source_status"]}
+                  "roles_ok": not bad, "roles_bad": bad, "ctx_roles_bad": cbad, "alias_hits": ali, "roster_names_sha256_cycle": R.sha256_text("\n".join(sorted(held_names))), "status": h["source_status"]["metar_heldout"]}
             rec = {"sample_id": sid, "sse": s_m.tolist(), "sse_nc": s_c.tolist(), "sse_bg": s_b.tolist(), "den": d_b, "hour": int(batch["hour"][0]), "month": int(batch["month"][0]), "max_rel": mx, "max_rel_nc": mx_nc, "strata_ok": bool(cyc_strata_ok), "id_row": ir}
             with pc_path.open("a") as f:
                 f.write(json.dumps(rec) + "\n")
@@ -664,7 +668,7 @@ def smoke(ctx, workers) -> dict:
                                                                                                  "roster_smoke": {k: s5["roster"][k] for k in ("n_unique_heldout_names_reporting_2021", "subset_of_frozen_1137", "context_subset_of_frozen_4748", "gid_minus1_names")}, "seconds": s4["seconds"]}
     out["parts"]["replay"]["ok"] = bool(s4["bitwise_pinned_vs_fixed"]["forward"] and s4["bitwise_pinned_vs_fixed"]["h_norm_features"] and s4["bitwise_pinned_vs_fixed"]["grads"] and s4["bitwise_pinned_vs_fixed"]["optimizer_trajectory_3_steps"]
                                         and out["parts"]["replay"]["per_cycle_sse_bitwise_vs_old"] and s5["cycles"] == 3 and not s5["time_mismatches"] and not s5["context_heldout_name_overlaps"] and not s5["heldout_roles_not_in_frozen_list"] and not s5["context_roles_not_in_frozen_list"] and not s5["alias_excluded_names_observed"])
-    f3 = SC.final(workers, limit=3, out_dir=smoke_dir() / "f3", real_dir=OLD / "b3/REAL_s42", device=ctx.device, base=None, static=None, stand_in=True)
+    f3 = SC.final(workers, limit=3, out_dir=smoke_dir() / "f3", real_dir=OLD / "b3/REAL_s42", device=ctx.device, stand_in=True)
     out["parts"]["f3_final"] = {"ok": f3["smoke_ok"], "cycles": f3["cycles"], "seconds_per_cycle": f3["seconds_per_cycle"], "seconds": f3["seconds"], "note": "stand-in REAL weights = old buggy REAL s42 (diagnostic only; smoke of the code path, results discarded)"}
     if ctx.device.type == "cuda":
         bn = bench(ctx, steps=8, smoke=True, replay_doc=s4, f3_per_cycle=f3["seconds_per_cycle"]); out["parts"]["bench"] = {k: bn[k] for k in ("ok", "steps", "step_s_median", "data_wait_s_mean", "resume_roundtrip_ok", "init_restored_after_bench", "seconds", "step_s_p90")}
@@ -738,9 +742,10 @@ def main() -> int:
         raise SystemExit(f"BLOCKED: {X.blocked()}")
     st = X.read_state(); outcome = {"ok": False, "error": None}; gpu = a.phase in GPU_PHASES and not pre; smoke_outputs = bool(a.limit) or pre
     stage = f"F1-{a.phase}" + (f"-limit{a.limit}" if a.limit else "") + ("-smoke" if a.phase == "smoke" else "") + ("-cpu" if pre else "")
+    global OUT_TAG
     try:
         if pre:
-            dev, device = setup(False)                                                                                  # preflight: no authorization needed (nothing real is written)
+            OUT_TAG = "preflight_cpu"; dev, device = setup(False)                                                       # preflight: no authorization needed (nothing real is written)
         else:
             auth = X.resume_authorization()                                                                             # fail-closed: run id / plans / code / history / ledger prefix / archived block
             if st.get("state") == "F1_RESUMED":
@@ -761,6 +766,7 @@ def main() -> int:
         def guard():
             X.resume_guard("F1", running_unledgered=time.time() - T_IMPORT0)
         if a.phase == "smoke":
+            shutil.rmtree(smoke_dir(), ignore_errors=True); smoke_dir()                                                 # every smoke starts from a clean smoke dir (never resumes stale partials)
             s = smoke(ctx, a.workers); print("SMOKE", json.dumps({"ok": s["ok"], "parts": {k: (v.get("ok") if isinstance(v, dict) else v) for k, v in s["parts"].items()}, "seconds": s["seconds"]}), flush=True); outcome["ok"] = s["ok"]; return 0 if s["ok"] else 1
         if a.phase == "xc-dump":
             s = xc_dump(ctx, a.workers, limit=a.limit); print("XC_DUMP", json.dumps({k: s[k] for k in ("ok", "n", "lossless_float32", "file_sha256", "seconds")}), flush=True); outcome["ok"] = s["ok"]; return 0 if s["ok"] else 1
