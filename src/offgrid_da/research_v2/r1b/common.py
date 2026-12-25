@@ -292,9 +292,12 @@ def resume_plan_checks() -> dict:
 
 
 def research_code_dirty() -> bool:
-    """True when any research-code file (r1b package + r1b scripts) has uncommitted changes — a resumed run only executes a committed, authorized tree."""
+    """True when any file the resumed run EXECUTES (the r1b package + the r1b scripts = exactly ``research_code_sha256``'s file set) has
+    uncommitted or untracked changes — a resumed run only executes a committed, authorized tree.  Unrelated in-progress edits elsewhere in the
+    shared clone (other scripts, the consistency tooling) are not part of the executed tree and are bound by their own records."""
+    files = sorted(str(p.relative_to(R.ROOT)) for p in R1B_CODE_FILES)
     try:
-        out = subprocess.check_output(["git", "status", "--porcelain", "--", "src/offgrid_da/research_v2/r1b", "scripts"], cwd=R.ROOT, text=True)
+        out = subprocess.check_output(["git", "status", "--porcelain", "--", *files], cwd=R.ROOT, text=True)
     except Exception:  # noqa: BLE001
         return True
     return bool(out.strip())
