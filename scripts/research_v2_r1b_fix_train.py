@@ -61,13 +61,16 @@ def precheck(require_ready_state: bool = True) -> dict:
         raise SystemExit("F1 ready.json is missing, not ok, or not bound to the current authorization / evidence — REAL retraining is not authorised")
     if ready["checks"]["meta_verdict"] != "META_REUSE_VERIFIED":
         raise SystemExit("F1 did not verify the META reuse — REAL retraining is not authorised")
+    if not require_ready_state or True:                                                                                    # formal run: the v3 consistency record bound to the authorisation must be valid for THIS tree
+        from offgrid_da.consistency.guard import enforce_formal_launch
+        enforce_formal_launch(auth.get("consistency", {}).get("record"), repo_root=R.ROOT, what="F2 REAL s42 retraining")
     return {"auth": auth, "state": st, "ready": ready}
 
 
 def budget_projection(ready: dict, out: Path | None = None, step: int | None = None) -> dict:
     """Exact seconds: F2 remaining allowance vs the bench estimate (whole run) or the remaining steps of an interrupted run; cumulative 6 h with
     F3's allowance reserved; the safe-exit reserve kept free."""
-    proj = ready["summary"]["resource"]; b = X.resume_budget(); reserve = RS["reserve_seconds"]["F2_safe_exit"]; caps = RS["budget_gpu_seconds"]
+    proj = ready["summary"]["resource"]; b = X.resume_budget(); reserve = RS["reserve_seconds"]["F2_safe_exit"]; caps = b["caps"]
     if step is None:
         est = float(proj["F2_real_s42_estimate_s"]); per_step = None
     else:
@@ -116,7 +119,7 @@ def cmd_run(a) -> int:
     pre = precheck(); out = out_dir(); res_p = out / "result.json"
     if res_p.exists() and not a.final_only:
         print("already finished:", res_p); return 0
-    proj = pre["ready"]["summary"]["resource"]; caps = RS["budget_gpu_seconds"]
+    proj = pre["ready"]["summary"]["resource"]; caps = X.resume_budget()["caps"]
     # ---- the planned occupancy must fit BEFORE the GPU is reserved (whole run for a fresh start; remaining steps for a resume)
     if a.resume:
         if pre["state"].get("state") != "F2_REAL_S42_FIX_RUNNING" or not (out / "last.pt").exists():

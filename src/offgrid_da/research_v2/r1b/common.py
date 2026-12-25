@@ -272,6 +272,19 @@ RESUME = {
 }
 
 
+# ---------------------------------------------------------------------------------------------- final resume (docs/RESEARCH_V2_R1BFix_FINAL_RESUME_PLAN.md — resume_02)
+# The LAST authorised continuation: finishes the remaining F1 acceptance, then REAL s42 + F3.  Only the resource allocation, the recovery
+# authorisation and the minimal CUDA-hang fix change; every scientific / data / reuse / scoring / stopping condition is inherited.
+RESUME2 = {
+    "resume_id": "resume_02", "plan_path": "docs/RESEARCH_V2_R1BFix_FINAL_RESUME_PLAN.md", "plan_commit": "d84f505a4b3ffa1a011c3584fe788d48e2befabf",
+    "plan_content_sha256": "f3cc4eac93cc67e81f15ac75122cefcd63f130e50ce8d77a7de91bd0ae8e1cad", "baseline": "d4e40924816e5a9e41e7543186565e39431c849a", "user_approval_at": "2026-12-25 22:57 HKT",
+    "f1_remaining_from_authorization": 900.0, "f2_cap": 16200.0, "f3_cap": 1800.0, "total_cap": 21600.0,       # F1: cumulative resumed cap = resume_01 exact used + 900 (never reset); F2 ≤ 4.5 h; F3 ≤ 0.5 h
+    "dir": "resume_02", "allowed_from_state": "F1_BLOCKED", "allowed_block": "BLOCKED_RESOURCE", "block_text_marker": "resumed F1 stopped",
+    "engineering_fixes_authorised": 1, "engineering_fix_record": "engineering_fix_3.json",                                      # the third fix: the CUDA hang only
+    "not_authorised": ["a fourth engineering fix", "another continuation", "A0 retraining", "model / loss / data / KNN change", "seed 43", "R2", "sealed-year numerics", "2024+", "relaxing any gate"],
+}
+
+
 def gpu_seconds_used(stage: str | None = None, since: str | None = None) -> float:
     """Exact sum of the ledgered GPU seconds (never rounded).  ``stage``: stage prefix; ``since``: only events stamped after this ISO time (= the resumed run)."""
     ev = ledger_events()
@@ -301,6 +314,15 @@ def research_code_dirty() -> bool:
     except Exception:  # noqa: BLE001
         return True
     return bool(out.strip())
+
+
+def resume2_plan_checks() -> dict:
+    """The final-resume plan file is the one at ``RESUME2.plan_commit`` (content sha) and that commit and the baseline are ancestors of HEAD."""
+    p = R.ROOT / RESUME2["plan_path"]; sha = R.sha256_file(p) if p.exists() else None
+    anc = lambda c: subprocess.run(["git", "merge-base", "--is-ancestor", c, "HEAD"], cwd=R.ROOT).returncode == 0  # noqa: E731
+    return {"path": RESUME2["plan_path"], "content_sha256": sha, "content_sha256_ok": sha == RESUME2["plan_content_sha256"], "plan_commit": RESUME2["plan_commit"],
+            "plan_commit_is_ancestor": anc(RESUME2["plan_commit"]), "baseline": RESUME2["baseline"], "baseline_is_ancestor": anc(RESUME2["baseline"]),
+            "ok": bool(sha == RESUME2["plan_content_sha256"] and anc(RESUME2["plan_commit"]) and anc(RESUME2["baseline"]))}
 
 
 def resume_authorization_path() -> Path:
@@ -339,6 +361,18 @@ def resume_authorization(require: bool = True) -> dict | None:
     chk["state_after_resume"] = read_state().get("state") not in STATES_BEFORE_RESUME
     cons = a.get("consistency") or {}; rp = R.ROOT / cons.get("record", "__none__") if cons.get("record") else None
     chk["accounting_boundary_at_first_authorization"] = bool(isinstance(a.get("accounting_since"), str)) and (int(a.get("revision", 1)) == 1 or a.get("accounting_since") == a.get("authorized_at") or a.get("accounting_since") < a.get("authorized_at"))
+    if a.get("resume_id") == RESUME2["resume_id"]:
+        # resume_02 (FINAL_RESUME_PLAN §1): the F1 counter is NEVER reset — the cap is resume_01's exact used + 900 s counted from the FIRST
+        # authorization's boundary; the resume_01 authorisations / block / evidence are archived, not rewritten; the v3 record is bound.
+        r2 = a.get("resume_02", {}); caps = a.get("caps", {})
+        used_f1_since_r1 = gpu_seconds_used("F1", since=a.get("accounting_since"))
+        chk["resume2_plan"] = resume2_plan_checks()["ok"]
+        chk["resume2_f1_counter_continuity"] = bool(r2.get("resume_01_used_seconds_at_stop") is not None and used_f1_since_r1 >= float(r2["resume_01_used_seconds_at_stop"]) - 1e-6
+                                                    and abs(float(caps.get("F1", 0)) - float(r2["resume_01_used_seconds_at_stop"]) - RESUME2["f1_remaining_from_authorization"]) <= 1e-6)
+        chk["resume2_caps"] = bool(abs(float(caps.get("F2", 0)) - RESUME2["f2_cap"]) <= 1e-6 and abs(float(caps.get("F3", 0)) - RESUME2["f3_cap"]) <= 1e-6 and abs(float(caps.get("total", 0)) - RESUME2["total_cap"]) <= 1e-6)
+        chk["resume2_resume_01_archived"] = (RUN_DIR / RESUME2["dir"] / "BLOCKED_RESOURCE.archived").exists() and (RUN_DIR / RESUME2["dir"] / "resume_01_evidence.json").exists()
+        chk["resume2_engineering_fix_3_record_bound"] = bool(r2.get("engineering_fix_3_sha256")) and (RUN_DIR / RESUME2["dir"] / RESUME2["engineering_fix_record"]).exists() \
+            and R.sha256_file(RUN_DIR / RESUME2["dir"] / RESUME2["engineering_fix_record"]) == r2.get("engineering_fix_3_sha256")
     chk["consistency_record_pass"] = bool(cons.get("status") == "PASS" and rp is not None and rp.exists() and R.sha256_file(rp) == cons.get("sha256")
                                           and json.loads(rp.read_text()).get("status") == "PASS"
                                           and subprocess.run(["git", "merge-base", "--is-ancestor", cons.get("git_head", "__none__"), "HEAD"], cwd=R.ROOT).returncode == 0)
@@ -366,7 +400,7 @@ def resume_budget(running: dict | None = None) -> dict:
     """Exact seconds: used since the authorization per stage, used in total (historical + new), the per-stage caps and the remaining allowance
     min(cap − used, 6 h − used − reserved later stages) — the F3 allowance can never be borrowed by F1 / F2.  ``running`` adds not-yet-ledgered
     seconds of live processes (e.g. the current training segment) so the check includes the actual occupancy."""
-    a = resume_authorization(); since = a.get("accounting_since") or a["authorized_at"]; caps = RESUME["budget_gpu_seconds"]; running = running or {}   # the boundary never moves across re-bindings
+    a = resume_authorization(); since = a.get("accounting_since") or a["authorized_at"]; caps = a.get("caps") or RESUME["budget_gpu_seconds"]; running = running or {}   # caps come from the authorization (resume_02: F1 = resume_01 used + 900 s), the boundary never moves
     used = {s: gpu_seconds_used(s, since) + float(running.get(s, 0.0)) for s in ("F1", "F2", "F3")}
     used_all = gpu_seconds_used() + sum(float(v) for v in running.values())
     later = {"F1": caps["F2"] + caps["F3"], "F2": caps["F3"], "F3": 0.0}

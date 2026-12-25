@@ -322,6 +322,61 @@ def _pre_authorize(d):
     e = _env(d.parent, X.RUN_ID); subprocess.run([sys.executable, "scripts/research_v2_r1b_fix_resume.py", "authorize", "1", "pre", "--consistency", str(cons)], cwd=ROOT, env=e, capture_output=True, text=True, timeout=300)
 
 
+# ---------------------------------------------------------------------------------------------- I. resume_02 authorisation (FINAL_RESUME_PLAN) on an INDEPENDENT TEMPORARY ROOT
+def i_resume_02():
+    out = {"cases": {}}; script = "scripts/research_v2_r1b_fix_resume.py"; head = R.git_head(); origin = subprocess.check_output(["git", "rev-parse", "origin/main"], cwd=ROOT, text=True).strip()
+    cons = sorted((R.ROOT / "outputs/consistency").glob("*.json"), key=lambda q: q.stat().st_mtime, reverse=True); cons = next((q for q in cons if json.loads(q.read_text()).get("status") == "PASS"), None)
+    if X.research_code_dirty() or head != origin or cons is None:
+        return {"ok": False, "skipped": "the real tree must be committed + pushed and a PASS consistency record must exist", "head": head[:12], "origin": origin[:12], "record": str(cons)}
+    if X.read_state().get("state") != "F1_BLOCKED" or not (X.RUN_DIR / "BLOCKED_RESOURCE").exists() or not (X.RUN_DIR / "resume_authorization.json").exists():
+        return {"ok": False, "skipped": "resume_02 cases need the real root in its resume_01 stop state (F1_BLOCKED / BLOCKED_RESOURCE with a resume_01 authorisation)", "state": X.read_state().get("state")}
+    def fresh(tag, mutate=None):
+        root, run_id = _fresh_root(tag); dst = root / run_id
+        for rel in ("resume_authorization.json", "resume_01", "resume_02"):
+            src = X.RUN_DIR / rel
+            if src.is_dir():
+                shutil.copytree(src, dst / rel)
+            elif src.exists():
+                shutil.copy2(src, dst / rel)
+        (dst / "resume_02").mkdir(exist_ok=True); (dst / "resume_02/engineering_fix_3.json").write_text(json.dumps({"engineering_fix": 3, "stub": "preflight temporary root"}))
+        if mutate:
+            mutate(dst)
+        return dst
+    def case(name, tag, args, expect_ok, mutate=None, check=None):
+        dst = fresh(tag, mutate); rc, txt = _run([script, *args, "--consistency", str(cons)], dst.parent, X.RUN_ID); ok = (rc == 0) if expect_ok else (rc != 0)
+        if check:
+            ok = ok and check(dst, txt)
+        out["cases"][name] = {"ok": bool(ok), "rc": rc, "expected_ok": expect_ok, "tail": txt[-240:]}
+        return dst
+    auth = ["authorize", "--resume-02", "preflight temp root"]
+    def budget_check(dst, txt):
+        try:
+            a = json.loads((dst / "resume_authorization.json").read_text()); r = json.loads(txt[txt.index("{"):])
+        except Exception:  # noqa: BLE001
+            return False
+        r1 = a["resume_02"]["resume_01_used_seconds_at_stop"]; caps = a["caps"]
+        return bool(a.get("resume_id") == "resume_02" and abs(caps["F1"] - (r1 + 900.0)) < 1e-6 and caps["F2"] == 16200.0 and caps["F3"] == 1800.0 and caps["total"] == 21600.0
+                    and abs(r["remaining"]["F1"] - 900.0) < 1e-6 and a["accounting_since"] == json.loads((X.RUN_DIR / "resume_authorization.json").read_text())["accounting_since"]
+                    and (dst / "resume_02/BLOCKED_RESOURCE.archived").exists() and not (dst / "BLOCKED_RESOURCE").exists() and (dst / "resume_02/resume_01_evidence.json").exists()
+                    and r["state"] == "F1_RESUMED" and all(r["checks"].values()))
+    dst = case("resume_02_authorize_positive_caps_and_continuity", "r2pos", auth, True, check=budget_check)
+    rc, txt = _run([script, "status"], dst.parent, X.RUN_ID); sa = json.loads(txt[txt.index("{"):]) if "{" in txt else {}
+    out["cases"]["resume_02_status_counter_not_reset"] = {"ok": bool(rc == 0 and sa.get("authorization", {}).get("ok") is True and abs(sa["budget"]["remaining"]["F1"] - 900.0) < 1e-6 and abs(sa["budget"]["used_seconds"]["F1"] - sa["authorization"].get("resume_01_used_s", sa["budget"]["used_seconds"]["F1"])) < 0.2)}
+    case("resume_02_double_refused", "r2dbl", auth, False, mutate=lambda d: _pre_resume_02(d, cons))
+    case("resume_02_wrong_state_refused", "r2st", auth, False, mutate=lambda d: _set_state(d, "F1_RESUMED"))
+    case("resume_02_other_block_refused", "r2blk", auth, False, mutate=lambda d: (d / "BLOCKED_F1").write_text("x"))
+    case("resume_02_f2_started_refused", "r2f2", auth, False, mutate=lambda d: (d / "f2/REAL_s42_fix").mkdir(parents=True))
+    case("resume_02_without_fix3_record_refused", "r2fix", auth, False, mutate=lambda d: (d / "resume_02/engineering_fix_3.json").unlink())
+    p_ = dst / "resume_authorization.json"; a_ = json.loads(p_.read_text()); a_["caps"]["F1"] = 900.0; p_.write_text(json.dumps(a_)); rc, txt = _run([script, "status"], dst.parent, X.RUN_ID)
+    out["cases"]["resume_02_reset_cap_detected"] = {"ok": bool(rc == 0 and '"resume2_f1_counter_continuity": false' in txt)}        # a re-issue that resets the F1 cap must never verify
+    a_ = json.loads((dst / "resume_authorization.json").read_text()); a_["resume_02"]["resume_01_used_seconds_at_stop"] = 1.0; a_["caps"]["F1"] = 901.0; p_.write_text(json.dumps(a_)); rc, txt = _run([script, "status"], dst.parent, X.RUN_ID)
+    out["cases"]["resume_02_understated_resume_01_usage_detected"] = {"ok": bool(rc == 0 and '"resume2_f1_counter_continuity": false' in txt)}
+    out["ok"] = all(c["ok"] for c in out["cases"].values()); return out
+
+
+def _pre_resume_02(d, cons):
+    e = _env(d.parent, X.RUN_ID); subprocess.run([sys.executable, "scripts/research_v2_r1b_fix_resume.py", "authorize", "--resume-02", "pre", "--consistency", str(cons)], cwd=ROOT, env=e, capture_output=True, text=True, timeout=300)
+
 # ---------------------------------------------------------------------------------------------- G. the F2 watchdog (fake trainer, temp root)
 def g_watchdog():
     import research_v2_r1b_fix_train as FT
@@ -364,12 +419,12 @@ def main() -> int:
     X.require_run_id(); out_dir = X.RUN_DIR / X.RESUME["dir"]; out_dir.mkdir(exist_ok=True)
     assert os.environ.get("CUDA_VISIBLE_DEVICES") == "", "run the preflight with CUDA_VISIBLE_DEVICES='' (CPU only)"
     for name, fn in (("syntax_import", a_syntax_import), ("loaders", b_loaders), ("identity_accumulators", c_identity), ("stats_cpu_paths", d_stats_cpu), ("meta_bitwise_cpu", e_meta_bitwise),
-                     ("authorization", f_authorization), ("watchdog", g_watchdog)):
+                     ("authorization", f_authorization), ("watchdog", g_watchdog), ("resume_02_authorization", i_resume_02)):
         check(name, fn)
     check("cleanup", cleanup)
-    ok = all(v["ok"] for v in RES.values()); doc = {"at": R.timestamp(), "git_head": R.git_head(), "run_id": X.RUN_ID, "cuda_hidden": True, "gpu_seconds": 0.0, "wall_seconds": round(time.time() - T0, 1), "ok": ok, "checks": RES,
+    ok = all(v["ok"] for v in RES.values()); doc = {"at": R.timestamp(), "git_head": R.git_head(), "run_id": X.RUN_ID, "cuda_hidden": True, "gpu_seconds": 0.0, "wall_seconds": round(time.time() - T0, 1), "ok": ok, "checks": RES, "reuse_proof": {"ok": RES.get("syntax_import", {}).get("ok") and RES.get("meta_bitwise_cpu", {}).get("ok"), "note": "code-identity proof (byte-identical numeric paths since 6b5f774) in resume_01/m0_verification.json, re-verified at this HEAD by resume.py verify"},
                                                       "reuse_proof": {"ok": RES.get("syntax_import", {}).get("ok") and RES.get("meta_bitwise_cpu", {}).get("ok"), "note": "the code-identity proof (byte-identical numeric paths since 6b5f774) is recorded in resume_01/m0_verification.json; the empirical bitwise row reproduction runs in the GPU smoke"}}
-    R.atomic_json(out_dir / "preflight.json", doc)
+    R.atomic_json(out_dir / "preflight.json", doc); (X.RUN_DIR / X.RESUME2["dir"]).mkdir(exist_ok=True); R.atomic_json(X.RUN_DIR / X.RESUME2["dir"] / "preflight.json", doc)
     print("PREFLIGHT", json.dumps({"ok": ok, "failed": [k for k, v in RES.items() if not v["ok"]], "wall_s": doc["wall_seconds"]}), flush=True)
     X.ledger_add("note", stage="resume-preflight-cpu", ok=ok, gpu_seconds=0.0, wall_seconds=doc["wall_seconds"], git_head=R.git_head())
     return 0 if ok else 1

@@ -43,6 +43,7 @@ import math
 import os
 import shutil
 import sys
+import threading
 import time
 from collections import defaultdict
 from pathlib import Path
@@ -70,11 +71,12 @@ from research_v2_r1b_audit import TRAIN_SMOKE, EVAL_SMOKE  # noqa: E402
 from research_v2_r1b_prereg import stats_cycle_ids  # noqa: E402
 import torch  # noqa: E402
 
-F = X.R1BFIX; OLD = X.OLD_R1B_RUN_DIR; SEED = 42; RS = X.RESUME
+F = X.R1BFIX; OLD = X.OLD_R1B_RUN_DIR; SEED = 42; RS = X.RESUME; RS2 = X.RESUME2
 HELDOUT = {0: ("T2M", 2), 1: ("U10", 0), 2: ("V10", 1), 4: ("MSLP", 3)}                                      # METAR variable id → (name, surface channel); Td (3) unscored
 ARMS_H = ("bg", "nc", "META_ema"); HVARS = ("T2M", "U10", "V10", "MSLP")
 GPU_PHASES = ("smoke", "xc-dump", "replay", "bench", "equiv", "sens"); CPU_PHASES = ("stats-cpu", "close")
 PLAN_EST = {"smoke": 200.0, "xc-dump": 150.0, "replay": 480.0, "bench": 180.0, "equiv": 60.0, "sens": 60.0}   # conservative GPU-seconds for the pre-reservation check
+PHASE_DEADLINE = {"smoke": 300.0, "xc-dump": 420.0, "replay": 1500.0, "bench": 720.0, "equiv": 300.0, "sens": 300.0}   # whole-process wall-clock deadlines (HangGuard never heartbeated; an outer `timeout` backs them up)
 
 
 def f1_dir() -> Path:
@@ -106,6 +108,54 @@ def _loader(ds, workers: int, ctx_mode: str | None):
     return torch.utils.data.DataLoader(ds, batch_size=1, shuffle=False, num_workers=workers, collate_fn=_first, **kw)
 
 
+# ---------------------------------------------------------------------------------------------- hang guard (engineering fix 3 diagnostics)
+class HangGuard:
+    """Arms ``faulthandler.dump_traceback_later`` + a daemon timer around a span that MUST make progress (first batch of a loader, a
+    phase deadline).  If no ``heartbeat()`` arrives within ``seconds``, every thread's stack is dumped to the trace file, the GPU seconds
+    spent so far (whole process wall) are ledgered as a HANG event, and the process group is killed — a hang never occupies the card
+    silently and never costs more than the registered window (FINAL_RESUME_PLAN §2.2: ≤ 90 GPU·s short checks, 30–60 s first-batch
+    window).  A timeout is a DIAGNOSTIC outcome, never a scientific failure."""
+
+    def __init__(self, seconds: float, label: str, phase: str, trace_path: Path):
+        self.seconds = float(seconds); self.label = label; self.phase = phase; self.trace_path = Path(trace_path); self.timer = None; self.fired = False
+
+    def _fire(self):
+        if self.fired:
+            return
+        self.fired = True
+        try:
+            import faulthandler
+            with self.trace_path.open("a") as f:
+                f.write(f"\n===== HANG {self.label}: no progress for {self.seconds:.0f} s at {R.timestamp()} =====\n"); f.flush()
+                faulthandler.dump_traceback(file=f, all_threads=True)
+        except Exception:  # noqa: BLE001
+            pass
+        try:
+            X.ledger_add("inference", phase="F1", stage=f"F1-{self.phase}-HANG", gpu_seconds=round(time.time() - T_IMPORT0, 1), ok=False, error=f"HANG: no progress in {self.label} for {self.seconds:.0f} s (faulthandler stacks in {self.trace_path.name})",
+                         note="diagnostic outcome (FINAL_RESUME_PLAN §2.2): the process group is killed; not a scientific failure", git_head=R.git_head(), device=os.environ.get("CUDA_VISIBLE_DEVICES"))
+        except Exception:  # noqa: BLE001
+            pass
+        print(f"HANGGUARD FIRED: {self.label} no progress for {self.seconds:.0f} s — exiting", flush=True)
+        os.killpg(os.getpgrp(), 9)
+
+    def _arm(self):
+        if self.timer is not None:
+            self.timer.cancel()
+        self.timer = threading.Timer(self.seconds, self._fire); self.timer.daemon = True; self.timer.start()
+
+    def __enter__(self):
+        self.trace_path.parent.mkdir(parents=True, exist_ok=True); self._arm(); print(f"HANGGUARD armed: {self.label} window {self.seconds:.0f} s", flush=True); return self
+
+    def heartbeat(self):
+        if not self.fired:
+            self._arm()
+
+    def __exit__(self, *exc):
+        if self.timer is not None:
+            self.timer.cancel()
+        return False
+
+
 # ---------------------------------------------------------------------------------------------- shared system
 class Ctx:
     def __init__(self, device):
@@ -120,7 +170,7 @@ def a0(ctx, x):
 
 
 # ---------------------------------------------------------------------------------------------- 1a. xc dump (GPU): the exact B1 construction
-def xc_dump(ctx, workers, limit: int | None = None, smoke: bool = False) -> dict:
+def xc_dump(ctx, workers, limit: int | None = None, smoke: bool = False, hang=None) -> dict:
     ids = stats_cycle_ids(); ids = ids[:limit] if limit else ids; t0 = time.time()
     ds = D.StatsPairs(XB.R1bBinding("r1b_fit"), ids=ids); loader = _loader(ds, workers, "spawn")
     mean_t = torch.as_tensor(ctx.stats["mean"], dtype=torch.float32, device=ctx.device)[None, :, None, None]; std_t = torch.as_tensor(ctx.stats["std"], dtype=torch.float32, device=ctx.device)[None, :, None, None]
@@ -133,6 +183,8 @@ def xc_dump(ctx, workers, limit: int | None = None, smoke: bool = False) -> dict
         xc64 = (xc_n[0] * std_t[0] + mean_t[0]).cpu().numpy().astype(np.float64)                                   # exactly fit_obs_stats' construction (float32 state → float64)
         x32 = xc64.astype(np.float32); lossless &= bool(np.array_equal(x32.astype(np.float64), xc64))             # float32 values are exactly representable
         arr[i] = x32; per.append({"sample_id": it["sample_id"], "sha256_float32": R.sha256_array(x32)})
+        if hang:
+            hang.heartbeat()
     arr.flush(); del arr
     assert len(per) == len(ids)
     doc = {"ids": ids, "ids_sha256": X.ids_sha(ids), "n": len(ids), "path": str(out), "file_sha256": R.sha256_file(out), "lossless_float32": lossless, "per_cycle": per,
@@ -169,7 +221,7 @@ def stats_cpu(workers, smoke: bool = False) -> dict:
     ids = stats_cycle_ids(); ids = ids[:xc_doc["n"]] if smoke else ids
     if ids != xc_doc["ids"]:
         raise PermissionError("xc dump ids differ from the 288 statistics ids")
-    arr = np.load(xc_doc["path"], mmap_mode="r"); ds = D.StatsPairs(XB.R1bBinding("r1b_fit"), ids=ids); loader = _loader(ds, workers, "fork"); t0 = time.time()
+    arr = np.load(xc_doc["path"], mmap_mode="r"); ds = D.StatsPairs(XB.R1bBinding("r1b_fit"), ids=ids); loader = _loader(ds, workers, "spawn"); t0 = time.time()     # spawn (never fork): safe with or without a CUDA context
     obs = D.load_obs_stats(OLD / "b1/obs_stats_s42.json", SEED); static = ST.StaticFields(); stats = ST.decade_stats()
     u = M.ObsIncrement(static.raw, obs, SEED, stats["mean"], stats["std"])                                        # CPU only — never moved to a device
     acc_np: dict = {}; acc_t64: dict = {k: D._Acc() for k in obs["keys"]}; acc_t32: dict = {k: D._Acc() for k in obs["keys"]}; acc_y_t: dict = {k: D._Acc() for k in obs["keys"]}; n = 0; n_tok = 0; t_ind = 0.0; h32_max = 0.0
@@ -432,7 +484,7 @@ def heldout_summaries(acc: dict, tbl: dict) -> dict:
 
 
 # ---------------------------------------------------------------------------------------------- 4+5. META reuse (full 2021 replay) + held-out identity audit
-def meta_replay(ctx, workers, limit: int | None = None, smoke: bool = False, guard=None) -> tuple[dict, dict]:
+def meta_replay(ctx, workers, limit: int | None = None, smoke: bool = False, guard=None, hang=None) -> tuple[dict, dict]:
     t0 = time.time(); sysm = ctx.sys_meta; dev = ctx.device; u = sysm.u; outd = smoke_dir() if smoke else f1_dir(); tag = "_smoke" if smoke else ""
     best_p = OLD / "b3/META_s42/best.pt"; sha = R.sha256_file(best_p); ok_sha = sha == F["old_meta_s42_best_sha256"]; last_p = OLD / "b3/META_s42/last.pt"; sha_last = R.sha256_file(last_p)
     ck = torch.load(best_p, map_location="cpu", weights_only=False); shadow = ck["ema"]["shadow"]
@@ -471,11 +523,14 @@ def meta_replay(ctx, workers, limit: int | None = None, smoke: bool = False, gua
             o_.zero_grad(); TR.balanced_loss(uu(a["features"], xc, xc_phys, prep, "META")["analysis"], y, ctx.w).backward(); o_.step()
     bitwise["optimizer_trajectory_3_steps"] = bool(TR.param_sha(u_fix_i) == TR.param_sha(u_pin_i))
     del u_pin, u_fix, u_pin_i, u_fix_i, of, oo
+    if hang:
+        hang.heartbeat(); print(f"REPLAY bitwise part done ({bitwise['n_samples']} ids) t={time.time() - T_IMPORT0:.0f}s", flush=True)
     # (c) full 1,460-cycle replay through the FIXED code with the OLD META EMA best + (d) held-out identity audit in the same pass
     val = D.EvalPairs(); TR.set_eval_binding(val.binding); held = D.HeldoutMetar(XB.R1bBinding("r1b_eval_heldout"))
-    # the workers of this loader only decode numpy / xarray and never touch CUDA → fork is safe here and starts instantly (spawn was also
-    # shown to read correctly on 2026-12-25 16:05; its "terminate" messages were the forced shutdown after the main-process crash)
-    kw = {"multiprocessing_context": "fork", "prefetch_factor": 4, "worker_init_fn": D.worker_init_fn} if workers else {}
+    # engineering fix 3 (FINAL_RESUME_PLAN §2.2): the replay loader uses SPAWN like every other loader of this project — the fork context
+    # after the parent had built its CUDA context / opened HDF5 handles is the prime suspect of the 2026-12-25 22:05 hang (314 GPU·s, no cycle).
+    # Workers only decode numpy / xarray and never touch CUDA; collate_r1b / _first are module-level (picklable).
+    kw = {"multiprocessing_context": "spawn", "prefetch_factor": 4, "worker_init_fn": D.worker_init_fn} if workers else {}
     loader = torch.utils.data.DataLoader(val, batch_size=1, shuffle=False, num_workers=workers, collate_fn=D.collate_r1b, pin_memory=(dev.type == "cuda"), **kw)
     strata = ctx.static.strata(); latw = MT.lat_weights(dev); strat_t = {k: torch.as_tensor(v, device=dev) for k, v in strata.items()}
     mean = torch.as_tensor(ctx.stats["mean"], dtype=torch.float32, device=dev)[:, None, None]; std = torch.as_tensor(ctx.stats["std"], dtype=torch.float32, device=dev)[:, None, None]
@@ -562,6 +617,10 @@ def meta_replay(ctx, workers, limit: int | None = None, smoke: bool = False, gua
             with pc_path.open("a") as f:
                 f.write(json.dumps(rec) + "\n")
             done[sid] = rec; rebuild(rec)
+            if hang:
+                hang.heartbeat()
+            if n_gpu_cycles % 100 == 0:
+                print(f"REPLAY progress {n_gpu_cycles} cycles (resumed {n_resumed}) t={time.time() - T_IMPORT0:.0f}s", flush=True)
             if guard and n_gpu_cycles % 200 == 0:
                 guard()
     n_total_expected = limit or X.R1B["val_cycles"]
@@ -642,11 +701,11 @@ def bench(ctx, steps: int = 128, smoke: bool = False, replay_doc: dict | None = 
             "val_seconds_per_cycle_replay": vpc, "f3_seconds_per_cycle_smoke": f3_vpc, "margin": margin, "peak_MiB": seg["peak_MiB"], "init_restored_after_bench": init_restored, "init_sha256": init_sha,
             "F2_real_s42_estimate_s": round(f2_train, 1), "F2_real_s42_estimate_h": round(f2_train / 3600, 3), "F3_estimate_s": round(f3_est, 1), "F3_estimate_h": round(f3_est / 3600, 3),
             "remaining_seconds_at_bench": {k: round(v, 1) for k, v in b["remaining"].items()}, "remaining_total_seconds_at_bench": round(b["remaining_total"] - (time.time() - T_IMPORT0), 1), "gpu_seconds_used_total_incl_this_process": round(used_total, 1),
-            "caps_s": RS["budget_gpu_seconds"], "reserve_s": RS["reserve_seconds"], "old_s42_arm_anchor_h": f2_anchor,
+            "caps_s": b["caps"], "reserve_s": RS["reserve_seconds"], "old_s42_arm_anchor_h": f2_anchor,
             "note": "conservative: p90 step time + p90 data wait (or the whole-segment cold-cache wait if larger) × 43,840 + 60 s start-up + 11 full 2021 validations × 1.15 + 120 s saves; F3 = 1,460 × measured multi-arm smoke per-cycle × 1.15 + 180 s; the old 3.29 h per arm is an anchor only"}
     proj["F2_fits"] = bool(f2_train + RS["reserve_seconds"]["F2_safe_exit"] <= b["remaining"]["F2"] - (time.time() - T_IMPORT0))
     proj["F3_fits"] = bool(f3_est + RS["reserve_seconds"]["F3_safe_exit"] <= min(b["remaining"]["F3"], b["remaining_total"] - (time.time() - T_IMPORT0) - f2_train))
-    proj["total_fits"] = bool(used_total + f2_train + f3_est <= RS["budget_gpu_seconds"]["total"] - RS["reserve_seconds"]["F2_safe_exit"])
+    proj["total_fits"] = bool(used_total + f2_train + f3_est <= b["caps"]["total"] - RS["reserve_seconds"]["F2_safe_exit"])
     proj["ok"] = bool(((proj["F2_fits"] and proj["F3_fits"] and proj["total_fits"]) if not smoke else True) and resume_ok and init_restored and seg["step"] == steps)   # the smoke bench checks the mechanics (resume round trip, init restored); the projection is judged from the full replay + bench only
     proj["seconds"] = round(time.time() - t0, 1); proj["git_head"] = R.git_head()
     R.atomic_json((smoke_dir() if smoke else f1_dir()) / ("resource_bench_smoke.json" if smoke else "resource_bench.json"), proj); return proj
@@ -704,23 +763,51 @@ def close() -> dict:
         if not p.exists():
             raise SystemExit(f"F1 part missing: {p}")
         parts[name] = json.loads(p.read_text())
-    auth = X.resume_authorization(); b = X.resume_budget()
+    auth = X.resume_authorization(); b = X.resume_budget(); caps = b["caps"]
     f0 = json.loads((X.RUN_DIR / "f0/f0_close.json").read_text()) if (X.RUN_DIR / "f0/f0_close.json").exists() else {"n_passed": 0, "failed": 1}
     pre = json.loads((X.RUN_DIR / RS["dir"] / "preflight.json").read_text()) if (X.RUN_DIR / RS["dir"] / "preflight.json").exists() else {}
-    smk = json.loads((f1_dir() / "smoke/smoke.json").read_text()) if (f1_dir() / "smoke/smoke.json").exists() else {}
-    F1_cap = RS["budget_gpu_seconds"]["F1"]
-    checks = {"resume_authorization_valid": auth["ok"], "f0_regression_passed": bool(f0.get("n_passed", 0) > 0 and f0.get("failed", 1) == 0 and not f0.get("failed_names")),
+    pre2 = json.loads((X.RUN_DIR / RS2["dir"] / "preflight.json").read_text()) if (X.RUN_DIR / RS2["dir"] / "preflight.json").exists() else {}
+    # ---- resume_01 GPU evidence (smoke attempt 1 of 2026-12-25 21:46; dependencies unchanged — code-identity proof + SHAs bound in the authorization)
+    a1 = X.RUN_DIR / "f1/smoke_attempt1_bench_quantile_crash"
+    def _j(p):
+        return json.loads(p.read_text()) if p.exists() else {}
+    a1_rep = _j(a1 / "meta_reuse_smoke.json"); a1_aud = _j(a1 / "heldout_identity_audit_smoke.json"); a1_f3 = _j(a1 / "f3/final_s42.json"); a1_xc = _j(a1 / "xc_dump_smoke.json"); a1_st = _j(a1 / "obs_stats_replay_smoke.json")
+    bw = a1_rep.get("bitwise_pinned_vs_fixed", {}); fr = a1_rep.get("full_replay_2021", {}); ind1 = a1_st.get("independent_float64_operator_path", {}); b11 = a1_st.get("b1_path_keys", {})
+    def _b1_eq(k):
+        v = ind1[k]; q = b11[k]
+        return b11[k]["d"]["mean"] == v["mean_d"] and q["d"]["std"] == v["std_d"] and q["y"]["mean"] == v["mean_y"] and q["y"]["std"] == v["std_y"] and q["d"]["n"] == v["n_d"] and q["y"]["n"] == v["n_y"]
+    a1_ok = bool(bw and all(bw.get(k) is True for k in ("forward", "h_norm_features", "grads", "optimizer_trajectory_3_steps")) and fr.get("per_cycle_sse_max_rel_diff_vs_old_selected") == 0.0 and fr.get("per_cycle_nc_max_rel_diff") == 0.0
+                 and fr.get("strata_bitwise_vs_old_selected") is True and a1_f3.get("selected_records_reproduced_bitwise", {}).get("META_ema") is True and a1_xc.get("lossless_float32") is True and a1_xc.get("ok") is True
+                 and bool(ind1) and bool(b11) and all(_b1_eq(k) for k in ind1 if k in b11)
+                 and not (a1_aud.get("time_mismatches") or a1_aud.get("context_heldout_name_overlaps") or a1_aud.get("heldout_roles_not_in_frozen_list") or a1_aud.get("context_roles_not_in_frozen_list") or a1_aud.get("alias_excluded_names_observed"))
+                 and a1_aud.get("roster", {}).get("subset_of_frozen_1137") is True and a1_aud.get("roster", {}).get("context_subset_of_frozen_4748") is True)
+    a1_files = {rel: sha for rel, sha in auth.get("historical_evidence", {}).get("files", {}).items() if rel.startswith("f1/smoke_attempt1")}
+    a1_bound = bool(a1_files) and all(R.sha256_file(X.RUN_DIR / rel) == sha for rel, sha in a1_files.items())
+    # ---- resume_02 short GPU check after the process-type switch (spawn): the replay of the fixed smoke subset must again be bitwise
+    s2 = _j(f1_dir() / "smoke/meta_reuse_smoke.json"); fr2 = s2.get("full_replay_2021", {}); bw2 = s2.get("bitwise_pinned_vs_fixed", {})
+    s2_ok = bool(fr2.get("cycles", 0) >= 1 and fr2.get("per_cycle_sse_max_rel_diff_vs_old_selected") == 0.0 and fr2.get("per_cycle_nc_max_rel_diff") == 0.0 and all(bw2.get(k) is True for k in ("forward", "h_norm_features", "grads", "optimizer_trajectory_3_steps")))
+    try:
+        from offgrid_da.consistency.guard import require_pass_record
+        rec = require_pass_record(auth.get("consistency", {}).get("record"), repo_root=R.ROOT, quiet=True); rec_ok = rec.get("status") == "PASS"
+    except Exception as e:  # noqa: BLE001
+        rec_ok = False; rec = {"error": str(e)[:200]}
+    F1_cap = caps["F1"]
+    checks = {"resume_authorization_valid": auth["ok"], "consistency_record_valid_for_launch": bool(rec_ok), "f0_regression_passed": bool(f0.get("n_passed", 0) > 0 and f0.get("failed", 1) == 0 and not f0.get("failed_names")),
               "stats_replay": parts["obs_stats_replay.json"]["ok"] and parts["xc_dump.json"]["ok"], "physical_feature_equivalence": parts["physical_feature_equivalence.json"]["ok"], "sensitivity": parts["sensitivity_gradients.json"]["ok"],
-              "equiv_sens_reuse_code_identity_proof": bool(pre.get("reuse_proof", {}).get("ok")), "equiv_rows_reproduced_bitwise_in_smoke": bool(smk.get("parts", {}).get("equiv_row_reproduction", {}).get("all_bitwise")),
+              "equiv_sens_reuse_code_identity_proof": bool(pre.get("reuse_proof", {}).get("ok") or pre2.get("reuse_proof", {}).get("ok")),
+              "resume_01_gpu_evidence_valid_and_sha_bound": bool(a1_ok and a1_bound), "resume_02_short_gpu_check_bitwise_after_spawn": bool(s2_ok),
               "meta_reuse": parts["meta_reuse.json"]["ok"], "meta_verdict": parts["meta_reuse.json"]["verdict"], "heldout_identity": parts["heldout_identity_audit.json"]["ok"], "resource": parts["resource_bench.json"]["ok"],
-              "gpu_smoke_passed": bool(smk.get("ok")), "F1_new_within_cap": bool(b["used_seconds"]["F1"] <= F1_cap + 1e-9), "cumulative_within_6h": bool(b["used_total_seconds"] <= RS["budget_gpu_seconds"]["total"] - RS["reserve_seconds"]["F2_safe_exit"]),
+              "F1_new_within_cap": bool(b["used_seconds"]["F1"] <= F1_cap + 1e-9), "cumulative_within_6h": bool(b["used_total_seconds"] <= caps["total"] - RS["reserve_seconds"]["F2_safe_exit"]),
               "F2_F3_fit_remaining": bool(parts["resource_bench.json"]["F2_fits"] and parts["resource_bench.json"]["F3_fits"] and parts["resource_bench.json"]["total_fits"])}
     deviations = {"F0_stage_cap_exceeded_h": round(X.gpu_hours_used("F0") - F["budget_gpu_h"]["F0"], 4), "historical_F1_engineering_attempts": 7, "historical_F0_F1_gpu_seconds": auth["historical_gpu_seconds"]["total"],
-                  "historical_block": "F1_BLOCKED / BLOCKED_RESOURCE archived in resume_01 (history kept; not retroactively compliant)", "engineering_fixes_this_resume": auth.get("revision", 1) - 1}
+                  "historical_blocks": "F1_BLOCKED / BLOCKED_RESOURCE of 2026-12-25 18:22 (resume_01/history_snapshot) and of 22:11 (resume_02/BLOCKED_RESOURCE.archived) — history kept; not retroactively compliant",
+                  "engineering_fixes_resume_01": 2, "engineering_fix_resume_02": 1, "resume_01_used_seconds_at_stop": auth.get("resume_02", {}).get("resume_01_used_seconds_at_stop")}
     ready = {"experiment_id": F["exp_id"], "stage": "F1", "resumed": True, "at": R.timestamp(), "git_head": R.git_head(), "run_id": X.RUN_ID, "checks": checks, "deviations": deviations,
-             "resume_authorization_sha256": R.sha256_file(X.resume_authorization_path()), "research_code_sha256": X.research_code_sha256()["sha256"], "evidence_sha256": {n: _evidence_sha(n) for n in names},
-             "smoke_sha256": R.sha256_file(f1_dir() / "smoke/smoke.json") if smk else None, "gpu_seconds": {"used_since_resume": {k: round(v, 1) for k, v in b["used_seconds"].items()}, "historical": round(b["historical_seconds"], 1), "used_total": round(b["used_total_seconds"], 1),
-                                                                                                              "caps": RS["budget_gpu_seconds"], "remaining": {k: round(v, 1) for k, v in b["remaining"].items()}},
+             "resume_authorization_sha256": R.sha256_file(X.resume_authorization_path()), "resume_id": auth.get("resume_id", "resume_01"), "research_code_sha256": X.research_code_sha256()["sha256"], "evidence_sha256": {n: _evidence_sha(n) for n in names},
+             "short_check_sha256": R.sha256_file(f1_dir() / "smoke/meta_reuse_smoke.json") if (f1_dir() / "smoke/meta_reuse_smoke.json").exists() else None,
+             "consistency_record": {"record": auth.get("consistency", {}).get("record"), "sha256": auth.get("consistency", {}).get("sha256"), "require_pass_record_ok": rec_ok, "code_fingerprint": rec.get("code_fingerprint")},
+             "gpu_seconds": {"used_since_first_authorization": {k: round(v, 1) for k, v in b["used_seconds"].items()}, "resume_01_used_at_stop": auth.get("resume_02", {}).get("resume_01_used_seconds_at_stop"), "historical": round(b["historical_seconds"], 1), "used_total": round(b["used_total_seconds"], 1),
+                             "caps": caps, "remaining": {k: round(v, 1) for k, v in b["remaining"].items()}},
              "summary": {"stats_replay": {"b1_path_reproduces_locked_sha": parts["obs_stats_replay.json"]["b1_path_reproduces_locked_sha"], "max_abs_diff_independent": parts["obs_stats_replay.json"]["max_abs_diff"], "independent_device": parts["obs_stats_replay.json"]["independent_path_device"]},
                          "equivalence": {k: parts["physical_feature_equivalence.json"][k] for k in ("h_phys_vs_v1_float64", "h_norm_vs_v1_float64", "d_norm_vs_v1_float64", "y_norm_max_abs_err")},
                          "d_norm_REAL": parts["physical_feature_equivalence.json"]["d_norm_distribution_REAL"],
@@ -743,6 +830,8 @@ def close() -> dict:
 def main() -> int:
     ap = argparse.ArgumentParser(); ap.add_argument("phase", choices=("smoke", "xc-dump", "stats-cpu", "equiv", "sens", "replay", "bench", "close")); ap.add_argument("--limit", type=int, default=None)
     ap.add_argument("--steps", type=int, default=128); ap.add_argument("--workers", type=int, default=X.BUDGET["cpu_workers"]); ap.add_argument("--cpu", action="store_true", help="preflight only: run the phase on the CPU (CUDA hidden)")
+    ap.add_argument("--gap-timeout", type=float, default=60.0, help="HangGuard: no progress (no heartbeat) for this many seconds → stack dump + ledger + kill (diagnostic, not a science verdict)")
+    ap.add_argument("--phase-timeout", type=float, default=0.0, help="HangGuard whole-phase deadline in seconds (0 → PHASE_DEADLINE[phase]; --limit runs: 120 s)")
     a = ap.parse_args(); X.require_run_id(); X.ensure_run_root(); pre = bool(a.cpu)                                                   # --cpu = CPU preflight: smoke outputs only, no ledgered GPU seconds
     if X.blocked() and not pre:
         raise SystemExit(f"BLOCKED: {X.blocked()}")
@@ -762,6 +851,12 @@ def main() -> int:
                 raise SystemExit(f"F1 (resumed) requires state F1_RESUMED (close may re-run from F1_READY_FOR_S42), found {st.get('state')!r}")
             if gpu:
                 X.check_resume_budget("F1", PLAN_EST[a.phase] * (0.5 if a.limit else 1.0))                                          # the planned occupancy must fit the remaining new-F1 allowance
+                if a.limit:                                                                                                    # a short diagnostic check is labelled, never cited as a result (AGENTS.md rule 3)
+                    from offgrid_da.consistency.guard import label_unchecked
+                    label_unchecked(f"diagnostic short check {a.phase} --limit {a.limit}")
+                else:                                                                                                          # formal phases: the v3 record must be valid for THIS tree (launch_guarded.py checks the same)
+                    from offgrid_da.consistency.guard import enforce_formal_launch
+                    enforce_formal_launch(auth.get("consistency", {}).get("record"), repo_root=R.ROOT, what=f"F1 {a.phase}")
                 dev, device = setup(True); X.ledger_add("note", stage=f"{stage}-start", device=dev, git_head=R.git_head(), code_sha256=X.research_code_sha256()["sha256"], authorization_sha256=R.sha256_file(X.resume_authorization_path()), limit=a.limit)
         if a.phase == "close":
             g = close(); print("F1_CLOSE", json.dumps({"ok": g["ok"], "checks": g["checks"], "gpu_seconds": g["gpu_seconds"]}, default=str)); return 0 if g["ok"] else 1
@@ -771,11 +866,17 @@ def main() -> int:
         ctx = Ctx(device); ctx.device_info = dev
         def guard():
             X.resume_guard("F1", running_unledgered=time.time() - T_IMPORT0)
+        hang = None
+        if gpu:                                                                                                                # engineering fix 3: short windows, stacks, ledger, hard exit — a hang never occupies the card silently
+            gap = a.gap_timeout; deadline = a.phase_timeout or (120.0 if a.limit else PHASE_DEADLINE[a.phase]); trace = X.RUN_DIR / "logs" / f"hang_{a.phase}{'_limit' if a.limit else ''}.trace"
+            HangGuard(deadline, f"{a.phase}: whole-phase deadline", a.phase, trace).__enter__()
+            if a.phase != "bench":                                                                                           # the bench (Trainer, spawn loaders of its own) has no heartbeat points → deadline only
+                hang = HangGuard(gap, f"{a.phase}: start-up / first batch (then every batch)", a.phase, trace).__enter__()
         if a.phase == "smoke":
             shutil.rmtree(smoke_dir(), ignore_errors=True); smoke_dir()                                                 # every smoke starts from a clean smoke dir (never resumes stale partials)
             s = smoke(ctx, a.workers); print("SMOKE", json.dumps({"ok": s["ok"], "parts": {k: (v.get("ok") if isinstance(v, dict) else v) for k, v in s["parts"].items()}, "seconds": s["seconds"]}), flush=True); outcome["ok"] = s["ok"]; return 0 if s["ok"] else 1
         if a.phase == "xc-dump":
-            s = xc_dump(ctx, a.workers, limit=a.limit); print("XC_DUMP", json.dumps({k: s[k] for k in ("ok", "n", "lossless_float32", "file_sha256", "seconds")}), flush=True); outcome["ok"] = s["ok"]; return 0 if s["ok"] else 1
+            s = xc_dump(ctx, a.workers, limit=a.limit, hang=hang); print("XC_DUMP", json.dumps({k: s[k] for k in ("ok", "n", "lossless_float32", "file_sha256", "seconds")}), flush=True); outcome["ok"] = s["ok"]; return 0 if s["ok"] else 1
         if a.phase == "equiv":
             s = equivalence(ctx, a.workers); print("EQUIV", json.dumps({"ok": s["ok"], "h_phys": s["h_phys_vs_v1_float64"], "d": s["d_norm_vs_v1_float64"], "y": s["y_norm_max_abs_err"]}), flush=True); outcome["ok"] = s["ok"]; return 0 if s["ok"] else 1
         if a.phase == "sens":
@@ -784,7 +885,7 @@ def main() -> int:
             if not smoke_outputs and (f1_dir() / "meta_reuse.json").exists() and json.loads((f1_dir() / "meta_reuse.json").read_text()).get("ok"):
                 s4 = json.loads((f1_dir() / "meta_reuse.json").read_text()); s5 = json.loads((f1_dir() / "heldout_identity_audit.json").read_text()); print("META_REUSE already verified (reused)", flush=True)
             else:
-                s4, s5 = meta_replay(ctx, a.workers, limit=a.limit, smoke=smoke_outputs, guard=None if smoke_outputs else guard)
+                s4, s5 = meta_replay(ctx, a.workers, limit=a.limit, smoke=smoke_outputs, guard=None if smoke_outputs else guard, hang=hang)
             print("META_REUSE", json.dumps({"verdict": s4["verdict"], "bitwise": s4["bitwise_pinned_vs_fixed"], "replay": {k: s4["full_replay_2021"][k] for k in ("cycles", "resumed_cycles_from_partial", "score_META_ema", "score_matches", "per_cycle_sse_max_rel_diff_vs_old_selected", "strata_bitwise_vs_old_selected", "seconds_per_cycle_whole_pass")}}), flush=True)
             print("HELDOUT", json.dumps({"ok": s5["ok"], "roster": {k: s5["roster"][k] for k in ("n_unique_heldout_names_reporting_2021", "per_variable", "subset_of_frozen_1137", "n_unique_context_names_observed_2021", "context_subset_of_frozen_4748", "gid_minus1_names")},
                                          "local_vs_true": s5["local_index_error_reproduction"], "counts_match": s5["report_weighted_counts"]["match"], "old_rmse_match": s5["old_report_weighted_rmse_match"], "station_equal_T2M": {k: v for k, v in s5["station_equal_rmse_by_gid"].items() if k.startswith("T2M")}}), flush=True)
@@ -799,7 +900,8 @@ def main() -> int:
         import traceback; outcome["error"] = f"{type(e).__name__}: {e}"; traceback.print_exc(); raise
     finally:
         X.ledger_add("inference", phase="F1", stage=stage, gpu_seconds=round(time.time() - T_IMPORT0, 1) if gpu else 0.0, wall_seconds=round(time.time() - T_IMPORT0, 1), ok=outcome["ok"], error=outcome["error"],
-                     git_head=R.git_head(), device=(os.environ.get("CUDA_VISIBLE_DEVICES") if gpu else "cpu"), smoke=smoke_outputs, preflight=pre, authorized=(st.get("state") == "F1_RESUMED" and not pre))
+                     git_head=R.git_head(), device=(os.environ.get("CUDA_VISIBLE_DEVICES") if gpu else "cpu"), smoke=smoke_outputs, preflight=pre, authorized=(st.get("state") == "F1_RESUMED" and not pre),
+                     resume_id=(auth.get("resume_id") if not pre else None), gap_timeout_s=a.gap_timeout, phase_timeout_s=(a.phase_timeout or (120.0 if a.limit else PHASE_DEADLINE.get(a.phase, 0.0))))
 
 
 if __name__ == "__main__":

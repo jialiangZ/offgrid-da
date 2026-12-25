@@ -316,7 +316,7 @@ def decide() -> dict:
     # ---- engineering / data / budget first (RESUME_PLAN §1 / §4: the supplementary allowances, exact seconds; the F0 stage-cap overrun is a recorded
     #      deviation, never a science condition; the old F0+F1 ≤ 0.5 h gate is NOT re-asserted — the resumed run is authorised by resume_authorization.json)
     f1 = json.loads((X.RUN_DIR / "f1/ready.json").read_text()); pair = json.loads((X.RUN_DIR / "f2/pair_s42_fix_vs_meta.json").read_text()) if (X.RUN_DIR / "f2/pair_s42_fix_vs_meta.json").exists() else {"ok": False}
-    f2res = json.loads((X.RUN_DIR / "f2/REAL_s42_fix/result.json").read_text()); auth = X.resume_authorization(); b = X.resume_budget(); f0c = json.loads((X.RUN_DIR / "f0/f0_close.json").read_text()); caps = X.RESUME["budget_gpu_seconds"]
+    f2res = json.loads((X.RUN_DIR / "f2/REAL_s42_fix/result.json").read_text()); auth = X.resume_authorization(); b = X.resume_budget(); f0c = json.loads((X.RUN_DIR / "f0/f0_close.json").read_text()); caps = b["caps"]
     ready_bound = bool(f1.get("resume_authorization_sha256") == R.sha256_file(X.resume_authorization_path()) and all(R.sha256_file(X.RUN_DIR / "f1" / n) == sha for n, sha in f1.get("evidence_sha256", {}).items()))
     eng = {"resume_authorization_valid": auth["ok"], "f1_ready_bound_to_authorization_and_evidence": ready_bound, "f0_regression_passed": bool(f0c.get("n_passed", 0) > 0 and f0c.get("failed", 1) == 0 and not f0c.get("failed_names")),
            "f0_stage_cap_deviation_recorded_not_a_gate": True, "f1_ready": f1["ok"], "meta_reuse": f1["checks"]["meta_verdict"] == "META_REUSE_VERIFIED", "pair_init_order_nc": pair.get("ok", False),
@@ -379,6 +379,8 @@ def f3_precheck() -> dict:
     pp = X.RUN_DIR / "f2/pair_s42_fix_vs_meta.json"
     if not pp.exists() or not json.loads(pp.read_text()).get("ok"):
         raise SystemExit("F3 requires the verified F2 pair (scripts/research_v2_r1b_fix_train.py pair)")
+    from offgrid_da.consistency.guard import enforce_formal_launch
+    enforce_formal_launch(auth.get("consistency", {}).get("record"), repo_root=R.ROOT, what="F3 final scoring")                  # formal evaluation: v3 record valid for THIS tree
     proj = ready["summary"]["resource"]; est = float(proj["F3_estimate_s"]); reserve = X.RESUME["reserve_seconds"]["F3_safe_exit"]
     b = X.check_resume_budget("F3", est + reserve)
     return {"authorization_sha256": R.sha256_file(X.resume_authorization_path()), "F3_estimate_s": est, "reserve_s": reserve, "remaining": {k: round(v, 1) for k, v in b["remaining"].items()}}

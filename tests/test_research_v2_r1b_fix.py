@@ -386,3 +386,47 @@ def test_resume_budget_never_lends_the_f3_allowance(monkeypatch, tmp_path):
     assert b["remaining"]["F2"] <= 0 and abs(b["remaining"]["F3"] - (caps["total"] - 1912.1 - 700.0 - 18000.0)) < 1e-6 and b["remaining"]["F3"] < 1800.0   # F2 over-use → total caps F3 too (never lent), F2 itself negative
     with pytest.raises(PermissionError):
         C.check_resume_budget("F3", 1000.0)          # more than the 987.9 s the 6 h leaves for F3 → refused before the GPU is reserved
+
+
+def test_resume_02_caps_come_from_the_authorization_and_the_f1_counter_never_resets(monkeypatch, tmp_path):
+    """FINAL_RESUME_PLAN: from the resume_02 authorisation the F1 allowance is 900 s FROM NOW on top of resume_01's exact used seconds,
+    counted from the FIRST authorisation's boundary; F2 16,200 / F3 1,800 / total 21,600; a re-issue with the same boundary changes nothing."""
+    from offgrid_da.research_v2.r1b import common as C
+    run = tmp_path / "run"; run.mkdir(); monkeypatch.setattr(C, "RUN_DIR", run); monkeypatch.setattr(C, "RUN_ID", "unit")
+    auth = {"authorized_at": "2026-12-25T23:30:00", "accounting_since": "2026-12-25T21:46:13", "historical_gpu_seconds": {"total": 1912.1}, "resume_id": "resume_02",
+            "resume_02": {"resume_01_used_seconds_at_stop": 378.3}, "caps": {"F1": 378.3 + 900.0, "F2": 16200.0, "F3": 1800.0, "total": 21600.0}}
+    monkeypatch.setattr(C, "resume_authorization", lambda require=True: dict(auth))
+    def ev(stage, s, at):
+        return {"at": at, "event": "inference", "stage": stage, "gpu_seconds": s}
+    events = [ev("F0-regression", 1061.3, "2026-12-25T15:33:00"), ev("F1-attempt", 850.8, "2026-12-25T18:22:00"), ev("F1-smoke", 49.3, "2026-12-25T21:47:00"), ev("F1-smoke", 15.0, "2026-12-25T22:02:00"), ev("F1-smoke", 314.0, "2026-12-25T22:10:00")]
+    monkeypatch.setattr(C, "ledger_events", lambda: list(events))
+    b = C.resume_budget()
+    assert abs(b["used_seconds"]["F1"] - 378.3) < 1e-9 and abs(b["remaining"]["F1"] - 900.0) < 1e-9 and b["remaining"]["F2"] == 16200.0 and b["remaining"]["F3"] == 1800.0
+    assert abs(b["remaining_total"] - (21600.0 - 2290.4)) < 1e-6 and abs(b["historical_seconds"] - 1912.1) < 1e-9
+    monkeypatch.setattr(C, "resume_authorization", lambda require=True: dict(auth, authorized_at="2026-12-26T10:00:00", revision=5))   # a later re-issue: same boundary
+    b2 = C.resume_budget(); assert abs(b2["remaining"]["F1"] - 900.0) < 1e-9
+    events.append(ev("F1-replay", 300.0, "2026-12-25T23:40:00")); b3 = C.resume_budget()
+    assert abs(b3["remaining"]["F1"] - 600.0) < 1e-9 and abs(b3["remaining"]["F3"] - 1800.0) < 1e-9                       # F3 is never borrowed by F1 use
+    with pytest.raises(PermissionError):
+        C.check_resume_budget("F1", 700.0)
+
+
+def test_hang_guard_fires_inside_the_window_ledgers_a_diagnostic_and_kills_the_process_group(tmp_path):
+    """Engineering fix 3 diagnostics: a span without heartbeat for ``seconds`` → stacks dumped, GPU seconds ledgered as a HANG (diagnostic, not a
+    science verdict), process group killed — so a hang never occupies the card silently (the 22:05 hang cost 314 s)."""
+    import os as _os, subprocess, time as _t
+    root = tmp_path / "root"; run = root / "unit"; run.mkdir(parents=True)
+    code = r'''
+import sys, time, os; sys.path.insert(0, "src"); sys.path.insert(0, "scripts")
+from offgrid_da.research_v2.r1b import common as X
+import research_v2_r1b_fix_audit as A
+hg = A.HangGuard(1.0, "unit: fake hang", "unit", X.RUN_DIR / "logs/hang_unit.trace").__enter__()
+time.sleep(30)
+'''
+    env = {**_os.environ, "CUDA_VISIBLE_DEVICES": "", "OFFGRID_DA_R1B_RUN_ID": "unit", "OFFGRID_DA_R1B_HDD_ROOT": str(root)}
+    t = _t.time(); r = subprocess.run([sys.executable, "-c", code], cwd=ROOT, env=env, capture_output=True, text=True, timeout=60, start_new_session=True); dt = _t.time() - t
+    assert r.returncode == -9 and dt < 10, (r.returncode, dt, r.stderr[-300:])
+    led = [json.loads(l) for l in (run / "ledger/events.jsonl").read_text().splitlines() if l.strip()]
+    hang = [e for e in led if str(e.get("stage", "")).endswith("-HANG")]
+    assert len(hang) == 1 and hang[0]["ok"] is False and "diagnostic" in hang[0]["note"] and "HANG" in hang[0]["error"]
+    assert (run / "logs/hang_unit.trace").exists() and "HANG unit: fake hang" in (run / "logs/hang_unit.trace").read_text() and "Thread" in (run / "logs/hang_unit.trace").read_text()

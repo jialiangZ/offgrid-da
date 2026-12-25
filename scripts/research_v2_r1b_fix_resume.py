@@ -38,7 +38,7 @@ from research_v2_r0_prereg import version_audit  # noqa: E402
 from research_v2_r1b_fix_prereg import gate_matrix  # noqa: E402
 from research_v2_r1b_prereg import stats_cycle_ids  # noqa: E402
 
-F = X.R1BFIX; RS = X.RESUME; OLD = X.OLD_R1B_RUN_DIR; SEED = 42
+F = X.R1BFIX; RS = X.RESUME; RS2 = X.RESUME2; OLD = X.OLD_R1B_RUN_DIR; SEED = 42
 EQUIV_SENS_COMMIT = "6b5f774"                                                                                               # HEAD when physical_feature_equivalence / sensitivity were computed (ledger 16:00:20 / 16:00:36)
 HISTORY_FILES = ("f0/protocol.json", "f0/f0_close.json", "f0/f0_close_attempt1_2failed.json", "f1/partial_summary.json", "f1/completion_checks_at_stop.json",
                  "f1/physical_feature_equivalence.json", "f1/sensitivity_gradients.json", "f1/obs_stats_replay_attempt3_pure_atol_check.json", "f1/obs_stats_replay_attempt4_gpu_fma_residual.json", "BLOCKED_RESOURCE")
@@ -47,6 +47,10 @@ NUMERIC_PATH_FILES = ("obs.py", "base.py", "data.py", "binding.py", "fixref.py")
 
 def rdir() -> Path:
     d = X.RUN_DIR / RS["dir"]; d.mkdir(parents=True, exist_ok=True); return d
+
+
+def rdir2() -> Path:
+    d = X.RUN_DIR / RS2["dir"]; d.mkdir(parents=True, exist_ok=True); return d
 
 
 def git(*args) -> str:
@@ -282,24 +286,106 @@ def authorize(revision: int, reason: str, consistency: str | None = None) -> dic
     return auth
 
 
+def authorize_resume_02(reason: str, consistency: str | None) -> dict:
+    """FINAL_RESUME_PLAN (resume_02): the LAST authorised continuation.  Only allowed from this baseline's F1_BLOCKED / BLOCKED_RESOURCE (the
+    resume_01 resource stop) with F2 / F3 not started; archives the resume_01 block + authorisations + evidence (SHAs, never rewritten); keeps
+    the FIRST authorisation's accounting boundary and the frozen historical seconds; the cumulative F1 cap becomes resume_01's exact used +
+    900 s (never reset); F2 ≤ 16,200 s, F3 ≤ 1,800 s, total ≤ 21,600 s; binds the v3 consistency record and the engineering-fix-3 record."""
+    X.require_run_id(); X.ensure_run_root(); head = R.git_head(); origin = git("rev-parse", "origin/main")
+    pc2 = X.resume2_plan_checks(); pc1 = X.resume_plan_checks(); oc = X.plan_checks()
+    if not (pc2["ok"] and pc1["ok"] and oc["ok"]):
+        raise SystemExit(f"plan checks failed: final {pc2} resume {pc1} original {oc}")
+    if X.research_code_dirty():
+        raise SystemExit("the executed research code has uncommitted changes — commit (and push) the tree that will execute, then authorize")
+    if head != origin:
+        raise SystemExit(f"HEAD {head[:12]} != origin/main {origin[:12]}: push the executing tree first (fail-closed)")
+    ver_p = rdir() / "m0_verification.json"; pre2_p = rdir2() / "preflight.json"; fix3_p = rdir2() / RS2["engineering_fix_record"]
+    if not ver_p.exists() or not json.loads(ver_p.read_text())["ok"]:
+        raise SystemExit("M0.1 verification missing or failed — run `verify` first")
+    if not pre2_p.exists() or not json.loads(pre2_p.read_text()).get("ok"):
+        raise SystemExit("resume_02 preflight missing or failed — run scripts/research_v2_r1b_fix_preflight.py first")
+    if not fix3_p.exists():
+        raise SystemExit(f"engineering fix record missing: {fix3_p}")
+    st = X.read_state(); blocks = sorted(p_.name for p_ in X.RUN_DIR.glob("BLOCKED*") if p_.is_file()); hist = st["history"]
+    prev_p = X.resume_authorization_path(); prev = json.loads(prev_p.read_text()) if prev_p.exists() else None
+    if prev is None or prev.get("resume_id") == RS2["resume_id"]:
+        raise SystemExit("resume_02 requires the resume_01 authorisation in place and has no second edition (the FINAL_RESUME_PLAN authorises one continuation)")
+    if st["state"] != RS2["allowed_from_state"] or blocks != [RS2["allowed_block"]]:
+        raise SystemExit(f"the only authorised recovery is {RS2['allowed_from_state']} / {RS2['allowed_block']} (the resume_01 resource stop); found {st['state']!r} / {blocks}")
+    bt = (X.RUN_DIR / RS2["allowed_block"]).read_text()
+    if RS2["block_text_marker"] not in bt:
+        raise SystemExit("the active BLOCKED_RESOURCE is not the resume_01 resource stop — refusing")
+    if (X.RUN_DIR / "f2/REAL_s42_fix").exists() or (X.RUN_DIR / "f3").exists():
+        raise SystemExit("F2 / F3 artefacts already exist — resume_02 only covers the remaining F1 acceptance")
+    cons = consistency_record(consistency)
+    try:
+        from offgrid_da.consistency.guard import require_pass_record
+        rec = require_pass_record(cons["record"], repo_root=R.ROOT, quiet=True); cons = {**cons, "require_pass_record_ok": True, "code_fingerprint": rec.get("code_fingerprint"), "tool_version": rec.get("tool_version")}
+    except Exception as e:  # noqa: BLE001
+        raise SystemExit(f"consistency record not valid for the current tree (v3): {e}")
+    # ---- archive resume_01 (never rewrite): authorisations, block, evidence with SHAs
+    shutil.copy2(prev_p, rdir2() / f"authorization_resume_01_rev{prev['revision']}.json")
+    for q in sorted(rdir().glob("authorization_rev*.json")):
+        shutil.copy2(q, rdir2() / f"resume_01_{q.name}")
+    blk = X.RUN_DIR / RS2["allowed_block"]; blk_sha = R.sha256_file(blk); blk_text = blk.read_text().strip()
+    ev_files = {}
+    for q in sorted(list((X.RUN_DIR / "f1").glob("smoke_attempt*/*.json")) + list((X.RUN_DIR / "f1").glob("smoke_attempt*/f3/*.json")) + list((X.RUN_DIR / "f1").glob("preflight_cpu/*.json")) + list(rdir().glob("*.json")) + [X.RUN_DIR / "f1/partial_summary.json", X.RUN_DIR / "f1/completion_checks_at_stop.json"]):
+        if q.is_file():
+            ev_files[str(q.relative_to(X.RUN_DIR))] = R.sha256_file(q)
+    R.atomic_json(rdir2() / "resume_01_evidence.json", {"at": R.timestamp(), "resume_id": "resume_01", "stop_state": "F1_BLOCKED / BLOCKED_RESOURCE of 2026-12-25 22:11", "files": ev_files,
+                                                       "authorization_sha256_at_stop": R.sha256_file(prev_p), "ledger_events_at_stop": len(X.ledger_events())})
+    os.replace(blk, rdir2() / "BLOCKED_RESOURCE.archived")
+    # ---- accounting: the boundary NEVER moves; the F1 counter is never reset
+    since = prev["accounting_since"]; r1_used = X.gpu_seconds_used("F1", since=since)
+    caps = {"F1": r1_used + RS2["f1_remaining_from_authorization"], "F2": RS2["f2_cap"], "F3": RS2["f3_cap"], "total": RS2["total_cap"]}
+    ev = X.ledger_events(); lines = (X.RUN_DIR / "ledger/events.jsonl").read_text().splitlines()
+    files = dict(prev["historical_evidence"]["files"]); files[RS2["dir"] + "/BLOCKED_RESOURCE.archived"] = blk_sha; files.update(ev_files); files[RS2["dir"] + "/resume_01_evidence.json"] = R.sha256_file(rdir2() / "resume_01_evidence.json")
+    auth = {**prev, "revision": int(prev["revision"]) + 1, "authorized_at": R.timestamp(), "accounting_since": since, "resume_id": RS2["resume_id"], "reason": reason,
+            "supersedes": {"revision": prev["revision"], "authorization_sha256": R.sha256_file(rdir2() / f"authorization_resume_01_rev{prev['revision']}.json"), "resume_id": "resume_01"},
+            "plan2": {"path": RS2["plan_path"], "commit": RS2["plan_commit"], "content_sha256": RS2["plan_content_sha256"], "checks": pc2},
+            "user_approval": {**prev.get("user_approval", {}), "final_resume_approval_at": RS2["user_approval_at"], "scope": "ONE last continuation: finish the remaining F1 acceptance → REAL s42 from the original init → F3; no further engineering fix or continuation afterwards"},
+            "code": {"git_head": head, "origin_main": origin, "research_code_sha256": X.research_code_sha256()["sha256"], "research_code_files": X.research_code_sha256()["files"], "clean": True},
+            "historical_evidence": {"files": files, "ledger_n_events": len(ev), "ledger_prefix_sha256": R.sha256_text("\n".join(lines)), "state_history_before": hist, "block": {"name": RS2["allowed_block"], "sha256": blk_sha, "text": blk_text, "archived_to": RS2["dir"] + "/BLOCKED_RESOURCE.archived"}},
+            "historical_gpu_seconds": prev["historical_gpu_seconds"],
+            "resume_02": {"resume_01_used_seconds_at_stop": r1_used, "f1_remaining_from_authorization": RS2["f1_remaining_from_authorization"], "engineering_fix_3_sha256": R.sha256_file(fix3_p), "engineering_fixes_resume_01": 2,
+                          "engineering_fixes_resume_02": 1, "stop_state_of_resume_01": "F1_BLOCKED / BLOCKED_RESOURCE of 2026-12-25 22:11", "cumulative_f1_cap_rule": "resume_01 exact used since the first authorization + 900 s; never reset by re-issue"},
+            "caps": caps, "remaining_seconds": {"F1": RS2["f1_remaining_from_authorization"], "F2": caps["F2"], "F3": caps["F3"], "total_cap": caps["total"], "cumulative_remaining_at_authorization": caps["total"] - X.gpu_seconds_used(),
+                                                "rule": "stage remaining = min(cap − used since the FIRST authorization, 6 h − used − reserved later stages); F3's allowance is never borrowed; no re-issue resets any counter"},
+            "allowed_recovery": {"from_state": RS2["allowed_from_state"], "block": RS2["allowed_block"], "to_state": RS["state_resumed"], "resume_id": RS2["resume_id"], "scope": "this run id only; one continuation; any new STOP / BLOCKED takes effect immediately"},
+            "not_authorised": RS2["not_authorised"], "consistency": cons, "m0_verification_sha256": R.sha256_file(ver_p), "preflight_sha256": R.sha256_file(pre2_p), "engineering_fixes_so_far": 3}
+    R.atomic_json(prev_p, auth)
+    X.ledger_add("note", stage="resume-02-authorized", revision=auth["revision"], authorization_sha256=R.sha256_file(prev_p), archived_block_sha256=blk_sha, resume_01_used_seconds_at_stop=round(r1_used, 1), caps=caps)
+    X.set_state(RS["state_resumed"], resume_id=RS2["resume_id"], authorization_sha256=R.sha256_file(prev_p), authorization_revision=auth["revision"])
+    chk = X.resume_authorization()
+    R.atomic_json(rdir2() / "resume_preflight.json", {"at": R.timestamp(), "authorization_sha256": R.sha256_file(prev_p), "authorization_checks": chk["_checks"], "m0_verification_sha256": auth["m0_verification_sha256"], "preflight_sha256": auth["preflight_sha256"],
+                                                     "state": X.read_state()["state"], "budget": X.resume_budget(), "resume_01_used_seconds_at_stop": r1_used})
+    print(json.dumps({"authorized": True, "resume_id": RS2["resume_id"], "revision": auth["revision"], "state": X.read_state()["state"], "checks": chk["_checks"], "resume_01_used_s": round(r1_used, 1), "caps": caps,
+                      "remaining": {k: round(v, 1) for k, v in X.resume_budget()["remaining"].items()}, "consistency": cons}, default=str))
+    return auth
+
+
 def status() -> dict:
-    X.require_run_id(); st = X.read_state(); out = {"state": st["state"], "blocks": sorted(p.name for p in X.RUN_DIR.glob("BLOCKED*") if p.is_file())}
+    X.require_run_id(); st = X.read_state(); out = {"state": st["state"], "blocks": sorted(p.name for p in X.RUN_DIR.glob("BLOCKED*") if p.is_file())}; a = None
     try:
         a = X.resume_authorization(require=False)
         if a:
             out["authorization"] = {"ok": a["ok"], "checks": a["_checks"], "revision": a["revision"], "authorized_at": a["authorized_at"]}; out["budget"] = X.resume_budget()
     except Exception as e:  # noqa: BLE001
         out["authorization_error"] = str(e)
-    out["ledger"] = {"F0": round(X.gpu_seconds_used("F0"), 1), "F1": round(X.gpu_seconds_used("F1"), 1), "F2": round(X.gpu_seconds_used("F2"), 1), "F3": round(X.gpu_seconds_used("F3"), 1), "total": round(X.gpu_seconds_used(), 1)}
+    out["ledger"] = {"F0": round(X.gpu_seconds_used("F0"), 1), "F1": round(X.gpu_seconds_used("F1"), 1), "F2": round(X.gpu_seconds_used("F2"), 1), "F3": round(X.gpu_seconds_used("F3"), 1), "total": round(X.gpu_seconds_used(), 1),
+                     "F1_since_first_authorization": round(X.gpu_seconds_used("F1", since=(a.get("accounting_since") if a else None)), 1) if a else None}
     print(json.dumps(out, default=str, indent=1)); return out
 
 
 def main() -> int:
     ap = argparse.ArgumentParser(); ap.add_argument("cmd", choices=("verify", "authorize", "status")); ap.add_argument("revision", nargs="?", type=int, default=1); ap.add_argument("reason", nargs="?", default="")
+    ap.add_argument("--resume-02", action="store_true", help="FINAL_RESUME_PLAN: the last authorised continuation (archives resume_01, F1 cap = resume_01 used + 900 s)")
     ap.add_argument("--consistency", default=None, help="PASS record of scripts/consistency_check.py (default: newest PASS record at HEAD)")
     a = ap.parse_args()
     if a.cmd == "verify":
         v = verify(); return 0 if v["ok"] else 1
+    if a.cmd == "authorize" and a.resume_02:
+        authorize_resume_02(a.reason or "final continuation per docs/RESEARCH_V2_R1BFix_FINAL_RESUME_PLAN.md", a.consistency); return 0
     if a.cmd == "authorize":
         authorize(a.revision, a.reason or "resume per the supplementary protocol", a.consistency); return 0
     status(); return 0
