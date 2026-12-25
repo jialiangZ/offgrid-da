@@ -1,0 +1,39 @@
+{
+ "seed": 43,
+ "init_sha256_identical": true,
+ "order_sha256_per_epoch_identical": true,
+ "base_identical": true,
+ "obs_stats_identical": true,
+ "data_signatures_identical": true,
+ "code_identical": true,
+ "both_max_steps_with_10_validations": true,
+ "nc_per_cycle_sse_max_rel_diff_between_arms": 0.0,
+ "nc_scores": {
+  "META": 0.9144394647229878,
+  "REAL": 0.9144394647229878
+ },
+ "nc_scores_plan": 0.91443946472299,
+ "nc_scores_match_plan": true,
+ "best": {
+  "META": {
+   "step": 43840,
+   "score": 0.9131270535797387,
+   "final": 0.9131270535797387,
+   "gpu_hours": 3.28364605055915,
+   "best_pt_sha256": "d0ee72adef4aadadde7dddd33fd9a245d067cca88de890066ee57533a4c20cb2"
+  },
+  "REAL": {
+   "step": 43840,
+   "score": 0.9130378585492512,
+   "final": 0.9130378585492512,
+   "gpu_hours": 3.288388143380483,
+   "best_pt_sha256": "f38c26f2de3d4debde9f95b0aeb6c9a098edb948427c8e66115e39c71ea453de"
+  }
+ },
+ "n_validations": {
+  "META": 11,
+  "REAL": 11
+ },
+ "at": "2026-12-25T13:36:33",
+ "ok": true
+}

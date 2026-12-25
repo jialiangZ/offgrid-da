@@ -1,0 +1,108 @@
+{
+ "version_audit_ok": true,
+ "seal_2023": {
+  "SEALED_sha256": "bbdf609cb159cf72bcef4daf1594ce23f45b78629518fbfa917d97453e69b113",
+  "successor_sha256": "c6e501d673c3c39a0eba5a5b17629c9931641be81b8b855b977ee2dc22018872",
+  "current_points_to_successor": true,
+  "OPEN_exists": false
+ },
+ "a0_best_pt_sha_ok": {
+  "42": true,
+  "43": true
+ },
+ "v1_freeze_sha_unchanged": true,
+ "view_manifest_sha_unchanged": true,
+ "nc_state_stats_unchanged": true,
+ "static_unchanged": true,
+ "v1_background_manifest_unchanged": true,
+ "b3_best_pt": {
+  "META_s42": "d10edc7bb7882187b9f0193af2642b276676c0379ffcbf6680cb6fbec984a922",
+  "REAL_s42": "adcd9e5ed881f5568e54279d96d7563094a3a7517bcbde4ce7bc5b563fb32e98",
+  "META_s43": "d0ee72adef4aadadde7dddd33fd9a245d067cca88de890066ee57533a4c20cb2",
+  "REAL_s43": "f38c26f2de3d4debde9f95b0aeb6c9a098edb948427c8e66115e39c71ea453de"
+ },
+ "b3_last_pt": {
+  "META_s42": "b6b86c1a96bf8dc542916b272a32c0b10e96c5ed778610fc6db8cd45f86d3b9b",
+  "REAL_s42": "26279d3a191ff7efcdbc0f3e03c89811e29b681ec46f7423841a4aeaa18d345c",
+  "META_s43": "0721c73b93cbbae59dbf34c3115217d243c0164e539ab154ae75e60e3d7570ce",
+  "REAL_s43": "a2ddcd80f49c81297989f949edbaf324d36097a83901d37a6dbd5ace829e19db"
+ },
+ "b4_artefact_sha256": {
+  "final_s42.jsonl": "7b543d9dd74a4ee0d5d7d2a8bfdba29d483207e5d041b8082f6db6438710f3f8",
+  "final_s43.jsonl": "90edd3d530b391b6753ddb5babced3a8549ec808451b874f93e468c290a603b5",
+  "heldout_s42.json": "a85524f9b8c9cbbc23985ed4e86ae552844fe2e2e4d60dcea15e258349d0dd82",
+  "heldout_s43.json": "94c3510b1cce79a6b931a0cf21d732010cef791d22ccd15988d5ce07c2161d84",
+  "paired.json": "792a99586270b5e47de5465be079508029aeafa8089a4bbfd81ed02dd2592a79",
+  "decision.json": "36cf786aee15f5680f193917426bd6f03f668519d4879ed2a6418d7e759044ec",
+  "bootstrap_summary.json": "857e36023c902da4e2b415ff76c2fd2f86a4f1781f4a3f15c13f1543ffd073e2",
+  "metrics_by_channel.csv": "9edd1e0af6e4a748e31c8074e92e7c54cec7f6b5b4a1f7e1568e63aa701bb043",
+  "strata.csv": "c1cc1358ef0c1fc9bb0f4041aa7595ab0394648931e1617eec9b53689547d756",
+  "heldout_metrics.csv": "01dd50ef8b85004bbaf1b034a8a8975852b962ffb74bfc5588ce137c4a4791b3",
+  "neighbourhood.csv": "c38d10f35b1453f34007f1cdf11e05473aa26bb569276c1bccbd4fd11391ee59"
+ },
+ "ledger": {
+  "events": 131,
+  "gpu_hours": 17.588,
+  "gpu_hours_by_stage": {
+   "B1-obs-stats": 0.063,
+   "B2-invariants-replay-s42": 0.056,
+   "B2-invariants-replay-s43": 0.055,
+   "B2-invariants-s42": 0.013,
+   "B2-invariants-s43": 0.013,
+   "B2-regression": 0.511,
+   "B2-replay-s42": 0.201,
+   "B2-replay-s43": 0.2,
+   "B2-timing-META-s42": 0.1,
+   "B2-timing-META-s43": 0.103,
+   "B2-timing-REAL-s42": 0.156,
+   "B2-timing-REAL-s43": 0.158,
+   "B3-first-launch-crash": 1.267,
+   "B3-train-segment-META-s42": 3.286,
+   "B3-train-segment-META-s43": 3.284,
+   "B3-train-segment-REAL-s42": 3.288,
+   "B3-train-segment-REAL-s43": 3.288,
+   "B3-validation-META-s42": 0.327,
+   "B3-validation-META-s43": 0.327,
+   "B3-validation-REAL-s42": 0.328,
+   "B3-validation-REAL-s43": 0.329,
+   "B4-final-s42": 0.118,
+   "B4-final-s43": 0.117
+  }
+ },
+ "hdd": {
+  "gpu_hours_used": 17.5881,
+  "gpu_limit_hours": 36.0,
+  "hdd_on_disk_GiB": 3.095,
+  "hdd_peak_limit_GiB": 35,
+  "lru_cache_GiB": 0.0,
+  "lru_cache_limit_GiB": 12,
+  "nvme_new_GiB": 0.0,
+  "n_events": 131
+ },
+ "blocked_or_stop_files": [],
+ "numeric_read_accounting": {
+  "2008_2017": "0 (sealed/NC-year gate refuses before any path/IO; verified by the B0 294-check opener-spy matrix and the B1 36-check loader matrix)",
+  "2022_2023": "0 numeric (metadata only; no opener reached)",
+  "2024_plus": "not accessed",
+  "aifs_forecast_calls": 0,
+  "cycling": 0,
+  "R2_R3_R4_R5_tasks": 0
+ },
+ "tmux_sessions_own": "none left (all r1b_* sessions ended; verified `tmux ls` empty)",
+ "gpu_2_3_memory_now": [
+  {
+   "index": 2,
+   "uuid": "GPU-58af6913-0511-7f0b-1223-acf1f3b49c98",
+   "name": "NVIDIA RTX PRO 6000 Blackwell Workstation Edition",
+   "memory_used_MiB": 15,
+   "utilization_pct": 0
+  },
+  {
+   "index": 3,
+   "uuid": "GPU-7f325da3-4c4e-9abc-9b82-13bd9b7dac72",
+   "name": "NVIDIA RTX PRO 6000 Blackwell Workstation Edition",
+   "memory_used_MiB": 15,
+   "utilization_pct": 0
+  }
+ ]
+}

@@ -73,7 +73,8 @@ THRESHOLDS = {"real_vs_nc_surface_pct": 0.5, "real_vs_nc_ocean_06_18_wind_pct": 
 BUDGET = {"gpu_hours_total": 36.0, "cpu_workers": 4, "cpu_workers_total": 8, "memory_high_GiB": 48, "hdd_peak_GiB": 35, "lru_cache_GiB": 12, "nvme_new_GiB": 0,
           "hdd_io_MiB_s": 50, "hdd_io_MiB_s_per_parallel_process": 25, "gpu_indices_allowed": (2, 3), "external_downloads": 0}
 STATES = ["B0_PREREGISTERED", "B0_BLOCKED", "B1_DATA_PASS", "B1_BLOCKED", "B2_READY_FOR_TRAINING", "B2_BLOCKED", "B3_META+REAL_s42", "B3_PAIR_s42_VERIFIED", "B3_META+REAL_s43", "B3_PAIR_s43_VERIFIED",
-          "B4_H1_DEV_PASS", "B4_MANUAL_REVIEW", "B4_H1_FAIL", "B4_INCONCLUSIVE", "B4_BLOCKED", "STOPPED"]
+          "B4_H1_DEV_PASS", "B4_MANUAL_REVIEW", "B4_H1_FAIL", "B4_INCONCLUSIVE", "B4_BLOCKED",
+          "R1B_H1_DEV_PASS", "R1B_MANUAL_REVIEW", "R1B_H1_FAIL", "R1B_INCONCLUSIVE", "R1B_BLOCKED", "STOPPED"]   # §5.2 verdict names (final states)
 
 # ---------------------------------------------------------------------------------------------- run root (HDD, device-guarded)
 HDD_MOUNT = R.HDD_MOUNT

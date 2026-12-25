@@ -155,15 +155,12 @@ def final(seed: int, workers: int, limit: int | None = None) -> dict:
             f.write(json.dumps(r_) + "\n")
     held_summary = {lab: {k: {"n": v["n"], "rmse": math.sqrt(v["se"] / v["n"]) if v["n"] else None} for k, v in sorted(held_acc[lab].items())} for lab in held_acc}
     station_eq = defaultdict(lambda: {"stations": 0, "s": 0.0})
-    for k, v in station_acc.items():
-        station_eq[k]["stations"] += 1; station_eq[k]["s"] += v["se"] / v["n"]
+    for k, v in station_acc.items():                                                                             # k = "<station>:<var>:<arm>": mean SE of that station, then equal weight per station
+        _, vname, arm = k.split(":"); station_eq[f"{vname}:{arm}"]["stations"] += 1; station_eq[f"{vname}:{arm}"]["s"] += v["se"] / v["n"]
     held_summary["station_equal"] = {k: {"stations": v["stations"], "rmse": math.sqrt(v["s"] / v["stations"]) if v["stations"] else None} for k, v in sorted(station_eq.items())}
     held_summary["per_day"] = {k: dict(v) for k, v in sorted(day_acc.items())}; held_summary["n_records"] = n_held; held_summary["n_cycles_without_heldout"] = n_cycles_no_heldout; held_summary["n_stations_with_reports"] = len(n_stations_with)
     R.atomic_json(b4_dir() / f"heldout_s{seed}{tag}.json", held_summary)
-    nbhd_out = {src: {f"{lab}:{k}": {"cells": v["cells"], "cos_lat_den": v["cells_coslat"], "rmse": {c: (math.sqrt(v["sse"][i] / v["cells_coslat"]) if v["cells_coslat"] > 0 else None) for i, c in enumerate(MT.IDX)},
-                                "rmse_t_100_300": math.sqrt(v["sse"][UPPER_T].sum() / (5 * v["cells_coslat"])) if v["cells_coslat"] > 0 else None,
-                                "rmse_u_100_300": math.sqrt(v["sse"][UPPER_U].sum() / (5 * v["cells_coslat"])) if v["cells_coslat"] > 0 else None,
-                                "rmse_v_100_300": math.sqrt(v["sse"][UPPER_V].sum() / (5 * v["cells_coslat"])) if v["cells_coslat"] > 0 else None} for (lab, k), v in nbhd[src].items()} for src in X.SOURCES}
+    nbhd_out = {src: {f"{lab}:{k}": {"cells": v["cells"], "cos_lat_den": nbhd[src][(lab, "nc")]["cells_coslat"], "sse": v["sse"].tolist()} for (lab, k), v in nbhd[src].items()} for src in X.SOURCES}   # the patch class shares its cos-lat denominator (accumulated on the NC entry); per-arm SSE kept
     out = {"seed": seed, "cycles": n, "den": den, "score": score, "t2m_rmse": {k: rmse[k]["2t"] for k in FIELDS}, "physical_rmse_by_channel": rmse,
            "strata_score": {sk: {k: MT.score_from_sse(s_acc[sk][k], s_den[sk], w, sd) for k in FIELDS} for sk in strata},                  # s_den already accumulated over the 1,460 cycles
            "strata_rmse": {sk: {c: {k: float(np.sqrt(s_acc[sk][k][i] / s_den[sk])) for k in FIELDS} for i, c in enumerate(MT.IDX) if c in ("2t", "10u", "10v", "msl")} for sk in strata},
@@ -278,22 +275,51 @@ def paired() -> dict:
         for lab, fn in (("season", lambda r: MT.season_of(r["month"])), ("phase", lambda r: f"{r['hour']:02d}Z"), ("acars_status", lambda r: r.get("status", {}).get("aircraft", "?")),
                         ("metar_cov_quartile", lambda r: _cov_bucket(per, "metar", r)), ("aircraft_cov_quartile", lambda r: _cov_bucket(per, "aircraft", r)), ("drifter_cov_quartile", lambda r: _cov_bucket(per, "drifter", r))):
             groups = defaultdict(list)
-            for i in ids:
-                groups[fn(per[s][i])].append(i)
+            for i, sid in enumerate(ids):
+                groups[fn(per[s][sid])].append(i)
             for gl, idx in sorted(groups.items()):
                 den_ = len(idx) * MT.DEN_UNIT
                 for k in ("bg", "nc", "META_ema", "REAL_ema"):
                     s_ = sse[s][k][idx].sum(0); strata_rows.append({"seed": s, "stratum": f"{lab}:{gl}", "arm": k, "score": MT.score_from_sse(s_, den_, w, sd), "t2m_rmse": float(np.sqrt(s_[2] / den_)), "cycles": len(idx)})
     pd.DataFrame(strata_rows).to_csv(b4_dir() / "strata.csv", index=False)
-    nbhd_rows = [{"seed": s, "source": src, "patches": lab, "arm": k, "cells": v["cells"], "t2m_rmse": v["rmse"]["2t"], "mslp_rmse": v["rmse"]["msl"], "u10_rmse": v["rmse"]["10u"], "v10_rmse": v["rmse"]["10v"], "t_100_300_rmse": v["rmse_t_100_300"], "u_100_300_rmse": v["rmse_u_100_300"], "v_100_300_rmse": v["rmse_v_100_300"]}
-                 for s in SEEDS for src in X.SOURCES for key, v in fin[s]["neighbourhood"][src].items() for lab, k in [key.split(":")]]
+    def _nbdrmse(v, den):                                                                                    # the cos-lat denominator of a patch class is shared by every arm (accumulated on the NC entry)
+        if not den:
+            return {"t2m_rmse": None, "mslp_rmse": None, "u10_rmse": None, "v10_rmse": None, "t_100_300_rmse": None, "u_100_300_rmse": None, "v_100_300_rmse": None}
+        se = np.asarray(v["sse"], np.float64) if "sse" in v else None
+        rm = {c: math.sqrt(se[i] / den) for i, c in enumerate(MT.IDX)} if se is not None else v["rmse"]
+        out = {"t2m_rmse": rm["2t"], "mslp_rmse": rm["msl"], "u10_rmse": rm["10u"], "v10_rmse": rm["10v"]}
+        if se is not None:
+            out.update({"t_100_300_rmse": math.sqrt(se[UPPER_T].sum() / (5 * den)), "u_100_300_rmse": math.sqrt(se[UPPER_U].sum() / (5 * den)), "v_100_300_rmse": math.sqrt(se[UPPER_V].sum() / (5 * den))})
+        else:
+            out.update({k: v.get(k) for k in ("rmse_t_100_300", "rmse_u_100_300", "rmse_v_100_300")})
+        return out
+    nbhd_rows = []
+    for s in SEEDS:
+        for src in X.SOURCES:
+            for lab in ("with", "without"):
+                den = fin[s]["neighbourhood"][src][f"{lab}:nc"]["cos_lat_den"]
+                for k in ("nc", "META_ema", "REAL_ema"):
+                    v = fin[s]["neighbourhood"][src][f"{lab}:{k}"]
+                    nbhd_rows.append({"seed": s, "source": src, "patches": lab, "arm": k, "cells": v["cells"], **_nbdrmse(v, den)})
     pd.DataFrame(nbhd_rows).to_csv(b4_dir() / "neighbourhood.csv", index=False)
+    def _station_equal(h):                                                                                       # per (var, arm); accepts per-station entries of the first writer (station first)
+        agg = defaultdict(lambda: {"stations": 0, "s": 0.0})
+        for k, v in h["station_equal"].items():
+            parts = k.split(":")
+            if len(parts) == 3 and parts[1] in ("T2M", "U10", "V10", "MSLP") and parts[0].isdigit():              # per-station entry: station, var, arm
+                vname, arm = parts[1], parts[2]; agg[f"{vname}:{arm}"]["stations"] += 1; agg[f"{vname}:{arm}"]["s"] += (v["rmse"] ** 2) if v.get("rmse") is not None else 0.0
+            else:
+                vname, arm = parts[0], parts[1]; agg[k] = dict(v)
+        return {k: ({"stations": v["stations"], "rmse": (math.sqrt(v["s"] / v["stations"]) if v["stations"] and "s" in v else v.get("rmse"))}) for k, v in agg.items()}
+    held_station = {s: _station_equal(held[s]) for s in SEEDS}
+    for s in SEEDS:
+        held[s]["station_equal"] = held_station[s]
     held_rows = [{"seed": s, "weighting": "station", "subset": "all", "variable": k.split(":")[0], "arm": k.split(":")[1], "n": v["stations"], "rmse": v["rmse"], "unit": unit({"T2M": "2t", "U10": "10u", "V10": "10v", "MSLP": "msl"}[k.split(":")[0]])} for s in SEEDS for k, v in held[s]["station_equal"].items()]
     held_rows += [{"seed": s, "weighting": "report", "subset": lab, "variable": k.split(":")[0], "arm": k.split(":")[1], "n": v["n"], "rmse": v["rmse"], "unit": unit({"T2M": "2t", "U10": "10u", "V10": "10v", "MSLP": "msl"}[k.split(":")[0]])} for s in SEEDS for lab in ("all", "age_le_30") for k, v in held[s][lab].items()]
     pd.DataFrame(held_rows).to_csv(b4_dir() / "heldout_metrics.csv", index=False)
     # ---- held-out paired 7-day block interval (pooled SE per day → RMSE → per-seed relative gain → two-seed mean)
     held_boot = {}
-    for vname in [v for _, v in HELDOUT_VARS.values()]:
+    for vname in [n for n, _ in HELDOUT_VARS.values()]:
         acc_ = {k: [] for k in ("REAL_vs_META", "REAL_vs_NC", "META_vs_NC")}
         for dsel in res7:
             ps = {k: [] for k in acc_}
@@ -311,7 +337,7 @@ def paired() -> dict:
             for k in acc_:
                 if ps[k]:
                     acc_[k].append(float(np.mean(ps[k])))
-        held_boot[vname] = {k: _ci(v) for k, v in acc_.items()}
+        held_boot[vname] = {k: (_ci(v) if len(v) else {"mean": None, "lo": None, "hi": None, "frac_le_0": None, "n": 0}) for k, v in acc_.items()}
     out = {"J": {str(s): J[s] for s in SEEDS}, "gains_pct": {k: {str(s): v for s, v in g.items()} for k, g in gains.items()}, "mean_gain_pct": mean_gain, "bootstrap": boot, "bootstrap_main": main, "bonferroni_97p5": bonf,
            "holm_p": holm, "bootstrap_p_one_sided": p, "protections": prot, "stability": stab, "heldout_bootstrap": held_boot,
            "t2m_mslp_rmse": {str(s): {k: {c: fin[s]["physical_rmse_by_channel"][k][c] for c in ("2t", "10u", "10v", "msl")} for k in FIELDS} for s in SEEDS},
@@ -411,8 +437,12 @@ def main() -> int:
         raise SystemExit(f"BLOCKED: {X.blocked()}")
     if a.phase == "final":
         st = X.read_state()
-        if not str(st.get("state", "")).startswith("B3_PAIR_s43"):
+        # the final passes run once both seed pairs are verified; a deterministic re-scoring from a verdict state (diagnostic output fix) is
+        # allowed and ledgered, after which paired / close are re-run so that decision.json is regenerated from the fresh passes
+        if not (str(st.get("state", "")).startswith("B3_PAIR_s43") or str(st.get("state", "")).startswith("R1B_")):
             raise SystemExit(f"B4 final passes require both seed pairs verified (state B3_PAIR_s43_VERIFIED), found {st.get('state')!r}")
+        if str(st.get("state", "")).startswith("R1B_"):
+            X.ledger_add("note", stage="B4-final-rescoring", reason="deterministic re-scoring after a diagnostic-output fix (per-arm neighbourhood SSE kept); paired/close re-run afterwards", seed=a.seed, state=st.get("state"))
         if not a.limit:
             X.check_gpu_budget(1800)
         out = final(a.seed, a.workers, a.limit)
