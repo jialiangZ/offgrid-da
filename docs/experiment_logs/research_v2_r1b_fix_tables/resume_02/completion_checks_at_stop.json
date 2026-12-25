@@ -1,0 +1,64 @@
+{
+ "version_audit_ok": true,
+ "seal_2023": {
+  "SEALED_sha256": "bbdf609cb159cf72bcef4daf1594ce23f45b78629518fbfa917d97453e69b113",
+  "successor_sha256": "c6e501d673c3c39a0eba5a5b17629c9931641be81b8b855b977ee2dc22018872",
+  "current_points_to_successor": true,
+  "OPEN_exists": false
+ },
+ "a0_s42_sha_ok": true,
+ "old_r1b_run_root_unchanged": true,
+ "old_meta_s42_best_sha_ok": true,
+ "nc_stats_unchanged": true,
+ "state": "F1_BLOCKED",
+ "resume_id": "resume_02",
+ "blocks": [
+  "BLOCKED_F1"
+ ],
+ "ledger_gpu_seconds": {
+  "F0_historical": 1061.3,
+  "F1_total": 1759.2,
+  "F1_historical": 850.8,
+  "F1_resume_01": 378.3,
+  "F1_resume_02": 530.1,
+  "F2": 0.0,
+  "F3": 0.0
+ },
+ "total_s": 2820.5,
+ "total_h": 0.7835,
+ "resume_authorization_valid": false,
+ "resume_authorization_note": "False by design: a new BLOCKED_F1 is active after the stop (fail-closed)",
+ "f1_parts_present": {
+  "obs_stats_replay.json": true,
+  "physical_feature_equivalence.json": true,
+  "sensitivity_gradients.json": true,
+  "meta_reuse.json": true,
+  "heldout_identity_audit.json": true,
+  "resource_bench.json": false,
+  "ready.json": false
+ },
+ "f2_f3_dirs": [
+  false,
+  false
+ ],
+ "tmux": "no server running on /tmp/tmux-1006/default",
+ "gpu_2_3": [
+  [
+   2,
+   15
+  ],
+  [
+   3,
+   15
+  ]
+ ],
+ "numeric_read_accounting": {
+  "2008_2017": "0 (gate 148/148, opener 0)",
+  "2022_2023": "0 numeric",
+  "2024_plus": "not accessed",
+  "seed43": "not started",
+  "R2": "not started",
+  "AIFS": "0 calls"
+ },
+ "hdd_run_root_GiB": 3.389
+}

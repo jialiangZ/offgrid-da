@@ -1,0 +1,19 @@
+{
+  "engineering_fix": 3,
+  "resume_id": "resume_02",
+  "at": "2026-12-25T23:55:00+08:00",
+  "authorised_by": "docs/RESEARCH_V2_R1BFix_FINAL_RESUME_PLAN.md §1 ('仅再授权第 3 次针对 CUDA 挂起及必要授权接线的纯工程修正')",
+  "target": "the 2026-12-25 22:05 GPU hang (resume_01 smoke attempt 3: the replay part hung before its loop with the card at 0 % for 314 s; main thread in nanosleep, one child in pipe_read; the same code completed on the CPU in the same worktree and on the GPU in the main clone)",
+  "suspicion_not_finding": "fork after the parent had built its CUDA context / opened HDF5 handles (the replay loader used fork; the stats loader used fork inside the GPU smoke process) — CUDA-after-fork is the prime suspect, not an established root cause",
+  "what_changed": [
+    "scripts/research_v2_r1b_fix_audit.py: every DataLoader in the script uses the spawn start method (replay loader fork→spawn; stats-cpu loader fork→spawn) — spawn is what the Trainer, the F3 final pass and the statistics loaders of the original arms already use; collate functions are module-level (picklable); workers never touch CUDA",
+    "independent processes per phase: GPU xc-dump / CPU stats-cpu (CUDA hidden) / GPU replay / GPU bench / CPU close — no phase inherits another's CUDA context or loaders",
+    "HangGuard: faulthandler stack dump + ledgered HANG event + process-group kill after a registered window without progress (60 s first-batch / inter-batch window; whole-phase deadline xc-dump 420 s / replay 1,500 s / bench 720 s; --limit checks 120 s), heartbeats after the bitwise part and after every batch, progress print every 100 cycles; an outer `timeout` in the tmux launcher backs it",
+    "short GPU check ≤ 90 s (replay --limit 3, spawn) before the full replay; resume_01 attempt-1 GPU evidence (pinned-vs-fixed bitwise, per-cycle SSE / NC / strata bitwise, F3 META bitwise, held-out structure) reused with SHAs bound in the authorisation instead of re-running the whole smoke"
+  ],
+  "not_changed": ["model forward / operator precision / statistics domain / samples / comparison formulas", "the Skill, the consistency gate, other tools", "the scientific contract, A0, data isolation"],
+  "authorisation_wiring": ["RESUME2 constants; caps read from the authorisation (F1 = resume_01 exact used + 900 s, never reset; F2 16,200 / F3 1,800 / total 21,600); resume_authorization verifies plan2 / counter continuity / caps / archived resume_01 / fix-3 SHA / v3 record; authorize --resume-02 from the resume_01 resource stop only; formal phases call enforce_formal_launch; F2 launcher via launch_guarded + outer timeout"],
+  "gpu_seconds_before_this_fix_in_resumed_run": 378.3,
+  "f1_remaining_from_authorization": 900.0,
+  "note": "a HangGuard timeout is a DIAGNOSTIC outcome (stacks + ledger), never a scientific failure; no fourth engineering fix is authorised — if the hang persists or cannot be stably run, STOP"
+}

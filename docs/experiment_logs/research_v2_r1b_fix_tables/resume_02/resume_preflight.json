@@ -1,0 +1,53 @@
+{
+ "at": "2026-12-25T23:54:42",
+ "authorization_sha256": "85a9bb61710394a52d2e5e0276d423531aa16b74dd6048aeb44797ed041009e1",
+ "authorization_checks": {
+  "run_id": true,
+  "experiment_id": true,
+  "resume_plan": true,
+  "original_plan": true,
+  "git_head_descends_from_authorization": true,
+  "research_code_sha256": true,
+  "research_code_committed": true,
+  "historical_evidence_files_unchanged": true,
+  "ledger_prefix_unchanged": true,
+  "historical_block_archived_not_deleted": true,
+  "state_after_resume": true,
+  "accounting_boundary_at_first_authorization": true,
+  "resume2_plan": true,
+  "resume2_f1_counter_continuity": true,
+  "resume2_caps": true,
+  "resume2_resume_01_archived": true,
+  "resume2_engineering_fix_3_record_bound": true,
+  "consistency_record_pass": true,
+  "frozen_references": true
+ },
+ "m0_verification_sha256": "588e3e3f2b39a75a6d01eaf1cf38160e50973eb3c9891699c346d4dce4688733",
+ "preflight_sha256": "217cf5b795cf7704f61ea4ff502d7947750cc8cb6f1b7a363d698ed85483d57e",
+ "state": "F1_RESUMED",
+ "budget": {
+  "authorized_at": "2026-12-25T21:46:13",
+  "used_seconds": {
+   "F1": 378.3,
+   "F2": 0.0,
+   "F3": 0.0
+  },
+  "used_total_seconds": 2290.4034307956695,
+  "historical_seconds": 1912.1034307956695,
+  "caps": {
+   "F1": 1278.3,
+   "F2": 16200.0,
+   "F3": 1800.0,
+   "total": 21600.0
+  },
+  "remaining": {
+   "F1": 900.0,
+   "F2": 16200.0,
+   "F3": 1800.0
+  },
+  "remaining_total": 19309.596569204332,
+  "running": {},
+  "ok": true
+ },
+ "resume_01_used_seconds_at_stop": 378.3
+}

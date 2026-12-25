@@ -1,0 +1,74 @@
+{
+ "state": "F1_BLOCKED",
+ "history": [
+  {
+   "state": "PREREGISTERED",
+   "at": "2026-12-25T15:21:16",
+   "git_head": "852d9847fb3ef5f56b5aa7c188efc82e13982332"
+  },
+  {
+   "state": "F0_BLOCKED",
+   "at": "2026-12-25T15:21:29",
+   "git_head": "852d9847fb3ef5f56b5aa7c188efc82e13982332"
+  },
+  {
+   "state": "F0_BLOCKED",
+   "at": "2026-12-25T15:21:55",
+   "git_head": "6c17c954ee55bb04f5656ecce9b3635f5037fd9a"
+  },
+  {
+   "state": "F0_PREREGISTERED",
+   "at": "2026-12-25T15:36:53",
+   "git_head": "806d50d0791136836c362f643a5767838e7e1fc8"
+  },
+  {
+   "state": "F0_PREREGISTERED",
+   "at": "2026-12-25T15:49:03",
+   "git_head": "806d50d0791136836c362f643a5767838e7e1fc8"
+  },
+  {
+   "state": "F0_BLOCKED",
+   "at": "2026-12-25T15:49:17",
+   "git_head": "540f69d6310d50cca6ac0ca22bb3a43e3a79fa7b"
+  },
+  {
+   "state": "F0_PREREGISTERED",
+   "at": "2026-12-25T18:22:23",
+   "git_head": "8b6e64114fb41f65ceda99ef2da70bd2f80d1d1a"
+  },
+  {
+   "state": "F1_BLOCKED",
+   "at": "2026-12-25T21:46:13",
+   "git_head": "f9c5d225d5a8e42d2e9cbac0323693030d9429d0"
+  },
+  {
+   "state": "F1_RESUMED",
+   "at": "2026-12-25T22:19:03",
+   "git_head": "8f58ae54cd7ebdb272973e4d328c8c7ed8a6b4be"
+  },
+  {
+   "state": "F1_BLOCKED",
+   "at": "2026-12-25T23:54:42",
+   "git_head": "a8827012969417620a3114e0d2fa1812d3c93bbd"
+  },
+  {
+   "state": "F1_RESUMED",
+   "at": "2026-12-26T00:32:50",
+   "git_head": "a8827012969417620a3114e0d2fa1812d3c93bbd"
+  }
+ ],
+ "at": "2026-12-26T00:32:50",
+ "git_head": "a8827012969417620a3114e0d2fa1812d3c93bbd",
+ "protocol_sha256": "b9c769239bee7f88e4e1497b24c49d44fc831c34891ed24eb69392ae483b63e7",
+ "f0_f1_gpu_hours": 0.5311,
+ "authorization_sha256": "85a9bb61710394a52d2e5e0276d423531aa16b74dd6048aeb44797ed041009e1",
+ "authorization_revision": 4,
+ "reason": "BLOCKED_F1 (harness defect in the bench projection; no fourth engineering fix authorised)",
+ "new_F1_used_seconds": 378.3,
+ "new_F1_remaining_seconds": 341.7,
+ "engineering_fixes": "2 of 2 used",
+ "undiagnosed": "attempt 3 replay hang (GPU), see logs/f1_smoke_gpu_attempt3_replay_hung_killed.log",
+ "resume_id": "resume_02",
+ "resume_02_F1_used_seconds": 530.1,
+ "F1_remaining_seconds": 369.9
+}

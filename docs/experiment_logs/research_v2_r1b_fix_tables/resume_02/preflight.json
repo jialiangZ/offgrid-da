@@ -1,0 +1,433 @@
+{
+ "at": "2026-12-25T23:51:27",
+ "git_head": "a8827012969417620a3114e0d2fa1812d3c93bbd",
+ "run_id": "20261225T072101Z",
+ "cuda_hidden": true,
+ "gpu_seconds": 0.0,
+ "wall_seconds": 56.7,
+ "ok": true,
+ "checks": {
+  "syntax_import": {
+   "ok": true,
+   "seconds": 0.5,
+   "scripts": [
+    "research_v2_r1b_fix_audit.py",
+    "research_v2_r1b_fix_preflight.py",
+    "research_v2_r1b_fix_prereg.py",
+    "research_v2_r1b_fix_resume.py",
+    "research_v2_r1b_fix_score.py",
+    "research_v2_r1b_fix_train.py"
+   ],
+   "imports": {
+    "research_v2_r1b_fix_prereg": true,
+    "research_v2_r1b_fix_audit": true,
+    "research_v2_r1b_fix_train": true,
+    "research_v2_r1b_fix_score": true,
+    "research_v2_r1b_fix_resume": true
+   },
+   "bad": []
+  },
+  "loaders": {
+   "ok": true,
+   "seconds": 14.5,
+   "contexts": {
+    "fork": {
+     "ok": true,
+     "seconds": 0.4,
+     "n": 2,
+     "worker_cuda": [
+      false,
+      false
+     ]
+    },
+    "spawn": {
+     "ok": true,
+     "seconds": 3.7,
+     "n": 2,
+     "worker_cuda": [
+      false,
+      false
+     ]
+    }
+   },
+   "collate_r1b_spawn": {
+    "ok": true,
+    "keys": [
+     "background",
+     "background_normalized",
+     "eval_only",
+     "hour",
+     "index",
+     "month",
+     "observations",
+     "purpose",
+     "role",
+     "sample_id",
+     "source_status",
+     "target",
+     "target_normalized",
+     "year"
+    ]
+   },
+   "heldout": {
+    "ok": true,
+    "n": 3830,
+    "n_scored": 2951,
+    "n_Td_unscored": 879,
+    "keys": [
+     "age_h",
+     "elev_m",
+     "funnel_summary",
+     "heldout",
+     "lat",
+     "latency_min",
+     "latest_slot",
+     "lon",
+     "n",
+     "n_negative_latency_records",
+     "n_position_inconsistent_records_excluded",
+     "n_position_inconsistent_tokens",
+     "position_inconsistent_stations",
+     "position_rule",
+     "slot_age_h",
+     "slot_latency_min",
+     "slot_mask",
+     "slot_quality",
+     "slot_values",
+     "source",
+     "station_gid",
+     "station_idx",
+     "station_name",
+     "status",
+     "value",
+     "variable"
+    ],
+    "roles_all_heldout": true,
+    "n_names": 884,
+    "collate_refuses_heldout": true,
+    "dtypes": {
+     "station_gid": "int32",
+     "station_idx": "int32",
+     "variable": "int8",
+     "value": "float64"
+    }
+   },
+   "stats_pairs_spawn": {
+    "ok": true,
+    "n": 2,
+    "aircraft_tokens": [
+     44665,
+     40146
+    ]
+   }
+  },
+  "identity_accumulators": {
+   "ok": true,
+   "seconds": 0.0,
+   "true_stations_by_gid": 3,
+   "distinct_local_idx": 2,
+   "reports": 5,
+   "station_10_reports": 2,
+   "local_0_reports": 3
+  },
+  "stats_cpu_paths": {
+   "ok": true,
+   "seconds": 7.7,
+   "keys": {
+    "aircraft/T": {
+     "n_d": [
+      84811,
+      84811
+     ],
+     "n_y": [
+      84811,
+      84811
+     ],
+     "d_mean_bitwise": true,
+     "d_std_bitwise": true,
+     "y_mean_bitwise": true,
+     "y_std_bitwise": true,
+     "max_abs_diff": 0.0
+    },
+    "aircraft/U": {
+     "n_d": [
+      84305,
+      84305
+     ],
+     "n_y": [
+      84305,
+      84305
+     ],
+     "d_mean_bitwise": true,
+     "d_std_bitwise": true,
+     "y_mean_bitwise": true,
+     "y_std_bitwise": true,
+     "max_abs_diff": 0.0
+    },
+    "aircraft/V": {
+     "n_d": [
+      84305,
+      84305
+     ],
+     "n_y": [
+      84305,
+      84305
+     ],
+     "d_mean_bitwise": true,
+     "d_std_bitwise": true,
+     "y_mean_bitwise": true,
+     "y_std_bitwise": true,
+     "max_abs_diff": 0.0
+    },
+    "drifter/MSLP": {
+     "n_d": [
+      8320,
+      8320
+     ],
+     "n_y": [
+      8320,
+      8320
+     ],
+     "d_mean_bitwise": true,
+     "d_std_bitwise": true,
+     "y_mean_bitwise": true,
+     "y_std_bitwise": true,
+     "max_abs_diff": 0.0
+    },
+    "drifter/T2M": {
+     "n_d": [
+      6444,
+      6444
+     ],
+     "n_y": [
+      6444,
+      6444
+     ],
+     "d_mean_bitwise": true,
+     "d_std_bitwise": true,
+     "y_mean_bitwise": true,
+     "y_std_bitwise": true,
+     "max_abs_diff": 0.0
+    },
+    "metar/MSLP": {
+     "n_d": [
+      17793,
+      17793
+     ],
+     "n_y": [
+      17793,
+      17793
+     ],
+     "d_mean_bitwise": true,
+     "d_std_bitwise": true,
+     "y_mean_bitwise": true,
+     "y_std_bitwise": true,
+     "max_abs_diff": 0.0
+    },
+    "metar/T2M": {
+     "n_d": [
+      44881,
+      44881
+     ],
+     "n_y": [
+      44881,
+      44881
+     ],
+     "d_mean_bitwise": true,
+     "d_std_bitwise": true,
+     "y_mean_bitwise": true,
+     "y_std_bitwise": true,
+     "max_abs_diff": 0.0
+    },
+    "metar/Td": {
+     "n_d": [
+      0,
+      0
+     ],
+     "n_y": [
+      44591,
+      44591
+     ],
+     "d_mean_bitwise": true,
+     "d_std_bitwise": true,
+     "y_mean_bitwise": true,
+     "y_std_bitwise": true,
+     "max_abs_diff": 0.0
+    },
+    "metar/U10": {
+     "n_d": [
+      43435,
+      43435
+     ],
+     "n_y": [
+      43435,
+      43435
+     ],
+     "d_mean_bitwise": true,
+     "d_std_bitwise": true,
+     "y_mean_bitwise": true,
+     "y_std_bitwise": true,
+     "max_abs_diff": 0.0
+    },
+    "metar/V10": {
+     "n_d": [
+      43435,
+      43435
+     ],
+     "n_y": [
+      43435,
+      43435
+     ],
+     "d_mean_bitwise": true,
+     "d_std_bitwise": true,
+     "y_mean_bitwise": true,
+     "y_std_bitwise": true,
+     "max_abs_diff": 0.0
+    }
+   },
+   "knn_false_idx_shapes": [
+    [
+     7320,
+     0
+    ]
+   ],
+   "independent_seconds_2cycles": 5.79,
+   "hxc_phys_float32_output_diagnostic": {
+    "aircraft/T": {
+     "n": 84811,
+     "mean_d": 0.09688131541976194,
+     "abs_diff_mean_d_vs_numpy": 3.5844969492604406e-09
+    },
+    "aircraft/U": {
+     "n": 84305,
+     "mean_d": -0.6261569751884724,
+     "abs_diff_mean_d_vs_numpy": 1.0945788719851635e-10
+    },
+    "aircraft/V": {
+     "n": 84305,
+     "mean_d": -0.38609090178338445,
+     "abs_diff_mean_d_vs_numpy": 5.613805531545779e-10
+    },
+    "drifter/MSLP": {
+     "n": 8320,
+     "mean_d": -79.923828125,
+     "abs_diff_mean_d_vs_numpy": 0.00017216928017660393
+    },
+    "drifter/T2M": {
+     "n": 6444,
+     "mean_d": 0.33570366923961487,
+     "abs_diff_mean_d_vs_numpy": 8.28141561437512e-08
+    },
+    "metar/MSLP": {
+     "n": 17793,
+     "mean_d": 12.335205997442815,
+     "abs_diff_mean_d_vs_numpy": 1.4424866137119352e-05
+    },
+    "metar/T2M": {
+     "n": 44881,
+     "mean_d": 0.6707914090672373,
+     "abs_diff_mean_d_vs_numpy": 1.8825411562950478e-08
+    },
+    "metar/Td": {
+     "n": 0,
+     "mean_d": null,
+     "abs_diff_mean_d_vs_numpy": null
+    },
+    "metar/U10": {
+     "n": 43435,
+     "mean_d": -0.02403837491053122,
+     "abs_diff_mean_d_vs_numpy": 1.1980968994684815e-10
+    },
+    "metar/V10": {
+     "n": 43435,
+     "mean_d": 0.07462831399678319,
+     "abs_diff_mean_d_vs_numpy": 3.2214234058081104e-10
+    }
+   },
+   "note": "the float64 Points operator reproduces the B1 numpy path bitwise; the _hxc_phys float32 output cast is the located residual of the earlier attempts (diagnostic)"
+  },
+  "meta_bitwise_cpu": {
+   "ok": true,
+   "seconds": 12.7,
+   "forward_bitwise": true,
+   "h_norm_bitwise": true,
+   "real_mode_responds_with_meta_weights": true,
+   "a0_and_forward_s": 10.0,
+   "tokens": {
+    "metar": 17363,
+    "aircraft": 31864,
+    "drifter": 10556
+   }
+  },
+  "authorization": {
+   "ok": true,
+   "seconds": 0.0,
+   "skipped": "real root is at the resume_01 stop — rev-1 recovery cases are historical (passed 2026-12-25, resume_01/preflight.json sha256 0e275e6b2fda5ce0)",
+   "cases": {}
+  },
+  "watchdog": {
+   "ok": true,
+   "seconds": 0.0,
+   "skipped": "the watchdog cases pre-authorise through the rev-1 path; real root is at the resume_01 stop (watchdog unchanged since the 2026-12-25 PASS; covered by the F2 budget_watchdog unit logic and the watchdog's default validation estimate)"
+  },
+  "resume_02_authorization": {
+   "ok": true,
+   "seconds": 21.1,
+   "cases": {
+    "resume_02_authorize_positive_caps_and_continuity": {
+     "ok": true,
+     "rc": 0,
+     "expected_ok": true,
+     "tail": "core.layout_and_single_source\"], \"tests\": {\"passed\": 58, \"failed\": 0, \"skipped\": 0, \"errors\": 0}, \"require_pass_record_ok\": true, \"code_fingerprint\": \"4ccad5b4b3a3fbbf0c148293c1a705fc1036c11f4d73d552bb59e5480c02fe2b\", \"tool_version\": \"3\"}}\n"
+    },
+    "resume_02_status_counter_not_reset": {
+     "ok": true
+    },
+    "resume_02_double_refused": {
+     "ok": true,
+     "rc": 1,
+     "expected_ok": false,
+     "tail": "resume_02 requires the resume_01 authorisation in place and has no second edition (the FINAL_RESUME_PLAN authorises one continuation)\n"
+    },
+    "resume_02_wrong_state_refused": {
+     "ok": true,
+     "rc": 1,
+     "expected_ok": false,
+     "tail": "the only authorised recovery is F1_BLOCKED / BLOCKED_RESOURCE (the resume_01 resource stop); found 'F1_RESUMED' / ['BLOCKED_RESOURCE']\n"
+    },
+    "resume_02_other_block_refused": {
+     "ok": true,
+     "rc": 1,
+     "expected_ok": false,
+     "tail": "the only authorised recovery is F1_BLOCKED / BLOCKED_RESOURCE (the resume_01 resource stop); found 'F1_BLOCKED' / ['BLOCKED_F1', 'BLOCKED_RESOURCE']\n"
+    },
+    "resume_02_f2_started_refused": {
+     "ok": true,
+     "rc": 1,
+     "expected_ok": false,
+     "tail": "F2 / F3 artefacts already exist — resume_02 only covers the remaining F1 acceptance\n"
+    },
+    "resume_02_without_fix3_record_refused": {
+     "ok": true,
+     "rc": 1,
+     "expected_ok": false,
+     "tail": "engineering fix record missing: /tmp/opencode/r1b_fix_preflight_root/r2fix/20261225T072101Z/resume_02/engineering_fix_3.json\n"
+    },
+    "resume_02_reset_cap_detected": {
+     "ok": true
+    },
+    "resume_02_understated_resume_01_usage_detected": {
+     "ok": true
+    }
+   }
+  },
+  "cleanup": {
+   "ok": true,
+   "seconds": 0.1
+  }
+ },
+ "reuse_proof": {
+  "ok": true,
+  "note": "the code-identity proof (byte-identical numeric paths since 6b5f774) is recorded in resume_01/m0_verification.json; the empirical bitwise row reproduction runs in the GPU smoke"
+ }
+}

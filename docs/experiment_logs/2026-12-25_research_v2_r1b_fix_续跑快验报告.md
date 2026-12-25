@@ -1,4 +1,6 @@
 # research_v2_r1b_fix ｜ 续跑快验报告（resume_01：F1 门禁补齐 → REAL s42 → 2021 裁决）
+> **最终续跑指向（2026-12-25 23:54 → 12-26 00:33，resume_02）**：最后一次授权续跑——META 全量复用与留出身份审计在 1,460 周期上通过、统计逐位、CUDA 挂起解决；资源基准因验收脚本缺陷未完成（第 4 次修正未授权）→ `F1_BLOCKED (BLOCKED_F1)`，REAL s42 仍未重训。见 [最终续跑快验报告](2026-12-26_research_v2_r1b_fix_最终续跑快验报告_resume_02.md)。本报告正文不改。
+
 
 > 实验 ID `research_v2_r1b_fix` ｜ 报告日期 **2026-12-25**（续跑 21:46 → 22:11 CST）｜ 续跑协议 [`docs/RESEARCH_V2_R1BFix_RESUME_PLAN.md`](../RESEARCH_V2_R1BFix_RESUME_PLAN.md) @ `a752e968…`（交付 `e9c710e1…`）；原计划 @ `d91a6e2…` ｜ 运行 ID `20261225T072101Z` ｜ 续跑运行记录 [`2026-12-25_research_v2_r1b_fix_续跑运行记录.md`](2026-12-25_research_v2_r1b_fix_续跑运行记录.md)；原停止记录 [快验报告](2026-12-25_research_v2_r1b_fix_新息修复快验报告.md) / [运行记录](2026-12-25_research_v2_r1b_fix_运行记录.md) 保留 ｜ 小表 `research_v2_r1b_fix_tables/resume_01/`
 

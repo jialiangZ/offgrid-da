@@ -1,0 +1,312 @@
+{
+ "experiment_id": "research_v2_r1b_fix",
+ "run_id": "20261225T072101Z",
+ "revision": 4,
+ "authorized_at": "2026-12-25T23:54:42",
+ "accounting_since": "2026-12-25T21:46:13",
+ "reason": "final continuation per docs/RESEARCH_V2_R1BFix_FINAL_RESUME_PLAN.md (user approval 2026-12-25 22:57 HKT): finish the remaining F1 acceptance → REAL s42 from the original init → F3; F1 remaining 900 s from now on top of resume_01's exact used (never reset), F2 ≤ 16,200 s, F3 ≤ 1,800 s, cumulative ≤ 21,600 s; engineering fix 3 = the CUDA hang only",
+ "user_approval": {
+  "research_decision_at": "2026-12-25 19:00 HKT",
+  "channel": "explicit user approval in the executing session (RESUME_PLAN header: 用户已明确批准续跑)",
+  "scope": "ONE last continuation: finish the remaining F1 acceptance → REAL s42 from the original init → F3; no further engineering fix or continuation afterwards",
+  "final_resume_approval_at": "2026-12-25 22:57 HKT"
+ },
+ "plans": {
+  "original": {
+   "path": "docs/RESEARCH_V2_R1BFix_INNOVATION_UNIT_PLAN.md",
+   "commit": "d91a6e26464af5faa6f991ace7829b0c3cb1f7c3",
+   "content_sha256": "0503b6f4f1e859b1a67dbc283d72ccf4c96df7f193dbb322836b70fb9e2db87d",
+   "checks": {
+    "path": "docs/RESEARCH_V2_R1B_OBSERVATION_ATTRIBUTION_PLAN.md",
+    "content_sha256": "ec4f0795cf7315f79b4b4af09b89df085f1310d99984db5059e72ac857f5b108",
+    "content_sha256_ok": true,
+    "plan_commit": "94ed52b67bdb85b8fefbc8419f8f0ae580491420",
+    "commit_is_ancestor_of_HEAD": true,
+    "git_head": "af8d6fc41fe026831a6739ef1abd5b37f7225d75",
+    "delivery_sha": "a1d839ec43aa885f2e2f286ef7d598ffc8479fe2",
+    "head_is_delivery_or_descendant": true,
+    "ok": true
+   }
+  },
+  "resume": {
+   "path": "docs/RESEARCH_V2_R1BFix_RESUME_PLAN.md",
+   "commit": "a752e968c1423305d731936d5c669cba32c1e928",
+   "content_sha256": "5b1469362d2af4177178826d385e7b59c2c665492c3550c4665e0fc7a6a8c0b1",
+   "checks": {
+    "path": "docs/RESEARCH_V2_R1BFix_RESUME_PLAN.md",
+    "content_sha256": "5b1469362d2af4177178826d385e7b59c2c665492c3550c4665e0fc7a6a8c0b1",
+    "content_sha256_ok": true,
+    "plan_commit": "a752e968c1423305d731936d5c669cba32c1e928",
+    "plan_commit_is_ancestor": true,
+    "baseline": "26361ed2d3f29fbc84e25bd130f3afa155a6cc01",
+    "baseline_is_ancestor": true,
+    "git_head": "af8d6fc41fe026831a6739ef1abd5b37f7225d75",
+    "ok": true
+   }
+  }
+ },
+ "baseline": {
+  "stop_delivery_sha": "26361ed2d3f29fbc84e25bd130f3afa155a6cc01",
+  "resume_delivery_sha": "e9c710e1affa09b71e86ceb67ca137f8e136ded0",
+  "executing_head": "af8d6fc41fe026831a6739ef1abd5b37f7225d75",
+  "origin_main": "af8d6fc41fe026831a6739ef1abd5b37f7225d75"
+ },
+ "code": {
+  "git_head": "a8827012969417620a3114e0d2fa1812d3c93bbd",
+  "origin_main": "a8827012969417620a3114e0d2fa1812d3c93bbd",
+  "research_code_sha256": "aef49264df08cebdd2df6d5c91de89e33a28ac605c1780cb61530b6a15f0f9bd",
+  "research_code_files": {
+   "src/offgrid_da/research_v2/r1b/__init__.py": "b43d0ecd1214d1ab2fe7471f56c34568ee1a485588b0c7604953f6cad4f60b77",
+   "src/offgrid_da/research_v2/r1b/base.py": "1ef1863deb451cc6983716f4336a4403f851697a365eeaf423d8676643eef538",
+   "src/offgrid_da/research_v2/r1b/binding.py": "6c27c806e8a4fc96a1b4c04acd89af1808636e5f9145b7888bbb0ede87085252",
+   "src/offgrid_da/research_v2/r1b/common.py": "f21991987f85841fd55d1c724fccb6d61f9186010ef61f5ac1f395bf62df9edb",
+   "src/offgrid_da/research_v2/r1b/data.py": "245d0a655fbf25447d05b4b92bd857b8523b083c7acd00c79293e4e8602bbec1",
+   "src/offgrid_da/research_v2/r1b/fixref.py": "9a8926ed6394a3ac03b27aca3a074f5ac107324d08949915a3b56556c9bdfecf",
+   "src/offgrid_da/research_v2/r1b/model.py": "bfc54857eb26247ad8961197be37837400c1e1fc65789e8b42439e3e80e14105",
+   "src/offgrid_da/research_v2/r1b/obs.py": "d7057aacd218c8bbc9c704cf66df1c91f11325bb0427979963e6ca2ad9a36cb9",
+   "src/offgrid_da/research_v2/r1b/train.py": "e2018fb037ecffbdae73e86cea8dbaacbbf422a59fed1af1bdcfa6a4ad717772",
+   "scripts/research_v2_r1b_audit.py": "415da4f68160fbd567356ce2adfc5c941cc8b48443a88de62525d1d6394ec361",
+   "scripts/research_v2_r1b_fix_audit.py": "d1e9a0920fa1047d1a20b8de845148b6d0ec91b1763a579528c6208434a076b9",
+   "scripts/research_v2_r1b_fix_preflight.py": "2f952e0617ca2237661367c62a0bcc5b2a619a7fa1e07eae67c40dd5de6fe813",
+   "scripts/research_v2_r1b_fix_prereg.py": "3b66688f03569f6c5a274445ac7fad1849f785715dfb2f34dbad8b17ca15cbb0",
+   "scripts/research_v2_r1b_fix_resume.py": "1fa8399bb27a747413763716bd16d526f72abecbd8c3c3d43954f3512c7f5c08",
+   "scripts/research_v2_r1b_fix_score.py": "83bab577ea0c24fb541c3eed45087e227225870de8c7f77ca6b2ea5d257ac2c4",
+   "scripts/research_v2_r1b_fix_train.py": "4dfda73b9d8f92ea861da748d91839f32c7ac621c415bd35859f17c9d7a3d061",
+   "scripts/research_v2_r1b_prereg.py": "3f0fa7281f09e1d74ac2a670076d7839c346e4b3709bf7b3cdc459693113f7c4",
+   "scripts/research_v2_r1b_score.py": "34ee7cd7720d9b1579243063d6076e6a5d7a6bafce00077c00c89b89e482972b",
+   "scripts/research_v2_r1b_smoke.py": "cb572f2d77d48ce4e621f268b1fcce580eea1e81712e5f1acbf55f0e13f9dbe2",
+   "scripts/research_v2_r1b_train.py": "6b9d8922fdde9bdf2b2ecfea6d88b2e5a5a9942cb4a590ca66131dbfb53fd235"
+  },
+  "clean": true
+ },
+ "historical_evidence": {
+  "files": {
+   "f0/protocol.json": "b9c769239bee7f88e4e1497b24c49d44fc831c34891ed24eb69392ae483b63e7",
+   "f0/f0_close.json": "e4ddd8fbe54ca67d73e1773fa62e7cd50c53c01e21cbc1a18182a33679ee5c6d",
+   "f0/f0_close_attempt1_2failed.json": "15b41f1ec8d0f5a28a1b541c38255494f298e8116012faab45c6e7d1e37d2d27",
+   "f1/partial_summary.json": "4bc81cdd9ee8c0e58b180b98c3e10eabc2304882e6be28eccff1521606ce302c",
+   "f1/completion_checks_at_stop.json": "c8021bc913b5f351a414b2b737883fde9083623b60938e2899cfe161799826e4",
+   "f1/physical_feature_equivalence.json": "780642b2d102125fa7e774b9f03d7cd0582f366304bac6e9073902a8aaf3a0f1",
+   "f1/sensitivity_gradients.json": "b273325b0ab88a816ed6e68fdc18feac960f63ec62713cf3aff6ce98d188fb5b",
+   "f1/obs_stats_replay_attempt3_pure_atol_check.json": "aed1de033fcd6500ca5faffb417a6718b89c1a92a3569314a44380332fb77224",
+   "f1/obs_stats_replay_attempt4_gpu_fma_residual.json": "b406c8e85e8d3dcb9641568fe03d414471a70c4ece529bc423e46cdb7eab8546",
+   "resume_01/BLOCKED_RESOURCE.archived": "622852ae7ddc02d5a22159f185ec6442ef8849343f325669a0fb045d637de010",
+   "resume_02/BLOCKED_RESOURCE.archived": "c3348255cc0324d87bce11e7bd219c643abdacc8061b3d88666014ad3fcd6b87",
+   "f1/preflight_cpu/heldout_identity_audit_smoke.json": "15c998992002b3979b7bf51c39b1a0b0c8b395744ed3e4316554fb1a3857557b",
+   "f1/preflight_cpu/meta_reuse_smoke.json": "e7e6ea94f969cf91a981b9a12131d6a5448c1386704f43a71334cd069707f245",
+   "f1/preflight_cpu/obs_stats_replay_smoke.json": "63dd981a36a1bf8bedaac7fe835f04877929e56f232d7a9a8f056a858556e614",
+   "f1/preflight_cpu/smoke.json": "275aae8f5db461599cc061dd261e685f47225af2a926c93012ee9a924a0a4917",
+   "f1/preflight_cpu/xc_dump_smoke.json": "3cbf46d50d1112c1ee5f3d8f17b1833d2f07ddcad7605fb2195483903c2f3083",
+   "f1/smoke_attempt1_bench_quantile_crash/f3/final_s42.json": "65fb03677e19b710aa58a47a3b7831d42c7c5f85ed165176789e0a5bb9221f7a",
+   "f1/smoke_attempt1_bench_quantile_crash/f3/heldout_per_day.json": "cccb6feeda5e459dde965254d2ffb10c6b9928ce181dfeaa13d6c40e9609deb2",
+   "f1/smoke_attempt1_bench_quantile_crash/f3/heldout_per_station_gid.json": "30c88a39518db948c8a656f0c09ecf016e0c75f5730260ba3680ea4a89acf10d",
+   "f1/smoke_attempt1_bench_quantile_crash/f3/heldout_s42.json": "c8e32e5ee81bbb251812f8cc9a1d17973f7420bf1f92824d643dd28b4006894e",
+   "f1/smoke_attempt1_bench_quantile_crash/heldout_identity_audit_smoke.json": "79943a294abbcefee9046c08a8e3e11e393df66b157a10850be0deba992db1f9",
+   "f1/smoke_attempt1_bench_quantile_crash/meta_reuse_smoke.json": "ca3773247ad86b066fd8d3631e54a3c097e0f96a56ec44495b1096c5fa5d02f4",
+   "f1/smoke_attempt1_bench_quantile_crash/obs_stats_replay_smoke.json": "b18f69396d07778c6e951dee45f548861fe5986685f8a60f18f19e0b9ccad7c1",
+   "f1/smoke_attempt1_bench_quantile_crash/xc_dump_smoke.json": "7fd90c2d287efa71ff0e778e1643e741d91ee27ad41c63ddf1fb6c92e797ba59",
+   "f1/smoke_attempt2_worktree_symlinks_missing/obs_stats_replay_smoke.json": "da8f7f5cd22ab76c7ed5c48d944fc74f4f0667c8d4489e39cc612e95f744bb73",
+   "f1/smoke_attempt2_worktree_symlinks_missing/xc_dump_smoke.json": "8fa84fa62142a903fd311521ee6e19e0406e23f1735558c4fc70bff66b85d2a5",
+   "f1/smoke_attempt3_replay_hung_killed/obs_stats_replay_smoke.json": "5582509db4fe020aa6dbbeb6be01964674b3d3e07d0c792150bcf1cee41ab0c0",
+   "f1/smoke_attempt3_replay_hung_killed/xc_dump_smoke.json": "b0529e6b6c829635c4afc459634c4a442d04225886c828a0144fdb62555fe763",
+   "resume_01/authorization_rev1.json": "91ee4dcb8875b30b13941353c6c231eab160df1ee0327ab086d03ac8d9e9016a",
+   "resume_01/authorization_rev2.json": "48a97a1aa823b94a6d82864cdb311a702f915fc0daa0feaa013aede2ef3add16",
+   "resume_01/completion_checks_at_stop.json": "a302427ab13a30e61a8194f08f38c09088c303bd56e94bf5fd0be643e02510f5",
+   "resume_01/engineering_fix_1.json": "31da8cc07a5cba482d8c450913ad84c44e2d08940d753a74a86fe6a6815cd363",
+   "resume_01/engineering_fix_2.json": "89b279d194a2cde1fcac2ff4279c7e4404d25625831e2980399e9de1ed49d12d",
+   "resume_01/m0_verification.json": "588e3e3f2b39a75a6d01eaf1cf38160e50973eb3c9891699c346d4dce4688733",
+   "resume_01/preflight.json": "217cf5b795cf7704f61ea4ff502d7947750cc8cb6f1b7a363d698ed85483d57e",
+   "resume_01/resume_preflight.json": "fa9d9aaa779b559bc10f653b595f324868e45251ce599efeb618cc482e6c9747",
+   "resume_02/resume_01_evidence.json": "639f78b11137690f286777fce9b236fbd5a26c884bd09f09c5b29bb2890bc1b0"
+  },
+  "ledger_n_events": 67,
+  "ledger_prefix_sha256": "2a38cd648cdf607dd43e6c343fcaae45dec63a9c4c0a8466e11dbf5825c4f8c5",
+  "state_history_before": [
+   {
+    "state": "PREREGISTERED",
+    "at": "2026-12-25T15:21:16",
+    "git_head": "852d9847fb3ef5f56b5aa7c188efc82e13982332"
+   },
+   {
+    "state": "F0_BLOCKED",
+    "at": "2026-12-25T15:21:29",
+    "git_head": "852d9847fb3ef5f56b5aa7c188efc82e13982332"
+   },
+   {
+    "state": "F0_BLOCKED",
+    "at": "2026-12-25T15:21:55",
+    "git_head": "6c17c954ee55bb04f5656ecce9b3635f5037fd9a"
+   },
+   {
+    "state": "F0_PREREGISTERED",
+    "at": "2026-12-25T15:36:53",
+    "git_head": "806d50d0791136836c362f643a5767838e7e1fc8"
+   },
+   {
+    "state": "F0_PREREGISTERED",
+    "at": "2026-12-25T15:49:03",
+    "git_head": "806d50d0791136836c362f643a5767838e7e1fc8"
+   },
+   {
+    "state": "F0_BLOCKED",
+    "at": "2026-12-25T15:49:17",
+    "git_head": "540f69d6310d50cca6ac0ca22bb3a43e3a79fa7b"
+   },
+   {
+    "state": "F0_PREREGISTERED",
+    "at": "2026-12-25T18:22:23",
+    "git_head": "8b6e64114fb41f65ceda99ef2da70bd2f80d1d1a"
+   },
+   {
+    "state": "F1_BLOCKED",
+    "at": "2026-12-25T21:46:13",
+    "git_head": "f9c5d225d5a8e42d2e9cbac0323693030d9429d0"
+   },
+   {
+    "state": "F1_RESUMED",
+    "at": "2026-12-25T22:19:03",
+    "git_head": "8f58ae54cd7ebdb272973e4d328c8c7ed8a6b4be"
+   }
+  ],
+  "block": {
+   "name": "BLOCKED_RESOURCE",
+   "sha256": "c3348255cc0324d87bce11e7bd219c643abdacc8061b3d88666014ad3fcd6b87",
+   "text": "2026-12-25T22:19:03 resumed F1 stopped: new-F1 allowance 720 s − used 378.3 s (smoke attempt 1 bench rows 49.3 s; attempt 2 worktree symlinks 15.0 s; attempt 3 replay hang killed 314.0 s) = 341.7 s remaining < needed ≈ 500 s (smoke 100 + xc-dump 60 + replay 250 + bench 90); engineering-fix quota before the F1 gate exhausted (2 of 2: bench timing rows; accounting boundary); the attempt-3 hang (CUDA-specific, before the replay loop) is undiagnosed and its fix would be engineering fix 3 — not authorised by RESUME_PLAN §1",
+   "archived_to": "resume_02/BLOCKED_RESOURCE.archived"
+  }
+ },
+ "historical_gpu_seconds": {
+  "F0": 1061.3034307956696,
+  "F1": 850.8,
+  "F2": 0.0,
+  "F3": 0.0,
+  "total": 1912.1034307956695,
+  "n_gpu_events": 14,
+  "by_stage": {
+   "F0-regression": 383.8066155910492,
+   "F1-attempt1-crash-before-any-result": 75.0,
+   "F1-attempt2-crash-before-any-result": 75.0,
+   "F1-stats-replay": 41.1,
+   "F1-physical-feature-equivalence": 6.1,
+   "F1-sensitivity-gradients": 15.0,
+   "F1-attempt3-crash-replay-worker-abort": 60.0,
+   "F1-attempt4-crash-replay-heldout-unpack": 60.0,
+   "F1-attempt5-crash-cpu-device-mismatch": 25.0,
+   "F1-attempt6-killed-stats-in-progress": 80.0,
+   "F1-attempt7-killed-cpu-knn-in-stats-path": 373.0,
+   "F1-smoke-smoke": 49.3
+  },
+  "reported_hours_at_stop": 0.5311
+ },
+ "remaining_seconds": {
+  "F1": 900.0,
+  "F2": 16200.0,
+  "F3": 1800.0,
+  "total_cap": 21600.0,
+  "cumulative_remaining_at_authorization": 19309.596569204332,
+  "rule": "stage remaining = min(cap − used since the FIRST authorization, 6 h − used − reserved later stages); F3's allowance is never borrowed; no re-issue resets any counter"
+ },
+ "allowed_recovery": {
+  "from_state": "F1_BLOCKED",
+  "block": "BLOCKED_RESOURCE",
+  "to_state": "F1_RESUMED",
+  "resume_id": "resume_02",
+  "scope": "this run id only; one continuation; any new STOP / BLOCKED takes effect immediately"
+ },
+ "frozen": {
+  "a0_s42_best_sha256": "8bfdb03ac601b859bd949fca350db28e2680343c05863856e5894f9e20d8dbb3",
+  "u_init_sha256": "2a5e65cee1a8e85b71a62f33d5803310cefc02d4d6ac6ca6ccfe4f9f2be220e7",
+  "obs_stats_s42_sha256": "f17ca2d67040a1139deb91faf9b4ec93f1911cf5d866cfdf75b41ce8fb89f7f2",
+  "stations_csv_sha256": "74ae9963d276e49bab4a24bba73f7d01191a6b933e239c5e1f80bbcc5825cc87",
+  "old_meta_s42_best_sha256": "d10edc7bb7882187b9f0193af2642b276676c0379ffcbf6680cb6fbec984a922",
+  "innovation_contract": "unit_correct_v1",
+  "parameters": 385204,
+  "steps": 43840,
+  "epochs": 10,
+  "selection": "min EMA composite per full 2021 validation",
+  "verdict_thresholds": {
+   "main_gain_min_pct": 0.01,
+   "boot": {
+    "n": 5000,
+    "seed": 20261223,
+    "block_days": 7,
+    "sensitivity_blocks": [
+     3,
+     14
+    ]
+   }
+  }
+ },
+ "not_authorised": [
+  "a fourth engineering fix",
+  "another continuation",
+  "A0 retraining",
+  "model / loss / data / KNN change",
+  "seed 43",
+  "R2",
+  "sealed-year numerics",
+  "2024+",
+  "relaxing any gate"
+ ],
+ "m0_verification_sha256": "588e3e3f2b39a75a6d01eaf1cf38160e50973eb3c9891699c346d4dce4688733",
+ "preflight_sha256": "217cf5b795cf7704f61ea4ff502d7947750cc8cb6f1b7a363d698ed85483d57e",
+ "engineering_fixes_so_far": 3,
+ "consistency": {
+  "record": "outputs/consistency/20261225T155029Z_a882701_PASS.json",
+  "sha256": "63101330c2faa156bfef06d6cfa905cbe7765406ad2a5d3c5b1fcc71711c5454",
+  "git_head": "a8827012969417620a3114e0d2fa1812d3c93bbd",
+  "diff_ref": "d4e4092",
+  "status": "PASS",
+  "areas": [
+   "identity.stable_ids",
+   "training.checkpoint_and_signature",
+   "evaluation.denominators_and_pooling",
+   "core.layout_and_single_source"
+  ],
+  "tests": {
+   "passed": 58,
+   "failed": 0,
+   "skipped": 0,
+   "errors": 0
+  },
+  "require_pass_record_ok": true,
+  "code_fingerprint": "4ccad5b4b3a3fbbf0c148293c1a705fc1036c11f4d73d552bb59e5480c02fe2b",
+  "tool_version": "3"
+ },
+ "resume_id": "resume_02",
+ "supersedes": {
+  "revision": 3,
+  "authorization_sha256": "d14931c14f380fc85dee0944f9bae676e7f5ac77fa86e8d036be5a3f9b2bc43b",
+  "resume_id": "resume_01"
+ },
+ "plan2": {
+  "path": "docs/RESEARCH_V2_R1BFix_FINAL_RESUME_PLAN.md",
+  "commit": "d84f505a4b3ffa1a011c3584fe788d48e2befabf",
+  "content_sha256": "f3cc4eac93cc67e81f15ac75122cefcd63f130e50ce8d77a7de91bd0ae8e1cad",
+  "checks": {
+   "path": "docs/RESEARCH_V2_R1BFix_FINAL_RESUME_PLAN.md",
+   "content_sha256": "f3cc4eac93cc67e81f15ac75122cefcd63f130e50ce8d77a7de91bd0ae8e1cad",
+   "content_sha256_ok": true,
+   "plan_commit": "d84f505a4b3ffa1a011c3584fe788d48e2befabf",
+   "plan_commit_is_ancestor": true,
+   "baseline": "d4e40924816e5a9e41e7543186565e39431c849a",
+   "baseline_is_ancestor": true,
+   "ok": true
+  }
+ },
+ "resume_02": {
+  "resume_01_used_seconds_at_stop": 378.3,
+  "f1_remaining_from_authorization": 900.0,
+  "engineering_fix_3_sha256": "d818c107fb5d11b05d136202972bc05bf3df1ce511b9f92237bc331f735b78c9",
+  "engineering_fixes_resume_01": 2,
+  "engineering_fixes_resume_02": 1,
+  "stop_state_of_resume_01": "F1_BLOCKED / BLOCKED_RESOURCE of 2026-12-25 22:11",
+  "cumulative_f1_cap_rule": "resume_01 exact used since the first authorization + 900 s; never reset by re-issue"
+ },
+ "caps": {
+  "F1": 1278.3,
+  "F2": 16200.0,
+  "F3": 1800.0,
+  "total": 21600.0
+ }
+}

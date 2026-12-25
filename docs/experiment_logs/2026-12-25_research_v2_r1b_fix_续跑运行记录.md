@@ -1,4 +1,6 @@
 # research_v2_r1b_fix · 续跑运行记录（resume_01：F1 门禁补齐 → REAL s42 → 2021 裁决）
+> **最终续跑指向（resume_02）**：运行记录见 [`2026-12-26_research_v2_r1b_fix_续跑运行记录_resume_02.md`](2026-12-26_research_v2_r1b_fix_续跑运行记录_resume_02.md)。本记录正文不改。
+
 
 | 项 | 值 |
 |---|---|
