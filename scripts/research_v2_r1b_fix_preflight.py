@@ -105,19 +105,19 @@ def b_loaders():
     out["collate_r1b_spawn"] = {"ok": True, "keys": sorted(b.keys())}
     held = D.HeldoutMetar(XB.R1bBinding("r1b_eval_heldout"), ids=EVAL_SMOKE[:2]); h = held[0]; ht = h["heldout"]
     assert {"station_name", "station_gid", "station_idx", "variable", "value", "lat", "lon", "age_h", "n"} <= set(ht.keys()), sorted(ht.keys())
-    n_sum = 0
-    for vid, (vname, ch) in importlib.import_module("research_v2_r1b_fix_audit").HELDOUT.items():                      # the exact unpack of the replay loop
+    n_sum = 0; AU = importlib.import_module("research_v2_r1b_fix_audit")
+    for vid, (vname, ch) in AU.HELDOUT.items():                                                                      # the exact unpack of the replay loop
         sv = ht["variable"] == vid; assert sv.shape == (ht["n"],); n_sum += int(sv.sum())
         if sv.any():
             assert ht["station_gid"][sv].min() >= 0 and ht["station_name"][sv].dtype == object
-    assert n_sum == ht["n"], (n_sum, ht["n"])
+    n_td = int((ht["variable"] == 3).sum()); assert n_sum + n_td == ht["n"], (n_sum, n_td, ht["n"])                  # Td (3) is carried but unscored
     try:
         D.collate_r1b([h]); refused = False
     except D.EvalOnlyError:
         refused = True
     assert refused
     roles = {str(n): OB.load_station_table()["role"].get(str(n)) for n in ht["station_name"].tolist()}
-    out["heldout"] = {"ok": True, "n": int(ht["n"]), "keys": sorted(ht.keys()), "roles_all_heldout": all(v == "heldout" for v in roles.values()), "n_names": len(roles), "collate_refuses_heldout": refused, "dtypes": {k: str(ht[k].dtype) for k in ("station_gid", "station_idx", "variable", "value")}}
+    out["heldout"] = {"ok": True, "n": int(ht["n"]), "n_scored": n_sum, "n_Td_unscored": n_td, "keys": sorted(ht.keys()), "roles_all_heldout": all(v == "heldout" for v in roles.values()), "n_names": len(roles), "collate_refuses_heldout": refused, "dtypes": {k: str(ht[k].dtype) for k in ("station_gid", "station_idx", "variable", "value")}}
     # the statistics pairs loader (no target) with spawn and the single-item collate
     sds = D.StatsPairs(XB.R1bBinding("r1b_fit"), ids=stats_cycle_ids()[:2]); dl = torch.utils.data.DataLoader(sds, batch_size=1, shuffle=False, num_workers=2, collate_fn=lambda its: its[0], multiprocessing_context="spawn", worker_init_fn=D.worker_init_fn)
     its = list(dl); assert len(its) == 2 and "target_normalized" not in its[0] and its[0]["observations"]["aircraft"]["n"] > 0
@@ -149,7 +149,7 @@ def c_identity():
 def d_stats_cpu():
     ids = stats_cycle_ids()[:2]; ds = D.StatsPairs(XB.R1bBinding("r1b_fit"), ids=ids); obs = D.load_obs_stats(OLD / "b1/obs_stats_s42.json", SEED); static = ST.StaticFields(); stats = ST.decade_stats()
     u = M.ObsIncrement(static.raw, obs, SEED, stats["mean"], stats["std"]); mean64 = np.asarray(stats["mean"], np.float64)[:, None, None]; std64 = np.asarray(stats["std"], np.float64)[:, None, None]
-    acc_np = {}; acc_t = {k: D._Acc() for k in obs["keys"]}; acc_y = {k: D._Acc() for k in obs["keys"]}; t_ind = 0.0; knn_shapes = []
+    AU = importlib.import_module("research_v2_r1b_fix_audit"); acc_np = {}; acc_t = {k: D._Acc() for k in obs["keys"]}; acc_y = {k: D._Acc() for k in obs["keys"]}; acc_t32 = {k: D._Acc() for k in obs["keys"]}; t_ind = 0.0; knn_shapes = []
     for i in range(len(ds)):
         it = ds[i]; xc64 = (it["background_normalized"].astype(np.float64) * std64 + mean64)                                 # any float64 physical field exercises both paths identically
         for src in X.SOURCES:
@@ -160,7 +160,7 @@ def d_stats_cpu():
             if not toks.get("n"):
                 continue
             with torch.no_grad():
-                ps = M.PreparedSource(src, toks, "cpu", u.static_raw, u.q_unit, knn=False); hp = u._hxc_phys(xc_t, ps)
+                ps = M.PreparedSource(src, toks, "cpu", u.static_raw, u.q_unit, knn=False); hp = AU.operator_float64(ps, src, xc_t); hp32 = u._hxc_phys(xc_t, ps)
             knn_shapes.append(tuple(ps.idx.shape)); assert not ps.has_any.any() and ps.idx.shape[1] == 0 and ps.points is not None
             if src == "metar":
                 var = toks["variable"]
@@ -172,12 +172,14 @@ def d_stats_cpu():
                     if not OB.SUPPORTED[(src, var_)]:
                         continue
                     h, ok = hp[var_]; h = h[0].numpy(); ok = ok[0].numpy(); m = toks["slot_mask"][sel] & ok[sel][:, None]; acc_t[f"metar/{var_}"].add((vals - h[sel][:, None])[m])
+                    h3 = hp32[var_][0].numpy()[sel]; acc_t32[f"metar/{var_}"].add((vals - h3)[m])
             else:
                 for var_ in (OB.ACARS_VARS if src == "aircraft" else OB.DRIFTER_VARS):
                     m = toks["masks"][var_]
                     if not m.any():
                         continue
                     h, ok = hp[var_]; h = h[0].numpy(); ok = ok[0].numpy(); vals = toks["values"][var_]; acc_y[f"{src}/{var_}"].add(vals[m]); mm = m & ok; acc_t[f"{src}/{var_}"].add((vals - h)[mm])
+                    acc_t32[f"{src}/{var_}"].add((vals - hp32[var_][0].numpy())[mm])
         t_ind += time.time() - ta
     rows = {}
     for k in sorted(acc_np):
@@ -187,7 +189,9 @@ def d_stats_cpu():
                    "max_abs_diff": max(abs(a["d"].out()["mean"] - bo["mean"]), abs(a["d"].out()["std"] - bo["std"]), abs(a["y"].out()["mean"] - yo["mean"]), abs(a["y"].out()["std"] - yo["std"])) if a["d"].n else 0.0}
     td = rows["metar/Td"]; ok = (all(r["n_d"][0] == r["n_d"][1] and r["n_y"][0] == r["n_y"][1] for r in rows.values()) and all(r[k] for r in rows.values() for k in ("d_mean_bitwise", "d_std_bitwise", "y_mean_bitwise", "y_std_bitwise"))
                                  and td["n_d"] == [0, 0] and td["n_y"][0] > 0 and all(s[1] == 0 for s in knn_shapes))
-    return {"ok": ok, "keys": rows, "knn_false_idx_shapes": sorted(set(knn_shapes)), "independent_seconds_2cycles": round(t_ind, 2)}
+    diag = {k: {"n": acc_t32[k].n, "mean_d": acc_t32[k].s / acc_t32[k].n if acc_t32[k].n else None, "abs_diff_mean_d_vs_numpy": abs(acc_t32[k].s / acc_t32[k].n - acc_np[k]["d"].out()["mean"]) if acc_t32[k].n and acc_np[k]["d"].n else None} for k in acc_t32}
+    return {"ok": ok, "keys": rows, "knn_false_idx_shapes": sorted(set(knn_shapes)), "independent_seconds_2cycles": round(t_ind, 2), "hxc_phys_float32_output_diagnostic": diag,
+            "note": "the float64 Points operator reproduces the B1 numpy path bitwise; the _hxc_phys float32 output cast is the located residual of the earlier attempts (diagnostic)"}
 
 
 # ---------------------------------------------------------------------------------------------- E. META pinned vs fixed bitwise on one real cycle (CPU)

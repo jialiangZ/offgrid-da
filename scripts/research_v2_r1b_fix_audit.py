@@ -18,8 +18,10 @@ Phases (each ledgers its GPU seconds):
   ``xc-dump``   GPU — the 288 fixed 2018–2020 cycles: A0 analysis xc (the exact B1 construction, float32 state → float64) stored losslessly
                 as float32 for the CPU statistics pass (no GPU is reserved while the float64 CPU path runs).
   ``stats-cpu`` CPU — (a) the B1 numpy path must reproduce the locked observation statistics bitwise (content sha f17ca2d6…); (b) an independent
-                float64 accumulation through the model's physical operator ``_hxc_phys`` (``PreparedSource(knn=False)``: interpolation points only)
-                must agree per source × variable (n / mean / std of y and d, rtol / atol 1e-6 per physical unit).
+                float64 accumulation through the model's physical operator (``Points`` via ``PreparedSource(knn=False)``: interpolation points only,
+                no neighbour search, no output cast) must agree per source × variable (n / mean / std of y and d, rtol / atol 1e-6 per physical
+                unit); (c) diagnostic: the same through ``_hxc_phys`` whose float32 output cast was located as the whole residual of the earlier
+                attempts (not a gate).
   ``equiv``     GPU — on the 16 locked smoke ids the ACTUAL encoder inputs (y_norm / d_norm / h_norm) against the V1 float64 ``state_equiv``.
   ``sens``      GPU — after 3 warm-up steps on the train smoke ids: ∂L/∂y_phys per source, REAL response to a unit measurement perturbation,
                 META bitwise invariance, A0 untouched; warm-up weights discarded.
@@ -138,6 +140,25 @@ def xc_dump(ctx, workers, limit: int | None = None, smoke: bool = False) -> dict
 
 
 # ---------------------------------------------------------------------------------------------- 1b. statistics (CPU): B1 numpy path + independent float64 operator path
+def operator_float64(ps, src, xc64_t):
+    """The model's physical operator (``Points``: periodic-longitude bilinear, ACARS log-p between the bracketing levels, 1050 hPa clamp)
+    evaluated in float64 WITHOUT the ``.float()`` output cast of ``_hxc_phys``.  Located on 2026-12-25 (resume preflight): that cast — the
+    model's own float32 numerics — was the ENTIRE residual of the 16:00 / 16:06 'independent' paths (float32 rounding of h_phys, ≤ 0.004 Pa on a
+    1e5 Pa field, systematic enough to move a 288-cycle mean by 1e-5 Pa); with the cast removed the operator reproduces the V1 numpy
+    ``state_equiv`` bitwise for every source × variable.  Returns {var: (h [1, N] float64, ok [1, N])}; Td has no operator."""
+    out = {}
+    with torch.no_grad():
+        if src in ("metar", "drifter"):
+            for var in (OB.METAR_VARS.values() if src == "metar" else OB.DRIFTER_VARS):
+                if var == "Td":
+                    continue
+                v = ps.points.bilinear(xc64_t[:, M.SURF_CH[var]]); out[var] = (v, ps.points.inside[None] & torch.isfinite(v))
+        else:
+            for var in OB.ACARS_VARS:
+                v, ok, _ = ps.points.level(xc64_t, M.LEVEL_CH[{"T": "t", "U": "u", "V": "v"}[var]]); out[var] = (v, ok)
+    return out
+
+
 def stats_cpu(workers, smoke: bool = False) -> dict:
     xc_doc = json.loads(((smoke_dir() if smoke else f1_dir()) / ("xc_dump_smoke.json" if smoke else "xc_dump.json")).read_text())
     if not xc_doc["ok"] or not xc_doc["lossless_float32"] or R.sha256_file(Path(xc_doc["path"])) != xc_doc["file_sha256"]:
@@ -148,7 +169,30 @@ def stats_cpu(workers, smoke: bool = False) -> dict:
     arr = np.load(xc_doc["path"], mmap_mode="r"); ds = D.StatsPairs(XB.R1bBinding("r1b_fit"), ids=ids); loader = _loader(ds, workers, "fork"); t0 = time.time()
     obs = D.load_obs_stats(OLD / "b1/obs_stats_s42.json", SEED); static = ST.StaticFields(); stats = ST.decade_stats()
     u = M.ObsIncrement(static.raw, obs, SEED, stats["mean"], stats["std"])                                        # CPU only — never moved to a device
-    acc_np: dict = {}; acc_t64: dict = {k: D._Acc() for k in obs["keys"]}; acc_y_t: dict = {k: D._Acc() for k in obs["keys"]}; n = 0; n_tok = 0; t_ind = 0.0
+    acc_np: dict = {}; acc_t64: dict = {k: D._Acc() for k in obs["keys"]}; acc_t32: dict = {k: D._Acc() for k in obs["keys"]}; acc_y_t: dict = {k: D._Acc() for k in obs["keys"]}; n = 0; n_tok = 0; t_ind = 0.0; h32_max = 0.0
+    def _acc(hp, hp32, src, toks):                                                                                        # (b) float64 operator → gated; (c) the model's _hxc_phys (float32 output) → diagnostic
+        mx = 0.0
+        if src == "metar":
+            var = toks["variable"]
+            for vid, var_ in OB.METAR_VARS.items():
+                sel = var == vid
+                if not sel.any():
+                    continue
+                vals = toks["slot_values"][sel]; acc_y_t[f"metar/{var_}"].add(vals[toks["slot_mask"][sel]])   # y for every variable incl. Td
+                if not OB.SUPPORTED[(src, var_)]:
+                    continue                                                                                   # Td: no operator → no innovation (locked statistics have d.n = 0)
+                h, ok = hp[var_]; h = h[0].numpy(); ok = ok[0].numpy(); m = toks["slot_mask"][sel] & ok[sel][:, None]
+                acc_t64[f"metar/{var_}"].add((vals - h[sel][:, None])[m])
+                h3, _ = hp32[var_]; h3 = h3[0].numpy()[sel]; h_s = h[sel]; acc_t32[f"metar/{var_}"].add((vals - h3)[m]); mx = max(mx, float(np.abs(h3 - h_s)[m].max()) if m.any() else 0.0)
+            return mx
+            for var_ in (OB.ACARS_VARS if src == "aircraft" else OB.DRIFTER_VARS):
+                m = toks["masks"][var_]
+                if not m.any():
+                    continue
+                h, ok = hp[var_]; h = h[0].numpy(); ok = ok[0].numpy(); vals = toks["values"][var_]
+                acc_y_t[f"{src}/{var_}"].add(vals[m]); mm = m & ok; acc_t64[f"{src}/{var_}"].add((vals - h)[mm])
+                h3, _ = hp32[var_]; h3 = h3[0].numpy(); acc_t32[f"{src}/{var_}"].add((vals - h3)[mm]); mx = max(mx, float(np.abs(h3 - h)[mm].max()) if mm.any() else 0.0)
+            return mx
     for i, it in enumerate(loader):
         xc64 = np.asarray(arr[i], dtype=np.float64)
         for src in X.SOURCES:                                                                                      # (a) the B1 numpy path (V1 state_equiv, float64)
@@ -162,26 +206,8 @@ def stats_cpu(workers, smoke: bool = False) -> dict:
             n_tok += int(toks["n"])
             with torch.no_grad():
                 fake = M.PreparedSource(src, toks, "cpu", u.static_raw, u.q_unit, knn=False)                        # interpolation points only: no neighbour search
-                hp = u._hxc_phys(xc64_t, fake)
-            if src == "metar":
-                var = toks["variable"]
-                for vid, var_ in OB.METAR_VARS.items():
-                    sel = var == vid
-                    if not sel.any():
-                        continue
-                    vals = toks["slot_values"][sel]; acc_y_t[f"metar/{var_}"].add(vals[toks["slot_mask"][sel]])   # y for every variable incl. Td
-                    if not OB.SUPPORTED[(src, var_)]:
-                        continue                                                                                   # Td: no operator → no innovation (locked statistics have d.n = 0)
-                    h, ok = hp[var_]; h = h[0].numpy(); ok = ok[0].numpy()
-                    m = toks["slot_mask"][sel] & ok[sel][:, None]
-                    acc_t64[f"metar/{var_}"].add((vals - h[sel][:, None])[m])
-            else:
-                for var_ in (OB.ACARS_VARS if src == "aircraft" else OB.DRIFTER_VARS):
-                    m = toks["masks"][var_]
-                    if not m.any():
-                        continue
-                    h, ok = hp[var_]; h = h[0].numpy(); ok = ok[0].numpy(); vals = toks["values"][var_]
-                    acc_y_t[f"{src}/{var_}"].add(vals[m]); mm = m & ok; acc_t64[f"{src}/{var_}"].add((vals - h)[mm])
+                hp = operator_float64(fake, src, xc64_t); hp32 = u._hxc_phys(xc64_t, fake)
+            h32_max = max(h32_max, _acc(hp, hp32, src, toks))
         t_ind += time.time() - ta; n += 1
     assert n == len(ids)
     keys = {}
@@ -204,9 +230,20 @@ def stats_cpu(workers, smoke: bool = False) -> dict:
                   "bitwise_vs_locked": {"mean_d": m_ == locked[k]["d"]["mean"], "std_d": s_ == locked[k]["d"]["std"], "mean_y": my_ == locked[k]["y"]["mean"], "std_y": sy_ == locked[k]["y"]["std"]}}
         ind[k]["allclose"] = {"mean_d": _close(m_, locked[k]["d"]["mean"]), "std_d": _close(s_, locked[k]["d"]["std"]), "mean_y": _close(my_, locked[k]["y"]["mean"]), "std_y": _close(sy_, locked[k]["y"]["std"])}
         ind[k]["ok"] = bool(a.n == locked[k]["d"]["n"] and y.n == locked[k]["y"]["n"] and all(ind[k]["allclose"].values()))
+    diag = {}                                                                                                                # (c) the model's own float32 operator output (diagnostic, not gated)
+    for k in sorted(acc_t32):
+        a = acc_t32[k]; b_ = acc_t64[k]
+        if a.n:
+            m_, s_ = a.s / a.n, math.sqrt(max(a.s2 / a.n - (a.s / a.n) ** 2, 0.0)); m64, s64 = b_.s / b_.n, math.sqrt(max(b_.s2 / b_.n - (b_.s / b_.n) ** 2, 0.0))
+            diag[k] = {"n": a.n, "mean_d": m_, "std_d": s_, "abs_diff_vs_locked": {"mean_d": abs(m_ - locked[k]["d"]["mean"]), "std_d": abs(s_ - locked[k]["d"]["std"])}, "abs_diff_vs_float64_operator": {"mean_d": abs(m_ - m64), "std_d": abs(s_ - s64)},
+                       "allclose_vs_locked_1e-6": _close(m_, locked[k]["d"]["mean"]) and _close(s_, locked[k]["d"]["std"])}
+        else:
+            diag[k] = {"n": 0}
     out = {"n_cycles": n, "ids_sha256": X.ids_sha(ids), "locked_content_sha256": obs["sha256"], "b1_numpy_path_content_sha256": rep_sha, "b1_path_reproduces_locked_sha": (rep_sha == obs["sha256"]) if n == 288 else None,
-           "b1_path_bitwise": np_match, "independent_float64_operator_path": ind, "independent_path_device": "cpu (IEEE float64 kernels, no FMA contraction; CUDA gave a 1e-5 Pa residual on drifter/MSLP on 2026-12-25 16:00 / 16:06)",
-           "knn_false_skips_neighbour_search_only": True, "n_tokens_independent_path": n_tok, "independent_path_seconds": round(t_ind, 1), "xc_dump": {k: xc_doc[k] for k in ("ids_sha256", "file_sha256", "lossless_float32", "a0_sha256", "state_stats_sha256")},
+           "b1_path_bitwise": np_match, "independent_float64_operator_path": ind, "independent_path_device": "cpu (Points operator in float64 without the _hxc_phys float32 output cast; reproduces the V1 numpy operator bitwise)",
+           "knn_false_skips_neighbour_search_only": True, "n_tokens_independent_path": n_tok, "independent_path_seconds": round(t_ind, 1),
+           "model_float32_operator_path_hxc_phys_diagnostic": {"note": "the model's _hxc_phys returns float32 (its own numerics); the float32 rounding of h_phys is the whole residual of the 2026-12-25 16:00 / 16:06 attempts (not CUDA FMA); covered by the F0 equivalence tolerance; NOT a gate here",
+                                                               "max_abs_h_float32_minus_float64_per_cycle_max": h32_max, "per_key": diag, "n_keys_not_within_1e-6_of_locked": [k for k, v in diag.items() if v.get("n") and not v["allclose_vs_locked_1e-6"]]}, "xc_dump": {k: xc_doc[k] for k in ("ids_sha256", "file_sha256", "lossless_float32", "a0_sha256", "state_stats_sha256")},
            "units": {"metar/T2M": "K", "metar/U10": "m/s", "metar/V10": "m/s", "metar/MSLP": "Pa", "aircraft/T": "K", "aircraft/U": "m/s", "aircraft/V": "m/s", "drifter/T2M": "K", "drifter/MSLP": "Pa"},
            "tolerance": {"b1_path": "bitwise (n / mean / std) + content sha", "independent_path": "rtol/atol 1e-6 per physical unit"}, "seconds": round(time.time() - t0, 1), "git_head": R.git_head(), "cpu_only": True,
            "max_abs_diff": {k: max(v["abs_diff"].values()) for k, v in ind.items()}, "b1_path_keys": keys, "b1_path_content_sha256_replayed": rep_sha,

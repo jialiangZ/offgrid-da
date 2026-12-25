@@ -174,6 +174,7 @@ def snapshot_history() -> dict:
         p = X.RUN_DIR / rel
         if p.exists():
             q = dst / rel; q.parent.mkdir(parents=True, exist_ok=True); shutil.copy2(p, q); man[rel] = {"sha256": R.sha256_file(p), "bytes": p.stat().st_size, "copy_sha256": R.sha256_file(q)}
+    (dst / "logs").mkdir(exist_ok=True)
     for p in sorted((X.RUN_DIR / "logs").glob("*")):
         q = dst / "logs" / p.name; shutil.copy2(p, q); man[f"logs/{p.name}"] = {"sha256": R.sha256_file(p), "bytes": p.stat().st_size, "copy_sha256": R.sha256_file(q)}
     R.atomic_json(dst / "manifest.json", {"at": R.timestamp(), "files": man, "n": len(man)}); return man
