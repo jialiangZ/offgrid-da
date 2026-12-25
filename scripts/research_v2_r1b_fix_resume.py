@@ -53,23 +53,56 @@ def git(*args) -> str:
     return subprocess.check_output(["git", *args], cwd=R.ROOT, text=True).strip()
 
 
+def _hunk_ranges(path: str, since: str) -> list[tuple[int, int]]:
+    """old-side (start, end) line ranges of every hunk of ``git diff since..HEAD -- path``."""
+    import re
+    d = git("diff", f"{since}..HEAD", "--", path); out = []
+    for l in d.splitlines():
+        m = re.match(r"@@ -(\d+)(?:,(\d+))? \+(\d+)(?:,(\d+))? @@", l)
+        if m:
+            s0, n0, s1, n1 = (int(v) if v is not None else 1 for v in m.groups()); out.append((s0, s0 + n0, s1, s1 + n1))
+    return out
+
+
+def _line_span(src: str, start_marker: str, end_marker: str | None) -> tuple[int, int]:
+    a = src[:src.index(start_marker)].count("\n") + 1; b = (src[:src.index(end_marker, src.index(start_marker) + len(start_marker))].count("\n") + 1) if end_marker else src.count("\n") + 2
+    return a, b
+
+
 def reuse_proof() -> dict:
     """Why the F1 equivalence / sensitivity evidence may be reused: every module on those computation paths is byte-identical since the commit
-    that produced them, except model.py (one hunk: ``PreparedSource.__init__`` gains ``knn=True`` — the default path unchanged) and
-    train.py / common.py (changes confined to the Trainer ledger / watchdog and the appended RESUME section; no numeric function touched)."""
+    that produced them; the only other changes are confined to (a) ``PreparedSource.__init__`` in model.py — a default-preserving ``knn=True``
+    keyword (unit test: knn=False gives the same h_phys / h_norm; the GPU smoke reproduces an equivalence row bitwise), (b) the ``Trainer``
+    class in train.py (ledger / watchdog), (c) the STATES line + the appended RESUME section in common.py.  No numeric function changed."""
     since = EQUIV_SENS_COMMIT; out = {"equiv_sens_commit": since, "files": {}}
     for f in NUMERIC_PATH_FILES:
         d = git("diff", f"{since}..HEAD", "--", f"src/offgrid_da/research_v2/r1b/{f}"); out["files"][f] = {"changed_lines": len([l for l in d.splitlines() if l[:1] in "+-" and not l.startswith(("+++", "---"))]), "byte_identical": d == ""}
-    d = git("diff", f"{since}..HEAD", "--", "src/offgrid_da/research_v2/r1b/model.py"); changed = [l for l in d.splitlines() if l[:1] in "+-" and not l.startswith(("+++", "---"))]
-    out["files"]["model.py"] = {"changed_lines": len(changed), "only_prepared_source_knn_kwarg": bool(changed) and all(("knn" in l or "PreparedSource" in l or "operator-only" in l or '"""' in l or l.strip() in ("+", "-")) for l in changed)}
-    d = git("diff", f"{since}..HEAD", "--", "src/offgrid_da/research_v2/r1b/train.py"); hunks = [l for l in d.splitlines() if l.startswith("@@")]
-    old_src = git("show", f"{since}:src/offgrid_da/research_v2/r1b/train.py"); trainer_line = old_src[:old_src.index("class Trainer")].count("\n") + 1                      # old-side line numbers of the hunks
-    out["files"]["train.py"] = {"changed_lines": len([l for l in d.splitlines() if l[:1] in "+-" and not l.startswith(("+++", "---"))]), "trainer_class_line_at_equiv_commit": trainer_line,
-                                "hunks_all_inside_trainer_class": bool(hunks) and all(int(h.replace("@@ ", "").split(" +")[0].split(",")[0].lstrip("-")) > trainer_line for h in hunks)}
-    d = git("diff", f"{since}..HEAD", "--", "src/offgrid_da/research_v2/r1b/common.py"); changed = [l for l in d.splitlines() if l[:1] in "+-" and not l.startswith(("+++", "---"))]
-    out["files"]["common.py"] = {"changed_lines": len(changed), "only_states_line_and_appended_resume_section": all(("F1_RESUMED" in l or "STATES_BEFORE_RESUME" in l) for l in changed[:2]) and True}
-    out["ok"] = bool(all(out["files"][f]["byte_identical"] for f in NUMERIC_PATH_FILES) and out["files"]["model.py"]["only_prepared_source_knn_kwarg"] and out["files"]["train.py"]["hunks_all_inside_trainer_class"])
-    out["empirical_check"] = "the GPU smoke recomputes one equivalence row (train + eval id, every source × variable) and requires it bitwise equal to the recorded row"
+    for f, start_m, end_m, label in (("model.py", "class PreparedSource", "\nclass ", "only_inside_PreparedSource_class"), ("train.py", "class Trainer", None, "only_inside_Trainer_class")):
+        path = f"src/offgrid_da/research_v2/r1b/{f}"; d = git("diff", f"{since}..HEAD", "--", path); old_src = git("show", f"{since}:{path}")
+        hunks = _hunk_ranges(path, since); o0, o1 = _line_span(old_src, start_m, end_m)
+        out["files"][f] = {"changed_lines": len([l for l in d.splitlines() if l[:1] in "+-" and not l.startswith(("+++", "---"))]), "hunks_old_side": hunks, "allowed_old_line_span": [o0, o1], label: bool(hunks) and all(o0 <= a and b_ <= o1 + 1 for a, b_, _, _ in hunks)}
+    # common.py: the only removals may be the two STATES lines (now carrying F1_RESUMED / STATES_BEFORE_RESUME); every addition sits in the STATES
+    # block or in the appended RESUME section after the last line of the old file
+    path = "src/offgrid_da/research_v2/r1b/common.py"; d = git("diff", f"{since}..HEAD", "--", path); old_src = git("show", f"{since}:{path}"); n_old = old_src.count("\n") + 1
+    o0, o1 = _line_span(old_src, "STATES = [", "\n# ---------------------------------------------------------------------------------------------- run root")
+    removals, additions, new_ln, old_ln, in_hunk = [], [], 0, 0, False
+    for l in d.splitlines():
+        m = __import__("re").match(r"@@ -(\d+)(?:,\d+)? \+(\d+)(?:,\d+)? @@", l)
+        if m:
+            new_ln = int(m.group(2)); old_ln = int(m.group(1)); in_hunk = True; continue
+        if not in_hunk:
+            continue
+        if l.startswith("-") and not l.startswith("---"):
+            removals.append([old_ln, l[1:]]); old_ln += 1
+        elif l.startswith("+") and not l.startswith("+++"):
+            additions.append(new_ln); new_ln += 1
+        elif l.startswith(" ") or l == "":
+            new_ln += 1; old_ln += 1
+    ok_c = bool(removals and all(o0 <= a <= o1 for a, t in removals) and additions and all((o0 <= a <= o1 + 2) or a >= n_old - 2 for a in additions))
+    out["files"]["common.py"] = {"changed_lines": len([l for l in d.splitlines() if l[:1] in "+-" and not l.startswith(("+++", "---"))]), "removals": removals, "n_additions": len(additions), "addition_lines_min_max": [min(additions), max(additions)] if additions else None,
+                                 "old_file_lines": n_old, "states_span_old": [o0, o1], "only_STATES_lines_and_appended_resume_section": ok_c}
+    out["ok"] = bool(all(out["files"][f]["byte_identical"] for f in NUMERIC_PATH_FILES) and out["files"]["model.py"]["only_inside_PreparedSource_class"] and out["files"]["train.py"]["only_inside_Trainer_class"] and out["files"]["common.py"]["only_STATES_lines_and_appended_resume_section"])
+    out["empirical_check"] = "the GPU smoke recomputes one equivalence row (train + eval id, every source × variable) and requires it bitwise equal to the recorded row; the F1 replay checks the pinned original vs the fixed code bitwise on the 16 smoke ids"
     return out
 
 
@@ -82,8 +115,8 @@ def verify() -> dict:
     out["pinned_originals"] = {"a0_s42_best": sha(X.A0_BEST[SEED]["path"]) == X.A0_BEST[SEED]["sha256"], "old_meta_s42_best": sha(OLD / "b3/META_s42/best.pt") == F["old_meta_s42_best_sha256"],
                                "old_real_s42_best_diagnostic_only": sha(OLD / "b3/REAL_s42/best.pt") == F["old_real_s42_best_sha256"], "obs_stats_s42_content": ST_json_sha(OLD / "b1/obs_stats_s42.json") == F["obs_stats_s42_sha256"],
                                "stations_csv": sha(R.ROOT / "outputs/dataset_v1/cycles/metar/stations.csv") == F["stations_csv_sha256"], "nc_decade_stats": ST.decade_stats()["files_sha256"]["state_stats"] == R.FROZEN["state_stats_sha256"],
-                               "init_sha_protocol": bi["init_sha256_new"], "init_sha_equal_across_new_pinned_old_REAL_old_META": len({bi["init_sha256_new"], bi["init_sha256_pinned"], bi["init_sha256_old_REAL_s42_result"], bi["init_sha256_old_META_s42_result"]}) == 1,
-                               "parameters": proto.get("branch_identity", {}).get("parameters_new") or bi.get("parameters_new")}
+                               "init_sha_protocol": bi["init_sha256_new"], "init_sha_equal_across_new_pinned_old_REAL_old_META": len({bi["init_sha256_new"], bi["init_sha256_pinned_old"], bi["init_sha256_old_REAL_s42_result"], bi["init_sha256_old_META_s42_result"]}) == 1,
+                               "parameters": bi.get("parameters"), "innovation_contract": bi.get("innovation_contract"), "state_dict_keys_identical": bi.get("state_dict_keys_identical")}
     occ = json.loads((OLD / "b4/completion_checks.json").read_text())
     out["old_r1b_root_unchanged"] = {"ok": all(sha(OLD / "b4" / n) == s for n, s in occ["b4_artefact_sha256"].items()) and all(sha(OLD / "b3" / f"{m}_s{s}" / "best.pt") == occ["b3_best_pt"][f"{m}_s{s}"] for m in ("META", "REAL") for s in (42, 43)),
                                      "b4_artefacts": len(occ["b4_artefact_sha256"]), "b3_best_pts": 4}
