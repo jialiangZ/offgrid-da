@@ -1,13 +1,10 @@
-"""Scientific-consistency ledger: the machine-readable map from code paths to the contracts they must preserve.
+"""Scientific-consistency ledger: the map from code paths to the contracts they must preserve.
 
-The ledger (``configs/consistency_ledger.yaml``) lists *areas* of the research computation pipeline.  Each area states the
-mathematical / physical contract its code must preserve (units, domain — physical or normalised — shape, dim order, identity,
-denominator …), the library / script paths that implement it, and the device-independent regression tests that prove the contract with an independent
-reference or analytic known-answer case AND a counter-example (or an invariance oracle).
-
-This module only loads / validates the ledger and maps a set of changed files onto areas and tests.  It never runs code of the
-pipeline itself and never touches a GPU.  ``scripts/consistency_check.py`` is the command-line entry point; the skill
-``.opencode/skills/scientific-consistency-check/`` describes the procedure around it.
+``configs/consistency_ledger.yaml`` lists areas of the pipeline; each states its contract (units, domain, shape, dim order,
+identity, denominator …), the paths that implement it and the device-independent tests that prove it with an independent
+reference or analytic case AND a counter-example or invariance.  This module loads / validates the ledger, maps changed files onto
+areas and tests, and fingerprints the code; it never runs pipeline code and never touches a GPU.  CLI:
+``scripts/consistency_check.py``; procedure: ``.opencode/skills/scientific-consistency-check/``.
 """
 from __future__ import annotations
 
@@ -22,11 +19,9 @@ import yaml
 REPO_ROOT = Path(__file__).resolve().parents[3]          # src/offgrid_da/consistency/ledger.py → repo root
 DEFAULT_LEDGER_PATH = REPO_ROOT / "configs" / "consistency_ledger.yaml"
 SCHEMA = "consistency_ledger/1"
-# the four kinds of evidence a contract test may provide (see the skill): a second, independent implementation or an analytic
-# known-answer case prove the implementation; a counter-example (the plausible wrong formula / layout must FAIL the same tolerance)
-# or an invariance oracle (identity / control arm / permutation) proves the test is not vacuous.
+# evidence a contract test provides: reference / analytic prove the implementation; counter_example / invariance keep it non-vacuous
 EVIDENCE_TYPES = ("reference", "analytic", "counter_example", "invariance")
-CORE_AREA = "core.layout_and_single_source"            # always checked, whatever the diff touched
+CORE_AREA = "core.layout_and_single_source"            # always checked
 SRC_PREFIX = "src/offgrid_da/"
 
 
@@ -189,9 +184,8 @@ def _split_node_id(node_id: str) -> tuple[str, str]:
 
 
 def test_decorations(test_file: Path) -> dict[str, tuple[bool, bool, bool]]:
-    """{test name: (needs CUDA, depends on an artefact path, deselected by the gate's marker filter)} from the decorators' source text
-    (``cuda`` / ``.exists()`` / ``.is_file()`` / ``slow`` / ``requires_gcs``), following module-level marker aliases such as
-    ``requires_data = pytest.mark.skipif(not (...).exists(), ...)`` and the module-level ``pytestmark``."""
+    """{test name: (needs CUDA, depends on an artefact, deselected by the marker filter)} from decorator source text, following
+    module-level aliases (``requires_data = pytest.mark.skipif(...)``) and ``pytestmark``."""
     try:
         src = test_file.read_text(encoding="utf-8"); tree = ast.parse(src)
     except (OSError, SyntaxError) as e:
@@ -223,10 +217,8 @@ def test_decorations(test_file: Path) -> dict[str, tuple[bool, bool, bool]]:
 
 
 def validate_ledger_tests(ledger: Ledger, repo_root: Path = REPO_ROOT) -> list[str]:
-    """Findings for every referenced test that does not exist, needs a GPU or is deselected by the gate's marker filter (``slow`` /
-    ``requires_gcs``) — the ledger holds device-independent regression tests, such a test could never pass this gate — or skips on a
-    missing artefact (WARNING: unverified → FAIL on a machine without the data).  GPU integration evidence is attached to the record
-    separately (``--gpu-evidence``), never as a ledger test."""
+    """Findings for referenced tests that do not exist, need a GPU or are deselected by the marker filter (the ledger holds
+    device-independent tests), and WARNINGs for tests that skip on a missing artefact (unverified → FAIL without the data)."""
     findings: list[str] = []
     cache: dict[str, set[str]] = {}
     deco: dict[str, dict[str, tuple[bool, bool, bool]]] = {}
@@ -364,14 +356,13 @@ def map_changes(ledger: Ledger, files: list[str]) -> Impact:
 
 
 def gpu_regression_tests(test_file: Path) -> tuple[str, ...]:
-    """Tests of one test file whose decorators need CUDA — the GPU regression (AGENTS.md 2-GPU rule, run pinned to GPU 2/3 and recorded
-    separately), never part of this CPU gate; a skip there is not an unverified contract."""
+    """Tests of a file whose decorators need CUDA — GPU regression, run pinned to GPU 2/3 and recorded separately, never part of this gate."""
     return tuple(sorted(n for n, (cuda, _, _) in test_decorations(test_file).items() if cuda)) if test_file.is_file() else ()
 
 
 # ---------------------------------------------------------------------------------------------- fingerprints
-# The PASS record is bound to the EFFECTIVE code: every tracked or untracked (non-ignored) file under these prefixes / names is
-# content-hashed, so a record produced before an edit (of code, scripts, configs, tests or the skill) can never be reused after it.
+# The record is bound to the EFFECTIVE code: every tracked or untracked (non-ignored) file under these prefixes / names is
+# content-hashed, so a record cannot be reused after any edit of code, scripts, configs, tests or the skill.
 FINGERPRINT_PREFIXES = ("src/", "scripts/", "configs/", "tests/", ".opencode/skills/")
 FINGERPRINT_FILES = ("pyproject.toml", "requirements-lock.txt")
 # Files whose change touches the GPU execution path (see gpu_code_touched)
@@ -419,16 +410,14 @@ def artefact_sha256(ledger: Ledger, repo_root: Path = REPO_ROOT) -> dict:
 
 
 def gpu_code_touched(files: list[str]) -> list[str]:
-    """Changed files whose execution path runs on a GPU (models, trainers, launchers, research_v2, torch backends).  When any of them
-    changed, a FORMAL GPU launch needs targeted GPU integration evidence attached to the PASS record (AGENTS.md GPU rule 4 and
-    consistency rule 5); debugging on the pinned card itself never needs the record."""
+    """Changed files on the GPU execution path (models, trainers, launchers, research_v2, torch backends): when any changed, a formal
+    GPU launch needs pinned-GPU evidence attached to the record; debugging on the card never does."""
     return sorted(f for f in files if f.startswith(GPU_EXEC_PREFIXES) or any(fnmatch.fnmatchcase(f, p) for p in GPU_EXEC_GLOBS))
 
 
 def select_tests(ledger: Ledger, impact: Impact) -> list[str]:
-    """Node ids to run: every invariant test of every hit area, plus the changed test files themselves (whole file) — except that a touched
-    file carrying GPU regression tests is expanded into its CPU test node ids (the GPU tests are listed by ``gpu_regression_tests`` and
-    reported by the gate as outside the CPU gate, not as skipped = unverified)."""
+    """Node ids to run: every invariant test of the hit areas plus the changed test files; a touched file with GPU regression tests is
+    expanded into its other node ids (the GPU tests are reported, not run)."""
     ids: list[str] = []
     for a in impact.areas:
         ids.extend(t for t in a.tests if t not in ids)

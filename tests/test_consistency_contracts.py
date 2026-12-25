@@ -1,15 +1,11 @@
-"""Scientific-consistency contracts (project skill ``scientific-consistency-check``; ledger ``configs/consistency_ledger.yaml``).
+"""Scientific-consistency contracts (skill ``scientific-consistency-check``; ledger ``configs/consistency_ledger.yaml``).
 
-Device-independent (CPU-runnable), synthetic, no artefacts: every test here either (a) cross-checks a constant / mapping that several modules declare
-(static single-source checks), (b) states an analytic identity with a counter-example that the plausible wrong implementation
-violates, or (c) validates the gate tooling itself (ledger integrity, impact mapping, JUnit parsing).  Tests that duplicate existing
-regression tests are NOT repeated here — the ledger references them by node id.
-
-Historical incidents these contracts generalise (see .opencode/skills/scientific-consistency-check/references/incident-patterns.md):
-physical observation minus NORMALISED background (R1b), per-cycle LOCAL station index used as a global identity (R1b), evaluation
-restoring structure from hard-coded hyperparameters instead of the checkpoint config (step5), masked / invalid records entering
-arithmetic, a reference operator whose default differs from the production rule, config paths resolving through a symlink and
-changing every historical signature (v1.0.1).
+Device-independent, synthetic, no artefacts.  Each test (a) cross-checks a constant / mapping declared in several modules,
+(b) states an analytic identity with a counter-example the plausible wrong implementation violates, or (c) validates the gate
+tooling (ledger integrity, impact mapping, collection / JUnit parsing, record verifier, launch wrapper).  Existing regression
+tests are referenced by node id, not repeated.  Incidents generalised here: physical observation minus a NORMALISED background
+and per-cycle LOCAL station indices as identities (R1b), structure restored from hard-coded hyperparameters (step5), masked
+records entering arithmetic, a reference operator whose default differs from production, config paths resolving through a symlink.
 """
 from __future__ import annotations
 

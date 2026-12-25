@@ -1,12 +1,9 @@
-"""Static single-source-of-truth checks: constants that are defined in more than one module must agree.
+"""Static single-source checks: constants defined in more than one module must agree.
 
-These checks import the library modules without a GPU and without data (≈1 s) and compare the channel / variable / grid /
-window / clamp / unit definitions that the data layer, the operators, the models, the metrics and the statistics each declare.
-A mapping that drifts between modules is exactly the class of error that no shape check, no successful run and no falling loss
-can reveal (see the skill's incident catalogue: variable-id mix-ups, local vs global identities, unit-mismatched innovations).
-
-Every check returns a ``Check``; ``run_static_checks`` runs them all.  A failing check is a *scientific-consistency finding*
-(the code disagrees with itself), never a tooling failure.
+Imports the library without a GPU or data (≈1 s) and compares the channel / level / variable / grid / window / clamp / unit
+definitions declared by the data layer, operators, models, metrics and statistics.  A mapping that drifts between modules is
+invisible to shape checks, successful runs and falling losses (see the skill's incident catalogue).  Every check returns a
+``Check``; a failing check is a scientific-consistency finding (the code disagrees with itself), never a tooling failure.
 """
 from __future__ import annotations
 

@@ -1,19 +1,18 @@
-# Scientific-consistency ledger of offgrid-da (schema consistency_ledger/1) — read by scripts/consistency_check.py
-# and tests/test_consistency_contracts.py; procedure in .opencode/skills/scientific-consistency-check/SKILL.md.
+# Scientific-consistency ledger (schema consistency_ledger/1) — read by scripts/consistency_check.py and
+# tests/test_consistency_contracts.py; procedure in .opencode/skills/scientific-consistency-check/SKILL.md.
 #
-# Each area = one part of the computation pipeline.  Every invariant states the mathematical / physical contract its code must
-# preserve and names the device-independent regression tests that prove it.  Evidence types:
-#   reference       a second, independent implementation (e.g. the float64 numpy operator vs the torch port, numpy vs torch layouts)
+# Each area is one part of the pipeline; each invariant states the contract its code must preserve and names the device-independent
+# tests that prove it.  Evidence types:
+#   reference       a second implementation on another numerical path (numpy float64 operator vs torch port; numpy vs torch layouts)
 #   analytic        a case with a known answer (constant field, y = H(x), single cell, two levels with different denominators)
-#   counter_example the plausible wrong formula / layout / identity must FAIL the same tolerance (keeps the test non-vacuous)
-#   invariance      an oracle that must hold regardless of inputs (identity at zero head, control arm bitwise unchanged, permutation)
-# The gate runs the invariants of every area whose `paths` match a changed file (plus `core.*`); a changed library, script or config
-# file that no area claims is a FAIL (the held-out scorer's identity bug was a script-level bug).  Add a line here when you add a
-# module or change a contract — never weaken a statement to make a test pass.
+#   counter_example the plausible wrong formula / layout / identity must FAIL the same tolerance
+#   invariance      holds for every input (identity at zero head, control arm bitwise unchanged, permutation)
+# The gate runs the invariants of every area whose `paths` match a changed file (plus `core.*`).  A changed library, script or config
+# file no area claims is a FAIL (the scorer identity bug lived in a script).  Add a line when you add a module or change a contract;
+# never weaken a statement to make a test pass.
 #
-# non_compute: path patterns that carry no data semantics (a change there is recorded, never a finding).
-# artefacts:    frozen data manifests / release files whose sha256 every record carries; a launch under a record is refused when one
-#               of them changed since the record (guard.require_pass_record).
+# non_compute: paths without data semantics (a change there is recorded, never a finding).
+# artefacts:   frozen data manifests whose sha256 every record carries; a launch is refused when one changed since the record.
 
 schema: consistency_ledger/1
 

@@ -64,7 +64,7 @@ uv pip install --python .venv/bin/python -e ".[dev]"
 
 ## Usage
 
-**Working rules (2026-12-26)** — see `AGENTS.md`: debug GPU code **only on an idle GPU 2/3, never on the CPU** (a CPU run of GPU code is not a debugging step and not evidence); before a **formal** training / evaluation / data build, run the scientific-consistency gate `python scripts/consistency_check.py` and launch through `scripts/launch_guarded.py` (GPU debugging itself needs no record); long jobs run in tmux; GPU 0/1 are reserved for other users.
+**Working rules (2026-12-26, `AGENTS.md`):** debug GPU code only on an idle GPU 2/3 — never on the CPU; before a formal training / evaluation / data build run `python scripts/consistency_check.py` and launch via `scripts/launch_guarded.py` (GPU debugging needs no record); long jobs in tmux; GPU 0/1 are reserved.
 
 ```bash
 # Phase 0: audit the three WeatherBench2 sources (live reads, cached)

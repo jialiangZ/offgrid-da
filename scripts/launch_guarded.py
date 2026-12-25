@@ -1,19 +1,16 @@
 #!/usr/bin/env python
-"""Launch a formal run under the scientific-consistency gate (AGENTS.md "Scientific Consistency Check" + "Long Jobs in tmux").
+"""Launch a formal run under the consistency gate (AGENTS.md "Scientific Consistency Check", "Long Jobs in tmux").
 
-    python scripts/launch_guarded.py --id <experiment_id> [--gpu 2|3] [--record PATH|auto] -- <command ...>
+    python scripts/launch_guarded.py --id <id> [--gpu 2|3] [--record PATH|auto] -- <command ...>
 
-Verifies a PASS consistency record against the CURRENT tree (``offgrid_da.consistency.guard.require_pass_record``: code
-fingerprint, ledger sha, environment, frozen artefact sha256s, head ancestry; with ``--gpu`` also the targeted GPU integration
-evidence when the record says ``gpu_code_touched`` — AGENTS.md GPU rule 4: debugging on the card needs no record, a formal GPU
-launch needs the record plus its GPU evidence), prints one binding line for the run log, then ``exec``s the command.  Without a
-valid record nothing is launched (exit 2) — this is the unbypassable form of the gate for entry points that do not call the guard
-themselves.  ``--gpu`` pins ``CUDA_VISIBLE_DEVICES`` to 2 or 3 (AGENTS.md 2-GPU rule; 0 / 1 / all are refused).  Typical use inside tmux:
+Verifies a PASS record against the current tree (``guard.require_pass_record``: code fingerprint, ledger, environment, frozen
+artefacts, head ancestry; with ``--gpu`` also the pinned-GPU evidence when the record says ``gpu_code_touched``), prints one binding
+line for the log, then ``exec``s the command.  No valid record → nothing is launched (exit 2).  ``--gpu`` pins
+``CUDA_VISIBLE_DEVICES`` to 2 or 3 (0 / 1 / all refused).  Typical use:
 
-    tmux new-session -d -s <id> "python scripts/launch_guarded.py --id <id> --gpu 2 -- python scripts/train_x.py ... 2>&1 | tee <log>"
+    tmux new-session -d -s <id> "python scripts/launch_guarded.py --id <id> --gpu 2 -- <command> 2>&1 | tee <log>"
 
-Trial / smoke / diagnostic runs — including GPU debugging on an idle GPU 2/3 — do not use this wrapper (they proceed unverified
-but must be labelled "consistency unchecked").
+Trial / diagnostic runs — including GPU debugging on GPU 2/3 — do not use this wrapper; they proceed labelled "consistency unchecked".
 """
 from __future__ import annotations
 

@@ -1,33 +1,25 @@
 #!/usr/bin/env python
-"""Scientific-consistency gate of offgrid-da (project skill ``scientific-consistency-check``).
+"""Scientific-consistency gate of offgrid-da (skill ``scientific-consistency-check``).
 
-Maps the files changed since a git ref onto the areas of ``configs/consistency_ledger.yaml``, runs the device-independent contract tests
-of every touched area (plus the core area) together with the static single-source checks, and writes a record:
+Maps the files changed since a git ref onto the areas of ``configs/consistency_ledger.yaml``, runs the static single-source checks
+and the device-independent contract tests of every touched area (plus ``core``), and writes ``outputs/consistency/<UTC>_<head>_<status>.json``
+(sha256 printed; attach path + sha to the run record).
 
-    outputs/consistency/<UTC>_<head7>.json      (sha256 printed; attach path + sha to the run record / preregistration)
+    PASS        static checks hold ∧ ledger valid ∧ every changed file mapped (or non_compute) ∧ pytest exit 0 ∧ every collected
+                test executed exactly once and passed (a skipped test is an unverified contract, not a pass).
+    FAIL        anything else; each reason is a FINDING line.
+    NO_CHANGES  nothing differs from the ref (e.g. already pushed): not a PASS — use ``--diff <pre-change commit>``.
+    STATIC_PASS ``--no-tests`` only; never sufficient to launch.
 
-    PASS        — static checks hold ∧ ledger valid ∧ every changed library / script / config file is mapped (or declared
-                  non-compute) ∧ pytest exited 0 ∧ EVERY selected test was collected and executed exactly once and passed
-                  (0 failed, 0 skipped, 0 errors, 0 missing).  A skipped test is NOT a pass: it is an unverified contract.
-    FAIL        — anything else (every reason is a FINDING line).
-    NO_CHANGES  — nothing differs from the ref (e.g. already pushed and compared with origin/main): NOT a PASS — run with
-                  ``--diff <the commit before the change>`` so the change is actually covered.
-    STATIC_PASS — ``--no-tests``: informational only, never sufficient to launch.
+A record is bound to the effective code (sha256 over src/, scripts/, configs/, tests/, the skill, pyproject, lock file), the
+environment, the ledger and the frozen data manifests; ``--require-record [PATH|auto]`` re-verifies it against the current tree
+at launch time (``launch_guarded.py``, trainers' formal paths).
 
-A PASS record is bound to the EFFECTIVE code (sha256 over every tracked / untracked file under src/, scripts/, configs/, tests/,
-the skill and pyproject / lock file), to the environment (python / torch / numpy / pytest) and to the sha256 of the frozen data
-manifests the ledger names.  ``--require-record [PATH|auto]`` verifies a record against the current tree at launch time
-(used by ``scripts/launch_guarded.py`` and by trainers' formal paths); a record from another code state is refused.
-
-Device policy (AGENTS.md GPU rule 4, 2026-12-26): GPU code is debugged on an idle GPU 2/3 only — never on the CPU.  This gate is a
-device-independent formal regression that happens to run without a GPU; it is not a debugging stage, not a CPU preflight and never
-a prerequisite for GPU diagnostics.  When the change touches the GPU execution path (``gpu_code_touched``), a FORMAL GPU launch
-additionally needs targeted pinned-GPU integration evidence bound into the record (``--gpu-evidence PATH[:LABEL]``, verified
-unchanged by ``--require-record --for-gpu-run`` / ``launch_guarded.py --gpu``).
-
-The gate itself reserves no GPU (``CUDA_VISIBLE_DEVICES=""`` for the pytest subprocess); the ledger holds device-independent
-regression tests and GPU regression tests inside a touched test file are reported, not run.  ``--diff`` defaults to ``origin/main``
-when that ref exists, else ``HEAD``; untracked files count as changed.  Usage: ``docs/SCIENTIFIC_CONSISTENCY_CHECK.md``.
+Device policy (AGENTS.md GPU rule 4): GPU code is debugged on an idle GPU 2/3, never on the CPU.  This gate is a device-independent
+formal regression that happens to run without a GPU — not a debugging stage and never a prerequisite for GPU diagnostics.  When GPU
+code changed (``gpu_code_touched``), a formal GPU launch also needs pinned-GPU evidence bound in (``--gpu-evidence PATH[:LABEL]``).
+GPU regression tests inside a touched test file are reported, not run.  ``--diff`` defaults to ``origin/main`` if it exists, else
+``HEAD``; untracked files count as changed.  Usage: ``docs/SCIENTIFIC_CONSISTENCY_CHECK.md``.
 """
 from __future__ import annotations
 
@@ -98,8 +90,7 @@ def _match(node: str, expected: list[str]) -> str | None:
 
 
 def run_pytest(node_ids: list[str], timeout: int, junit_dir: Path) -> dict:
-    """Run the node ids with the project interpreter without a GPU (device-independent regression only).  PASS-worthy only if pytest exits 0 and every test collected for this
-    selection (with the gate's marker filter) was executed exactly once and passed."""
+    """Run the node ids without a GPU.  PASS-worthy only if pytest exits 0 and every collected test (marker filter applied) ran once and passed."""
     out: dict = {"selected": node_ids, "passed": 0, "failed": 0, "skipped": 0, "errors": 0, "failures": [], "skips": [], "errors_detail": [], "ran": True}
     expected, unfiltered, collect_rc, collect_tail = collect(node_ids)
     out["expected"] = expected; out["expected_n"] = len(expected); out["deselected_by_marker_filter"] = sorted(set(unfiltered) - set(expected))
@@ -150,9 +141,8 @@ def _data_verified_by(ledger: Ledger, test_ids: list[str]) -> list[str]:
 
 def evaluate(ledger: Ledger, files: list[str], *, run_tests: bool = True, timeout: int = 300, junit_dir: Path | None = None, diff_ref: str = "",
              extra_areas: tuple[str, ...] = (), gpu_evidence: tuple[str, ...] = ()) -> dict:
-    """Everything the gate knows about one set of changed files.  Pure w.r.t. the repository except for the pytest subprocess.
-    ``gpu_evidence`` = targeted pinned-GPU integration results (``PATH[:LABEL]``) to bind alongside the formal PASS (AGENTS.md GPU
-    rule 4 / consistency rule 5) when the change touches the GPU execution path."""
+    """Everything the gate knows about one set of changed files (pytest runs in a subprocess).  ``gpu_evidence`` = pinned-GPU results
+    (``PATH[:LABEL]``) bound into the record for a formal GPU launch when GPU code changed."""
     fp = code_fingerprint(ROOT)
     rec: dict = {"schema": RECORD_SCHEMA, "tool": "scripts/consistency_check.py", "tool_version": TOOL_VERSION, "generated_utc": datetime.now(timezone.utc).isoformat(timespec="seconds"),
                  "git_head": git_head(ROOT), "git_dirty_tracked": git_dirty(ROOT), "diff_ref": diff_ref, "changed_files": list(files), "ledger": str(ledger.path.relative_to(ROOT)),

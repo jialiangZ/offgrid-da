@@ -1,17 +1,13 @@
 """Launch-time verification of a consistency PASS record (AGENTS.md "Scientific Consistency Check", rule 3).
 
-``require_pass_record`` re-derives everything a record claims and refuses (``PermissionError``) unless the record proves that
-THIS code, THIS ledger, THIS environment and the present frozen data artefacts were what the gate verified:
+``require_pass_record`` re-derives what a record claims and raises ``ConsistencyRecordError`` unless it proves that THIS code,
+ledger, environment and frozen data were verified: schema / tool / PASS with no findings and all static checks ok; pytest exit 0
+and every collected test executed once and passed; ``code_fingerprint`` equals the current tree; ``ledger_sha256`` unchanged;
+``git_head`` is HEAD or an ancestor; python / torch unchanged; every artefact sha256 unchanged; and — for a GPU launch when
+``gpu_code_touched`` — pinned-GPU evidence attached and unchanged.
 
-  * schema / tool / status PASS, no findings, every static check ok;
-  * pytest exited 0 and every collected test was executed exactly once and passed (0 failed / skipped / errors / missing);
-  * ``code_fingerprint`` == the fingerprint of the current work tree (any edit after the record invalidates it);
-  * ``ledger_sha256`` == the current ledger (a contract changed after the record → re-run the gate);
-  * the record's ``git_head`` is HEAD or an ancestor of HEAD;
-  * python / torch versions unchanged; every frozen artefact sha256 the record carries is unchanged (or absent on both sides).
-
-Used by ``scripts/consistency_check.py --require-record``, ``scripts/launch_guarded.py`` and the formal (non-trial) paths of the
-generic trainers.  Trial / smoke runs call ``label_unchecked`` instead: they proceed but are labelled, and may not be cited.
+Used by ``scripts/consistency_check.py --require-record``, ``scripts/launch_guarded.py`` and the formal paths of the generic
+trainers.  Trial / diagnostic runs call ``label_unchecked`` and may not be cited as results.
 """
 from __future__ import annotations
 
@@ -43,10 +39,8 @@ def _is_ancestor(commit: str, repo_root: Path) -> bool:
 
 
 def check_record(rec: dict, record_path: Path | None, repo_root: Path = REPO_ROOT, require_gpu_evidence: bool | None = None) -> list[str]:
-    """Every reason why ``rec`` cannot authorise a formal launch on the current tree (empty list = valid).
-
-    ``require_gpu_evidence`` — True for a GPU launch: when the record says ``gpu_code_touched`` it must carry targeted pinned-GPU
-    integration evidence (AGENTS.md GPU rule 4 / consistency rule 5); None / False → the evidence is only verified, not required."""
+    """Reasons why ``rec`` cannot authorise a formal launch on the current tree (empty = valid).  ``require_gpu_evidence`` (GPU
+    launch): when ``gpu_code_touched`` the record must carry pinned-GPU evidence; otherwise it is only verified, not required."""
     problems: list[str] = []
     if not isinstance(rec, dict) or rec.get("schema") != RECORD_SCHEMA or rec.get("tool") != TOOL:
         return ["not a consistency record of scripts/consistency_check.py (schema / tool mismatch)"]
@@ -97,12 +91,9 @@ def check_record(rec: dict, record_path: Path | None, repo_root: Path = REPO_ROO
 
 
 def require_pass_record(path: str | Path | None = None, *, repo_root: Path = REPO_ROOT, quiet: bool = False, require_gpu_evidence: bool | None = None) -> dict:
-    """Return the valid PASS record (with ``_record_path`` / ``_record_sha256``) or raise ``ConsistencyRecordError``.
-
-    ``path``  — verify exactly that record file (fail-closed).
-    ``None``  — the newest record under ``outputs/consistency/`` that is valid for the CURRENT tree; if none is, the error lists why
-                every recent record was rejected.
-    ``require_gpu_evidence`` — True for a GPU launch (see ``check_record``)."""
+    """Return the valid PASS record (with ``_record_path`` / ``_record_sha256``) or raise ``ConsistencyRecordError``.  ``path``: verify
+    exactly that file; ``None``: the newest record under ``outputs/consistency/`` valid for the CURRENT tree (the error lists why each
+    recent one was rejected).  ``require_gpu_evidence``: see ``check_record``."""
     root = Path(repo_root)
     cands = [root / path] if path else sorted((root / "outputs" / "consistency").glob("*.json"), key=lambda q: q.stat().st_mtime, reverse=True)
     if not cands:
@@ -127,14 +118,12 @@ def require_pass_record(path: str | Path | None = None, *, repo_root: Path = REP
 
 
 def label_unchecked(what: str = "trial / smoke / diagnostic run") -> None:
-    """Mark a run that proceeds without a verified record: it may not be cited as a result (AGENTS.md rule 3).  GPU debugging on an
-    idle permitted card is such a run (AGENTS.md GPU rule 4: no CPU preflight before it)."""
+    """Mark a run that proceeds without a verified record (trial, diagnostic, GPU debugging on the card): it may not be cited."""
     print(f"consistency: UNCHECKED ({what}) — not a formal run; numbers must be labelled 'consistency unchecked'", flush=True)
 
 
 def enforce_formal_launch(record: str | Path | None = None, *, repo_root: Path = REPO_ROOT, what: str = "formal run", require_gpu_evidence: bool = False) -> dict:
-    """One-liner for the formal path of a trainer / launcher: the record is required, its binding line is printed for the run log.
-    GPU trainers pass ``require_gpu_evidence=True``."""
+    """Formal-path hook for trainers / launchers: require the record and print its binding line; GPU trainers pass ``require_gpu_evidence=True``."""
     try:
         return require_pass_record(record, repo_root=repo_root, require_gpu_evidence=True if require_gpu_evidence else None)
     except ConsistencyRecordError as e:
