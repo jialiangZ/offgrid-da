@@ -86,7 +86,7 @@ def a0(ctx, x):
 # ---------------------------------------------------------------------------------------------- 1. statistics replay
 def stats_replay(ctx, workers) -> dict:
     ids = stats_cycle_ids(); ds = D.StatsPairs(XB.R1bBinding("r1b_fit"), ids=ids); t0 = time.time()
-    loader = torch.utils.data.DataLoader(ds, batch_size=1, shuffle=False, num_workers=workers, collate_fn=lambda its: its[0], **({"multiprocessing_context": "spawn", "worker_init_fn": D.worker_init_fn} if workers else {}))
+    loader = torch.utils.data.DataLoader(ds, batch_size=1, shuffle=False, num_workers=workers, collate_fn=_first, **({"multiprocessing_context": "spawn", "worker_init_fn": D.worker_init_fn} if workers else {}))
     acc_np: dict = {}; acc_t64: dict = {k: D._Acc() for k in ctx.obs["keys"]}; acc_y_t: dict = {k: D._Acc() for k in ctx.obs["keys"]}; n = 0
     mean_t = torch.as_tensor(ctx.stats["mean"], dtype=torch.float32, device=ctx.device)[None, :, None, None]; std_t = torch.as_tensor(ctx.stats["std"], dtype=torch.float32, device=ctx.device)[None, :, None, None]
     sysr = ctx.sys_real
