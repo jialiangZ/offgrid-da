@@ -1,0 +1,28 @@
+{
+ "init_sha256_identical_to_old_META_s42_and_old_REAL_s42": true,
+ "order_sha256_per_epoch_identical": true,
+ "obs_stats_identical": true,
+ "base_identical": true,
+ "innovation_contract": "unit_correct_v1",
+ "nc_scores": {
+  "REAL_fix_replay": 0.9146292425569487,
+  "plan": 0.91462924255695
+ },
+ "nc_scores_match_plan": true,
+ "both_max_steps": true,
+ "best": {
+  "REAL_s42_fix": {
+   "step": 43840,
+   "score": 0.9111819305801553,
+   "final": 0.9111819305801553,
+   "best_pt_sha256": "37be17c8ac96945bf036fa1e9c50b5cd4626434c1071d2c145c7f6405a1c3c61"
+  },
+  "META_s42_old_reused": {
+   "step": 43840,
+   "score": 0.9130958890252976
+  }
+ },
+ "resume_authorization_sha256": "3455cf3e45f014dfd590bc2ac9f714a79cf8519012e4f338e3e96aa65015cea0",
+ "result_sha256": "a240cfd95989285d94a932bd1e4a38b4d7c357395c3c1aace51db001bdd3e2c4",
+ "ok": true
+}
