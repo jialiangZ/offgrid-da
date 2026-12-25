@@ -41,12 +41,13 @@ from offgrid_da.research_v2.r1b import fixref  # noqa: E402
 from offgrid_da.research_v2 import common as R  # noqa: E402
 from offgrid_da.research_v2 import stats as ST  # noqa: E402
 from offgrid_da.research_v2 import metrics as MT  # noqa: E402
-from offgrid_da.dataset_v1.operator import state_equiv  # noqa: E402
+from offgrid_da.dataset_v1.operator import state_equiv, bilinear  # noqa: E402
 from offgrid_da.dataset_v1 import metar_view as V1M  # noqa: E402
 from research_v2_r1b_audit import TRAIN_SMOKE, EVAL_SMOKE  # noqa: E402
 from research_v2_r1b_prereg import stats_cycle_ids  # noqa: E402
 
 F = X.R1BFIX; OLD = X.OLD_R1B_RUN_DIR; SEED = 42
+HELDOUT = {0: ("T2M", 2), 1: ("U10", 0), 2: ("V10", 1), 4: ("MSLP", 3)}                                      # METAR variable id → (name, surface channel); Td (3) unscored
 
 
 def f1_dir() -> Path:
@@ -97,13 +98,15 @@ def stats_replay(ctx, workers) -> dict:
         xc64 = (xc_n[0] * std_t[0] + mean_t[0]).cpu().numpy().astype(np.float64)                                   # the exact B1 construction (float32 state → float64)
         for src in X.SOURCES:                                                                                        # (a) the B1 numpy path (V1 state_equiv, float64)
             D._accumulate_source(acc_np, src, it["observations"][src], xc64)
-        xc64_t = torch.as_tensor(xc64, dtype=torch.float64, device=ctx.device)[None]                                # (b) independent float64 path through the model's physical operator
+        # (b) independent float64 path through the model's physical operator, on the CPU: CUDA contracts a·b+c into FMA and rounds float64
+        #     differently from numpy (observed 1e-5 Pa on a 1e5 Pa field), the CPU kernels are IEEE and bitwise-equal to the V1 reference
+        xc64_t = torch.as_tensor(xc64, dtype=torch.float64, device="cpu")[None]
         for src in X.SOURCES:
             toks = it["observations"][src]
             if not toks.get("n"):
                 continue
             with torch.no_grad():
-                u = sysr.u; fake = M.PreparedSource(src, toks, ctx.device, u.static_raw, u.q_unit)
+                u = sysr.u; fake = M.PreparedSource(src, toks, "cpu", u.static_raw.cpu(), u.q_unit)
                 hp = u._hxc_phys(xc64_t, fake)
             if src == "metar":
                 lat = toks["lat"].astype(np.float64); lon = toks["lon"].astype(np.float64); var = toks["variable"]
@@ -114,7 +117,7 @@ def stats_replay(ctx, workers) -> dict:
                     vals = toks["slot_values"][sel]; acc_y_t[f"metar/{var_}"].add(vals[toks["slot_mask"][sel]])                  # y for every variable incl. Td
                     if not OB.SUPPORTED[(src, var_)]:
                         continue                                                                                          # Td: no operator → no innovation (locked statistics have d.n = 0)
-                    h, ok = hp[var_]; h = h[0].cpu().numpy(); ok = ok[0].cpu().numpy()
+                    h, ok = hp[var_]; h = h[0].numpy(); ok = ok[0].numpy()
                     m = toks["slot_mask"][sel] & ok[sel][:, None]
                     acc_t64[f"metar/{var_}"].add((vals - h[sel][:, None])[m])
             else:
@@ -123,7 +126,7 @@ def stats_replay(ctx, workers) -> dict:
                     m = toks["masks"][var_]
                     if not m.any():
                         continue
-                    h, ok = hp[var_]; h = h[0].cpu().numpy(); ok = ok[0].cpu().numpy(); vals = toks["values"][var_]
+                    h, ok = hp[var_]; h = h[0].numpy(); ok = ok[0].numpy(); vals = toks["values"][var_]
                     acc_y_t[f"{src}/{var_}"].add(vals[m]); mm = m & ok; acc_t64[f"{src}/{var_}"].add((vals - h)[mm])
         n += 1
     assert n == 288
@@ -378,13 +381,13 @@ def meta_replay(ctx, workers) -> dict:
                 lat = ht["lat"].astype(np.float64); lon = ht["lon"].astype(np.float64); var = ht["variable"]; val_ = ht["value"]; age = ht["age_h"]; gids = ht["station_gid"]
                 day = (__import__("datetime").date(int(sid[:4]), int(sid[4:6]), int(sid[6:8])) - __import__("datetime").date(2021, 1, 1)).days
                 fields = {"bg": xp, "nc": cp, "META_ema": ap, "META_raw": rp}
-                for vname, vid in {0: ("T2M", 2), 1: ("U10", 0), 2: ("V10", 1), 4: ("MSLP", 3)}.items():
+                for vid, (vname, ch) in HELDOUT.items():
                     sv = var == vid
                     if not sv.any():
                         continue
                     per_var_counts[vname] += int(sv.sum())
                     for k_, f in fields.items():
-                        mv, ok = __import__("offgrid_da.dataset_v1.operator", fromlist=["bilinear"]).bilinear(f[0, vid].cpu().numpy().astype(np.float64), lat[sv], lon[sv])
+                        mv, ok = bilinear(f[0, ch].cpu().numpy().astype(np.float64), lat[sv], lon[sv])
                         se = (mv - val_[sv]) ** 2; good = ok & np.isfinite(se)
                         day_acc = per_day[f"{day}:{vname}:{k_}"]; day_acc[0] += float(se[good].sum()); day_acc[1] += int(good.sum())
                         for g_, e_ in zip(gids[sv][good], se[good]):
