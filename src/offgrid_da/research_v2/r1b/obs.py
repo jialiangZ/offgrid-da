@@ -59,8 +59,9 @@ def load_station_table() -> dict:
 
 
 def station_gid(names) -> np.ndarray:
+    """Stable integer from the frozen table; −1 for a name NOT in the frozen split table (the identity audit must flag it)."""
     g = load_station_table()["gid"]
-    return np.asarray([g[str(n)] for n in names], dtype=np.int32)
+    return np.asarray([g.get(str(n), -1) for n in names], dtype=np.int32)
 # which observed quantity has a state counterpart through the V1 operator (plan §2.3): Td has none → innovation_valid False, numeric dims zero
 SUPPORTED = {("metar", "T2M"): True, ("metar", "U10"): True, ("metar", "V10"): True, ("metar", "Td"): False, ("metar", "MSLP"): True,
              ("aircraft", "T"): True, ("aircraft", "U"): True, ("aircraft", "V"): True, ("drifter", "T2M"): True, ("drifter", "MSLP"): True}

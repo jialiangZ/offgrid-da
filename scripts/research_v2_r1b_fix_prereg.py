@@ -174,6 +174,14 @@ def prereg() -> int:
              "code_sha256": X.research_code_sha256(), "tests": {"tests/test_research_v2_r1b_fix.py": "F0.3 synthetic operator / encoder inputs / worked example / META bitwise reuse vs pinned / REAL sensitivity / identity & contract / held-out identity",
                                                                "GPU regression (F0 close)": "tests/test_research_v2_r1b_fix.py (incl. the trainer signature / resume test) + R1b / R1a.4 / R0 / Phase 1A / Dataset V1 / D5 suites"},
              "ok": ok, "wall_s": None}
+    # ERA5 shard ledger: seed the new root's b1/era5_shard_shas.json from the original R1b ledger (16 shards, sha + (bytes, mtime_ns) bound;
+    # byte-identical shards → the stat-bound verification holds and no 3.5 GB shard is re-hashed on every fresh run)
+    seed = {"source": str(old / "b1/era5_shard_shas.json"), "sha256": R.sha256_file(old / "b1/era5_shard_shas.json"), "n_entries": len(json.loads((old / "b1/era5_shard_shas.json").read_text()))}
+    (X.RUN_DIR / "b1").mkdir(exist_ok=True)
+    if not (X.RUN_DIR / "b1/era5_shard_shas.json").exists():
+        (X.RUN_DIR / "b1/era5_shard_shas.json").write_bytes((old / "b1/era5_shard_shas.json").read_bytes())
+    seed["copied_sha256"] = R.sha256_file(X.RUN_DIR / "b1/era5_shard_shas.json"); seed["ok"] = seed["copied_sha256"] == seed["sha256"]
+    proto["era5_shard_ledger_seeded"] = seed
     R.atomic_json(out / "protocol.json", proto)
     X.set_state("F0_PREREGISTERED" if ok else "F0_BLOCKED", protocol_sha256=R.sha256_file(out / "protocol.json"))
     if not ok:

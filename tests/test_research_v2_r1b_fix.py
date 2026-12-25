@@ -284,15 +284,21 @@ def test_trainer_signature_carries_contract_and_refuses_old_payload():
         pytest.skip("pin GPU 2 or 3 to run the trainer-level test")
     from offgrid_da.research_v2.r1b import train as TR, data as D, binding as XB
     from research_v2_r1b_audit import TRAIN_SMOKE, EVAL_SMOKE
+    import shutil as _sh
+    if not (X.RUN_DIR / "b1/era5_shard_shas.json").exists() and (X.OLD_R1B_RUN_DIR / "b1/era5_shard_shas.json").exists():
+        (X.RUN_DIR / "b1").mkdir(exist_ok=True); _sh.copy(X.OLD_R1B_RUN_DIR / "b1/era5_shard_shas.json", X.RUN_DIR / "b1/era5_shard_shas.json")   # stat-bound shard verification (bytes identical; mtime-checked)
     R = X.R; TR.enable_deterministic(); R.device_guard()
     out = Path("/tmp/opencode") / "r1b_fix_sig_test"; import shutil; shutil.rmtree(out, ignore_errors=True)
-    tr = TR.Trainer("REAL", 42, out, guard=False, workers=0, trial=True, train_ids=TRAIN_SMOKE * 2, val_ids=EVAL_SMOKE[:1], verify_shards=False, obs_stats_path=Path(X.OLD_R1B_RUN_DIR / "b1/obs_stats_s42.json") if X.OLD_R1B_RUN_DIR.exists() else None)
+    OLD_STATS = X.OLD_R1B_RUN_DIR / "b1/obs_stats_s42.json"                                                                  # the locked s42 statistics live in the read-only original R1b run root
+    if not OLD_STATS.exists():
+        pytest.skip("the original R1b run root (locked observation statistics) is not available on this machine")
+    tr = TR.Trainer("REAL", 42, out, guard=False, workers=0, trial=True, train_ids=TRAIN_SMOKE * 2, val_ids=EVAL_SMOKE[:1], verify_shards=False, obs_stats_path=OLD_STATS)
     assert tr.sig["model_config"]["innovation_contract"] == "unit_correct_v1" and tr.system.u_init_sha256
     tr.run(stop_after_steps=3); tr.save("probe.pt")
     ck = torch.load(out / "last.pt", map_location="cpu", weights_only=False); assert ck["signature"]["model_config"]["innovation_contract"] == "unit_correct_v1"
     ck["signature"]["model_config"].pop("innovation_contract"); torch.save(ck, out / "old_style.pt")
     with pytest.raises(PermissionError):
-        TR.Trainer("REAL", 42, out, guard=False, workers=0, trial=True, train_ids=TRAIN_SMOKE * 2, val_ids=EVAL_SMOKE[:1], verify_shards=False).resume(out / "old_style.pt")
+        TR.Trainer("REAL", 42, out, guard=False, workers=0, trial=True, train_ids=TRAIN_SMOKE * 2, val_ids=EVAL_SMOKE[:1], verify_shards=False, obs_stats_path=OLD_STATS).resume(out / "old_style.pt")
     shutil.rmtree(out, ignore_errors=True)
 
 
