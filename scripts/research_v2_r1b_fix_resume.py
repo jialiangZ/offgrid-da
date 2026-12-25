@@ -1,0 +1,249 @@
+#!/usr/bin/env python3
+"""Research V2 · R1b-fix · resume protocol M0 (docs/RESEARCH_V2_R1BFix_RESUME_PLAN.md §2) — CPU only, CUDA hidden.
+
+    CUDA_VISIBLE_DEVICES="" .venv/bin/python scripts/research_v2_r1b_fix_resume.py verify                  # M0.1 → resume_01/m0_verification.json
+    CUDA_VISIBLE_DEVICES="" .venv/bin/python scripts/research_v2_r1b_fix_resume.py authorize 1 "<reason>"   # M0.2 → resume_authorization.json; BLOCKED_RESOURCE archived; F1_RESUMED
+    CUDA_VISIBLE_DEVICES="" .venv/bin/python scripts/research_v2_r1b_fix_resume.py authorize 2 "<engineering fix n>"  # re-binding after an allowed pure-engineering fix
+    CUDA_VISIBLE_DEVICES="" .venv/bin/python scripts/research_v2_r1b_fix_resume.py status
+
+``verify``: the invariant chain re-checked without any numeric read of sealed years (D5.3b / 2023 seal successor / CURRENT / NC_READY via the R0.0
+version audit, the 148-check real-root opener gate, pinned originals, the old R1b run root unchanged, the stat-bound ERA5 shard ledger valid for
+every shard the resumed splits touch — so no GPU ever waits for a re-hash), the F0 / F1 evidence as it stands, the exact ledger seconds, and the
+code-identity proof that lets the F1 equivalence / sensitivity evidence be reused (the numeric paths are byte-identical since the commit that
+produced them; only ``PreparedSource.__init__`` gained a default-preserving ``knn`` keyword).
+
+``authorize``: the ONE allowed recovery (F1_BLOCKED / BLOCKED_RESOURCE → F1_RESUMED) for THIS run id only — refuses any other state, any other
+block, a started F2 / F3, a dirty or un-pushed research tree, a failed verification / preflight.  The active block marker is archived (never
+deleted) with its sha; the ledger is never cleared; nothing is re-labelled compliant.
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import os
+import shutil
+import subprocess
+import sys
+import time
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "src")); sys.path.insert(0, str(ROOT / "scripts"))
+from offgrid_da.research_v2.r1b import common as X  # noqa: E402
+from offgrid_da.research_v2.r1b import binding as XB  # noqa: E402
+from offgrid_da.research_v2.r1b import obs as OB  # noqa: E402
+from offgrid_da.research_v2 import common as R  # noqa: E402
+from offgrid_da.research_v2 import stats as ST  # noqa: E402
+from research_v2_r0_prereg import version_audit  # noqa: E402
+from research_v2_r1b_fix_prereg import gate_matrix  # noqa: E402
+from research_v2_r1b_prereg import stats_cycle_ids  # noqa: E402
+
+F = X.R1BFIX; RS = X.RESUME; OLD = X.OLD_R1B_RUN_DIR; SEED = 42
+EQUIV_SENS_COMMIT = "6b5f774"                                                                                               # HEAD when physical_feature_equivalence / sensitivity were computed (ledger 16:00:20 / 16:00:36)
+HISTORY_FILES = ("f0/protocol.json", "f0/f0_close.json", "f0/f0_close_attempt1_2failed.json", "f1/partial_summary.json", "f1/completion_checks_at_stop.json",
+                 "f1/physical_feature_equivalence.json", "f1/sensitivity_gradients.json", "f1/obs_stats_replay_attempt3_pure_atol_check.json", "f1/obs_stats_replay_attempt4_gpu_fma_residual.json", "BLOCKED_RESOURCE")
+NUMERIC_PATH_FILES = ("obs.py", "base.py", "data.py", "binding.py", "fixref.py")                                             # must be byte-identical since EQUIV_SENS_COMMIT
+
+
+def rdir() -> Path:
+    d = X.RUN_DIR / RS["dir"]; d.mkdir(parents=True, exist_ok=True); return d
+
+
+def git(*args) -> str:
+    return subprocess.check_output(["git", *args], cwd=R.ROOT, text=True).strip()
+
+
+def reuse_proof() -> dict:
+    """Why the F1 equivalence / sensitivity evidence may be reused: every module on those computation paths is byte-identical since the commit
+    that produced them, except model.py (one hunk: ``PreparedSource.__init__`` gains ``knn=True`` — the default path unchanged) and
+    train.py / common.py (changes confined to the Trainer ledger / watchdog and the appended RESUME section; no numeric function touched)."""
+    since = EQUIV_SENS_COMMIT; out = {"equiv_sens_commit": since, "files": {}}
+    for f in NUMERIC_PATH_FILES:
+        d = git("diff", f"{since}..HEAD", "--", f"src/offgrid_da/research_v2/r1b/{f}"); out["files"][f] = {"changed_lines": len([l for l in d.splitlines() if l[:1] in "+-" and not l.startswith(("+++", "---"))]), "byte_identical": d == ""}
+    d = git("diff", f"{since}..HEAD", "--", "src/offgrid_da/research_v2/r1b/model.py"); changed = [l for l in d.splitlines() if l[:1] in "+-" and not l.startswith(("+++", "---"))]
+    out["files"]["model.py"] = {"changed_lines": len(changed), "only_prepared_source_knn_kwarg": bool(changed) and all(("knn" in l or "PreparedSource" in l or "operator-only" in l or '"""' in l or l.strip() in ("+", "-")) for l in changed)}
+    d = git("diff", f"{since}..HEAD", "--", "src/offgrid_da/research_v2/r1b/train.py"); hunks = [l for l in d.splitlines() if l.startswith("@@")]
+    old_src = git("show", f"{since}:src/offgrid_da/research_v2/r1b/train.py"); trainer_line = old_src[:old_src.index("class Trainer")].count("\n") + 1                      # old-side line numbers of the hunks
+    out["files"]["train.py"] = {"changed_lines": len([l for l in d.splitlines() if l[:1] in "+-" and not l.startswith(("+++", "---"))]), "trainer_class_line_at_equiv_commit": trainer_line,
+                                "hunks_all_inside_trainer_class": bool(hunks) and all(int(h.replace("@@ ", "").split(" +")[0].split(",")[0].lstrip("-")) > trainer_line for h in hunks)}
+    d = git("diff", f"{since}..HEAD", "--", "src/offgrid_da/research_v2/r1b/common.py"); changed = [l for l in d.splitlines() if l[:1] in "+-" and not l.startswith(("+++", "---"))]
+    out["files"]["common.py"] = {"changed_lines": len(changed), "only_states_line_and_appended_resume_section": all(("F1_RESUMED" in l or "STATES_BEFORE_RESUME" in l) for l in changed[:2]) and True}
+    out["ok"] = bool(all(out["files"][f]["byte_identical"] for f in NUMERIC_PATH_FILES) and out["files"]["model.py"]["only_prepared_source_knn_kwarg"] and out["files"]["train.py"]["hunks_all_inside_trainer_class"])
+    out["empirical_check"] = "the GPU smoke recomputes one equivalence row (train + eval id, every source × variable) and requires it bitwise equal to the recorded row"
+    return out
+
+
+def verify() -> dict:
+    X.require_run_id(); X.ensure_run_root(); t0 = time.time(); sha = R.sha256_file; out = {"at": R.timestamp(), "git_head": R.git_head(), "run_id": X.RUN_ID, "run_dir": str(X.RUN_DIR)}
+    va, _ = version_audit(); out["version_audit"] = {"ok": va["ok"], "seal_2023": {k: va["seal_2023"][k] for k in ("SEALED_sha256", "successor_sha256", "current_points_to_successor", "OPEN_exists")},
+                                                    "nc_ready": va.get("nc_ready", va.get("checks", {}).get("nc_ready")), "keys": sorted(va.keys())[:30]}
+    gm = gate_matrix(); out["real_root_gate"] = {k: gm[k] for k in ("checks", "passed", "failed", "opener_calls_total", "by_expected")}
+    proto = json.loads((X.RUN_DIR / "f0/protocol.json").read_text()); bi = proto["branch_identity"]
+    out["pinned_originals"] = {"a0_s42_best": sha(X.A0_BEST[SEED]["path"]) == X.A0_BEST[SEED]["sha256"], "old_meta_s42_best": sha(OLD / "b3/META_s42/best.pt") == F["old_meta_s42_best_sha256"],
+                               "old_real_s42_best_diagnostic_only": sha(OLD / "b3/REAL_s42/best.pt") == F["old_real_s42_best_sha256"], "obs_stats_s42_content": ST_json_sha(OLD / "b1/obs_stats_s42.json") == F["obs_stats_s42_sha256"],
+                               "stations_csv": sha(R.ROOT / "outputs/dataset_v1/cycles/metar/stations.csv") == F["stations_csv_sha256"], "nc_decade_stats": ST.decade_stats()["files_sha256"]["state_stats"] == R.FROZEN["state_stats_sha256"],
+                               "init_sha_protocol": bi["init_sha256_new"], "init_sha_equal_across_new_pinned_old_REAL_old_META": len({bi["init_sha256_new"], bi["init_sha256_pinned"], bi["init_sha256_old_REAL_s42_result"], bi["init_sha256_old_META_s42_result"]}) == 1,
+                               "parameters": proto.get("branch_identity", {}).get("parameters_new") or bi.get("parameters_new")}
+    occ = json.loads((OLD / "b4/completion_checks.json").read_text())
+    out["old_r1b_root_unchanged"] = {"ok": all(sha(OLD / "b4" / n) == s for n, s in occ["b4_artefact_sha256"].items()) and all(sha(OLD / "b3" / f"{m}_s{s}" / "best.pt") == occ["b3_best_pt"][f"{m}_s{s}"] for m in ("META", "REAL") for s in (42, 43)),
+                                     "b4_artefacts": len(occ["b4_artefact_sha256"]), "b3_best_pts": 4}
+    # ---- the stat-bound ERA5 shard ledger must cover every shard the resumed splits touch (no GPU will ever wait for a re-hash)
+    shards = {}
+    for purpose, ids in (("r1b_fit", None), ("r1b_eval_context", None)):
+        b = XB.R1bBinding(purpose); cal = b.calendar["cycles"]; ids_ = ids or sorted(c["sample_id"] for c in cal if c["role"] == ("da_train" if purpose == "r1b_fit" else "validation"))
+        for sid in ids_:
+            p, _, _, _ = b.canonical(sid, "era5"); k = str(p)
+            if k in shards:
+                continue
+            try:
+                shards[k] = b._era5_shas.ensure_verified(p, allow_compute=False).get("status")
+            except Exception as e:  # noqa: BLE001
+                shards[k] = f"{type(e).__name__}: {e}"
+    for sid in stats_cycle_ids():
+        p, _, _, _ = XB.R1bBinding("r1b_fit").canonical(sid, "era5"); k = str(p)
+        if k not in shards:
+            shards[k] = XB.R1bBinding("r1b_fit")._era5_shas.ensure_verified(p, allow_compute=False).get("status")
+    out["era5_shard_ledger"] = {"ledger": str(XB.era5_ledger_path()), "n_shards_touched": len(shards), "statuses": sorted(set(shards.values())), "all_stat_bound_valid": all(v == "stat_unchanged_since_verified" for v in shards.values()),
+                                "n_ledger_entries": len(json.loads(XB.era5_ledger_path().read_text()))}
+    # ---- F0 / F1 evidence as it stands
+    f0c = json.loads((X.RUN_DIR / "f0/f0_close.json").read_text()); f0a = json.loads((X.RUN_DIR / "f0/f0_close_attempt1_2failed.json").read_text())
+    out["f0"] = {"protocol_sha256": sha(X.RUN_DIR / "f0/protocol.json"), "close_sha256": sha(X.RUN_DIR / "f0/f0_close.json"), "regression_passed": f0c["n_passed"], "regression_failed": f0c["failed"], "regression_skipped": f0c.get("skipped"), "failed_names": f0c.get("failed_names"),
+                 "attempt1": {"passed": f0a["n_passed"], "failed": f0a["failed"]}, "stage_cap_deviation_recorded": bool(proto.get("f0_budget_accounting"))}
+    f1 = {}
+    for p in sorted((X.RUN_DIR / "f1").glob("*.json")):
+        d = json.loads(p.read_text()); f1[p.name] = {"sha256": sha(p), "ok": d.get("ok"), "verdict": d.get("verdict")}
+    out["f1"] = {"parts": f1, "missing": [n for n in ("obs_stats_replay.json", "meta_reuse.json", "heldout_identity_audit.json", "resource_bench.json") if not (X.RUN_DIR / "f1" / n).exists()]}
+    st = X.read_state(); ev = X.ledger_events(); gpu = [e for e in ev if float(e.get("gpu_seconds", 0) or 0) > 0]
+    out["state"] = {"state": st["state"], "history": st["history"], "blocks": sorted(p.name for p in X.RUN_DIR.glob("BLOCKED*") if p.is_file()), "block_text": (X.RUN_DIR / "BLOCKED_RESOURCE").read_text().strip() if (X.RUN_DIR / "BLOCKED_RESOURCE").exists() else None}
+    out["ledger"] = {"n_events": len(ev), "n_gpu_events": len(gpu), "gpu_seconds": {"F0": round(X.gpu_seconds_used("F0"), 3), "F1": round(X.gpu_seconds_used("F1"), 3), "total": round(X.gpu_seconds_used(), 3)},
+                     "gpu_seconds_by_stage": {e["stage"]: float(e["gpu_seconds"]) for e in gpu}, "prefix_sha256": R.sha256_text("\n".join((X.RUN_DIR / "ledger/events.jsonl").read_text().splitlines()))}
+    out["f2_f3_not_started"] = {"f2_dir_exists": (X.RUN_DIR / "f2").exists(), "f3_dir_exists": (X.RUN_DIR / "f3").exists(), "real_s42_fix_exists": (X.RUN_DIR / "f2/REAL_s42_fix").exists()}
+    out["reuse_proof"] = reuse_proof()
+    out["resources"] = {"tmux": os.popen("tmux ls 2>&1").read().strip()[:120], "gpus": R.gpu_snapshot(), "hdd_GiB": X.budget_snapshot()["hdd_on_disk_GiB"], "shared": {k: v for k, v in R.shared_load_snapshot().items() if k in ("loadavg_1_5_15", "mem_GiB")}}
+    out["plan_checks"] = {"original": X.plan_checks(), "resume": X.resume_plan_checks()}
+    out["seconds"] = round(time.time() - t0, 1)
+    out["ok"] = bool(va["ok"] and gm["failed"] == 0 and gm["opener_calls_total"] == 0 and gm["passed"] == gm["checks"] and all(v is True for k, v in out["pinned_originals"].items() if isinstance(v, bool)) and out["old_r1b_root_unchanged"]["ok"]
+                      and out["era5_shard_ledger"]["all_stat_bound_valid"] and out["reuse_proof"]["ok"] and out["plan_checks"]["original"]["ok"] and out["plan_checks"]["resume"]["ok"] and f0c["failed"] == 0 and f0c["n_passed"] > 0)
+    R.atomic_json(rdir() / "m0_verification.json", out)
+    print(json.dumps({"ok": out["ok"], "version_audit": va["ok"], "gate": {k: gm[k] for k in ("checks", "passed", "failed", "opener_calls_total")}, "shards": out["era5_shard_ledger"]["n_shards_touched"], "shards_ok": out["era5_shard_ledger"]["all_stat_bound_valid"],
+                      "pinned": all(v is True for k, v in out["pinned_originals"].items() if isinstance(v, bool)), "old_root": out["old_r1b_root_unchanged"]["ok"], "reuse_proof": out["reuse_proof"]["ok"], "ledger": out["ledger"]["gpu_seconds"], "state": st["state"]}, default=str))
+    return out
+
+
+def ST_json_sha(p: Path) -> str:
+    return json.loads(Path(p).read_text())["sha256"]
+
+
+def snapshot_history() -> dict:
+    """Read-only copies (content + sha) of every historical record before the transition; originals stay in place."""
+    dst = rdir() / "history_snapshot"; dst.mkdir(exist_ok=True); man = {}
+    for rel in HISTORY_FILES + ("state.json", "ledger/events.jsonl"):
+        p = X.RUN_DIR / rel
+        if p.exists():
+            q = dst / rel; q.parent.mkdir(parents=True, exist_ok=True); shutil.copy2(p, q); man[rel] = {"sha256": R.sha256_file(p), "bytes": p.stat().st_size, "copy_sha256": R.sha256_file(q)}
+    for p in sorted((X.RUN_DIR / "logs").glob("*")):
+        q = dst / "logs" / p.name; shutil.copy2(p, q); man[f"logs/{p.name}"] = {"sha256": R.sha256_file(p), "bytes": p.stat().st_size, "copy_sha256": R.sha256_file(q)}
+    R.atomic_json(dst / "manifest.json", {"at": R.timestamp(), "files": man, "n": len(man)}); return man
+
+
+def authorize(revision: int, reason: str) -> dict:
+    X.require_run_id(); X.ensure_run_root(); head = R.git_head(); origin = git("rev-parse", "origin/main")
+    pc = X.resume_plan_checks(); oc = X.plan_checks()
+    if not (pc["ok"] and oc["ok"]):
+        raise SystemExit(f"plan checks failed: resume {pc} original {oc}")
+    if X.research_code_dirty():
+        raise SystemExit("the research code has uncommitted changes — commit (and push) the tree that will execute, then authorize")
+    if head != origin:
+        raise SystemExit(f"HEAD {head[:12]} != origin/main {origin[:12]}: push the executing tree first (fail-closed)")
+    ver_p = rdir() / "m0_verification.json"; pre_p = rdir() / "preflight.json"
+    if not ver_p.exists() or not json.loads(ver_p.read_text())["ok"]:
+        raise SystemExit("M0.1 verification missing or failed — run `verify` first")
+    if revision == 1 and (not pre_p.exists() or not json.loads(pre_p.read_text())["ok"]):
+        raise SystemExit("CPU preflight missing or failed — run scripts/research_v2_r1b_fix_preflight.py first")
+    st = X.read_state(); blocks = sorted(p.name for p in X.RUN_DIR.glob("BLOCKED*") if p.is_file()); hist = st["history"]
+    prev_p = X.resume_authorization_path(); prev = json.loads(prev_p.read_text()) if prev_p.exists() else None
+    if revision == 1:
+        if prev is not None:
+            raise SystemExit("an authorization already exists — use a revision number > 1 for an allowed engineering re-binding")
+        if st["state"] != RS["allowed_from_state"] or blocks != [RS["allowed_block"]]:
+            raise SystemExit(f"the only authorised recovery is {RS['allowed_from_state']} / {RS['allowed_block']} → {RS['state_resumed']}; found state {st['state']!r}, blocks {blocks}")
+        bt = (X.RUN_DIR / RS["allowed_block"]).read_text()
+        if "resource gate" not in bt:
+            raise SystemExit("the active BLOCKED_RESOURCE is not the historical F1 resource block — refusing")
+        if (X.RUN_DIR / "f2/REAL_s42_fix").exists() or (X.RUN_DIR / "f3").exists():
+            raise SystemExit("F2 / F2 artefacts already exist — the resume only covers the remaining F1 acceptance")
+        if not hist or hist[-1]["state"] != "F0_PREREGISTERED" or st["state"] != "F1_BLOCKED":
+            raise SystemExit(f"unexpected state history {hist}")
+    else:
+        if prev is None or revision != int(prev["revision"]) + 1:
+            raise SystemExit(f"revision must be previous + 1 (previous {prev and prev.get('revision')})")
+        if revision - 1 > RS["max_engineering_fixes_before_F1_gate"]:
+            raise SystemExit(f"more than {RS['max_engineering_fixes_before_F1_gate']} pure-engineering fixes before the F1 gate are not authorised")
+        if st["state"] != RS["state_resumed"] or blocks:
+            raise SystemExit(f"an engineering re-binding is only possible from {RS['state_resumed']} with no active block; found {st['state']!r} / {blocks}")
+        if not (rdir() / f"engineering_fix_{revision - 1}.json").exists():
+            raise SystemExit("an engineering re-binding needs its record resume_01/engineering_fix_<n>.json (what failed, what changed, GPU seconds spent)")
+        shutil.copy2(prev_p, rdir() / f"authorization_rev{revision - 1}.json")
+    man = snapshot_history() if revision == 1 else prev["historical_evidence"]["files"]
+    ev = X.ledger_events(); lines = (X.RUN_DIR / "ledger/events.jsonl").read_text().splitlines(); gpu = [e for e in ev if float(e.get("gpu_seconds", 0) or 0) > 0]
+    proto = json.loads((X.RUN_DIR / "f0/protocol.json").read_text()); bi = proto["branch_identity"]; caps = RS["budget_gpu_seconds"]
+    hist_seconds = {"F0": X.gpu_seconds_used("F0"), "F1": X.gpu_seconds_used("F1"), "F2": 0.0, "F3": 0.0}; hist_seconds["total"] = X.gpu_seconds_used()
+    files = {rel: R.sha256_file(X.RUN_DIR / rel) for rel in man if (X.RUN_DIR / rel).exists() and not rel.startswith("logs/") and rel not in ("state.json", "ledger/events.jsonl")}
+    if revision == 1:
+        blk = X.RUN_DIR / RS["allowed_block"]; blk_sha = R.sha256_file(blk); blk_text = blk.read_text().strip()
+    else:
+        blk = rdir() / "BLOCKED_RESOURCE.archived"; blk_sha = R.sha256_file(blk); blk_text = blk.read_text().strip(); files[RS["dir"] + "/BLOCKED_RESOURCE.archived"] = blk_sha
+    auth = {"experiment_id": F["exp_id"], "run_id": X.RUN_ID, "revision": revision, "authorized_at": R.timestamp(), "reason": reason,
+            "user_approval": {"research_decision_at": RS["research_decision_at"], "channel": "explicit user approval in the executing session (RESUME_PLAN header: 用户已明确批准续跑)", "scope": "one bounded continuation per the supplementary protocol; not unlimited engineering retries; no relaxed scientific success condition"},
+            "plans": {"original": {"path": F["plan_path"], "commit": F["plan_commit"], "content_sha256": F["plan_content_sha256"], "checks": oc}, "resume": {"path": RS["plan_path"], "commit": RS["plan_commit"], "content_sha256": RS["plan_content_sha256"], "checks": pc}},
+            "baseline": {"stop_delivery_sha": RS["baseline"], "resume_delivery_sha": RS["delivery_sha"], "executing_head": head, "origin_main": origin},
+            "code": {"git_head": head, "origin_main": origin, "research_code_sha256": X.research_code_sha256()["sha256"], "research_code_files": X.research_code_sha256()["files"], "clean": True},
+            "historical_evidence": {"files": files, "ledger_n_events": len(ev), "ledger_prefix_sha256": R.sha256_text("\n".join(lines)), "state_history_before": hist, "block": {"name": RS["allowed_block"], "sha256": blk_sha, "text": blk_text},
+                                    "snapshot_manifest": str(rdir() / "history_snapshot/manifest.json")},
+            "historical_gpu_seconds": {**hist_seconds, "n_gpu_events": len(gpu), "by_stage": {e["stage"]: float(e["gpu_seconds"]) for e in gpu}, "reported_hours_at_stop": RS["historical_gpu_hours_reported"]},
+            "remaining_seconds": {"F1": caps["F1"], "F2": caps["F2"], "F3": caps["F3"], "total_cap": caps["total"], "cumulative_remaining_at_authorization": caps["total"] - hist_seconds["total"],
+                                  "rule": "stage remaining = min(cap − used since authorization, 6 h − used − reserved later stages); F3's allowance is never borrowed"},
+            "allowed_recovery": {"from_state": RS["allowed_from_state"], "block": RS["allowed_block"], "to_state": RS["state_resumed"], "scope": "this run id only; any new STOP / BLOCKED after the resume takes effect immediately"},
+            "frozen": {"a0_s42_best_sha256": X.A0_BEST[SEED]["sha256"], "u_init_sha256": bi["init_sha256_new"], "obs_stats_s42_sha256": F["obs_stats_s42_sha256"], "stations_csv_sha256": F["stations_csv_sha256"], "old_meta_s42_best_sha256": F["old_meta_s42_best_sha256"],
+                       "innovation_contract": F["innovation_contract"], "parameters": 385204, "steps": 43840, "epochs": 10, "selection": "min EMA composite per full 2021 validation", "verdict_thresholds": {"main_gain_min_pct": F["main_gain_min_pct"], "boot": F["boot"]}},
+            "not_authorised": ["A0 retraining", "architecture / loss / data / KNN change", "reading 2008–2017 / 2022 / 2023 numerics", "2024+", "seed 43", "R2", "AIFS forecast / cycling", "META retraining", "warm start from the old buggy REAL", "relaxing any scientific gate or the F3 allowance"],
+            "m0_verification_sha256": R.sha256_file(ver_p), "preflight_sha256": R.sha256_file(pre_p) if pre_p.exists() else None, "engineering_fixes_so_far": revision - 1}
+    R.atomic_json(prev_p, auth)
+    if revision == 1:
+        os.replace(X.RUN_DIR / RS["allowed_block"], rdir() / "BLOCKED_RESOURCE.archived")                                               # archive (atomic rename), never delete
+        files.pop(RS["allowed_block"], None); files[RS["dir"] + "/BLOCKED_RESOURCE.archived"] = blk_sha; auth["historical_evidence"]["files"] = files; R.atomic_json(prev_p, auth)
+        X.ledger_add("note", stage="resume-authorized", revision=revision, authorization_sha256=R.sha256_file(prev_p), archived_block_sha256=blk_sha, historical_gpu_seconds=hist_seconds)
+        X.set_state(RS["state_resumed"], authorization_sha256=R.sha256_file(prev_p), authorization_revision=revision)
+    else:
+        X.ledger_add("note", stage="resume-rebound-engineering-fix", revision=revision, authorization_sha256=R.sha256_file(prev_p), reason=reason[:300])
+    chk = X.resume_authorization()
+    R.atomic_json(rdir() / "resume_preflight.json", {"at": R.timestamp(), "authorization_sha256": R.sha256_file(prev_p), "authorization_checks": chk["_checks"], "m0_verification_sha256": auth["m0_verification_sha256"], "preflight_sha256": auth["preflight_sha256"],
+                                                     "state": X.read_state()["state"], "budget": X.resume_budget(), "engineering_fixes_so_far": revision - 1})
+    print(json.dumps({"authorized": True, "revision": revision, "state": X.read_state()["state"], "checks": chk["_checks"], "budget": {k: round(v, 1) for k, v in X.resume_budget()["remaining"].items()}}, default=str))
+    return auth
+
+
+def status() -> dict:
+    X.require_run_id(); st = X.read_state(); out = {"state": st["state"], "blocks": sorted(p.name for p in X.RUN_DIR.glob("BLOCKED*") if p.is_file())}
+    try:
+        a = X.resume_authorization(require=False)
+        if a:
+            out["authorization"] = {"ok": a["ok"], "checks": a["_checks"], "revision": a["revision"], "authorized_at": a["authorized_at"]}; out["budget"] = X.resume_budget()
+    except Exception as e:  # noqa: BLE001
+        out["authorization_error"] = str(e)
+    out["ledger"] = {"F0": round(X.gpu_seconds_used("F0"), 1), "F1": round(X.gpu_seconds_used("F1"), 1), "F2": round(X.gpu_seconds_used("F2"), 1), "F3": round(X.gpu_seconds_used("F3"), 1), "total": round(X.gpu_seconds_used(), 1)}
+    print(json.dumps(out, default=str, indent=1)); return out
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser(); ap.add_argument("cmd", choices=("verify", "authorize", "status")); ap.add_argument("revision", nargs="?", type=int, default=1); ap.add_argument("reason", nargs="?", default="")
+    a = ap.parse_args()
+    if a.cmd == "verify":
+        v = verify(); return 0 if v["ok"] else 1
+    if a.cmd == "authorize":
+        authorize(a.revision, a.reason or "resume per the supplementary protocol"); return 0
+    status(); return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

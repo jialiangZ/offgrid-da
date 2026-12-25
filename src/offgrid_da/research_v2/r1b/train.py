@@ -178,10 +178,15 @@ class Trainer:
     per_cycle_val_<step>.jsonl, last.pt, best.pt (EMA best), result.json."""
 
     def __init__(self, mode: str, seed: int, out: Path, workers: int = X.BUDGET["cpu_workers"], io_rate_MiB_s: float | None = None, trial: bool = False, train_ids: list[str] | None = None,
-                 val_ids: list[str] | None = None, verify_shards: bool = True, obs_stats_path: Path | None = None, guard: bool = True):
+                 val_ids: list[str] | None = None, verify_shards: bool = True, obs_stats_path: Path | None = None, guard: bool = True,
+                 ledger_phase: str = "B3", watchdog=None):
+        """``ledger_phase`` prefixes this run's ledger stages (R1b: B3; R1b-fix F2: F2 — default unchanged).  ``watchdog(trainer)`` (optional) is
+        called every 500 steps and right before every validation; a returned string is a stop reason → last.pt is saved and the segment ends
+        with status STOP_WATCHDOG (R1b-fix resume: the pre-registered budget gate checked while the GPU is actually occupied)."""
         if mode not in X.R1B["modes"] or seed not in X.R1B["seeds"]:
             raise ValueError("mode must be META / REAL and seed 42 / 43 (the frozen matrix)")
         self.mode, self.seed, self.out, self.trial = mode, int(seed), Path(out), bool(trial); self.out.mkdir(parents=True, exist_ok=True)
+        self.ledger_phase = str(ledger_phase); self.watchdog = watchdog; self.t_run0 = None; self.val_ledgered_s = 0.0
         self.device = torch.device("cuda:0"); torch.set_num_threads(4)
         torch.backends.cuda.matmul.allow_tf32 = False; torch.backends.cudnn.allow_tf32 = False
         self.deterministic = enable_deterministic()
@@ -303,6 +308,11 @@ class Trainer:
             self.resume(resume)
         cfg = self.write_config()
         torch.cuda.reset_peak_memory_stats(); t_start = time.time(); start_step = self.step; train_s = 0.0; data_s = 0.0; t_gpu0 = time.time()
+        self.t_run0 = t_gpu0; self.val_ledgered_s = 0.0
+        def _seg(status, why=None):
+            return {"status": status, "reason": why, "step": self.step, "best": self.best, "best_step": self.best_step, "train_seconds": train_s, "data_seconds": data_s,
+                    "gpu_hours_segment": (time.time() - t_gpu0) / 3600, "gpu_hours_total": self.gpu_hours_before + (time.time() - t_gpu0) / 3600, "wall_s": time.time() - t_start,
+                    "peak_MiB": torch.cuda.max_memory_allocated() / 2 ** 20}
         if self.step == 0:
             self.validate(-1, "step0", self.out / "per_cycle_val_step0.jsonl"); self._select_init()
         n_ep = len(self.train); epoch = self.step // n_ep; offset = self.step % n_ep
@@ -342,13 +352,22 @@ class Trainer:
                                             "tokens": {s: int(out["prep"][s].n) for s in X.SOURCES}, "status": dict(batch["source_status"]), "any_obs": bool(out["any_observation"])}) + "\n")
                 if X.stop_requested() and self.step % 500 == 0:
                     self.save("last.pt"); print("STOP requested — saved last.pt at step", self.step, flush=True)
-                    return {"status": "STOPPED", "step": self.step, "best": self.best, "best_step": self.best_step, "train_seconds": train_s, "data_seconds": data_s, "gpu_hours_segment": (time.time() - t_gpu0) / 3600,
-                            "gpu_hours_total": self.gpu_hours_before + (time.time() - t_gpu0) / 3600, "wall_s": time.time() - t_start, "peak_MiB": torch.cuda.max_memory_allocated() / 2 ** 20}
+                    return _seg("STOPPED")
+                if self.watchdog is not None and self.step % 500 == 0:
+                    why = self.watchdog(self)
+                    if why:
+                        self.save("last.pt"); print("STOP_WATCHDOG", self.step, why, flush=True); X.ledger_add("note", stage=f"{self.ledger_phase}-watchdog-stop", step=self.step, reason=str(why)[:500])
+                        return _seg("STOP_WATCHDOG", why)
                 if self.step % SAVE_EVERY == 0:
                     self.save("last.pt")
                 if self.step % X.R1B["validate_every"] == 0 or self.step == X.R1B["max_updates"]:
+                    if self.watchdog is not None:
+                        why = self.watchdog(self, before_validation=True)
+                        if why:
+                            self.save("last.pt"); print("STOP_WATCHDOG", self.step, why, flush=True); X.ledger_add("note", stage=f"{self.ledger_phase}-watchdog-stop", step=self.step, reason=str(why)[:500])
+                            return _seg("STOP_WATCHDOG", why)
                     self._contract_check()
-                    rec = self.validate(epoch, f"step{self.step}", self.out / f"per_cycle_val_step{self.step}.jsonl"); self._select(rec)
+                    rec = self.validate(epoch, f"step{self.step}", self.out / f"per_cycle_val_step{self.step}.jsonl"); self._select(rec); self.val_ledgered_s += float(rec["val_seconds"])
                     gpu_h = self.gpu_hours_before + (time.time() - t_gpu0) / 3600
                     with (self.out / "epochs.jsonl").open("a") as f:
                         f.write(json.dumps({"epoch": epoch, "step": self.step, "train_loss_mean": acc["loss"] / max(acc["n"], 1), "grad_norm_mean": acc["gn"] / max(acc["n"], 1), "clip_fraction": acc["clip"] / max(acc["n"], 1),
@@ -356,19 +375,19 @@ class Trainer:
                                             "inc_rms_mean": acc["inc"] / max(acc["n"], 1), "empty_cycles": acc["empty"], "tokens_mean": {s: acc["tokens"][s] / max(acc["n"], 1) for s in X.SOURCES},
                                             "is_best": rec["score"] == self.best, "lr_end": rec["lr"], "gpu_hours_so_far": gpu_h}) + "\n")
                     self.save("last.pt"); acc = {"loss": 0.0, "gn": 0.0, "clip": 0, "n": 0, "inc": 0.0, "tokens": {s: 0 for s in X.SOURCES}, "empty": 0}
-                    X.ledger_add("inference", phase="B3", stage=f"B3-validation-{self.mode}-s{self.seed}", mode=self.mode, seed=self.seed, step=self.step, score=rec["score"], score_nc=rec["score_nc"], gpu_seconds=rec["val_seconds"])
+                    X.ledger_add("inference", phase=self.ledger_phase, stage=f"{self.ledger_phase}-validation-{self.mode}-s{self.seed}", mode=self.mode, seed=self.seed, step=self.step, score=rec["score"], score_nc=rec["score_nc"], gpu_seconds=rec["val_seconds"])
                 if stop_after_steps and (self.step - start_step) >= stop_after_steps:
                     self.save("last.pt"); print("STOP_AFTER_STEPS", self.step, flush=True)
-                    return {"status": "STOP_AFTER_STEPS", "step": self.step, "best": self.best, "best_step": self.best_step, "train_seconds": train_s, "data_seconds": data_s, "gpu_hours_segment": (time.time() - t_gpu0) / 3600,
-                            "gpu_hours_total": self.gpu_hours_before + (time.time() - t_gpu0) / 3600, "wall_s": time.time() - t_start, "peak_MiB": torch.cuda.max_memory_allocated() / 2 ** 20}
+                    return _seg("STOP_AFTER_STEPS")
                 if self.step >= X.R1B["max_updates"]:
                     break
             self.epochs_done += 1; epoch += 1; offset = 0
             del loader
         self.gpu_hours_before += (time.time() - t_gpu0) / 3600; self.save("last.pt")
-        X.ledger_add("inference", phase="B3", stage=f"B3-train-segment-{self.mode}-s{self.seed}", mode=self.mode, seed=self.seed, steps=self.step - start_step, gpu_seconds=time.time() - t_gpu0, train_seconds=train_s, data_wait_seconds=data_s)
-        return {"status": "MAX_STEPS", "step": self.step, "best": self.best, "best_step": self.best_step, "train_seconds": train_s, "data_seconds": data_s,
-                "gpu_hours_segment": (time.time() - t_gpu0) / 3600, "gpu_hours_total": self.gpu_hours_before, "wall_s": time.time() - t_start, "peak_MiB": torch.cuda.max_memory_allocated() / 2 ** 20}
+        # exact accounting: the validations of this segment were ledgered one by one → the segment event carries the remaining wall time only
+        X.ledger_add("inference", phase=self.ledger_phase, stage=f"{self.ledger_phase}-train-segment-{self.mode}-s{self.seed}", mode=self.mode, seed=self.seed, steps=self.step - start_step,
+                     gpu_seconds=(time.time() - t_gpu0) - self.val_ledgered_s, gpu_seconds_wall_incl_validation=time.time() - t_gpu0, validation_seconds_ledgered_separately=self.val_ledgered_s, train_seconds=train_s, data_wait_seconds=data_s)
+        return _seg("MAX_STEPS")
 
     # ---- end-of-run checks ---------------------------------------------------------------------------------------
     def final_checks(self, per_cycle_out: Path | None = None) -> dict:

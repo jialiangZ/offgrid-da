@@ -24,6 +24,7 @@ import time
 from collections import defaultdict
 from pathlib import Path
 
+T_IMPORT0 = time.time()
 import numpy as np
 import pandas as pd
 
@@ -58,23 +59,28 @@ def unit(ch: str) -> str:
 
 
 # ---------------------------------------------------------------------------------------------- GPU: final pass
-def final(workers: int) -> dict:
+def final(workers: int, limit: int | None = None, out_dir=None, real_dir=None, device=None, stand_in: bool = False) -> dict:
+    """One pass over the 1,460 cycles (or ``limit`` cycles for the fixed-smoke preflight) with every arm.  ``stand_in`` (smoke only): the REAL
+    checkpoints are borrowed from ``real_dir`` (old buggy REAL s42, diagnostic only) to exercise the code path; nothing is ledgered as F3 and the
+    REAL selected-record reproduction is not evaluated (the old weights were trained under the unit-mismatched formula)."""
     torch = __import__("torch"); torch.set_num_threads(4); torch.backends.cuda.matmul.allow_tf32 = False; torch.backends.cudnn.allow_tf32 = False; TR.enable_deterministic()
-    R.device_guard(); device = torch.device("cuda:0"); t0 = time.time()
+    if device is None:
+        R.device_guard(); device = torch.device("cuda:0")
+    t0 = time.time(); outd = Path(out_dir) if out_dir else f3_dir(); outd.mkdir(parents=True, exist_ok=True); real_dir = Path(real_dir) if real_dir else X.RUN_DIR / "f2/REAL_s42_fix"
     static = ST.StaticFields(); obs = D.load_obs_stats(OLD / "b1/obs_stats_s42.json", SEED); strata = static.strata(); stats = ST.decade_stats(); w, sd = stats["weights"], stats["std"]
     base, base_info = B.load_a0_ema(SEED, device); g = static.tensor().to(device)
     mean_t = torch.as_tensor(stats["mean"], dtype=torch.float32, device=device)[None, :, None, None]; std_t = torch.as_tensor(stats["std"], dtype=torch.float32, device=device)[None, :, None, None]
     latw = MT.lat_weights(device); strat_t = {k: torch.as_tensor(v, device=device) for k, v in strata.items()}; wgrid = latw[0, 0, :, 0][:, None].expand(121, 240)[None, None]
     cell_coslat = latw[0, 0, :, 0][:, None].expand(121, 240)
     us, ck_info = {}, {}
-    for tag, path, key in (("META_ema", OLD / "b3/META_s42/best.pt", "ema"), ("META_raw", OLD / "b3/META_s42/last.pt", "u"), ("REAL_ema", X.RUN_DIR / "f2/REAL_s42_fix/best.pt", "ema"), ("REAL_raw", X.RUN_DIR / "f2/REAL_s42_fix/last.pt", "u")):
+    for tag, path, key in (("META_ema", OLD / "b3/META_s42/best.pt", "ema"), ("META_raw", OLD / "b3/META_s42/last.pt", "u"), ("REAL_ema", real_dir / "best.pt", "ema"), ("REAL_raw", real_dir / "last.pt", "u")):
         ck = torch.load(path, map_location="cpu", weights_only=False); sd_ = ck["ema"]["shadow"] if key == "ema" else ck["u"]
         u = M.ObsIncrement(static.raw, obs, SEED, stats["mean"], stats["std"]).to(device); u.load_state_dict({k: v.clone() for k, v in sd_.items()}, strict=True); u.eval(); us[tag] = u
         ck_info[tag] = {"path": str(path), "sha256": R.sha256_file(path), "step": int(ck.get("best_step") if key == "ema" and "best_step" in ck else ck["step"]), "recorded_best": float(ck["best"]) if key == "ema" and "best" in ck else None}
     ck_info["META_ema"]["plan_sha_ok"] = ck_info["META_ema"]["sha256"] == F["old_meta_s42_best_sha256"]
     val = D.EvalPairs(); TR.set_eval_binding(val.binding); held = D.HeldoutMetar(XB.R1bBinding("r1b_eval_heldout"))
     kw = {"multiprocessing_context": "spawn", "prefetch_factor": 4, "worker_init_fn": D.worker_init_fn} if workers else {}
-    vloader = torch.utils.data.DataLoader(val, batch_size=1, shuffle=False, num_workers=workers, collate_fn=D.collate_r1b, pin_memory=True, **kw)
+    vloader = torch.utils.data.DataLoader(val, batch_size=1, shuffle=False, num_workers=workers, collate_fn=D.collate_r1b, pin_memory=(device.type == "cuda"), **kw)
     acc = {k: np.zeros(82) for k in ARMS}; den = 0.0; n = 0
     s_acc = {sk: {k: np.zeros(82) for k in ARMS} for sk in strata}; s_den = {sk: 0.0 for sk in strata}
     nbhd = {src: {(lab, k): {"cells_coslat": 0.0, "sse": np.zeros(82), "cells": 0} for lab in ("with", "without") for k in ARMS} for src in X.SOURCES}
@@ -83,16 +89,23 @@ def final(workers: int) -> dict:
     held_acc = {"all": defaultdict(lambda: [0.0, 0]), "age_le_30": defaultdict(lambda: [0.0, 0])}; station_acc = defaultdict(lambda: [0.0, 0]); day_acc = defaultdict(lambda: [0.0, 0])
     n_held = 0; n_cycles_no_heldout = 0; status_count = defaultdict(int); id_rows = []; overlap = []; roles_bad = []
     tbl = OB.load_station_table(); inv = {v: k for k, v in tbl["gid"].items()}
-    sel_new = {json.loads(l)["sample_id"]: json.loads(l) for l in (X.RUN_DIR / "f2/REAL_s42_fix/per_cycle_val_selected.jsonl").read_text().splitlines() if l.strip()}
+    sel_p = real_dir / "per_cycle_val_selected.jsonl"
+    sel_new = {json.loads(l)["sample_id"]: json.loads(l) for l in sel_p.read_text().splitlines() if l.strip()} if sel_p.exists() else {}
+    if not sel_new and not stand_in:
+        raise PermissionError(f"{sel_p} missing: the REAL s42 fix selected per-cycle record is required for the F3 reproduction check")
     sel_old = {json.loads(l)["sample_id"]: json.loads(l) for l in (OLD / "b3/META_s42/per_cycle_val_selected.jsonl").read_text().splitlines() if l.strip()}
-    repro = {"REAL_ema": True, "META_ema": True}; per = []; gpu_s = 0.0
+    repro = {"REAL_ema": None if stand_in else True, "META_ema": True}; per = []; gpu_s = 0.0; cuda = device.type == "cuda"
     with torch.inference_mode():
         for vi, batch in enumerate(vloader):
+            if limit and vi >= limit:
+                break
             x = batch["background_normalized"].to(device, non_blocking=True); y = batch["target_normalized"].to(device, non_blocking=True); sid = batch["sample_id"][0]
-            torch.cuda.synchronize(); t1 = time.time()
+            if cuda: torch.cuda.synchronize()
+            t1 = time.time()
             a0 = B.a0_forward(base, x, g); xc = a0["xc_norm"]; xc_phys = xc * std_t + mean_t; prep = M.prepare_batch(batch["observations"], device, us["META_ema"].static_raw, us["META_ema"].q_unit)
             outs = {k: us[k](a0["features"], xc, xc_phys, prep, "META" if k.startswith("META") else "REAL") for k in us}
-            torch.cuda.synchronize(); gpu_s += time.time() - t1
+            if cuda: torch.cuda.synchronize()
+            gpu_s += time.time() - t1
             for k_, o in outs.items():
                 if not torch.isfinite(o["analysis"]).all():
                     raise ValueError(f"non-finite analysis output of {k_} at {sid}")
@@ -109,7 +122,9 @@ def final(workers: int) -> dict:
                     ss = MT.sse_masked(f, yp, m_, latw).cpu().numpy(); s_acc[sk][k_] += ss; rec["strata"].setdefault(sk, {})[k_] = ss.tolist()
             for sk in strata:
                 s_den[sk] += MT.den_of_mask(strata[sk], MT.lat_weights())
-            repro["REAL_ema"] &= bool(np.array_equal(np.asarray(rec["sse"]["REAL_ema"]), np.asarray(sel_new[sid]["sse"]))); repro["META_ema"] &= bool(np.array_equal(np.asarray(rec["sse"]["META_ema"]), np.asarray(sel_old[sid]["sse"])))
+            if not stand_in:
+                repro["REAL_ema"] &= bool(np.array_equal(np.asarray(rec["sse"]["REAL_ema"]), np.asarray(sel_new[sid]["sse"])))
+            repro["META_ema"] &= bool(np.array_equal(np.asarray(rec["sse"]["META_ema"]), np.asarray(sel_old[sid]["sse"])))
             for k_ in inc:
                 d_phys = fields[k_] - fields["nc"]; inc[k_]["se"] += ((d_phys.double() ** 2) * wgrid).sum((2, 3))[0].cpu().numpy()
                 inc[k_]["bias"] += (((fields[k_].double() - yp.double()) * wgrid).sum((2, 3))[0] - ((fields["nc"].double() - yp.double()) * wgrid).sum((2, 3))[0]).cpu().numpy(); inc[k_]["n"] += 1
@@ -156,11 +171,11 @@ def final(workers: int) -> dict:
                     n_held += int(sv.sum())
             per.append(rec)
     score = {k: MT.score_from_sse(acc[k], den, w, sd) for k in ARMS}; rmse = {k: {c: float(np.sqrt(acc[k][i] / den)) for i, c in enumerate(MT.IDX)} for k in ARMS}
-    with (f3_dir() / "final_s42.jsonl").open("w") as f:
+    with (outd / "final_s42.jsonl").open("w") as f:
         for r_ in per:
             f.write(json.dumps(r_) + "\n")
-    R.atomic_json(f3_dir() / "heldout_per_day.json", {k: {"se": v[0], "n": v[1]} for k, v in day_acc.items()})
-    R.atomic_json(f3_dir() / "heldout_per_station_gid.json", {f"{g_}:{v}:{k}": {"se": v2[0], "n": v2[1]} for (g_, v, k), v2 in station_acc.items()})
+    R.atomic_json(outd / "heldout_per_day.json", {k: {"se": v[0], "n": v[1]} for k, v in day_acc.items()})
+    R.atomic_json(outd / "heldout_per_station_gid.json", {f"{g_}:{v}:{k}": {"se": v2[0], "n": v2[1]} for (g_, v, k), v2 in station_acc.items()})
     station_eq = defaultdict(lambda: [0.0, 0])
     for (g_, vname, k_), v2 in station_acc.items():
         if v2[1]:
@@ -171,7 +186,7 @@ def final(workers: int) -> dict:
     held_summary["per_day"] = {k: {"se": v[0], "n": v[1]} for k, v in sorted(day_acc.items())}; held_summary["n_records"] = n_held; held_summary["n_cycles_without_heldout"] = n_cycles_no_heldout
     held_summary["roster"] = {"n_unique_heldout_names_reporting_2021": len(all_names), "per_variable": {v: len(names_by_var[v]) for v in names_by_var}, "sha256_sorted_names": R.sha256_text("\n".join(sorted(all_names))), "subset_of_frozen_1137": all(tbl["role"].get(nm) == "heldout" for nm in all_names)}
     held_summary["identity"] = {"time_mismatches": 0, "context_heldout_name_overlaps": overlap, "heldout_roles_not_in_frozen_list": roles_bad, "per_cycle_rows": id_rows}
-    R.atomic_json(f3_dir() / "heldout_s42.json", held_summary)
+    R.atomic_json(outd / "heldout_s42.json", held_summary)
     nbhd_out = {src: {f"{lab}:{k}": {"cells": v["cells"], "cos_lat_den": nbhd[src][(lab, "nc")]["cells_coslat"], "sse": v["sse"].tolist()} for (lab, k), v in nbhd[src].items()} for src in X.SOURCES}
     cos = np.where(mech["rr"] > 0, mech["rm"] / np.sqrt(np.maximum(mech["rr"], 1e-30) * np.maximum(mech["mm"], 1e-30)), np.nan); cos = np.where(mech["mm"] > 0, cos, np.nan)
     out = {"seed": SEED, "cycles": n, "den": den, "score": score, "t2m_rmse": {k: rmse[k]["2t"] for k in ARMS}, "physical_rmse_by_channel": rmse,
@@ -179,9 +194,13 @@ def final(workers: int) -> dict:
            "neighbourhood": nbhd_out, "increment": {k: {"rms": np.sqrt(inc[k]["se"] / inc[k]["n"] / MT.DEN_UNIT).tolist(), "bias_change_vs_nc": (inc[k]["bias"] / inc[k]["n"] / MT.DEN_UNIT).tolist(), "n": inc[k]["n"]} for k in inc},
            "mechanism": {"cosine_similarity_REAL_vs_META_increment_per_channel": {c: (None if not np.isfinite(cos[i]) else float(cos[i])) for i, c in enumerate(MT.IDX)},
                          "rms_ratio_REAL_over_META_per_channel": {c: (None if mech["mm"][i] <= 0 else float(math.sqrt(mech["rr"][i] / mech["mm"][i]))) for i, c in enumerate(MT.IDX)}, "n": mech["n"]},
-           "selected_records_reproduced_bitwise": repro, "checkpoints": ck_info, "base": base_info, "status_counts_2021": dict(status_count), "gpu_seconds": round(gpu_s, 1), "seconds": round(time.time() - t0, 1)}
-    R.atomic_json(f3_dir() / "final_s42.json", out)
-    X.ledger_add("inference", phase="F3", stage="F3-final-s42", gpu_seconds=out["seconds"], score={k: score[k] for k in ARMS})
+           "selected_records_reproduced_bitwise": repro, "checkpoints": ck_info, "base": base_info, "status_counts_2021": dict(status_count), "gpu_seconds": round(gpu_s, 1), "seconds": round(time.time() - t0, 1),
+           "limit": limit, "stand_in": stand_in, "real_dir": str(real_dir)}
+    out["seconds_per_cycle"] = round(out["seconds"] / max(n, 1), 4)
+    out["smoke_ok"] = bool(limit and n == limit and repro["META_ema"] is True and not overlap and not roles_bad and len(held_summary["all"]) > 0)
+    R.atomic_json(outd / "final_s42.json", out)
+    if not stand_in:
+        X.ledger_add("inference", phase="F3", stage="F3-final-s42", gpu_seconds=out["seconds"], score={k: score[k] for k in ARMS})
     return out
 
 
@@ -294,14 +313,18 @@ def decide() -> dict:
     held_dir = {"T2M_report_REAL_vs_META_pct": 100 * (h_t2m["T2M:META_ema"]["rmse"] - h_t2m["T2M:REAL_ema"]["rmse"]) / h_t2m["T2M:META_ema"]["rmse"], "T2M_report_REAL_vs_NC_pct": 100 * (h_t2m["T2M:nc"]["rmse"] - h_t2m["T2M:REAL_ema"]["rmse"]) / h_t2m["T2M:nc"]["rmse"],
                 "T2M_station_REAL_vs_META_pct": 100 * (h_t2m_s["T2M:META_ema"]["rmse"] - h_t2m_s["T2M:REAL_ema"]["rmse"]) / h_t2m_s["T2M:META_ema"]["rmse"], "T2M_station_REAL_vs_NC_pct": 100 * (h_t2m_s["T2M:nc"]["rmse"] - h_t2m_s["T2M:REAL_ema"]["rmse"]) / h_t2m_s["T2M:nc"]["rmse"],
                 "MSLP_report_REAL_vs_META_pct": 100 * (h_t2m["MSLP:META_ema"]["rmse"] - h_t2m["MSLP:REAL_ema"]["rmse"]) / h_t2m["MSLP:META_ema"]["rmse"], "n_T2M_reports": h_t2m["T2M:REAL_ema"]["n"], "n_unique_stations_T2M": held["roster"]["per_variable"]["T2M"]}
-    # ---- engineering / data / budget first
+    # ---- engineering / data / budget first (RESUME_PLAN §1 / §4: the supplementary allowances, exact seconds; the F0 stage-cap overrun is a recorded
+    #      deviation, never a science condition; the old F0+F1 ≤ 0.5 h gate is NOT re-asserted — the resumed run is authorised by resume_authorization.json)
     f1 = json.loads((X.RUN_DIR / "f1/ready.json").read_text()); pair = json.loads((X.RUN_DIR / "f2/pair_s42_fix_vs_meta.json").read_text()) if (X.RUN_DIR / "f2/pair_s42_fix_vs_meta.json").exists() else {"ok": False}
-    f2res = json.loads((X.RUN_DIR / "f2/REAL_s42_fix/result.json").read_text()); used = X.gpu_hours_used(); budget = F["budget_gpu_h"]["total"]
-    eng = {"f0_regression": json.loads((X.RUN_DIR / "f0/f0_close.json").read_text())["passed"], "f1_ready": f1["ok"], "meta_reuse": f1["checks"]["meta_verdict"] == "META_REUSE_VERIFIED", "pair_init_order_nc": pair.get("ok", False),
-           "f2_final_checks": f2res["checks"]["ok"], "selected_records_reproduced_bitwise": all(fin["selected_records_reproduced_bitwise"].values()), "meta_best_sha_plan": fin["checkpoints"]["META_ema"]["plan_sha_ok"],
+    f2res = json.loads((X.RUN_DIR / "f2/REAL_s42_fix/result.json").read_text()); auth = X.resume_authorization(); b = X.resume_budget(); f0c = json.loads((X.RUN_DIR / "f0/f0_close.json").read_text()); caps = X.RESUME["budget_gpu_seconds"]
+    ready_bound = bool(f1.get("resume_authorization_sha256") == R.sha256_file(X.resume_authorization_path()) and all(R.sha256_file(X.RUN_DIR / "f1" / n) == sha for n, sha in f1.get("evidence_sha256", {}).items()))
+    eng = {"resume_authorization_valid": auth["ok"], "f1_ready_bound_to_authorization_and_evidence": ready_bound, "f0_regression_passed": bool(f0c.get("n_passed", 0) > 0 and f0c.get("failed", 1) == 0 and not f0c.get("failed_names")),
+           "f0_stage_cap_deviation_recorded_not_a_gate": True, "f1_ready": f1["ok"], "meta_reuse": f1["checks"]["meta_verdict"] == "META_REUSE_VERIFIED", "pair_init_order_nc": pair.get("ok", False),
+           "f2_final_checks": f2res["checks"]["ok"], "selected_records_reproduced_bitwise": all(v is True for v in fin["selected_records_reproduced_bitwise"].values()), "meta_best_sha_plan": fin["checkpoints"]["META_ema"]["plan_sha_ok"],
            "heldout_identity": not held["identity"]["time_mismatches"] and not held["identity"]["context_heldout_name_overlaps"] and not held["identity"]["heldout_roles_not_in_frozen_list"] and held["roster"]["subset_of_frozen_1137"],
-           "f2_complete_max_steps": f2res["steps"] == 43840, "gpu_hours_used": round(used, 4), "budget_total": budget, "within_budget": bool(used <= budget), "f2_within_5h": bool(X.gpu_hours_used("F2") <= F["budget_gpu_h"]["F2"] + 1e-9)}
-    eng_ok = all(v is True for k, v in eng.items() if k not in ("gpu_hours_used", "budget_total"))
+           "f2_complete_max_steps": f2res["steps"] == 43840, "gpu_seconds_used": {k: round(v, 1) for k, v in b["used_seconds"].items()}, "gpu_seconds_used_total": round(b["used_total_seconds"], 1), "gpu_seconds_historical": round(b["historical_seconds"], 1),
+           "budget_caps_s": caps, "within_budget_6h": bool(b["used_total_seconds"] <= caps["total"]), "F2_within_17100s": bool(b["used_seconds"]["F2"] <= caps["F2"] + 1e-9), "F3_within_1800s": bool(b["used_seconds"]["F3"] <= caps["F3"] + 1e-9)}
+    eng_ok = all(v is True for k, v in eng.items() if k not in ("gpu_seconds_used", "gpu_seconds_used_total", "gpu_seconds_historical", "budget_caps_s", "f0_stage_cap_deviation_recorded_not_a_gate"))
     main7 = boot_out[f"block_{boot['block_days']}d"]
     sci = {"REAL_vs_META_gain_pct": gains["REAL_vs_META"], "REAL_vs_META_ci95": main7["REAL_vs_META"], "REAL_vs_META_point_gain_ge_0p01": bool(gains["REAL_vs_META"] >= F["main_gain_min_pct"]), "REAL_vs_META_ci_lo_positive": bool(main7["REAL_vs_META"]["lo"] > 0),
            "REAL_vs_NC_gain_pct": gains["REAL_vs_NC"], "REAL_vs_NC_ci95": main7["REAL_vs_NC"], "REAL_vs_NC_positive": bool(gains["REAL_vs_NC"] > 0), "REAL_vs_NC_ci_lo_positive": bool(main7["REAL_vs_NC"]["lo"] > 0),
@@ -341,18 +364,37 @@ def decide() -> dict:
     return dec
 
 
+def f3_precheck() -> dict:
+    """F3 entry (RESUME_PLAN §4): a valid authorization, F1 ready bound to it, F2 done + pair-verified, the state, and the planned F3 occupancy
+    (bench estimate + safe-exit reserve) within the F3 allowance AND the cumulative 6 h (F3's allowance is never borrowed)."""
+    X.require_run_id(); X.ensure_run_root()
+    if X.blocked():
+        raise SystemExit(f"BLOCKED: {X.blocked()}")
+    auth = X.resume_authorization(); st = X.read_state()
+    if st.get("state") != "F2_REAL_S42_FIX_DONE":
+        raise SystemExit(f"F3 requires F2_REAL_S42_FIX_DONE, found {st.get('state')!r}")
+    ready = json.loads((X.RUN_DIR / "f1/ready.json").read_text())
+    if not ready.get("ok") or ready.get("resume_authorization_sha256") != R.sha256_file(X.resume_authorization_path()) or not all(R.sha256_file(X.RUN_DIR / "f1" / n) == sha for n, sha in ready.get("evidence_sha256", {}).items()):
+        raise SystemExit("F1 ready.json is not bound to the current authorization / evidence — F3 refused")
+    pp = X.RUN_DIR / "f2/pair_s42_fix_vs_meta.json"
+    if not pp.exists() or not json.loads(pp.read_text()).get("ok"):
+        raise SystemExit("F3 requires the verified F2 pair (scripts/research_v2_r1b_fix_train.py pair)")
+    proj = ready["summary"]["resource"]; est = float(proj["F3_estimate_s"]); reserve = X.RESUME["reserve_seconds"]["F3_safe_exit"]
+    b = X.check_resume_budget("F3", est + reserve)
+    return {"authorization_sha256": R.sha256_file(X.resume_authorization_path()), "F3_estimate_s": est, "reserve_s": reserve, "remaining": {k: round(v, 1) for k, v in b["remaining"].items()}}
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(); ap.add_argument("phase", choices=("final", "decide")); ap.add_argument("--workers", type=int, default=X.BUDGET["cpu_workers"]); a = ap.parse_args()
     X.require_run_id(); X.ensure_run_root()
-    if X.blocked() and a.phase == "final":
+    if X.blocked():
         raise SystemExit(f"BLOCKED: {X.blocked()}")
     if a.phase == "final":
-        st = X.read_state()
-        if st.get("state") != "F2_REAL_S42_FIX_DONE":
-            raise SystemExit(f"F3 requires F2_REAL_S42_FIX_DONE, found {st.get('state')!r}")
-        X.check_gpu_budget(1800); out = final(a.workers)
+        pre = f3_precheck(); X.ledger_add("note", stage="F3-start", git_head=R.git_head(), code_sha256=X.research_code_sha256()["sha256"], **pre)
+        out = final(a.workers)
+        X.ledger_add("inference", phase="F3", stage="F3-process-overhead", gpu_seconds=round(max(0.0, (time.time() - T_IMPORT0) - out["seconds"]), 1), note="process wall minus the ledgered final pass")
         print("FINAL", json.dumps({"score": out["score"], "t2m": out["t2m_rmse"], "reproduced": out["selected_records_reproduced_bitwise"], "gpu_seconds": out["gpu_seconds"], "heldout_roster": json.loads((f3_dir() / "heldout_s42.json").read_text())["roster"]["n_unique_heldout_names_reporting_2021"]}), flush=True)
-        return 0 if all(out["selected_records_reproduced_bitwise"].values()) else 1
+        return 0 if all(v is True for v in out["selected_records_reproduced_bitwise"].values()) else 1
     d = decide(); print("DECISION", json.dumps({"verdict": d["verdict"], "engineering": d["engineering_data_budget"], "science": {k: d["science"][k] for k in ("REAL_vs_META_gain_pct", "REAL_vs_META_ci95", "REAL_vs_NC_gain_pct", "REAL_vs_NC_ci95", "review_flags")}, "heldout": d["science"]["heldout"]["direction"]}, default=str)); return 0
 
 

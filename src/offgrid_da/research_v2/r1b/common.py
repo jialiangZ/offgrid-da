@@ -75,8 +75,9 @@ BUDGET = {"gpu_hours_total": 36.0, "cpu_workers": 4, "cpu_workers_total": 8, "me
 STATES = ["B0_PREREGISTERED", "B0_BLOCKED", "B1_DATA_PASS", "B1_BLOCKED", "B2_READY_FOR_TRAINING", "B2_BLOCKED", "B3_META+REAL_s42", "B3_PAIR_s42_VERIFIED", "B3_META+REAL_s43", "B3_PAIR_s43_VERIFIED",
           "B4_H1_DEV_PASS", "B4_MANUAL_REVIEW", "B4_H1_FAIL", "B4_INCONCLUSIVE", "B4_BLOCKED",
           "R1B_H1_DEV_PASS", "R1B_MANUAL_REVIEW", "R1B_H1_FAIL", "R1B_INCONCLUSIVE", "R1B_BLOCKED", "STOPPED",   # §5.2 verdict names (final states)
-          "F0_PREREGISTERED", "F0_BLOCKED", "F1_READY_FOR_S42", "F1_BLOCKED", "F2_REAL_S42_FIX_RUNNING", "F2_REAL_S42_FIX_DONE", "F2_BLOCKED",
-          "R1BFIX_PASS_S42", "R1BFIX_INCONCLUSIVE", "R1BFIX_FAIL", "R1BFIX_BLOCKED"]                               # R1b-fix states (plan RESEARCH_V2_R1BFix §1/§5.1)
+          "F0_PREREGISTERED", "F0_BLOCKED", "F1_READY_FOR_S42", "F1_BLOCKED", "F1_RESUMED", "F2_REAL_S42_FIX_RUNNING", "F2_REAL_S42_FIX_DONE", "F2_BLOCKED",
+          "R1BFIX_PASS_S42", "R1BFIX_INCONCLUSIVE", "R1BFIX_FAIL", "R1BFIX_BLOCKED"]                               # R1b-fix states (plan RESEARCH_V2_R1BFix §1/§5.1; F1_RESUMED: RESUME_PLAN §2.2)
+STATES_BEFORE_RESUME = ("PREREGISTERED", "B0_PREREGISTERED", "B0_BLOCKED", "F0_PREREGISTERED", "F0_BLOCKED", "F1_BLOCKED")  # a resumed run never sits in these
 
 # ---------------------------------------------------------------------------------------------- run root (HDD, device-guarded)
 HDD_MOUNT = R.HDD_MOUNT
@@ -254,3 +255,133 @@ def disk_read_bytes() -> int:
     except OSError:
         pass
     return 0
+
+
+# ---------------------------------------------------------------------------------------------- R1b-fix resume (docs/RESEARCH_V2_R1BFix_RESUME_PLAN.md §1–§2)
+# Run-scoped supplement: the ORIGINAL F1 resource gate (F0+F1 ≤ 0.5 h) was exhausted by harness crashes and is NOT relaxed retroactively
+# (the historical state F1_BLOCKED / BLOCKED_RESOURCE stays in the history).  The resume adds ONE bounded allowance per stage, re-verified
+# fail-closed by every entry (audit / train / score), and never changes any scientific gate, threshold or frozen reference.
+RESUME = {
+    "plan_path": "docs/RESEARCH_V2_R1BFix_RESUME_PLAN.md", "plan_commit": "a752e968c1423305d731936d5c669cba32c1e928",
+    "plan_content_sha256": "5b1469362d2af4177178826d385e7b59c2c665492c3550c4665e0fc7a6a8c0b1", "baseline": "26361ed2d3f29fbc84e25bd130f3afa155a6cc01",
+    "delivery_sha": "e9c710e1affa09b71e86ceb67ca137f8e136ded0", "research_decision_at": "2026-12-25 19:00 HKT",
+    "budget_gpu_seconds": {"F1": 720.0, "F2": 17100.0, "F3": 1800.0, "total": 21600.0},                     # new F1 ≤ 0.20 h, F2 ≤ 4.75 h, F3 ≤ 0.50 h, cumulative ≤ 6 h
+    "reserve_seconds": {"F2_safe_exit": 300.0, "F3_safe_exit": 120.0},                                         # kept free for checkpoint / evidence writes before a budget stop
+    "state_resumed": "F1_RESUMED", "allowed_from_state": "F1_BLOCKED", "allowed_block": "BLOCKED_RESOURCE", "dir": "resume_01", "authorization_file": "resume_authorization.json",
+    "max_engineering_fixes_before_F1_gate": 2, "accounting": "GPU seconds = whole GPU-process wall clock (launch → exit), one ledger event per process (stage F1-/F2-/F3- prefixed); CPU-only processes ledger gpu_seconds 0",
+}
+
+
+def gpu_seconds_used(stage: str | None = None, since: str | None = None) -> float:
+    """Exact sum of the ledgered GPU seconds (never rounded).  ``stage``: stage prefix; ``since``: only events stamped after this ISO time (= the resumed run)."""
+    ev = ledger_events()
+    if stage:
+        ev = [e for e in ev if str(e.get("stage", "")).startswith(stage)]
+    if since:
+        ev = [e for e in ev if str(e.get("at", "")) > since]
+    return float(sum(float(e.get("gpu_seconds", 0) or 0) for e in ev))
+
+
+def resume_plan_checks() -> dict:
+    """The resume plan file is the one at ``RESUME.plan_commit`` (content sha) and that commit and the baseline are ancestors of HEAD."""
+    p = R.ROOT / RESUME["plan_path"]; sha = R.sha256_file(p) if p.exists() else None
+    anc = lambda c: subprocess.run(["git", "merge-base", "--is-ancestor", c, "HEAD"], cwd=R.ROOT).returncode == 0  # noqa: E731
+    return {"path": RESUME["plan_path"], "content_sha256": sha, "content_sha256_ok": sha == RESUME["plan_content_sha256"], "plan_commit": RESUME["plan_commit"],
+            "plan_commit_is_ancestor": anc(RESUME["plan_commit"]), "baseline": RESUME["baseline"], "baseline_is_ancestor": anc(RESUME["baseline"]), "git_head": git_head(),
+            "ok": bool(sha == RESUME["plan_content_sha256"] and anc(RESUME["plan_commit"]) and anc(RESUME["baseline"]))}
+
+
+def research_code_dirty() -> bool:
+    """True when any research-code file (r1b package + r1b scripts) has uncommitted changes — a resumed run only executes a committed, authorized tree."""
+    try:
+        out = subprocess.check_output(["git", "status", "--porcelain", "--", "src/offgrid_da/research_v2/r1b", "scripts"], cwd=R.ROOT, text=True)
+    except Exception:  # noqa: BLE001
+        return True
+    return bool(out.strip())
+
+
+def resume_authorization_path() -> Path:
+    return RUN_DIR / RESUME["authorization_file"]
+
+
+def resume_authorization(require: bool = True) -> dict | None:
+    """Load and verify the run-scoped resume authorization (RESUME_PLAN §2.2) — fail-closed.  It binds: the run id, the experiment id, both plans
+    (original + supplement: path, commit, content sha), the baseline, the executing research code (sha of the committed tree), every historical
+    evidence file (sha) and the append-only ledger prefix (event count + sha), the exact historical GPU seconds, the per-stage remaining seconds,
+    the user approval and the ONE allowed recovery (F1_BLOCKED / BLOCKED_RESOURCE → F1_RESUMED).  Any mismatch → PermissionError."""
+    if RUN_DIR is None:
+        raise PermissionError("OFFGRID_DA_R1B_RUN_ID is not set")
+    p = resume_authorization_path()
+    if not p.exists():
+        if require:
+            raise PermissionError(f"no resume authorization ({p}): the F1 resource block is still in force")
+        return None
+    a = read_json(p); chk = {}
+    chk["run_id"] = a.get("run_id") == RUN_ID
+    chk["experiment_id"] = a.get("experiment_id") == R1BFIX["exp_id"]
+    pc = resume_plan_checks(); chk["resume_plan"] = pc["ok"]; chk["original_plan"] = plan_checks()["ok"]
+    chk["git_head_descends_from_authorization"] = bool(a.get("code", {}).get("git_head")) and subprocess.run(["git", "merge-base", "--is-ancestor", a["code"]["git_head"], "HEAD"], cwd=R.ROOT).returncode == 0
+    chk["research_code_sha256"] = a.get("code", {}).get("research_code_sha256") == research_code_sha256()["sha256"]
+    chk["research_code_committed"] = not research_code_dirty()
+    hist = a.get("historical_evidence", {}); bad = []
+    for rel, sha in hist.get("files", {}).items():
+        q = RUN_DIR / rel
+        if not q.exists() or R.sha256_file(q) != sha:
+            bad.append(rel)
+    chk["historical_evidence_files_unchanged"] = not bad
+    lines = (RUN_DIR / "ledger/events.jsonl").read_text().splitlines() if (RUN_DIR / "ledger/events.jsonl").exists() else []
+    n = hist.get("ledger_n_events")
+    chk["ledger_prefix_unchanged"] = isinstance(n, int) and len(lines) >= n and R.sha256_text("\n".join(lines[:n])) == hist.get("ledger_prefix_sha256")
+    chk["historical_block_archived_not_deleted"] = (RUN_DIR / RESUME["dir"] / "BLOCKED_RESOURCE.archived").exists() and not (RUN_DIR / RESUME["allowed_block"]).exists()
+    chk["state_after_resume"] = read_state().get("state") not in STATES_BEFORE_RESUME
+    chk["frozen_references"] = (R.sha256_file(A0_BEST[42]["path"]) == A0_BEST[42]["sha256"] and R.sha256_file(OLD_R1B_RUN_DIR / "b3/META_s42/best.pt") == R1BFIX["old_meta_s42_best_sha256"]
+                                      and R.sha256_file(ROOT / "outputs/dataset_v1/cycles/metar/stations.csv") == R1BFIX["stations_csv_sha256"]
+                                      and D_load_obs_stats_sha(OLD_R1B_RUN_DIR / "b1/obs_stats_s42.json") == R1BFIX["obs_stats_s42_sha256"]
+                                      and ST_decade_stats_sha() == R.FROZEN["state_stats_sha256"])
+    a["_checks"] = chk; a["ok"] = bool(all(v is True for v in chk.values())); a["_bad"] = [k for k, v in chk.items() if v is not True]
+    if require and not a["ok"]:
+        raise PermissionError(f"resume authorization failed verification: {a['_bad']}")
+    return a
+
+
+def D_load_obs_stats_sha(path) -> str | None:
+    from . import data as _D
+    return _D.load_obs_stats(Path(path), 42)["sha256"]
+
+
+def ST_decade_stats_sha() -> str | None:
+    from .. import stats as _ST
+    return _ST.decade_stats()["files_sha256"]["state_stats"]
+
+
+def resume_budget(running: dict | None = None) -> dict:
+    """Exact seconds: used since the authorization per stage, used in total (historical + new), the per-stage caps and the remaining allowance
+    min(cap − used, 6 h − used − reserved later stages) — the F3 allowance can never be borrowed by F1 / F2.  ``running`` adds not-yet-ledgered
+    seconds of live processes (e.g. the current training segment) so the check includes the actual occupancy."""
+    a = resume_authorization(); since = a["authorized_at"]; caps = RESUME["budget_gpu_seconds"]; running = running or {}
+    used = {s: gpu_seconds_used(s, since) + float(running.get(s, 0.0)) for s in ("F1", "F2", "F3")}
+    used_all = gpu_seconds_used() + sum(float(v) for v in running.values())
+    later = {"F1": caps["F2"] + caps["F3"], "F2": caps["F3"], "F3": 0.0}
+    remaining = {s: min(caps[s] - used[s], caps["total"] - used_all - later[s]) for s in used}
+    return {"authorized_at": since, "used_seconds": used, "used_total_seconds": used_all, "historical_seconds": a["historical_gpu_seconds"]["total"],
+            "caps": caps, "remaining": remaining, "remaining_total": caps["total"] - used_all, "running": running, "ok": all(v >= 0 for v in remaining.values())}
+
+
+def check_resume_budget(stage: str, planned_seconds: float, reserve: float = 0.0, running: dict | None = None) -> dict:
+    """Before reserving a GPU for ``stage``: the planned occupancy (+ reserve) must fit the stage's remaining allowance (fail-closed)."""
+    b = resume_budget(running)
+    if planned_seconds + reserve > b["remaining"][stage] + 1e-9:
+        raise PermissionError(f"resume budget stop ({stage}): planned {planned_seconds:.1f} s + reserve {reserve:.1f} s > remaining {b['remaining'][stage]:.1f} s "
+                              f"(used {json.dumps({k: round(v, 1) for k, v in b['used_seconds'].items()})}, total {b['used_total_seconds']:.1f} / {b['caps']['total']} s)")
+    return b
+
+
+def resume_guard(stage: str, running_unledgered: float = 0.0, reserve: float = 0.0) -> dict:
+    """In-run guard at part / segment boundaries: the ledgered + not-yet-ledgered seconds of the stage must leave ``reserve`` seconds; otherwise the
+    pre-registered resource gate fires (BLOCKED_RESOURCE, state unchanged otherwise) and the process stops."""
+    b = resume_budget({stage: running_unledgered}); live = b["remaining"][stage]
+    if live < reserve:
+        mark_blocked("BLOCKED_RESOURCE", f"{stage} allowance exhausted in the resumed run: live remaining {live:.1f} s < reserve {reserve:.1f} s "
+                    f"(ledgered {json.dumps({k: round(v, 1) for k, v in b['used_seconds'].items()})}, total {b['used_total_seconds']:.1f} s)")
+        raise SystemExit("BLOCKED_RESOURCE")
+    return {**b, "live_remaining": live}

@@ -350,3 +350,39 @@ def test_prepared_source_without_knn_keeps_the_physical_operator_identical():
     for var in OB.ACARS_VARS:
         assert torch.equal(u._hxc_phys(xc, part)[var][0], u._hxc_phys(xc, full)[var][0]) and torch.equal(u._hxc(xc, part)[var][0], u._hxc(xc, full)[var][0])
     assert torch.equal(part.unit, full.unit) and torch.equal(part.land, full.land)
+
+
+# ---------------------------------------------------------------------------------------------- resume protocol (RESUME_PLAN §2.4): pure CPU checks
+def test_heldout_identity_accumulators_use_the_stable_gid_not_the_local_index():
+    """Same local index → different stations across cycles; same station → different local indices: the gid-based accumulator sees 3 stations
+    and 2 local positions (the original scorer's 5,150-'station' error), with the right per-station / per-local report counts."""
+    import research_v2_r1b_fix_audit as A
+    acc = A.heldout_accumulators(); rng = np.random.default_rng(0)
+    def cyc(stations):
+        n = len(stations); var = np.zeros(n, np.int64); val = rng.normal(290, 3, n); gids = np.asarray([g for g, _ in stations]); local = np.asarray([l for _, l in stations])
+        A.heldout_accumulate(acc, var, val, gids, local, 0, {k: val + rng.normal(0, 1, n) for k in A.ARMS_H}, np.ones(n, bool))
+    cyc([(10, 0), (11, 1)]); cyc([(12, 0), (10, 1)]); cyc([(11, 0)])
+    s = A.heldout_summaries(acc, {"gid": {str(g): g for g in (10, 11, 12)}})
+    assert s["n_stations_gid"] == 3 and s["n_local_idx"] == 2 and s["counts"]["T2M:nc"] == 5
+    assert acc["station_acc"][(10, "T2M", "nc")][1] == 2 and acc["local_acc"][(0, "T2M", "nc")][1] == 3 and s["names_by_var"]["T2M"] == ["10", "11", "12"]
+
+
+def test_resume_budget_never_lends_the_f3_allowance(monkeypatch, tmp_path):
+    """stage remaining = min(cap − used, 6 h − used − reserved later stages): F1 / F2 over-use shrinks their own allowance first; F3 is borrowed by
+    nobody; the historical seconds are counted exactly (never rounded)."""
+    from offgrid_da.research_v2.r1b import common as C
+    run = tmp_path / "run"; run.mkdir(); monkeypatch.setattr(C, "RUN_DIR", run); monkeypatch.setattr(C, "RUN_ID", "unit")
+    auth = {"authorized_at": "2026-12-25T20:00:00", "historical_gpu_seconds": {"total": 1912.1}}
+    monkeypatch.setattr(C, "resume_authorization", lambda require=True: auth)
+    def ev(stage, s, at):
+        return {"at": at, "event": "inference", "stage": stage, "gpu_seconds": s}
+    events = [ev("F0-regression", 1061.3, "2026-12-25T15:33:00"), ev("F1-x", 850.8, "2026-12-25T18:22:00")]
+    monkeypatch.setattr(C, "ledger_events", lambda: list(events))
+    b = C.resume_budget(); caps = C.RESUME["budget_gpu_seconds"]
+    assert abs(b["historical_seconds"] - 1912.1) < 1e-9 and b["remaining"] == {"F1": 720.0, "F2": 17100.0, "F3": 1800.0}
+    events.append(ev("F1-smoke", 700.0, "2026-12-25T20:10:00")); b = C.resume_budget()
+    assert abs(b["remaining"]["F1"] - 20.0) < 1e-9 and b["remaining"]["F2"] == 17100.0 and b["remaining"]["F3"] == 1800.0          # F3 untouched by F1 use
+    events.append(ev("F2-train-segment-REAL-s42", 18000.0, "2026-12-26T00:00:00")); b = C.resume_budget()
+    assert b["remaining"]["F2"] <= 0 and abs(b["remaining"]["F3"] - (caps["total"] - 1912.1 - 700.0 - 18000.0)) < 1e-6 and b["remaining"]["F3"] < 1800.0   # F2 over-use → total caps F3 too (never lent), F2 itself negative
+    with pytest.raises(PermissionError):
+        C.check_resume_budget("F3", 1000.0)          # more than the 987.9 s the 6 h leaves for F3 → refused before the GPU is reserved
