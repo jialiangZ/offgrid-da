@@ -4,6 +4,8 @@ Generalised from the experiment logs (paths under `docs/experiment_logs/`, `docs
 looked, why the existing tests missed it, and the counter-check the ledger now requires.  "Tests passed while wrong" is the rule,
 not the exception — every incident below satisfied shape / run / loss / green tests at the time.
 
+**Policy since 2026-12-26:** these incident examples are historical. For new GPU work, diagnose the actual execution path directly on an idle permitted GPU 2/3 instead of requiring CPU-first smoke or duplicate CPU replay. Pure CPU references still have value when independently checking a mathematical result; they are not a mandatory prior stage. See AGENTS.md.
+
 ## P1 · Unit or domain mixing across a module boundary
 
 - **R1b (2026-12-25)**: the model normalised the corrected state with the decade mean/std *before* interpolating it to the stations
@@ -123,6 +125,6 @@ not the exception — every incident below satisfied shape / run / loss / green 
   rounds ≤ 0.004 Pa; bf16 run-to-run noise (ratio 0.79) → acceptance by noise envelope, not bitwise. Compare in float64 on the CPU
   for statistics; state tolerances in the unit of the quantity and justify them.
 - **Resource discipline** counts as consistency: unpinned tests landed on GPU 0 three times; `CUDA_VISIBLE_DEVICES` relative index 0
-  vs physical 2; the gate never reserves a GPU.
+  vs physical 2; use only an idle permitted card for GPU diagnostics and keep the device-independent formal regression distinct from debugging.
 - **Tests that assert the wrong thing**: an empty check that "passes", a sensitivity check that chained-indexes without writing back
   (reports 0.0), a gradient check that modifies the weights under test — every contract test needs its negative arm actually run.
