@@ -109,11 +109,14 @@ def stats_replay(ctx, workers) -> dict:
                 lat = toks["lat"].astype(np.float64); lon = toks["lon"].astype(np.float64); var = toks["variable"]
                 for vid, var_ in OB.METAR_VARS.items():
                     sel = var == vid
-                    if not sel.any() or not OB.SUPPORTED[(src, var_)]:
+                    if not sel.any():
                         continue
+                    vals = toks["slot_values"][sel]; acc_y_t[f"metar/{var_}"].add(vals[toks["slot_mask"][sel]])                  # y for every variable incl. Td
+                    if not OB.SUPPORTED[(src, var_)]:
+                        continue                                                                                          # Td: no operator → no innovation (locked statistics have d.n = 0)
                     h, ok = hp[var_]; h = h[0].cpu().numpy(); ok = ok[0].cpu().numpy()
-                    vals = toks["slot_values"][sel]; m = toks["slot_mask"][sel] & ok[sel][:, None]
-                    acc_t64[f"metar/{var_}"].add((vals - h[sel][:, None])[m]); acc_y_t[f"metar/{var_}"].add(vals[m])
+                    m = toks["slot_mask"][sel] & ok[sel][:, None]
+                    acc_t64[f"metar/{var_}"].add((vals - h[sel][:, None])[m])
             else:
                 p = toks["p_hpa"].astype(np.float64) if src == "aircraft" else None
                 for var_ in (OB.ACARS_VARS if src == "aircraft" else OB.DRIFTER_VARS):
@@ -121,7 +124,7 @@ def stats_replay(ctx, workers) -> dict:
                     if not m.any():
                         continue
                     h, ok = hp[var_]; h = h[0].cpu().numpy(); ok = ok[0].cpu().numpy(); vals = toks["values"][var_]
-                    mm = m & ok; acc_t64[f"{src}/{var_}"].add((vals - h)[mm]); acc_y_t[f"{src}/{var_}"].add(vals[mm])
+                    acc_y_t[f"{src}/{var_}"].add(vals[m]); mm = m & ok; acc_t64[f"{src}/{var_}"].add((vals - h)[mm])
         n += 1
     assert n == 288
     # (a) the B1 path must reproduce the locked record (n / mean / std bitwise) and its content sha
@@ -143,7 +146,10 @@ def stats_replay(ctx, workers) -> dict:
                   "abs_diff": {"mean_d": abs(m_ - locked[k]["d"]["mean"]), "std_d": abs(s_ - locked[k]["d"]["std"]), "mean_y": abs(my_ - locked[k]["y"]["mean"]), "std_y": abs(sy_ - locked[k]["y"]["std"])},
                   "rel_diff": {"mean_d": (abs(m_ - locked[k]["d"]["mean"]) / abs(locked[k]["d"]["mean"])) if locked[k]["d"]["mean"] else abs(m_ - locked[k]["d"]["mean"]), "std_d": abs(s_ - locked[k]["d"]["std"]) / locked[k]["d"]["std"],
                                "mean_y": (abs(my_ - locked[k]["y"]["mean"]) / abs(locked[k]["y"]["mean"])) if locked[k]["y"]["mean"] else abs(my_ - locked[k]["y"]["mean"]), "std_y": abs(sy_ - locked[k]["y"]["std"]) / locked[k]["y"]["std"]}}
-        ind[k]["ok"] = bool(a.n == locked[k]["d"]["n"] and y.n == locked[k]["y"]["n"] and ind[k]["abs_diff"]["mean_d"] <= 1e-6 and ind[k]["abs_diff"]["std_d"] <= 1e-6 and ind[k]["abs_diff"]["mean_y"] <= 1e-6 and ind[k]["abs_diff"]["std_y"] <= 1e-6)
+        def _close(x, r):                                                                                                  # plan: rtol ≤ 1e-6, atol ≤ 1e-6 (each physical unit): |x−r| ≤ atol + rtol·|r|
+            return abs(x - r) <= 1e-6 + 1e-6 * abs(r)
+        ind[k]["allclose"] = {"mean_d": _close(m_, locked[k]["d"]["mean"]), "std_d": _close(s_, locked[k]["d"]["std"]), "mean_y": _close(my_, locked[k]["y"]["mean"]), "std_y": _close(sy_, locked[k]["y"]["std"])}
+        ind[k]["ok"] = bool(a.n == locked[k]["d"]["n"] and y.n == locked[k]["y"]["n"] and all(ind[k]["allclose"].values()))
     out = {"n_cycles": n, "ids_sha256": X.ids_sha(ids), "locked_content_sha256": ctx.obs["sha256"], "b1_numpy_path_content_sha256": rep_sha, "b1_path_reproduces_locked_sha": rep_sha == ctx.obs["sha256"],
            "b1_path_bitwise": np_match, "independent_float64_operator_path": ind, "units": {"metar/T2M": "K", "metar/U10": "m/s", "metar/V10": "m/s", "metar/MSLP": "Pa", "aircraft/T": "K", "aircraft/U": "m/s", "aircraft/V": "m/s", "drifter/T2M": "K", "drifter/MSLP": "Pa"},
            "tolerance": {"b1_path": "bitwise (n / mean / std) + content sha", "independent_path": "rtol/atol 1e-6 per physical unit"}, "seconds": round(time.time() - t0, 1),
@@ -317,7 +323,9 @@ def meta_replay(ctx, workers) -> dict:
     bitwise["optimizer_trajectory_3_steps"] = bool(TR.param_sha(u_fix_i) == TR.param_sha(u_pin_i))
     # (c) full 1,460-cycle replay through the FIXED code with the OLD META EMA best + (d) held-out identity audit in the same pass
     val = D.EvalPairs(); TR.set_eval_binding(val.binding); held = D.HeldoutMetar(XB.R1bBinding("r1b_eval_heldout"))
-    kw = {"multiprocessing_context": "spawn", "prefetch_factor": 4, "worker_init_fn": D.worker_init_fn} if workers else {}
+    # the four spawn workers of this replay aborted at start-up in the first F1 attempt (terminate ×4, no numeric result); the workers of this
+    # loader only decode numpy / xarray and never touch CUDA → the fork context is used here (spawn is kept everywhere else)
+    kw = {"multiprocessing_context": "fork", "prefetch_factor": 4, "worker_init_fn": D.worker_init_fn} if workers else {}
     loader = torch.utils.data.DataLoader(val, batch_size=1, shuffle=False, num_workers=workers, collate_fn=D.collate_r1b, pin_memory=True, **kw)
     strata = ctx.static.strata(); latw = MT.lat_weights(dev); strat_t = {k: torch.as_tensor(v, device=dev) for k, v in strata.items()}
     mean = torch.as_tensor(ctx.stats["mean"], dtype=torch.float32, device=dev)[:, None, None]; std = torch.as_tensor(ctx.stats["std"], dtype=torch.float32, device=dev)[:, None, None]
@@ -486,9 +494,12 @@ def main() -> int:
     def guard():
         if X.gpu_hours_used("F0") + X.gpu_hours_used("F1") > 0.5 + 1e-9:
             X.mark_blocked("BLOCKED_RESOURCE", f"F0+F1 combined cap exceeded during F1: {X.gpu_hours_used('F0') + X.gpu_hours_used('F1'):.4f} h > 0.5"); raise SystemExit("BLOCKED_RESOURCE")
-    s1 = stats_replay(ctx, a.workers); guard(); print("STATS", json.dumps({"ok": s1["ok"], "sha_reproduced": s1["b1_path_reproduces_locked_sha"], "max_abs_diff": s1["max_abs_diff"]}), flush=True)
-    s2 = equivalence(ctx, a.workers); guard(); print("EQUIV", json.dumps({"ok": s2["ok"], "h_phys": s2["h_phys_vs_v1_float64"], "d": s2["d_norm_vs_v1_float64"], "y": s2["y_norm_max_abs_err"]}), flush=True)
-    s3 = sensitivity(ctx); guard(); print("SENS", json.dumps({k: s3[k] for k in ("ok", "base_untouched", "all_real_respond", "all_meta_invariant", "all_dL_dy_nonzero", "all_encoder_grads_nonzero", "reset_ok")}), flush=True)
+    def done(name):
+        p_ = f1_dir() / name
+        return p_.exists() and json.loads(p_.read_text()).get("ok") is True
+    s1 = json.loads((f1_dir() / "obs_stats_replay.json").read_text()) if done("obs_stats_replay.json") else stats_replay(ctx, a.workers); guard(); print("STATS", json.dumps({"ok": s1["ok"], "sha_reproduced": s1["b1_path_reproduces_locked_sha"], "max_abs_diff": s1["max_abs_diff"]}), flush=True)
+    s2 = json.loads((f1_dir() / "physical_feature_equivalence.json").read_text()) if done("physical_feature_equivalence.json") else equivalence(ctx, a.workers); guard(); print("EQUIV", json.dumps({"ok": s2["ok"], "h_phys": s2["h_phys_vs_v1_float64"], "d": s2["d_norm_vs_v1_float64"], "y": s2["y_norm_max_abs_err"]}), flush=True)
+    s3 = json.loads((f1_dir() / "sensitivity_gradients.json").read_text()) if done("sensitivity_gradients.json") else sensitivity(ctx); guard(); print("SENS", json.dumps({k: s3[k] for k in ("ok", "base_untouched", "all_real_respond", "all_meta_invariant", "all_dL_dy_nonzero", "all_encoder_grads_nonzero", "reset_ok")}), flush=True)
     s4, s5 = meta_replay(ctx, a.workers); guard(); print("META_REUSE", json.dumps({"verdict": s4["verdict"], "bitwise": s4["bitwise_pinned_vs_fixed"], "replay": {k: s4["full_replay_2021"][k] for k in ("score_META_ema", "score_matches", "per_cycle_sse_max_rel_diff_vs_old_selected", "strata_bitwise_vs_old_selected", "seconds_per_cycle")}}), flush=True)
     print("HELDOUT", json.dumps({"ok": s5["ok"], "roster": s5["roster"], "local_vs_true": s5["local_index_error_reproduction"], "counts_match": s5["report_weighted_counts"]["match"], "old_rmse_match": s5["old_report_weighted_rmse_match"], "station_equal": s5["station_equal_rmse_by_gid"]}), flush=True)
     s6 = bench(ctx, s4); guard(); print("BENCH", json.dumps(s6), flush=True)
