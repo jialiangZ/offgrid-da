@@ -33,10 +33,10 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 from offgrid_da.consistency import (  # noqa: E402
     DEFAULT_LEDGER_PATH, Ledger, LedgerError, changed_files, git_dirty, git_head, git_ls_files, git_untracked_files, load_ledger, map_changes,
-    resolve_ref, run_static_checks, select_tests, validate_ledger_paths, validate_ledger_tests,
+    resolve_ref, run_static_checks, select_tests, validate_ledger_paths, validate_ledger_tests, gpu_regression_tests,
 )
 
-TOOL_VERSION = "1"
+TOOL_VERSION = "2"                                                                                                                    # 2: GPU regression tests inside touched test files are deselected, not "skipped = unverified"
 RECORD_SCHEMA = "consistency_record/1"
 DEFAULT_OUT_DIR = ROOT / "outputs" / "consistency"
 TMP_ROOT = Path("/tmp/opencode")
@@ -115,6 +115,9 @@ def evaluate(ledger: Ledger, files: list[str], *, run_tests: bool = True, timeou
             areas.append(a)
     rec["areas"] = [a.id for a in areas]; rec["unmapped_src"] = list(impact.unmapped_src); rec["unmapped_other"] = list(impact.unmapped_other)
     rec["touched_test_files"] = list(impact.touched_test_files)
+    rec["gpu_regression_tests_in_touched_files"] = {f: list(gpu_regression_tests(ROOT / f)) for f in impact.touched_test_files if gpu_regression_tests(ROOT / f)}
+    rec["warnings"] += [f"GPU regression test in a touched file (outside this CPU gate; run it pinned to GPU 2/3 per AGENTS.md and record it separately): {f}::{t}"
+                        for f, ts in rec["gpu_regression_tests_in_touched_files"].items() for t in ts]
     rec["findings"] += [f"unmapped library file (add it to an area of {ledger.path.name}): {f}" for f in impact.unmapped_src]
     rec["warnings"] += [f"changed file not mapped to any area (map it if it defines data semantics): {f}" for f in impact.unmapped_other]
     # 4. the contract tests of every selected area + the changed test files

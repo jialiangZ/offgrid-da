@@ -177,22 +177,25 @@ def _split_node_id(node_id: str) -> tuple[str, str]:
     return file_part, name
 
 
-def test_decorations(test_file: Path) -> dict[str, tuple[bool, bool]]:
-    """{test name: (needs CUDA, depends on an artefact path)} from the decorators' source text (``cuda`` / ``.exists()`` / ``.is_file()``),
-    following module-level marker aliases such as ``requires_data = pytest.mark.skipif(not (...).exists(), ...)``."""
+def test_decorations(test_file: Path) -> dict[str, tuple[bool, bool, bool]]:
+    """{test name: (needs CUDA, depends on an artefact path, deselected by the gate's marker filter)} from the decorators' source text
+    (``cuda`` / ``.exists()`` / ``.is_file()`` / ``slow`` / ``requires_gcs``), following module-level marker aliases such as
+    ``requires_data = pytest.mark.skipif(not (...).exists(), ...)`` and the module-level ``pytestmark``."""
     try:
         src = test_file.read_text(encoding="utf-8"); tree = ast.parse(src)
     except (OSError, SyntaxError) as e:
         raise LedgerError(f"cannot read test file {test_file}: {e}") from e
     aliases = {node.targets[0].id: ast.get_source_segment(src, node.value) or "" for node in tree.body
                if isinstance(node, ast.Assign) and isinstance(node.targets[0], ast.Name) and "skipif" in (ast.get_source_segment(src, node.value) or "")}
-    out: dict[str, tuple[bool, bool]] = {}
+    module_marks = " ".join(ast.get_source_segment(src, n.value) or "" for n in tree.body if isinstance(n, ast.Assign) and isinstance(n.targets[0], ast.Name) and n.targets[0].id == "pytestmark")
+    out: dict[str, tuple[bool, bool, bool]] = {}
 
-    def flags(text: str) -> tuple[bool, bool]:
+    def flags(text: str) -> tuple[bool, bool, bool]:
         for name, alias in aliases.items():                      # expand `@requires_data`-style aliases
             if name in text:
                 text += " " + alias
-        return "cuda" in text, (".exists()" in text or ".is_file()" in text)
+        filtered = any(m in text for m in ("mark.slow", "mark.requires_gcs")) or any(m in module_marks for m in ("mark.slow", "mark.requires_gcs"))
+        return "cuda" in text, (".exists()" in text or ".is_file()" in text), filtered
 
     def visit(fn: ast.FunctionDef, prefix: str = ""):
         if fn.name.startswith("test_"):
@@ -209,11 +212,12 @@ def test_decorations(test_file: Path) -> dict[str, tuple[bool, bool]]:
 
 
 def validate_ledger_tests(ledger: Ledger, repo_root: Path = REPO_ROOT) -> list[str]:
-    """Findings for every referenced test that does not exist, needs a GPU (it could never pass this CPU gate), or skips on a missing
-    artefact (WARNING: such a test is unverified on a machine without the data and the gate then reports FAIL)."""
+    """Findings for every referenced test that does not exist, needs a GPU or is deselected by the gate's marker filter (``slow`` /
+    ``requires_gcs``) — such a test could never pass this CPU gate — or skips on a missing artefact (WARNING: unverified → FAIL on a
+    machine without the data)."""
     findings: list[str] = []
     cache: dict[str, set[str]] = {}
-    deco: dict[str, dict[str, tuple[bool, bool]]] = {}
+    deco: dict[str, dict[str, tuple[bool, bool, bool]]] = {}
     for area in ledger.areas:
         for inv in area.invariants:
             for t in inv.tests:
@@ -225,9 +229,12 @@ def validate_ledger_tests(ledger: Ledger, repo_root: Path = REPO_ROOT) -> list[s
                 if name not in cache[f]:
                     findings.append(f"{area.id}/{inv.id}: test {t!r} does not exist")
                     continue
-                if deco[f].get(name, (False, False))[0]:
+                flags = deco[f].get(name, (False, False, False))
+                if flags[0]:
                     findings.append(f"{area.id}/{inv.id}: test {t!r} needs a GPU — the consistency gate is CPU-only; reference a CPU test instead")
-                elif deco[f].get(name, (False, False))[1]:
+                elif flags[2]:
+                    findings.append(f"{area.id}/{inv.id}: test {t!r} is marked slow / requires_gcs and is deselected by the gate; reference an unmarked test instead")
+                elif flags[1]:
                     findings.append(f"WARNING {area.id}/{inv.id}: test {t!r} skips when an artefact is missing (unverified → FAIL on a machine without it)")
     return findings
 
@@ -333,10 +340,22 @@ def map_changes(ledger: Ledger, files: list[str]) -> Impact:
     return Impact(tuple(hit.values()), tuple(unmapped_src), tuple(unmapped_other), tuple(touched_tests))
 
 
+def gpu_regression_tests(test_file: Path) -> tuple[str, ...]:
+    """Tests of one test file whose decorators need CUDA — the GPU regression (AGENTS.md 2-GPU rule, run pinned to GPU 2/3 and recorded
+    separately), never part of this CPU gate; a skip there is not an unverified contract."""
+    return tuple(sorted(n for n, (cuda, _, _) in test_decorations(test_file).items() if cuda)) if test_file.is_file() else ()
+
+
 def select_tests(ledger: Ledger, impact: Impact) -> list[str]:
-    """Node ids to run: every invariant test of every hit area, plus the changed test files themselves (whole file)."""
+    """Node ids to run: every invariant test of every hit area, plus the changed test files themselves (whole file) — except that a touched
+    file carrying GPU regression tests is expanded into its CPU test node ids (the GPU tests are listed by ``gpu_regression_tests`` and
+    reported by the gate as outside the CPU gate, not as skipped = unverified)."""
     ids: list[str] = []
     for a in impact.areas:
         ids.extend(t for t in a.tests if t not in ids)
-    ids.extend(f for f in impact.touched_test_files if f not in ids)
+    for f in impact.touched_test_files:
+        fp = REPO_ROOT / f; gpu = gpu_regression_tests(fp)
+        if not gpu:
+            ids.append(f); continue
+        ids.extend(f"{f}::{n}" for n in sorted(test_names_in_file(fp) - set(gpu)) if f"{f}::{n}" not in ids)
     return ids

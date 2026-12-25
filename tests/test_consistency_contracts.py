@@ -340,3 +340,17 @@ def test_gate_evaluate_writes_a_record_and_parses_junit(tmp_path):
     res = GATE.run_pytest([str(demo)], 60, tmp_path)
     assert (res["passed"], res["failed"], res["skipped"], res["errors"]) == (1, 1, 1, 0)
     assert res["failures"][0]["node"].endswith("test_gate_demo.py::test_bad") and res["skips"][0]["reason"] == "no artefact" and res["returncode"] != 0
+
+
+def test_touched_test_file_with_a_gpu_regression_test_selects_its_cpu_tests_by_node_id():
+    """A changed test file that carries a GPU regression test (CUDA-conditional skip) must not make the CPU gate FAIL on that skip: the
+    file is expanded into its CPU test node ids and the GPU test is reported as outside the gate (AGENTS.md 2-GPU rule)."""
+    ledger = load_ledger()
+    gpu = LEDGER.gpu_regression_tests(Path(__file__).with_name("test_research_v2_r1b_fix.py"))
+    assert gpu == ("test_trainer_signature_carries_contract_and_refuses_old_payload",), gpu
+    imp = map_changes(ledger, ["tests/test_research_v2_r1b_fix.py"])
+    ids = select_tests(ledger, imp)
+    assert "tests/test_research_v2_r1b_fix.py" not in ids                                                    # not whole-file any more
+    assert "tests/test_research_v2_r1b_fix.py::test_worked_example_of_the_plan" in ids                        # every CPU test of the file is selected by node id
+    assert not any(i.endswith(gpu[0]) for i in ids)                                                          # the GPU regression test is outside the CPU gate
+
