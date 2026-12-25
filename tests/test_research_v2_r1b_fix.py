@@ -339,3 +339,14 @@ def test_heldout_station_identity_local_index_bug_and_fix():
     assert not (set(str(np.asarray(stA, dtype=object)[cA["station_idx"]])) & set(tA["station_name"])), "context ∩ held-out names = ∅ within a cycle"
     # per-cycle identity / time carried with the token table for the evaluator's cross-checks
     assert str(_metar_view_for_ids(vA, rA, stA)["valid_time"]) == str(pd.Timestamp(vA).isoformat())
+
+
+def test_prepared_source_without_knn_keeps_the_physical_operator_identical():
+    """Operator-only preparation (statistics audits) must not run the neighbour search and must give the same h_phys / h_norm."""
+    lat, lon, p = _points(40, seed=9); rng = np.random.default_rng(9)
+    toks = _tokens("aircraft", lat, lon, p, lambda n, k: np.full((n, k), 250.0), rng); u = _model(42); xc = torch.from_numpy(_state())
+    full = M.PreparedSource("aircraft", toks, "cpu", u.static_raw, u.q_unit); part = M.PreparedSource("aircraft", toks, "cpu", u.static_raw, u.q_unit, knn=False)
+    assert part.idx.shape == (M.Q, 0) and not part.has_any.any() and full.idx.shape == (M.Q, M.K_OF["aircraft"])
+    for var in OB.ACARS_VARS:
+        assert torch.equal(u._hxc_phys(xc, part)[var][0], u._hxc_phys(xc, full)[var][0]) and torch.equal(u._hxc(xc, part)[var][0], u._hxc(xc, full)[var][0])
+    assert torch.equal(part.unit, full.unit) and torch.equal(part.land, full.land)

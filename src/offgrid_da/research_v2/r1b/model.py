@@ -145,7 +145,8 @@ class PreparedSource:
     """Device tensors of one source of one cycle: positions / times / masks / flags, the physical measurement values (REAL only), the
     K-neighbour indices and the static fields at the points.  Built from the loader's numpy token table; no normalisation here."""
 
-    def __init__(self, src: str, toks: dict | None, device, static_raw: torch.Tensor, q_unit: torch.Tensor):
+    def __init__(self, src: str, toks: dict | None, device, static_raw: torch.Tensor, q_unit: torch.Tensor, knn: bool = True):
+        """``knn=False`` skips the 7,320-query neighbour search (operator-only use: statistics audits need the interpolation points only)."""
         self.src = src; toks = toks or {}; self.n = int(toks.get("n", 0)); self.status = toks.get("status", "view_missing"); self.device = device
         if self.n == 0:
             self.unit = torch.zeros(0, 3, dtype=torch.float64, device=device); self.points = None
@@ -155,7 +156,10 @@ class PreparedSource:
         self.unit = unit_vectors(lat, lon).to(device)
         p = np.asarray(toks["p_hpa"], np.float64) if src == "aircraft" else None
         self.points = Points(lat, lon, p, device)
-        self.idx, self.dist, self.valid = knn_chunked(q_unit, self.unit, K_OF[src])
+        if knn:
+            self.idx, self.dist, self.valid = knn_chunked(q_unit, self.unit, K_OF[src])
+        else:                                                                                                           # operator-only: no neighbour indices (never used by an encoder)
+            self.idx = torch.zeros(Q, 0, dtype=torch.long, device=device); self.dist = torch.full((Q, 0), float("inf"), device=device); self.valid = torch.zeros(Q, 0, dtype=torch.bool, device=device)
         self.has_any = self.valid.any(-1)
         self.land = self.points.bilinear(static_raw[0][None])[0].float(); self.orog = self.points.bilinear(static_raw[1][None])[0].float()
         la = torch.as_tensor(np.deg2rad(lat), dtype=torch.float32, device=device); lo = torch.as_tensor(np.deg2rad(lon), dtype=torch.float32, device=device)
