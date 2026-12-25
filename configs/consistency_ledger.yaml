@@ -7,10 +7,29 @@
 #   analytic        a case with a known answer (constant field, y = H(x), single cell, two levels with different denominators)
 #   counter_example the plausible wrong formula / layout / identity must FAIL the same tolerance (keeps the test non-vacuous)
 #   invariance      an oracle that must hold regardless of inputs (identity at zero head, control arm bitwise unchanged, permutation)
-# The gate runs the invariants of every area whose `paths` match a changed file (plus `core.*`); a changed library module that no
-# area claims is a FAIL.  Add a line here when you add a module or change a contract — never weaken a statement to make a test pass.
+# The gate runs the invariants of every area whose `paths` match a changed file (plus `core.*`); a changed library, script or config
+# file that no area claims is a FAIL (the held-out scorer's identity bug was a script-level bug).  Add a line here when you add a
+# module or change a contract — never weaken a statement to make a test pass.
+#
+# non_compute: path patterns that carry no data semantics (a change there is recorded, never a finding).
+# artefacts:    frozen data manifests / release files whose sha256 every record carries; a launch under a record is refused when one
+#               of them changed since the record (guard.require_pass_record).
 
 schema: consistency_ledger/1
+
+non_compute:
+  - scripts/migration_*
+  - scripts/pick_gpu.py
+  - scripts/rate_limit_proxy.py
+  - scripts/data_prep_python/sitecustomize.py
+  - scripts/visualize.py
+
+artefacts:
+  - outputs/dataset_v1/freeze/v1.0.1/dataset_v1_0_1.json
+  - outputs/dataset_v1/cycles/metar/stations.csv
+  - outputs/dataset_v2_plan_e/20261221b/release/READY_FOR_D5.json
+  - outputs/dataset_v2_plan_e/20261221b/release/release.json
+  - outputs/dataset_v2_plan_e/20261221b/freeze/NC_READY.json
 
 areas:
   # -------------------------------------------------------------------------------------------- always checked
@@ -25,6 +44,7 @@ areas:
       - src/offgrid_da/dataset_v2/plan_e/common.py
       - src/offgrid_da/consistency/**
       - scripts/consistency_check.py
+      - scripts/launch_guarded.py
       - configs/consistency_ledger.yaml
     invariants:
       - id: channel_order_levels_grid
@@ -60,6 +80,8 @@ areas:
       - src/offgrid_da/obs_time/metar_timeline.py
       - src/offgrid_da/obs_time/common.py
       - src/offgrid_da/obs_sources/common.py
+      - scripts/obs_time_lib.py
+      - scripts/obs_time_pilot.py
     invariants:
       - id: obs_window_bounds
         statement: >-
@@ -92,6 +114,9 @@ areas:
       - src/offgrid_da/data/analysis.py
       - src/offgrid_da/traditional/obsops.py
       - src/offgrid_da/obs_selection/common.py
+      - scripts/pilot_res025_innovation.py
+      - scripts/diagnose_obs_signal.py
+      - scripts/step3_obs_content_diag.py
     invariants:
       - id: operator_semantics
         statement: >-
@@ -127,6 +152,7 @@ areas:
       - src/offgrid_da/dataset_v1/canonical.py
       - src/offgrid_da/research_v2/r1b/model.py
       - src/offgrid_da/models/observation_encoder.py
+      - scripts/c0plus_mask.py
     invariants:
       - id: masks_before_arithmetic
         statement: >-
@@ -152,6 +178,16 @@ areas:
       - src/offgrid_da/dataset_v1/raw.py
       - src/offgrid_da/data/metar.py
       - src/offgrid_da/data/metar_multivar.py
+      - scripts/nnja_bufr_decode.py
+      - scripts/obs_selection_h6*.py
+      - scripts/c0plus_*.py
+      - scripts/h6_sources_lib.py
+      - scripts/run_h6_sources_c0.py
+      - scripts/confirmation_observations.py
+      - scripts/prepare_multivar_metar.py
+      - scripts/verify_multivar_metar.py
+      - scripts/audit_data.py
+      - scripts/obs_time_pilot_setup_bufr_env.sh
     invariants:
       - id: decoded_quantity_identity
         statement: >-
@@ -177,6 +213,14 @@ areas:
       - src/offgrid_da/obs_sources/cache.py
       - src/offgrid_da/obs_time/cache_builder.py
       - src/offgrid_da/dataset_v2/manifest.py
+      - scripts/warm_metar_tokens_da12.py
+      - scripts/warmup_da_cache.py
+      - scripts/cycling_prefetch.py
+      - scripts/train_full_update_prefetch.py
+      - scripts/verify_cycling_prefetch.py
+      - scripts/verify_full_update_prefetch.py
+      - scripts/activate_full_update_prefetch.py
+      - scripts/benchmark_full_update_loader.py
     invariants:
       - id: cache_key_covers_every_content_parameter
         statement: >-
@@ -202,6 +246,9 @@ areas:
       - src/offgrid_da/data/dataset.py
       - src/offgrid_da/data/stations.py
       - src/offgrid_da/dataset_v1/dataset.py
+      - scripts/research_v2_r0_access.py
+      - scripts/research_v2_*_prereg.py
+      - configs/data/**
     invariants:
       - id: split_isolation_and_sealed_years
         statement: >-
@@ -286,6 +333,11 @@ areas:
       - src/offgrid_da/dataset_v2/plan_e/loader.py
       - src/offgrid_da/utils/normalization.py
       - scripts/error_balanced.py
+      - scripts/prepare_train_norms.py
+      - scripts/prepare_arches_norms.py
+      - scripts/validate_arches_m2*.py
+      - scripts/prepare_error_balanced.py
+      - scripts/verify_error_balanced.py
     invariants:
       - id: train_only_sha_bound_stats
         statement: >-
@@ -323,6 +375,31 @@ areas:
       - scripts/summarize_nc_gain_da12.py
       - scripts/summarize_step8_heldout.py
       - scripts/summarize_channels82_da12.py
+      - scripts/eval_*.py
+      - scripts/evaluate_*.py
+      - scripts/summarize_*.py
+      - scripts/update_*.sh
+      - scripts/report_*.py
+      - scripts/analyze_*.py
+      - scripts/audit_cycling_24windows.py
+      - scripts/smoke_nc_gain_da12.py
+      - scripts/smoke_step8_heldout.py
+      - scripts/step3_spatial_stratification.py
+      - scripts/research_v2_*_decide.py
+      - scripts/research_v2_*_result.py
+      - scripts/research_v2_*_export.py
+      - scripts/research_v2_*_rollup.py
+      - scripts/research_v2_*_score.py
+      - scripts/research_v2_*_diagnose.py
+      - scripts/research_v2_*_calibrate.py
+      - scripts/phase1a_report.py
+      - scripts/run_phase1a_1_audit.py
+      - scripts/run_phase1a_2_overfit.py
+      - scripts/figures_obs_time.py
+      - scripts/plot_single_cycle_curves.py
+      - scripts/run_parallel_control_evaluations.py
+      - scripts/obs_time_eval_*.sh
+      - scripts/research_v2_tables.py
     invariants:
       - id: pooled_sse_single_denominator
         statement: >-
@@ -378,6 +455,27 @@ areas:
       - src/offgrid_da/research_v2/writeback.py
       - src/offgrid_da/research_v2/r1a4.py
       - src/offgrid_da/data/forecast_contract.py
+      - scripts/train_*.py
+      - scripts/run_*.py
+      - scripts/run_*.sh
+      - scripts/launch_*.sh
+      - scripts/*_launch_*.sh
+      - scripts/dispatch_*.py
+      - scripts/monitor_*.py
+      - scripts/wait_and_run_confirmation_2023.py
+      - scripts/research_v2_*_train.py
+      - scripts/research_v2_*_smoke.py
+      - scripts/research_v2_*_preflight.py
+      - scripts/research_v2_*_audit.py
+      - scripts/research_v2_*_resume.py
+      - scripts/research_v2_regression.py
+      - scripts/single_cycle_acceptance.py
+      - scripts/profile_step8_5_scaling.py
+      - scripts/step8_5_scaling_lib.py
+      - scripts/error_balanced_trainer.py
+      - scripts/obs_time_gpu2_followup.sh
+      - scripts/pilot_res025_model_probe.py
+      - scripts/research_v2_r1a4_head.py
     invariants:
       - id: signature_covers_every_behavioural_argument
         statement: >-
@@ -419,6 +517,12 @@ areas:
       - src/offgrid_da/models/radiosonde_encoder.py
       - src/offgrid_da/models/full_state_t2m.py
       - src/offgrid_da/data/collate.py
+      - scripts/validate_cross_attention.py
+      - scripts/step3_impulse_response.py
+      - scripts/step4_noise_response.py
+      - scripts/run_single_cycle_controls.py
+      - scripts/single_cycle_controls.py
+      - scripts/diagnose_frozen_full_update.py
     invariants:
       - id: control_arm_bitwise_invariance
         statement: >-
@@ -452,6 +556,10 @@ areas:
     title: Periodic-longitude / pole boundary handling and frozen parameter counts of the NC arms
     paths:
       - src/offgrid_da/models/nc_static.py
+      - scripts/phase1a_nc_train.py
+      - scripts/phase1a_nc_lib.py
+      - scripts/run_phase1a_nc.py
+      - scripts/launch_phase1a_nc.sh
     invariants:
       - id: periodic_lon_pole_padding_window_partition
         statement: Convolutions are cyclic in longitude and zero-padded (never wrapped) in latitude; the shifted-window partition round-trips and keeps poles isolated; the windowed attention equals the dense masked reference.
@@ -469,6 +577,8 @@ areas:
     title: Dataset V2 partition, trusted calendar, terminal-only loaders
     paths:
       - src/offgrid_da/dataset_v2/**
+      - scripts/dataset_v2_*.py
+      - scripts/dataset_v2_*.sh
     invariants:
       - id: calendar_roles_and_denominators
         statement: Every cycle belongs to exactly one partition / role; the calendar carries the denominators (cycles per phase / year); public loaders accept terminal states only; tampering is rejected.
@@ -487,6 +597,18 @@ areas:
       - src/offgrid_da/data/forecast.py
       - src/offgrid_da/data/alignment.py
       - configs/forecast/**
+      - scripts/prepare_data.py
+      - scripts/prepare_data_1p5.sh
+      - scripts/prepare_single_cycle.py
+      - scripts/prepare_full_state_input.py
+      - scripts/generate_*.py
+      - scripts/assemble_aifs_backgrounds.py
+      - scripts/make_bg2022_manifest.py
+      - scripts/probe_forecast_contract.py
+      - scripts/research_v2_r0_writeback*.py
+      - scripts/rebuild_1p5_check.py
+      - scripts/supervise_arches_preparation.py
+      - scripts/verify_arches250k_background.py
     invariants:
       - id: lead_time_init_valid_and_writeback
         statement: A forecast is identified by (init, lead) with valid = init + lead; the shortest available 6 h / 12 h lead is selected per valid time; end dates are exclusive; the state round-trips through the contract grid; bad leads / timezones / non-finite fields are refused.
@@ -503,6 +625,7 @@ areas:
     title: Traditional DA (3D-Var / LETKF) as an analytic reference
     paths:
       - src/offgrid_da/traditional/**
+      - scripts/traditional_da/**
     invariants:
       - id: analytic_optimal_interpolation_reference
         statement: On small systems 3D-Var / LETKF reproduce the analytic OI / Kalman solution; the grid implementation equals the naive loop; empty observations return the background; R is built in the observed units with elevation dependence; thinning is block-invariant.
@@ -522,6 +645,7 @@ areas:
     title: Dataset V1 static fields, archive status classes and the legacy H6 reproduction
     paths:
       - src/offgrid_da/dataset_v1/**
+      - scripts/dataset_v1*.py
     invariants:
       - id: static_fields_and_legacy_tokens
         statement: >-
@@ -541,6 +665,10 @@ areas:
       - src/offgrid_da/data/arches_training.py
       - src/offgrid_da/data/multivar_dataset.py
       - src/offgrid_da/losses/**
+      - scripts/train_step2_synthetic.py
+      - scripts/step2_local_baseline.py
+      - scripts/check_full_update_*.py
+      - configs/da/**
     invariants:
       - id: legacy_inputs_keep_targets_and_isolate_stations
         statement: An input mask changes only the model inputs (targets, observations, physical T2M background unchanged); the five-variable view shares training scales, isolates stations and pads like the main path.

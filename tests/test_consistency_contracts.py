@@ -13,11 +13,14 @@ changing every historical signature (v1.0.1).
 """
 from __future__ import annotations
 
+import ast
+import hashlib
 import inspect
 import json
 import math
 import os
 import random
+import re
 import sys
 from pathlib import Path
 
@@ -319,27 +322,51 @@ def test_impact_mapping_selects_areas_tests_and_flags_unmapped_src():
     imp2 = map_changes(ledger, ["src/offgrid_da/data/qc.py", "tests/test_observation_window.py", "docs/x.md"])
     assert [a.id for a in imp2.areas if a.id != CORE_AREA] == ["data.window_and_receipt"] and imp2.touched_test_files == ("tests/test_observation_window.py",)
     assert "tests/test_observation_window.py" in select_tests(ledger, imp2)                                     # a changed test file runs as a whole
-    imp3 = map_changes(ledger, ["src/offgrid_da/new_module.py", "scripts/new_script.py", "src/offgrid_da/pkg/__init__.py"])
-    assert imp3.unmapped_src == ("src/offgrid_da/new_module.py",) and imp3.unmapped_other == ("scripts/new_script.py",)   # __init__ ignored
+    # unmapped library / script / config files are FAILURES at the gate; only the ledger's explicit non_compute list is informational
+    imp3 = map_changes(ledger, ["src/offgrid_da/new_module.py", "scripts/new_scorer.py", "configs/new.yaml", "src/offgrid_da/pkg/__init__.py",
+                                "scripts/migration_release.sh", "tests/conftest.py", ".opencode/skills/scientific-consistency-check/SKILL.md", "pyproject.toml"])
+    assert imp3.unmapped_src == ("src/offgrid_da/new_module.py",) and imp3.unmapped_other == ("scripts/new_scorer.py", "configs/new.yaml")
+    assert imp3.non_compute == ("scripts/migration_release.sh",) and set(imp3.infra) == {"tests/conftest.py", "pyproject.toml", ".opencode/skills/scientific-consistency-check/SKILL.md"}
+    assert {a.id for a in map_changes(ledger, ["scripts/research_v2_r1b_fix_score.py"]).areas} >= {CORE_AREA, "identity.stable_ids", "evaluation.denominators_and_pooling"}
     assert [a.id for a in map_changes(ledger, ["docs/only_docs.md"]).areas] == [CORE_AREA]
+    # every library module and every script / config of the repository is claimed today (a new one must be mapped when added)
+    files = sorted(set(LEDGER.git_ls_files(ROOT)) | set(LEDGER.git_untracked_files(ROOT)))
+    lib = [f for f in files if f.startswith("src/offgrid_da/") and f.endswith(".py") and not f.endswith("__init__.py")]
+    scr = [f for f in files if f.startswith(("scripts/", "configs/"))]
+    unclaimed = lambda fs: [f for f in fs if not any(ledger.glob_matches(p, [f]) for a in ledger.areas for p in a.paths) and not ledger.is_non_compute(f)]  # noqa: E731
+    assert unclaimed(lib) == [] and unclaimed(scr) == [], unclaimed(lib) + unclaimed(scr)
 
 
 def test_gate_evaluate_writes_a_record_and_parses_junit(tmp_path):
     ledger = load_ledger()
     rec = GATE.evaluate(ledger, ["src/offgrid_da/research_v2/r1b/model.py"], run_tests=False, diff_ref="unit")
     assert rec["status"] == "STATIC_PASS" and rec["findings"] == [] and rec["tests"]["ran"] is False
-    assert {"schema", "git_head", "diff_ref", "changed_files", "areas", "static_checks", "tests", "findings", "status", "ledger_sha256"} <= set(rec)
+    assert {"schema", "git_head", "diff_ref", "changed_files", "areas", "static_checks", "tests", "findings", "status", "ledger_sha256", "code_fingerprint",
+            "code_fingerprint_files", "environment", "artefact_sha256", "non_compute_files", "infra_files"} <= set(rec)
+    assert len(rec["code_fingerprint"]) == 64 and rec["code_fingerprint_files"] > 100 and set(rec["artefact_sha256"]) == set(ledger.artefacts)
+    assert rec["code_fingerprint"] == LEDGER.code_fingerprint(ROOT)["sha256"] and rec["environment"]["python"] == LEDGER.environment()["python"]
     assert all(c["ok"] for c in rec["static_checks"]) and rec["status"] != "PASS"                                     # static-only is never a PASS
-    rec2 = GATE.evaluate(ledger, ["src/offgrid_da/__not_mapped__.py"], run_tests=False, extra_areas=("no_such_area",))
-    assert rec2["status"] == "FAIL" and any("unmapped library file" in f for f in rec2["findings"]) and any("unknown area" in f for f in rec2["findings"])
+    rec2 = GATE.evaluate(ledger, ["src/offgrid_da/__not_mapped__.py", "scripts/new_scorer.py"], run_tests=False, extra_areas=("no_such_area",))
+    assert rec2["status"] == "FAIL" and any("unmapped library file" in f for f in rec2["findings"])
+    assert any("unmapped script / config file" in f for f in rec2["findings"]) and any("unknown area" in f for f in rec2["findings"])
+    # an empty diff (e.g. already pushed, compared with origin/main) verifies nothing about the change → never PASS
+    rec3 = GATE.evaluate(ledger, [], run_tests=False, diff_ref="origin/main")
+    assert rec3["status"] == "NO_CHANGES" and rec3["changed_files"] == [] and any("nothing to verify" in f for f in rec3["findings"])
+    rec3b = GATE.evaluate(ledger, [], run_tests=True, diff_ref="origin/main"); assert rec3b["status"] == "NO_CHANGES"
     out = tmp_path / "rec.json"; sha = GATE.write_record(rec, out)
     assert len(sha) == 64 and json.loads(out.read_text())["status"] == rec["status"]
-    # JUnit parsing: a passing, a failing and a skipping test are counted and reported with their reason (skipped ≠ passed)
+    # JUnit parsing + collection verification: a passing, a failing and a skipping test are counted with their reason (skipped ≠ passed),
+    # every collected test is accounted for, and a non-collectable node id is an error rather than a silent omission
     demo = tmp_path / "test_gate_demo.py"
     demo.write_text("import pytest\n\ndef test_ok():\n    assert True\n\ndef test_bad():\n    assert 1 == 2\n\n@pytest.mark.skip(reason='no artefact')\ndef test_skipped():\n    pass\n")
     res = GATE.run_pytest([str(demo)], 60, tmp_path)
-    assert (res["passed"], res["failed"], res["skipped"], res["errors"]) == (1, 1, 1, 0)
-    assert res["failures"][0]["node"].endswith("test_gate_demo.py::test_bad") and res["skips"][0]["reason"] == "no artefact" and res["returncode"] != 0
+    assert (res["passed"], res["failed"], res["skipped"], res["errors"]) == (1, 1, 1, 0) and res["returncode"] != 0
+    assert res["expected_n"] == 3 and res["executed_n"] == 3 and res["missing"] == [] and res["unexpected"] == []
+    assert res["failures"][0]["node"].endswith("test_gate_demo.py::test_bad") and res["skips"][0]["reason"] == "no artefact"
+    demo2 = tmp_path / "test_gate_demo2.py"; demo2.write_text("def test_fine():\n    assert True\n")
+    res2 = GATE.run_pytest([str(demo2), "tests/test_consistency_contracts.py::test_does_not_exist_anywhere"], 60, tmp_path)
+    assert res2["errors"] >= 1 and any("collection failed" in e["message"] for e in res2["errors_detail"]) and res2["passed"] == 0
+    res3 = GATE.run_pytest([str(demo2)], 60, tmp_path); assert res3["returncode"] == 0 and res3["passed"] == 1 and res3["missing"] == []
 
 
 def test_touched_test_file_with_a_gpu_regression_test_selects_its_cpu_tests_by_node_id():
@@ -353,4 +380,92 @@ def test_touched_test_file_with_a_gpu_regression_test_selects_its_cpu_tests_by_n
     assert "tests/test_research_v2_r1b_fix.py" not in ids                                                    # not whole-file any more
     assert "tests/test_research_v2_r1b_fix.py::test_worked_example_of_the_plan" in ids                        # every CPU test of the file is selected by node id
     assert not any(i.endswith(gpu[0]) for i in ids)                                                          # the GPU regression test is outside the CPU gate
+
+
+# ---------------------------------------------------------------------------------------------- 12. scorer-level identity contract (frozen scripts, AST)
+def _subscript_slices(src: str, name: str) -> list[str]:
+    """Source text of every ``name[...]`` subscript in ``src`` (which key variable each access uses)."""
+    return [ast.get_source_segment(src, n.slice) or "" for n in ast.walk(ast.parse(src)) if isinstance(n, ast.Subscript) and isinstance(n.value, ast.Name) and n.value.id == name]
+
+
+def test_heldout_scorers_aggregate_by_station_gid_never_by_local_index():
+    """The FINAL held-out scorers (not only the token builder / accumulator) key their per-station accumulation by the stable gid
+    taken from the tokens' ``station_gid``; the per-cycle LOCAL ``station_idx`` is never a cross-cycle key (the R1b '5,150 stations' bug)."""
+    score = (ROOT / "scripts/research_v2_r1b_fix_score.py").read_text()
+    assert re.search(r'gids\s*=\s*ht\["station_gid"\]', score)                                          # the scoring loop binds gids from the tokens
+    keys = _subscript_slices(score, "station_acc")
+    assert keys and all("g_" in k for k in keys) and not any("station_idx" in k for k in keys), keys   # keyed by gid, never by the local index
+    assert "heldout_per_station_gid.json" in score and score.index("station_acc") < score.index("station_eq")       # station-equal metric derived from the gid-keyed sums
+    audit = (ROOT / "scripts/research_v2_r1b_fix_audit.py").read_text()
+    fn = next(n for n in ast.parse(audit).body if isinstance(n, ast.FunctionDef) and n.name == "heldout_accumulate")
+    body = "\n".join(audit.splitlines()[fn.lineno - 1:fn.end_lineno])
+    assert all("g_" in k for k in _subscript_slices(body, "station_acc")) and all("li" in k for k in _subscript_slices(body, "local_acc"))
+    calls = [c for c in ast.walk(ast.parse(audit)) if isinstance(c, ast.Call) and isinstance(c.func, ast.Name) and c.func.id == "heldout_accumulate" and len(c.args) >= 5]
+    assert calls and all("gid" in (ast.get_source_segment(audit, c.args[3]) or "") for c in calls)    # the stable gid is the 4th argument at every call site
+    assert all(("local" in (ast.get_source_segment(audit, c.args[4]) or "")) or ("station_idx" in (ast.get_source_segment(audit, c.args[4]) or "")) for c in calls)  # the local index only feeds the historical-error reproduction
+
+
+# ---------------------------------------------------------------------------------------------- 13. a PASS record is bound to THIS code / ledger / environment / data
+def _pass_record(ledger, **over) -> dict:
+    rec = {"schema": GATE.RECORD_SCHEMA, "tool": "scripts/consistency_check.py", "tool_version": GATE.TOOL_VERSION, "status": "PASS", "findings": [],
+           "static_checks": [c.as_dict() for c in SC.run_static_checks()],
+           "tests": {"ran": True, "returncode": 0, "passed": 7, "failed": 0, "skipped": 0, "errors": 0, "missing": [], "unexpected": [], "duplicated": []},
+           "changed_files": ["src/offgrid_da/research_v2/r1b/model.py"], "git_head": LEDGER.git_head(ROOT), "code_fingerprint": LEDGER.code_fingerprint(ROOT)["sha256"],
+           "ledger": "configs/consistency_ledger.yaml", "ledger_sha256": hashlib.sha256((ROOT / "configs/consistency_ledger.yaml").read_bytes()).hexdigest(),
+           "environment": LEDGER.environment(), "artefact_sha256": LEDGER.artefact_sha256(ledger, ROOT), "areas": ["core.layout_and_single_source"]}
+    rec.update(over); return rec
+
+
+def test_require_pass_record_binds_code_ledger_environment_head_and_artefacts(tmp_path, monkeypatch):
+    from offgrid_da.consistency import guard as GUARD
+    ledger = load_ledger(); good = _pass_record(ledger)
+    assert GUARD.check_record(good, None) == []
+    p = tmp_path / "outputs" / "consistency" / "r1.json"; p.parent.mkdir(parents=True); p.write_text(json.dumps(good))
+    got = GUARD.require_pass_record(p, repo_root=ROOT, quiet=True)
+    assert got["_record_sha256"] == hashlib.sha256(p.read_bytes()).hexdigest() and got["status"] == "PASS"
+    # every binding is enforced: a record from another code state / ledger / head / environment / data state is refused with the reason
+    def problems(**over):
+        return GUARD.check_record(_pass_record(ledger, **over), None)
+    assert any("code changed" in s for s in problems(code_fingerprint="0" * 64))
+    assert any("ledger" in s and "changed" in s for s in problems(ledger_sha256="0" * 64))
+    assert any("ancestor" in s for s in problems(git_head="deadbeef" * 5))
+    assert any("torch" in s for s in problems(environment={**LEDGER.environment(), "torch": "0.0"}))
+    art = dict(LEDGER.artefact_sha256(ledger, ROOT)); k = next(iter(art)); art[k] = "0" * 64 if art[k] else None
+    if art != LEDGER.artefact_sha256(ledger, ROOT):
+        assert any("artefact" in s for s in problems(artefact_sha256=art))
+    assert any("status" in s for s in problems(status="FAIL")) and any("finding" in s for s in problems(findings=["x"]))
+    assert any("not fully verified" in s for s in problems(tests={**good["tests"], "skipped": 1})) and any("not fully verified" in s for s in problems(tests={**good["tests"], "missing": ["t"]}))
+    assert any("no changed file" in s for s in problems(changed_files=[]))
+    assert any("tool version" in s for s in problems(tool_version="2"))                                    # pre-binding records must be re-run
+    assert GUARD.check_record({"schema": "x"}, None) and isinstance(GUARD.check_record({"schema": "x"}, None)[0], str)
+    with pytest.raises(GUARD.ConsistencyRecordError):
+        GUARD.require_pass_record(p.with_name("missing.json"), repo_root=ROOT, quiet=True)
+    # auto mode: the newest record valid for the CURRENT tree is chosen; a stale one is skipped and reported when nothing is valid
+    fp = good["code_fingerprint"]; head = good["git_head"]
+    monkeypatch.setattr(GUARD, "code_fingerprint", lambda r: {"sha256": fp}); monkeypatch.setattr(GUARD, "git_head", lambda r: head)
+    p.write_text(json.dumps(_pass_record(ledger, artefact_sha256={})))                                  # a tree without the frozen artefacts (research side)
+    (p.parent / "r0_stale.json").write_text(json.dumps(_pass_record(ledger, artefact_sha256={}, code_fingerprint="1" * 64)))
+    os.utime(p.parent / "r0_stale.json", None); assert GUARD.require_pass_record(None, repo_root=tmp_path, quiet=True)["_record_path"].endswith("r1.json")
+    p.unlink()
+    with pytest.raises(GUARD.ConsistencyRecordError, match="code changed"):
+        GUARD.require_pass_record(None, repo_root=tmp_path, quiet=True)
+
+
+def test_launch_guarded_wrapper_refuses_without_a_valid_record_and_execs_with_one(tmp_path):
+    """scripts/launch_guarded.py is the unbypassable form of the gate for entry points that do not call the guard themselves: nothing is
+    launched without a record valid for the current tree; with one, the binding line is printed and the command replaces the wrapper."""
+    import subprocess
+    ledger = load_ledger(); good = tmp_path / "good.json"; good.write_text(json.dumps(_pass_record(ledger)))
+    bad = tmp_path / "bad.json"; bad.write_text(json.dumps(_pass_record(ledger, code_fingerprint="2" * 64)))
+    wrap = str(ROOT / "scripts" / "launch_guarded.py")
+    r = subprocess.run([sys.executable, wrap, "--record", str(good), "--id", "unit", "--", sys.executable, "-c", "print('launched-ok')"], capture_output=True, text=True)
+    assert r.returncode == 0 and "launched-ok" in r.stdout and "launch-guarded" in r.stdout and "consistency:" in r.stdout and "sha256 " + hashlib.sha256(good.read_bytes()).hexdigest() in r.stdout, r.stdout + r.stderr
+    r = subprocess.run([sys.executable, wrap, "--record", str(bad), "--", sys.executable, "-c", "print('MUST-NOT-RUN')"], capture_output=True, text=True)
+    assert r.returncode == 2 and "MUST-NOT-RUN" not in r.stdout and "REFUSED" in r.stderr and "code changed" in r.stderr
+    r = subprocess.run([sys.executable, wrap, "--record", str(good), "--gpu", "2", "--dry-run", "--", "true"], capture_output=True, text=True)
+    assert r.returncode == 0 and "gpu=2" in r.stdout
+    r = subprocess.run([sys.executable, wrap, "--record", str(good), "--gpu", "0", "--dry-run", "--", "true"], capture_output=True, text=True)
+    assert r.returncode == 2                                                                               # GPU 0 / 1 are never allowed
+    r = subprocess.run([sys.executable, wrap, "--record", str(good)], capture_output=True, text=True)
+    assert r.returncode == 2                                                                               # no command → usage error, nothing launched
 

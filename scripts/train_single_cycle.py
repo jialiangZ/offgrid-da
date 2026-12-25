@@ -142,7 +142,13 @@ def main():
     parser.add_argument("--kind", choices=("da", "neural_correction"), default="da")
     parser.add_argument("--trial", action="store_true")
     parser.add_argument("--resume", type=Path)
+    parser.add_argument("--consistency-record", default=None, help="formal runs: PASS record of scripts/consistency_check.py (default: newest record valid for the current code; AGENTS.md 'Scientific Consistency Check')")
     args = parser.parse_args()
+    from offgrid_da.consistency.guard import enforce_formal_launch, label_unchecked
+    if args.trial:
+        label_unchecked("trial run")
+    else:
+        enforce_formal_launch(args.consistency_record, what="train_single_cycle formal run")
     cfg = json.loads(args.config.read_text())
     config_sha = hashlib.sha256(args.config.read_bytes()).hexdigest()
     seed = cfg["seed"]

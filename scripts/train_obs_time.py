@@ -111,7 +111,13 @@ def main():
     ap.add_argument("--stop-after-steps", type=int, default=None)
     ap.add_argument("--val-indices-json", type=Path, default=None, help="smoke only: explicit validation indices (list of ints)")
     ap.add_argument("--train-indices-json", type=Path, default=None, help="smoke only: restrict the training set to these indices (list of ints)")
+    ap.add_argument("--consistency-record", default=None, help="formal runs: PASS record of scripts/consistency_check.py (default: newest record valid for the current code; AGENTS.md 'Scientific Consistency Check')")
     args = ap.parse_args()
+    from offgrid_da.consistency.guard import enforce_formal_launch, label_unchecked
+    if args.trial:
+        label_unchecked("trial run")
+    else:
+        enforce_formal_launch(args.consistency_record, what="train_obs_time formal run")
     cfg = json.loads(args.config.read_text())
     if cfg["arm"] != args.arm:
         raise ValueError("config arm mismatch")

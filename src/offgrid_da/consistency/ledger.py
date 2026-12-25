@@ -61,6 +61,8 @@ class Area:
 class Ledger:
     path: Path
     areas: tuple[Area, ...]
+    non_compute: tuple[str, ...] = ()            # path patterns that carry no data semantics (unmapped changes there are informational only)
+    artefacts: tuple[str, ...] = ()               # frozen data manifests / release files whose sha256 a PASS record carries (when present)
 
     def area(self, area_id: str) -> Area | None:
         return next((a for a in self.areas if a.id == area_id), None)
@@ -71,6 +73,9 @@ class Ledger:
             head = pat[:-3]
             return [f for f in rel_files if f.startswith(head + "/")]
         return [f for f in rel_files if fnmatch.fnmatchcase(f, pat)]
+
+    def is_non_compute(self, rel: str) -> bool:
+        return any(self.glob_matches(p, [rel]) for p in self.non_compute)
 
 
 # ---------------------------------------------------------------------------------------------- loading / validation
@@ -136,7 +141,13 @@ def parse_ledger(doc: dict, path: Path) -> Ledger:
                 raise LedgerError(f"{iwhere}: an invariant needs a 'counter_example' or 'invariance' evidence entry (what makes the test non-vacuous)")
             invs.append(Invariant(iid, statement.strip(), tuple(tests), tuple(ev)))
         areas.append(Area(aid, title.strip(), tuple(paths), tuple(invs)))
-    led = Ledger(path, tuple(areas))
+    non_compute = doc.get("non_compute", [])
+    if not isinstance(non_compute, list) or not all(isinstance(x, str) and x.strip() for x in non_compute):
+        raise LedgerError(f"{path}: 'non_compute' must be a list of path patterns")
+    artefacts = doc.get("artefacts", [])
+    if not isinstance(artefacts, list) or not all(isinstance(x, str) and x.strip() for x in artefacts):
+        raise LedgerError(f"{path}: 'artefacts' must be a list of paths")
+    led = Ledger(path, tuple(areas), tuple(x.strip() for x in non_compute), tuple(x.strip() for x in artefacts))
     if led.area(CORE_AREA) is None:
         raise LedgerError(f"{path}: the core area {CORE_AREA!r} is required (it is always checked)")
     return led
@@ -300,7 +311,9 @@ def changed_files(ref: str, repo_root: Path = REPO_ROOT) -> list[str]:
 class Impact:
     areas: tuple[Area, ...]                       # areas whose path globs match a changed file (core always included)
     unmapped_src: tuple[str, ...]                 # changed library files no area claims  → FAIL
-    unmapped_other: tuple[str, ...]               # changed scripts / configs / docs no area claims → WARN only
+    unmapped_other: tuple[str, ...]               # changed scripts / configs no area claims → FAIL (the scorer identity bug was a script-level bug)
+    non_compute: tuple[str, ...]                  # changed files the ledger declares free of data semantics → informational
+    infra: tuple[str, ...]                        # test infra / tooling files (conftest, pyproject, skill) → warning, core set runs
     touched_test_files: tuple[str, ...]           # changed test files → run them as a whole
 
 
@@ -309,8 +322,10 @@ def _classify(rel: str) -> str:
         return "src"
     if rel.startswith("tests/") and rel.endswith(".py") and not rel.endswith("conftest.py"):
         return "test"
-    if rel.startswith(("scripts/", "configs/")) and rel.endswith((".py", ".yaml", ".yml", ".json", ".sh")):
+    if rel.startswith(("scripts/", "configs/")):
         return "other"
+    if rel == "tests/conftest.py" or rel.startswith(".opencode/") or rel in ("pyproject.toml", "requirements-lock.txt"):
+        return "infra"
     return "ignore"
 
 
@@ -318,6 +333,8 @@ def map_changes(ledger: Ledger, files: list[str]) -> Impact:
     hit: dict[str, Area] = {}
     unmapped_src: list[str] = []
     unmapped_other: list[str] = []
+    non_compute: list[str] = []
+    infra: list[str] = []
     touched_tests: list[str] = []
     for rel in files:
         cls = _classify(rel)
@@ -326,24 +343,72 @@ def map_changes(ledger: Ledger, files: list[str]) -> Impact:
             continue
         if cls == "ignore":
             continue
+        if cls == "infra":
+            infra.append(rel)
+            continue
         owners = [a for a in ledger.areas if any(ledger.glob_matches(p, [rel]) for p in a.paths)]
         if owners:
             for a in owners:
                 hit.setdefault(a.id, a)
         elif cls == "src":
             unmapped_src.append(rel)
+        elif ledger.is_non_compute(rel):
+            non_compute.append(rel)
         else:
             unmapped_other.append(rel)
     core = ledger.area(CORE_AREA)
     if core is not None:
         hit.setdefault(core.id, core)
-    return Impact(tuple(hit.values()), tuple(unmapped_src), tuple(unmapped_other), tuple(touched_tests))
+    return Impact(tuple(hit.values()), tuple(unmapped_src), tuple(unmapped_other), tuple(non_compute), tuple(infra), tuple(touched_tests))
 
 
 def gpu_regression_tests(test_file: Path) -> tuple[str, ...]:
     """Tests of one test file whose decorators need CUDA — the GPU regression (AGENTS.md 2-GPU rule, run pinned to GPU 2/3 and recorded
     separately), never part of this CPU gate; a skip there is not an unverified contract."""
     return tuple(sorted(n for n, (cuda, _, _) in test_decorations(test_file).items() if cuda)) if test_file.is_file() else ()
+
+
+# ---------------------------------------------------------------------------------------------- fingerprints
+# The PASS record is bound to the EFFECTIVE code: every tracked or untracked (non-ignored) file under these prefixes / names is
+# content-hashed, so a record produced before an edit (of code, scripts, configs, tests or the skill) can never be reused after it.
+FINGERPRINT_PREFIXES = ("src/", "scripts/", "configs/", "tests/", ".opencode/skills/")
+FINGERPRINT_FILES = ("pyproject.toml", "requirements-lock.txt")
+
+
+def code_fingerprint(repo_root: Path = REPO_ROOT) -> dict:
+    import hashlib
+    files = sorted(set(git_ls_files(repo_root)) | set(git_untracked_files(repo_root)))
+    h = hashlib.sha256(); n = 0
+    for f in files:
+        if not (f.startswith(FINGERPRINT_PREFIXES) or f in FINGERPRINT_FILES):
+            continue
+        p = repo_root / f
+        if not p.is_file():
+            continue                                                              # a deleted tracked file contributes nothing
+        h.update(f.encode()); h.update(b"\0"); h.update(hashlib.sha256(p.read_bytes()).digest()); n += 1
+    return {"sha256": h.hexdigest(), "files": n, "scope": list(FINGERPRINT_PREFIXES) + list(FINGERPRINT_FILES)}
+
+
+def environment() -> dict:
+    """Interpreter / numerical library versions of the process that produced a record (a PASS is only meaningful for this environment)."""
+    import platform
+    env = {"python": platform.python_version(), "implementation": platform.python_implementation(), "platform": platform.platform()}
+    for mod in ("torch", "numpy", "pandas", "pytest"):
+        try:
+            env[mod] = __import__(mod).__version__
+        except Exception:  # pragma: no cover - optional dependency
+            env[mod] = None
+    return env
+
+
+def artefact_sha256(ledger: Ledger, repo_root: Path = REPO_ROOT) -> dict:
+    """sha256 of the frozen data manifests / release files the ledger names (missing files are recorded as None, never skipped silently)."""
+    import hashlib
+    out: dict[str, str | None] = {}
+    for rel in ledger.artefacts:
+        p = repo_root / rel
+        out[rel] = hashlib.sha256(p.read_bytes()).hexdigest() if p.is_file() else None
+    return out
 
 
 def select_tests(ledger: Ledger, impact: Impact) -> list[str]:

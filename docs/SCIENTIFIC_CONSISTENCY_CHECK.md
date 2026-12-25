@@ -20,17 +20,19 @@
 |---|---|---|
 | Skill 程序 | `.opencode/skills/scientific-consistency-check/SKILL.md` + `references/{checklist,incident-patterns}.md` | 代理执行程序：确定范围 → 沿数据流追踪定义 → 固定证据 → 运行门禁 → 处理发现；分领域检查清单；事故模式目录 |
 | 账本 | `configs/consistency_ledger.yaml` | 20 个区域（数据层 / 归一化 / 评估 / 训练与检查点 / 模型 / 数据集 V2 / 预报契约 / 传统 DA / 工具），每条契约给出数学陈述、实现的代码路径、证明它的 CPU 测试与证据类型 |
-| 门禁脚本 | `scripts/consistency_check.py` | 把 git diff 映射到区域，运行静态"单一事实来源"交叉校验 + 相关契约测试，写出记录 JSON（含 sha256），退出码 0/1 |
+| 门禁脚本 | `scripts/consistency_check.py`（tool version 3） | 把 git diff 映射到区域，先收集应执行测试集合（含/不含标记过滤），再运行静态"单一事实来源"交叉校验 + 相关契约测试，核对 pytest 退出码与"全部实际执行"，写出记录 JSON（含 sha256），退出码 0/1；`--require-record [PATH|auto]` 为启动时复核 |
+| 启动校验器 | `src/offgrid_da/consistency/guard.py` | `require_pass_record`：记录必须为 PASS、无 finding、pytest 退出 0 且全部收集到的测试各执行一次并通过、**代码指纹 == 当前工作树**、账本 sha 未变、head 为 HEAD 或其祖先、python/torch 版本一致、冻结数据清单 sha 未变；否则 `PermissionError` |
+| 启动包装器 | `scripts/launch_guarded.py` | tmux 形式启动的统一入口：先校验记录，打印一行绑定（记录路径、sha256、代码指纹、head）到日志，再 `exec` 命令；`--gpu 2|3` 钉卡；无有效记录则拒绝启动（退出码 2） |
 | 静态校验 | `src/offgrid_da/consistency/static_checks.py` | 跨模块比较通道顺序 / 气压层 / 变量身份 / 网格 / 窗口与截断规则 / 单位（当前 262 条等式） |
-| 契约测试 | `tests/test_consistency_contracts.py`（标记 `consistency`） | 只补既有测试未覆盖的缺口：静态校验 + 反例、令牌构建器的窗口/到报守卫、参考算子截断需显式、新息对归一化常数的不变量、身份键对周期内顺序的不变量、签名覆盖全部行为参数、掩码先于算术、配置路径稳定、账本完整性、影响映射、JUnit 解析 |
-| 记录 | `outputs/consistency/<UTC>_<head7>.json`（HDD，不入库） | 变更文件、区域、静态校验、每个测试的通过/失败/跳过及原因、状态、账本 sha |
+| 契约测试 | `tests/test_consistency_contracts.py`（标记 `consistency`，15 项） | 只补既有测试未覆盖的缺口：静态校验 + 反例、令牌构建器的窗口/到报守卫、参考算子截断需显式、新息对归一化常数的不变量、身份键对周期内顺序的不变量、**最终评分器按 gid 聚合（AST 契约）**、签名覆盖全部行为参数、掩码先于算术、配置路径稳定、账本完整性与全仓库映射覆盖、影响映射、收集核对 / JUnit 解析 / NO_CHANGES、记录校验器的全部绑定、启动包装器的拒绝与执行 |
+| 记录 | `outputs/consistency/<UTC>_<head7>_<status>.json`（HDD，不入库） | 变更文件、区域、静态校验、每个测试的通过/失败/跳过/缺失及原因、pytest 退出码、**代码指纹**（src/scripts/configs/tests/skill 的内容 sha）、环境版本、账本 sha、冻结数据清单 sha、状态 |
 
-账本引用的其余测试都是**既有**回归测试（20 个区域共 165 个测试节点、含参数化 183 例，CPU、合成数据；按节点 id 引用，账本校验拒绝不存在、需要 GPU 或被门禁标记过滤器反选的测试）。
+账本引用的其余测试都是**既有**回归测试（20 个区域共 165 个测试节点、含参数化 183 例，CPU、合成数据；按节点 id 引用，账本校验拒绝不存在、需要 GPU 或被门禁标记过滤器反选的测试）。148 个库模块与 239 个脚本 / 配置文件全部被区域认领或列入 `non_compute` 白名单（契约测试断言这一点；新增文件必须映射）。
 
 ## 3. 何时使用（嵌入点）
 
-1. **任何新增或修改的数据路径代码**（`src/offgrid_da/**`、`scripts/` 中承载数据的脚本、`configs/`）：先按 Skill 程序追踪数据流、补证据，再提交。
-2. **正式实验启动前**（训练、评估、数据构建 / 冻结 / 缓存）：运行门禁，`PASS` 记录的路径 + sha256 写入运行记录 / 预注册（`consistency: outputs/consistency/… sha256 …`）。`FAIL` 阻止启动。
+1. **任何新增或修改的数据路径代码**（`src/offgrid_da/**`、`scripts/`、`configs/`）：先按 Skill 程序追踪数据流、补证据，再提交。
+2. **正式实验启动前**（训练、评估、数据构建 / 冻结 / 缓存）：**在改动尚未提交 / 推送时**运行门禁（或 `--diff <改动前的提交>`），`PASS` 记录的路径 + sha256 写入运行记录 / 预注册（`consistency: outputs/consistency/… sha256 …`）。然后经 `scripts/launch_guarded.py`（或自带校验的入口）启动。`FAIL` / `NO_CHANGES` 阻止启动。
 3. **提交结果前**：同上；没有记录的数字必须标注"一致性未检查"，不得作为结论引用。
 4. **复核结果时**：对照臂与处理臂相同、闭合异常干净、指标与 trainer 自身数字矛盾——先当作缺陷假设，对涉及区域运行门禁。
 5. **研究端**：设计/评审时按 `references/checklist.md` 逐项提问；在无数据的机器上门禁会因数据依赖测试跳过而 `FAIL`（=未验证），记录为"未验证"即可——门禁的约束力落在启动实验的执行端。
@@ -39,10 +41,12 @@
 
 ```bash
 python scripts/consistency_check.py --list            # 当前 diff（默认 origin/main）会触发哪些区域与测试
-python scripts/consistency_check.py --diff HEAD       # 只看未提交改动（未跟踪文件也算变更）
+python scripts/consistency_check.py --diff HEAD~1    # 改动已提交时：覆盖它（HEAD~N / 计划或基线 SHA）
 python scripts/consistency_check.py --area evaluation.denominators_and_pooling   # 强制追加区域
 python scripts/consistency_check.py                   # 门禁本体：CPU、不占 GPU；核心集数秒，多区域数分钟
-python scripts/consistency_check.py --audit          # 账本覆盖视图：区域、测试数、未映射的库模块
+python scripts/consistency_check.py --audit          # 账本覆盖视图：区域、测试数、未映射的库 / 脚本 / 配置文件
+python scripts/consistency_check.py --require-record auto   # 启动前复核：对当前代码指纹有效的新 PASS 记录
+python scripts/launch_guarded.py --id <id> --gpu 2 -- <命令>   # 形式运行的 tmux 启动包装器（无有效记录不启动）
 pytest -m consistency -q                              # 只跑契约测试
 ```
 
@@ -50,15 +54,16 @@ pytest -m consistency -q                              # 只跑契约测试
 
 | 状态 | 含义 | 能否启动正式实验 |
 |---|---|---|
-| `PASS` | 静态校验全部成立 ∧ 账本有效 ∧ 变更的库模块均已映射 ∧ 所选测试全部运行且通过（0 失败、0 跳过、0 错误） | 能 |
-| `FAIL` | 以上任一不满足；`FINDING` 行给出契约违反 / 未映射模块 / 被跳过（=未验证）的测试及原因 | 不能 |
+| `PASS` | 静态校验全部成立 ∧ 账本有效 ∧ 变更的库 / 脚本 / 配置文件均已映射（或 `non_compute`）∧ pytest 退出码 0 ∧ 收集到的每个测试各执行一次且通过（0 失败、0 跳过、0 错误、0 缺失）；记录绑定代码指纹、环境、账本 sha、冻结数据清单 sha | 能（经 `launch_guarded.py` 或自带校验的入口） |
+| `FAIL` | 以上任一不满足；`FINDING` 行给出契约违反 / 未映射文件 / 失败·跳过（=未验证）·缺失的测试 / 非零退出码及原因 | 不能 |
+| `NO_CHANGES` | 相对参照无任何差异（如已推送后再与 `origin/main` 比较）：本次改动**未被覆盖**，需 `--diff <改动前提交>` 重跑 | 不能 |
 | `STATIC_PASS` | `--no-tests`：只有静态校验与映射 | 不能（仅供参考） |
 
-"跳过不计为通过"与仓库既有回归规则一致。账本中对数据依赖测试的 `WARNING` 只在对应区域被选中时打印。
+"跳过不计为通过"与仓库既有回归规则一致。账本中对数据依赖测试的 `WARNING` 只在对应区域被选中时打印。记录生成后任何编辑（代码、脚本、配置、测试、Skill）或账本 / 数据清单变化都会使记录失效——`launch_guarded.py` 与 `--require-record` 会拒绝并要求重跑。
 
 ## 5. 新增 / 修改代码时的操作
 
-1. **确定范围**：`--list`。变更的库模块若无区域认领 → `FAIL`：在账本对应区域的 `paths` 加一行（若它承载数据语义）。`--audit` 列出未映射模块。
+1. **确定范围**：`--list`。变更的库 / 脚本 / 配置文件若无区域认领 → `FAIL`：在账本对应区域的 `paths` 加一行（若它承载数据语义），或加入 `non_compute`（纯迁移 / 代理 / 选卡类）。`--audit` 列出未映射文件。
 2. **追踪数据流**：对触及的每个量，在每个边界写一行 `量 | 单位或域（物理 / 归一化—引用哪套统计）| shape 与维度顺序 | 身份命名空间 | 掩码 / 分母`；标出域变化、索引复用、掩码施加、reshape/broadcast 的位置。这份追踪属于变更记录。
 3. **固定证据**：确认追踪跨越的每条契约在账本区域里有 (a) 独立参考或解析已知答案 + (b) 反例或不变量。优先复用既有测试；只在有缺口时新增（放在 `tests/test_consistency_contracts.py` 或模块测试旁，并在账本引用）。
 4. **运行门禁**，读记录，附到运行记录 / 预注册。
@@ -68,9 +73,12 @@ pytest -m consistency -q                              # 只跑契约测试
 
 ## 6. 约束力
 
-- `AGENTS.md`「Scientific Consistency Check」规定：正式训练 / 评估 / 数据构建必须附带 `PASS` 记录；`FAIL` 阻止启动；无记录结果标注"未检查"。
-- 账本完整性由常规回归保障：`tests/test_consistency_contracts.py::test_ledger_is_valid_and_every_referenced_test_exists` 在全套测试中运行，引用了不存在的测试、需要 GPU 的测试或失效的路径映射都会失败。
-- 变更的 `tests/*.py` 会整文件重跑；`src/offgrid_da/**` 的变更必须被账本认领。
+- `AGENTS.md`「Scientific Consistency Check」规定：正式训练 / 评估 / 数据构建必须附带 `PASS` 记录；`FAIL` / `NO_CHANGES` 阻止启动；无记录结果标注"未检查"；形式运行经 `launch_guarded.py` 启动。
+- **启动时强制**（不依赖代理自觉）：`scripts/launch_guarded.py` 在 `exec` 命令前调用 `require_pass_record`——无有效记录退出码 2、不启动；通用训练入口 `train_obs_time.py` / `train_single_cycle.py` 的形式路径（非 `--trial`）直接调用 `enforce_formal_launch`；research_v2 的 `resume_authorization` 亦绑定记录。`--trial` 路径打印"consistency: UNCHECKED"后继续，但不得作为结果引用。
+- **记录不可复用**：`require_pass_record` 重新计算当前工作树的代码指纹（src/scripts/configs/tests/skill 全部文件内容）、账本 sha、冻结数据清单 sha，并核对 python/torch 版本与 head 祖先关系；任一不符即拒绝并列出原因。tool version < 3 的旧记录（无收集核对 / 无指纹）一律拒绝，需重跑门禁。
+- **判据封闭**：`PASS` 当且仅当 无 finding ∧ 静态校验成立 ∧ pytest 退出码 0 ∧ 收集到的测试数 == 实际执行数 且全部通过；被标记过滤器反选的账本测试、未执行 / 重复执行 / 未选却执行的测试都是 finding。
+- 账本完整性由常规回归保障：`tests/test_consistency_contracts.py::test_ledger_is_valid_and_every_referenced_test_exists` 与 `test_impact_mapping_selects_areas_tests_and_flags_unmapped_src` 在全套测试中运行——引用了不存在 / GPU / 被反选的测试、失效的路径映射、未映射的库 / 脚本 / 配置文件都会失败。
+- 变更的 `tests/*.py` 会整文件重跑（含 GPU 回归测试的文件按 CPU 节点展开，GPU 测试列入记录另行在 GPU 2/3 运行）；`src/offgrid_da/**`、`scripts/**`、`configs/**` 的变更必须被账本认领或列入 `non_compute`。
 
 ## 7. 历史事故 → 通用原则（摘要；全文见 Skill 的 `references/incident-patterns.md`）
 

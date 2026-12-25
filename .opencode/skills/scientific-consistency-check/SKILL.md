@@ -33,8 +33,9 @@ implementation fails, or an invariance oracle.
 ## Procedure (do these in order; keep the artefacts)
 
 1. **Scope.** `python scripts/consistency_check.py --list [--diff REF]` → the changed files, the ledger areas they touch and the tests
-   that will run. A changed library module that no area claims is a FAIL by design: map it to an area in
-   `configs/consistency_ledger.yaml` (one line) if it carries data semantics. `--audit` lists unmapped modules.
+   that will run. A changed library / script / config file that no area claims is a FAIL by design: map it to an area in
+   `configs/consistency_ledger.yaml` (one line) if it carries data semantics, or to `non_compute` if it does not. `--audit` lists
+   unmapped files.
 2. **Trace the data flow.** Follow every quantity the change touches from its source to its consumer and write, at each boundary,
    one line: `quantity | unit or domain (physical K/Pa/m·s⁻¹, or normalised — with the statistics it refers to) | shape + dim order |
    identity namespace (global frozen id vs per-file index) | denominator / mask`. Mark every point where the domain changes
@@ -45,11 +46,20 @@ implementation fails, or an invariance oracle.
    existing tests the ledger references; add a test only for a gap (put it in `tests/test_consistency_contracts.py`, marker
    `consistency`, or next to the module's tests and reference it from the ledger). Every referenced test must exist and must not need
    a GPU (ledger validation refuses both).
-4. **Run the gate.** `python scripts/consistency_check.py` (default `--diff origin/main`; CPU only, no GPU reserved, seconds to a few
-   minutes). Read the printed status and the record (`outputs/consistency/<UTC>_<head>.json`, sha256 printed):
-   - `PASS` — attach path + sha to the run record / preregistration (`consistency: <path> sha256 <sha>`); proceed.
-   - `FAIL` — do not launch. Every line after `FINDING` is a contract violation, an unmapped module, or a skipped (= unverified)
-     test. Fix, re-run. `STATIC_PASS` (`--no-tests`) is informational and never sufficient.
+4. **Run the gate.** `python scripts/consistency_check.py` while the change is still uncommitted / unpushed, or with `--diff <the
+   commit before the change>` (default `--diff origin/main`; CPU only, no GPU reserved, seconds to a few minutes). Read the printed
+   status and the record (`outputs/consistency/<UTC>_<head7>_<status>.json`, sha256 printed):
+   - `PASS` — every static check holds, every changed library / script / config file is mapped, pytest exited 0 and every collected
+     test ran exactly once and passed. The record is bound to the effective code (sha256 over src/, scripts/, configs/, tests/, the
+     skill), the environment, the ledger and the frozen data manifests. Attach path + sha to the run record / preregistration
+     (`consistency: <path> sha256 <sha>`) and launch through `scripts/launch_guarded.py` (or an entry that calls
+     `require_pass_record`); proceed.
+   - `FAIL` — do not launch. Every line after `FINDING` is a contract violation, an unmapped file, a failing / skipped (= unverified)
+     / missing test, or a non-zero pytest exit code. Fix, re-run. `STATIC_PASS` (`--no-tests`) is informational and never sufficient.
+   - `NO_CHANGES` — nothing differs from the ref (e.g. already pushed and compared with `origin/main`): the change was NOT covered.
+     Re-run with `--diff <pre-change commit>` (`HEAD~N`, the plan / baseline SHA).
+   - Any edit after the record (code, scripts, configs, tests, skill) or a change of the ledger / data manifests invalidates it:
+     `--require-record [PATH|auto]` re-verifies; `launch_guarded.py` refuses to start.
 5. **If the check exposes an old inconsistency:** do not rewrite history — add an erratum pointer at the original passage, mark the
    affected numbers (`INVALIDATED_BY_<cause>`), record the new result separately (AGENTS.md "Historical records"), and add the
    regression that would have caught it.
@@ -96,15 +106,17 @@ production rule (e.g. `state_equiv` has **no** surface clamp unless `surface_cla
 
 ```bash
 python scripts/consistency_check.py --list            # what would run for the current diff (default --diff origin/main)
-python scripts/consistency_check.py --diff HEAD       # uncommitted work only (untracked files count as changed)
+python scripts/consistency_check.py --diff HEAD~1    # cover a change that is already committed (HEAD~N / the plan SHA)
 python scripts/consistency_check.py --area evaluation.denominators_and_pooling   # force an area
-python scripts/consistency_check.py                  # the gate: static checks + contract tests → outputs/consistency/*.json
-python scripts/consistency_check.py --audit          # ledger coverage: areas, tests, unmapped library modules
+python scripts/consistency_check.py                  # the gate: static checks + collection-verified contract tests → outputs/consistency/*.json
+python scripts/consistency_check.py --audit          # ledger coverage: areas, tests, unmapped library / script / config files
+python scripts/consistency_check.py --require-record auto   # launch-time re-verification of the newest PASS record for THIS code
+python scripts/launch_guarded.py --id <id> --gpu 2 -- <command>   # formal launch wrapper (tmux): no valid record → nothing starts
 pytest -m consistency -q                              # the contract tests alone (CPU)
 ```
 
 Records go to `outputs/consistency/` (HDD, git-ignored); quote path + sha256 in the run record. GPU-only tests are excluded from
-the ledger; if a touched area also has GPU regression tests, run them pinned to GPU 2/3 per AGENTS.md and record that separately.
+the ledger (GPU regression tests inside a touched test file are listed in the record and run pinned to GPU 2/3 per AGENTS.md).
 
 ## Boundaries
 
