@@ -1,0 +1,224 @@
+{
+ "at": "2026-12-26T13:17:53",
+ "mode": "formal",
+ "scope": "decision_only",
+ "authorization_sha256": "cd5c12260c5fd5b3bcd1d96971fcae32c9e1bc32acaa4d7d3a5f69cc65bf5f7d",
+ "authorization_checks": {
+  "run_id": true,
+  "experiment_id": true,
+  "resume_plan": true,
+  "original_plan": true,
+  "git_head_descends_from_authorization": true,
+  "research_code_sha256": true,
+  "research_code_committed": true,
+  "historical_evidence_files_unchanged": true,
+  "ledger_prefix_unchanged": true,
+  "historical_block_archived_not_deleted": true,
+  "state_after_resume": true,
+  "accounting_boundary_at_first_authorization": true,
+  "resume6_plan": true,
+  "resume6_caps_inherited_from_rev5": true,
+  "resume6_scope_decision_only_formal": true,
+  "resume6_block_f3_archived_not_deleted": true,
+  "resume6_rev5_authorisation_archived": true,
+  "resume6_original_ready_preserved": true,
+  "resume6_no_gpu_seconds_added": true,
+  "resume6_fix_5_record_bound": true,
+  "consistency_record_pass": true,
+  "frozen_references": true
+ },
+ "state": "F2_REAL_S42_FIX_DONE",
+ "budget": {
+  "authorized_at": "2026-12-25T21:46:13",
+  "used_seconds": {
+   "F1": 991.7,
+   "F2": 12074.43640151024,
+   "F3": 222.5
+  },
+  "used_total_seconds": 15200.73983230591,
+  "historical_seconds": 1912.1034307956695,
+  "caps": {
+   "F1": 1278.3,
+   "F2": 16200.0,
+   "F3": 1800.0,
+   "total": 21600.0
+  },
+  "remaining": {
+   "F1": -11600.73983230591,
+   "F2": 4125.56359848976,
+   "F3": 1577.5
+  },
+  "remaining_total": 6399.26016769409,
+  "running": {},
+  "ok": false
+ },
+ "spent_seconds_at_rev6": {
+  "F1_since_first_authorization": 991.7,
+  "F2": 12074.43640151024,
+  "F3": 222.5,
+  "total": 15200.73983230591
+ },
+ "strata_pooling_verification": {
+  "n_strata": 4,
+  "n_arms": 6,
+  "shape_82_all": true,
+  "denominators_positive": true,
+  "max_abs_sse_diff": 0.0,
+  "max_rel_rmse_diff": 0.0,
+  "ok": true
+ },
+ "code_diff_proof": {
+  "executing_commit_rev5": "1fe549abe516ae0b6a1bf4f581bbfc8058def298",
+  "byte_identical": {
+   "src/offgrid_da/research_v2/r1b/obs.py": true,
+   "src/offgrid_da/research_v2/r1b/base.py": true,
+   "src/offgrid_da/research_v2/r1b/data.py": true,
+   "src/offgrid_da/research_v2/r1b/binding.py": true,
+   "src/offgrid_da/research_v2/r1b/fixref.py": true,
+   "src/offgrid_da/research_v2/r1b/model.py": true,
+   "src/offgrid_da/research_v2/r1b/train.py": true,
+   "src/offgrid_da/research_v2/metrics.py": true,
+   "src/offgrid_da/research_v2/stats.py": true,
+   "src/offgrid_da/research_v2/common.py": true,
+   "src/offgrid_da/dataset_v1/operator.py": true,
+   "src/offgrid_da/dataset_v1/metar_view.py": true,
+   "scripts/launch_guarded.py": true,
+   "scripts/consistency_check.py": true,
+   "src/offgrid_da/consistency/guard.py": true
+  },
+  "scripts": {
+   "scripts/research_v2_r1b_fix_score.py": {
+    "changed_lines": 22,
+    "hunks_old_side": [
+     [
+      269,
+      276,
+      269,
+      276
+     ],
+     [
+      317,
+      324,
+      317,
+      330
+     ],
+     [
+      353,
+      360,
+      359,
+      369
+     ],
+     [
+      371,
+      378,
+      380,
+      387
+     ],
+     [
+      398,
+      404,
+      407,
+      418
+     ]
+    ],
+    "allowed_old_spans": [
+     [
+      220,
+      366
+     ],
+     [
+      367,
+      389
+     ],
+     [
+      390,
+      406
+     ]
+    ],
+    "only_inside_decide_precheck_main": true,
+    "wrong_index_removed_once": true,
+    "repaired_index_added_once": true,
+    "removed": [
+     "strata_rows = [{\"seed\": SEED, \"stratum\": sk, \"arm\": k, \"score\": v[k], \"t2m_rmse\": float(np.sqrt(np.asarray(fin[\"strata_sse\"][sk][k])[:, 2].sum() / fin[\"strata_d",
+     "ready_bound = bool(f1.get(\"resume_authorization_sha256\") == R.sha256_file(X.resume_authorization_path()) and all(R.sha256_file(X.RUN_DIR / \"f1\" / n) == sha for ",
+     "\"checkpoints\": fin[\"checkpoints\"], \"base\": fin[\"base\"], \"old buggy REAL s42 (diagnostic only)\": F[\"old_real_s42_score\"], \"tables\": {k: str(f3_dir() / f\"{k}.csv\"",
+     "X.require_formal_authorization(auth, \"F3 final scoring\")"
+    ],
+    "added": [
+     "strata_rows = [{\"seed\": SEED, \"stratum\": sk, \"arm\": k, \"score\": v[k], \"t2m_rmse\": float(np.sqrt(np.asarray(fin[\"strata_sse\"][sk][k])[MT.IDX[\"2t\"]] / fin[\"strata",
+     "rev6 = None",
+     "if auth.get(\"resume_id\") == X.RESUME6[\"resume_id\"]:",
+     "# rev6 (REV6_DECISION_CLOSEOUT_PLAN §3): the F1 certificate is a rev5 fact — verify it against the archived rev5 authorisation and its evidence, then",
+     "# verify rev6 against the same evidence and this authorisation (a successor binding, never a re-issue: nothing was re-run)",
+     "ready_bound, rev6 = X.ready_binding_rev6(auth)",
+     "else:",
+     "ready_bound = bool(f1.get(\"resume_authorization_sha256\") == R.sha256_file(X.resume_authorization_path()) and all(R.sha256_file(X.RUN_DIR / \"f1\" / n) == sha for ",
+     "\"checkpoints\": fin[\"checkpoints\"], \"base\": fin[\"base\"], \"old buggy REAL s42 (diagnostic only)\": F[\"old_real_s42_score\"], \"tables\": {k: str(f3_dir() / f\"{k}.csv\"",
+     "\"rev6_decision_closeout\": rev6,",
+     "\"authorization\": {\"resume_id\": auth.get(\"resume_id\"), \"revision\": auth.get(\"revision\"), \"authorization_sha256\": R.sha256_file(X.resume_authorization_path()), \"g",
+     "\"consistency\": {k: (auth.get(\"consistency\") or {}).get(k) for k in (\"record\", \"sha256\")}, \"scope\": auth.get(\"scope\", \"full\")}}",
+     "X.require_formal_authorization(auth, \"F3 final scoring\"); X.refuse_decision_scope(auth, \"F3 final scoring (GPU)\")          # rev6: decision-only — no re-scoring",
+     "auth = X.resume_authorization(); X.require_formal_authorization(auth, \"F3 decision (CPU statistics on the existing scoring)\")",
+     "from offgrid_da.consistency.guard import enforce_formal_launch",
+     "enforce_formal_launch(auth.get(\"consistency\", {}).get(\"record\"), repo_root=R.ROOT, what=\"F3 decision (CPU statistics on the existing scoring; no GPU)\")   # form",
+     "X.ledger_add(\"note\", stage=\"F3-decide-start\", git_head=R.git_head(), code_sha256=X.research_code_sha256()[\"sha256\"], authorization_sha256=R.sha256_file(X.resume",
+     "consistency=(auth.get(\"consistency\") or {}).get(\"record\"), inputs={rel: R.sha256_file(X.RUN_DIR / rel) for rel in (\"f3/final_s42.json\", \"f3/final_s42.jsonl\", \"f"
+    ]
+   },
+   "scripts/research_v2_r1b_fix_train.py": {
+    "removed": 1,
+    "added": [
+     "X.require_formal_authorization(auth, \"F2 REAL s42 retraining\"); X.refuse_decision_scope(auth, \"F2 REAL s42 retraining (GPU)\")   # rev6: decision-only — no re-training"
+    ],
+    "only_decision_only_refusals": true
+   },
+   "scripts/research_v2_r1b_fix_audit.py": {
+    "removed": 0,
+    "added": [
+     "X.refuse_decision_scope(auth, \"F1 close (re-writing the F1 certificate)\")",
+     "X.refuse_decision_scope(auth, f\"F1 {a.phase}\")                                                                                                                                            # rev6: decision-only — no F1 / GPU phase at all"
+    ],
+    "only_decision_only_refusals": true
+   }
+  },
+  "ok": true
+ },
+ "manifest_anchors": {
+  "f2/REAL_s42_fix/best.pt": {
+   "expected": "37be17c8ac96945bf036fa1e9c50b5cd4626434c1071d2c145c7f6405a1c3c61",
+   "actual": "37be17c8ac96945bf036fa1e9c50b5cd4626434c1071d2c145c7f6405a1c3c61"
+  },
+  "f3/final_s42.jsonl": {
+   "expected": "3e748c285bc5a93178a998ecd8aa2dd5f516ac708ce5e4d10e4cc22aaef1974f",
+   "actual": "3e748c285bc5a93178a998ecd8aa2dd5f516ac708ce5e4d10e4cc22aaef1974f"
+  }
+ },
+ "consistency": {
+  "record": "outputs/consistency/20261226T051735Z_85c3e3d_PASS.json",
+  "sha256": "828ae784facc23e7f44b792d989d503bc27056c9b2d39ccde7311e9021e8cac5",
+  "git_head": "85c3e3dc8e183db823152a47449aac61599628f7",
+  "diff_ref": "2ed18f09770c2fae89e4df98dafb58a84a0e3a99",
+  "status": "PASS",
+  "areas": [
+   "identity.stable_ids",
+   "training.checkpoint_and_signature",
+   "evaluation.denominators_and_pooling",
+   "core.layout_and_single_source"
+  ],
+  "tests": {
+   "passed": 62,
+   "failed": 0,
+   "skipped": 0,
+   "errors": 0
+  },
+  "require_pass_record_ok": true,
+  "code_fingerprint": "4ae09ffd4d5889aa063a52b7b1b9edeead066e2adcdd08864d42ee16e6bdbc2b",
+  "tool_version": "3",
+  "gpu_code_touched": [
+   "scripts/research_v2_r1b_fix_resume.py",
+   "scripts/research_v2_r1b_fix_train.py",
+   "src/offgrid_da/research_v2/r1b/common.py"
+  ],
+  "gpu_evidence": []
+ }
+}

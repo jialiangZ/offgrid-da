@@ -1,0 +1,55 @@
+{
+ "note": "rev6 (decision-only) small tables; the large / frozen artefacts stay on the HDD run root (paths + sha256)",
+ "run_root": "/home/user/hdd/jialiang/offgrid-da/data/research_v2_r1b_fix/20261225T072101Z",
+ "hdd_only": {
+  "f2/REAL_s42_fix/best.pt": {
+   "sha256": "37be17c8ac96945bf036fa1e9c50b5cd4626434c1071d2c145c7f6405a1c3c61",
+   "bytes": 6274345
+  },
+  "f2/REAL_s42_fix/last.pt": {
+   "sha256": "a555fe75f5e751ea648e016b8e2d9387786eae6e4926f8867c535865d4499f75",
+   "bytes": 6273769
+  },
+  "f2/REAL_s42_fix/per_cycle_val_selected.jsonl": {
+   "sha256": "01cc529abdbb68603232423a7fb48a4a60b199c710a58fcd2e163c3272cbdd61",
+   "bytes": 58855725
+  },
+  "f3/final_s42.jsonl": {
+   "sha256": "3e748c285bc5a93178a998ecd8aa2dd5f516ac708ce5e4d10e4cc22aaef1974f",
+   "bytes": 72900983
+  },
+  "f3/heldout_per_station_gid.json": {
+   "sha256": "1bf45a9eef8e082a37f5e0bae42720659bdc3cc6b5cdc67b73a67ef06a440dc5",
+   "bytes": 1415785
+  },
+  "resume_06/authorization_resume_03_rev5_formal.json": {
+   "sha256": "3455cf3e45f014dfd590bc2ac9f714a79cf8519012e4f338e3e96aa65015cea0",
+   "bytes": 24882
+  },
+  "resume_06/ready_rev5_original.json": {
+   "sha256": "d93f836886f9da3154dc32cb9d40055df31bd0d4ee00999280c9f9a54a32c928",
+   "bytes": 18410
+  }
+ },
+ "small_copies": {
+  "BLOCKED_F3.archived": "18b4ba291c39c8c7cbfd1e0da5592959d13e5a15169cd522a543597f8d59c049",
+  "bootstrap_summary.json": "3b154c0a2a5ad0564ad864ba3f3a4032191cbef85f0c6c8a78c07692ffa1975f",
+  "completion_checks_at_decision.json": "47dc9a3fc210e1ae2e83245ad39ef728186e265968eea4c7c247a60cab0ac0e2",
+  "decision.json": "a438409725e5f842dc1f45c107cd8b26bf740d6625f3c1f8c7956babf27af19e",
+  "engineering_fix_5.json": "5ed9824483b4004eda20e01bc56ab00edc4afe2679c31258acf5f2074dadd0c4",
+  "heldout_metrics.csv": "18e3f7286165612c2f4374747af247aa9c98a70b078cd7c16b523e5478074229",
+  "ledger_events_at_decision.jsonl": "8551424abc11ef40ef50780f42999701b16f9a4571ee790d06682036e53c0d02",
+  "metrics_by_channel.csv": "de7547bfc7b8cd2a9e600ce59419b42a1f4d39e52251c88de0616aa2aa10b7b1",
+  "neighbourhood.csv": "b3bdfcb3e7ffe9075abb41c733834d7cb7fed40b4a21c79a1707bb77c1fdd782",
+  "quickcheck_manifest.json": "2177326567d4ece2cc08af0c6d0b0e7317dd4e364e62e58c4ae0e34f90f7b72d",
+  "resume_authorization_checks.json": "c23a2e0046c184110025cba38a606504d52df8ebdedf7fe34930872792a3325c",
+  "resume_authorization_rev6_decision_only.json": "cd5c12260c5fd5b3bcd1d96971fcae32c9e1bc32acaa4d7d3a5f69cc65bf5f7d",
+  "rev5_evidence.json": "6c838a37583ac46c8045fb5c04a1cf26bd9e6f6e3df2571de2721174a35396da",
+  "state_r1bfix_pass_s42.json": "9095575041702425d54f6ba8da0a4138e61b23c2f4b96b62a91ae11b64abd0be",
+  "strata.csv": "2e9409f04e6a9bb0629617a1e5f517257f809ff0dc3fcdd1a9bd91e260057528",
+  "logs/authorize_resume_06.log": "43f9af3b8c70562bd2d05296d3214865fa9d3c4af4935a9b99d755031f56f993",
+  "logs/consistency_gate_rev6.log": "3be568fdd4b2897abbb42f87c46534e49f553b65c045a28760b1f5abd536358e",
+  "logs/consistency_gate_rev6_attempt1_superseded_035825c.log": "529f93da6b6ae7e72b57c1d3769953ab7dbdcb4839ad6326fb80152baeb8cc5b",
+  "logs/f3_decide.log": "c307fc22137edcd5799c62c91870ff9c485e721fdf7c9dd32813a1748e50cb04"
+ }
+}

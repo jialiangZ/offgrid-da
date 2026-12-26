@@ -1,4 +1,6 @@
 # research_v2_r1b_fix ｜ 快验报告（resume_03：REAL s42 修复版完整训练完成；F3 全量评分完成；**裁决步阻断**）
+> **rev6 指向（2026-12-26 13:19）**：L272 一行修复 + rev6 仅裁决授权后，预注册 `decide` 已产出正式裁决 **`R1BFIX_PASS_S42`**（新增 GPU 0 s）。见 [rev6 最终裁决报告](2026-12-26_research_v2_r1b_fix_rev6_最终裁决报告.md)。本报告正文（阻断事实）不改。
+
 
 > 实验 ID `research_v2_r1b_fix` ｜ 报告日期 **2026-12-26**（resume_03 02:2x → 06:0x CST）｜ 计划 [`docs/RESEARCH_V2_R1BFix_GPU_FINAL_EXECUTION_PLAN.md`](../RESEARCH_V2_R1BFix_GPU_FINAL_EXECUTION_PLAN.md) @ `be5b53a`（用户 02:04 HKT 授权）｜ 运行 ID `20261225T072101Z` ｜ 运行记录 [`2026-12-26_research_v2_r1b_fix_运行记录_resume_03.md`](2026-12-26_research_v2_r1b_fix_运行记录_resume_03.md) ｜ code `1fe549a`（= 执行版本）；交付 `eb638f4` → 本报告提交 ｜ 小表 `research_v2_r1b_fix_tables/resume_03/`（`MANIFEST.json` 列 HDD 大件 SHA）
 

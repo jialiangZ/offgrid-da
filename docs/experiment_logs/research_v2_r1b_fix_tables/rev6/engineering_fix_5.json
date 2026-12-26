@@ -1,0 +1,171 @@
+{
+ "engineering_fix": 5,
+ "resume_id": "resume_06",
+ "at": "2026-12-26T13:15:42",
+ "git_head": "85c3e3dc8e183db823152a47449aac61599628f7",
+ "what_failed": {
+  "where": "scripts/research_v2_r1b_fix_score.py decide() L272 (strata-table export)",
+  "symptom": "IndexError: too many indices for array — fin['strata_sse'][sk][k] is the pooled (82,) SSE of a stratum (s_acc[sk][k].tolist()) but was indexed [:, 2] as (cycles, 82); the crash preceded every bootstrap / protection / verdict computation (resume_03 stop, BLOCKED_F3 of 2026-12-26 06:06)",
+  "gpu_seconds_spent_on_the_failure": 0.0,
+  "ledgered_in": "resume_03 (decide is CPU; nothing ledgered)"
+ },
+ "what_changed": [
+  "L272: np.asarray(fin['strata_sse'][sk][k])[MT.IDX['2t']] replaces [:, 2].sum() — same denominator, same square root, same unit; MT.IDX['2t'] == 2 asserted",
+  "decide(): under rev6 the F1 certificate is verified through a successor binding (X.ready_binding_rev6: original ready → archived rev5 authorisation + evidence SHAs; rev6 → the same evidence + this authorisation) instead of comparing the rev5 certificate with the rev6 file; the result is recorded in decision.json (rev6_decision_closeout), never assigned",
+  "decide is a formal CPU entry: authorisation (formal mode) + enforce_formal_launch (PASS record of this tree) + a ledgered F3-decide-start note with the input SHAs; f3_precheck / train precheck / audit main + close refuse the decision-only scope (X.refuse_decision_scope)",
+  "authorisation wiring: common.py RESUME6 / resume6_plan_checks / resume6_checks / refuse_decision_scope / ready_binding_rev6; resume.py authorize --resume-06 (verify_strata_pooling, code_diff_proof, MANIFEST anchors, calendar / denominator / true-station anchor, frozen chain, archive of rev5 + BLOCKED_F3 + original ready, caps / boundary / spent seconds inherited verbatim, gpu_seconds_added_by_rev6 = 0)",
+  "tests: test_strata_t2m_rmse_pools_channel_2_and_the_two_d_index_is_a_counter_example, test_rev6_decision_only_authorisation_inherits_rev5_and_refuses_gpu"
+ ],
+ "verification_on_the_saved_scoring": {
+  "n_strata": 4,
+  "n_arms": 6,
+  "shape_82_all": true,
+  "denominators_positive": true,
+  "max_abs_sse_diff": 0.0,
+  "max_rel_rmse_diff": 0.0,
+  "ok": true
+ },
+ "not_changed": [
+  "model",
+  "operators",
+  "data",
+  "loss",
+  "samples",
+  "KNN",
+  "statistics",
+  "seed",
+  "scoring formula / denominators",
+  "bootstrap",
+  "thresholds",
+  "weights (best.pt 37be17c8…, last.pt a555fe75…)",
+  "F3 final records",
+  "A0",
+  "META reuse",
+  "any counter / cap"
+ ],
+ "gpu_seconds_added": 0.0,
+ "diff_proof": {
+  "executing_commit_rev5": "1fe549abe516ae0b6a1bf4f581bbfc8058def298",
+  "byte_identical": {
+   "src/offgrid_da/research_v2/r1b/obs.py": true,
+   "src/offgrid_da/research_v2/r1b/base.py": true,
+   "src/offgrid_da/research_v2/r1b/data.py": true,
+   "src/offgrid_da/research_v2/r1b/binding.py": true,
+   "src/offgrid_da/research_v2/r1b/fixref.py": true,
+   "src/offgrid_da/research_v2/r1b/model.py": true,
+   "src/offgrid_da/research_v2/r1b/train.py": true,
+   "src/offgrid_da/research_v2/metrics.py": true,
+   "src/offgrid_da/research_v2/stats.py": true,
+   "src/offgrid_da/research_v2/common.py": true,
+   "src/offgrid_da/dataset_v1/operator.py": true,
+   "src/offgrid_da/dataset_v1/metar_view.py": true,
+   "scripts/launch_guarded.py": true,
+   "scripts/consistency_check.py": true,
+   "src/offgrid_da/consistency/guard.py": true
+  },
+  "scripts": {
+   "scripts/research_v2_r1b_fix_score.py": {
+    "changed_lines": 22,
+    "hunks_old_side": [
+     [
+      269,
+      276,
+      269,
+      276
+     ],
+     [
+      317,
+      324,
+      317,
+      330
+     ],
+     [
+      353,
+      360,
+      359,
+      369
+     ],
+     [
+      371,
+      378,
+      380,
+      387
+     ],
+     [
+      398,
+      404,
+      407,
+      418
+     ]
+    ],
+    "allowed_old_spans": [
+     [
+      220,
+      366
+     ],
+     [
+      367,
+      389
+     ],
+     [
+      390,
+      406
+     ]
+    ],
+    "only_inside_decide_precheck_main": true,
+    "wrong_index_removed_once": true,
+    "repaired_index_added_once": true,
+    "removed": [
+     "strata_rows = [{\"seed\": SEED, \"stratum\": sk, \"arm\": k, \"score\": v[k], \"t2m_rmse\": float(np.sqrt(np.asarray(fin[\"strata_sse\"][sk][k])[:, 2].sum() / fin[\"strata_d",
+     "ready_bound = bool(f1.get(\"resume_authorization_sha256\") == R.sha256_file(X.resume_authorization_path()) and all(R.sha256_file(X.RUN_DIR / \"f1\" / n) == sha for ",
+     "\"checkpoints\": fin[\"checkpoints\"], \"base\": fin[\"base\"], \"old buggy REAL s42 (diagnostic only)\": F[\"old_real_s42_score\"], \"tables\": {k: str(f3_dir() / f\"{k}.csv\"",
+     "X.require_formal_authorization(auth, \"F3 final scoring\")"
+    ],
+    "added": [
+     "strata_rows = [{\"seed\": SEED, \"stratum\": sk, \"arm\": k, \"score\": v[k], \"t2m_rmse\": float(np.sqrt(np.asarray(fin[\"strata_sse\"][sk][k])[MT.IDX[\"2t\"]] / fin[\"strata",
+     "rev6 = None",
+     "if auth.get(\"resume_id\") == X.RESUME6[\"resume_id\"]:",
+     "# rev6 (REV6_DECISION_CLOSEOUT_PLAN §3): the F1 certificate is a rev5 fact — verify it against the archived rev5 authorisation and its evidence, then",
+     "# verify rev6 against the same evidence and this authorisation (a successor binding, never a re-issue: nothing was re-run)",
+     "ready_bound, rev6 = X.ready_binding_rev6(auth)",
+     "else:",
+     "ready_bound = bool(f1.get(\"resume_authorization_sha256\") == R.sha256_file(X.resume_authorization_path()) and all(R.sha256_file(X.RUN_DIR / \"f1\" / n) == sha for ",
+     "\"checkpoints\": fin[\"checkpoints\"], \"base\": fin[\"base\"], \"old buggy REAL s42 (diagnostic only)\": F[\"old_real_s42_score\"], \"tables\": {k: str(f3_dir() / f\"{k}.csv\"",
+     "\"rev6_decision_closeout\": rev6,",
+     "\"authorization\": {\"resume_id\": auth.get(\"resume_id\"), \"revision\": auth.get(\"revision\"), \"authorization_sha256\": R.sha256_file(X.resume_authorization_path()), \"g",
+     "\"consistency\": {k: (auth.get(\"consistency\") or {}).get(k) for k in (\"record\", \"sha256\")}, \"scope\": auth.get(\"scope\", \"full\")}}",
+     "X.require_formal_authorization(auth, \"F3 final scoring\"); X.refuse_decision_scope(auth, \"F3 final scoring (GPU)\")          # rev6: decision-only — no re-scoring",
+     "auth = X.resume_authorization(); X.require_formal_authorization(auth, \"F3 decision (CPU statistics on the existing scoring)\")",
+     "from offgrid_da.consistency.guard import enforce_formal_launch",
+     "enforce_formal_launch(auth.get(\"consistency\", {}).get(\"record\"), repo_root=R.ROOT, what=\"F3 decision (CPU statistics on the existing scoring; no GPU)\")   # form",
+     "X.ledger_add(\"note\", stage=\"F3-decide-start\", git_head=R.git_head(), code_sha256=X.research_code_sha256()[\"sha256\"], authorization_sha256=R.sha256_file(X.resume",
+     "consistency=(auth.get(\"consistency\") or {}).get(\"record\"), inputs={rel: R.sha256_file(X.RUN_DIR / rel) for rel in (\"f3/final_s42.json\", \"f3/final_s42.jsonl\", \"f"
+    ]
+   },
+   "scripts/research_v2_r1b_fix_train.py": {
+    "removed": 1,
+    "added": [
+     "X.require_formal_authorization(auth, \"F2 REAL s42 retraining\"); X.refuse_decision_scope(auth, \"F2 REAL s42 retraining (GPU)\")   # rev6: decision-only — no re-training"
+    ],
+    "only_decision_only_refusals": true
+   },
+   "scripts/research_v2_r1b_fix_audit.py": {
+    "removed": 0,
+    "added": [
+     "X.refuse_decision_scope(auth, \"F1 close (re-writing the F1 certificate)\")",
+     "X.refuse_decision_scope(auth, f\"F1 {a.phase}\")                                                                                                                                            # rev6: decision-only — no F1 / GPU phase at all"
+    ],
+    "only_decision_only_refusals": true
+   }
+  },
+  "ok": true
+ },
+ "plan": "docs/RESEARCH_V2_R1BFix_REV6_DECISION_CLOSEOUT_PLAN.md",
+ "plan_commit": "d7b072f6d966c0b2980d91c2e83e290616a2ba6d",
+ "user_approval_at": "2026-12-26 09:21 HKT",
+ "consistency_record": {
+  "record": "outputs/consistency/20261226T051735Z_85c3e3d_PASS.json",
+  "sha256": "828ae784facc23e7f44b792d989d503bc27056c9b2d39ccde7311e9021e8cac5",
+  "tests": "62 passed / 0 failed / 0 skipped; --diff 2ed18f0; gpu_evidence deliberately NOT bound → launch_guarded --gpu refuses under rev6 (decision-only)"
+ }
+}

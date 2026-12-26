@@ -1,0 +1,115 @@
+{
+ "version_audit_ok": true,
+ "seal_2023": {
+  "SEALED_sha256": "bbdf609cb159cf72bcef4daf1594ce23f45b78629518fbfa917d97453e69b113",
+  "successor_sha256": "c6e501d673c3c39a0eba5a5b17629c9931641be81b8b855b977ee2dc22018872",
+  "current_points_to_successor": true,
+  "OPEN_exists": false
+ },
+ "a0_s42_sha_ok": true,
+ "old_r1b_run_root_unchanged": true,
+ "old_meta_s42_best_sha_ok": true,
+ "nc_stats_unchanged": true,
+ "weights_and_scoring_unchanged": {
+  "f2/REAL_s42_fix/best.pt": {
+   "sha256": "37be17c8ac96945bf036fa1e9c50b5cd4626434c1071d2c145c7f6405a1c3c61",
+   "plan_anchor": true
+  },
+  "f2/REAL_s42_fix/last.pt": {
+   "sha256": "a555fe75f5e751ea648e016b8e2d9387786eae6e4926f8867c535865d4499f75",
+   "matches_plan_anchor": false,
+   "plan_anchor": "n/a — not a plan anchor; bound by the rev6 authorisation (historical_evidence.files) and rev5_evidence.json"
+  },
+  "f3/final_s42.jsonl": {
+   "sha256": "3e748c285bc5a93178a998ecd8aa2dd5f516ac708ce5e4d10e4cc22aaef1974f",
+   "plan_anchor": true
+  },
+  "f3/final_s42.json": {
+   "sha256": "bf58e01430edfb9250f0425aa5fcc41fee5176883c91973d14af2884393eba41",
+   "matches_plan_anchor": false,
+   "plan_anchor": "n/a — not a plan anchor; bound by the rev6 authorisation (historical_evidence.files) and rev5_evidence.json"
+  }
+ },
+ "f3_outputs": {
+  "decision.json": {
+   "sha256": "a438409725e5f842dc1f45c107cd8b26bf740d6625f3c1f8c7956babf27af19e",
+   "bytes": 115277
+  },
+  "bootstrap_summary.json": {
+   "sha256": "3b154c0a2a5ad0564ad864ba3f3a4032191cbef85f0c6c8a78c07692ffa1975f",
+   "bytes": 4855
+  },
+  "strata.csv": {
+   "sha256": "2e9409f04e6a9bb0629617a1e5f517257f809ff0dc3fcdd1a9bd91e260057528",
+   "bytes": 10632
+  },
+  "metrics_by_channel.csv": {
+   "sha256": "de7547bfc7b8cd2a9e600ce59419b42a1f4d39e52251c88de0616aa2aa10b7b1",
+   "bytes": 19301
+  },
+  "neighbourhood.csv": {
+   "sha256": "b3bdfcb3e7ffe9075abb41c733834d7cb7fed40b4a21c79a1707bb77c1fdd782",
+   "bytes": 3685
+  },
+  "heldout_metrics.csv": {
+   "sha256": "18e3f7286165612c2f4374747af247aa9c98a70b078cd7c16b523e5478074229",
+   "bytes": 3796
+  },
+  "quickcheck_manifest.json": {
+   "sha256": "2177326567d4ece2cc08af0c6d0b0e7317dd4e364e62e58c4ae0e34f90f7b72d",
+   "bytes": 1433
+  }
+ },
+ "state": "R1BFIX_PASS_S42",
+ "blocks": [],
+ "resume_authorization_valid": true,
+ "authorization_revision": 6,
+ "authorization_scope": "decision_only",
+ "ledger_gpu_seconds": {
+  "F0": 1061.3,
+  "F1_total": 1842.5,
+  "F1_since_first_authorization": 991.7,
+  "F2": 12074.4,
+  "F3": 222.5,
+  "total": 15200.7,
+  "total_h": 4.2224,
+  "added_by_rev6": 0.0
+ },
+ "caps": {
+  "F1": 1278.3,
+  "F2": 16200.0,
+  "F3": 1800.0,
+  "total": 21600.0
+ },
+ "within_caps": {
+  "F1": true,
+  "F2": true,
+  "F3": true,
+  "total": true
+ },
+ "verdict": "R1BFIX_PASS_S42",
+ "decision_git_head": "85c3e3dc8e183db823152a47449aac61599628f7",
+ "decision_authorization_sha256": true,
+ "tmux": "no server running on /tmp/tmux-1006/default",
+ "gpu_2_3": [
+  [
+   2,
+   15
+  ],
+  [
+   3,
+   15
+  ]
+ ],
+ "numeric_read_accounting": {
+  "rev6": "CPU statistics on the saved F3 scoring only (no model forward, no raw weather / observation numerics)",
+  "2008_2017": "0",
+  "2022_2023": "0 numeric",
+  "2024_plus": "not accessed",
+  "seed43": "not started",
+  "R2": "not started",
+  "AIFS": "0 calls"
+ },
+ "hdd_run_root_GiB": 4.132,
+ "git_head": "85c3e3dc8e183db823152a47449aac61599628f7"
+}

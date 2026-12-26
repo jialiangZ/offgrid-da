@@ -1,0 +1,28 @@
+{
+ "research_quickcheck": "R1b-fix REAL s42 (unit-correct innovation) — single-seed development quick-check weights; NOT a two-seed candidate, no R2",
+ "created": "2026-12-26T13:18:55",
+ "git_head": "85c3e3dc8e183db823152a47449aac61599628f7",
+ "decision_sha256": "a438409725e5f842dc1f45c107cd8b26bf740d6625f3c1f8c7956babf27af19e",
+ "REAL_s42_fix": {
+  "path": "/home/user/hdd/jialiang/offgrid-da/data/research_v2_r1b_fix/20261225T072101Z/f2/REAL_s42_fix/best.pt",
+  "sha256": "37be17c8ac96945bf036fa1e9c50b5cd4626434c1071d2c145c7f6405a1c3c61",
+  "step": 43840,
+  "recorded_best": 0.9111819305801553
+ },
+ "matched_META_s42_reused": {
+  "path": "/home/user/hdd/jialiang/offgrid-da/data/research_v2_r1b/20261225T182136Z/b3/META_s42/best.pt",
+  "sha256": "d10edc7bb7882187b9f0193af2642b276676c0379ffcbf6680cb6fbec984a922",
+  "step": 43840,
+  "recorded_best": 0.9130958890252976,
+  "plan_sha_ok": true
+ },
+ "base": {
+  "path": "/home/user/hdd/jialiang/offgrid-da/data/research_v2_r0_r1a/20261223T144428Z/r1a/A0_s42/best.pt",
+  "sha256": "8bfdb03ac601b859bd949fca350db28e2680343c05863856e5894f9e20d8dbb3",
+  "score_2021": 0.91462924255695,
+  "t2m_2021": 0.374904055,
+  "per_cycle": "/home/user/hdd/jialiang/offgrid-da/data/research_v2_r0_r1a/20261223T144428Z/r1a/A0_s42/per_cycle_val_selected.jsonl"
+ },
+ "obs_stats_sha256": "f17ca2d67040a1139deb91faf9b4ec93f1911cf5d866cfdf75b41ce8fb89f7f2",
+ "innovation_contract": "unit_correct_v1"
+}

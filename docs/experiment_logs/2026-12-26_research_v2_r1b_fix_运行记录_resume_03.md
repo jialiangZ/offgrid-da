@@ -1,4 +1,6 @@
 # research_v2_r1b_fix · 运行记录（resume_03：GPU-only 最小收尾 → REAL s42 完整训练 → F3 单种子科学裁决）
+> **rev6 指向**：运行记录见 [`2026-12-26_research_v2_r1b_fix_rev6_运行记录.md`](2026-12-26_research_v2_r1b_fix_rev6_运行记录.md)。本记录正文不改。
+
 
 | 项 | 值 |
 |---|---|
