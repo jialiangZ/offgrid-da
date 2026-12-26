@@ -22,6 +22,7 @@
 | 实验目录/命名/权重依赖速查 | `EXPERIMENTS.md`（表格索引）|
 | 当前实现到哪一步了 | `IMPLEMENTATION_STATUS.md`（能力地图 + 核心数字）|
 | 已知的坑 | `KNOWN_ISSUES.md`（含观测 ID 映射、MSLP 长尾等新条目）|
+| **AI4DA 核心分析/预报评估指标** | [AI4DA_EVALUATION_METRICS.md](AI4DA_EVALUATION_METRICS.md)（WeatherBench 2 风格七类物理 RMSE、WS10/WV850 公式、REAL/META/NC 归因及预报价值；J 保留作内部/原预注册指标） |
 | **调试设备规则（GPU 代码只在 GPU 2/3 调试，不在 CPU）、科学一致性检查与正式实验门禁** | [SCIENTIFIC_CONSISTENCY_CHECK.md](SCIENTIFIC_CONSISTENCY_CHECK.md)（Skill `.opencode/skills/scientific-consistency-check/`；账本 `configs/consistency_ledger.yaml`；门禁 `scripts/consistency_check.py`；规则见 `AGENTS.md`） |
 | 仓库长期规则（日志归档、最低记录字段） | 根目录 `AGENTS.md` |
 
