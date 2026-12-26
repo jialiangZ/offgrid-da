@@ -541,11 +541,11 @@ def code_diff_proof() -> dict:
         out["byte_identical"][f] = git("diff", f"{ex}..HEAD", "--", f) == ""
     # score.py: every hunk inside decide() / f3_precheck() / main(); exactly one removed line carrying the wrong index and one added line carrying the repaired index
     path = "scripts/research_v2_r1b_fix_score.py"; d = git("diff", f"{ex}..HEAD", "--", path); old_src = git("show", f"{ex}:{path}")
-    spans = [_line_span(old_src, "def decide(", "\ndef f3_precheck("), _line_span(old_src, "def f3_precheck(", "\ndef main() -> int:"), _line_span(old_src, "def main() -> int:", '\n\nif __name__')]
+    spans = [_line_span(old_src, "def decide(", "\ndef f3_precheck("), _line_span(old_src, "def f3_precheck(", "\ndef main() -> int:"), (_line_span(old_src, "def main() -> int:", None)[0], old_src.count("\n") + 2)]   # the last span runs to the end of the file (trailing context)
     hunks = _hunk_ranges(path, ex); removed = [l[1:] for l in d.splitlines() if l.startswith("-") and not l.startswith("---")]; added = [l[1:] for l in d.splitlines() if l.startswith("+") and not l.startswith("+++")]
     out["scripts"][path] = {"changed_lines": len(removed) + len(added), "hunks_old_side": hunks, "allowed_old_spans": spans, "only_inside_decide_precheck_main": bool(hunks) and all(any(a0 <= a and b_ <= a1 + 1 for a0, a1 in spans) for a, b_, _, _ in hunks),
                             "wrong_index_removed_once": sum("[:, 2]" in l for l in removed) == 1 and sum("[:, 2]" in l for l in added) == 0, "repaired_index_added_once": sum('[MT.IDX["2t"]]' in l for l in added) == 1,
-                            "removed": [l.strip()[:160] for l in removed], "added": [l.strip()[:160] for l in added]}
+                            "removed": [l.strip()[:160] for l in removed], "added": [l.strip()[:160] for l in added]}   # display truncated; the counts above use the full lines
     ok = out["scripts"][path]["only_inside_decide_precheck_main"] and out["scripts"][path]["wrong_index_removed_once"] and out["scripts"][path]["repaired_index_added_once"]
     # train.py / audit.py: only decision-only refusal lines
     for path, marker in (("scripts/research_v2_r1b_fix_train.py", "refuse_decision_scope"), ("scripts/research_v2_r1b_fix_audit.py", "refuse_decision_scope")):
