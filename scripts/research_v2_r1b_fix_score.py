@@ -269,7 +269,7 @@ def decide() -> dict:
             "old_META_s42_train_loss_per_epoch": [json.loads(l)["train_loss_mean"] for l in (OLD / "b3/META_s42/epochs.jsonl").read_text().splitlines() if l.strip()]}
     stab["unstable_flag"] = stab["last_vs_best_pct"] > X.THRESHOLDS["last_vs_best_pct"]; stab["still_improving_flag"] = stab["last_interval_improvement_pct"] >= X.THRESHOLDS["unstable_improvement_pct"]; stab["loss_separation_diagnostic"] = {"REAL": stab["train_loss_per_epoch"], "META": stab["old_META_s42_train_loss_per_epoch"]}
     # ---- strata tables
-    strata_rows = [{"seed": SEED, "stratum": sk, "arm": k, "score": v[k], "t2m_rmse": float(np.sqrt(np.asarray(fin["strata_sse"][sk][k])[:, 2].sum() / fin["strata_den"][sk]))} for sk, v in fin["strata_score"].items() for k in ARMS]
+    strata_rows = [{"seed": SEED, "stratum": sk, "arm": k, "score": v[k], "t2m_rmse": float(np.sqrt(np.asarray(fin["strata_sse"][sk][k])[MT.IDX["2t"]] / fin["strata_den"][sk]))} for sk, v in fin["strata_score"].items() for k in ARMS]   # strata_sse[sk][k] is the pooled (82,) SSE of the stratum; channel MT.IDX["2t"] = 2 (rev6: the former [:, 2] treated it as (cycles, 82) and crashed)
     inv_b2 = json.loads((OLD / "b2/invariants_s42.json").read_text()); cov_q = {s: np.quantile([row["knn"][s]["coverage_fraction"] for row in inv_b2["rows"] if row["role"] == "da_train" and row["knn"][s]["n_tokens"] > 0], [0.25, 0.5, 0.75]) for s in X.SOURCES}
     def bucket(src, r):
         c = r.get("coverage", {}).get(src, 0.0); q = cov_q[src]; return "none" if r["n_tokens"][src] == 0 else ("q1" if c <= q[0] else "q2" if c <= q[1] else "q3" if c <= q[2] else "q4")
@@ -317,7 +317,13 @@ def decide() -> dict:
     #      deviation, never a science condition; the old F0+F1 ≤ 0.5 h gate is NOT re-asserted — the resumed run is authorised by resume_authorization.json)
     f1 = json.loads((X.RUN_DIR / "f1/ready.json").read_text()); pair = json.loads((X.RUN_DIR / "f2/pair_s42_fix_vs_meta.json").read_text()) if (X.RUN_DIR / "f2/pair_s42_fix_vs_meta.json").exists() else {"ok": False}
     f2res = json.loads((X.RUN_DIR / "f2/REAL_s42_fix/result.json").read_text()); auth = X.resume_authorization(); b = X.resume_budget(); f0c = json.loads((X.RUN_DIR / "f0/f0_close.json").read_text()); caps = b["caps"]
-    ready_bound = bool(f1.get("resume_authorization_sha256") == R.sha256_file(X.resume_authorization_path()) and all(R.sha256_file(X.RUN_DIR / "f1" / n) == sha for n, sha in f1.get("evidence_sha256", {}).items()))
+    rev6 = None
+    if auth.get("resume_id") == X.RESUME6["resume_id"]:
+        # rev6 (REV6_DECISION_CLOSEOUT_PLAN §3): the F1 certificate is a rev5 fact — verify it against the archived rev5 authorisation and its evidence, then
+        # verify rev6 against the same evidence and this authorisation (a successor binding, never a re-issue: nothing was re-run)
+        ready_bound, rev6 = X.ready_binding_rev6(auth)
+    else:
+        ready_bound = bool(f1.get("resume_authorization_sha256") == R.sha256_file(X.resume_authorization_path()) and all(R.sha256_file(X.RUN_DIR / "f1" / n) == sha for n, sha in f1.get("evidence_sha256", {}).items()))
     eng = {"resume_authorization_valid": auth["ok"], "f1_ready_bound_to_authorization_and_evidence": ready_bound, "f0_regression_passed": bool(f0c.get("n_passed", 0) > 0 and f0c.get("failed", 1) == 0 and not f0c.get("failed_names")),
            "f0_stage_cap_deviation_recorded_not_a_gate": True, "f1_ready": f1["ok"], "meta_reuse": f1["checks"]["meta_verdict"] == "META_REUSE_VERIFIED", "pair_init_order_nc": pair.get("ok", False),
            "f2_final_checks": f2res["checks"]["ok"], "selected_records_reproduced_bitwise": all(v is True for v in fin["selected_records_reproduced_bitwise"].values()), "meta_best_sha_plan": fin["checkpoints"]["META_ema"]["plan_sha_ok"],
@@ -353,7 +359,10 @@ def decide() -> dict:
     dec = {"experiment_id": F["exp_id"], "stage": "F3", "verdict": verdict, "at": R.timestamp(), "git_head": R.git_head(), "run_id": X.RUN_ID, "plan_commit": F["plan_commit"],
            "engineering_data_budget": eng, "science": sci, "J": J, "gains_pct": gains, "bootstrap": boot_out, "t2m_mslp_rmse": {k: {c: fin["physical_rmse_by_channel"][k][c] for c in ("2t", "10u", "10v", "msl")} for k in ARMS},
            "protections_META_vs_NC": prot["META_ema"], "stability_full": stab, "mechanism": mech_summary, "heldout_summary": {k: held[k] for k in ("all", "age_le_30", "station_equal", "roster")}, "neighbourhood": fin["neighbourhood"], "strata_scores": fin["strata_score"],
-           "checkpoints": fin["checkpoints"], "base": fin["base"], "old buggy REAL s42 (diagnostic only)": F["old_real_s42_score"], "tables": {k: str(f3_dir() / f"{k}.csv") for k in ("metrics_by_channel", "strata", "neighbourhood", "heldout_metrics")}, "budget_snapshot": X.budget_snapshot()}
+           "checkpoints": fin["checkpoints"], "base": fin["base"], "old buggy REAL s42 (diagnostic only)": F["old_real_s42_score"], "tables": {k: str(f3_dir() / f"{k}.csv") for k in ("metrics_by_channel", "strata", "neighbourhood", "heldout_metrics")}, "budget_snapshot": X.budget_snapshot(),
+           "rev6_decision_closeout": rev6,
+           "authorization": {"resume_id": auth.get("resume_id"), "revision": auth.get("revision"), "authorization_sha256": R.sha256_file(X.resume_authorization_path()), "git_head": R.git_head(), "research_code_sha256": X.research_code_sha256()["sha256"],
+                             "consistency": {k: (auth.get("consistency") or {}).get(k) for k in ("record", "sha256")}, "scope": auth.get("scope", "full")}}
     R.atomic_json(f3_dir() / "decision.json", dec); R.atomic_json(f3_dir() / "bootstrap_summary.json", {"bootstrap": boot_out, "holm_p": holm, "heldout": held_boot, "gains_pct": gains, "J": J})
     if verdict == "R1BFIX_PASS_S42":
         R.atomic_json(f3_dir() / "quickcheck_manifest.json", {"research_quickcheck": "R1b-fix REAL s42 (unit-correct innovation) — single-seed development quick-check weights; NOT a two-seed candidate, no R2", "created": R.timestamp(), "git_head": R.git_head(), "decision_sha256": R.sha256_file(f3_dir() / "decision.json"),
@@ -371,7 +380,7 @@ def f3_precheck() -> dict:
     if X.blocked():
         raise SystemExit(f"BLOCKED: {X.blocked()}")
     auth = X.resume_authorization(); st = X.read_state()
-    X.require_formal_authorization(auth, "F3 final scoring")
+    X.require_formal_authorization(auth, "F3 final scoring"); X.refuse_decision_scope(auth, "F3 final scoring (GPU)")          # rev6: decision-only — no re-scoring
     if st.get("state") != "F2_REAL_S42_FIX_DONE":
         raise SystemExit(f"F3 requires F2_REAL_S42_FIX_DONE, found {st.get('state')!r}")
     ready = json.loads((X.RUN_DIR / "f1/ready.json").read_text())
@@ -398,6 +407,11 @@ def main() -> int:
         X.ledger_add("inference", phase="F3", stage="F3-process-overhead", gpu_seconds=round(max(0.0, (time.time() - T_IMPORT0) - out["seconds"]), 1), note="process wall minus the ledgered final pass")
         print("FINAL", json.dumps({"score": out["score"], "t2m": out["t2m_rmse"], "reproduced": out["selected_records_reproduced_bitwise"], "gpu_seconds": out["gpu_seconds"], "heldout_roster": json.loads((f3_dir() / "heldout_s42.json").read_text())["roster"]["n_unique_heldout_names_reporting_2021"]}), flush=True)
         return 0 if all(v is True for v in out["selected_records_reproduced_bitwise"].values()) else 1
+    auth = X.resume_authorization(); X.require_formal_authorization(auth, "F3 decision (CPU statistics on the existing scoring)")
+    from offgrid_da.consistency.guard import enforce_formal_launch
+    enforce_formal_launch(auth.get("consistency", {}).get("record"), repo_root=R.ROOT, what="F3 decision (CPU statistics on the existing scoring; no GPU)")   # formal CPU entry: the PASS record of THIS tree
+    X.ledger_add("note", stage="F3-decide-start", git_head=R.git_head(), code_sha256=X.research_code_sha256()["sha256"], authorization_sha256=R.sha256_file(X.resume_authorization_path()), resume_id=auth.get("resume_id"), scope=auth.get("scope", "full"),
+                 consistency=(auth.get("consistency") or {}).get("record"), inputs={rel: R.sha256_file(X.RUN_DIR / rel) for rel in ("f3/final_s42.json", "f3/final_s42.jsonl", "f3/heldout_s42.json", "f3/heldout_per_day.json", "f3/heldout_per_station_gid.json", "f2/REAL_s42_fix/result.json", "f2/REAL_s42_fix/validation.jsonl", "f2/REAL_s42_fix/epochs.jsonl", "f1/ready.json")})
     d = decide(); print("DECISION", json.dumps({"verdict": d["verdict"], "engineering": d["engineering_data_budget"], "science": {k: d["science"][k] for k in ("REAL_vs_META_gain_pct", "REAL_vs_META_ci95", "REAL_vs_NC_gain_pct", "REAL_vs_NC_ci95", "review_flags")}, "heldout": d["science"]["heldout"]["direction"]}, default=str)); return 0
 
 

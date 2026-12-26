@@ -878,6 +878,7 @@ def close() -> dict:
             raise SystemExit(f"F1 part missing: {p}")
         parts[name] = json.loads(p.read_text())
     auth = X.resume_authorization(); b = X.resume_budget(); caps = b["caps"]
+    X.refuse_decision_scope(auth, "F1 close (re-writing the F1 certificate)")
     if auth.get("mode", "formal") != "formal":                                                                                   # resume_03: the diagnostic state never signs the ready certificate
         raise SystemExit(f"F1 close requires the formal authorisation mode (found {auth.get('mode')!r}): complete rev5 after the formal consistency gate bound the pinned-GPU bench evidence")
     f0 = json.loads((X.RUN_DIR / "f0/f0_close.json").read_text()) if (X.RUN_DIR / "f0/f0_close.json").exists() else {"n_passed": 0, "failed": 1}
@@ -961,6 +962,7 @@ def main() -> int:
             OUT_TAG = "preflight_cpu"; dev, device = setup(False)                                                       # preflight: no authorization needed (nothing real is written)
         else:
             auth = X.resume_authorization()                                                                             # fail-closed: run id / plans / code / history / ledger prefix / archived block
+            X.refuse_decision_scope(auth, f"F1 {a.phase}")                                                                                                                                            # rev6: decision-only — no F1 / GPU phase at all
             mode = auth.get("mode", "formal")                                                                            # resume_03: 'diagnostic' = the F1 bench only (before the formal gate of the changed tree); rev ≤ 4 are 'formal'
             if st.get("state") == "F1_RESUMED":
                 pass

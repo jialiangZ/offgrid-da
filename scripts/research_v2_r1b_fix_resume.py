@@ -7,6 +7,7 @@
     CUDA_VISIBLE_DEVICES="" .venv/bin/python scripts/research_v2_r1b_fix_resume.py authorize --resume-02 "<reason>"  # FINAL_RESUME_PLAN (resume_02): archives resume_01, F1 cap = resume_01 used + 900 s
     CUDA_VISIBLE_DEVICES="" .venv/bin/python scripts/research_v2_r1b_fix_resume.py authorize --resume-03 "<reason>"  # GPU_FINAL_EXECUTION_PLAN (resume_03): rev5 DIAGNOSTIC (F1 bench only), caps inherited
     CUDA_VISIBLE_DEVICES="" .venv/bin/python scripts/research_v2_r1b_fix_resume.py authorize --resume-03 --complete --consistency <PASS record>  # rev5 FORMAL: the gate's PASS (bench evidence bound) completes the same authorisation
+    CUDA_VISIBLE_DEVICES="" .venv/bin/python scripts/research_v2_r1b_fix_resume.py authorize --resume-06 --consistency <PASS record>  # REV6 plan: decision-only closeout (rev6; zero GPU; inherits rev5 / F1 / F2 / F3)
     CUDA_VISIBLE_DEVICES="" .venv/bin/python scripts/research_v2_r1b_fix_resume.py status
 
 ``verify``: the invariant chain re-checked without any numeric read of sealed years (D5.3b / 2023 seal successor / CURRENT / NC_READY via the R0.0
@@ -23,12 +24,15 @@ from __future__ import annotations
 
 import argparse
 import json
+import math
 import os
 import shutil
 import subprocess
 import sys
 import time
 from pathlib import Path
+
+import numpy as np
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src")); sys.path.insert(0, str(ROOT / "scripts"))
@@ -41,7 +45,7 @@ from research_v2_r0_prereg import version_audit  # noqa: E402
 from research_v2_r1b_fix_prereg import gate_matrix  # noqa: E402
 from research_v2_r1b_prereg import stats_cycle_ids  # noqa: E402
 
-F = X.R1BFIX; RS = X.RESUME; RS2 = X.RESUME2; RS3 = X.RESUME3; OLD = X.OLD_R1B_RUN_DIR; SEED = 42
+F = X.R1BFIX; RS = X.RESUME; RS2 = X.RESUME2; RS3 = X.RESUME3; RS6 = X.RESUME6; OLD = X.OLD_R1B_RUN_DIR; SEED = 42
 EQUIV_SENS_COMMIT = "6b5f774"                                                                                               # HEAD when physical_feature_equivalence / sensitivity were computed (ledger 16:00:20 / 16:00:36)
 HISTORY_FILES = ("f0/protocol.json", "f0/f0_close.json", "f0/f0_close_attempt1_2failed.json", "f1/partial_summary.json", "f1/completion_checks_at_stop.json",
                  "f1/physical_feature_equivalence.json", "f1/sensitivity_gradients.json", "f1/obs_stats_replay_attempt3_pure_atol_check.json", "f1/obs_stats_replay_attempt4_gpu_fma_residual.json", "BLOCKED_RESOURCE")
@@ -58,6 +62,10 @@ def rdir2() -> Path:
 
 def rdir3() -> Path:
     d = X.RUN_DIR / RS3["dir"]; d.mkdir(parents=True, exist_ok=True); return d
+
+
+def rdir6() -> Path:
+    d = X.RUN_DIR / RS6["dir"]; d.mkdir(parents=True, exist_ok=True); return d
 
 
 def git(*args) -> str:
@@ -493,6 +501,180 @@ def authorize_resume_03(reason: str, consistency: str | None, complete: bool = F
     return auth
 
 
+# ---------------------------------------------------------------------------------------------- rev6 — decision-only closeout (REV6_DECISION_CLOSEOUT_PLAN §2–§3)
+def strata_t2m_rmse_from_pooled_sse(fin: dict, sk: str, k: str) -> float:
+    """The stratum T2M RMSE exactly as ``decide()`` now computes it: the pooled (82,) SSE of the stratum, channel ``MT.IDX['2t']``, over the stratum's
+    own cos-lat denominator, square root last (plan §2: same denominator, same unit)."""
+    from offgrid_da.research_v2 import metrics as MT
+    sse = np.asarray(fin["strata_sse"][sk][k], dtype=np.float64); den = float(fin["strata_den"][sk])
+    if sse.shape != (82,) or not (den > 0 and math.isfinite(den)):
+        raise ValueError(f"strata_sse[{sk}][{k}] must be the pooled (82,) SSE with a positive finite denominator — got {sse.shape} / {den}")
+    return float(np.sqrt(sse[MT.IDX["2t"]] / den))
+
+
+def verify_strata_pooling(fin: dict, per: list[dict]) -> dict:
+    """Independent recomputation (plan §2): pool the per-cycle stratum SSE of channel 2 from ``final_s42.jsonl`` and compare with the accumulated
+    ``strata_sse`` of ``final_s42.json`` for EVERY stratum × arm; the T2M RMSE from both paths must agree.  Returns ok + the worst deviation."""
+    from offgrid_da.research_v2 import metrics as MT
+    i2t = MT.IDX["2t"]; out = {"n_strata": len(fin["strata_sse"]), "n_arms": None, "shape_82_all": True, "denominators_positive": True, "max_abs_sse_diff": 0.0, "max_rel_rmse_diff": 0.0, "ok": False}
+    for sk, arms in fin["strata_sse"].items():
+        den = float(fin["strata_den"][sk]); out["denominators_positive"] &= bool(den > 0 and math.isfinite(den)); out["n_arms"] = len(arms)
+        for k, sse in arms.items():
+            a = np.asarray(sse, dtype=np.float64); out["shape_82_all"] &= a.shape == (82,)
+            if a.shape != (82,) or not out["denominators_positive"]:
+                continue                                                                                                                   # not the (82,) contract / no positive denominator → reported, never computed
+            pooled = np.asarray([r["strata"][sk][k] for r in per], dtype=np.float64).sum(0)
+            out["max_abs_sse_diff"] = max(out["max_abs_sse_diff"], float(np.max(np.abs(a - pooled))))
+            r1 = float(np.sqrt(a[i2t] / den)); r2 = float(np.sqrt(pooled[i2t] / den)); out["max_rel_rmse_diff"] = max(out["max_rel_rmse_diff"], abs(r1 - r2) / max(r1, 1e-30))
+    out["ok"] = bool(out["shape_82_all"] and out["denominators_positive"] and out["max_abs_sse_diff"] <= 1e-6 * max(1.0, float(np.max([np.abs(np.asarray(v)).max() for arms in fin["strata_sse"].values() for v in arms.values()]))) and out["max_rel_rmse_diff"] <= 1e-9)
+    return out
+
+
+def code_diff_proof() -> dict:
+    """Plan §3: the training / GPU-final computation paths are byte-identical since the rev5 executing commit; the F3 / F2 / F1 entry scripts
+    differ from it ONLY where rev6 is allowed to touch them (the one stratum-index line inside ``decide()`` and the decision-only refusals /
+    binding in the pre-check functions); ``common.py`` / ``resume.py`` carry the rev6 wiring only."""
+    ex = RS6["executing_commit_rev5"]; out = {"executing_commit_rev5": ex, "byte_identical": {}, "scripts": {}}
+    numeric = [f"src/offgrid_da/research_v2/r1b/{f}" for f in ("obs.py", "base.py", "data.py", "binding.py", "fixref.py", "model.py", "train.py")] + \
+              ["src/offgrid_da/research_v2/metrics.py", "src/offgrid_da/research_v2/stats.py", "src/offgrid_da/research_v2/common.py", "src/offgrid_da/dataset_v1/operator.py", "src/offgrid_da/dataset_v1/metar_view.py", "scripts/launch_guarded.py", "scripts/consistency_check.py", "src/offgrid_da/consistency/guard.py"]
+    for f in numeric:
+        out["byte_identical"][f] = git("diff", f"{ex}..HEAD", "--", f) == ""
+    # score.py: every hunk inside decide() / f3_precheck() / main(); exactly one removed line carrying the wrong index and one added line carrying the repaired index
+    path = "scripts/research_v2_r1b_fix_score.py"; d = git("diff", f"{ex}..HEAD", "--", path); old_src = git("show", f"{ex}:{path}")
+    spans = [_line_span(old_src, "def decide(", "\ndef f3_precheck("), _line_span(old_src, "def f3_precheck(", "\ndef main() -> int:"), _line_span(old_src, "def main() -> int:", '\n\nif __name__')]
+    hunks = _hunk_ranges(path, ex); removed = [l[1:] for l in d.splitlines() if l.startswith("-") and not l.startswith("---")]; added = [l[1:] for l in d.splitlines() if l.startswith("+") and not l.startswith("+++")]
+    out["scripts"][path] = {"changed_lines": len(removed) + len(added), "hunks_old_side": hunks, "allowed_old_spans": spans, "only_inside_decide_precheck_main": bool(hunks) and all(any(a0 <= a and b_ <= a1 + 1 for a0, a1 in spans) for a, b_, _, _ in hunks),
+                            "wrong_index_removed_once": sum("[:, 2]" in l for l in removed) == 1 and sum("[:, 2]" in l for l in added) == 0, "repaired_index_added_once": sum('[MT.IDX["2t"]]' in l for l in added) == 1,
+                            "removed": [l.strip()[:160] for l in removed], "added": [l.strip()[:160] for l in added]}
+    ok = out["scripts"][path]["only_inside_decide_precheck_main"] and out["scripts"][path]["wrong_index_removed_once"] and out["scripts"][path]["repaired_index_added_once"]
+    # train.py / audit.py: only decision-only refusal lines
+    for path, marker in (("scripts/research_v2_r1b_fix_train.py", "refuse_decision_scope"), ("scripts/research_v2_r1b_fix_audit.py", "refuse_decision_scope")):
+        d = git("diff", f"{ex}..HEAD", "--", path); removed = [l[1:].strip() for l in d.splitlines() if l.startswith("-") and not l.startswith("---")]; added = [l[1:].strip() for l in d.splitlines() if l.startswith("+") and not l.startswith("+++")]
+        out["scripts"][path] = {"removed": len(removed), "added": added, "only_decision_only_refusals": bool(added) and not [l for l in removed if "require_formal_authorization" not in l] and all(marker in l for l in added)}
+        ok = ok and out["scripts"][path]["only_decision_only_refusals"]
+    out["ok"] = bool(all(out["byte_identical"].values()) and ok)
+    return out
+
+
+def authorize_resume_06(reason: str, consistency: str | None) -> dict:
+    """REV6_DECISION_CLOSEOUT_PLAN: the decision-only closeout.  Recoverable ONLY from this baseline's ``F2_REAL_S42_FIX_DONE + BLOCKED_F3`` whose block
+    text names the exact L272 IndexError; F1 (ready), F2 (43,840 steps + pair) and F3 ``final`` (1,460 × 6 arms, bitwise reproduction, not smoke /
+    stand-in) must be complete and unchanged.  The rev5 authorisation, the original F1 certificate and every F2 / F3 artefact are archived read-only
+    with SHAs; the caps, the FIRST accounting boundary, the ledger prefix and the spent seconds are inherited verbatim (nothing is re-issued); the
+    new PASS record of the repaired tree is bound; ``gpu_seconds_added_by_rev6`` is pinned to 0 and re-verified by every later entry."""
+    X.require_run_id(); X.ensure_run_root(); head = R.git_head(); origin = git("rev-parse", "origin/main")
+    plans = {"resume_06": X.resume6_plan_checks(), "resume_03": X.resume3_plan_checks(), "resume_02": X.resume2_plan_checks(), "resume_01": X.resume_plan_checks(), "original": X.plan_checks()}
+    if not all(p["ok"] for p in plans.values()):
+        raise SystemExit(f"plan checks failed: {plans}")
+    if X.research_code_dirty():
+        raise SystemExit("the executed research code has uncommitted changes — commit (and push) the tree that will execute, then authorize")
+    if head != origin:
+        raise SystemExit(f"HEAD {head[:12]} != origin/main {origin[:12]}: push the executing tree first (fail-closed)")
+    ver_p = rdir() / "m0_verification.json"; fix5_p = rdir6() / RS6["fix_record"]
+    if not ver_p.exists() or not json.loads(ver_p.read_text())["ok"]:
+        raise SystemExit("M0.1 verification (re-used, sha-bound since resume_01) missing or failed")
+    if not fix5_p.exists():
+        raise SystemExit(f"engineering fix #5 record missing: {fix5_p}")
+    st = X.read_state(); blocks = sorted(p_.name for p_ in X.RUN_DIR.glob("BLOCKED*") if p_.is_file()); hist = st["history"]
+    prev_p = X.resume_authorization_path(); prev = json.loads(prev_p.read_text()) if prev_p.exists() else None
+    if prev is None or prev.get("resume_id") != RS3["resume_id"] or prev.get("mode") != "formal" or prev.get("revision") != 5:
+        raise SystemExit("rev6 requires the resume_03 rev5 formal authorisation in place (the F1 / F2 / F3 facts) and has no second edition")
+    if st["state"] != RS6["allowed_from_state"] or blocks != [RS6["allowed_block"]]:
+        raise SystemExit(f"the only authorised recovery is {RS6['allowed_from_state']} / {RS6['allowed_block']} (the L272 decide stop); found {st['state']!r} / {blocks}")
+    bt = (X.RUN_DIR / RS6["allowed_block"]).read_text()
+    if not all(m in bt for m in RS6["block_text_markers"]):
+        raise SystemExit("the active BLOCKED_F3 is not the L272 decide stop — refusing")
+    # ---- F1 / F2 / F3 complete, unchanged, not smoke / stand-in (metadata of the saved artefacts only; no raw numerics are opened)
+    from offgrid_da.research_v2 import metrics as MT
+    ready = json.loads((X.RUN_DIR / "f1/ready.json").read_text()); f2res = json.loads((X.RUN_DIR / "f2/REAL_s42_fix/result.json").read_text()); pair = json.loads((X.RUN_DIR / "f2/pair_s42_fix_vs_meta.json").read_text())
+    fin = json.loads((X.RUN_DIR / "f3/final_s42.json").read_text()); held = json.loads((X.RUN_DIR / "f3/heldout_s42.json").read_text()); per = _read_jsonl(X.RUN_DIR / "f3/final_s42.jsonl")
+    if not (ready.get("ok") and all(v is True or v == "META_REUSE_VERIFIED" for v in ready["checks"].values())):
+        raise SystemExit("F1 ready.json is not ok — rev6 inherits a complete F1 gate only")
+    if not (f2res.get("steps") == X.R1B["max_updates"] and f2res.get("checks", {}).get("ok") and pair.get("ok") and f2res.get("order_sha256_identical_to_old_META_s42") and f2res.get("init_identical_to_old_arms")):
+        raise SystemExit("F2 is not complete / verified (43,840 steps, final checks, pair) — rev6 inherits a complete F2 only")
+    if not (fin.get("cycles") == X.R1B["val_cycles"] and fin.get("stand_in") is False and not fin.get("limit") and all(v is True for v in fin["selected_records_reproduced_bitwise"].values()) and fin["checkpoints"]["META_ema"].get("plan_sha_ok")):
+        raise SystemExit("F3 final is not a complete formal scoring (1,460 cycles, not stand-in, not limited, bitwise reproduction) — rev6 inherits the complete F3 final only")
+    if not (held["roster"]["n_unique_heldout_names_reporting_2021"] == 1084 and held["roster"]["per_variable"]["T2M"] == 1083 and held["roster"]["subset_of_frozen_1137"] and not held["identity"]["time_mismatches"] and not held["identity"]["context_heldout_name_overlaps"] and not held["identity"]["heldout_roles_not_in_frozen_list"]):
+        raise SystemExit("the held-out TRUE-station identity anchor (1,084 / 1,137; T2M 1,083) is not intact in the saved scoring")
+    ids = [r["sample_id"] for r in per]; old_ids = {json.loads(l)["sample_id"] for l in (OLD / "b3/META_s42/per_cycle_val_selected.jsonl").read_text().splitlines() if l.strip()}; f2_ids = {json.loads(l)["sample_id"] for l in (X.RUN_DIR / "f2/REAL_s42_fix/per_cycle_val_selected.jsonl").read_text().splitlines() if l.strip()}
+    calendar = {"n_records": len(per), "unique_ids": len(set(ids)), "equal_old_META_selected_ids": set(ids) == old_ids, "equal_F2_selected_ids": set(ids) == f2_ids, "same_denominator_every_cycle": all(float(r["den"]) == float(MT.DEN_UNIT) for r in per) and abs(float(fin["den"]) - X.R1B["val_cycles"] * float(MT.DEN_UNIT)) <= 1e-6}
+    if not (calendar["n_records"] == calendar["unique_ids"] == X.R1B["val_cycles"] and calendar["equal_old_META_selected_ids"] and calendar["equal_F2_selected_ids"] and calendar["same_denominator_every_cycle"]):
+        raise SystemExit(f"the saved F3 scoring is not the complete 2021 calendar with one denominator: {calendar}")
+    pool = verify_strata_pooling(fin, per)
+    if not pool["ok"]:
+        raise SystemExit(f"strata pooling verification failed (accumulated vs per-cycle recomputation): {pool}")
+    cdp = code_diff_proof()
+    if not cdp["ok"]:
+        raise SystemExit(f"the code diff since the rev5 executing commit is not confined to the authorised change: {cdp}")
+    manifest = {rel: {"expected": sha, "actual": R.sha256_file(X.RUN_DIR / rel)} for rel, sha in RS6["manifest_expectations"].items()}
+    if any(m["expected"] != m["actual"] for m in manifest.values()):
+        raise SystemExit(f"MANIFEST anchors of the plan do not match the HDD artefacts: {manifest}")
+    va, _ = version_audit()
+    frozen = {"version_audit_ok": va["ok"], "seal_2023_current_points_to_successor": va["seal_2023"]["current_points_to_successor"], "seal_open_exists": va["seal_2023"]["OPEN_exists"],
+              "a0_s42_best": R.sha256_file(X.A0_BEST[SEED]["path"]) == X.A0_BEST[SEED]["sha256"], "old_meta_s42_best": R.sha256_file(OLD / "b3/META_s42/best.pt") == F["old_meta_s42_best_sha256"],
+              "old_r1b_root_unchanged": all(R.sha256_file(OLD / "b4" / n) == s for n, s in json.loads((OLD / "b4/completion_checks.json").read_text())["b4_artefact_sha256"].items())}
+    if not (va["ok"] and frozen["a0_s42_best"] and frozen["old_meta_s42_best"] and frozen["old_r1b_root_unchanged"] and not frozen["seal_open_exists"]):
+        raise SystemExit(f"frozen chain / seal verification failed: {frozen}")
+    bad = [rel for rel, sha in prev["historical_evidence"]["files"].items() if not (X.RUN_DIR / rel).exists() or R.sha256_file(X.RUN_DIR / rel) != sha]
+    if bad:
+        raise SystemExit(f"historical evidence bound by rev5 changed: {bad[:5]}")
+    cons = consistency_record(consistency)
+    try:
+        from offgrid_da.consistency.guard import require_pass_record
+        rec = require_pass_record(cons["record"], repo_root=R.ROOT, quiet=True)
+        cons = {**cons, "require_pass_record_ok": True, "code_fingerprint": rec.get("code_fingerprint"), "tool_version": rec.get("tool_version"), "gpu_code_touched": rec.get("gpu_code_touched"), "gpu_evidence": rec.get("gpu_evidence") or []}
+    except SystemExit:
+        raise
+    except Exception as e:  # noqa: BLE001
+        raise SystemExit(f"consistency record not valid for the current tree: {e}")
+    # ---- archive rev5 + the L272 block + the original F1 certificate (never rewrite)
+    d6 = rdir6(); shutil.copy2(prev_p, d6 / "authorization_resume_03_rev5_formal.json"); shutil.copy2(X.RUN_DIR / "f1/ready.json", d6 / "ready_rev5_original.json")
+    blk = X.RUN_DIR / RS6["allowed_block"]; blk_sha = R.sha256_file(blk); blk_text = blk.read_text().strip(); os.replace(blk, d6 / "BLOCKED_F3.archived")
+    ev_files = {}
+    for q in sorted(list((X.RUN_DIR / "f2").glob("*.json")) + list((X.RUN_DIR / "f2/REAL_s42_fix").glob("*.json")) + list((X.RUN_DIR / "f2/REAL_s42_fix").glob("*.jsonl")) + list((X.RUN_DIR / "f3").glob("*.json")) + list((X.RUN_DIR / "f3").glob("*.jsonl")) + [X.RUN_DIR / "f1/ready.json"] + list(rdir3().glob("*.json")) + list((X.RUN_DIR / "logs/resume_03").glob("*.log"))):
+        if q.is_file():
+            ev_files[str(q.relative_to(X.RUN_DIR))] = R.sha256_file(q)
+    R.atomic_json(d6 / "rev5_evidence.json", {"at": R.timestamp(), "resume_id": RS3["resume_id"], "stop_state": "F2_REAL_S42_FIX_DONE + BLOCKED_F3 of 2026-12-26 06:06", "files": ev_files, "authorization_sha256_at_stop": R.sha256_file(prev_p),
+                                                "ledger_events_at_stop": len(X.ledger_events()), "completed_under_rev5": ["F1 close 18/18 → F1_READY_FOR_S42", "F2 REAL_s42_fix 43,840 steps + final checks + pair", "F3 final 1,460 × 6 arms (bitwise reproduction)"],
+                                                "not_completed_under_rev5": ["decide() — IndexError at L272 (strata-table export)"]})
+    # ---- accounting: the boundary, the caps, the ledger prefix and the spent seconds are inherited verbatim — nothing is re-issued
+    since = prev["accounting_since"]; caps = dict(prev["caps"])
+    spent = {"F1_since_first_authorization": X.gpu_seconds_used("F1", since=since), "F2": X.gpu_seconds_used("F2"), "F3": X.gpu_seconds_used("F3"), "total": X.gpu_seconds_used()}
+    ev = X.ledger_events(); lines = (X.RUN_DIR / "ledger/events.jsonl").read_text().splitlines()
+    files = dict(prev["historical_evidence"]["files"]); files.update(ev_files)
+    for rel in (RS6["dir"] + "/BLOCKED_F3.archived", RS6["dir"] + "/authorization_resume_03_rev5_formal.json", RS6["dir"] + "/ready_rev5_original.json", RS6["dir"] + "/rev5_evidence.json", RS6["dir"] + "/" + RS6["fix_record"]):
+        files[rel] = R.sha256_file(X.RUN_DIR / rel)
+    auth = {**prev, "revision": 6, "authorized_at": R.timestamp(), "accounting_since": since, "resume_id": RS6["resume_id"], "mode": "formal", "scope": RS6["scope"], "reason": reason,
+            "supersedes": {"revision": prev["revision"], "authorization_sha256": R.sha256_file(d6 / "authorization_resume_03_rev5_formal.json"), "resume_id": RS3["resume_id"]},
+            "plan6": {"path": RS6["plan_path"], "commit": RS6["plan_commit"], "content_sha256": RS6["plan_content_sha256"], "checks": plans["resume_06"]},
+            "user_approval": {**prev.get("user_approval", {}), "rev6_approval_at": RS6["user_approval_at"], "scope": "decision-only closeout: the one L272 index repair + the rev6 binding; CPU statistics on the EXISTING F3 scoring; zero GPU seconds; no re-training / re-scoring / new experiment"},
+            "code": {"git_head": head, "origin_main": origin, "research_code_sha256": X.research_code_sha256()["sha256"], "research_code_files": X.research_code_sha256()["files"], "clean": True},
+            "historical_evidence": {"files": files, "ledger_n_events": len(ev), "ledger_prefix_sha256": R.sha256_text("\n".join(lines)), "state_history_before": hist,
+                                    "block": {"name": RS6["allowed_block"], "sha256": blk_sha, "text": blk_text, "archived_to": RS6["dir"] + "/BLOCKED_F3.archived"}},
+            "historical_gpu_seconds": prev["historical_gpu_seconds"],
+            "resume_06": {"rev5_authorization_sha256": R.sha256_file(d6 / "authorization_resume_03_rev5_formal.json"), "rev5_ready_sha256": R.sha256_file(X.RUN_DIR / "f1/ready.json"), "rev5_consistency": {k: (prev.get("consistency") or {}).get(k) for k in ("record", "sha256")},
+                          "caps_inherited": caps, "spent_seconds_at_rev6": spent, "gpu_seconds_added_by_rev6": 0.0, "fix_5_sha256": R.sha256_file(fix5_p), "allowed_entry": RS6["allowed_entry"],
+                          "strata_pooling_verification": pool, "code_diff_proof": cdp, "manifest_anchors": manifest, "calendar_and_denominator": calendar, "heldout_identity_anchor": {"n_true_stations": held["roster"]["n_unique_heldout_names_reporting_2021"], "T2M": held["roster"]["per_variable"]["T2M"]},
+                          "frozen_chain": frozen, "stop_state_of_resume_03": "F2_REAL_S42_FIX_DONE + BLOCKED_F3 of 2026-12-26 06:06"},
+            "caps": caps, "remaining_seconds": {"F1": caps["F1"] - spent["F1_since_first_authorization"], "F2": caps["F2"] - spent["F2"], "F3": caps["F3"] - spent["F3"], "total_cap": caps["total"], "cumulative_remaining": caps["total"] - spent["total"],
+                                                "rule": "inherited verbatim from rev5 (no re-issue, no reset); rev6 adds 0 GPU seconds — the ledgered total must stay equal to spent_seconds_at_rev6.total"},
+            "allowed_recovery": {"from_state": RS6["allowed_from_state"], "block": RS6["allowed_block"], "to_state": RS6["allowed_from_state"], "resume_id": RS6["resume_id"],
+                                 "scope": "this run id only; decision-only: scripts/research_v2_r1b_fix_score.py decide on the existing F3 scoring; every GPU entry (final / train / bench / F1 phases / close) is refused; any new STOP / BLOCKED takes effect immediately"},
+            "not_authorised": RS6["not_authorised"], "consistency": cons, "m0_verification_sha256": R.sha256_file(ver_p), "preflight_sha256": None, "engineering_fixes_so_far": 5}
+    R.atomic_json(prev_p, auth)
+    X.ledger_add("note", stage="resume-06-authorized-decision-only", revision=auth["revision"], authorization_sha256=R.sha256_file(prev_p), archived_block_sha256=blk_sha, spent_seconds=spent, caps=caps, gpu_seconds_added=0.0, consistency=cons["record"])
+    chk = X.resume_authorization()
+    R.atomic_json(d6 / "resume_authorization_checks.json", {"at": R.timestamp(), "mode": "formal", "scope": RS6["scope"], "authorization_sha256": R.sha256_file(prev_p), "authorization_checks": chk["_checks"], "state": X.read_state()["state"],
+                                                            "budget": X.resume_budget(), "spent_seconds_at_rev6": spent, "strata_pooling_verification": pool, "code_diff_proof": cdp, "manifest_anchors": manifest, "consistency": cons})
+    print(json.dumps({"authorized": True, "resume_id": RS6["resume_id"], "scope": RS6["scope"], "revision": auth["revision"], "state": X.read_state()["state"], "checks": chk["_checks"], "spent": {k: round(v, 1) for k, v in spent.items()},
+                      "consistency": {k: cons.get(k) for k in ("record", "sha256", "require_pass_record_ok", "gpu_code_touched")}, "strata_pooling": {k: pool[k] for k in ("ok", "max_abs_sse_diff", "max_rel_rmse_diff")}, "code_diff_proof_ok": cdp["ok"]}, default=str))
+    return auth
+
+
+def _read_jsonl(p: Path) -> list[dict]:
+    return [json.loads(l) for l in Path(p).read_text().splitlines() if l.strip()]
+
+
 def status() -> dict:
     X.require_run_id(); st = X.read_state(); out = {"state": st["state"], "blocks": sorted(p.name for p in X.RUN_DIR.glob("BLOCKED*") if p.is_file())}; a = None
     try:
@@ -511,10 +693,13 @@ def main() -> int:
     ap.add_argument("--resume-02", action="store_true", help="FINAL_RESUME_PLAN: the last authorised continuation (archives resume_01, F1 cap = resume_01 used + 900 s)")
     ap.add_argument("--resume-03", action="store_true", help="GPU_FINAL_EXECUTION_PLAN: rev5 DIAGNOSTIC (F1 bench only; caps inherited from rev4) — with --complete: rev5 FORMAL after the gate bound the bench evidence")
     ap.add_argument("--complete", action="store_true", help="with --resume-03: complete the diagnostic rev5 → formal (binds the PASS record that carried the pinned-GPU bench evidence)")
+    ap.add_argument("--resume-06", action="store_true", help="REV6_DECISION_CLOSEOUT_PLAN: decision-only closeout (rev6; zero GPU; inherits rev5 / F1 / F2 / F3; binds the new PASS record)")
     ap.add_argument("--consistency", default=None, help="PASS record of scripts/consistency_check.py (default: newest PASS record at HEAD)")
     a = ap.parse_args()
     if a.cmd == "verify":
         v = verify(); return 0 if v["ok"] else 1
+    if a.cmd == "authorize" and a.resume_06:
+        authorize_resume_06(a.reason or "decision-only closeout per docs/RESEARCH_V2_R1BFix_REV6_DECISION_CLOSEOUT_PLAN.md", a.consistency); return 0
     if a.cmd == "authorize" and a.resume_03:
         if a.complete:
             authorize_resume_03(a.reason or "formal completion of rev5 after the consistency gate bound the pinned-GPU bench evidence", a.consistency, complete=True); return 0

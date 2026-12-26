@@ -15,6 +15,7 @@ from __future__ import annotations
 
 import json
 import math
+import shutil
 import sys
 from pathlib import Path
 
@@ -496,3 +497,72 @@ def test_resume_03_authorisation_two_states_and_inherited_counter(tmp_path):
         C.require_formal_authorization(a, "F2 REAL s42 retraining")
     C.require_formal_authorization({**a, "mode": "formal"}, "F2 REAL s42 retraining")
     C.require_formal_authorization({"resume_id": "resume_02"}, "F2 (rev ≤ 4 carry no mode → formal)")
+
+
+def test_strata_t2m_rmse_pools_channel_2_and_the_two_d_index_is_a_counter_example():
+    """Engineering fix #5 (rev6; the resume_03 stop): ``fin['strata_sse'][sk][k]`` is the POOLED (82,) SSE of a stratum, not (cycles, 82).  The T2M RMSE is
+    sqrt(SSE[MT.IDX['2t']] / stratum denominator); it must equal the RMSE obtained by pooling the per-cycle channel-2 SSE independently (plan §2, two
+    paths).  The former ``[:, 2]`` raises IndexError on the real shape (counter-example) and would silently mis-read a (cycles, 82) array if reshaped."""
+    import research_v2_r1b_fix_resume as RS
+    from offgrid_da.research_v2 import metrics as MT
+    assert MT.IDX["2t"] == 2
+    rng = np.random.default_rng(0); cyc = rng.uniform(0.1, 5.0, size=(37, 82)); den = 2.5e5
+    fin = {"strata_sse": {"land": {"REAL_ema": cyc.sum(0).tolist(), "nc": (cyc * 1.1).sum(0).tolist()}}, "strata_den": {"land": den}}
+    per = [{"strata": {"land": {"REAL_ema": c.tolist(), "nc": (c * 1.1).tolist()}}} for c in cyc]
+    for k in ("REAL_ema", "nc"):
+        direct = RS.strata_t2m_rmse_from_pooled_sse(fin, "land", k); pooled = float(np.sqrt(sum(r["strata"]["land"][k][2] for r in per) / den))
+        assert direct == pooled and abs(direct - float(np.sqrt(cyc[:, 2].sum() * (1.1 if k == "nc" else 1.0) / den))) < 1e-12
+    with pytest.raises(IndexError):
+        float(np.sqrt(np.asarray(fin["strata_sse"]["land"]["REAL_ema"])[:, 2].sum() / den))          # the L272 counter-example
+    v = RS.verify_strata_pooling(fin, per); assert v["ok"] and v["max_abs_sse_diff"] == 0.0 and v["max_rel_rmse_diff"] == 0.0
+    bad = json.loads(json.dumps(fin)); bad["strata_sse"]["land"]["REAL_ema"][5] += 1.0                        # a tampered accumulation is caught
+    assert RS.verify_strata_pooling(bad, per)["ok"] is False
+    wrong_shape = {"strata_sse": {"land": {"REAL_ema": cyc.tolist()}}, "strata_den": {"land": den}}                 # (cycles, 82) is NOT the contract
+    assert RS.verify_strata_pooling(wrong_shape, per)["ok"] is False
+    with pytest.raises(ValueError):
+        RS.strata_t2m_rmse_from_pooled_sse(wrong_shape, "land", "REAL_ema")
+    assert RS.verify_strata_pooling({"strata_sse": {"land": fin["strata_sse"]["land"]}, "strata_den": {"land": 0.0}}, per)["ok"] is False   # non-positive denominator refused
+
+
+def test_rev6_decision_only_authorisation_inherits_rev5_and_refuses_gpu(tmp_path, monkeypatch):
+    """rev6 (REV6_DECISION_CLOSEOUT_PLAN §3): the caps are rev5's verbatim, the L272 block is archived (not deleted) with its exact error, rev5 + the original
+    F1 certificate are preserved byte-for-byte, zero GPU seconds may be added after the authorisation, every GPU entry is refused, and the F1 certificate is
+    verified through a successor binding (original ready → rev5; rev6 → the same evidence) — never re-issued."""
+    from offgrid_da.research_v2.r1b import common as C
+    import research_v2_r1b_fix_resume as RS
+    run = tmp_path / "run"; d6 = run / C.RESUME6["dir"]; d6.mkdir(parents=True); (run / "f1").mkdir()
+    (d6 / "BLOCKED_F3.archived").write_text("2026-12-26T06:06:00 decide crashed at line 272 (strata export) → IndexError"); (d6 / C.RESUME6["fix_record"]).write_text("fix 5")
+    (d6 / "authorization_resume_03_rev5_formal.json").write_text('{"revision": 5, "resume_id": "resume_03", "mode": "formal"}')
+    (run / "f1/evidence.json").write_text('{"ok": true}'); (run / "f1/ready.json").write_text(json.dumps({"ok": True, "resume_authorization_sha256": C.R.sha256_file(d6 / "authorization_resume_03_rev5_formal.json"), "evidence_sha256": {"evidence.json": C.R.sha256_file(run / "f1/evidence.json")}}))
+    shutil.copy2(run / "f1/ready.json", d6 / "ready_rev5_original.json")
+    caps = {"F1": 378.3 + 900.0, "F2": 16200.0, "F3": 1800.0, "total": 21600.0}
+    events = [{"at": "2026-12-26T05:55:03", "event": "inference", "stage": "F2-train-segment-REAL-s42", "gpu_seconds": 15200.7}]
+    monkeypatch.setattr(C, "ledger_events", lambda: list(events))
+    a = {"resume_id": "resume_06", "mode": "formal", "scope": C.RESUME6["scope"], "revision": 6, "resume_02": {"resume_01_used_seconds_at_stop": 378.3},
+         "resume_06": {"caps_inherited": dict(caps), "spent_seconds_at_rev6": {"total": 15200.7}, "gpu_seconds_added_by_rev6": 0.0, "rev5_authorization_sha256": C.R.sha256_file(d6 / "authorization_resume_03_rev5_formal.json"), "rev5_ready_sha256": C.R.sha256_file(run / "f1/ready.json"), "fix_5_sha256": C.R.sha256_file(d6 / C.RESUME6["fix_record"])},
+         "caps": dict(caps), "historical_evidence": {"files": {"f1/evidence.json": C.R.sha256_file(run / "f1/evidence.json"), "f1/ready.json": C.R.sha256_file(run / "f1/ready.json")}}}
+    chk = C.resume6_checks(a, run); file_checks = {k: v for k, v in chk.items() if k != "resume6_plan"}
+    assert all(v is True for k, v in file_checks.items()), file_checks                                                     # plan check needs the real repo (covered by the gate)
+    assert C.resume6_checks({**a, "scope": "full"}, run)["resume6_scope_decision_only_formal"] is False
+    assert C.resume6_checks({**a, "caps": {**caps, "F2": caps["F2"] + 1.0}}, run)["resume6_caps_inherited_from_rev5"] is False   # counter-example: a raised cap
+    assert C.resume6_checks({**a, "resume_06": {**a["resume_06"], "gpu_seconds_added_by_rev6": 0.1}}, run)["resume6_no_gpu_seconds_added"] is False
+    events.append({"at": "2026-12-26T10:00:00", "event": "inference", "stage": "F3-final-s42", "gpu_seconds": 1.0})
+    assert C.resume6_checks(a, run)["resume6_no_gpu_seconds_added"] is False                                                   # counter-example: any GPU second after rev6
+    events.pop()
+    (run / "BLOCKED_F3").write_text("still active"); assert C.resume6_checks(a, run)["resume6_block_f3_archived_not_deleted"] is False; (run / "BLOCKED_F3").unlink()
+    (d6 / "BLOCKED_F3.archived").write_text("some other stop"); assert C.resume6_checks(a, run)["resume6_block_f3_archived_not_deleted"] is False          # not the L272 stop
+    (d6 / "BLOCKED_F3.archived").write_text("2026-12-26T06:06:00 decide crashed at line 272 (strata export) → IndexError")
+    (run / "f1/evidence.json").write_text('{"ok": false}'); assert C.resume6_checks(a, run)["resume6_original_ready_preserved"] is True                                      # the certificate itself is intact
+    (run / "f1/evidence.json").write_text('{"ok": true}')
+    monkeypatch.setattr(C, "RUN_DIR", run)
+    bound, detail = C.ready_binding_rev6(a); assert bound is True and detail["inherited_not_rerun"] and detail["original_ready_bound_to_rev5_authorisation"]
+    assert C.ready_binding_rev6({**a, "historical_evidence": {}})[0] is False                                                   # rev6 must bind the same evidence
+    (run / "f1/evidence.json").write_text('{"ok": false}'); assert C.ready_binding_rev6(a)[0] is False                            # a changed evidence file breaks the chain
+    (run / "f1/evidence.json").write_text('{"ok": true}')
+    rev5 = {"resume_id": "resume_03", "mode": "formal"}
+    with pytest.raises(PermissionError):
+        C.refuse_decision_scope(a, "F3 final scoring (GPU)")
+    with pytest.raises(PermissionError):
+        C.refuse_decision_scope({**a, "scope": "full"}, "F2 training")                                                        # the resume id alone already refuses
+    C.refuse_decision_scope(rev5, "F3 final scoring (GPU)")                                                                   # rev5 is untouched
+    C.require_formal_authorization(a, "F3 decision")

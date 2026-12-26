@@ -303,6 +303,26 @@ RESUME3 = {
 }
 
 
+# ---------------------------------------------------------------------------------------------- rev6 — decision-only closeout (docs/RESEARCH_V2_R1BFix_REV6_DECISION_CLOSEOUT_PLAN.md)
+# The LAST step of the single-seed quick-check: the pre-registered verdict (``research_v2_r1b_fix_score.py decide``) on the EXISTING F3 scoring.
+# Authorised: the one stratum-index repair inside ``decide()`` (the resume_03 stop) and the rev6 binding wiring.  Nothing else changes: zero GPU
+# seconds, no re-training, no re-scoring, no model / loss / sample / KNN / statistics / seed / formula / threshold change, no new experiment.
+# The rev5 authorisation, the original F1 certificate, the F2 weights / history and the F3 final records stay the historical facts they are
+# (SHA-bound, read-only); rev6 only INHERITS them for the CPU statistics and binds the new PASS record of the repaired tree.
+RESUME6 = {
+    "resume_id": "resume_06", "plan_path": "docs/RESEARCH_V2_R1BFix_REV6_DECISION_CLOSEOUT_PLAN.md", "plan_commit": "d7b072f6d966c0b2980d91c2e83e290616a2ba6d",
+    "plan_content_sha256": "cfb37ed4d9351f3a8eccf206819964c1ed90ef5792bc14abe902a36b0b2661bb", "plan_index_commit": "4a58306521019d3195848861c822230b156ce612",
+    "stop_baseline": "2ed18f09770c2fae89e4df98dafb58a84a0e3a99", "executing_commit_rev5": "1fe549abe516ae0b6a1bf4f581bbfc8058def298", "user_approval_at": "2026-12-26 09:21 HKT",
+    "dir": "resume_06", "allowed_from_state": "F2_REAL_S42_FIX_DONE", "allowed_block": "BLOCKED_F3", "block_text_markers": ("line 272", "IndexError"),
+    "scope": "decision_only", "allowed_entry": "scripts/research_v2_r1b_fix_score.py decide (CPU; CUDA hidden)", "fix_record": "engineering_fix_5.json",
+    "manifest_expectations": {"f2/REAL_s42_fix/best.pt": "37be17c8ac96945bf036fa1e9c50b5cd4626434c1071d2c145c7f6405a1c3c61",
+                              "f3/final_s42.jsonl": "3e748c285bc5a93178a998ecd8aa2dd5f516ac708ce5e4d10e4cc22aaef1974f"},   # the plan's §3 SHA anchors (MANIFEST of resume_03)
+    "not_authorised": ["any GPU work (final / train / bench / smoke / replay / GPU debugging)", "re-training or re-scoring", "model / loss / sample / KNN / statistics / seed change",
+                       "scoring-formula / denominator / bootstrap / threshold change", "another fix beyond the L272 index", "a new experiment", "seed 43", "R2", "AIFS forecast / cycling",
+                       "reading 2008–2017 / 2022 / 2023 numerics", "2024+", "unsealing", "resetting or raising any counter / cap"],
+}
+
+
 def gpu_seconds_used(stage: str | None = None, since: str | None = None) -> float:
     """Exact sum of the ledgered GPU seconds (never rounded).  ``stage``: stage prefix; ``since``: only events stamped after this ISO time (= the resumed run)."""
     ev = ledger_events()
@@ -385,6 +405,65 @@ def require_formal_authorization(auth: dict, what: str) -> None:
         raise PermissionError(f"{what} requires the formal authorisation mode — found {auth.get('mode')!r} (diagnostic = the F1 bench only: no PASS claim, no ready certificate)")
 
 
+def resume6_plan_checks() -> dict:
+    """The rev6 plan file is the one at ``RESUME6.plan_commit`` (content sha); the plan, its index commit and the stop baseline are ancestors of HEAD."""
+    p = R.ROOT / RESUME6["plan_path"]; sha = R.sha256_file(p) if p.exists() else None
+    anc = lambda c: subprocess.run(["git", "merge-base", "--is-ancestor", c, "HEAD"], cwd=R.ROOT).returncode == 0  # noqa: E731
+    return {"path": RESUME6["plan_path"], "content_sha256": sha, "content_sha256_ok": sha == RESUME6["plan_content_sha256"], "plan_commit": RESUME6["plan_commit"],
+            "plan_commit_is_ancestor": anc(RESUME6["plan_commit"]), "plan_index_commit_is_ancestor": anc(RESUME6["plan_index_commit"]), "stop_baseline": RESUME6["stop_baseline"],
+            "stop_baseline_is_ancestor": anc(RESUME6["stop_baseline"]),
+            "ok": bool(sha == RESUME6["plan_content_sha256"] and anc(RESUME6["plan_commit"]) and anc(RESUME6["plan_index_commit"]) and anc(RESUME6["stop_baseline"]))}
+
+
+def resume6_checks(a: dict, run_dir: Path, used_total_now: float | None = None) -> dict:
+    """rev6 (REV6_DECISION_CLOSEOUT_PLAN §3): the caps are rev5's verbatim (F1 cap = resume_01 used + 900; F2 / F3 / total unchanged), the scope is
+    decision-only under the formal mode, the BLOCKED_F3 of the L272 stop is archived (not deleted) and carries that exact error, the rev5
+    authorisation and the ORIGINAL F1 certificate are preserved byte-for-byte, and NOT ONE GPU SECOND was added after the authorisation
+    (the ledgered total must still equal the total recorded at rev6)."""
+    r6 = a.get("resume_06", {}); d6 = run_dir / RESUME6["dir"]; caps = a.get("caps", {}); inh = r6.get("caps_inherited", {}); blk = d6 / "BLOCKED_F3.archived"
+    try:
+        caps_ok = bool(inh) and all(abs(float(caps.get(k)) - float(inh.get(k))) <= 1e-6 for k in ("F1", "F2", "F3", "total")) \
+            and abs(float(caps.get("F1")) - float(a.get("resume_02", {}).get("resume_01_used_seconds_at_stop")) - RESUME2["f1_remaining_from_authorization"]) <= 1e-6
+    except (TypeError, ValueError, KeyError):
+        caps_ok = False
+    spent = r6.get("spent_seconds_at_rev6", {})
+    try:
+        no_gpu = float(r6.get("gpu_seconds_added_by_rev6", -1.0)) == 0.0 and spent and abs(float(spent.get("total")) - (gpu_seconds_used() if used_total_now is None else used_total_now)) <= 1e-6
+    except (TypeError, ValueError):
+        no_gpu = False
+    return {"resume6_plan": resume6_plan_checks()["ok"],
+            "resume6_caps_inherited_from_rev5": caps_ok,
+            "resume6_scope_decision_only_formal": a.get("scope") == RESUME6["scope"] and a.get("mode") == "formal",
+            "resume6_block_f3_archived_not_deleted": blk.exists() and not (run_dir / RESUME6["allowed_block"]).exists() and all(m in blk.read_text() for m in RESUME6["block_text_markers"]),
+            "resume6_rev5_authorisation_archived": bool(r6.get("rev5_authorization_sha256")) and (d6 / "authorization_resume_03_rev5_formal.json").exists() and R.sha256_file(d6 / "authorization_resume_03_rev5_formal.json") == r6.get("rev5_authorization_sha256"),
+            "resume6_original_ready_preserved": bool(r6.get("rev5_ready_sha256")) and (d6 / "ready_rev5_original.json").exists() and (run_dir / "f1/ready.json").exists()
+                                            and R.sha256_file(d6 / "ready_rev5_original.json") == r6.get("rev5_ready_sha256") == R.sha256_file(run_dir / "f1/ready.json"),
+            "resume6_no_gpu_seconds_added": no_gpu,
+            "resume6_fix_5_record_bound": bool(r6.get("fix_5_sha256")) and (d6 / RESUME6["fix_record"]).exists() and R.sha256_file(d6 / RESUME6["fix_record"]) == r6.get("fix_5_sha256")}
+
+
+def refuse_decision_scope(auth: dict, what: str) -> None:
+    """rev6 (decision-only closeout): the authorisation never allows GPU work — ``final`` / train / bench / smoke / replay are refused here, fail-closed."""
+    if auth.get("scope") == RESUME6["scope"] or auth.get("resume_id") == RESUME6["resume_id"]:
+        raise PermissionError(f"{what} is not authorised under {auth.get('resume_id')} (decision-only closeout: CPU statistics on the EXISTING F3 scoring; zero GPU seconds)")
+
+
+def ready_binding_rev6(auth: dict) -> tuple[bool, dict]:
+    """rev6 successor binding of the F1 certificate (REV6_DECISION_CLOSEOUT_PLAN §3): the ORIGINAL ``f1/ready.json`` stays the rev5 certificate —
+    it is verified against the archived rev5 authorisation (sha) and its evidence SHAs against the files on disk; then rev6 is verified against the
+    same evidence (its ``historical_evidence.files``) and against this very authorisation file.  Nothing is re-run or re-bound as a new fact: the
+    returned flag is a verification result, never an assignment."""
+    d6 = RUN_DIR / RESUME6["dir"]; r6 = auth.get("resume_06", {}); rp = RUN_DIR / "f1/ready.json"
+    orig = read_json(rp) if rp.exists() else {}; orig_sha = R.sha256_file(rp) if rp.exists() else None
+    ev_ok = bool(orig.get("ok")) and bool(orig.get("evidence_sha256")) and all((RUN_DIR / "f1" / n).exists() and R.sha256_file(RUN_DIR / "f1" / n) == s for n, s in orig["evidence_sha256"].items())
+    rev5_ok = bool(orig_sha) and orig.get("resume_authorization_sha256") == r6.get("rev5_authorization_sha256") == R.sha256_file(d6 / "authorization_resume_03_rev5_formal.json") and r6.get("rev5_ready_sha256") == orig_sha
+    files = auth.get("historical_evidence", {}).get("files", {})
+    rev6_ok = bool(files) and all((RUN_DIR / rel).exists() and R.sha256_file(RUN_DIR / rel) == s for rel, s in files.items() if rel.startswith(("f1/", "f2/", "f3/")))
+    bound = bool(rev5_ok and ev_ok and rev6_ok and auth.get("resume_id") == RESUME6["resume_id"] and auth.get("mode") == "formal" and auth.get("scope") == RESUME6["scope"])
+    return bound, {"original_ready_sha256": orig_sha, "original_ready_bound_to_rev5_authorisation": rev5_ok, "original_evidence_files_unchanged": ev_ok, "rev6_bound_to_the_same_evidence": rev6_ok,
+                   "inherited_not_rerun": True, "note": "F1 was closed under rev5 (18/18); rev6 verifies that certificate and its evidence, it does not re-issue them"}
+
+
 def resume_authorization(require: bool = True) -> dict | None:
     """Load and verify the run-scoped resume authorization (RESUME_PLAN §2.2) — fail-closed.  It binds: the run id, the experiment id, both plans
     (original + supplement: path, commit, content sha), the baseline, the executing research code (sha of the committed tree), every historical
@@ -433,6 +512,10 @@ def resume_authorization(require: bool = True) -> dict | None:
         # resume_03 (GPU_FINAL_EXECUTION_PLAN §2.1): caps inherited from rev4 verbatim, F1 counter never reset, resume_02 archived, fix #4 bound,
         # two states of the one rev5 authorisation — diagnostic (F1 bench only, no PASS claim) and formal (the gate's PASS record bound).
         chk.update(resume3_checks(a, gpu_seconds_used("F1", since=a.get("accounting_since")), cons, RUN_DIR))
+    if a.get("resume_id") == RESUME6["resume_id"]:
+        # rev6 (REV6_DECISION_CLOSEOUT_PLAN §3): decision-only closeout — caps inherited from rev5 verbatim, the L272 block archived, rev5 + the
+        # original F1 certificate preserved, the one-line fix record bound, and ZERO GPU seconds added after the authorisation.
+        chk.update(resume6_checks(a, RUN_DIR))
     if a.get("mode", "formal") == "diagnostic":
         chk["diagnostic_mode_bench_only_no_formal_launch"] = a.get("resume_id") == RESUME3["resume_id"] and not cons          # no PASS claim while diagnostic: formal launches stay refused
     else:

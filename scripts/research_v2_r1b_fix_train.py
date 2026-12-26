@@ -53,7 +53,7 @@ def precheck(require_ready_state: bool = True) -> dict:
     if X.blocked():
         raise SystemExit(f"BLOCKED: {X.blocked()}")
     auth = X.resume_authorization(); st = X.read_state()
-    X.require_formal_authorization(auth, "F2 REAL s42 retraining")
+    X.require_formal_authorization(auth, "F2 REAL s42 retraining"); X.refuse_decision_scope(auth, "F2 REAL s42 retraining (GPU)")   # rev6: decision-only — no re-training
     if require_ready_state and st.get("state") not in ("F1_READY_FOR_S42", "F2_REAL_S42_FIX_RUNNING"):
         raise SystemExit(f"F2 requires R1BFIX_READY_FOR_S42 (state F1_READY_FOR_S42), found {st.get('state')!r}")
     ready = json.loads((X.RUN_DIR / "f1/ready.json").read_text())
