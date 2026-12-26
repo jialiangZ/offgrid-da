@@ -439,6 +439,7 @@ areas:
           - tests/test_research_v2_wb2.py::test_align_records_refuses_duplicates_years_denominators_and_shapes
           - tests/test_research_v2_wb2.py::test_headline_two_paths_agree_and_ws10_status
           - tests/test_research_v2_wb2.py::test_gain_series_share_the_blocks_and_match_direct_and_j_paths
+          - tests/test_research_v2_wb2.py::test_headline_gains_bind_each_comparison_to_its_own_arms
         evidence: [reference, analytic, counter_example, invariance]
       - id: comparison_direction_and_sign
         statement: >-

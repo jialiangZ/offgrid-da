@@ -195,3 +195,30 @@ def test_gain_series_share_the_blocks_and_match_direct_and_j_paths():
     for idx in idxs:
         d_ = len(idx) * DEN; jn = MT.score_from_sse(sse["REAL_ema"][idx].sum(0), d_, w, sd); jr = MT.score_from_sse(sse["META_ema"][idx].sum(0), d_, w, sd); ref.append(100.0 * (jr - jn) / jr)
     assert np.allclose(j, ref, rtol=1e-14, atol=0) and np.all(np.diff(s) != 0)                                               # the series is not a constant (the blocks carry information)
+
+
+def test_headline_gains_bind_each_comparison_to_its_own_arms():
+    """headline_gains: with the identity resample (every day once) every interval collapses to that comparison's OWN point gain — including the
+    Bonferroni sensitivity of REAL vs META and REAL vs NC (counter-example: an assembly that reused the last decide() pair's arms gave both the
+    REAL vs NC interval).  With random blocks the Bonferroni interval of a comparison is the 1.25 / 98.75 % summary of ITS series and the two
+    primary comparisons differ."""
+    per, fin = _mini_calendar(seed=7); H = W.headline_from_records(fin, per, ARMS, 32, DEN); sse, table, days = H["sse"], H["table"], H["days"]
+    pairs = {"REAL_vs_META": ("REAL_ema", "META_ema"), "REAL_vs_NC": ("REAL_ema", "nc"), "META_vs_NC": ("META_ema", "nc"), "REAL_vs_BG": ("REAL_ema", "bg")}
+    ident = W.index_sets(days, 8, np.arange(8)[None, :])
+    G, rows = W.headline_gains(table, sse, {7: ident, 3: ident, 14: ident}, pairs, DEN)
+    for m, g in G.items():
+        for p in pairs:
+            assert g["point_pct"][p] == pytest.approx(g["block_7d"][p]["lo"]) and g["point_pct"][p] == pytest.approx(g["block_3d"][p]["hi"]) and g["point_pct"][p] == pytest.approx(g["block_14d"][p]["mean"])
+        for p in ("REAL_vs_META", "REAL_vs_NC"):
+            assert g["bonferroni"]["pairs"][p]["lo"] == pytest.approx(g["point_pct"][p]) and g["bonferroni"]["pairs"][p]["hi"] == pytest.approx(g["point_pct"][p])
+        assert g["point_pct"]["REAL_vs_META"] != pytest.approx(g["point_pct"]["REAL_vs_NC"]) and g["point_pct"]["META_vs_NC"] == pytest.approx(100 * (1 - (1 - g["point_pct"]["REAL_vs_NC"] / 100) / (1 - g["point_pct"]["REAL_vs_META"] / 100)), rel=1e-12)   # gains compose multiplicatively
+    row = {(r["metric"], r["comparison"]): r for r in rows}
+    assert row[("T2M", "REAL_vs_META")]["ci_bonferroni_lo"] == pytest.approx(row[("T2M", "REAL_vs_META")]["gain_pct"]) and "ci_bonferroni_lo" not in row[("T2M", "META_vs_NC")]
+    rnd = {7: W.index_sets(days, 8, W.circular_block_resamples(8, 3, np.random.default_rng(3), 200))}
+    G2, rows2 = W.headline_gains(table, sse, rnd, pairs, DEN)
+    s_meta = W.metric_gain_series(sse["REAL_ema"], sse["META_ema"], rnd[7], DEN, ("t_850",)); s_nc = W.metric_gain_series(sse["REAL_ema"], sse["nc"], rnd[7], DEN, ("t_850",))
+    b = G2["T850"]["bonferroni"]["pairs"]
+    assert b["REAL_vs_META"]["lo"] == pytest.approx(W.summarize(s_meta, 1.25, 98.75)["lo"]) and b["REAL_vs_NC"]["lo"] == pytest.approx(W.summarize(s_nc, 1.25, 98.75)["lo"])
+    assert abs(b["REAL_vs_META"]["lo"] - b["REAL_vs_NC"]["lo"]) > 1e-3 and b["REAL_vs_META"]["lo"] < G2["T850"]["block_7d"]["REAL_vs_META"]["lo"]    # a wider interval, on its own comparison
+    r2 = {(r["metric"], r["comparison"]): r for r in rows2}
+    assert r2[("T850", "REAL_vs_META")]["ci_bonferroni_hi"] == pytest.approx(b["REAL_vs_META"]["hi"]) and r2[("T850", "META_vs_NC")].get("ci_bonferroni_hi") is None

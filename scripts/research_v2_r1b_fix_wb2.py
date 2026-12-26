@@ -120,23 +120,9 @@ def main() -> int:
     j_max = max(v for d in j_repro.values() for v in d["abs_diff"].values())
     if j_max > 1e-9 or j_point["max_abs_diff_vs_decision_J"] > 1e-12:
         raise SystemExit(f"the day blocks / J path do not reproduce decide(): max diff {j_max!r}, point {j_point!r}")
-    # ------------------------------------------------------------------ per-metric paired gains on those blocks
-    gains, rows_g = {}, []
-    for m, row in table.items():
-        if row["status"] != "COMPUTED":
-            continue
-        chs = row["channels"]; g = {"unit": row["unit"]}
-        g["point_pct"] = {p: W.gain_pct(row["rmse"][na], row["rmse"][rf]) for p, (na, rf) in PAIRS.items()}
-        for L in (boot["block_days"], *boot["sensitivity_blocks"]):
-            g[f"block_{L}d"] = {p: W.summarize(W.metric_gain_series(sse[na], sse[rf], idxs[L], MT.DEN_UNIT, chs)) for p, (na, rf) in PAIRS.items()}
-        g["bonferroni_97p5"] = {p: W.summarize(W.metric_gain_series(sse[na], sse[rf], idxs[boot["block_days"]], MT.DEN_UNIT, chs), 1.25, 98.75) for p in ("REAL_vs_META", "REAL_vs_NC")}
-        gains[m] = g
-        for p in PAIRS:
-            b7, b3, b14 = g["block_7d"][p], g["block_3d"][p], g["block_14d"][p]
-            rows_g.append({"metric": m, "unit": row["unit"], "comparison": p, "rmse_new": row["rmse"][PAIRS[p][0]], "rmse_ref": row["rmse"][PAIRS[p][1]], "gain_pct": g["point_pct"][p],
-                           "ci95_lo": b7["lo"], "ci95_hi": b7["hi"], "boot_mean": b7["mean"], "frac_le_0": b7["frac_le_0"], "n_boot": b7["n"], "block_days": boot["block_days"],
-                           "ci95_lo_3d": b3["lo"], "ci95_hi_3d": b3["hi"], "ci95_lo_14d": b14["lo"], "ci95_hi_14d": b14["hi"],
-                           "ci97p5_lo_bonferroni2": g["bonferroni_97p5"][p]["lo"] if p in g["bonferroni_97p5"] else None, "ci97p5_hi_bonferroni2": g["bonferroni_97p5"][p]["hi"] if p in g["bonferroni_97p5"] else None})
+    # ------------------------------------------------------------------ per-metric paired gains on those blocks (each comparison binds its own arms)
+    idxs_by_block = {boot["block_days"]: idxs[boot["block_days"]]}; idxs_by_block.update({L: idxs[L] for L in boot["sensitivity_blocks"]})
+    gains, rows_g = W.headline_gains(table, sse, idxs_by_block, PAIRS, MT.DEN_UNIT, primary=("REAL_vs_META", "REAL_vs_NC"), bonferroni=(1.25, 98.75))
     rows_r = []
     for m, row in table.items():
         du, df = W.DISPLAY[m]

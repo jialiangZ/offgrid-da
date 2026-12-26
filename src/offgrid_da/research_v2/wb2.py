@@ -206,3 +206,30 @@ def j_gain_series(sse_new: np.ndarray, sse_ref: np.ndarray, idx_sets: list[np.nd
         jn = MT.score_from_sse(sse_new[idx].sum(0), den, weights, std); jr = MT.score_from_sse(sse_ref[idx].sum(0), den, weights, std)
         out[i] = 100.0 * (jr - jn) / jr
     return out
+
+
+def headline_gains(table: dict, sse: dict, idxs_by_block: dict, pairs: dict, den_unit: float, primary=("REAL_vs_META", "REAL_vs_NC"), bonferroni=(1.25, 98.75)) -> tuple[dict, list[dict]]:
+    """Paired relative gains of every COMPUTED headline metric: point estimate, a 95 % summary on every block length of ``idxs_by_block`` ({7: …, 3: …, 14: …})
+    and a Bonferroni interval over the two ``primary`` comparisons on the main (first) block length.  Each comparison binds its OWN two arms by name — a
+    sensitivity column that silently reused another comparison's arms is the counter-example in the tests.  Returns (gains, flat rows for the CSV)."""
+    blocks = list(idxs_by_block); main_L = blocks[0]
+    gains, rows = {}, []
+    for m, row in table.items():
+        if row["status"] != "COMPUTED":
+            continue
+        chs = row["channels"]; g = {"unit": row["unit"], "channels": list(chs)}
+        g["point_pct"] = {p: gain_pct(row["rmse"][a], row["rmse"][b]) for p, (a, b) in pairs.items()}
+        for L in blocks:
+            g[f"block_{L}d"] = {p: summarize(metric_gain_series(sse[a], sse[b], idxs_by_block[L], den_unit, chs)) for p, (a, b) in pairs.items()}
+        g["bonferroni"] = {"level": f"{bonferroni[1] - bonferroni[0]:g}%", "block_days": main_L,
+                           "pairs": {p: summarize(metric_gain_series(sse[pairs[p][0]], sse[pairs[p][1]], idxs_by_block[main_L], den_unit, chs), *bonferroni) for p in primary}}
+        gains[m] = g
+        for p, (a, b) in pairs.items():
+            r_ = {"metric": m, "unit": row["unit"], "comparison": p, "rmse_new": row["rmse"][a], "rmse_ref": row["rmse"][b], "gain_pct": g["point_pct"][p], "n_boot": g[f"block_{main_L}d"][p]["n"], "block_days": main_L}
+            for L in blocks:
+                s_ = g[f"block_{L}d"][p]
+                r_.update({f"ci95_lo": s_["lo"], "ci95_hi": s_["hi"], "boot_mean": s_["mean"], "frac_le_0": s_["frac_le_0"]} if L == main_L else {f"ci95_lo_{L}d": s_["lo"], f"ci95_hi_{L}d": s_["hi"]})
+            if p in g["bonferroni"]["pairs"]:
+                r_.update({"ci_bonferroni_lo": g["bonferroni"]["pairs"][p]["lo"], "ci_bonferroni_hi": g["bonferroni"]["pairs"][p]["hi"], "ci_bonferroni_level": g["bonferroni"]["level"]})
+            rows.append(r_)
+    return gains, rows
