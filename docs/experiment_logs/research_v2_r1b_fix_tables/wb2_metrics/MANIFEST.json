@@ -1,0 +1,89 @@
+{
+ "note": "WB2 seven-metric supplement (docs/AI4DA_EVALUATION_METRICS.md §4) — small tables + evidence; the HDD run-root originals are read-only inputs (sha256 below); this supplement wrote nothing inside the run root",
+ "experiment_id": "research_v2_r1b_fix",
+ "run_root": "/home/user/hdd/jialiang/offgrid-da/data/research_v2_r1b_fix/20261225T072101Z",
+ "supplement_out_dir": "/home/user/ssd/jialiang/offgrid-da/outputs/research_v2_r1b_fix_wb2_metrics/5609d8c",
+ "at": "2026-12-26T14:19:10",
+ "git_head": "5609d8cc86c90dc0ec84e963bb1cafaa68f1f57e",
+ "git_dirty_at_run": false,
+ "script": {
+  "path": "scripts/research_v2_r1b_fix_wb2.py",
+  "sha256": "f6082c58762a6dcca8689b18f0d199fc465252732dc7674cb63644efce513f70"
+ },
+ "library": {
+  "path": "src/offgrid_da/research_v2/wb2.py",
+  "sha256": "8fc3fa9513aaba45411601fe85377d6116d9e615fb6dbac6165599ae52f29858"
+ },
+ "inputs_hdd_only": {
+  "f3/final_s42.json": {
+   "sha256": "bf58e01430edfb9250f0425aa5fcc41fee5176883c91973d14af2884393eba41",
+   "bytes": 166498
+  },
+  "f3/final_s42.jsonl": {
+   "sha256": "3e748c285bc5a93178a998ecd8aa2dd5f516ac708ce5e4d10e4cc22aaef1974f",
+   "bytes": 72900983
+  },
+  "f3/bootstrap_summary.json": {
+   "sha256": "3b154c0a2a5ad0564ad864ba3f3a4032191cbef85f0c6c8a78c07692ffa1975f",
+   "bytes": 4855
+  },
+  "f3/decision.json": {
+   "sha256": "a438409725e5f842dc1f45c107cd8b26bf740d6625f3c1f8c7956babf27af19e",
+   "bytes": 115277
+  },
+  "f3/metrics_by_channel.csv": {
+   "sha256": "de7547bfc7b8cd2a9e600ce59419b42a1f4d39e52251c88de0616aa2aa10b7b1",
+   "bytes": 19301
+  },
+  "f3/heldout_s42.json": {
+   "sha256": "7c1d90aea36d3f33f616d73e73a3aff9aa9638f5c8a6320e5bce113f67079f75",
+   "bytes": 862255
+  }
+ },
+ "outputs_original": {
+  "headline_gains.csv": {
+   "sha256": "b7cc93c1270eaee45fc0cfc0db1faed907fbd656de52a058dbeb452366247302",
+   "bytes": 7572
+  },
+  "headline_rmse_by_arm.csv": {
+   "sha256": "40a1ac61ffcbd2aa02efa049cc6fc01defc4ef461147ec6b859577bead4a1e23",
+   "bytes": 5287
+  },
+  "wb2_summary.json": {
+   "sha256": "17aaeb38a8024e05b6e3d915cb5d09df9cc24c2f2a678537b28ed7dddf5fd452",
+   "bytes": 38239
+  }
+ },
+ "small_copies_sha256": {
+  "headline_rmse_by_arm.csv": "40a1ac61ffcbd2aa02efa049cc6fc01defc4ef461147ec6b859577bead4a1e23",
+  "headline_gains.csv": "b7cc93c1270eaee45fc0cfc0db1faed907fbd656de52a058dbeb452366247302",
+  "wb2_summary.json": "17aaeb38a8024e05b6e3d915cb5d09df9cc24c2f2a678537b28ed7dddf5fd452",
+  "run_5609d8c.log": "557b12c7460cf31bc5e80ec58005762fdb24a5ee2d0e5c0f63e81406fb358a32",
+  "consistency_gate_5609d8c.log": "dcd7b5676ca09851fdcd6c4ca252f3bd894de5b746e36c7481a1195a79e338f8"
+ },
+ "consistency_record": {
+  "path": "outputs/consistency/20261226T061926Z_5609d8c_PASS.json",
+  "sha256": "5a07bf93f0257b776518bb01df50c2b05a3559a29cf86939383075a2696a96b0",
+  "diff": "225eb58..5609d8c",
+  "tests": "39 passed / 0 failed / 0 skipped (core 7 + evaluation 22 + wb2 10)",
+  "superseded_record_of_823efbd": {
+   "path": "outputs/consistency/20261226T061217Z_823efbd_PASS.json",
+   "sha256": "b41f9460762f23b5dc65b9e7ad25c3db1bea71ac5637e5a54403e1d812f8f0bf",
+   "note": "the tree before the Bonferroni-column fix; its outputs (823efbd) were deleted, not used"
+  }
+ },
+ "engineering_attempts_kept_on_disk": [
+  "outputs/research_v2_r1b_fix_wb2_metrics_run1.log (checks-dict shape bug, EXIT=1, no outputs written)",
+  "outputs/research_v2_r1b_fix_wb2_metrics_run2.log (Bonferroni key parse bug, EXIT=1, no outputs written)",
+  "outputs/research_v2_r1b_fix_wb2_metrics_dev.log + 20261226_dev/ (development run on the uncommitted tree; superseded)",
+  "first official run 823efbd (gate PASS b41f9460…): the Bonferroni sensitivity column was bound to the wrong pair — outputs deleted after the fix in 5609d8c; main 95 % CIs were unaffected"
+ ],
+ "resources": {
+  "gpu_seconds": 0.0,
+  "model_forward": false,
+  "raw_weather_or_observation_values_read": false,
+  "sealed_years_read": 0,
+  "writes_inside_run_root": false,
+  "cpu_seconds": 38.8
+ }
+}

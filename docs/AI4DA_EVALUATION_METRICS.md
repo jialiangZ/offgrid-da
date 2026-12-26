@@ -35,10 +35,12 @@
 
 ## 4. 当前 R1b-fix：先补一份零 GPU 分变量表（本次用户要求）
 
+**状态（2026-12-26）**：已完成 → [WB2 七指标补充报告](experiment_logs/2026-12-26_research_v2_r1b_fix_WB2七指标补充报告.md)（code `5609d8c`，一致性 `5a07bf93…`；小表 `experiment_logs/research_v2_r1b_fix_tables/wb2_metrics/`）。Z500 / T850 / T2M / MSLP / Q700 / WV850 六项已出，两条路径一致；**WS10 = `NOT_COMPUTABLE_FROM_SAVED_SSE`**（原产物只有 10u / 10v 分量 SSE），待下一次独立获授权的 GPU 评估补齐。计算入口统一为 `src/offgrid_da/research_v2/wb2.py`（分析场与今后逐时效预报表共用；契约测试 `tests/test_research_v2_wb2.py`）。
+
 基线 `main@0dec43ccae186bbb3e361b4e4775a6c88ee6e687`：rev6 已正式产生 `R1BFIX_PASS_S42`。[原裁决报告](experiment_logs/2026-12-26_research_v2_r1b_fix_rev6_最终裁决报告.md) 保持不变。
 
 服务器 agent 只读取已完成的 2021 F3 全量评分与其逐周期 SSE/分母（1,460 周期、6臂），核对原件 SHA，复用 BG/NC/META EMA/REAL EMA 形成一份新增独立补充报告：
 - 直接从已有 `final_s42.json` 的物理 RMSE 及原逐周期 SSE/den 计算 Z500、T850、T2M、MSLP、Q700、WV850；以相同日期块复算按变量的 REAL vs META/NC CI。两者口径一致，保存计算脚本/实际输入原件 SHA、各臂分母与 CSV/JSON 汇总。
-- 对 WS10：检查**已保存**的预测/目标风速 SSE 或配对物理 U/V 格点数据。若已有足够的同分母数据，直接计算；如果只有分量 SSE（当前公开 `final_s42.json` 仅列分量），**标注 NOT_COMPUTABLE_FROM_SAVED_SSE**，不得近似、不得重跑模型/原始评分。等下一次独立获授权的 GPU 评价时一次性加入真正 WS10。保留 U10/V10 分量作为当前诊断。
+- 对 WS10：检查**已保存**的预测/目标风速 SSE 或配对物理 U/V 格点数据。若已有足够的同分母数据，直接计算；如果只有分量 SSE（当前公开 `final_s42.json` 仅列分量），**标注 NOT_COMPUTABLE_FROM_SAVED_SSE**，不得近似、不得重跑模型/原始评分。等下一次独立获授权的 GPU 评价时一次性加入真正 WS10：评估遍对每周期每臂调用 `wb2.speed_sse` 保存逐格点模长 SSE 到逐周期记录 `sse_extra.ws10[arm]` 与汇总 `physical_rmse_extra.ws10[arm]`，`wb2.headline_from_records` 在两键齐全时按同样的两路径一致性检查计算（单边存在则拒绝）。保留 U10/V10 分量作为当前诊断。
 - 此项是既有数据的纯 CPU 统计后处理，新增 GPU=0；不修改原评分入口/历史授权或 rerun `decide`，不重新训练、不重新前向、不读取 2022/2023 数值。新增代码若需要，必须依现行 Skill/门禁进行独立、非覆盖旧输出的只读后处理；不为补指标重签历史复用链。将报告、数值小表与独立复算依据写到 `docs/experiment_logs/` 并补索引和注册表链接，提交推送后停止。
 - 项目相应未来正式实验在各自计划中加入这七指标及必要 WS10 SSE，按预算一次生成所需证据；本规范不是额外 GPU 或数据授权。不要将指标选择混同模型改变。
