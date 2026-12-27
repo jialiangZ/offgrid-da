@@ -743,7 +743,8 @@ def cmd_score(a) -> int:
         st = S.read_state()
         if st.get("state") not in ("S43_TRAINED", "S43_SCORING", "S43_SCORED"):
             raise SystemExit(f"formal scoring requires S43_TRAINED (both seeds), found {st.get('state')!r}")
-    dev_info = R.device_guard(); device = torch.device("cuda:0")
+    dev_info = ({"note": "same-process diagnostic smoke on the already guarded GPU", "cuda_visible_devices": os.environ.get("CUDA_VISIBLE_DEVICES")} if (smoke and os.environ.get("OFFGRID_DA_S43_SMOKE_SAME_PROCESS") == "1") else R.device_guard())
+    device = torch.device("cuda:0")
     torch.set_num_threads(4); torch.backends.cuda.matmul.allow_tf32 = False; torch.backends.cudnn.allow_tf32 = False; TR.enable_deterministic()
     _ledger_baseline()
     outd = (smoke_dir() / "score_s43") if smoke else (p3_dir() / f"s{seed}")
@@ -961,7 +962,7 @@ def cmd_score(a) -> int:
 
 # ============================================================================================== P1: smoke (diagnostic, GPU)
 def cmd_smoke(a) -> int:
-    S.require_authorization("smoke", formal=False); _ledger_baseline(); R.device_guard(); g = R.pick_idle_gpu(3)
+    S.require_authorization("smoke", formal=False); _ledger_baseline(); os.environ["OFFGRID_DA_S43_SMOKE_SAME_PROCESS"] = "1"; R.device_guard(); g = R.pick_idle_gpu(3)
     if os.environ.get("CUDA_VISIBLE_DEVICES") not in ("2", "3"):
         raise SystemExit("smoke must run on the pinned GPU 2/3")
     torch.set_num_threads(4); torch.backends.cuda.matmul.allow_tf32 = False; torch.backends.cudnn.allow_tf32 = False; TR.enable_deterministic()
@@ -975,10 +976,10 @@ def cmd_smoke(a) -> int:
     seg = tr1.run(stop_after_steps=8); rec["seg1"] = {k: seg[k] for k in ("status", "step", "train_seconds", "peak_MiB")}
     rec["seg1_sha_u"] = TR.param_sha(tr1.system.u); rec["seg1_sha_ema"] = shadow_dict_sha(tr1.ema)
     rk = torch.load(outd / "run_a/last.pt", map_location="cpu", weights_only=False); rec["last_step"] = int(rk["step"]); del tr1, rk
-    tr2 = TR.Trainer("REAL", 43, outd / "run_a", **kw); seg2 = tr2.run(resume=outd / "run_a/last.pt", stop_after_steps=4)
+    tr2 = TR.Trainer("REAL", 43, outd / "run_a", guard=False, **kw); seg2 = tr2.run(resume=outd / "run_a/last.pt", stop_after_steps=4)
     rec["seg2"] = {k: seg2[k] for k in ("status", "step", "train_seconds")}; rec["resume_step"] = int(seg2["step"]); rec["resumed_from"] = getattr(tr2, "resumed_from", None)
     sha_u_2 = TR.param_sha(tr2.system.u); sha_ema_2 = shadow_dict_sha(tr2.ema); del tr2
-    tr3 = TR.Trainer("REAL", 43, outd / "run_b", **kw); seg3 = tr3.run(stop_after_steps=12)
+    tr3 = TR.Trainer("REAL", 43, outd / "run_b", guard=False, **kw); seg3 = tr3.run(stop_after_steps=12)
     rec["uninterrupted_step"] = int(seg3["step"]); rec["resume_matches_uninterrupted_u_bitwise"] = sha_u_2 == TR.param_sha(tr3.system.u)
     rec["resume_matches_uninterrupted_ema_bitwise"] = sha_ema_2 == shadow_dict_sha(tr3.ema)
     rec["best_pt_exists"] = (outd / "run_a/best.pt").exists() and (outd / "run_a/last.pt").exists(); del tr3
