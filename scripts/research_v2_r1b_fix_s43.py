@@ -1188,7 +1188,7 @@ def cmd_decide(a) -> int:
     print("DECISION", json.dumps({"verdict": verdict, "s43_single": res["single_seed_s43"]["verdict"], "single_s42_recomputed": res["single_seed_s42_recomputed"]["verdict"], "J": res["J"], "joint_gains_pct": res["joint_gains_pct"],
                                   "joint_ci95": {p: {"lo": res["bootstrap_main"][p]["joint"]["lo"], "hi": res["bootstrap_main"][p]["joint"]["hi"]} for p in ("REAL_vs_META", "REAL_vs_NC")},
                                   "s43_ci95": {p: {"lo": res["bootstrap_main"][p]["per_seed"][43]["lo"], "hi": res["bootstrap_main"][p]["per_seed"][43]["hi"]} for p in ("REAL_vs_META", "REAL_vs_NC")},
-                                  "criteria": res["dual"]["detail"], "headline_joint": {m: {p: [round(v["joint"]["gain_pct"], 4), round(v["joint"]["ci95"]["lo"], 4), round(v["joint"]["ci95"]["hi"], 4)] for p in ("REAL_vs_META", "REAL_vs_NC")} for m, v in res["headline_gains"].items()},
+                                  "criteria": res["dual"]["detail"], "headline_joint": {m: {p: [round(v["joint"][p]["gain_pct"], 4), round(v["joint"][p]["ci95"]["lo"], 4), round(v["joint"][p]["ci95"]["hi"], 4)] for p in ("REAL_vs_META", "REAL_vs_NC")} for m, v in res["headline_gains"].items()},
                                   "hedout_T2M": {str(s): {k: res["heldout"][s]["direction"][k] for k in ("T2M_report_REAL_vs_META_pct", "T2M_report_REAL_vs_NC_pct", "T2M_station_REAL_vs_META_pct", "T2M_station_REAL_vs_NC_pct")} for s in SEEDS}}), flush=True)
     return 0 if verdict != "R1BFIX_DUAL_BLOCKED" else 1
 
