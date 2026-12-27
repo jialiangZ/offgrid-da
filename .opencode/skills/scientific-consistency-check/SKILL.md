@@ -3,12 +3,11 @@ name: scientific-consistency-check
 description: >-
   offgrid-da project skill: keep physical meaning, mathematical definitions, tensor semantics and code consistent along the whole
   computation pipeline (data loading, mapping, units, alignment, masks, splits, normalisation, model tensor ops, loss, metrics,
-  caches, checkpoints, interfaces). Carries the device policy: GPU code is debugged only on an idle GPU 2/3, never on the CPU; the
-  consistency gate is required before a formal launch, never before GPU debugging. Use for any change under src/, scripts/,
-  configs/, for GPU debugging / smoke / preflight questions, before a formal run, and when a result looks too clean or wrong.
-  Triggers: 一致性检查, 科学一致性, 新息, 归一化, 单位, 量纲, 张量语义, shape, 站点身份, 分母, 契约, 数据流, 调试, 冒烟, 预检,
-  CPU 调试, GPU 2, GPU 3, debug, smoke, preflight, CPU, launch, 启动, consistency check, contract, innovation, normalisation,
-  unit, layout, identity, denominator, interface.
+  caches, checkpoints, interfaces). Carries the device policy: GPU code is debugged only on an idle GPU 2/3; the consistency gate is
+  required before a formal launch, never before GPU debugging. Use for any change under src/, scripts/, configs/, for GPU debugging /
+  smoke / preflight questions, before a formal run, and when a result looks too clean or wrong.
+  Triggers: 一致性检查, 科学一致性, 新息, 归一化, 单位, 量纲, 张量语义, shape, 站点身份, 分母, 契约, 数据流, 调试, 冒烟, 预检, GPU 2, GPU 3,
+  debug, smoke, preflight, launch, 启动, consistency check, contract, innovation, normalisation, unit, layout, identity, denominator, interface.
 ---
 
 # Scientific consistency check (offgrid-da)
@@ -21,10 +20,9 @@ known-answer case **plus** a counter-example the wrong implementation fails, or 
 
 ## Device policy (2026-12-26)
 
-Debug GPU code **only on an idle GPU 2/3**, through the real device, loader, process and entry point. **Never on the CPU**: a CPU run
-of GPU code (dry-run, smoke, replay, forward, "CPU-equivalent") is not a debugging step and not evidence. Device-independent checks
-and the gate are formal-launch evidence, not a precondition for debugging. Keep diagnostics time-bounded, keep their output, count
-GPU time.
+Debug GPU code **only on an idle GPU 2/3**, through the real device, loader, process and entry point. Device-independent checks and
+the gate are formal-launch evidence, not a precondition for debugging. Keep diagnostics time-bounded, keep their output, count GPU
+time.
 
 ## Procedure
 
