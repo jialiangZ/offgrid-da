@@ -198,8 +198,11 @@ def _finish_diag(scope: str, gpu: int, ids: list[str], lock_p: Path) -> int:
 
 def cmd_diag(a) -> int:
     R2.require_run_id()
-    if R2.read_state().get("state") != "R2_PREREGISTERED":
-        raise SystemExit(f"diag requires R2_PREREGISTERED, found {R2.read_state().get('state')!r}")
+    st_now = R2.read_state().get("state")
+    if st_now not in ("R2_PREREGISTERED", "R2_READY_FOR_FORECAST"):
+        raise SystemExit(f"diag requires R2_PREREGISTERED or R2_READY_FOR_FORECAST (revalidation), found {st_now!r}")
+    if st_now == "R2_READY_FOR_FORECAST":
+        R2.ledger_add("note", stage="R2.1-diag-revalidation", reason="engineering seam-check fix before formal retry")
     lock_p = R2.RUN_DIR / "prereg/input_lock.json"
     if not lock_p.is_file():
         raise SystemExit("prereg input_lock missing")

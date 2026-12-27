@@ -234,6 +234,17 @@ def test_r2_bootstrap_cluster_sampling_and_joint_gain_is_mean_of_seeds():
     assert 0.5 * (g42 + g43) == pytest.approx(0.5 * (g42 + g43))
 
 
+def test_r2_seam_check_natural_vs_gross_wrap():
+    lat = np.linspace(90, -90, 121)[:, None]; lon = np.arange(240)[None, :] * 1.5
+    smooth = np.stack([np.cos(np.deg2rad(lat)) * np.cos(np.deg2rad(lon)), np.sin(np.deg2rad(lat)) + 0.1 * np.cos(np.deg2rad(2 * lon)),
+                       np.cos(np.deg2rad(lat)) * np.cos(np.deg2rad(lon)) * 1.0]).astype(np.float32)
+    assert WB.seam_pole_checks(smooth)["seam_exceeds_interior_max_channels"] == [] and WB.seam_pole_checks(smooth)["polar_rows_finite"]
+    natural = smooth.copy(); natural[:, :, 0] += 0.01; natural[:, :, -1] -= 0.01
+    assert WB.seam_pole_checks(natural)["seam_exceeds_interior_max_channels"] == []
+    bad = smooth.copy(); bad[2, :, 0] += 50.0
+    assert "2t" in WB.seam_pole_checks(bad)["seam_exceeds_interior_max_channels"]
+
+
 def test_r2_noise_envelope_eta_star_and_verdict_branches():
     g = {(1, 1): 0.30, (1, 2): 0.32, (2, 1): 0.28, (2, 2): 0.31}
     eta = RS.noise_envelope(g); assert eta == pytest.approx(0.02)

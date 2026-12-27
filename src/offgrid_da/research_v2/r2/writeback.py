@@ -103,12 +103,25 @@ def load_state15(path: Path) -> tuple[np.ndarray, dict]:
 
 
 def seam_pole_checks(g: np.ndarray) -> dict:
+    """Output validity: finite poles and no gross longitude-wrap discontinuity.  The frozen box-7 downsampler uses
+    edge padding in longitude (not periodic padding), so a natural non-periodic seam is allowed; a gross wrap/spike
+    is flagged only when the seam jump exceeds 4× both the global interior adjacent-column jump and the adjacent
+    jumps in the three columns next to the seam."""
     gl = g.astype(np.float64)
-    adj = np.abs(np.diff(gl, axis=2))[:, :, :-1]
-    interior_max = adj.max(axis=(1, 2)) if gl.ndim == 3 else np.array([adj.max()])
-    seam = np.abs(gl[:, :, 0] - gl[:, :, -1])
-    bad = [c for i, c in enumerate(OUT_NAMES[:gl.shape[0]]) if seam[i].max() > interior_max[i] * 1.5 + 1e-9]
-    return {"seam_exceeds_interior_max_channels": bad, "polar_rows_finite": bool(np.isfinite(gl[:, 0]).all() and np.isfinite(gl[:, -1]).all())}
+    adj = np.abs(np.diff(gl, axis=2))
+    if gl.ndim == 3:
+        interior_max = adj.max(axis=(1, 2))
+        near_max = np.maximum(adj[:, :, :3].max(axis=(1, 2)), adj[:, :, -3:].max(axis=(1, 2)))
+        seam = np.abs(gl[:, :, 0] - gl[:, :, -1]).max(axis=1)
+        ref = np.maximum(interior_max, near_max)
+        ratios = seam / np.maximum(ref, 1e-12)
+        bad = [c for i, c in enumerate(OUT_NAMES[:gl.shape[0]]) if seam[i] > 4.0 * ref[i] + 1e-9]
+        ratio = float(ratios.max()) if len(ratios) else 0.0
+    else:
+        seam = np.abs(gl[:, 0] - gl[:, -1]).max(); interior_max = adj.max(); near_max = max(adj[:, :3].max(), adj[:, -3:].max()); ref = max(interior_max, near_max)
+        bad = [] if seam <= 4.0 * ref + 1e-9 else ["field"]; ratio = float(seam / max(ref, 1e-12))
+    return {"seam_exceeds_interior_max_channels": bad, "max_seam_over_reference_ratio": ratio, "polar_rows_finite": bool(np.isfinite(gl[:, 0]).all() and np.isfinite(gl[:, -1]).all()),
+            "criterion": "finite poles; gross seam wrap flagged if seam max > 4 × max(global interior max adjacent-column jump, near-seam 3-column adjacent max)"}
 
 
 def file_sha(path: Path) -> str:

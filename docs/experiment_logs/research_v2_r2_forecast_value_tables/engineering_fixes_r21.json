@@ -88,7 +88,7 @@
    "id": 11,
    "where": "scripts/research_v2_r2_selfcheck.py",
    "issue": "selfcheck non-cohort list accidentally contained a fixed 20210705T06Z cycle",
-   "fix": "replace with non-cohort 20210716? -> 20210706T00Z and 20211205T01Z",
+   "fix": "replace with non-cohort 20210706T00Z and 20211205T01Z",
    "semantic_change": false,
    "file_sha256_now": "875958519fd29140842ce5cfde433f78a32a5221a8322e2ebfa5d4fa71f78bfa"
   },
@@ -99,6 +99,21 @@
    "fix": "last rc=0 per-stage measurement list; added diag-summary subcommand; no worker path change",
    "semantic_change": false,
    "file_sha256_now": "2ee81da06f3ec0d5e486c2da9262b182d1613ad9949e3bb50500c53d6a0b968f"
+  },
+  {
+   "id": 13,
+   "where": "src/offgrid_da/research_v2/r2/writeback.py",
+   "issue": "seam heuristic (1.5x global interior adjacent max) false-failed natural v_850 at 20210805T18Z BG/1 in formal attempt 1; frozen box-7 D uses edge padding so natural seams can slightly exceed global interior max",
+   "fix": "robust gross-wrap criterion: flag only seam max > 4x max(global interior adjacent-column max, near-seam 3-column adjacent max); still flags gross wrap/spike (counter-example +50), no model/data/normalisation change",
+   "semantic_change": "output-validity engineering check only; raw fields unchanged; formal attempt 1 aborted and archived, full formal rerun after re-diagnostic and re-gate",
+   "observed_failure": "formal attempt 1 cycle 20210805T18Z BG/1 seam_exceeds_interior_max_channels=['v_850'] at 16:33Z; GPU2 queue stopped cleanly; no partial outputs reused"
+  },
+  {
+   "id": 14,
+   "where": "scripts/research_v2_r2_run.py",
+   "issue": "diag refused in R2_READY_FOR_FORECAST during planned engineering revalidation after formal attempt 1 abort",
+   "fix": "allow diag revalidation in ready state with ledger note; formal rerun uses --resume? no: archive failed formal dir and run full fresh formal on new diagnosis/gate",
+   "semantic_change": false
   }
  ]
 }

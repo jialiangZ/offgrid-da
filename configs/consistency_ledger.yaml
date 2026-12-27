@@ -756,6 +756,7 @@ areas:
         tests:
           - tests/test_research_v2_r2.py::test_r2_upsample_explicit_longitude_reference_and_r0_counterexample
           - tests/test_research_v2_r2.py::test_r2_writeback_zero_invariance_and_constant_conservation
+          - tests/test_research_v2_r2.py::test_r2_seam_check_natural_vs_gross_wrap
         evidence: [reference, analytic, counter_example, invariance]
       - id: r2_access_cycle_and_kind_whitelist
         statement: >-
