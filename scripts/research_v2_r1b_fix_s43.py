@@ -145,8 +145,14 @@ def cmd_prereg(a) -> int:
     X.require_run_id()
     if not S.plan_checks()["ok"]:
         raise SystemExit(f"S43 plan check failed: {json.dumps(S.plan_checks())}")
-    if S.state_path().exists() and S.read_state().get("state") != "S43_PREREGISTERED":
-        raise SystemExit(f"prereg already registered: state {S.read_state().get('state')!r}")
+    st_ = S.read_state() if S.state_path().exists() else {"state": "S43_PREREGISTERED"}
+    if st_.get("state") not in ("S43_PREREGISTERED", "S43_BLOCKED"):
+        raise SystemExit(f"prereg already registered and past P1: state {st_.get('state')!r}")
+    if st_.get("state") == "S43_BLOCKED":                                                               # re-register a pre-training engineering block: archive the marker (never delete) and rewrite the authorisation for the new tree
+        hist_ = S.s43_dir() / "history"; hist_.mkdir(parents=True, exist_ok=True)
+        for p_ in sorted(S.run_dir().glob("BLOCKED*")):
+            import shutil as _sh
+            _sh.move(str(p_), str(hist_ / (p_.name + ".archived"))); X.ledger_add("note", stage="S43-reprereg", archived_block=p_.name, note="pre-training engineering block archived; authorisation rewritten for the current committed tree")
     info = X.ensure_run_root()
     if X.RUN_ID in (S.S43["old_fix_run_id"], X.R1BFIX["old_r1b_run_id"]):
         raise SystemExit("the new run id must differ from the historical runs")
