@@ -1067,6 +1067,9 @@ def cmd_authorize(a) -> int:
     from offgrid_da.consistency import guard as G
     chk = G.require_pass_record(p, repo_root=ROOT, quiet=True, require_gpu_evidence=bool(rec.get("gpu_code_touched")))
     doc = {"record": str(p.relative_to(ROOT)), "sha256": R.sha256_file(p), "git_head": rec.get("git_head"), "status": rec.get("status"), "code_fingerprint": rec.get("code_fingerprint"), "gpu_evidence": rec.get("gpu_evidence")}
+    if a.rebind_code:
+        a_ = json.loads(S.authorization_path().read_text()); hist = a_.setdefault("history", []); hist.append({"at": R.timestamp(), "event": "rebind_code_and_record", "previous_code": a_.get("code"), "previous_consistency": a_.get("consistency"), "reason": a.reason or "post-formal engineering fix: re-gated tree + record rebound (unchanged scope / budget / anchors)"})
+        a_["code"] = {"git_head": R.git_head(), "code_sha256": S.code_sha256(), "committed": not S.code_dirty()}; a_["consistency"] = None; R.atomic_json(S.authorization_path(), a_)
     S.bind_consistency(doc)
     print("AUTHORIZE", json.dumps({"bound": doc["record"], "sha256": doc["sha256"], "git_head": doc["git_head"], "gpu_evidence_n": len(doc["gpu_evidence"] or [])}), flush=True); return 0
 
@@ -1166,7 +1169,7 @@ def cmd_decide(a) -> int:
     dec = {"experiment_id": S.EXP_ID, "substage": S.SUBSTAGE, "stage": "P3", "verdict": verdict, "at": R.timestamp(), "git_head": R.git_head(), "run_id": X.RUN_ID, "plan_commit": S.S43["plan_commit"],
            "dual_verdict": res["dual"], "single_seed_s43": res["single_seed_s43"], "single_seed_s42_old": {"verdict": s42_old_dec.get("verdict"), "J": s42_old_dec["J"]}, "single_seed_s42_recomputed": res["single_seed_s42_recomputed"],
            "gains_pct_J": res["gains_pct"], "joint_gains_pct_J": res["joint_gains_pct"], "bootstrap_main": res["bootstrap_main"], "bonferroni_97p5": res["bonferroni_97p5"], "holm_p": res["holm_p"], "J": res["J"],
-           "headline_gains_joint": {m: {p: v["joint"] for p, v in g.items()} for m, g in res["headline_gains"].items()}, "protections_real_vs_nc": {k: v for k, v in res["protections"].items() if k.startswith("REAL")},
+           "headline_gains_joint": {m: {p: {"gain_pct": v["gain_pct"], "ci95": v["ci95"], "per_seed": v["per_seed"]} for p, v in g["joint"].items()} for m, g in res["headline_gains"].items()}, "protections_real_vs_nc": {k: v for k, v in res["protections"].items() if k.startswith("REAL")},
            "protections_meta_vs_nc": {k: v for k, v in res["protections"].items() if k.startswith("META")}, "stability": res["stability"],
            "heldout": {"direction": {str(s): res["heldout"][s]["direction"] for s in SEEDS}, "bootstrap": {str(s): res["heldout"][s]["bootstrap"] for s in SEEDS}, "joint_bootstrap": res["heldout_joint"],
                        "support": {str(s): {"n_T2M_records": res["heldout"][s]["n_T2M_records"], "n_stations_T2M": res["heldout"][s]["n_stations_T2M"], "n_stations_with_reports": res["heldout"][s]["n_stations_with_reports"]} for s in SEEDS}},
