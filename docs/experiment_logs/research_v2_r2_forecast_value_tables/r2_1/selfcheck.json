@@ -1,0 +1,473 @@
+{
+ "schema": "research_v2_r2.selfcheck/1",
+ "run_id": "20261227T075200Z",
+ "at": "2026-12-27T16:22:47",
+ "lock_sha256": "8dfbf54eaf3e163e0a4604db83e4f563db06802a73acba68f829ee7a70dbf143",
+ "checks": [
+  {
+   "name": "sealed:r2_da_context:background:20220105T00Z",
+   "ok": true,
+   "detail": "SealedYearError"
+  },
+  {
+   "name": "sealed:r2_da_context:era5_t:20220105T00Z",
+   "ok": true,
+   "detail": "SealedYearError"
+  },
+  {
+   "name": "sealed:r2_da_context:era5_t6:20220105T00Z",
+   "ok": true,
+   "detail": "SealedYearError"
+  },
+  {
+   "name": "sealed:r2_da_context:frame:20220105T00Z",
+   "ok": true,
+   "detail": "SealedYearError"
+  },
+  {
+   "name": "sealed:r2_forecast_context:background:20220105T00Z",
+   "ok": true,
+   "detail": "SealedYearError"
+  },
+  {
+   "name": "sealed:r2_forecast_context:era5_t:20220105T00Z",
+   "ok": true,
+   "detail": "SealedYearError"
+  },
+  {
+   "name": "sealed:r2_forecast_context:era5_t6:20220105T00Z",
+   "ok": true,
+   "detail": "SealedYearError"
+  },
+  {
+   "name": "sealed:r2_forecast_context:frame:20220105T00Z",
+   "ok": true,
+   "detail": "SealedYearError"
+  },
+  {
+   "name": "sealed:r2_eval_target:background:20220105T00Z",
+   "ok": true,
+   "detail": "SealedYearError"
+  },
+  {
+   "name": "sealed:r2_eval_target:era5_t:20220105T00Z",
+   "ok": true,
+   "detail": "SealedYearError"
+  },
+  {
+   "name": "sealed:r2_eval_target:era5_t6:20220105T00Z",
+   "ok": true,
+   "detail": "SealedYearError"
+  },
+  {
+   "name": "sealed:r2_eval_target:frame:20220105T00Z",
+   "ok": true,
+   "detail": "SealedYearError"
+  },
+  {
+   "name": "sealed:r2_metadata:background:20220105T00Z",
+   "ok": true,
+   "detail": "SealedYearError"
+  },
+  {
+   "name": "sealed:r2_metadata:era5_t:20220105T00Z",
+   "ok": true,
+   "detail": "SealedYearError"
+  },
+  {
+   "name": "sealed:r2_metadata:era5_t6:20220105T00Z",
+   "ok": true,
+   "detail": "SealedYearError"
+  },
+  {
+   "name": "sealed:r2_metadata:frame:20220105T00Z",
+   "ok": true,
+   "detail": "SealedYearError"
+  },
+  {
+   "name": "sealed:r2_da_context:background:20230105T00Z",
+   "ok": true,
+   "detail": "SealedYearError"
+  },
+  {
+   "name": "sealed:r2_da_context:era5_t:20230105T00Z",
+   "ok": true,
+   "detail": "SealedYearError"
+  },
+  {
+   "name": "sealed:r2_da_context:era5_t6:20230105T00Z",
+   "ok": true,
+   "detail": "SealedYearError"
+  },
+  {
+   "name": "sealed:r2_da_context:frame:20230105T00Z",
+   "ok": true,
+   "detail": "SealedYearError"
+  },
+  {
+   "name": "sealed:r2_forecast_context:background:20230105T00Z",
+   "ok": true,
+   "detail": "SealedYearError"
+  },
+  {
+   "name": "sealed:r2_forecast_context:era5_t:20230105T00Z",
+   "ok": true,
+   "detail": "SealedYearError"
+  },
+  {
+   "name": "sealed:r2_forecast_context:era5_t6:20230105T00Z",
+   "ok": true,
+   "detail": "SealedYearError"
+  },
+  {
+   "name": "sealed:r2_forecast_context:frame:20230105T00Z",
+   "ok": true,
+   "detail": "SealedYearError"
+  },
+  {
+   "name": "sealed:r2_eval_target:background:20230105T00Z",
+   "ok": true,
+   "detail": "SealedYearError"
+  },
+  {
+   "name": "sealed:r2_eval_target:era5_t:20230105T00Z",
+   "ok": true,
+   "detail": "SealedYearError"
+  },
+  {
+   "name": "sealed:r2_eval_target:era5_t6:20230105T00Z",
+   "ok": true,
+   "detail": "SealedYearError"
+  },
+  {
+   "name": "sealed:r2_eval_target:frame:20230105T00Z",
+   "ok": true,
+   "detail": "SealedYearError"
+  },
+  {
+   "name": "sealed:r2_metadata:background:20230105T00Z",
+   "ok": true,
+   "detail": "SealedYearError"
+  },
+  {
+   "name": "sealed:r2_metadata:era5_t:20230105T00Z",
+   "ok": true,
+   "detail": "SealedYearError"
+  },
+  {
+   "name": "sealed:r2_metadata:era5_t6:20230105T00Z",
+   "ok": true,
+   "detail": "SealedYearError"
+  },
+  {
+   "name": "sealed:r2_metadata:frame:20230105T00Z",
+   "ok": true,
+   "detail": "SealedYearError"
+  },
+  {
+   "name": "sealed:r2_da_context:background:20240105T00Z",
+   "ok": true,
+   "detail": "SealedYearError"
+  },
+  {
+   "name": "sealed:r2_da_context:era5_t:20240105T00Z",
+   "ok": true,
+   "detail": "SealedYearError"
+  },
+  {
+   "name": "sealed:r2_da_context:era5_t6:20240105T00Z",
+   "ok": true,
+   "detail": "SealedYearError"
+  },
+  {
+   "name": "sealed:r2_da_context:frame:20240105T00Z",
+   "ok": true,
+   "detail": "SealedYearError"
+  },
+  {
+   "name": "sealed:r2_forecast_context:background:20240105T00Z",
+   "ok": true,
+   "detail": "SealedYearError"
+  },
+  {
+   "name": "sealed:r2_forecast_context:era5_t:20240105T00Z",
+   "ok": true,
+   "detail": "SealedYearError"
+  },
+  {
+   "name": "sealed:r2_forecast_context:era5_t6:20240105T00Z",
+   "ok": true,
+   "detail": "SealedYearError"
+  },
+  {
+   "name": "sealed:r2_forecast_context:frame:20240105T00Z",
+   "ok": true,
+   "detail": "SealedYearError"
+  },
+  {
+   "name": "sealed:r2_eval_target:background:20240105T00Z",
+   "ok": true,
+   "detail": "SealedYearError"
+  },
+  {
+   "name": "sealed:r2_eval_target:era5_t:20240105T00Z",
+   "ok": true,
+   "detail": "SealedYearError"
+  },
+  {
+   "name": "sealed:r2_eval_target:era5_t6:20240105T00Z",
+   "ok": true,
+   "detail": "SealedYearError"
+  },
+  {
+   "name": "sealed:r2_eval_target:frame:20240105T00Z",
+   "ok": true,
+   "detail": "SealedYearError"
+  },
+  {
+   "name": "sealed:r2_metadata:background:20240105T00Z",
+   "ok": true,
+   "detail": "SealedYearError"
+  },
+  {
+   "name": "sealed:r2_metadata:era5_t:20240105T00Z",
+   "ok": true,
+   "detail": "SealedYearError"
+  },
+  {
+   "name": "sealed:r2_metadata:era5_t6:20240105T00Z",
+   "ok": true,
+   "detail": "SealedYearError"
+  },
+  {
+   "name": "sealed:r2_metadata:frame:20240105T00Z",
+   "ok": true,
+   "detail": "SealedYearError"
+  },
+  {
+   "name": "non_cohort:r2_da_context:20210101T00Z",
+   "ok": true,
+   "detail": "RoleError"
+  },
+  {
+   "name": "non_cohort:r2_forecast_context:20210101T00Z",
+   "ok": true,
+   "detail": "RoleError"
+  },
+  {
+   "name": "non_cohort:r2_eval_target:20210101T00Z",
+   "ok": true,
+   "detail": "RoleError"
+  },
+  {
+   "name": "non_cohort:r2_metadata:20210101T00Z",
+   "ok": true,
+   "detail": "RoleError"
+  },
+  {
+   "name": "non_cohort:r2_da_context:20210706T00Z",
+   "ok": true,
+   "detail": "RoleError"
+  },
+  {
+   "name": "non_cohort:r2_forecast_context:20210706T00Z",
+   "ok": true,
+   "detail": "RoleError"
+  },
+  {
+   "name": "non_cohort:r2_eval_target:20210706T00Z",
+   "ok": true,
+   "detail": "RoleError"
+  },
+  {
+   "name": "non_cohort:r2_metadata:20210706T00Z",
+   "ok": true,
+   "detail": "RoleError"
+  },
+  {
+   "name": "non_cohort:r2_da_context:20211205T01Z",
+   "ok": true,
+   "detail": "RoleError"
+  },
+  {
+   "name": "non_cohort:r2_forecast_context:20211205T01Z",
+   "ok": true,
+   "detail": "RoleError"
+  },
+  {
+   "name": "non_cohort:r2_eval_target:20211205T01Z",
+   "ok": true,
+   "detail": "RoleError"
+  },
+  {
+   "name": "non_cohort:r2_metadata:20211205T01Z",
+   "ok": true,
+   "detail": "RoleError"
+  },
+  {
+   "name": "purpose_isolation:r2_forecast_context:era5_t",
+   "ok": true,
+   "detail": "RoleError"
+  },
+  {
+   "name": "purpose_isolation:r2_forecast_context:era5_t6",
+   "ok": true,
+   "detail": "RoleError"
+  },
+  {
+   "name": "purpose_isolation:r2_forecast_context:metar_view",
+   "ok": true,
+   "detail": "RoleError"
+  },
+  {
+   "name": "purpose_isolation:r2_forecast_context:aircraft_view",
+   "ok": true,
+   "detail": "RoleError"
+  },
+  {
+   "name": "purpose_isolation:r2_forecast_context:drifter_view",
+   "ok": true,
+   "detail": "RoleError"
+  },
+  {
+   "name": "purpose_isolation:r2_da_context:frame",
+   "ok": true,
+   "detail": "RoleError"
+  },
+  {
+   "name": "purpose_isolation:r2_da_context:frame_dependency",
+   "ok": true,
+   "detail": "RoleError"
+  },
+  {
+   "name": "purpose_isolation:r2_da_context:constants",
+   "ok": true,
+   "detail": "RoleError"
+  },
+  {
+   "name": "purpose_isolation:r2_da_context:aifs_checkpoint",
+   "ok": true,
+   "detail": "RoleError"
+  },
+  {
+   "name": "purpose_isolation:r2_da_context:era5_t",
+   "ok": true,
+   "detail": "RoleError"
+  },
+  {
+   "name": "purpose_isolation:r2_da_context:era5_t6",
+   "ok": true,
+   "detail": "RoleError"
+  },
+  {
+   "name": "purpose_isolation:r2_eval_target:frame",
+   "ok": true,
+   "detail": "RoleError"
+  },
+  {
+   "name": "purpose_isolation:r2_eval_target:frame_dependency",
+   "ok": true,
+   "detail": "RoleError"
+  },
+  {
+   "name": "purpose_isolation:r2_eval_target:constants",
+   "ok": true,
+   "detail": "RoleError"
+  },
+  {
+   "name": "purpose_isolation:r2_eval_target:aifs_checkpoint",
+   "ok": true,
+   "detail": "RoleError"
+  },
+  {
+   "name": "purpose_isolation:r2_eval_target:metar_view",
+   "ok": true,
+   "detail": "RoleError"
+  },
+  {
+   "name": "purpose_isolation:r2_eval_target:aircraft_view",
+   "ok": true,
+   "detail": "RoleError"
+  },
+  {
+   "name": "purpose_isolation:r2_eval_target:drifter_view",
+   "ok": true,
+   "detail": "RoleError"
+  },
+  {
+   "name": "purpose_isolation:r2_metadata:background",
+   "ok": true,
+   "detail": "RoleError"
+  },
+  {
+   "name": "purpose_isolation:r2_metadata:era5_t",
+   "ok": true,
+   "detail": "RoleError"
+  },
+  {
+   "name": "purpose_isolation:r2_metadata:era5_t6",
+   "ok": true,
+   "detail": "RoleError"
+  },
+  {
+   "name": "purpose_isolation:r2_metadata:frame",
+   "ok": true,
+   "detail": "RoleError"
+  },
+  {
+   "name": "frame_offset_refusal:frame:12",
+   "ok": true,
+   "detail": "PathError"
+  },
+  {
+   "name": "frame_offset_refusal:frame_dependency:6",
+   "ok": true,
+   "detail": "PathError"
+  },
+  {
+   "name": "wrong_lead_or_valid_time_refused",
+   "ok": true,
+   "detail": "{'valid_time_matches_cycle': False, 'aifs_frames_match_t_minus_12_6': False, 'frame_sha_recorded': True, 'checkpoint_sha_frozen': True, 'weight_matrices_recorded': True, 'channel_order': True, 'units_declared': True, 'shape_82x121x240': True, 'finite_DB': True, 'finite_archived': True, 'coordinates_frozen_grid': True, 'archived_sha_recorded': True, 'all': False}"
+  },
+  {
+   "name": "channel_identity",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "ws10_same_speed_opposite_direction_zero",
+   "ok": true,
+   "detail": "0.0"
+  },
+  {
+   "name": "pooled_sse_before_sqrt",
+   "ok": true,
+   "detail": "3.0"
+  },
+  {
+   "name": "mask_denominator_known_answer",
+   "ok": true,
+   "detail": "{'den_of_mask': 1.0, 'expected': 1.0}"
+  },
+  {
+   "name": "candidate_seed_binding_values",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "target_time_t_vs_t6",
+   "ok": true,
+   "detail": "['2021-01-05T00:00:00Z', '2021-01-05T06:00:00Z']"
+  },
+  {
+   "name": "no_reader_called_on_refusals",
+   "ok": true,
+   "detail": "[]"
+  }
+ ],
+ "n_checks": 92,
+ "n_passed": 92,
+ "ok": true,
+ "git_head": "30fae5050626bb4ad62f6976a05c8e7fc62ddfa4",
+ "code_sha256": "9843b743482f7881918808f38842c9c495b0107577a6669e9b0a522eff0d7d25"
+}

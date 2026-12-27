@@ -1,0 +1,34 @@
+{
+ "anchor_s43_lead0.json": {
+  "bytes": 1966,
+  "sha256": "5c8886c3c6c0565905f665e8e891f5ae9b4b6a228edba94f465a7ef58dd85a9d"
+ },
+ "control_checks.json": {
+  "bytes": 1471,
+  "sha256": "38135d38f7cb9bb5315d1b13dc09a105b4d7a18f019f946308ae994511d6fedf"
+ },
+ "diagnostic_summary.json": {
+  "bytes": 2013,
+  "sha256": "07277cd7c45e12d564c0ff9752a0b03a4ab7727995ba20019919ca959d5e484b"
+ },
+ "probe_response.json": {
+  "bytes": 20348,
+  "sha256": "dbfef38c33ef9bd2c6f71fb9105f5c54ec3d8412f1e0d7b6c46fea09fca3d5ac"
+ },
+ "ready.json": {
+  "bytes": 4381,
+  "sha256": "8f3f438f35886ef6b32870a774611fb8f38c7b8bab1ea5179b984aee07e37f69"
+ },
+ "resource_bench.json": {
+  "bytes": 50977,
+  "sha256": "eeac6df59aa44e00fef4d61c5bb76adf50a95d9ed917ec8ce7118cc55ed409f1"
+ },
+ "score_summary.json": {
+  "bytes": 21327,
+  "sha256": "64b18a7281ee9d3e3cb18e1e7d184d7874dd45f8d5891e136b59dcbcec14fc14"
+ },
+ "selfcheck.json": {
+  "bytes": 10670,
+  "sha256": "ba6fdcde710a1fc1e5f629b06bb4ba8e51dd1f1401f55dee86b0acaaf6c178e6"
+ }
+}

@@ -1,0 +1,113 @@
+{
+ "schema": "research_v2_r2.ready/1",
+ "experiment_id": "research_v2_r2_forecast_value",
+ "run_id": "20261227T075200Z",
+ "state": "R2_READY_FOR_FORECAST",
+ "at": "2026-12-27T16:24:17",
+ "consistency_record": "outputs/consistency/20261227T082410Z_30fae50_PASS.json",
+ "consistency_record_sha256": "4c005a757ec25ff4aee57f3a293c37453844ff728052ad67bbd31fcefc6cb59f",
+ "code_fingerprint": "547e54c3162303114b876f3ae7c7c54c3c4da27c97be2af4cdea3da06e532202",
+ "record_git_head": "30fae5050626bb4ad62f6976a05c8e7fc62ddfa4",
+ "current_git_head": "30fae5050626bb4ad62f6976a05c8e7fc62ddfa4",
+ "areas": [
+  "core.layout_and_single_source",
+  "substage.r2_forecast_value_pilot",
+  "data.split_and_access",
+  "evaluation.denominators_and_pooling"
+ ],
+ "gpu_evidence": [
+  {
+   "path": "outputs/consistency/gpu_evidence/20261227T0815Z_r2_diag_anchor_s43_lead0.json",
+   "label": "r2_diag",
+   "sha256": "5c8886c3c6c0565905f665e8e891f5ae9b4b6a228edba94f465a7ef58dd85a9d",
+   "bytes": 1966
+  },
+  {
+   "path": "outputs/consistency/gpu_evidence/20261227T0815Z_r2_diag_control_checks.json",
+   "label": "r2_diag",
+   "sha256": "38135d38f7cb9bb5315d1b13dc09a105b4d7a18f019f946308ae994511d6fedf",
+   "bytes": 1471
+  },
+  {
+   "path": "outputs/consistency/gpu_evidence/20261227T0815Z_r2_diag_cycle_record_20210105T00Z.json",
+   "label": "r2_diag",
+   "sha256": "8043d4ab36e7e34fbea0b1dfbf2d663e3487515007a36f45d7b729ccd1e96549",
+   "bytes": 215694
+  },
+  {
+   "path": "outputs/consistency/gpu_evidence/20261227T0815Z_r2_diag_cycle_record_20210405T00Z.json",
+   "label": "r2_diag",
+   "sha256": "b9fe2c669ca945509952d97aa910808add884249f7b093fd9ab5bb6c8494ec9b",
+   "bytes": 215695
+  },
+  {
+   "path": "outputs/consistency/gpu_evidence/20261227T0815Z_r2_diag_cycle_record_20210705T00Z.json",
+   "label": "r2_diag",
+   "sha256": "4005889e07b9f218ec66071c67890ca21a4c6a2a39e8ac2428f10b7660e80931",
+   "bytes": 215630
+  },
+  {
+   "path": "outputs/consistency/gpu_evidence/20261227T0815Z_r2_diag_cycle_record_20211005T00Z.json",
+   "label": "r2_diag",
+   "sha256": "9bd9e11e56b3d96b3e60d9ce01a5ca8a4f4fbc1cbe99a2aadd867ae992542f3a",
+   "bytes": 215611
+  },
+  {
+   "path": "outputs/consistency/gpu_evidence/20261227T0815Z_r2_diag_diagnostic_summary.json",
+   "label": "r2_diag",
+   "sha256": "07277cd7c45e12d564c0ff9752a0b03a4ab7727995ba20019919ca959d5e484b",
+   "bytes": 2013
+  },
+  {
+   "path": "outputs/consistency/gpu_evidence/20261227T0815Z_r2_diag_probe_response.json",
+   "label": "r2_diag",
+   "sha256": "dbfef38c33ef9bd2c6f71fb9105f5c54ec3d8412f1e0d7b6c46fea09fca3d5ac",
+   "bytes": 20348
+  },
+  {
+   "path": "outputs/consistency/gpu_evidence/20261227T0815Z_r2_diag_resource_bench.json",
+   "label": "r2_diag",
+   "sha256": "eeac6df59aa44e00fef4d61c5bb76adf50a95d9ed917ec8ce7118cc55ed409f1",
+   "bytes": 50977
+  },
+  {
+   "path": "outputs/consistency/gpu_evidence/20261227T0815Z_r2_diag_restart_20210105T00Z.json",
+   "label": "r2_diag",
+   "sha256": "02b723892aab294ae5c2e4f662f79157ea47c2ae4adacc2ba876b807d8f5a50f",
+   "bytes": 3332
+  },
+  {
+   "path": "outputs/consistency/gpu_evidence/20261227T0815Z_r2_diag_restart_20210405T00Z.json",
+   "label": "r2_diag",
+   "sha256": "af3cb0fcdb92ef3101ae9902d9d1cbf2ee57b326353f21ff2f42a584069e5b63",
+   "bytes": 3332
+  },
+  {
+   "path": "outputs/consistency/gpu_evidence/20261227T0815Z_r2_diag_restart_20210705T00Z.json",
+   "label": "r2_diag",
+   "sha256": "7b286884a7a570f8bc04e943a273afd82a690587fef6d4832430df7093478f0d",
+   "bytes": 3332
+  },
+  {
+   "path": "outputs/consistency/gpu_evidence/20261227T0815Z_r2_diag_restart_20211005T00Z.json",
+   "label": "r2_diag",
+   "sha256": "8a2ef3f88180218132022e1ddcd80524f1c7b15350d525844a2f0919dcaf1484",
+   "bytes": 3332
+  },
+  {
+   "path": "outputs/consistency/gpu_evidence/20261227T0815Z_r2_diag_score_summary.json",
+   "label": "r2_diag",
+   "sha256": "64b18a7281ee9d3e3cb18e1e7d184d7874dd45f8d5891e136b59dcbcec14fc14",
+   "bytes": 21327
+  },
+  {
+   "path": "outputs/consistency/gpu_evidence/20261227T0815Z_r2_diag_selfcheck.json",
+   "label": "r2_diag",
+   "sha256": "ba6fdcde710a1fc1e5f629b06bb4ba8e51dd1f1401f55dee86b0acaaf6c178e6",
+   "bytes": 10670
+  }
+ ],
+ "diagnostic_summary_sha256": "07277cd7c45e12d564c0ff9752a0b03a4ab7727995ba20019919ca959d5e484b",
+ "git_head": "30fae5050626bb4ad62f6976a05c8e7fc62ddfa4",
+ "code_sha256": "9843b743482f7881918808f38842c9c495b0107577a6669e9b0a522eff0d7d25"
+}

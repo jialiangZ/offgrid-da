@@ -1,0 +1,113 @@
+{
+ "scope": "diag",
+ "ids": [
+  "20210105T00Z",
+  "20210405T00Z",
+  "20210705T00Z",
+  "20211005T00Z"
+ ],
+ "anchor_by_seed": {
+  "42": {
+   "arms": {
+    "bg": {
+     "n": 4,
+     "bitwise_equal": 4,
+     "max_abs_diff": 0.0,
+     "max_rel_diff": 0.0
+    },
+    "nc": {
+     "n": 4,
+     "bitwise_equal": 4,
+     "max_abs_diff": 0.0,
+     "max_rel_diff": 0.0
+    },
+    "META_ema": {
+     "n": 4,
+     "bitwise_equal": 4,
+     "max_abs_diff": 0.0,
+     "max_rel_diff": 0.0
+    },
+    "REAL_ema": {
+     "n": 4,
+     "bitwise_equal": 4,
+     "max_abs_diff": 0.0,
+     "max_rel_diff": 0.0
+    }
+   },
+   "ws10": {
+    "bg": {
+     "n": 4,
+     "bitwise_equal": 4,
+     "max_abs_diff": 0.0
+    },
+    "nc": {
+     "n": 4,
+     "bitwise_equal": 4,
+     "max_abs_diff": 0.0
+    },
+    "META_ema": {
+     "n": 4,
+     "bitwise_equal": 4,
+     "max_abs_diff": 0.0
+    },
+    "REAL_ema": {
+     "n": 4,
+     "bitwise_equal": 4,
+     "max_abs_diff": 0.0
+    }
+   }
+  },
+  "43": {
+   "arms": {
+    "bg": {
+     "n": 0,
+     "bitwise_equal": 0,
+     "max_abs_diff": 0.0,
+     "max_rel_diff": 0.0
+    },
+    "nc": {
+     "n": 4,
+     "bitwise_equal": 4,
+     "max_abs_diff": 0.0,
+     "max_rel_diff": 0.0
+    },
+    "META_ema": {
+     "n": 4,
+     "bitwise_equal": 4,
+     "max_abs_diff": 0.0,
+     "max_rel_diff": 0.0
+    },
+    "REAL_ema": {
+     "n": 4,
+     "bitwise_equal": 4,
+     "max_abs_diff": 0.0,
+     "max_rel_diff": 0.0
+    }
+   },
+   "ws10": {
+    "bg": {
+     "n": 0,
+     "bitwise_equal": 0,
+     "max_abs_diff": 0.0
+    },
+    "nc": {
+     "n": 4,
+     "bitwise_equal": 4,
+     "max_abs_diff": 0.0
+    },
+    "META_ema": {
+     "n": 4,
+     "bitwise_equal": 4,
+     "max_abs_diff": 0.0
+    },
+    "REAL_ema": {
+     "n": 4,
+     "bitwise_equal": 4,
+     "max_abs_diff": 0.0
+    }
+   }
+  }
+ },
+ "bitwise_all": true,
+ "rule": "R2 archived-xb lead0 SSE (BG/NC/META/REAL, seeds 42/43) reproduced against S43 full-scoring records; each array must be bitwise equal"
+}
