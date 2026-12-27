@@ -1,0 +1,26 @@
+{
+ "aifs_lock.json": {
+  "bytes": 1550,
+  "sha256": "727c9c357dfa910d254ba953154e8615c7a4b13c463bfd0514a5ec88e469df23"
+ },
+ "candidates.json": {
+  "bytes": 8227,
+  "sha256": "8f5b934350acc8e055c76f4c0d74142bbcf9794fd581d9e34028a404a540a57a"
+ },
+ "input_lock.json": {
+  "bytes": 75702,
+  "sha256": "8dfbf54eaf3e163e0a4604db83e4f563db06802a73acba68f829ee7a70dbf143"
+ },
+ "preregistration.json": {
+  "bytes": 1571,
+  "sha256": "233b7bddc2d9e380aa3b89d8734724d620676d033297057ac37b1240fc08b7b6"
+ },
+ "protocol.json": {
+  "bytes": 24085,
+  "sha256": "63aebd4a9ceb2f86327dfad5c078ee9f98e9f6f406bcbe47d1b9e0b2b545f131"
+ },
+ "table48.csv": {
+  "bytes": 94261,
+  "sha256": "b3ff306cdcf38406ec98a9ed01f78cb7417c9da069d142ba79e9a5d1aea21531"
+ }
+}

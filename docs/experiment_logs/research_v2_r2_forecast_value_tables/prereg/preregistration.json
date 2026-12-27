@@ -1,0 +1,37 @@
+{
+ "schema": "research_v2_r2.preregistration/1",
+ "experiment_id": "research_v2_r2_forecast_value",
+ "run_id": "20261227T075200Z",
+ "registered_at": "2026-12-27T15:53:51",
+ "plan": {
+  "path": "docs/RESEARCH_V2_R2_FORECAST_VALUE_PILOT_PLAN.md",
+  "content_sha256": "0a3b4458e36c47e223cf11c0e45dcfa0121c6547097fdcbbb01d331362f054cb",
+  "content_sha256_ok": true,
+  "plan_commit": "d9dbce366be9efa241e4c68e29d892ff18356072",
+  "plan_commit_is_ancestor": true,
+  "plan_index_commit": "a2a72a17a8dc38c500619698d3c95a1fc04ba734",
+  "plan_index_commit_is_ancestor": true,
+  "baseline": "b495a19f8b691413dfd205f4b56d189900f2024a",
+  "baseline_is_ancestor": true,
+  "git_head": "a2a72a17a8dc38c500619698d3c95a1fc04ba734",
+  "ok": true
+ },
+ "candidate": {
+  "ok": true,
+  "manifest_sha256": "c5085ad38712734e08ad984d1769057c5d2190da3af8a44cc6b4991803fca8fc"
+ },
+ "input_lock_sha256": "8dfbf54eaf3e163e0a4604db83e4f563db06802a73acba68f829ee7a70dbf143",
+ "table48_sha256": "b3ff306cdcf38406ec98a9ed01f78cb7417c9da069d142ba79e9a5d1aea21531",
+ "protocol_sha256": "63aebd4a9ceb2f86327dfad5c078ee9f98e9f6f406bcbe47d1b9e0b2b545f131",
+ "frozen_refs_all_ok": true,
+ "numeric_decoder_calls": 0,
+ "numeric_decodes": 0,
+ "era5_opened": 0,
+ "observation_values_decoded": 0,
+ "er5_sha_provenance": "4 2021 ERA5 shards inherited read-only from R1b-fix ledger, stat-bound; not opened at R2.0",
+ "n_frames_hashed": 60,
+ "n_backgrounds_hashed": 48,
+ "n_views_hashed": 144,
+ "rule": "committed before any forecast numeric / target open; 48 IDs and arm bindings fixed here",
+ "wall_seconds": 253.3
+}

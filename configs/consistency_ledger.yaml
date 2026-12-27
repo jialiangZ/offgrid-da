@@ -738,3 +738,49 @@ areas:
           - tests/test_research_v2_r1b_fix_s43.py::test_decide_core_full_chain_analytic_two_seed_and_all_verdict_branches
           - tests/test_research_v2_r1b_fix_s43.py::test_decide_core_refuses_ws10_missing_from_records_and_j_direction_fixed_by_name
         evidence: [analytic, counter_example, invariance]
+
+  - id: substage.r2_forecast_value_pilot
+    title: "Research V2 R2 — 48-cycle AIFS +6 h forecast-value pilot: explicit native write-back, access/cycle whitelist, seven metrics + cluster CI and verdict"
+    paths:
+      - src/offgrid_da/research_v2/r2/**
+      - scripts/research_v2_r2*.py
+    invariants:
+      - id: r2_native_writeback_explicit_longitude
+        statement: >-
+          R2 U maps the 1.5° physical increment to 0.25° by explicit periodic-longitude linear interpolation with exact target
+          coordinates (241 → 1441 columns align_corners, then drop the duplicate 360° column; not the R0 241 → 1440 trap), preserving
+          coarse grid points and the 0/359.75 seam, then applies the frozen 0.25° → N320 sparse matrix to the native CURRENT frame
+          only; zero increment is bitwise identity including signed zero and all non-target frames / 8 non-project inputs / constants
+          are untouched (bitwise); a constant increment conserves its value within 2 float32 ULP; every arm starts from the same
+          unmodified native state (state_prev = ARCO t−6 N320; state_cur = B(t) + U(δ_arm)).
+        tests:
+          - tests/test_research_v2_r2.py::test_r2_upsample_explicit_longitude_reference_and_r0_counterexample
+          - tests/test_research_v2_r2.py::test_r2_writeback_zero_invariance_and_constant_conservation
+        evidence: [reference, analytic, counter_example, invariance]
+      - id: r2_access_cycle_and_kind_whitelist
+        statement: >-
+          Every numeric read of the R2 round is through R2Binding(sample_id, kind) restricted to the fixed 48 2021 validation
+          cycles; 2022/2023/2024+ are refused from the id string before any calendar/path/IO; non-cohort 2021 cycles, wrong
+          purposes (ERA5 or observation views in forecast/DA, model inputs in eval), wrong frame offsets (only t−12 / t−6) and
+          wrong candidate seed/arm bindings are refused before any reader; target/prediction file exchanges carry only SHA-locked
+          arrays and time/lead semantics (lead0 valid at t / target t; +6h valid at t+6 / target t+6).
+        tests:
+          - tests/test_research_v2_r2.py::test_r2_binding_refuses_sealed_noncohort_purpose_kind_and_offset_before_reader
+          - tests/test_research_v2_r2.py::test_r2_plan_and_candidate_manifest_lock
+          - tests/test_research_v2_r2.py::test_r2_wrong_arm_seed_lead_semantics_refused
+        evidence: [analytic, counter_example, invariance]
+      - id: r2_seven_metrics_cluster_bootstrap_eta_and_verdict
+        statement: >-
+          R2 reports the seven WB2-style physical RMSEs (Z500, T850, T2M, WS10 per-point speed modulus, MSLP, Q700, WV850
+          wind-vector without 0.5) from float64 pooled cos-lat SSE with one common denominator and J auxiliary; WS10 is read only
+          from the saved per-point speed-modulus SSE (two independent calculation paths); paired uncertainty uses the 12 date
+          clusters grouped by season (3 per season), sampling 3 of 3 with replacement per season while keeping all 4 phases
+          (5,000 draws, RNG 20261223), pooling each seed's SSE then sqrt, and averaging the two per-seed gains (never concatenating
+          seeds); η = max_{r,s}|G(ref^r,new^s)−G(1,1)| and η* = max(η, BG zero/restart perturbation vs BG repeat1); the verdict
+          follows the pre-registered +6h T2M screen (≥0.10%, CI lower > η*, both seeds/replicates positive, no leave-one-day flip,
+          no protection risk) with R2_BLOCKED for engineering/data gates.
+        tests:
+          - tests/test_research_v2_r2.py::test_r2_ws10_channel_mask_sse_analytic_answers
+          - tests/test_research_v2_r2.py::test_r2_bootstrap_cluster_sampling_and_joint_gain_is_mean_of_seeds
+          - tests/test_research_v2_r2.py::test_r2_noise_envelope_eta_star_and_verdict_branches
+        evidence: [reference, analytic, counter_example]

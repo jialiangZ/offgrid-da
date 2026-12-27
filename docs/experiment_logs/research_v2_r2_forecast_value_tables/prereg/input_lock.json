@@ -1,0 +1,1635 @@
+{
+ "schema": "research_v2_r2.input_lock/1",
+ "experiment_id": "research_v2_r2_forecast_value",
+ "run_id": "20261227T075200Z",
+ "generated": "2026-12-27T15:53:51",
+ "git_head": "a2a72a17a8dc38c500619698d3c95a1fc04ba734",
+ "plan_content_sha256": "0a3b4458e36c47e223cf11c0e45dcfa0121c6547097fdcbbb01d331362f054cb",
+ "candidate_manifest_sha256": "c5085ad38712734e08ad984d1769057c5d2190da3af8a44cc6b4991803fca8fc",
+ "frames": {
+  "2021010412": {
+   "path": "/home/user/hdd/jialiang/offgrid-da/data/aifs/aifs_inputs/2021/2021010412.npy.zst",
+   "sha256": "ab71339dbfb674d994b4d1c3529248242b372c8f91410bf4c7041b8939d4ad9f",
+   "bytes": 208373304
+  },
+  "2021010418": {
+   "path": "/home/user/hdd/jialiang/offgrid-da/data/aifs/aifs_inputs/2021/2021010418.npy.zst",
+   "sha256": "d958e10d639f0ced3e589d4df940f719ecf231069686c353954b6b50a27c29de",
+   "bytes": 208708754
+  },
+  "2021010500": {
+   "path": "/home/user/hdd/jialiang/offgrid-da/data/aifs/aifs_inputs/2021/2021010500.npy.zst",
+   "sha256": "77425f9ac682e3030da87794dadef38e7e1a4dcf498e674e4852134202e9b7fe",
+   "bytes": 208053651
+  },
+  "2021010506": {
+   "path": "/home/user/hdd/jialiang/offgrid-da/data/aifs/aifs_inputs/2021/2021010506.npy.zst",
+   "sha256": "f4519d43cbfc7152db191446ed91f42582f9b9e9e76eb5b5fdf2039ab648cb51",
+   "bytes": 207915796
+  },
+  "2021010512": {
+   "path": "/home/user/hdd/jialiang/offgrid-da/data/aifs/aifs_inputs/2021/2021010512.npy.zst",
+   "sha256": "6ed5efcd48a2a9f86670230f577fce4031e619ccd768f42464c583a9cee7e039",
+   "bytes": 207878060
+  },
+  "2021020412": {
+   "path": "/home/user/hdd/jialiang/offgrid-da/data/aifs/aifs_inputs/2021/2021020412.npy.zst",
+   "sha256": "12be476415400e283ee98edefd53790bb1197898d8364ed32501c15321187db0",
+   "bytes": 207417994
+  },
+  "2021020418": {
+   "path": "/home/user/hdd/jialiang/offgrid-da/data/aifs/aifs_inputs/2021/2021020418.npy.zst",
+   "sha256": "fb202ec8207ed8391ddb5599a497b93e604a0d1bcfcbbfdf5e19c5204a4c4618",
+   "bytes": 206243906
+  },
+  "2021020500": {
+   "path": "/home/user/hdd/jialiang/offgrid-da/data/aifs/aifs_inputs/2021/2021020500.npy.zst",
+   "sha256": "56bd05da7c383d06532d9aa27f20d55d3d8a6e56943bf7f22329c21065336c55",
+   "bytes": 207370726
+  },
+  "2021020506": {
+   "path": "/home/user/hdd/jialiang/offgrid-da/data/aifs/aifs_inputs/2021/2021020506.npy.zst",
+   "sha256": "a86fee4b14733f2dfc6bb8d96e4d3f8adfc6770c7d4db486f75c734d5cb152c6",
+   "bytes": 206533098
+  },
+  "2021020512": {
+   "path": "/home/user/hdd/jialiang/offgrid-da/data/aifs/aifs_inputs/2021/2021020512.npy.zst",
+   "sha256": "683aa981b551ed4ba273a2422719562314d4af1ed36f1a62f7113b9df6d2fe5a",
+   "bytes": 207083536
+  },
+  "2021030412": {
+   "path": "/home/user/hdd/jialiang/offgrid-da/data/aifs/aifs_inputs/2021/2021030412.npy.zst",
+   "sha256": "102a51d4644a320081967a8525d82c9280cc1ee014992f99b9f42b8459726c90",
+   "bytes": 206781002
+  },
+  "2021030418": {
+   "path": "/home/user/hdd/jialiang/offgrid-da/data/aifs/aifs_inputs/2021/2021030418.npy.zst",
+   "sha256": "39ac0ac14367290a8c722d45687dcfbca9c3b006bca283cef8f59c0f434a958f",
+   "bytes": 207132520
+  },
+  "2021030500": {
+   "path": "/home/user/hdd/jialiang/offgrid-da/data/aifs/aifs_inputs/2021/2021030500.npy.zst",
+   "sha256": "c5ab83d0f26b5d6713e933adc92e896dc558b2967ba5e8b410383adb29e18b77",
+   "bytes": 207727695
+  },
+  "2021030506": {
+   "path": "/home/user/hdd/jialiang/offgrid-da/data/aifs/aifs_inputs/2021/2021030506.npy.zst",
+   "sha256": "9623206129ae093964b6788ea53c447b29ae486d64083bd8a5c86f2fd602778d",
+   "bytes": 208041700
+  },
+  "2021030512": {
+   "path": "/home/user/hdd/jialiang/offgrid-da/data/aifs/aifs_inputs/2021/2021030512.npy.zst",
+   "sha256": "917a2f51d7cc2d4827dc24426bfc6365686ac98a781ad019f3f621f338cba092",
+   "bytes": 207940295
+  },
+  "2021040412": {
+   "path": "/home/user/hdd/jialiang/offgrid-da/data/aifs/aifs_inputs/2021/2021040412.npy.zst",
+   "sha256": "1dbc829bad62a622d867ed8514026304e3686c2a73a34b2489750b1b66b569c7",
+   "bytes": 207586119
+  },
+  "2021040418": {
+   "path": "/home/user/hdd/jialiang/offgrid-da/data/aifs/aifs_inputs/2021/2021040418.npy.zst",
+   "sha256": "4fbac81be876cdb7cc685a68ee880e5bb379e107c47c1d4705464b19ba6dd07c",
+   "bytes": 207139868
+  },
+  "2021040500": {
+   "path": "/home/user/hdd/jialiang/offgrid-da/data/aifs/aifs_inputs/2021/2021040500.npy.zst",
+   "sha256": "cfb9743e511e313ccfddcf4aa3346af4ea62ac279b35cfa9a36f1a88061c8034",
+   "bytes": 207141447
+  },
+  "2021040506": {
+   "path": "/home/user/hdd/jialiang/offgrid-da/data/aifs/aifs_inputs/2021/2021040506.npy.zst",
+   "sha256": "939fd6e4bd3276373915e0c2160b0bc900526d0afae11b9f213f22627d7fdfdf",
+   "bytes": 206858313
+  },
+  "2021040512": {
+   "path": "/home/user/hdd/jialiang/offgrid-da/data/aifs/aifs_inputs/2021/2021040512.npy.zst",
+   "sha256": "cfaf1d86810fdc423b5cb5ceec8b6672a6cdaecde426a4b079e9c9f48b7b2e9a",
+   "bytes": 207169263
+  },
+  "2021050412": {
+   "path": "/home/user/hdd/jialiang/offgrid-da/data/aifs/aifs_inputs/2021/2021050412.npy.zst",
+   "sha256": "ba4020da5b63f1b64c14fe02aec6f852e9873c945047ce7b6a64d20981df46da",
+   "bytes": 207944363
+  },
+  "2021050418": {
+   "path": "/home/user/hdd/jialiang/offgrid-da/data/aifs/aifs_inputs/2021/2021050418.npy.zst",
+   "sha256": "21ff4f8263ebce78fd3b862f85f83616ea064a04a6962285a37e75ad39959046",
+   "bytes": 206480518
+  },
+  "2021050500": {
+   "path": "/home/user/hdd/jialiang/offgrid-da/data/aifs/aifs_inputs/2021/2021050500.npy.zst",
+   "sha256": "0dc51cd018a2369de25d4bd2f05c8de7a35ee1c70be6b11c73f3342a07852821",
+   "bytes": 208337825
+  },
+  "2021050506": {
+   "path": "/home/user/hdd/jialiang/offgrid-da/data/aifs/aifs_inputs/2021/2021050506.npy.zst",
+   "sha256": "4e1d23a055f886407e83825dd6c3918a1c9f2751f930620856563ec077211c81",
+   "bytes": 207149858
+  },
+  "2021050512": {
+   "path": "/home/user/hdd/jialiang/offgrid-da/data/aifs/aifs_inputs/2021/2021050512.npy.zst",
+   "sha256": "d57f530c93ca87d7f235dbee2a561bbb622de964abfe708ca8bed5c0f45bc2b1",
+   "bytes": 207575687
+  },
+  "2021060412": {
+   "path": "/home/user/hdd/jialiang/offgrid-da/data/aifs/aifs_inputs/2021/2021060412.npy.zst",
+   "sha256": "8f3dc53936477d259628c1ab165b5179359c289f9fcee8b4bb07c8a000cf7dd2",
+   "bytes": 207283160
+  },
+  "2021060418": {
+   "path": "/home/user/hdd/jialiang/offgrid-da/data/aifs/aifs_inputs/2021/2021060418.npy.zst",
+   "sha256": "f7afa800f4ebc183e7ff191ca03ecfb40fe8d6e67661d347ffac5edee1ade65a",
+   "bytes": 206379154
+  },
+  "2021060500": {
+   "path": "/home/user/hdd/jialiang/offgrid-da/data/aifs/aifs_inputs/2021/2021060500.npy.zst",
+   "sha256": "7d1fd273c184576ebd162b1441ea799e0c8dd718bf14536eef099307443ac180",
+   "bytes": 207377973
+  },
+  "2021060506": {
+   "path": "/home/user/hdd/jialiang/offgrid-da/data/aifs/aifs_inputs/2021/2021060506.npy.zst",
+   "sha256": "85cec2577c8d2d5cfd74cfafda36b5becd5fc0028c82f8f0aa807ee0bbc1d249",
+   "bytes": 206964731
+  },
+  "2021060512": {
+   "path": "/home/user/hdd/jialiang/offgrid-da/data/aifs/aifs_inputs/2021/2021060512.npy.zst",
+   "sha256": "89cbe30eab56746fd6927ce1c283070d63def7bb8cea3b98cc671654d4c83a26",
+   "bytes": 207036292
+  },
+  "2021070412": {
+   "path": "/home/user/hdd/jialiang/offgrid-da/data/aifs/aifs_inputs/2021/2021070412.npy.zst",
+   "sha256": "6bc6bdb44dcc8c94c73967b82646161d83abe92321e70910928fa1d81f8d9b6a",
+   "bytes": 206145043
+  },
+  "2021070418": {
+   "path": "/home/user/hdd/jialiang/offgrid-da/data/aifs/aifs_inputs/2021/2021070418.npy.zst",
+   "sha256": "86ef95a8475aea0c0bf9c8fa562ff8e8e725eaaa483f8044bd90b197d00970af",
+   "bytes": 206911577
+  },
+  "2021070500": {
+   "path": "/home/user/hdd/jialiang/offgrid-da/data/aifs/aifs_inputs/2021/2021070500.npy.zst",
+   "sha256": "f5146799978ce52b75a29c5c74cc092b53dbaf64ff6a860a1899a6d9721a4640",
+   "bytes": 206633206
+  },
+  "2021070506": {
+   "path": "/home/user/hdd/jialiang/offgrid-da/data/aifs/aifs_inputs/2021/2021070506.npy.zst",
+   "sha256": "1649fefdd7ab7221a03c93f1a1093f8afe9980da3320b50d911ab36f071a662d",
+   "bytes": 206434976
+  },
+  "2021070512": {
+   "path": "/home/user/hdd/jialiang/offgrid-da/data/aifs/aifs_inputs/2021/2021070512.npy.zst",
+   "sha256": "f7213e5d129b44851f6b2090dd8a2a1761878c268774680f5633662a4c272c76",
+   "bytes": 205923589
+  },
+  "2021080412": {
+   "path": "/home/user/hdd/jialiang/offgrid-da/data/aifs/aifs_inputs/2021/2021080412.npy.zst",
+   "sha256": "2179bbd49da5f8c0c444a93788f32b4345bb797bae8a5c233d622ab890d9b368",
+   "bytes": 205543461
+  },
+  "2021080418": {
+   "path": "/home/user/hdd/jialiang/offgrid-da/data/aifs/aifs_inputs/2021/2021080418.npy.zst",
+   "sha256": "6521cc062101884d970be4bbb113005f7eed5e3e58d444dd685aea028ad3a6e6",
+   "bytes": 204735915
+  },
+  "2021080500": {
+   "path": "/home/user/hdd/jialiang/offgrid-da/data/aifs/aifs_inputs/2021/2021080500.npy.zst",
+   "sha256": "d4d9c729e3b1390d8f7f50c343432d8cc1714c806c3973f5847a79436f1e4651",
+   "bytes": 205224164
+  },
+  "2021080506": {
+   "path": "/home/user/hdd/jialiang/offgrid-da/data/aifs/aifs_inputs/2021/2021080506.npy.zst",
+   "sha256": "27b601c5d517d6e150626b38dac4a969bd36307b5e52b8493b12db0d0ecf8ed6",
+   "bytes": 205132360
+  },
+  "2021080512": {
+   "path": "/home/user/hdd/jialiang/offgrid-da/data/aifs/aifs_inputs/2021/2021080512.npy.zst",
+   "sha256": "4234c4b9c65eb6b97aca121c0375f8025d55729c9eba44c38859c74ebda817b5",
+   "bytes": 204699403
+  },
+  "2021090412": {
+   "path": "/home/user/hdd/jialiang/offgrid-da/data/aifs/aifs_inputs/2021/2021090412.npy.zst",
+   "sha256": "0a3ae2a2525257cb1d0453bd48e72b64fed120d1648b8f8aa382f495936e847d",
+   "bytes": 205735220
+  },
+  "2021090418": {
+   "path": "/home/user/hdd/jialiang/offgrid-da/data/aifs/aifs_inputs/2021/2021090418.npy.zst",
+   "sha256": "867108b356a87ca4c2f3fc3e4bd8f04a7f2be88061efc284e81775f668095c3f",
+   "bytes": 206617086
+  },
+  "2021090500": {
+   "path": "/home/user/hdd/jialiang/offgrid-da/data/aifs/aifs_inputs/2021/2021090500.npy.zst",
+   "sha256": "d1b5bc7df5786d69b0603c1dbb56ce72586d3950498babff07ffd65bcc3361e6",
+   "bytes": 206313164
+  },
+  "2021090506": {
+   "path": "/home/user/hdd/jialiang/offgrid-da/data/aifs/aifs_inputs/2021/2021090506.npy.zst",
+   "sha256": "20228581540de5cff086169cdac0d19073bdf7e9dd0ccacbeab1e62ac8fb9717",
+   "bytes": 206572261
+  },
+  "2021090512": {
+   "path": "/home/user/hdd/jialiang/offgrid-da/data/aifs/aifs_inputs/2021/2021090512.npy.zst",
+   "sha256": "59cebc2cc88269663fea89aef127aa7394f989e770d01a0e9c0592c885a8d54b",
+   "bytes": 206996819
+  },
+  "2021100412": {
+   "path": "/home/user/hdd/jialiang/offgrid-da/data/aifs/aifs_inputs/2021/2021100412.npy.zst",
+   "sha256": "bf1711959b8fa050dfd67996d4d3747717d7d1c3e8bc7b26d09aca838a0f91b7",
+   "bytes": 206335792
+  },
+  "2021100418": {
+   "path": "/home/user/hdd/jialiang/offgrid-da/data/aifs/aifs_inputs/2021/2021100418.npy.zst",
+   "sha256": "f88704385f0edfae50d57dc16d4a74cf3b7c69741f15f40cc26cdffd4e143b77",
+   "bytes": 205844177
+  },
+  "2021100500": {
+   "path": "/home/user/hdd/jialiang/offgrid-da/data/aifs/aifs_inputs/2021/2021100500.npy.zst",
+   "sha256": "ad7488120f86b07897621561912740d71a8f2ef87bfe38517193da52ae98655e",
+   "bytes": 207998033
+  },
+  "2021100506": {
+   "path": "/home/user/hdd/jialiang/offgrid-da/data/aifs/aifs_inputs/2021/2021100506.npy.zst",
+   "sha256": "0e365cf2ce8e36a2bbb9168faf271b944b68252992e40fbb27faa2b7dcce3ded",
+   "bytes": 207240896
+  },
+  "2021100512": {
+   "path": "/home/user/hdd/jialiang/offgrid-da/data/aifs/aifs_inputs/2021/2021100512.npy.zst",
+   "sha256": "af9cd911166a67c5e3fb63e88d53c9380369bbf2fe20fc8bc53f89bd8f3046dc",
+   "bytes": 207279106
+  },
+  "2021110412": {
+   "path": "/home/user/hdd/jialiang/offgrid-da/data/aifs/aifs_inputs/2021/2021110412.npy.zst",
+   "sha256": "ef1539b074cd94e4c31bee91dc64dc87521631a458ce9b59e3103ea1293e826a",
+   "bytes": 208497795
+  },
+  "2021110418": {
+   "path": "/home/user/hdd/jialiang/offgrid-da/data/aifs/aifs_inputs/2021/2021110418.npy.zst",
+   "sha256": "ad52191c8d31b1b16e1788f3dfb371b7c9caf302d1a64ecda2a49fe22f3232e5",
+   "bytes": 209406803
+  },
+  "2021110500": {
+   "path": "/home/user/hdd/jialiang/offgrid-da/data/aifs/aifs_inputs/2021/2021110500.npy.zst",
+   "sha256": "e1a7f572b1289fb08916d575d58a4b83cc3965a72b3ad44ce02aa73f29fbebd4",
+   "bytes": 209500019
+  },
+  "2021110506": {
+   "path": "/home/user/hdd/jialiang/offgrid-da/data/aifs/aifs_inputs/2021/2021110506.npy.zst",
+   "sha256": "37dc597f95e7c1b95e2d59d831eb65e551f3eb79d28a536f05bc5aeff284df72",
+   "bytes": 208198305
+  },
+  "2021110512": {
+   "path": "/home/user/hdd/jialiang/offgrid-da/data/aifs/aifs_inputs/2021/2021110512.npy.zst",
+   "sha256": "0d3854f8dd19bb16b614f80dabdaf09afa4bee8e31918cef60e1c7ba29be504e",
+   "bytes": 208771136
+  },
+  "2021120412": {
+   "path": "/home/user/hdd/jialiang/offgrid-da/data/aifs/aifs_inputs/2021/2021120412.npy.zst",
+   "sha256": "1bf4d91cdef7a4856e77f3fe75b9c5c5dfd983038b4bfb275cbcf3a87f5cd274",
+   "bytes": 208554471
+  },
+  "2021120418": {
+   "path": "/home/user/hdd/jialiang/offgrid-da/data/aifs/aifs_inputs/2021/2021120418.npy.zst",
+   "sha256": "216ce3f18c6637236aee3da707f58e554c096b3764ad507ec9e8965993ec394e",
+   "bytes": 207886184
+  },
+  "2021120500": {
+   "path": "/home/user/hdd/jialiang/offgrid-da/data/aifs/aifs_inputs/2021/2021120500.npy.zst",
+   "sha256": "4b065b75dd5878810753b554e30565dca7f9376aa7571edffc1e78a8d21b09c6",
+   "bytes": 207279922
+  },
+  "2021120506": {
+   "path": "/home/user/hdd/jialiang/offgrid-da/data/aifs/aifs_inputs/2021/2021120506.npy.zst",
+   "sha256": "1db52e2048d1b2c494a3badd894e5fd76546b5e7fa423f208fed79e36cec9348",
+   "bytes": 206732789
+  },
+  "2021120512": {
+   "path": "/home/user/hdd/jialiang/offgrid-da/data/aifs/aifs_inputs/2021/2021120512.npy.zst",
+   "sha256": "1afba544a1b9426c747e930f2e7d14392f1c7377e50fe5bdc4771595225b6b0a",
+   "bytes": 207524789
+  }
+ },
+ "backgrounds": {
+  "20210105T00Z": {
+   "path": "/home/user/hdd/jialiang/offgrid-da/data/aifs/assembled_single_da_12/background_20210105T00.npz",
+   "sha256": "51ff13616f942d4e23f37b440c989c029908543320078cbf1f6add9fc3d1c6fb",
+   "bytes": 8235549,
+   "manifest_sha256": "51ff13616f942d4e23f37b440c989c029908543320078cbf1f6add9fc3d1c6fb"
+  },
+  "20210105T06Z": {
+   "path": "/home/user/hdd/jialiang/offgrid-da/data/aifs/assembled_single_da_12/background_20210105T06.npz",
+   "sha256": "88bced4745965bf64570b518c063607d891185b2b8ddec07a86e787ae9a8938d",
+   "bytes": 8235423,
+   "manifest_sha256": "88bced4745965bf64570b518c063607d891185b2b8ddec07a86e787ae9a8938d"
+  },
+  "20210105T12Z": {
+   "path": "/home/user/hdd/jialiang/offgrid-da/data/aifs/assembled_single_da_12/background_20210105T12.npz",
+   "sha256": "2914277b3011282ddda3e6617d34b7088059710836311ebbc573bb25e2b4108c",
+   "bytes": 8232624,
+   "manifest_sha256": "2914277b3011282ddda3e6617d34b7088059710836311ebbc573bb25e2b4108c"
+  },
+  "20210105T18Z": {
+   "path": "/home/user/hdd/jialiang/offgrid-da/data/aifs/assembled_single_da_12/background_20210105T18.npz",
+   "sha256": "b220b3d0e1d71f77f07ef0570e6831106e66996c87e4d717009ee70083736640",
+   "bytes": 8232869,
+   "manifest_sha256": "b220b3d0e1d71f77f07ef0570e6831106e66996c87e4d717009ee70083736640"
+  },
+  "20210205T00Z": {
+   "path": "/home/user/hdd/jialiang/offgrid-da/data/aifs/assembled_single_da_12/background_20210205T00.npz",
+   "sha256": "cc2af132894ba1b6e476c6202b75d5779d34a43c43d386c69bff64276b53b73a",
+   "bytes": 8240506,
+   "manifest_sha256": "cc2af132894ba1b6e476c6202b75d5779d34a43c43d386c69bff64276b53b73a"
+  },
+  "20210205T06Z": {
+   "path": "/home/user/hdd/jialiang/offgrid-da/data/aifs/assembled_single_da_12/background_20210205T06.npz",
+   "sha256": "b9c4444892fa40fe83404a1f40b0a9069820ee47f3b7a142cc9b679ee5daadcd",
+   "bytes": 8241127,
+   "manifest_sha256": "b9c4444892fa40fe83404a1f40b0a9069820ee47f3b7a142cc9b679ee5daadcd"
+  },
+  "20210205T12Z": {
+   "path": "/home/user/hdd/jialiang/offgrid-da/data/aifs/assembled_single_da_12/background_20210205T12.npz",
+   "sha256": "db827407be6a4475cee7b093c9ebde3c440fe4584fdc0b8e438c75f142c1d862",
+   "bytes": 8238735,
+   "manifest_sha256": "db827407be6a4475cee7b093c9ebde3c440fe4584fdc0b8e438c75f142c1d862"
+  },
+  "20210205T18Z": {
+   "path": "/home/user/hdd/jialiang/offgrid-da/data/aifs/assembled_single_da_12/background_20210205T18.npz",
+   "sha256": "8c4354daf06faaff23adb465d2f94504c0fdae46a4a8c61131ada95a8fd6ac1f",
+   "bytes": 8242147,
+   "manifest_sha256": "8c4354daf06faaff23adb465d2f94504c0fdae46a4a8c61131ada95a8fd6ac1f"
+  },
+  "20210305T00Z": {
+   "path": "/home/user/hdd/jialiang/offgrid-da/data/aifs/assembled_single_da_12/background_20210305T00.npz",
+   "sha256": "e0a2b00d690d3a0716683e21f52a8d6df9bdff34c963b2537673211f929eb88f",
+   "bytes": 8230864,
+   "manifest_sha256": "e0a2b00d690d3a0716683e21f52a8d6df9bdff34c963b2537673211f929eb88f"
+  },
+  "20210305T06Z": {
+   "path": "/home/user/hdd/jialiang/offgrid-da/data/aifs/assembled_single_da_12/background_20210305T06.npz",
+   "sha256": "9ac7e43b7bb0d5a6cd8f93600b0f48a1387a214d04390744c3189dd3e7f2cc2b",
+   "bytes": 8232124,
+   "manifest_sha256": "9ac7e43b7bb0d5a6cd8f93600b0f48a1387a214d04390744c3189dd3e7f2cc2b"
+  },
+  "20210305T12Z": {
+   "path": "/home/user/hdd/jialiang/offgrid-da/data/aifs/assembled_single_da_12/background_20210305T12.npz",
+   "sha256": "0dff4dd4376c74171f962841cfe6be4b188a3430d5d645c0ea100e2068449d5c",
+   "bytes": 8230983,
+   "manifest_sha256": "0dff4dd4376c74171f962841cfe6be4b188a3430d5d645c0ea100e2068449d5c"
+  },
+  "20210305T18Z": {
+   "path": "/home/user/hdd/jialiang/offgrid-da/data/aifs/assembled_single_da_12/background_20210305T18.npz",
+   "sha256": "bac50c796b1efc5c0ba3fe0c4f6735c79029b66ffeb2ca53ee5e925155179221",
+   "bytes": 8233251,
+   "manifest_sha256": "bac50c796b1efc5c0ba3fe0c4f6735c79029b66ffeb2ca53ee5e925155179221"
+  },
+  "20210405T00Z": {
+   "path": "/home/user/hdd/jialiang/offgrid-da/data/aifs/assembled_single_da_12/background_20210405T00.npz",
+   "sha256": "4ca47ae744eab361f964e10455704762d66daf66023a35c8e33d9701cdee22c7",
+   "bytes": 8218425,
+   "manifest_sha256": "4ca47ae744eab361f964e10455704762d66daf66023a35c8e33d9701cdee22c7"
+  },
+  "20210405T06Z": {
+   "path": "/home/user/hdd/jialiang/offgrid-da/data/aifs/assembled_single_da_12/background_20210405T06.npz",
+   "sha256": "323bf4294b9f330f17914a256b6a9f1561b83059460b10a2007046c4745e5341",
+   "bytes": 8218952,
+   "manifest_sha256": "323bf4294b9f330f17914a256b6a9f1561b83059460b10a2007046c4745e5341"
+  },
+  "20210405T12Z": {
+   "path": "/home/user/hdd/jialiang/offgrid-da/data/aifs/assembled_single_da_12/background_20210405T12.npz",
+   "sha256": "a7ec4053d41d1dbbb23ecb50cffb23757410ee71c2a2a1be3881a0d274b41f7e",
+   "bytes": 8218292,
+   "manifest_sha256": "a7ec4053d41d1dbbb23ecb50cffb23757410ee71c2a2a1be3881a0d274b41f7e"
+  },
+  "20210405T18Z": {
+   "path": "/home/user/hdd/jialiang/offgrid-da/data/aifs/assembled_single_da_12/background_20210405T18.npz",
+   "sha256": "d55e40a57010e1b87d80da2cc167d7323500f41f42b523182ec1df7375ff07a3",
+   "bytes": 8216742,
+   "manifest_sha256": "d55e40a57010e1b87d80da2cc167d7323500f41f42b523182ec1df7375ff07a3"
+  },
+  "20210505T00Z": {
+   "path": "/home/user/hdd/jialiang/offgrid-da/data/aifs/assembled_single_da_12/background_20210505T00.npz",
+   "sha256": "f436884f7ed75e06d0175d539900f60175298869d547a2f1a48bac8b062e0b89",
+   "bytes": 8212903,
+   "manifest_sha256": "f436884f7ed75e06d0175d539900f60175298869d547a2f1a48bac8b062e0b89"
+  },
+  "20210505T06Z": {
+   "path": "/home/user/hdd/jialiang/offgrid-da/data/aifs/assembled_single_da_12/background_20210505T06.npz",
+   "sha256": "e587e53d96f77e50d40d7314e7047891c0063615e62590e3d34d1b63617f1edd",
+   "bytes": 8212731,
+   "manifest_sha256": "e587e53d96f77e50d40d7314e7047891c0063615e62590e3d34d1b63617f1edd"
+  },
+  "20210505T12Z": {
+   "path": "/home/user/hdd/jialiang/offgrid-da/data/aifs/assembled_single_da_12/background_20210505T12.npz",
+   "sha256": "ea5d76c0f50d7dc5019a30f982c3a49083cd49a3cd43387d348e9aee1ddec831",
+   "bytes": 8212323,
+   "manifest_sha256": "ea5d76c0f50d7dc5019a30f982c3a49083cd49a3cd43387d348e9aee1ddec831"
+  },
+  "20210505T18Z": {
+   "path": "/home/user/hdd/jialiang/offgrid-da/data/aifs/assembled_single_da_12/background_20210505T18.npz",
+   "sha256": "3baa95395444b47a559ba7d9b71a5a23690bffe992fca2baf76730e578aeda73",
+   "bytes": 8213134,
+   "manifest_sha256": "3baa95395444b47a559ba7d9b71a5a23690bffe992fca2baf76730e578aeda73"
+  },
+  "20210605T00Z": {
+   "path": "/home/user/hdd/jialiang/offgrid-da/data/aifs/assembled_single_da_12/background_20210605T00.npz",
+   "sha256": "41266022ad8b5ac01d6c968e76f8bc13e85d6f976faaacdfb51ced3e08e671a5",
+   "bytes": 8213964,
+   "manifest_sha256": "41266022ad8b5ac01d6c968e76f8bc13e85d6f976faaacdfb51ced3e08e671a5"
+  },
+  "20210605T06Z": {
+   "path": "/home/user/hdd/jialiang/offgrid-da/data/aifs/assembled_single_da_12/background_20210605T06.npz",
+   "sha256": "82c205974443d92486ccb23d49d3b7ee234607d603b8458ba45833877679871c",
+   "bytes": 8213648,
+   "manifest_sha256": "82c205974443d92486ccb23d49d3b7ee234607d603b8458ba45833877679871c"
+  },
+  "20210605T12Z": {
+   "path": "/home/user/hdd/jialiang/offgrid-da/data/aifs/assembled_single_da_12/background_20210605T12.npz",
+   "sha256": "e2e25e6fb0abe22b854efcfe0c6b2a111c4ae0d562527fd74373759835160159",
+   "bytes": 8216520,
+   "manifest_sha256": "e2e25e6fb0abe22b854efcfe0c6b2a111c4ae0d562527fd74373759835160159"
+  },
+  "20210605T18Z": {
+   "path": "/home/user/hdd/jialiang/offgrid-da/data/aifs/assembled_single_da_12/background_20210605T18.npz",
+   "sha256": "cec3f0970f2c85ae285cbc340e0f942b19bbb6634364c8def1c58cdaee9a896c",
+   "bytes": 8212031,
+   "manifest_sha256": "cec3f0970f2c85ae285cbc340e0f942b19bbb6634364c8def1c58cdaee9a896c"
+  },
+  "20210705T00Z": {
+   "path": "/home/user/hdd/jialiang/offgrid-da/data/aifs/assembled_single_da_12/background_20210705T00.npz",
+   "sha256": "1a59b41a129913674998ca9525d96706118c1712ca34b79efc5f388b0eafc721",
+   "bytes": 8215419,
+   "manifest_sha256": "1a59b41a129913674998ca9525d96706118c1712ca34b79efc5f388b0eafc721"
+  },
+  "20210705T06Z": {
+   "path": "/home/user/hdd/jialiang/offgrid-da/data/aifs/assembled_single_da_12/background_20210705T06.npz",
+   "sha256": "9a6b5a694dabae2bee7f9fc0306edb37ca8e9226160ce49ea3aff4a1b563975d",
+   "bytes": 8213746,
+   "manifest_sha256": "9a6b5a694dabae2bee7f9fc0306edb37ca8e9226160ce49ea3aff4a1b563975d"
+  },
+  "20210705T12Z": {
+   "path": "/home/user/hdd/jialiang/offgrid-da/data/aifs/assembled_single_da_12/background_20210705T12.npz",
+   "sha256": "fcda11c8250bb30e0a4f6e43bfc71adf704e2a9751e3f3f37462c3bcd6579e95",
+   "bytes": 8217596,
+   "manifest_sha256": "fcda11c8250bb30e0a4f6e43bfc71adf704e2a9751e3f3f37462c3bcd6579e95"
+  },
+  "20210705T18Z": {
+   "path": "/home/user/hdd/jialiang/offgrid-da/data/aifs/assembled_single_da_12/background_20210705T18.npz",
+   "sha256": "9691db0a7c7c58a46396dfeb69ceab5588f44b4b0c90e67f56882e2c79703aeb",
+   "bytes": 8219613,
+   "manifest_sha256": "9691db0a7c7c58a46396dfeb69ceab5588f44b4b0c90e67f56882e2c79703aeb"
+  },
+  "20210805T00Z": {
+   "path": "/home/user/hdd/jialiang/offgrid-da/data/aifs/assembled_single_da_12/background_20210805T00.npz",
+   "sha256": "b9ffe6f4a4a7eb9ef400d5c15e5ac2ac7f8ea52f0826a34134b73ff8be13f58f",
+   "bytes": 8218847,
+   "manifest_sha256": "b9ffe6f4a4a7eb9ef400d5c15e5ac2ac7f8ea52f0826a34134b73ff8be13f58f"
+  },
+  "20210805T06Z": {
+   "path": "/home/user/hdd/jialiang/offgrid-da/data/aifs/assembled_single_da_12/background_20210805T06.npz",
+   "sha256": "c2930921aca7a3eef8d6b6253138cbd2abda58f3896ceefcadd69e31c2e6169f",
+   "bytes": 8220748,
+   "manifest_sha256": "c2930921aca7a3eef8d6b6253138cbd2abda58f3896ceefcadd69e31c2e6169f"
+  },
+  "20210805T12Z": {
+   "path": "/home/user/hdd/jialiang/offgrid-da/data/aifs/assembled_single_da_12/background_20210805T12.npz",
+   "sha256": "01e8dd9006e1fd2da88b8cc647f771d5a64be80f234bb573334e8c862ea0ba51",
+   "bytes": 8224102,
+   "manifest_sha256": "01e8dd9006e1fd2da88b8cc647f771d5a64be80f234bb573334e8c862ea0ba51"
+  },
+  "20210805T18Z": {
+   "path": "/home/user/hdd/jialiang/offgrid-da/data/aifs/assembled_single_da_12/background_20210805T18.npz",
+   "sha256": "5959b2b37e28f01fbe9e8b92e117d8327f3837e4b24a2f8adbc36ca14b764687",
+   "bytes": 8220535,
+   "manifest_sha256": "5959b2b37e28f01fbe9e8b92e117d8327f3837e4b24a2f8adbc36ca14b764687"
+  },
+  "20210905T00Z": {
+   "path": "/home/user/hdd/jialiang/offgrid-da/data/aifs/assembled_single_da_12/background_20210905T00.npz",
+   "sha256": "6b3e1c4b9c7c63889233ff1b103419d300bab54688f7215c3ea97b99419fc135",
+   "bytes": 8217956,
+   "manifest_sha256": "6b3e1c4b9c7c63889233ff1b103419d300bab54688f7215c3ea97b99419fc135"
+  },
+  "20210905T06Z": {
+   "path": "/home/user/hdd/jialiang/offgrid-da/data/aifs/assembled_single_da_12/background_20210905T06.npz",
+   "sha256": "2cba0512dfe61a8ad34ef6c105e11354bb2b0fb272347dc71f670fd88c740fe4",
+   "bytes": 8218542,
+   "manifest_sha256": "2cba0512dfe61a8ad34ef6c105e11354bb2b0fb272347dc71f670fd88c740fe4"
+  },
+  "20210905T12Z": {
+   "path": "/home/user/hdd/jialiang/offgrid-da/data/aifs/assembled_single_da_12/background_20210905T12.npz",
+   "sha256": "7cbf900f18b9f33e91f39f72783f9263e057580b7eecc0d0aba19ccea303ca4d",
+   "bytes": 8222003,
+   "manifest_sha256": "7cbf900f18b9f33e91f39f72783f9263e057580b7eecc0d0aba19ccea303ca4d"
+  },
+  "20210905T18Z": {
+   "path": "/home/user/hdd/jialiang/offgrid-da/data/aifs/assembled_single_da_12/background_20210905T18.npz",
+   "sha256": "6ffd8b349f000bd5c61a17d31ffaa8e3446b80e1f887a216aea05070c3b76424",
+   "bytes": 8219988,
+   "manifest_sha256": "6ffd8b349f000bd5c61a17d31ffaa8e3446b80e1f887a216aea05070c3b76424"
+  },
+  "20211005T00Z": {
+   "path": "/home/user/hdd/jialiang/offgrid-da/data/aifs/assembled_single_da_12/background_20211005T00.npz",
+   "sha256": "8d1c011df600a4cb91aafdd3a47060b66fd62388d1336eb44ae816bd50369569",
+   "bytes": 8235521,
+   "manifest_sha256": "8d1c011df600a4cb91aafdd3a47060b66fd62388d1336eb44ae816bd50369569"
+  },
+  "20211005T06Z": {
+   "path": "/home/user/hdd/jialiang/offgrid-da/data/aifs/assembled_single_da_12/background_20211005T06.npz",
+   "sha256": "36dcc2c16ac4e7c9633a6be421e3545c9aa2ee7d2646ea42c6dec00e108ad017",
+   "bytes": 8233731,
+   "manifest_sha256": "36dcc2c16ac4e7c9633a6be421e3545c9aa2ee7d2646ea42c6dec00e108ad017"
+  },
+  "20211005T12Z": {
+   "path": "/home/user/hdd/jialiang/offgrid-da/data/aifs/assembled_single_da_12/background_20211005T12.npz",
+   "sha256": "5032b9cd097a04f2fe8159b582333f136aaa97c2bda01162d7c06506d9b6270a",
+   "bytes": 8236088,
+   "manifest_sha256": "5032b9cd097a04f2fe8159b582333f136aaa97c2bda01162d7c06506d9b6270a"
+  },
+  "20211005T18Z": {
+   "path": "/home/user/hdd/jialiang/offgrid-da/data/aifs/assembled_single_da_12/background_20211005T18.npz",
+   "sha256": "bea7e4a49f283653a643f65e9550aca778c0e395535157d307de971c76479c3f",
+   "bytes": 8233237,
+   "manifest_sha256": "bea7e4a49f283653a643f65e9550aca778c0e395535157d307de971c76479c3f"
+  },
+  "20211105T00Z": {
+   "path": "/home/user/hdd/jialiang/offgrid-da/data/aifs/assembled_single_da_12/background_20211105T00.npz",
+   "sha256": "78ecbbbe9a483ef9c156a262d31d1556882d61be72f27eaa2af3b9ca9d30420d",
+   "bytes": 8230914,
+   "manifest_sha256": "78ecbbbe9a483ef9c156a262d31d1556882d61be72f27eaa2af3b9ca9d30420d"
+  },
+  "20211105T06Z": {
+   "path": "/home/user/hdd/jialiang/offgrid-da/data/aifs/assembled_single_da_12/background_20211105T06.npz",
+   "sha256": "bfbfaa13a3a6915292fd45a35cc30efc4187f2039d9118b53484d48a214dc6c3",
+   "bytes": 8230398,
+   "manifest_sha256": "bfbfaa13a3a6915292fd45a35cc30efc4187f2039d9118b53484d48a214dc6c3"
+  },
+  "20211105T12Z": {
+   "path": "/home/user/hdd/jialiang/offgrid-da/data/aifs/assembled_single_da_12/background_20211105T12.npz",
+   "sha256": "fa0b3f6e5618f76f67fa7845e46c6d00c14068a8eb90439aab119185bfc03218",
+   "bytes": 8227748,
+   "manifest_sha256": "fa0b3f6e5618f76f67fa7845e46c6d00c14068a8eb90439aab119185bfc03218"
+  },
+  "20211105T18Z": {
+   "path": "/home/user/hdd/jialiang/offgrid-da/data/aifs/assembled_single_da_12/background_20211105T18.npz",
+   "sha256": "c725a1c1aea62ab005e403fd093fc92cfd8561d1b67e8efc23ea76148859a8f8",
+   "bytes": 8227820,
+   "manifest_sha256": "c725a1c1aea62ab005e403fd093fc92cfd8561d1b67e8efc23ea76148859a8f8"
+  },
+  "20211205T00Z": {
+   "path": "/home/user/hdd/jialiang/offgrid-da/data/aifs/assembled_single_da_12/background_20211205T00.npz",
+   "sha256": "d83ce784ce62d335ecf3c6249f942e929edbec5e6f4cfb762ea27b8ac06379bd",
+   "bytes": 8247016,
+   "manifest_sha256": "d83ce784ce62d335ecf3c6249f942e929edbec5e6f4cfb762ea27b8ac06379bd"
+  },
+  "20211205T06Z": {
+   "path": "/home/user/hdd/jialiang/offgrid-da/data/aifs/assembled_single_da_12/background_20211205T06.npz",
+   "sha256": "dc4690409f81e284b4347c6c67f9b96d05597cb117def8f41934ead00bd9220d",
+   "bytes": 8247930,
+   "manifest_sha256": "dc4690409f81e284b4347c6c67f9b96d05597cb117def8f41934ead00bd9220d"
+  },
+  "20211205T12Z": {
+   "path": "/home/user/hdd/jialiang/offgrid-da/data/aifs/assembled_single_da_12/background_20211205T12.npz",
+   "sha256": "4266e0f1dd441f1e0c27061d866893c071b8ecd4ce24b7ad77b4afa4bdb80d12",
+   "bytes": 8246549,
+   "manifest_sha256": "4266e0f1dd441f1e0c27061d866893c071b8ecd4ce24b7ad77b4afa4bdb80d12"
+  },
+  "20211205T18Z": {
+   "path": "/home/user/hdd/jialiang/offgrid-da/data/aifs/assembled_single_da_12/background_20211205T18.npz",
+   "sha256": "4d082a518d9e080957eb4dd087098ee0c8b8256d4308870a78d13173783a80e8",
+   "bytes": 8247502,
+   "manifest_sha256": "4d082a518d9e080957eb4dd087098ee0c8b8256d4308870a78d13173783a80e8"
+  }
+ },
+ "views": {
+  "metar": {
+   "20210105T00Z": {
+    "path": "/home/user/hdd/jialiang/offgrid-da/data/dataset_v1/dataset_v1/cycles/metar/2021/20210105T00.npz",
+    "sha256": "3542c0ccbd09264ecde27bb533642305987d800116080281ef339c8ec0793453",
+    "bytes": 416619,
+    "status": "ok"
+   },
+   "20210105T06Z": {
+    "path": "/home/user/hdd/jialiang/offgrid-da/data/dataset_v1/dataset_v1/cycles/metar/2021/20210105T06.npz",
+    "sha256": "483ca1c89edd1302ea3d08ba91b1cec560aa2c484f644f129025b8c17d5ba4db",
+    "bytes": 393906,
+    "status": "ok"
+   },
+   "20210105T12Z": {
+    "path": "/home/user/hdd/jialiang/offgrid-da/data/dataset_v1/dataset_v1/cycles/metar/2021/20210105T12.npz",
+    "sha256": "a16f57c752e293a2938c753ce9411958da7997ffe28f6082c8e1acd3a77e2e31",
+    "bytes": 405640,
+    "status": "ok"
+   },
+   "20210105T18Z": {
+    "path": "/home/user/hdd/jialiang/offgrid-da/data/dataset_v1/dataset_v1/cycles/metar/2021/20210105T18.npz",
+    "sha256": "ebc3a9fbf866522e96869a3e1faa4d4855fd6404ece9f7de6d04fe721ea73745",
+    "bytes": 424937,
+    "status": "ok"
+   },
+   "20210205T00Z": {
+    "path": "/home/user/hdd/jialiang/offgrid-da/data/dataset_v1/dataset_v1/cycles/metar/2021/20210205T00.npz",
+    "sha256": "386d0a61f1677e89a5db41ce0c99c53805cc7aa89ea29a85f40d785ebedd065b",
+    "bytes": 429370,
+    "status": "ok"
+   },
+   "20210205T06Z": {
+    "path": "/home/user/hdd/jialiang/offgrid-da/data/dataset_v1/dataset_v1/cycles/metar/2021/20210205T06.npz",
+    "sha256": "fb10fd83867e1cea539aee120807bdbbf675424229d583bf7dae354cae31d5e7",
+    "bytes": 416820,
+    "status": "ok"
+   },
+   "20210205T12Z": {
+    "path": "/home/user/hdd/jialiang/offgrid-da/data/dataset_v1/dataset_v1/cycles/metar/2021/20210205T12.npz",
+    "sha256": "722d5848b46841c89d4308a3c612b655d81739cef4fd59d2584579d04f0e942f",
+    "bytes": 420789,
+    "status": "ok"
+   },
+   "20210205T18Z": {
+    "path": "/home/user/hdd/jialiang/offgrid-da/data/dataset_v1/dataset_v1/cycles/metar/2021/20210205T18.npz",
+    "sha256": "526d44d0a5911ffddbd4ab530f5cdc6e577f38ba6e36abd1250b8132b162da63",
+    "bytes": 428025,
+    "status": "ok"
+   },
+   "20210305T00Z": {
+    "path": "/home/user/hdd/jialiang/offgrid-da/data/dataset_v1/dataset_v1/cycles/metar/2021/20210305T00.npz",
+    "sha256": "20988abb67d88ec3fd826877b5923e8457bb0533c19b60f8d95e1b3de75cd151",
+    "bytes": 428411,
+    "status": "ok"
+   },
+   "20210305T06Z": {
+    "path": "/home/user/hdd/jialiang/offgrid-da/data/dataset_v1/dataset_v1/cycles/metar/2021/20210305T06.npz",
+    "sha256": "b1ad4effd4c9005a1db39eed8412b5681af4f40c3767424292c314096ca65afb",
+    "bytes": 410369,
+    "status": "ok"
+   },
+   "20210305T12Z": {
+    "path": "/home/user/hdd/jialiang/offgrid-da/data/dataset_v1/dataset_v1/cycles/metar/2021/20210305T12.npz",
+    "sha256": "94d49774d3d62582d0a912656b961892a8588745ba097ac64d64194e42b58a1b",
+    "bytes": 414762,
+    "status": "ok"
+   },
+   "20210305T18Z": {
+    "path": "/home/user/hdd/jialiang/offgrid-da/data/dataset_v1/dataset_v1/cycles/metar/2021/20210305T18.npz",
+    "sha256": "1605c4d059d895c717f0cb077be293be2dcada534f3631ac178168b0acddccfa",
+    "bytes": 443234,
+    "status": "ok"
+   },
+   "20210405T00Z": {
+    "path": "/home/user/hdd/jialiang/offgrid-da/data/dataset_v1/dataset_v1/cycles/metar/2021/20210405T00.npz",
+    "sha256": "de44c0ffc9877adb0b2aef43056fdbd38a219eb38df4e45af49cb3f351a34ba6",
+    "bytes": 428978,
+    "status": "ok"
+   },
+   "20210405T06Z": {
+    "path": "/home/user/hdd/jialiang/offgrid-da/data/dataset_v1/dataset_v1/cycles/metar/2021/20210405T06.npz",
+    "sha256": "a31acd8facc81359c0f67e7e346b6e152efda8fb6db4034d14bbc08c2e044dce",
+    "bytes": 415456,
+    "status": "ok"
+   },
+   "20210405T12Z": {
+    "path": "/home/user/hdd/jialiang/offgrid-da/data/dataset_v1/dataset_v1/cycles/metar/2021/20210405T12.npz",
+    "sha256": "bdf1bd8cec1a9cc43a5eb151ccbbd378d66315df0e08dae911c25dd5faa22342",
+    "bytes": 421228,
+    "status": "ok"
+   },
+   "20210405T18Z": {
+    "path": "/home/user/hdd/jialiang/offgrid-da/data/dataset_v1/dataset_v1/cycles/metar/2021/20210405T18.npz",
+    "sha256": "f027e694b1c72f00510a82677f278144f96b153859242f2fd4d47aa548900de5",
+    "bytes": 451871,
+    "status": "ok"
+   },
+   "20210505T00Z": {
+    "path": "/home/user/hdd/jialiang/offgrid-da/data/dataset_v1/dataset_v1/cycles/metar/2021/20210505T00.npz",
+    "sha256": "3721217317fcb17e135577d89b47d9da43f56b2c659e04cfcea5ee0e3a93f9f5",
+    "bytes": 441384,
+    "status": "ok"
+   },
+   "20210505T06Z": {
+    "path": "/home/user/hdd/jialiang/offgrid-da/data/dataset_v1/dataset_v1/cycles/metar/2021/20210505T06.npz",
+    "sha256": "5f2780f1883f1019f980bf3bb34dc1a5f2e4179f4ff93b5760ae88f2206407ca",
+    "bytes": 421537,
+    "status": "ok"
+   },
+   "20210505T12Z": {
+    "path": "/home/user/hdd/jialiang/offgrid-da/data/dataset_v1/dataset_v1/cycles/metar/2021/20210505T12.npz",
+    "sha256": "1fb24a75f3b148118198ed28d3247b553ca3d4d5c7eb4d181cc4569b65a0eda8",
+    "bytes": 424007,
+    "status": "ok"
+   },
+   "20210505T18Z": {
+    "path": "/home/user/hdd/jialiang/offgrid-da/data/dataset_v1/dataset_v1/cycles/metar/2021/20210505T18.npz",
+    "sha256": "aea624c2ede9490fb325ad3eb5fbd2e68805873d55a5999ce70bc97671bd0fb7",
+    "bytes": 441435,
+    "status": "ok"
+   },
+   "20210605T00Z": {
+    "path": "/home/user/hdd/jialiang/offgrid-da/data/dataset_v1/dataset_v1/cycles/metar/2021/20210605T00.npz",
+    "sha256": "d3f4dcc1b3281f9b4c27bbbf6395689083e6a9678e047d894ed27adb1e11e79a",
+    "bytes": 431007,
+    "status": "ok"
+   },
+   "20210605T06Z": {
+    "path": "/home/user/hdd/jialiang/offgrid-da/data/dataset_v1/dataset_v1/cycles/metar/2021/20210605T06.npz",
+    "sha256": "ea38b5a49177b0a56ea8d23ff8834f4cd91c248cc9a8383317a77bd58e27f743",
+    "bytes": 406082,
+    "status": "ok"
+   },
+   "20210605T12Z": {
+    "path": "/home/user/hdd/jialiang/offgrid-da/data/dataset_v1/dataset_v1/cycles/metar/2021/20210605T12.npz",
+    "sha256": "d378c81cea3219b1eb23e585372c360542bf6fc138cc1de52902ae6dced775bb",
+    "bytes": 404201,
+    "status": "ok"
+   },
+   "20210605T18Z": {
+    "path": "/home/user/hdd/jialiang/offgrid-da/data/dataset_v1/dataset_v1/cycles/metar/2021/20210605T18.npz",
+    "sha256": "96d6a84ca84983fbda592c0ee1cdefb590d6845446a1e95bceca6d70381bebe9",
+    "bytes": 432947,
+    "status": "ok"
+   },
+   "20210705T00Z": {
+    "path": "/home/user/hdd/jialiang/offgrid-da/data/dataset_v1/dataset_v1/cycles/metar/2021/20210705T00.npz",
+    "sha256": "af4d48ee2da550e622fd278a215f2d269bd8e10b963da109b965f9fd4f0d74bf",
+    "bytes": 419358,
+    "status": "ok"
+   },
+   "20210705T06Z": {
+    "path": "/home/user/hdd/jialiang/offgrid-da/data/dataset_v1/dataset_v1/cycles/metar/2021/20210705T06.npz",
+    "sha256": "3dd1ad34cbe52cf0ef9fc2ab087a4dc82cd5f38c5539ce7670e81a47d2dfed59",
+    "bytes": 404598,
+    "status": "ok"
+   },
+   "20210705T12Z": {
+    "path": "/home/user/hdd/jialiang/offgrid-da/data/dataset_v1/dataset_v1/cycles/metar/2021/20210705T12.npz",
+    "sha256": "fda24de43513d68d0fc7e3d5d16495eed7f0bac14096a19e7e566300785e867c",
+    "bytes": 405689,
+    "status": "ok"
+   },
+   "20210705T18Z": {
+    "path": "/home/user/hdd/jialiang/offgrid-da/data/dataset_v1/dataset_v1/cycles/metar/2021/20210705T18.npz",
+    "sha256": "846a522d351c9d8545eea035de6c1c865d3aa18e2066c3529a6a8c484db39497",
+    "bytes": 429698,
+    "status": "ok"
+   },
+   "20210805T00Z": {
+    "path": "/home/user/hdd/jialiang/offgrid-da/data/dataset_v1/dataset_v1/cycles/metar/2021/20210805T00.npz",
+    "sha256": "a28d25057ec651fb5e7847236d0bdd2b21dd97eb18f7485fbbd83d3c20afd1f9",
+    "bytes": 429314,
+    "status": "ok"
+   },
+   "20210805T06Z": {
+    "path": "/home/user/hdd/jialiang/offgrid-da/data/dataset_v1/dataset_v1/cycles/metar/2021/20210805T06.npz",
+    "sha256": "1395ec0f753926e0e34351add5986869c1706ed4d5da823f593147702e8c95c4",
+    "bytes": 401104,
+    "status": "ok"
+   },
+   "20210805T12Z": {
+    "path": "/home/user/hdd/jialiang/offgrid-da/data/dataset_v1/dataset_v1/cycles/metar/2021/20210805T12.npz",
+    "sha256": "a4020897e22cb16c935764efeeb81319af803bb3abac45f5b7b5966a7b851ff2",
+    "bytes": 403229,
+    "status": "ok"
+   },
+   "20210805T18Z": {
+    "path": "/home/user/hdd/jialiang/offgrid-da/data/dataset_v1/dataset_v1/cycles/metar/2021/20210805T18.npz",
+    "sha256": "a939cfae7dfb54907b02c41da387c7f451bbc4942507151c9324323d62c09f98",
+    "bytes": 441502,
+    "status": "ok"
+   },
+   "20210905T00Z": {
+    "path": "/home/user/hdd/jialiang/offgrid-da/data/dataset_v1/dataset_v1/cycles/metar/2021/20210905T00.npz",
+    "sha256": "f46f20c58aad363b95fbe2acc7ec34ead886ded567fdc9abd3c8d507f74f4548",
+    "bytes": 417357,
+    "status": "ok"
+   },
+   "20210905T06Z": {
+    "path": "/home/user/hdd/jialiang/offgrid-da/data/dataset_v1/dataset_v1/cycles/metar/2021/20210905T06.npz",
+    "sha256": "93ca9cb2b89712820d29b89a0cb7ee5c3549fd9c19ba080f36504d673473ed4e",
+    "bytes": 385882,
+    "status": "ok"
+   },
+   "20210905T12Z": {
+    "path": "/home/user/hdd/jialiang/offgrid-da/data/dataset_v1/dataset_v1/cycles/metar/2021/20210905T12.npz",
+    "sha256": "5056103d5cb97070bfcd370b0ec7485f26f75aa3887669b356452eb49c6c823a",
+    "bytes": 379345,
+    "status": "ok"
+   },
+   "20210905T18Z": {
+    "path": "/home/user/hdd/jialiang/offgrid-da/data/dataset_v1/dataset_v1/cycles/metar/2021/20210905T18.npz",
+    "sha256": "ca83879e2ad3b88407f2f380e5a1f4c0cd069c38134b3d7ca0d274a6263651bc",
+    "bytes": 415800,
+    "status": "ok"
+   },
+   "20211005T00Z": {
+    "path": "/home/user/hdd/jialiang/offgrid-da/data/dataset_v1/dataset_v1/cycles/metar/2021/20211005T00.npz",
+    "sha256": "62a4fc9d18f4426114b9eb3feca6390415505f0235cafe3f4eb05f096e197ccc",
+    "bytes": 414459,
+    "status": "ok"
+   },
+   "20211005T06Z": {
+    "path": "/home/user/hdd/jialiang/offgrid-da/data/dataset_v1/dataset_v1/cycles/metar/2021/20211005T06.npz",
+    "sha256": "e157e74a5e8a1721de644ad68a081df776dc2fdbf6d0e9df52bf72ede167b8b7",
+    "bytes": 385191,
+    "status": "ok"
+   },
+   "20211005T12Z": {
+    "path": "/home/user/hdd/jialiang/offgrid-da/data/dataset_v1/dataset_v1/cycles/metar/2021/20211005T12.npz",
+    "sha256": "01f2d5c718f31d3c12e246df65f7eceb3be558a51d3d78aff70ada666a90ef94",
+    "bytes": 392127,
+    "status": "ok"
+   },
+   "20211005T18Z": {
+    "path": "/home/user/hdd/jialiang/offgrid-da/data/dataset_v1/dataset_v1/cycles/metar/2021/20211005T18.npz",
+    "sha256": "ddce9ed70a1048d29e8435eb8e1114d0bd759471e488d61e0a9cf9c8b0dddcab",
+    "bytes": 426787,
+    "status": "ok"
+   },
+   "20211105T00Z": {
+    "path": "/home/user/hdd/jialiang/offgrid-da/data/dataset_v1/dataset_v1/cycles/metar/2021/20211105T00.npz",
+    "sha256": "cc2b3b88c9b3b105b46d3e9495d9f57757c20f23dca151adcd56b8e6e8ccd823",
+    "bytes": 423513,
+    "status": "ok"
+   },
+   "20211105T06Z": {
+    "path": "/home/user/hdd/jialiang/offgrid-da/data/dataset_v1/dataset_v1/cycles/metar/2021/20211105T06.npz",
+    "sha256": "96805e3d1f8cc08449c3ff06aa9ffd54cf025a9402065c7ed41f5ae7c5096754",
+    "bytes": 387611,
+    "status": "ok"
+   },
+   "20211105T12Z": {
+    "path": "/home/user/hdd/jialiang/offgrid-da/data/dataset_v1/dataset_v1/cycles/metar/2021/20211105T12.npz",
+    "sha256": "a1fcb5009006c686ba2d13c4a6e28369e6143897d75aac063fcd62ad87a514c7",
+    "bytes": 398810,
+    "status": "ok"
+   },
+   "20211105T18Z": {
+    "path": "/home/user/hdd/jialiang/offgrid-da/data/dataset_v1/dataset_v1/cycles/metar/2021/20211105T18.npz",
+    "sha256": "b0048c572b7bc34ff0122cfc584ec68b773b929e8092a506a6811b7870a50601",
+    "bytes": 427537,
+    "status": "ok"
+   },
+   "20211205T00Z": {
+    "path": "/home/user/hdd/jialiang/offgrid-da/data/dataset_v1/dataset_v1/cycles/metar/2021/20211205T00.npz",
+    "sha256": "1c8ef49c7811358f53c14d47d9456fa8b1589edeff6850db0ecde8b2218a48b8",
+    "bytes": 413112,
+    "status": "ok"
+   },
+   "20211205T06Z": {
+    "path": "/home/user/hdd/jialiang/offgrid-da/data/dataset_v1/dataset_v1/cycles/metar/2021/20211205T06.npz",
+    "sha256": "ebb5dc4db1f92a27e8c06dd0115e43e4948fff793687a761b8d53d69f2d372a8",
+    "bytes": 405968,
+    "status": "ok"
+   },
+   "20211205T12Z": {
+    "path": "/home/user/hdd/jialiang/offgrid-da/data/dataset_v1/dataset_v1/cycles/metar/2021/20211205T12.npz",
+    "sha256": "e871c97f036682fdb34fed996695ce80909333703d207669d6b93c8214306852",
+    "bytes": 417176,
+    "status": "ok"
+   },
+   "20211205T18Z": {
+    "path": "/home/user/hdd/jialiang/offgrid-da/data/dataset_v1/dataset_v1/cycles/metar/2021/20211205T18.npz",
+    "sha256": "84a45a54404652f5faa5405a513012de8aa3c6d7dd53f596d328094d127990b7",
+    "bytes": 445972,
+    "status": "ok"
+   }
+  },
+  "aircraft": {
+   "20210105T00Z": {
+    "path": "/home/user/hdd/jialiang/offgrid-da/data/dataset_v1/dataset_v1/cycles/aircraft/2021/20210105T00.npz",
+    "sha256": "00c6abe4781ba4686a4f4e90b87e89d3c0317ae006d2ba45b1e6c9f8ffb2b782",
+    "bytes": 2128758,
+    "status": "ok"
+   },
+   "20210105T06Z": {
+    "path": "/home/user/hdd/jialiang/offgrid-da/data/dataset_v1/dataset_v1/cycles/aircraft/2021/20210105T06.npz",
+    "sha256": "bfca8dedf87027a187caf446b6cf3d569d793a4cf76ec3b2ef9e6f3ab5124b99",
+    "bytes": 1842042,
+    "status": "ok"
+   },
+   "20210105T12Z": {
+    "path": "/home/user/hdd/jialiang/offgrid-da/data/dataset_v1/dataset_v1/cycles/aircraft/2021/20210105T12.npz",
+    "sha256": "74372598b067e7899dd2b92c5e0734ddb701c1b6bcf5133c0bed33e08d61c0f5",
+    "bytes": 616728,
+    "status": "ok"
+   },
+   "20210105T18Z": {
+    "path": "/home/user/hdd/jialiang/offgrid-da/data/dataset_v1/dataset_v1/cycles/aircraft/2021/20210105T18.npz",
+    "sha256": "c94e486496127f0fd25e427a8988006cabf8f04dff569e5a47ac08bf60169e3d",
+    "bytes": 1725884,
+    "status": "ok"
+   },
+   "20210205T00Z": {
+    "path": "/home/user/hdd/jialiang/offgrid-da/data/dataset_v1/dataset_v1/cycles/aircraft/2021/20210205T00.npz",
+    "sha256": "b97a8626ad8e240f72d313f407bb7f3632851a644ffcadc6e1f722ce5e106d20",
+    "bytes": 2081181,
+    "status": "ok"
+   },
+   "20210205T06Z": {
+    "path": "/home/user/hdd/jialiang/offgrid-da/data/dataset_v1/dataset_v1/cycles/aircraft/2021/20210205T06.npz",
+    "sha256": "b9a95f9364247ae7532c72da7350beb7469d86ac539854d5fdea4a59ee026259",
+    "bytes": 1583376,
+    "status": "ok"
+   },
+   "20210205T12Z": {
+    "path": "/home/user/hdd/jialiang/offgrid-da/data/dataset_v1/dataset_v1/cycles/aircraft/2021/20210205T12.npz",
+    "sha256": "ed759ae02efa17b920bb412ed7d5fa4154a48d1b6a91deeeb57116e671b70535",
+    "bytes": 620160,
+    "status": "ok"
+   },
+   "20210205T18Z": {
+    "path": "/home/user/hdd/jialiang/offgrid-da/data/dataset_v1/dataset_v1/cycles/aircraft/2021/20210205T18.npz",
+    "sha256": "5afe4e1a0a3272f31542b0a2b34a56d222052ac30accef87935acd323f8ce143",
+    "bytes": 1591194,
+    "status": "ok"
+   },
+   "20210305T00Z": {
+    "path": "/home/user/hdd/jialiang/offgrid-da/data/dataset_v1/dataset_v1/cycles/aircraft/2021/20210305T00.npz",
+    "sha256": "a13e3845d933e76a02dc09bfb68d81458a1bc27aed078a9a628926fb7eef7bdb",
+    "bytes": 2346307,
+    "status": "ok"
+   },
+   "20210305T06Z": {
+    "path": "/home/user/hdd/jialiang/offgrid-da/data/dataset_v1/dataset_v1/cycles/aircraft/2021/20210305T06.npz",
+    "sha256": "5f415c1cdd00fcee5011e018f04c94493fce2edbf309bdac64935ae3386c2684",
+    "bytes": 1748880,
+    "status": "ok"
+   },
+   "20210305T12Z": {
+    "path": "/home/user/hdd/jialiang/offgrid-da/data/dataset_v1/dataset_v1/cycles/aircraft/2021/20210305T12.npz",
+    "sha256": "08040ab1502a86202166fd7c7435afe4f3bca2d76ba59fdfe69985412de2ce26",
+    "bytes": 656371,
+    "status": "ok"
+   },
+   "20210305T18Z": {
+    "path": "/home/user/hdd/jialiang/offgrid-da/data/dataset_v1/dataset_v1/cycles/aircraft/2021/20210305T18.npz",
+    "sha256": "9dd10e7313b74fe6ebca9b8abe7c6df18a9c2f1644f57586053358ef86c9ac5f",
+    "bytes": 1711716,
+    "status": "ok"
+   },
+   "20210405T00Z": {
+    "path": "/home/user/hdd/jialiang/offgrid-da/data/dataset_v1/dataset_v1/cycles/aircraft/2021/20210405T00.npz",
+    "sha256": "a6d62b7d9d404e724e7420af0a1be6454c1ed4547dc06cc48d140295fb6d229e",
+    "bytes": 2241873,
+    "status": "ok"
+   },
+   "20210405T06Z": {
+    "path": "/home/user/hdd/jialiang/offgrid-da/data/dataset_v1/dataset_v1/cycles/aircraft/2021/20210405T06.npz",
+    "sha256": "e297b5632a17050fde04c5c68871aacbb43585feaf1dd2725cd7039e45ec16c6",
+    "bytes": 1398867,
+    "status": "ok"
+   },
+   "20210405T12Z": {
+    "path": "/home/user/hdd/jialiang/offgrid-da/data/dataset_v1/dataset_v1/cycles/aircraft/2021/20210405T12.npz",
+    "sha256": "60538421e0b4f675241f0e314a66252fcee51ff09d833a36b931a8ccef6b7a90",
+    "bytes": 469188,
+    "status": "ok"
+   },
+   "20210405T18Z": {
+    "path": "/home/user/hdd/jialiang/offgrid-da/data/dataset_v1/dataset_v1/cycles/aircraft/2021/20210405T18.npz",
+    "sha256": "74746c607436fc9b17a5184b00df2fc3520a240fdef44408a9f5daec288461c3",
+    "bytes": 1963942,
+    "status": "ok"
+   },
+   "20210505T00Z": {
+    "path": "/home/user/hdd/jialiang/offgrid-da/data/dataset_v1/dataset_v1/cycles/aircraft/2021/20210505T00.npz",
+    "sha256": "768548a0fb5ae188fb18e993c01042e3ae113e1313caa24d22cdc22b0d04fe06",
+    "bytes": 2227739,
+    "status": "ok"
+   },
+   "20210505T06Z": {
+    "path": "/home/user/hdd/jialiang/offgrid-da/data/dataset_v1/dataset_v1/cycles/aircraft/2021/20210505T06.npz",
+    "sha256": "1550683505e49efa97e7686eb00a55b76c34b80077468624a14b3d8a26ebf633",
+    "bytes": 1620478,
+    "status": "ok"
+   },
+   "20210505T12Z": {
+    "path": "/home/user/hdd/jialiang/offgrid-da/data/dataset_v1/dataset_v1/cycles/aircraft/2021/20210505T12.npz",
+    "sha256": "7f614461602e7c6959a8dc01c1801be05c998c2a71b17af3c4009c4116781ade",
+    "bytes": 776750,
+    "status": "ok"
+   },
+   "20210505T18Z": {
+    "path": "/home/user/hdd/jialiang/offgrid-da/data/dataset_v1/dataset_v1/cycles/aircraft/2021/20210505T18.npz",
+    "sha256": "cebfaaa3995d55a91d52f23b0f1a265e9536e3c38b3d0bbd8de09afa59ddea9d",
+    "bytes": 1984155,
+    "status": "ok"
+   },
+   "20210605T00Z": {
+    "path": "/home/user/hdd/jialiang/offgrid-da/data/dataset_v1/dataset_v1/cycles/aircraft/2021/20210605T00.npz",
+    "sha256": "b59ef7d624d9499f018f245046305990745639719db76104e10eb2b1497402c7",
+    "bytes": 2368514,
+    "status": "ok"
+   },
+   "20210605T06Z": {
+    "path": "/home/user/hdd/jialiang/offgrid-da/data/dataset_v1/dataset_v1/cycles/aircraft/2021/20210605T06.npz",
+    "sha256": "3a9e051cea9537dd0c8c6904fe197901de55c093bbf4a46ce36941eb94348511",
+    "bytes": 1895289,
+    "status": "ok"
+   },
+   "20210605T12Z": {
+    "path": "/home/user/hdd/jialiang/offgrid-da/data/dataset_v1/dataset_v1/cycles/aircraft/2021/20210605T12.npz",
+    "sha256": "07e873a8d5340e13dfd4159709f993f94181b57e5c28d801930b1e44395f1a5d",
+    "bytes": 651098,
+    "status": "ok"
+   },
+   "20210605T18Z": {
+    "path": "/home/user/hdd/jialiang/offgrid-da/data/dataset_v1/dataset_v1/cycles/aircraft/2021/20210605T18.npz",
+    "sha256": "2b76ffcab7961dc85a951ec98df06b2091d292bb9fed13015d440fe46ad94065",
+    "bytes": 2044121,
+    "status": "ok"
+   },
+   "20210705T00Z": {
+    "path": "/home/user/hdd/jialiang/offgrid-da/data/dataset_v1/dataset_v1/cycles/aircraft/2021/20210705T00.npz",
+    "sha256": "d53df227983fae1573f34367aee6cd16a3a79a14e6f127c01e8c0e239c63cd6b",
+    "bytes": 2287426,
+    "status": "ok"
+   },
+   "20210705T06Z": {
+    "path": "/home/user/hdd/jialiang/offgrid-da/data/dataset_v1/dataset_v1/cycles/aircraft/2021/20210705T06.npz",
+    "sha256": "bf7df688b7b420397aa1fc8bf853e5f286770373f11c23c7a79187244d9e81cd",
+    "bytes": 1526649,
+    "status": "ok"
+   },
+   "20210705T12Z": {
+    "path": "/home/user/hdd/jialiang/offgrid-da/data/dataset_v1/dataset_v1/cycles/aircraft/2021/20210705T12.npz",
+    "sha256": "7e6ce982680722d2291a9d38627b7ce0eb6e5450408eb4a6d2c1ced23612ec6a",
+    "bytes": 557519,
+    "status": "ok"
+   },
+   "20210705T18Z": {
+    "path": "/home/user/hdd/jialiang/offgrid-da/data/dataset_v1/dataset_v1/cycles/aircraft/2021/20210705T18.npz",
+    "sha256": "a8340ffc1a07521b35c73c7bc7ba986a039320d8847b5de82f6abd6db70d6171",
+    "bytes": 2095839,
+    "status": "ok"
+   },
+   "20210805T00Z": {
+    "path": "/home/user/hdd/jialiang/offgrid-da/data/dataset_v1/dataset_v1/cycles/aircraft/2021/20210805T00.npz",
+    "sha256": "15873643a8e423704e8d619c80ea4c81a2bc463f9fc10cb38e1b77bc427af04e",
+    "bytes": 2831471,
+    "status": "ok"
+   },
+   "20210805T06Z": {
+    "path": "/home/user/hdd/jialiang/offgrid-da/data/dataset_v1/dataset_v1/cycles/aircraft/2021/20210805T06.npz",
+    "sha256": "a34b145d21e98f0ad5a5bf0a0c2c586956bc1272a15de4ef946833c046cb7f64",
+    "bytes": 2215413,
+    "status": "ok"
+   },
+   "20210805T12Z": {
+    "path": "/home/user/hdd/jialiang/offgrid-da/data/dataset_v1/dataset_v1/cycles/aircraft/2021/20210805T12.npz",
+    "sha256": "298130dfbc946699ef14a08e3bd061f3f2ba3da964cbcf39fa5066fcb5c793b7",
+    "bytes": 1027131,
+    "status": "ok"
+   },
+   "20210805T18Z": {
+    "path": "/home/user/hdd/jialiang/offgrid-da/data/dataset_v1/dataset_v1/cycles/aircraft/2021/20210805T18.npz",
+    "sha256": "09af683408c66f6f976e6ca3bb8fc2adde28d5ba95aa5e8e8f4dcca13b1cb191",
+    "bytes": 2589760,
+    "status": "ok"
+   },
+   "20210905T00Z": {
+    "path": "/home/user/hdd/jialiang/offgrid-da/data/dataset_v1/dataset_v1/cycles/aircraft/2021/20210905T00.npz",
+    "sha256": "5232438cf9d0e5f8e4a8be9bdf3a0ba5d551ec49caf437ff6f392c562d420c31",
+    "bytes": 2482451,
+    "status": "ok"
+   },
+   "20210905T06Z": {
+    "path": "/home/user/hdd/jialiang/offgrid-da/data/dataset_v1/dataset_v1/cycles/aircraft/2021/20210905T06.npz",
+    "sha256": "4e653595221ad2a7ea3e507421a3bc1241fff0dada600455c1a7ea12722f804c",
+    "bytes": 1625234,
+    "status": "ok"
+   },
+   "20210905T12Z": {
+    "path": "/home/user/hdd/jialiang/offgrid-da/data/dataset_v1/dataset_v1/cycles/aircraft/2021/20210905T12.npz",
+    "sha256": "69f31a8d72f2b42cc9048c61ca5edf20a5de8f72e859da4655f1cedb6d068628",
+    "bytes": 546943,
+    "status": "ok"
+   },
+   "20210905T18Z": {
+    "path": "/home/user/hdd/jialiang/offgrid-da/data/dataset_v1/dataset_v1/cycles/aircraft/2021/20210905T18.npz",
+    "sha256": "b92c9d71a1d3111465f3daf53166a435ef43e9cb6235e9b6cac1fada5bfa3e87",
+    "bytes": 2152140,
+    "status": "ok"
+   },
+   "20211005T00Z": {
+    "path": "/home/user/hdd/jialiang/offgrid-da/data/dataset_v1/dataset_v1/cycles/aircraft/2021/20211005T00.npz",
+    "sha256": "4500bc585feb6004aae6f1e995686d2a8379103636f38e0c772f8a82fb60bd61",
+    "bytes": 2677260,
+    "status": "ok"
+   },
+   "20211005T06Z": {
+    "path": "/home/user/hdd/jialiang/offgrid-da/data/dataset_v1/dataset_v1/cycles/aircraft/2021/20211005T06.npz",
+    "sha256": "d59ad8a347088bb95795740c26042bb0bf132435ab4f25ac96ea0323fc4d6d5c",
+    "bytes": 2083155,
+    "status": "ok"
+   },
+   "20211005T12Z": {
+    "path": "/home/user/hdd/jialiang/offgrid-da/data/dataset_v1/dataset_v1/cycles/aircraft/2021/20211005T12.npz",
+    "sha256": "6c8bc589f9070b0089e1e5c6d56e1d198f7a9113954f419feb22f85f5c2b2c06",
+    "bytes": 889845,
+    "status": "ok"
+   },
+   "20211005T18Z": {
+    "path": "/home/user/hdd/jialiang/offgrid-da/data/dataset_v1/dataset_v1/cycles/aircraft/2021/20211005T18.npz",
+    "sha256": "20960b4655f68199a18c082243da3ad1738aa3b062979ed3c7d09816cd7550bc",
+    "bytes": 2383795,
+    "status": "ok"
+   },
+   "20211105T00Z": {
+    "path": "/home/user/hdd/jialiang/offgrid-da/data/dataset_v1/dataset_v1/cycles/aircraft/2021/20211105T00.npz",
+    "sha256": "8d871dfe108d3f116d5b03488ad1ebbcee869530a8f44a3a31f069764a12d695",
+    "bytes": 2967280,
+    "status": "ok"
+   },
+   "20211105T06Z": {
+    "path": "/home/user/hdd/jialiang/offgrid-da/data/dataset_v1/dataset_v1/cycles/aircraft/2021/20211105T06.npz",
+    "sha256": "6a29812e03712adbbf4406d8d2882e5fffb853e57d36ccfbeb62b3bc4a7012c4",
+    "bytes": 2339235,
+    "status": "ok"
+   },
+   "20211105T12Z": {
+    "path": "/home/user/hdd/jialiang/offgrid-da/data/dataset_v1/dataset_v1/cycles/aircraft/2021/20211105T12.npz",
+    "sha256": "c68f5a76bde18145b19e85616db32ba4970bca448edd73cc18be12ff7ea5aebf",
+    "bytes": 1052346,
+    "status": "ok"
+   },
+   "20211105T18Z": {
+    "path": "/home/user/hdd/jialiang/offgrid-da/data/dataset_v1/dataset_v1/cycles/aircraft/2021/20211105T18.npz",
+    "sha256": "af613e0cdf1d3be964a16d421dccc7713fc7bb483d6942037e853033ba9f1a1f",
+    "bytes": 2569433,
+    "status": "ok"
+   },
+   "20211205T00Z": {
+    "path": "/home/user/hdd/jialiang/offgrid-da/data/dataset_v1/dataset_v1/cycles/aircraft/2021/20211205T00.npz",
+    "sha256": "2c3e2f3d9dd6cd36597f572ba5c09548119ef3e8d1290dc63935dea85e6e5c76",
+    "bytes": 2516643,
+    "status": "ok"
+   },
+   "20211205T06Z": {
+    "path": "/home/user/hdd/jialiang/offgrid-da/data/dataset_v1/dataset_v1/cycles/aircraft/2021/20211205T06.npz",
+    "sha256": "1ec6ab24ef2f09b214e55dc7bbad7a9fd91fc021f886013f5ce306cfd2ab1652",
+    "bytes": 1770150,
+    "status": "ok"
+   },
+   "20211205T12Z": {
+    "path": "/home/user/hdd/jialiang/offgrid-da/data/dataset_v1/dataset_v1/cycles/aircraft/2021/20211205T12.npz",
+    "sha256": "8384f56952e9adf7fd43c0863f7449a7b283218a076378d7569477bc56d11be5",
+    "bytes": 453067,
+    "status": "ok"
+   },
+   "20211205T18Z": {
+    "path": "/home/user/hdd/jialiang/offgrid-da/data/dataset_v1/dataset_v1/cycles/aircraft/2021/20211205T18.npz",
+    "sha256": "74266c94a0d5ed40a43d095713f5b7fc64b6ba47028080a8b30679989a6d53a3",
+    "bytes": 2040309,
+    "status": "ok"
+   }
+  },
+  "drifter": {
+   "20210105T00Z": {
+    "path": "/home/user/hdd/jialiang/offgrid-da/data/dataset_v1/dataset_v1/cycles/drifter/2021/20210105T00.npz",
+    "sha256": "bc5373ac92564b636ef5e3ea2114a27319f0437c686e13fe690470a0c525169c",
+    "bytes": 201303,
+    "status": "ok"
+   },
+   "20210105T06Z": {
+    "path": "/home/user/hdd/jialiang/offgrid-da/data/dataset_v1/dataset_v1/cycles/drifter/2021/20210105T06.npz",
+    "sha256": "a1144fde732937fb80b15bab2091b046b7ed24710ace7fdf949d505a4e51e184",
+    "bytes": 200078,
+    "status": "ok"
+   },
+   "20210105T12Z": {
+    "path": "/home/user/hdd/jialiang/offgrid-da/data/dataset_v1/dataset_v1/cycles/drifter/2021/20210105T12.npz",
+    "sha256": "ae74e588273da39b82a4f08c93d09d4461aeea058bdb25af0184520ca41a80ba",
+    "bytes": 197630,
+    "status": "ok"
+   },
+   "20210105T18Z": {
+    "path": "/home/user/hdd/jialiang/offgrid-da/data/dataset_v1/dataset_v1/cycles/drifter/2021/20210105T18.npz",
+    "sha256": "9af641f4cbd8ce0fdc635fd629baa812ee8f6bcd0a4510648144bd810b1af261",
+    "bytes": 199518,
+    "status": "ok"
+   },
+   "20210205T00Z": {
+    "path": "/home/user/hdd/jialiang/offgrid-da/data/dataset_v1/dataset_v1/cycles/drifter/2021/20210205T00.npz",
+    "sha256": "1d31e2bdfd6f49e50d4d9a187874b7a7a74c7d67ce50960a724b204bc6f8b4e1",
+    "bytes": 194026,
+    "status": "ok"
+   },
+   "20210205T06Z": {
+    "path": "/home/user/hdd/jialiang/offgrid-da/data/dataset_v1/dataset_v1/cycles/drifter/2021/20210205T06.npz",
+    "sha256": "9ec19070c3309928f8b038779a3b0068445e4775f1dcba475e584ce93c5af974",
+    "bytes": 189903,
+    "status": "ok"
+   },
+   "20210205T12Z": {
+    "path": "/home/user/hdd/jialiang/offgrid-da/data/dataset_v1/dataset_v1/cycles/drifter/2021/20210205T12.npz",
+    "sha256": "f4370451520e040c8574bccce67be8c6b24181927fe3e5848eca3dcd64cc3d16",
+    "bytes": 192984,
+    "status": "ok"
+   },
+   "20210205T18Z": {
+    "path": "/home/user/hdd/jialiang/offgrid-da/data/dataset_v1/dataset_v1/cycles/drifter/2021/20210205T18.npz",
+    "sha256": "5f93515865b1ab823ecdaef2db7737d6fcb06388a2d782efeedc9128ee41f4da",
+    "bytes": 170542,
+    "status": "ok"
+   },
+   "20210305T00Z": {
+    "path": "/home/user/hdd/jialiang/offgrid-da/data/dataset_v1/dataset_v1/cycles/drifter/2021/20210305T00.npz",
+    "sha256": "764f432c32e8602e44b803412b7dd69293334a430f193767aaa5bb743e0894b8",
+    "bytes": 196948,
+    "status": "ok"
+   },
+   "20210305T06Z": {
+    "path": "/home/user/hdd/jialiang/offgrid-da/data/dataset_v1/dataset_v1/cycles/drifter/2021/20210305T06.npz",
+    "sha256": "c319e0ab1d7f2ef51c9a352784c638b9c0b1ef04fb49cf08061259cf95627f7e",
+    "bytes": 196182,
+    "status": "ok"
+   },
+   "20210305T12Z": {
+    "path": "/home/user/hdd/jialiang/offgrid-da/data/dataset_v1/dataset_v1/cycles/drifter/2021/20210305T12.npz",
+    "sha256": "96dd837ae918fce6f5683110089b6438636db7eac48220d5b35996bdf6f0f9d8",
+    "bytes": 198124,
+    "status": "ok"
+   },
+   "20210305T18Z": {
+    "path": "/home/user/hdd/jialiang/offgrid-da/data/dataset_v1/dataset_v1/cycles/drifter/2021/20210305T18.npz",
+    "sha256": "cfe6f36481725d4bd2b8d40e265d866c7beba0069a42bf496f01a53a60d232d7",
+    "bytes": 199370,
+    "status": "ok"
+   },
+   "20210405T00Z": {
+    "path": "/home/user/hdd/jialiang/offgrid-da/data/dataset_v1/dataset_v1/cycles/drifter/2021/20210405T00.npz",
+    "sha256": "4369a9b8c50fe5ff5d335e87f4f665e39e4ddd5962ac95dde751d2fc647b2d34",
+    "bytes": 159279,
+    "status": "ok"
+   },
+   "20210405T06Z": {
+    "path": "/home/user/hdd/jialiang/offgrid-da/data/dataset_v1/dataset_v1/cycles/drifter/2021/20210405T06.npz",
+    "sha256": "de2eb32271efb0897e69957e62e7f7e79475c5adcac9290a6d6aac7525ef89b5",
+    "bytes": 191034,
+    "status": "ok"
+   },
+   "20210405T12Z": {
+    "path": "/home/user/hdd/jialiang/offgrid-da/data/dataset_v1/dataset_v1/cycles/drifter/2021/20210405T12.npz",
+    "sha256": "0d85930ccf6ccea6ec570a2c1798da0f855754f6cc7ff2f8b87d6fef77acd2ca",
+    "bytes": 190013,
+    "status": "ok"
+   },
+   "20210405T18Z": {
+    "path": "/home/user/hdd/jialiang/offgrid-da/data/dataset_v1/dataset_v1/cycles/drifter/2021/20210405T18.npz",
+    "sha256": "24ee3f9f725a7996f6b6c0b924bd637315da55fcc77c871f6ef1e8d6cecb4a9c",
+    "bytes": 190738,
+    "status": "ok"
+   },
+   "20210505T00Z": {
+    "path": "/home/user/hdd/jialiang/offgrid-da/data/dataset_v1/dataset_v1/cycles/drifter/2021/20210505T00.npz",
+    "sha256": "27fb87e44905e917d2663649271657fed08e0b3d727626a6b6051bae3d05df06",
+    "bytes": 197445,
+    "status": "ok"
+   },
+   "20210505T06Z": {
+    "path": "/home/user/hdd/jialiang/offgrid-da/data/dataset_v1/dataset_v1/cycles/drifter/2021/20210505T06.npz",
+    "sha256": "37815e2b417c6054c9a814e4607bbc1ccc254ba60064f14b803ab8eb99dcd342",
+    "bytes": 197361,
+    "status": "ok"
+   },
+   "20210505T12Z": {
+    "path": "/home/user/hdd/jialiang/offgrid-da/data/dataset_v1/dataset_v1/cycles/drifter/2021/20210505T12.npz",
+    "sha256": "ba5bf22ba810e4f21dbc486f18776614b6634f992c07484951701cd50b4f38dc",
+    "bytes": 193977,
+    "status": "ok"
+   },
+   "20210505T18Z": {
+    "path": "/home/user/hdd/jialiang/offgrid-da/data/dataset_v1/dataset_v1/cycles/drifter/2021/20210505T18.npz",
+    "sha256": "32b266c69800d6dde6bf59311c2c03ece6810ea973b2741aaa4d41c62d7bd079",
+    "bytes": 195483,
+    "status": "ok"
+   },
+   "20210605T00Z": {
+    "path": "/home/user/hdd/jialiang/offgrid-da/data/dataset_v1/dataset_v1/cycles/drifter/2021/20210605T00.npz",
+    "sha256": "8cdd05157323a291f82ee0b2b8597aeae679ae0b53f78dc8bbce1338ec905ab9",
+    "bytes": 201071,
+    "status": "ok"
+   },
+   "20210605T06Z": {
+    "path": "/home/user/hdd/jialiang/offgrid-da/data/dataset_v1/dataset_v1/cycles/drifter/2021/20210605T06.npz",
+    "sha256": "1617e125a72509e1eebb89a3bd24ddadd210f55593f7a10711ea5d0924fd001e",
+    "bytes": 198760,
+    "status": "ok"
+   },
+   "20210605T12Z": {
+    "path": "/home/user/hdd/jialiang/offgrid-da/data/dataset_v1/dataset_v1/cycles/drifter/2021/20210605T12.npz",
+    "sha256": "db216f42347a3e9f5210ea506be6af4ed95794a58139d2d2e2568ae457db10e5",
+    "bytes": 200910,
+    "status": "ok"
+   },
+   "20210605T18Z": {
+    "path": "/home/user/hdd/jialiang/offgrid-da/data/dataset_v1/dataset_v1/cycles/drifter/2021/20210605T18.npz",
+    "sha256": "6b729fd388f6be5557cede4c176458ab9809f756af0ab3ad66fdc4b3ac152cdb",
+    "bytes": 197717,
+    "status": "ok"
+   },
+   "20210705T00Z": {
+    "path": "/home/user/hdd/jialiang/offgrid-da/data/dataset_v1/dataset_v1/cycles/drifter/2021/20210705T00.npz",
+    "sha256": "f1916e964f3fda20d0371c7f659c9563077b99bcb028aa54917b26fb1894f1ec",
+    "bytes": 218798,
+    "status": "ok"
+   },
+   "20210705T06Z": {
+    "path": "/home/user/hdd/jialiang/offgrid-da/data/dataset_v1/dataset_v1/cycles/drifter/2021/20210705T06.npz",
+    "sha256": "65b40173e2cbe9a7f73358f0d750ee27f19d5c10207c59ab8e94807d84b1ecea",
+    "bytes": 221631,
+    "status": "ok"
+   },
+   "20210705T12Z": {
+    "path": "/home/user/hdd/jialiang/offgrid-da/data/dataset_v1/dataset_v1/cycles/drifter/2021/20210705T12.npz",
+    "sha256": "b7c360cfde04423b300114bf46e3277b0de58c07cc51077daf22b51891c811b6",
+    "bytes": 221344,
+    "status": "ok"
+   },
+   "20210705T18Z": {
+    "path": "/home/user/hdd/jialiang/offgrid-da/data/dataset_v1/dataset_v1/cycles/drifter/2021/20210705T18.npz",
+    "sha256": "32e4916d5efa0c87e2fe2401641a7b368a76d8877ed1f14ff5df996d368cd630",
+    "bytes": 223621,
+    "status": "ok"
+   },
+   "20210805T00Z": {
+    "path": "/home/user/hdd/jialiang/offgrid-da/data/dataset_v1/dataset_v1/cycles/drifter/2021/20210805T00.npz",
+    "sha256": "a51078936d2fac0e4e2ccd209667690d41a874b1df2845a3ec22513a4b053728",
+    "bytes": 215855,
+    "status": "ok"
+   },
+   "20210805T06Z": {
+    "path": "/home/user/hdd/jialiang/offgrid-da/data/dataset_v1/dataset_v1/cycles/drifter/2021/20210805T06.npz",
+    "sha256": "af2bba2897ec3eb926b6d1a96433d6726a899a016ba38ac7c1e79e36da76e1fb",
+    "bytes": 212809,
+    "status": "ok"
+   },
+   "20210805T12Z": {
+    "path": "/home/user/hdd/jialiang/offgrid-da/data/dataset_v1/dataset_v1/cycles/drifter/2021/20210805T12.npz",
+    "sha256": "63b74b830a484548aed5a76295aa0ddd3e7c0aa5aeb6d7812af77d53f4d792b8",
+    "bytes": 207026,
+    "status": "ok"
+   },
+   "20210805T18Z": {
+    "path": "/home/user/hdd/jialiang/offgrid-da/data/dataset_v1/dataset_v1/cycles/drifter/2021/20210805T18.npz",
+    "sha256": "0a139757a64e88122041fa1234bfc9d9b7d9a0a9ad1fa2ef0fb2423bda887d6d",
+    "bytes": 223813,
+    "status": "ok"
+   },
+   "20210905T00Z": {
+    "path": "/home/user/hdd/jialiang/offgrid-da/data/dataset_v1/dataset_v1/cycles/drifter/2021/20210905T00.npz",
+    "sha256": "c7cce452ac515507b1033ab4f30cbee5c2caabf89d0231e02ccee2ca735c7fe3",
+    "bytes": 220206,
+    "status": "ok"
+   },
+   "20210905T06Z": {
+    "path": "/home/user/hdd/jialiang/offgrid-da/data/dataset_v1/dataset_v1/cycles/drifter/2021/20210905T06.npz",
+    "sha256": "a2d9a5bcf0cd510463639d55687bcd77e25fd0762ad48ab5724d88261663c76e",
+    "bytes": 218752,
+    "status": "ok"
+   },
+   "20210905T12Z": {
+    "path": "/home/user/hdd/jialiang/offgrid-da/data/dataset_v1/dataset_v1/cycles/drifter/2021/20210905T12.npz",
+    "sha256": "cda3f4e6765b27eda99de2093168185535621a13b10d2c0b9259be377755d525",
+    "bytes": 206962,
+    "status": "ok"
+   },
+   "20210905T18Z": {
+    "path": "/home/user/hdd/jialiang/offgrid-da/data/dataset_v1/dataset_v1/cycles/drifter/2021/20210905T18.npz",
+    "sha256": "5a5d3eec0da20013e106686548cc23426d4c3205d5450c9eca7472f433e48e58",
+    "bytes": 197491,
+    "status": "ok"
+   },
+   "20211005T00Z": {
+    "path": "/home/user/hdd/jialiang/offgrid-da/data/dataset_v1/dataset_v1/cycles/drifter/2021/20211005T00.npz",
+    "sha256": "628a373b122f894137208b8963ae18db858a27de34b10a6416bc3ad2079422b5",
+    "bytes": 227595,
+    "status": "ok"
+   },
+   "20211005T06Z": {
+    "path": "/home/user/hdd/jialiang/offgrid-da/data/dataset_v1/dataset_v1/cycles/drifter/2021/20211005T06.npz",
+    "sha256": "2032c41dc150f7aba046d5ae6fba0239562aef8dbfb435fd1164527b46f366c5",
+    "bytes": 226609,
+    "status": "ok"
+   },
+   "20211005T12Z": {
+    "path": "/home/user/hdd/jialiang/offgrid-da/data/dataset_v1/dataset_v1/cycles/drifter/2021/20211005T12.npz",
+    "sha256": "564993f8389381ed60de7be649bc92e4ae7c305bbd5ddffee3bf1da1775a16e1",
+    "bytes": 221745,
+    "status": "ok"
+   },
+   "20211005T18Z": {
+    "path": "/home/user/hdd/jialiang/offgrid-da/data/dataset_v1/dataset_v1/cycles/drifter/2021/20211005T18.npz",
+    "sha256": "d165aa0ab032dd602fe93c484d2415f788afdc2c5ba5645994bdc12a364b442b",
+    "bytes": 221831,
+    "status": "ok"
+   },
+   "20211105T00Z": {
+    "path": "/home/user/hdd/jialiang/offgrid-da/data/dataset_v1/dataset_v1/cycles/drifter/2021/20211105T00.npz",
+    "sha256": "227640b47f81acd9a2fdcefeb8a333711d48a93e66da17a239404023b0a0732a",
+    "bytes": 206343,
+    "status": "ok"
+   },
+   "20211105T06Z": {
+    "path": "/home/user/hdd/jialiang/offgrid-da/data/dataset_v1/dataset_v1/cycles/drifter/2021/20211105T06.npz",
+    "sha256": "e208091469a565e3c3d174c259f49475900e4a07a500976b872874ea4ed0554a",
+    "bytes": 206622,
+    "status": "ok"
+   },
+   "20211105T12Z": {
+    "path": "/home/user/hdd/jialiang/offgrid-da/data/dataset_v1/dataset_v1/cycles/drifter/2021/20211105T12.npz",
+    "sha256": "71d01933aa7bdef6220da3d5891f7ade175545ae1179a05eb99d14ad1d9e4d51",
+    "bytes": 196299,
+    "status": "ok"
+   },
+   "20211105T18Z": {
+    "path": "/home/user/hdd/jialiang/offgrid-da/data/dataset_v1/dataset_v1/cycles/drifter/2021/20211105T18.npz",
+    "sha256": "7506004fd68040ad202603eff142a767936230a82bfe07b655360d3c7bff53af",
+    "bytes": 206045,
+    "status": "ok"
+   },
+   "20211205T00Z": {
+    "path": "/home/user/hdd/jialiang/offgrid-da/data/dataset_v1/dataset_v1/cycles/drifter/2021/20211205T00.npz",
+    "sha256": "0a75708fbd4213548e2a21ba83c72f6b004cce12988654130fab628737fa9a1c",
+    "bytes": 199046,
+    "status": "ok"
+   },
+   "20211205T06Z": {
+    "path": "/home/user/hdd/jialiang/offgrid-da/data/dataset_v1/dataset_v1/cycles/drifter/2021/20211205T06.npz",
+    "sha256": "e75f148f83c29b53315cf2d72671ad9e323d718cfe475bed26da20b2bccf5e1d",
+    "bytes": 198136,
+    "status": "ok"
+   },
+   "20211205T12Z": {
+    "path": "/home/user/hdd/jialiang/offgrid-da/data/dataset_v1/dataset_v1/cycles/drifter/2021/20211205T12.npz",
+    "sha256": "420b2baf7006eeddbe2dcac2ea6f818aeaf4d1765e13603e0229520871b37210",
+    "bytes": 198004,
+    "status": "ok"
+   },
+   "20211205T18Z": {
+    "path": "/home/user/hdd/jialiang/offgrid-da/data/dataset_v1/dataset_v1/cycles/drifter/2021/20211205T18.npz",
+    "sha256": "c112dadc413e84f0dbe5311f66425a056d224b51b5c3a1906564491b8fec7bec",
+    "bytes": 196419,
+    "status": "ok"
+   }
+  }
+ },
+ "constants": {
+  "path": "/home/user/hdd/jialiang/offgrid-da/data/aifs/aifs_inputs/constants_0p25.npy.zst",
+  "sha256": "0cf8266688ee7380374cbd8f7d8d7897a649f9569a5bb66d7faa760a5edf1eea",
+  "bytes": 4139514
+ },
+ "aifs_checkpoint": {
+  "path": "/home/user/ssd/jialiang/offgrid-da/ckpt/aifs-single-mse-1.1.ckpt",
+  "sha256": "6acedcd2baee0e4a9ac6e8a9193b594247305801a26932aca5a3dee49ac3da8c",
+  "bytes": 993937386
+ },
+ "era5": {
+  "/home/user/ssd/jialiang/Projects/offgrid-da/experiments/archesweather-reproduction/data/era5_240/full/era5_240_2021_0h.nc": {
+   "sha256": "f2e4cbc0b6421721ede3f7e2e67f1412f855aab093d1ecd850e4d94db47c35a5",
+   "bytes": 3476696559,
+   "mtime_ns": 1796947146057257143,
+   "inherited_from": "/home/user/hdd/jialiang/offgrid-da/data/research_v2_r1b_fix/20261227T021518Z/b1/era5_shard_shas.json",
+   "inherited_from_sha256": "e639adb58577c340efb840094230feaf4d4074458341eb5b65e6646928bce0d3",
+   "how": "read-only inherited R1b-fix ledger; full content SHA not recomputed at R2.0; stat-bound"
+  },
+  "/home/user/ssd/jialiang/Projects/offgrid-da/experiments/archesweather-reproduction/data/era5_240/full/era5_240_2021_6h.nc": {
+   "sha256": "ce6ae572eee59121f823936abda7ac298ba4dd67de3c9d34f0eb681ed9c4b419",
+   "bytes": 3476696559,
+   "mtime_ns": 1796947149244299550,
+   "inherited_from": "/home/user/hdd/jialiang/offgrid-da/data/research_v2_r1b_fix/20261227T021518Z/b1/era5_shard_shas.json",
+   "inherited_from_sha256": "e639adb58577c340efb840094230feaf4d4074458341eb5b65e6646928bce0d3",
+   "how": "read-only inherited R1b-fix ledger; full content SHA not recomputed at R2.0; stat-bound"
+  },
+  "/home/user/ssd/jialiang/Projects/offgrid-da/experiments/archesweather-reproduction/data/era5_240/full/era5_240_2021_12h.nc": {
+   "sha256": "a1cca074da9a428cae251baa9b84b993c8d335ef14c89a8c59d176eaca5cd9d2",
+   "bytes": 3476696559,
+   "mtime_ns": 1796948106780406316,
+   "inherited_from": "/home/user/hdd/jialiang/offgrid-da/data/research_v2_r1b_fix/20261227T021518Z/b1/era5_shard_shas.json",
+   "inherited_from_sha256": "e639adb58577c340efb840094230feaf4d4074458341eb5b65e6646928bce0d3",
+   "how": "read-only inherited R1b-fix ledger; full content SHA not recomputed at R2.0; stat-bound"
+  },
+  "/home/user/ssd/jialiang/Projects/offgrid-da/experiments/archesweather-reproduction/data/era5_240/full/era5_240_2021_18h.nc": {
+   "sha256": "19d38bbc94d41d5d1f884d14be654ff5894914aae8f0b199ee4a53e20617de59",
+   "bytes": 3476696559,
+   "mtime_ns": 1796948107925421424,
+   "inherited_from": "/home/user/hdd/jialiang/offgrid-da/data/research_v2_r1b_fix/20261227T021518Z/b1/era5_shard_shas.json",
+   "inherited_from_sha256": "e639adb58577c340efb840094230feaf4d4074458341eb5b65e6646928bce0d3",
+   "how": "read-only inherited R1b-fix ledger; full content SHA not recomputed at R2.0; stat-bound"
+  }
+ },
+ "frozen": {
+  "a0_42": {
+   "path": "/home/user/hdd/jialiang/offgrid-da/data/research_v2_r0_r1a/20261223T144428Z/r1a/A0_s42/best.pt",
+   "sha256": "8bfdb03ac601b859bd949fca350db28e2680343c05863856e5894f9e20d8dbb3",
+   "bytes": 67775410
+  },
+  "a0_43": {
+   "path": "/home/user/hdd/jialiang/offgrid-da/data/research_v2_r0_r1a/20261223T144428Z/r1a/A0_s43/best.pt",
+   "sha256": "5aa38cd5af0db883e7a09b81b16a83e165cc4dc993738ad76bc0ccd347df3990",
+   "bytes": 67775730
+  },
+  "meta_42": {
+   "path": "/home/user/hdd/jialiang/offgrid-da/data/research_v2_r1b/20261225T182136Z/b3/META_s42/best.pt",
+   "sha256": "d10edc7bb7882187b9f0193af2642b276676c0379ffcbf6680cb6fbec984a922",
+   "bytes": 6273321
+  },
+  "meta_43": {
+   "path": "/home/user/hdd/jialiang/offgrid-da/data/research_v2_r1b/20261225T182136Z/b3/META_s43/best.pt",
+   "sha256": "d0ee72adef4aadadde7dddd33fd9a245d067cca88de890066ee57533a4c20cb2",
+   "bytes": 6273257
+  },
+  "real_42": {
+   "path": "/home/user/hdd/jialiang/offgrid-da/data/research_v2_r1b_fix/20261225T072101Z/f2/REAL_s42_fix/best.pt",
+   "sha256": "37be17c8ac96945bf036fa1e9c50b5cd4626434c1071d2c145c7f6405a1c3c61",
+   "bytes": 6274345
+  },
+  "real_43": {
+   "path": "/home/user/hdd/jialiang/offgrid-da/data/research_v2_r1b_fix/20261227T021518Z/s43/f2/REAL_s43_fix/best.pt",
+   "sha256": "36100b80ec94cdaf1563c68931e9c16c29e544634a8b308cf424a862ab4d1006",
+   "bytes": 6274665
+  },
+  "obs_stats_42": {
+   "path": "/home/user/hdd/jialiang/offgrid-da/data/research_v2_r1b/20261225T182136Z/b1/obs_stats_s42.json",
+   "sha256": "fa52463542455cce228ca7b06e03638480d14b5929e2062122bebe281f37ef11",
+   "bytes": 5063
+  },
+  "obs_stats_43": {
+   "path": "/home/user/hdd/jialiang/offgrid-da/data/research_v2_r1b/20261225T182136Z/b1/obs_stats_s43.json",
+   "sha256": "55860c3c795400b1c4b360893bbfac87590e40b382f9d5cf96963b84a615bd5f",
+   "bytes": 5063
+  },
+  "static_npz": {
+   "path": "/home/user/hdd/jialiang/offgrid-da/data/dataset_v1/dataset_v1/static/static_1p5.npz",
+   "sha256": "42db637869a95a0624867f30b077a5bb8a69ea5d9fbf7489da80a689a43922c9",
+   "bytes": 9336742
+  },
+  "static_manifest": {
+   "path": "/home/user/hdd/jialiang/offgrid-da/data/dataset_v1/dataset_v1/static/manifest.json",
+   "sha256": "e899f932a08e00fceb5318e87bdb5e480dd3695ce2f58fd2ac7a47c3535acb43",
+   "bytes": 5732
+  },
+  "static_standardization": {
+   "path": "/home/user/ssd/jialiang/offgrid-da/outputs/phase1a_nc_selection/20261219/preflight/static_standardization.json",
+   "sha256": "c27c61c33fe1eef29da2a84fb530662475b3af6f01e487f5cd79402b66c95cbc",
+   "bytes": 2161
+  },
+  "state_stats": {
+   "path": "/home/user/hdd/jialiang/offgrid-da/data/dataset_v2_plan_e/20261221b/stats/state_stats.json",
+   "sha256": "f5c5902a4397dd10327a01a9ad98ce5dc460d662d2aca99b1b7bcfcdecafad9f",
+   "bytes": 10539
+  },
+  "loss_weights": {
+   "path": "/home/user/hdd/jialiang/offgrid-da/data/dataset_v2_plan_e/20261221b/stats/loss_weights.json",
+   "sha256": "78468c70dad0c07cc0b17c4d21b5a3836a85b15f978ea89e25957bc883d55aaa",
+   "bytes": 18398
+  },
+  "v1_freeze": {
+   "path": "/home/user/hdd/jialiang/offgrid-da/data/dataset_v1/dataset_v1/freeze/v1.0.1/dataset_v1_0_1.json",
+   "sha256": "25dbc8f785dda6b04e5d7420ce233df45d594d1b8a2cffa3634b27b91c6f57b3",
+   "bytes": 128646
+  },
+  "v1_backgrounds_manifest": {
+   "path": "/home/user/hdd/jialiang/offgrid-da/data/aifs/assembled_single_da_12/manifest.json",
+   "sha256": "a9ba025acb4b1d7e69c53d3b19f05b592c33f2cd89d4cc3b5b93815d7205550d",
+   "bytes": 1634722
+  },
+  "v1_metar_manifest": {
+   "path": "/home/user/hdd/jialiang/offgrid-da/data/dataset_v1/dataset_v1/cycles/metar/manifest.json",
+   "sha256": "6931d90020fc5f2f659bf2940932a0747300e1c6478334f865b30a41619c716e",
+   "bytes": 8928912
+  },
+  "v1_metar_stations": {
+   "path": "/home/user/hdd/jialiang/offgrid-da/data/dataset_v1/dataset_v1/cycles/metar/stations.csv",
+   "sha256": "74ae9963d276e49bab4a24bba73f7d01191a6b933e239c5e1f80bbcc5825cc87",
+   "bytes": 123604
+  },
+  "thresholds_e2": {
+   "path": "/home/user/hdd/jialiang/offgrid-da/data/dataset_v2_plan_e/20261221b/calibration/thresholds_e2.json",
+   "sha256": "3cb5335943bd11c463756f64c8ac0d8523837fd461dd1f9d7395126455b031e8",
+   "bytes": 16102
+  },
+  "aifs_contract": {
+   "path": "/home/user/ssd/jialiang/Projects/offgrid-da/configs/forecast/aifs_single_1_1_6h_contract.json",
+   "sha256": "c88b171a0cf3caef7d6771c6a8ae2117d3c1d7f9ac01d68668b9f6f2315ac58a",
+   "bytes": 4803
+  },
+  "s43_jsonl_42": {
+   "path": "/home/user/hdd/jialiang/offgrid-da/data/research_v2_r1b_fix/20261227T021518Z/s43/p3/s42/final_s42.jsonl",
+   "sha256": "3f8708a1d8817b4f0f876a55c2253bf1c14bd64f34c2c188d76c5d80708ffc8c",
+   "bytes": 73196558
+  },
+  "s43_jsonl_43": {
+   "path": "/home/user/hdd/jialiang/offgrid-da/data/research_v2_r1b_fix/20261227T021518Z/s43/p3/s43/final_s43.jsonl",
+   "sha256": "4cb1cc1bb795482dc18db930d956aa9197120aa2aadcd9ad73c30a04ec5b6dc4",
+   "bytes": 73197443
+  },
+  "s43_json_42": {
+   "path": "/home/user/hdd/jialiang/offgrid-da/data/research_v2_r1b_fix/20261227T021518Z/s43/p3/s42/final_s42.json",
+   "sha256": "ec3397159129bf9353e1f5dbdb481b6edcfc91008294ebffb16871d50886c081",
+   "bytes": 167681
+  },
+  "s43_json_43": {
+   "path": "/home/user/hdd/jialiang/offgrid-da/data/research_v2_r1b_fix/20261227T021518Z/s43/p3/s43/final_s43.json",
+   "sha256": "9ad5c2260dbd57aee6421b5f4e59f80f3c04053c8faee57fad8bed8cd00384d6",
+   "bytes": 167662
+  }
+ },
+ "provenance_note": "2021 AIFS input meta has no per-frame SHA; the 60 unique frame shards were SHA256-locked here by streaming file bytes (no array decode) and are verified against this lock in the AIFS worker; D(B) is checked against archived xb under E-v2 instead of claiming bitwise historical input reproduction. V1 background/view SHAs match their published manifests/freeze."
+}
