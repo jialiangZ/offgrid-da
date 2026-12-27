@@ -438,8 +438,8 @@ def _held_summary6(acc: dict, tbl: dict, arms) -> dict:
         for v in HVARS:
             for k_ in arms:
                 rm, n_ = _se_total(v, k_); out[lab][f"{v}:{k_}"] = {"n": n_, "rmse": rm}
-    out["per_day"] = {k_: {"se": v[0], "n": v[1]} for k, v in sorted(acc["per_day_all"].items())}
-    out["per_day_age_le_30"] = {k_: {"se": v[0], "n": v[1]} for k, v in sorted(acc["per_day_age_le_30"].items())}
+    out["per_day"] = {k: {"se": v[0], "n": v[1]} for k, v in sorted(acc["per_day_all"].items())}
+    out["per_day_age_le_30"] = {k: {"se": v[0], "n": v[1]} for k, v in sorted(acc["per_day_age_le_30"].items())}
     return out
 
 
@@ -1118,6 +1118,9 @@ def cmd_decide(a) -> int:
             raise SystemExit(f"seed {s} anchor check not ok: {json.dumps(anc)[:600]}")
         if not all(v_ is True for v_ in fj["selected_records_reproduced_bitwise"].values()):
             raise SystemExit(f"seed {s}: selected records not reproduced bitwise: {fj['selected_records_reproduced_bitwise']}")
+        pd_path = d_ / f"heldout_per_day_s{s}.json"
+        if pd_path.exists():
+            hp["per_day"] = json.loads(pd_path.read_text())                                              # the per-day pooled SSE/N written by the scoring pass (the correct map; heldout_s*.json per_day had a summary-key typo, fixed for future passes)
         fin[s] = fj; per[s] = read_jsonl(d_ / f"final_s{s}.jsonl"); held[s] = hp
     train_val, train_epochs = {}, {}
     for s, d_ in ((42, OLDFIX / "f2/REAL_s42_fix"), (43, f2_dir())):
@@ -1148,6 +1151,7 @@ def cmd_decide(a) -> int:
     pd.DataFrame(res["headline_rows"]).to_csv(p3 / "headline_gains.csv", index=False)
     for name in ("strata", "metrics_by_channel", "neighbourhood", "heldout_metrics"):
         parts = [pd.read_csv(p3 / f"s{s}/{name}_s{s}.csv") for s in SEEDS]
+        parts = [pt if "seed" in pt.columns else pt.assign(seed=s) for pt, s in zip(parts, SEEDS)]
         pd.concat(parts, ignore_index=True).to_csv(p3 / f"{name}.csv", index=False)
     R.atomic_json(p3 / "bootstrap_summary.json", {"bootstrap": res["bootstrap"], "bonferroni_97p5": res["bonferroni_97p5"], "holm_p": res["holm_p"], "gains_pct": res["gains_pct"], "joint_gains_pct": res["joint_gains_pct"], "J": res["J"],
                                                    "s42_anchor_reproduction": rep})
