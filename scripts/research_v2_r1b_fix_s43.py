@@ -255,8 +255,9 @@ def cmd_stats_cpu(a) -> int:
                 if not OB.SUPPORTED[(src, var_)]:
                     continue
                 h, ok = hp[var_]; h = h[0].numpy(); ok = ok[0].numpy(); m = toks["slot_mask"][sel] & ok[sel][:, None]
-                acc_t64[f"metar/{var_}"].add((vals - h[sel][:, None])[m]); h3, _ = hp32[var_]; h3 = h3[0].numpy()[sel][:, None]; acc_t32[f"metar/{var_}"].add((vals - h3)[m])
-                dif = np.abs(h3[:, 0] - h[sel][:, 0]); mx = max(mx, float(dif[m.any(1)].max()) if m.any() else 0.0)
+                h_s = h[sel][:, None]
+                acc_t64[f"metar/{var_}"].add((vals - h_s)[m]); h3, _ = hp32[var_]; h3 = h3[0].numpy()[sel][:, None]; acc_t32[f"metar/{var_}"].add((vals - h3)[m])
+                dif = np.abs(h3[:, 0] - h_s[:, 0]); mx = max(mx, float(dif[m.any(1)].max()) if m.any() else 0.0)
             return mx
         for var_ in (OB.ACARS_VARS if src == "aircraft" else OB.DRIFTER_VARS):
             m = toks["masks"][var_]
@@ -297,7 +298,7 @@ def cmd_stats_cpu(a) -> int:
         ind[k] = {"n_d": a_.n, "n_y": y.n, "mean_d": m_, "std_d": s_, "mean_y": my_, "std_y": sy_,
                   "abs_diff": {"mean_d": abs(m_ - locked[k]["d"]["mean"]), "std_d": abs(s_ - locked[k]["d"]["std"]), "mean_y": abs(my_ - locked[k]["y"]["mean"]), "std_y": abs(sy_ - locked[k]["y"]["std"])},
                   "bitwise_vs_locked": {"mean_d": m_ == locked[k]["d"]["mean"], "std_d": s_ == locked[k]["d"]["std"], "mean_y": my_ == locked[k]["y"]["mean"], "std_y": sy_ == locked[k]["y"]["std"]}}
-        ind[k]["allclose"] = {kk: _close(vv, locked[k][kk[:4]]["mean" if kk.endswith("_y") is False else "mean"] if False else locked[k]["d" if kk.endswith("_d") else "y"]["mean" if kk.startswith("mean") else "std"]) for kk, vv in {"mean_d": m_, "std_d": s_, "mean_y": my_, "std_y": sy_}.items()}
+        ind[k]["allclose"] = {"mean_d": _close(m_, locked[k]["d"]["mean"]), "std_d": _close(s_, locked[k]["d"]["std"]), "mean_y": _close(my_, locked[k]["y"]["mean"]), "std_y": _close(sy_, locked[k]["y"]["std"])}
         ind[k]["ok"] = bool(a_.n == locked[k]["d"]["n"] and y.n == locked[k]["y"]["n"] and all(ind[k]["allclose"].values()))
     out = {"seed": 43, "n_cycles": n, "ids_sha256": X.ids_sha(ids), "locked_content_sha256": obs["sha256"], "b1_numpy_path_content_sha256": rep_sha, "b1_path_reproduces_locked_sha": rep_sha == obs["sha256"],
            "b1_path_bitwise": np_match, "independent_float64_operator_path": ind, "n_tokens_independent_path": n_tok, "model_float32_operator_path_hxc_phys_diagnostic": {"max_abs_h_float32_minus_float64_per_cycle_max": h32_max},
@@ -454,7 +455,10 @@ def cmd_replay(a) -> int:
                      "old_config_recipe_ok": bool(old_sig.get("optimizer", {}).get("lr") == X.R1B["lr"] and old_sig.get("optimizer", {}).get("wd") == X.R1B["weight_decay"] and old_sig.get("ema_decay") == X.R1B["ema_decay"]
                                                  and old_sig.get("max_steps") == X.R1B["max_updates"] and old_sig.get("validate_every") == X.R1B["validate_every"] and old_sig.get("precision") == "float32, TF32 off" and old_sig.get("batch_size") == 1
                                                  and old_sig.get("seed") == SEED and old_sig.get("mode") == "META" and old_sig.get("base", {}).get("sha256") == S.ANCHORS[43]["a0_best"][1]
-                                                 and old_sig.get("model_config", {}).get("innovation_contract") == F["innovation_contract"] and old_sig.get("parameters") == 385204),
+                                                 and old_sig.get("parameters") == 385204 and old_sig.get("lr_floor") == X.R1B["lr_floor_fraction"] and old_sig.get("warmup") == X.R1B["warmup_steps"]
+                                                 and old_sig.get("optimizer", {}).get("betas") == list(X.R1B["betas"]) and old_sig.get("optimizer", {}).get("eps") == X.R1B["eps"]
+                                                 and old_sig.get("optimizer", {}).get("clip") == X.R1B["grad_clip"] and old_sig.get("u_init_sha256") == S.INIT_SHA[43]),
+                     "old_config_note": "the old META_s43 config predates the unit-fix innovation_contract field (old run 2026-12-25): it is not required there; the fixed-vs-pinned bitwise equivalence + the bitwise full replay prove the reuse",
                      "seed_binding_s43_ok": S.seed_binding_refusal(43, checkpoint_seed=ck_best["seed"], stats_sha=obs["sha256"], order_sha=old_epochs[0]["order_sha256"], expected={"obs_stats_content": S.ANCHORS[43]["obs_stats_content"][1], "order_sha256": TR.order_digest(TR.sample_order(43, 0))})["ok"],
                      "seed_binding_s43_with_s42_stats_refused": not S.seed_binding_refusal(43, checkpoint_seed=43, stats_sha=S.ANCHORS[42]["obs_stats_content"][1], order_sha=old_epochs[0]["order_sha256"], expected={"obs_stats_content": S.ANCHORS[43]["obs_stats_content"][1], "order_sha256": TR.order_digest(TR.sample_order(43, 0))})["ok"],
                      "seed_binding_s43_with_s42_checkpoint_refused": not S.seed_binding_refusal(43, checkpoint_seed=42, stats_sha=obs["sha256"], order_sha=old_epochs[0]["order_sha256"], expected={"obs_stats_content": S.ANCHORS[43]["obs_stats_content"][1], "order_sha256": TR.order_digest(TR.sample_order(43, 0))})["ok"]}
