@@ -589,7 +589,8 @@ def cmd_replay(a) -> int:
            "bitwise_pinned_vs_fixed": bitwise, "full_replay_2021": {"cycles": n, "expected": N_CYCLES, "resumed_cycles_from_partial": n_resumed, "score_META_ema": score_m, "score_matches_old_best": score_m == old_res["best_score"], "score_nc": score_nc,
                                                                  "score_nc_matches_plan": abs(score_nc - S.NC_SCORE_2021[43]) < 1e-12, "score_bg": score_bg, "score_bg_matches": abs(score_bg - X.BG_SCORE_2021) < 1e-12,
                                                                  "per_cycle_sse_max_rel_diff_vs_old_selected": max_rel, "per_cycle_nc_max_rel_diff": max_rel_nc, "strata_bitwise_vs_old_selected": bool(strata_ok),
-                                                                 "seconds": round(time.time() - t1, 1), "gpu_seconds": round(gpu_s, 1), "seconds_per_cycle": round((time.time() - t1) / max(n_gpu_cycles, 1), 4)},
+                                                                 "seconds": round(time.time() - t1, 1), "gpu_seconds": round(gpu_s, 1),
+                                                                 "seconds_per_cycle": (round((time.time() - t1) / n_gpu_cycles, 4) if n_gpu_cycles else None), "gpu_cycles_run_this_pass": n_gpu_cycles},
            "heldout": {"new_counts": new_counts, "old_counts": old_counts, "counts_match": counts_match, "report_equal_rmse_match": rmse_match, "old_station_equal_historical_note": "the old station-equal numbers used the local index and are history only",
                        "roster": summ["roster"], "all_META_ema": {v: summ["all"][f"{v}:META_ema"] for v in HVARS}, "all_nc": {v: summ["all"][f"{v}:nc"] for v in HVARS}, "all_bg": {v: summ["all"][f"{v}:bg"] for v in HVARS},
                        "station_equal_META_ema": {v: summ["station_equal"][f"{v}:META_ema"] for v in HVARS}, "station_equal_nc": {v: summ["station_equal"][f"{v}:nc"] for v in HVARS}},
@@ -1028,8 +1029,9 @@ def cmd_close_p1(a) -> int:
     xc = json.loads((p1 / "xc_dump_s43.json").read_text()) if (p1 / "xc_dump_s43.json").exists() else {}
     b = S.budget_snapshot()
     # training / scoring projection from measured evidence: replay per-cycle (single arm, incl. heldout) as the validation-cost proxy; historical s42 F2 12,074.4 s
-    rpc = float((reuse.get("full_replay_2021") or {}).get("seconds_per_cycle") or 0.0)
-    train_est = 12074.4 * 1.15; score_est = 2 * (rpc * N_CYCLES * 1.6 + 60.0) if rpc else 2 * 420.0
+    rpc_raw = (reuse.get("full_replay_2021") or {}).get("seconds_per_cycle")
+    rpc = float(rpc_raw) if isinstance(rpc_raw, (int, float)) and 0.0 < float(rpc_raw) < 1.0 else 0.15           # a resumed-from-partial pass records null; historical whole pass = 0.1508 s/cycle (resume_02 fresh replay)
+    train_est = 12074.4 * 1.15; score_est = 2 * (rpc * N_CYCLES * 1.6 + 60.0)
     remaining = S.S43["budget_gpu_seconds_total"] - S.gpu_seconds_used()
     checks = {"plan_ok": S.plan_checks()["ok"], "anchors_42_intact": anc["42"]["ok"], "anchors_43_intact": anc["43"]["ok"],
               "xc_dump_s43_ok": bool(xc.get("ok") and xc.get("a0_sha256") == S.ANCHORS[43]["a0_best"][1]), "obs_stats_replay_s43_ok": bool(stats_rep.get("ok")), "sensitivity_s43_ok": bool(sens.get("ok")),
