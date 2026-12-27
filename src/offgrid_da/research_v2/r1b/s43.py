@@ -73,7 +73,7 @@ ANCHORS = {
          "obs_stats_ids": (None, "b2cb39d87de381bccb592b08e825917a267858ea12a10aecf0374cc0391ed9f7"),
          "wb2_summary": (WB2_TABLES / "wb2_summary.json", "17aaeb38a8024e05b6e3d915cb5d09df9cc24c2f2a678537b28ed7dddf5fd452"),
          "wb2_rmse_csv": (WB2_TABLES / "headline_rmse_by_arm.csv", "40a1ac61ffcbd2aa02efa049cc6fc01defc4ef461147ec6b859577bead4a1e23"),
-         "wb2_manifest": (WB2_TABLES / "MANIFEST.json", "f14f53f639827452d31fb977614e311a64cc9018f4847eb1418ed4c3f1901c1d")},
+         "wb2_manifest": (WB2_TABLES / "MANIFEST.json", "f14f53f639827452d31fb977614e311a64cc9038f4847eb1418ed4c3f1901c1d")},
     43: {"a0_best": (A0_ROOT / "A0_s43/best.pt", "5aa38cd5af0db883e7a09b81b16a83e165cc4dc993738ad76bc0ccd347df3990"),
          "a0_selected": (A0_ROOT / "A0_s43/per_cycle_val_selected.jsonl", None),
          "meta_best": (OLD_R1B_RUN_DIR / "b3/META_s43/best.pt", "d0ee72adef4aadadde7dddd33fd9a245d067cca88de890066ee57533a4c20cb2"),

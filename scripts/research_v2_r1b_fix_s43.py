@@ -162,8 +162,8 @@ def cmd_prereg(a) -> int:
             raise SystemExit(f"obs_stats copy differs for seed {s_}")
     anc = {str(s): S.verify_anchors(s) for s in SEEDS}
     if not all(v["ok"] for v in anc.values()):
-        bad = {(s, k): v for s, d in anc.items() for k, v in d.items() if k != "ok" and not v["ok"]}
-        raise SystemExit(f"anchor verification failed: {json.dumps(bad, default=str)[:800]}")
+        bad = {f"seed{s}:{k}": {kk: v.get(kk) for kk in ("expected", "actual", "path")} for s, d in anc.items() for k, v in d.items() if k != "ok" and not v["ok"]}
+        raise SystemExit(f"anchor verification failed: {json.dumps(bad, default=str)[:1200]}")
     # the historical entries must refuse this new run (fail-closed): no resume_authorization.json in the new root
     refusals = {}
     try:
