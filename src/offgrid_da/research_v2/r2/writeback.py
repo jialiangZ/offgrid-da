@@ -110,8 +110,8 @@ def seam_pole_checks(g: np.ndarray) -> dict:
     gl = g.astype(np.float64)
     adj = np.abs(np.diff(gl, axis=2))
     if gl.ndim == 3:
-        interior_max = adj.max(axis=(1, 2))
-        near_max = np.maximum(adj[:, :, :3].max(axis=(1, 2)), adj[:, :, -3:].max(axis=(1, 2)))
+        interior_max = adj[:, :, :-1].max(axis=(1, 2))                      # exclude the last pair touching the seam (edge-padded D convention)
+        near_max = np.maximum(adj[:, :, :3].max(axis=(1, 2)), adj[:, :, -4:-1].max(axis=(1, 2)))
         seam = np.abs(gl[:, :, 0] - gl[:, :, -1]).max(axis=1)
         ref = np.maximum(interior_max, near_max)
         ratios = seam / np.maximum(ref, 1e-12)

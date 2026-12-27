@@ -241,7 +241,7 @@ def test_r2_seam_check_natural_vs_gross_wrap():
     assert WB.seam_pole_checks(smooth)["seam_exceeds_interior_max_channels"] == [] and WB.seam_pole_checks(smooth)["polar_rows_finite"]
     natural = smooth.copy(); natural[:, :, 0] += 0.01; natural[:, :, -1] -= 0.01
     assert WB.seam_pole_checks(natural)["seam_exceeds_interior_max_channels"] == []
-    bad = smooth.copy(); bad[2, :, 0] += 50.0
+    bad = smooth.copy(); bad[2, :, -1] += 50.0
     assert "2t" in WB.seam_pole_checks(bad)["seam_exceeds_interior_max_channels"]
 
 
