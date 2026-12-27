@@ -1,0 +1,688 @@
+{
+ "schema": "research_v2_r2_ext.protocol/1",
+ "experiment_id": "research_v2_r2_ext",
+ "stage": "R2EXT_PREREGISTERED",
+ "registered_at": "2026-12-27T22:57:40",
+ "run_id": "20261227T145320Z",
+ "run_root": {
+  "run_dir": "/home/user/hdd/jialiang/offgrid-da/data/research_v2_r2_ext/20261227T145320Z",
+  "logical": "/home/user/ssd/jialiang/Projects/offgrid-da/outputs/research_v2_r2_ext/20261227T145320Z",
+  "resolved": "/home/user/hdd/jialiang/offgrid-da/data/research_v2_r2_ext/20261227T145320Z",
+  "device": {
+   "exists": true,
+   "resolved": "/home/user/hdd/jialiang/offgrid-da/data/research_v2_r2_ext",
+   "st_dev": 2048,
+   "mount": "/home/user/hdd",
+   "source": "/dev/sda",
+   "fstype": "ext4"
+  },
+  "hdd_free_GiB": 22585.4
+ },
+ "git_head": "f36c1e31e5dbba349804fd2b395d0a17085f6dfe",
+ "code_sha256": {
+  "files": {
+   "src/offgrid_da/research_v2/r2_ext/__init__.py": "15897cc8ddcfbe47a0943b87154c4fef1ff7f42b8b2ce2dc431307a54e49a769",
+   "src/offgrid_da/research_v2/r2_ext/anchor.py": "14351e8d1dde5872704e97c0493c1968f880cc5368c791e239bd8cf5675d73ea",
+   "src/offgrid_da/research_v2/r2_ext/binding.py": "e7666ace59b17a241460979de9373f21de0b2ddadfd910c08011a096d89ed5a4",
+   "src/offgrid_da/research_v2/r2_ext/common.py": "1d10bf0ac56b95312eb87748062d0e9f8eaa3c80141a4b153f71b5640ee75808",
+   "src/offgrid_da/research_v2/r2_ext/mechanism.py": "8f97b2ee75b6c35ba2d06ad1934ac9a0cfc71f7ad52dab1bc0b48c88df80ffa9",
+   "scripts/research_v2_r2_ext_aifs.py": "713045ee269a1ea50b91d166b95006801bbb4f481cb871a408d493b933da75e7",
+   "scripts/research_v2_r2_ext_analyze.py": "6cb6acbca20a32ec4e5e02602c506a57f965deed0f1272d283e3721ae8b87526",
+   "scripts/research_v2_r2_ext_da.py": "ecfd163111b41db85420b6d4cfddc72ca2bc70be8833a02add7e53c35f3709b2",
+   "scripts/research_v2_r2_ext_prereg.py": "1b2d34271c082aeb6680b694fdf1909c4c531794e05032e2317b7b412f3d74dc",
+   "scripts/research_v2_r2_ext_run.py": "5c17b17d661e65c2be926e04cc5f688f1cdd9bd53f1a67f8cda6ed1bd0f5f7fc",
+   "scripts/research_v2_r2_ext_score.py": "1c8a025d510f43bf0c0493e103c99c5a0fcf55992b804df369b7f2786d0b2dd0",
+   "scripts/research_v2_r2_ext_selfcheck.py": "af44ce1ced371fe577a3e35171862729d1a6ca29904e5bdc349735051b2269ed",
+   "tests/test_research_v2_r2_ext.py": "9b401169ff47b514bb60df3dff919b4a9c3a016497f5d7c202d640f0795f9dbe"
+  },
+  "sha256": "0634212ea03ba1787203a332dea81c896f27cf00c2603e314f257c13a85baccc"
+ },
+ "plan": {
+  "path": "docs/RESEARCH_V2_R2_EXT_72H_DECAY_PLAN.md",
+  "content_sha256": "c7adf9a2182f7dad1c7bcfe145270d217b2367f9765cb10295e0ddc3dc61dfaf",
+  "content_sha256_ok": true,
+  "plan_commit": "9cc26ae482001ea5a68aa18f1f9a566cf79c6d9e",
+  "plan_commit_is_ancestor": true,
+  "plan_index_commit": "f36c1e31e5dbba349804fd2b395d0a17085f6dfe",
+  "plan_index_commit_is_ancestor": true,
+  "baseline": "75eb3925ddec4b782da526c09675ee931dd1628f",
+  "baseline_is_ancestor": true,
+  "git_head": "f36c1e31e5dbba349804fd2b395d0a17085f6dfe",
+  "ok": true
+ },
+ "candidate_manifest": {
+  "path": "docs/experiment_logs/research_v2_r1b_fix_tables/s43_confirmation/p3/candidate_manifest.json",
+  "sha256": "c5085ad38712734e08ad984d1769057c5d2190da3af8a44cc6b4991803fca8fc",
+  "commit": "27407e70e224314b0e305b4f8ebd4a778e41d7e2",
+  "decision_sha256": "a5a3c280448c5cb3e0d7e6b5d2d5e3214f0e95580815f05e21907e20ac297823"
+ },
+ "cohort": {
+  "ids": [
+   "20210105T00Z",
+   "20210105T06Z",
+   "20210105T12Z",
+   "20210105T18Z",
+   "20210205T00Z",
+   "20210205T06Z",
+   "20210205T12Z",
+   "20210205T18Z",
+   "20210305T00Z",
+   "20210305T06Z",
+   "20210305T12Z",
+   "20210305T18Z",
+   "20210405T00Z",
+   "20210405T06Z",
+   "20210405T12Z",
+   "20210405T18Z",
+   "20210505T00Z",
+   "20210505T06Z",
+   "20210505T12Z",
+   "20210505T18Z",
+   "20210605T00Z",
+   "20210605T06Z",
+   "20210605T12Z",
+   "20210605T18Z",
+   "20210705T00Z",
+   "20210705T06Z",
+   "20210705T12Z",
+   "20210705T18Z",
+   "20210805T00Z",
+   "20210805T06Z",
+   "20210805T12Z",
+   "20210805T18Z",
+   "20210905T00Z",
+   "20210905T06Z",
+   "20210905T12Z",
+   "20210905T18Z",
+   "20211005T00Z",
+   "20211005T06Z",
+   "20211005T12Z",
+   "20211005T18Z",
+   "20211105T00Z",
+   "20211105T06Z",
+   "20211105T12Z",
+   "20211105T18Z",
+   "20211205T00Z",
+   "20211205T06Z",
+   "20211205T12Z",
+   "20211205T18Z"
+  ],
+  "n": 48,
+  "budget_gpu_seconds": 21600.0,
+  "budget_gpu_hours": 6.0,
+  "rule": "fixed 48 R2 2021 cycles (monthly day-5 00/06/12/18Z; 12 date clusters ×4 phases); all times in 2021; latest target t+72h = 2021-12-08T18:00:00Z"
+ },
+ "leads_h": {
+  "targets": [
+   0,
+   6,
+   12,
+   18,
+   24,
+   30,
+   36,
+   42,
+   48,
+   54,
+   60,
+   66,
+   72
+  ],
+  "main_forecast": [
+   6,
+   12,
+   18,
+   24,
+   30,
+   36,
+   42,
+   48,
+   54,
+   60,
+   66,
+   72
+  ],
+  "n_forecast": 12,
+  "n_main_rows_expected": 4032,
+  "lead0_representations": [
+   "0_archived",
+   "0_native"
+  ]
+ },
+ "diagnostic_subset": [
+  "20210105T00Z",
+  "20210405T00Z",
+  "20210705T00Z",
+  "20211005T00Z"
+ ],
+ "arms": {
+  "order": [
+   "BG",
+   "NC42",
+   "NC43",
+   "META42",
+   "META43",
+   "REAL42",
+   "REAL43"
+  ],
+  "info": {
+   "BG": {
+    "seed": 0,
+    "kind": "bg"
+   },
+   "NC42": {
+    "seed": 42,
+    "kind": "NC"
+   },
+   "NC43": {
+    "seed": 43,
+    "kind": "NC"
+   },
+   "META42": {
+    "seed": 42,
+    "kind": "META"
+   },
+   "META43": {
+    "seed": 43,
+    "kind": "META"
+   },
+   "REAL42": {
+    "seed": 42,
+    "kind": "REAL"
+   },
+   "REAL43": {
+    "seed": 43,
+    "kind": "REAL"
+   }
+  },
+  "writeback": "state_cur_arm = B(t) + U(x_arm − xb), U explicit periodic longitude 1.5°→0.25°→N320; state_prev = ARCO(t−6) native; BG = B(t) unmodified",
+  "candidates": {
+   "42": {
+    "A0": {
+     "sha256": "8bfdb03ac601b859bd949fca350db28e2680343c05863856e5894f9e20d8dbb3",
+     "path": "/home/user/hdd/jialiang/offgrid-da/data/research_v2_r0_r1a/20261223T144428Z/r1a/A0_s42/best.pt"
+    },
+    "META": {
+     "sha256": "d10edc7bb7882187b9f0193af2642b276676c0379ffcbf6680cb6fbec984a922",
+     "path": "/home/user/hdd/jialiang/offgrid-da/data/research_v2_r1b/20261225T182136Z/b3/META_s42/best.pt"
+    },
+    "REAL": {
+     "sha256": "37be17c8ac96945bf036fa1e9c50b5cd4626434c1071d2c145c7f6405a1c3c61",
+     "path": "/home/user/hdd/jialiang/offgrid-da/data/research_v2_r1b_fix/20261225T072101Z/f2/REAL_s42_fix/best.pt"
+    }
+   },
+   "43": {
+    "A0": {
+     "sha256": "5aa38cd5af0db883e7a09b81b16a83e165cc4dc993738ad76bc0ccd347df3990",
+     "path": "/home/user/hdd/jialiang/offgrid-da/data/research_v2_r0_r1a/20261223T144428Z/r1a/A0_s43/best.pt"
+    },
+    "META": {
+     "sha256": "d0ee72adef4aadadde7dddd33fd9a245d067cca88de890066ee57533a4c20cb2",
+     "path": "/home/user/hdd/jialiang/offgrid-da/data/research_v2_r1b/20261225T182136Z/b3/META_s43/best.pt"
+    },
+    "REAL": {
+     "sha256": "36100b80ec94cdaf1563c68931e9c16c29e544634a8b308cf424a862ab4d1006",
+     "path": "/home/user/hdd/jialiang/offgrid-da/data/research_v2_r1b_fix/20261227T021518Z/s43/f2/REAL_s43_fix/best.pt"
+    }
+   }
+  },
+  "obs_stats": {
+   "42": {
+    "content_sha256": "f17ca2d67040a1139deb91faf9b4ec93f1911cf5d866cfdf75b41ce8fb89f7f2",
+    "path": "/home/user/hdd/jialiang/offgrid-da/data/research_v2_r1b/20261225T182136Z/b1/obs_stats_s42.json",
+    "file_sha256": "fa52463542455cce228ca7b06e03638480d14b5929e2062122bebe281f37ef11"
+   },
+   "43": {
+    "content_sha256": "6e33609d350dfd62138074503ee2a0b56f01293791c6e1cbde39b7571246e17b",
+    "path": "/home/user/hdd/jialiang/offgrid-da/data/research_v2_r1b/20261225T182136Z/b1/obs_stats_s43.json",
+    "file_sha256": "55860c3c795400b1c4b360893bbfac87590e40b382f9d5cf96963b84a615bd5f"
+   }
+  }
+ },
+ "access_policy": {
+  "purposes": {
+   "r2ext_da_context": {
+    "kinds": [
+     "background",
+     "metar_view",
+     "aircraft_view",
+     "drifter_view"
+    ],
+    "frozen": [
+     "a0_42",
+     "a0_43",
+     "meta_42",
+     "meta_43",
+     "real_42",
+     "real_43",
+     "obs_stats_42",
+     "obs_stats_43",
+     "static_npz",
+     "static_manifest",
+     "static_standardization",
+     "state_stats",
+     "loss_weights",
+     "v1_freeze",
+     "v1_backgrounds_manifest",
+     "thresholds_e2"
+    ],
+    "roles": [
+     "validation"
+    ],
+    "years": [
+     2021
+    ]
+   },
+   "r2ext_forecast_context": {
+    "kinds": [
+     "background",
+     "frame",
+     "frame_dependency",
+     "constants",
+     "aifs_checkpoint"
+    ],
+    "frozen": [
+     "thresholds_e2",
+     "aifs_contract",
+     "v1_freeze",
+     "v1_backgrounds_manifest"
+    ],
+    "roles": [
+     "validation"
+    ],
+    "years": [
+     2021
+    ]
+   },
+   "r2ext_eval_target": {
+    "kinds": [
+     "background",
+     "era5_target"
+    ],
+    "frozen": [
+     "thresholds_e2",
+     "static_npz",
+     "static_manifest",
+     "static_standardization",
+     "state_stats",
+     "loss_weights",
+     "v1_freeze",
+     "v1_backgrounds_manifest",
+     "v1_metar_manifest",
+     "v1_metar_stations",
+     "s43_jsonl_42",
+     "s43_jsonl_43",
+     "s43_json_42",
+     "s43_json_43",
+     "r2_score_records",
+     "r2_score_summary",
+     "r2_run_manifest"
+    ],
+    "roles": [
+     "validation"
+    ],
+    "years": [
+     2021
+    ]
+   },
+   "r2ext_metadata": {
+    "kinds": [],
+    "frozen": [],
+    "roles": [
+     "validation"
+    ],
+    "years": [
+     2021
+    ]
+   }
+  },
+  "sealed_years_refused_before_io": [
+   2022,
+   2023
+  ],
+  "first_unauthorised_year": 2024,
+  "target_isolation": "ERA5 targets only under r2ext_eval_target (scoring process); DA/AIFS purposes carry no ERA5 kind; targets never in prediction manifests; 2022/2023/2024+ and non-48 / wrong lead refused before path or IO"
+ },
+ "aifs": {
+  "checkpoint": {
+   "path": "/home/user/ssd/jialiang/offgrid-da/ckpt/aifs-single-mse-1.1.ckpt",
+   "sha256": "6acedcd2baee0e4a9ac6e8a9193b594247305801a26932aca5a3dee49ac3da8c",
+   "bytes": 993937386
+  },
+  "contract_sha256": "c88b171a0cf3caef7d6771c6a8ae2117d3c1d7f9ac01d68668b9f6f2315ac58a",
+  "constants": {
+   "path": "/home/user/hdd/jialiang/offgrid-da/data/aifs/aifs_inputs/constants_0p25.npy.zst",
+   "sha256": "0cf8266688ee7380374cbd8f7d8d7897a649f9569a5bb66d7faa760a5edf1eea",
+   "bytes": 4139514
+  },
+  "weight_matrices": {
+   "in_0p25_to_n320_linear": "7b6bbe377fac69c04f9b40fc54a854843ab69f0b26fde9e90ab105391a5d5e2f",
+   "out_n320_to_0p25_linear": "fd804ec56b77d83eb864bb05a258718346b821359820deceb5b2a4e4fa131ffe"
+  },
+  "contract": {
+   "contract_version": 1,
+   "profile": "aifs-single-mse-1.1-6h",
+   "frozen_on": "2026-11-19",
+   "purpose": "82-channel full-state DA backgrounds for the offgrid-da surface analysis line (P0-P4 background-replacement plan, closed 2026-11-19)",
+   "checkpoint": {
+    "path": "experiments/aifs-background/v1.1/aifs-single-mse-1.1.ckpt",
+    "sha256": "6acedcd2baee0e4a9ac6e8a9193b594247305801a26932aca5a3dee49ac3da8c",
+    "size_gib": 0.93,
+    "selection": "AIFS-single 1.1 (no wave channels; 13 pressure levels identical to the 82ch contract). AIFS-2.0 rejected: 6 wave-spectrum channels have no ARCO source, zero-filling injects 0.072 K on 2t"
+   },
+   "runtime": {
+    "venv": "experiments/aifs-background/v1.1/.venv (anemoi-inference 0.6.3 / models 0.5.0 / torch 2.4.1 / PyG 2.4.0 / flash-attn 2.6.3)",
+    "generator": "experiments/aifs-background/run_aifs_background.py",
+    "input_shards": "zstd-7 lossless .npy.zst (one shard per valid time, 82 x 121 x 240 float32)",
+    "env": {
+     "ANEMOI_INFERENCE_NUM_CHUNKS": "32 (required: 0.5.0 inference defaults to unchunked and OOMs; 2-256 all equivalent, timing-neutral)"
+    },
+    "peak_gpu_memory_gib": 20.4,
+    "requires": "one essentially empty 24 GiB card"
+   },
+   "time": {
+    "timezone": "UTC",
+    "history_offset_hours": -6,
+    "history_pair": "for valid time V the model consumes state at V-6h (init) and V-12h (prev); manifest init_utc = V - 6h",
+    "step_hours": 6,
+    "valid_time_rule": "init_time + 6h",
+    "timestamp_encoding": "Unix seconds at init time"
+   },
+   "native_state": {
+    "grid": "N320 reduced gaussian (native); inference at native resolution only",
+    "surface_variables": [
+     "10m_u_component_of_wind",
+     "10m_v_component_of_wind",
+     "2m_temperature",
+     "mean_sea_level_pressure"
+    ],
+    "level_variables": [
+     "geopotential",
+     "u_component_of_wind",
+     "v_component_of_wind",
+     "temperature",
+     "specific_humidity",
+     "vertical_velocity"
+    ],
+    "pressure_levels_hpa": [
+     50,
+     100,
+     150,
+     200,
+     250,
+     300,
+     400,
+     500,
+     600,
+     700,
+     850,
+     925,
+     1000
+    ],
+    "channel_mapping_note": "channel order/semantics locked by numerical back-derivation (P1): [z,u,v,t,q,w] x 13 above the 4 surface fields, 82 channels total matching offgrid_da full_state_data.CHANNELS"
+   },
+   "da_background": {
+    "shape": [
+     82,
+     121,
+     240
+    ],
+    "dtype": "float32",
+    "latitude": "descending 90 to -90 by 1.5 degrees",
+    "longitude": "ascending 0 to 358.5 by 1.5 degrees",
+    "downscale": "N320 -> 0.25 deg bilinear (anemoi) -> 7x7 box mean on 0.25 deg -> stride-6 sample -> 121x240 (boxavg convention)",
+    "downscale_rationale": "era5_240 is an area-averaged product: boxavg(ARCO) residual 0.08 K vs 0.44 K for linear point sampling; linear point sampling of a box-averaged truth pays a fixed interface cost (P2 mid-course correction)",
+    "interpolation_required": false,
+    "artifact_format": "npz, zlib (measured better than zstd container for these arrays)"
+   },
+   "pinned_artifacts": {
+    "assembled_backgrounds_manifest": "outputs/single_da_12_aifs_background/backgrounds/manifest.json",
+    "assembled_manifest_sha256": "ac9738c3d0b40ec64139670f4d88d0850e51231f757b722c35c2bd15d9b7b482",
+    "assembled_interval": "[2018-01-01T00Z, 2022-01-01T00Z) exclusive of the 2022 head; 5844 unique 6h stamps",
+    "input_normalization": "outputs/single_da_12_aifs_background/normalization.json",
+    "normalization_sha256": "2c434e6505384f4aa51705e76d5e1b592a0728fe74ac140747058f74b3057f7d",
+    "test_year_2022_backgrounds": "experiments/aifs-background/data/bg_aifs_2022 (manifest built by scripts/make_bg2022_manifest.py)"
+   },
+   "acceptance": {
+    "p2_paired_82": "2021 full year, 1458 pairs: T2M 0.4298 vs ArchesWeather 0.4414 (ratio 0.974, PARTIAL band); 81/82 channels favor AIFS (scripts: experiments/aifs-background/eval_p2_paired82.py)",
+    "p3_formal": "single_da_12 vs single_da_09 matched: overall gain +12.5% vs +1.5% T2M; observation marginal (DA-NC) 0.0018 K vs 0.0034 K (preregistered SNR-compression direction)",
+    "independent_2022": "da_12 T2M 0.3490/0.3492 vs AIFS background 0.4082 (+14.5%); vs da_09 2022 archive 0.4152 (-15.9% relative); 2021->2022 degradation +0.001 K (outputs/step6_independent_2022_da12)"
+   },
+   "disclosures": [
+    "Year-boundary head backgrounds (Jan-1 stamps) generated once per adjacent year dir differ bitwise (GPU reduction order across runs); numerically equivalent; the assembler keeps exactly one record per stamp (first occurrence = the hardlinked on-disk version).",
+    "AIFS inference is not bitwise reproducible across runs (~1e-4-level drift, same class as the known ~0.05 K pre-trained-model re-evaluation drift); all pinned artifacts pin the actual produced sha256.",
+    "2022 test-year backgrounds were generated after formal training completed; the test year was never touched by training or model selection."
+   ]
+  },
+  "runtime_env": {
+   "repo_env": {
+    "torch": "2.13.0+cu130",
+    "cuda": "13.0",
+    "numpy": "2.5.5",
+    "pandas": "3.1.2",
+    "python": "3.12.16"
+   },
+   "aifs_venv": {
+    "torch": "2.8.0+cu128",
+    "cuda": "12.8",
+    "anemoi_inference": "0.6.3",
+    "anemoi_models": "0.5.0",
+    "earthkit_regrid": "0.4.0",
+    "numpy": "2.5.4",
+    "python": "3.12.16",
+    "allow_tf32_matmul": false,
+    "allow_tf32_cudnn": true
+   },
+   "aifs_venv_python": "/home/user/ssd/jialiang/offgrid-da/venv-aifs-v1.1/bin/python",
+   "repo_python": "/home/user/ssd/jialiang/Projects/offgrid-da/.venv/bin/python"
+  }
+ },
+ "frozen_references": {
+  "thresholds_e2": {
+   "path": "/home/user/hdd/jialiang/offgrid-da/data/dataset_v2_plan_e/20261221b/calibration/thresholds_e2.json",
+   "exists": true,
+   "sha256": "3cb5335943bd11c463756f64c8ac0d8523837fd461dd1f9d7395126455b031e8",
+   "expected": "3cb5335943bd11c463756f64c8ac0d8523837fd461dd1f9d7395126455b031e8",
+   "ok": true
+  },
+  "state_stats": {
+   "path": "/home/user/hdd/jialiang/offgrid-da/data/dataset_v2_plan_e/20261221b/stats/state_stats.json",
+   "exists": true,
+   "sha256": "f5c5902a4397dd10327a01a9ad98ce5dc460d662d2aca99b1b7bcfcdecafad9f",
+   "expected": "f5c5902a4397dd10327a01a9ad98ce5dc460d662d2aca99b1b7bcfcdecafad9f",
+   "ok": true
+  },
+  "loss_weights": {
+   "path": "/home/user/hdd/jialiang/offgrid-da/data/dataset_v2_plan_e/20261221b/stats/loss_weights.json",
+   "exists": true,
+   "sha256": "78468c70dad0c07cc0b17c4d21b5a3836a85b15f978ea89e25957bc883d55aaa",
+   "expected": "78468c70dad0c07cc0b17c4d21b5a3836a85b15f978ea89e25957bc883d55aaa",
+   "ok": true
+  },
+  "static_npz": {
+   "path": "/home/user/ssd/jialiang/Projects/offgrid-da/outputs/dataset_v1/static/static_1p5.npz",
+   "exists": true,
+   "sha256": "42db637869a95a0624867f30b077a5bb8a69ea5d9fbf7489da80a689a43922c9",
+   "expected": "42db637869a95a0624867f30b077a5bb8a69ea5d9fbf7489da80a689a43922c9",
+   "ok": true
+  },
+  "static_manifest": {
+   "path": "/home/user/ssd/jialiang/Projects/offgrid-da/outputs/dataset_v1/static/manifest.json",
+   "exists": true,
+   "sha256": "e899f932a08e00fceb5318e87bdb5e480dd3695ce2f58fd2ac7a47c3535acb43",
+   "expected": "e899f932a08e00fceb5318e87bdb5e480dd3695ce2f58fd2ac7a47c3535acb43",
+   "ok": true
+  },
+  "static_standardization": {
+   "path": "/home/user/ssd/jialiang/Projects/offgrid-da/outputs/phase1a_nc_selection/20261219/preflight/static_standardization.json",
+   "exists": true,
+   "sha256": "c27c61c33fe1eef29da2a84fb530662475b3af6f01e487f5cd79402b66c95cbc",
+   "expected": "c27c61c33fe1eef29da2a84fb530662475b3af6f01e487f5cd79402b66c95cbc",
+   "ok": true
+  },
+  "v1_freeze": {
+   "path": "/home/user/ssd/jialiang/Projects/offgrid-da/outputs/dataset_v1/freeze/v1.0.1/dataset_v1_0_1.json",
+   "exists": true,
+   "sha256": "25dbc8f785dda6b04e5d7420ce233df45d594d1b8a2cffa3634b27b91c6f57b3",
+   "expected": "25dbc8f785dda6b04e5d7420ce233df45d594d1b8a2cffa3634b27b91c6f57b3",
+   "ok": true
+  },
+  "v1_backgrounds_manifest": {
+   "path": "/home/user/ssd/jialiang/Projects/offgrid-da/outputs/single_da_12_aifs_background/backgrounds/manifest.json",
+   "exists": true,
+   "sha256": "a9ba025acb4b1d7e69c53d3b19f05b592c33f2cd89d4cc3b5b93815d7205550d",
+   "expected": null,
+   "ok": true,
+   "checkpoint_sha256": "6acedcd2baee0e4a9ac6e8a9193b594247305801a26932aca5a3dee49ac3da8c"
+  },
+  "v1_metar_manifest": {
+   "path": "/home/user/ssd/jialiang/Projects/offgrid-da/outputs/dataset_v1/cycles/metar/manifest.json",
+   "exists": true,
+   "sha256": "6931d90020fc5f2f659bf2940932a0747300e1c6478334f865b30a41619c716e",
+   "expected": null,
+   "ok": true
+  },
+  "v1_aircraft_manifest": {
+   "path": "/home/user/ssd/jialiang/Projects/offgrid-da/outputs/dataset_v1/cycles/aircraft/manifest.json",
+   "exists": true,
+   "sha256": "616edddbce2f2087b520d499dcc0016084b5da3fae76855e97b8c96fa62de9d4",
+   "expected": null,
+   "ok": true
+  },
+  "v1_drifter_manifest": {
+   "path": "/home/user/ssd/jialiang/Projects/offgrid-da/outputs/dataset_v1/cycles/drifter/manifest.json",
+   "exists": true,
+   "sha256": "ff469cf545d892c525478b498cd7382ed7315119e3e3c738c1e6b03704ed59a1",
+   "expected": null,
+   "ok": true
+  },
+  "v1_metar_stations": {
+   "path": "/home/user/ssd/jialiang/Projects/offgrid-da/outputs/dataset_v1/cycles/metar/stations.csv",
+   "exists": true,
+   "sha256": "74ae9963d276e49bab4a24bba73f7d01191a6b933e239c5e1f80bbcc5825cc87",
+   "expected": "74ae9963d276e49bab4a24bba73f7d01191a6b933e239c5e1f80bbcc5825cc87",
+   "ok": true
+  },
+  "aifs_contract": {
+   "path": "/home/user/ssd/jialiang/Projects/offgrid-da/configs/forecast/aifs_single_1_1_6h_contract.json",
+   "exists": true,
+   "sha256": "c88b171a0cf3caef7d6771c6a8ae2117d3c1d7f9ac01d68668b9f6f2315ac58a",
+   "expected": null,
+   "ok": true,
+   "contract_checkpoint_sha256": "6acedcd2baee0e4a9ac6e8a9193b594247305801a26932aca5a3dee49ac3da8c"
+  },
+  "aifs_checkpoint": {
+   "path": "/home/user/ssd/jialiang/Projects/offgrid-da/experiments/aifs-background/v1.1/aifs-single-mse-1.1.ckpt",
+   "exists": true,
+   "sha256": "6acedcd2baee0e4a9ac6e8a9193b594247305801a26932aca5a3dee49ac3da8c",
+   "expected": "6acedcd2baee0e4a9ac6e8a9193b594247305801a26932aca5a3dee49ac3da8c",
+   "ok": true
+  },
+  "aifs_constants": {
+   "path": "/home/user/ssd/jialiang/Projects/offgrid-da/experiments/aifs-background/data/aifs_inputs/constants_0p25.npy.zst",
+   "exists": true,
+   "sha256": "0cf8266688ee7380374cbd8f7d8d7897a649f9569a5bb66d7faa760a5edf1eea",
+   "expected": null,
+   "ok": true
+  },
+  "aifs_inputs_2021_meta": {
+   "path": "/home/user/ssd/jialiang/Projects/offgrid-da/experiments/aifs-background/data_manifests/aifs_inputs_2021_meta.json",
+   "exists": true,
+   "sha256": "546d693094fa10d86a989de15618e3d24df6d0453bc51a03410d7dd91e5f68d8",
+   "expected": null,
+   "ok": true
+  },
+  "plan": {
+   "path": "/home/user/ssd/jialiang/Projects/offgrid-da/docs/RESEARCH_V2_R2_FORECAST_VALUE_PILOT_PLAN.md",
+   "exists": true,
+   "sha256": "0a3b4458e36c47e223cf11c0e45dcfa0121c6547097fdcbbb01d331362f054cb",
+   "expected": "0a3b4458e36c47e223cf11c0e45dcfa0121c6547097fdcbbb01d331362f054cb",
+   "ok": true
+  },
+  "candidate_manifest": {
+   "path": "/home/user/ssd/jialiang/Projects/offgrid-da/docs/experiment_logs/research_v2_r1b_fix_tables/s43_confirmation/p3/candidate_manifest.json",
+   "exists": true,
+   "sha256": "c5085ad38712734e08ad984d1769057c5d2190da3af8a44cc6b4991803fca8fc",
+   "expected": "c5085ad38712734e08ad984d1769057c5d2190da3af8a44cc6b4991803fca8fc",
+   "ok": true
+  },
+  "all_ok": true
+ },
+ "thresholds_e2": {
+  "path": "/home/user/hdd/jialiang/offgrid-da/data/dataset_v2_plan_e/20261221b/calibration/thresholds_e2.json",
+  "file_sha256": "3cb5335943bd11c463756f64c8ac0d8523837fd461dd1f9d7395126455b031e8",
+  "content_sha256": "1422a6bcad6552da859829be958322168d56eafa854c74d0ec626a258ed25a7e"
+ },
+ "resource_budget": {
+  "gpu_seconds_total_new": 21600.0,
+  "gpu_hours_total_new": 6.0,
+  "gpu_indices_allowed": [
+   2,
+   3
+  ],
+  "max_independent_gpu_queues": 2,
+  "cpu_workers_per_task": 4,
+  "memory_high_GiB": 48,
+  "hdd_new_peak_GiB": 20,
+  "nvme_new_GiB": 0,
+  "external_download": 0,
+  "accounting": "new independent R2-ext ledger; every GPU process wall is ledgered (debug + diag + formal + failures + controls + scoring); stop if used + projected + reserve > 21,600 s; no budget extension"
+ },
+ "evaluation": {
+  "metrics": [
+   "Z500",
+   "T850",
+   "T2M",
+   "WS10",
+   "MSLP",
+   "Q700",
+   "WV850",
+   "J"
+  ],
+  "seven": [
+   "Z500",
+   "T850",
+   "T2M",
+   "WS10",
+   "MSLP",
+   "Q700",
+   "WV850"
+  ],
+  "metric_scope": "seven WB2-style physical RMSEs from float64 cos-lat pooled SSE, common denominator 48×DEN_UNIT=880012.907264, J auxiliary; WS10 per-point speed modulus two paths; WV850 sqrt((SSE_u+SSE_v)/D) without 0.5",
+  "reporting": "for every lead 6..72 step6: all arms absolute RMSE, REAL vs META/NC point gain 100*(ref-new)/ref, META vs NC, REAL vs BG; seed-pooled then equal-weight two-seed mean; lead0 archived/native separate; report RMSE differences and SSE differences",
+  "bootstrap": {
+   "n": 5000,
+   "seed": 20261223,
+   "per_season": 3,
+   "n_clusters": 12,
+   "keep_phases": [
+    0,
+    6,
+    12,
+    18
+   ],
+   "rule": "12 R2 date clusters grouped by season (3 per season); per season sample 3 of 3 with replacement (keep all 4 phases); 5,000 draws RNG 20261223; same cluster draw indices shared across all arms/seeds/leads/metrics; per draw per seed pool SSE then sqrt and pool each seed's own outcome, then equal-weight mean two seeds (never concatenate seeds); pointwise 95% CI + per-seed + season/phase + leave-one-cluster; not simultaneous band"
+  },
+  "noise_diagnostics": "E1 fixed 4-cycle diagnostic: every arm ×2 same-state repeats + BG zero-writeback + new-process BG restart, full 12 steps, per-lead score noise and E-v2 field noise; not applied as full-48 upper bound; R2 full-48 +6h repeated evidence remains the +6h reference",
+  "protections": "same R2 per-lead vs same-seed NC diagnostics: surface T2M/U10/V10/MSLP >0.5%; ocean 06/18Z U/V10 >1%; any seven metric or 10 groups >1%; >=3 adjacent pressure levels >1%; w1000 anomaly; unexplained native distortion; risk is reported and not automatic scientific failure",
+  "mechanism": "per lead/cycle/component/region e=REF−ERA5, d=REAL−REF; SSE_REF−SSE_REAL = −2<e,d>_w−||d||²_w; verify independent SSE difference; components T2M/Z500/MSLP/WV850(pair u,v)/T850/Q700; global/land/ocean; REF=META and NC; descriptive not causal",
+  "conclusion_suggestions": "not an automatic pass/fail algorithm; evidence table guides research side: continue FVL / prioritize DIO / pause review; data/engineering/budget/gate failure -> R2EXT_BLOCKED"
+ },
+ "anchor_contract": {
+  "archived_lead0": "new archived lead0 arrays bitwise equal old R2 archived arrays and SSE/WS10 bitwise equal old R2/S43 records",
+  "native_lead0_and_plus6": "new vs old R2 field E-v2 main exceedances == 0 AND per-channel relative SSE diff <= 1e-4 for all 48 cycles × 7 arms × 82 channels",
+  "sse_rel_tol": 0.0001,
+  "max_main": 0,
+  "tolerance_basis": "R2 observed same-state per-arm non-J max relative score noise 0.00457% RMSE (~0.0091% SSE equivalent); fixed tolerance 0.01% with margin, plus frozen E-v2 main thresholds; fixed before new run"
+ },
+ "deliverable_paths": {
+  "protocol": "/home/user/hdd/jialiang/offgrid-da/data/research_v2_r2_ext/20261227T145320Z/prereg/protocol.json",
+  "input_lock": "/home/user/hdd/jialiang/offgrid-da/data/research_v2_r2_ext/20261227T145320Z/prereg/input_lock.json",
+  "table48": "/home/user/hdd/jialiang/offgrid-da/data/research_v2_r2_ext/20261227T145320Z/prereg/table48.csv",
+  "targets": "/home/user/hdd/jialiang/offgrid-da/data/research_v2_r2_ext/20261227T145320Z/prereg/targets_624.csv",
+  "r2_anchor_refs": "/home/user/hdd/jialiang/offgrid-da/data/research_v2_r2_ext/20261227T145320Z/prereg/r2_anchor_refs.json",
+  "data_flow_trace": "/home/user/hdd/jialiang/offgrid-da/data/research_v2_r2_ext/20261227T145320Z/prereg/data_flow_trace.json",
+  "preregistration": "/home/user/hdd/jialiang/offgrid-da/data/research_v2_r2_ext/20261227T145320Z/prereg/preregistration.json"
+ },
+ "activation_calls": 0
+}

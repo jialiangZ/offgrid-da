@@ -1,0 +1,463 @@
+{
+ "schema": "research_v2_r2_ext.trajectory_restart/1",
+ "cycle": "20210105T00Z",
+ "valid_utc": "2021-01-05T00:00:00Z",
+ "state_file": "/home/user/hdd/jialiang/offgrid-da/data/research_v2_r2_ext/20261227T145320Z/diag/aifs/cycle_20210105T00Z/work/state_BG_20210105T00Z.npz",
+ "state_sha256": "43a2bb6b5dce4d9e36a1c9123be4e8031b51a722bc42433ccc02a94d83a4293b",
+ "state_date": "20210105T000000",
+ "checkpoint": {
+  "path": "/home/user/ssd/jialiang/Projects/offgrid-da/experiments/aifs-background/v1.1/aifs-single-mse-1.1.ckpt",
+  "sha256": "6acedcd2baee0e4a9ac6e8a9193b594247305801a26932aca5a3dee49ac3da8c"
+ },
+ "weight_matrices": {
+  "in_0p25_to_n320_linear": "7b6bbe377fac69c04f9b40fc54a854843ab69f0b26fde9e90ab105391a5d5e2f",
+  "out_n320_to_0p25_linear": "fd804ec56b77d83eb864bb05a258718346b821359820deceb5b2a4e4fa131ffe"
+ },
+ "leads_forecast_h": [
+  6,
+  12,
+  18,
+  24,
+  30,
+  36,
+  42,
+  48,
+  54,
+  60,
+  66,
+  72
+ ],
+ "trajectory": {
+  "lead_time": "72h",
+  "yield_leads": [
+   6,
+   12,
+   18,
+   24,
+   30,
+   36,
+   42,
+   48,
+   54,
+   60,
+   66,
+   72
+  ],
+  "n_yields": 12,
+  "yields": [
+   {
+    "yield_index": 0,
+    "lead_h": 6,
+    "valid_utc": "2021-01-05T06:00:00Z",
+    "n_input_fields": 90,
+    "n_output_channels": 82,
+    "yield_seconds": 4.864,
+    "seam_pole": {
+     "seam_exceeds_interior_max_channels": [],
+     "max_seam_over_reference_ratio": 0.9038681916764268,
+     "polar_rows_finite": true,
+     "criterion": "finite poles; gross seam wrap flagged if seam max > 4 × max(global interior max adjacent-column jump, near-seam 3-column adjacent max)"
+    },
+    "q_audit": {
+     "q_min": 2.599475976694521e-07,
+     "q_n_negative": 0,
+     "2t_min": 225.6791229248047,
+     "2t_max": 312.71868896484375,
+     "msl_min": 95468.2109375,
+     "msl_max": 106339.1015625
+    },
+    "field_sha256": "0e67c9a8e1b41213044268c198fca1fc6a5cf3da11ad475702a5c8239e8f2144"
+   },
+   {
+    "yield_index": 1,
+    "lead_h": 12,
+    "valid_utc": "2021-01-05T12:00:00Z",
+    "n_input_fields": 90,
+    "n_output_channels": 82,
+    "yield_seconds": 1.67,
+    "seam_pole": {
+     "seam_exceeds_interior_max_channels": [],
+     "max_seam_over_reference_ratio": 0.5717258759450451,
+     "polar_rows_finite": true,
+     "criterion": "finite poles; gross seam wrap flagged if seam max > 4 × max(global interior max adjacent-column jump, near-seam 3-column adjacent max)"
+    },
+    "q_audit": {
+     "q_min": 6.543230597344518e-07,
+     "q_n_negative": 0,
+     "2t_min": 224.23915100097656,
+     "2t_max": 312.11749267578125,
+     "msl_min": 95266.984375,
+     "msl_max": 106373.0390625
+    },
+    "field_sha256": "f61d5a561c0747c75c6b48ac5acbe1ba29a480ba0d36e7828738c2f19794aec8"
+   },
+   {
+    "yield_index": 2,
+    "lead_h": 18,
+    "valid_utc": "2021-01-05T18:00:00Z",
+    "n_input_fields": 90,
+    "n_output_channels": 82,
+    "yield_seconds": 1.663,
+    "seam_pole": {
+     "seam_exceeds_interior_max_channels": [],
+     "max_seam_over_reference_ratio": 0.6029088048652066,
+     "polar_rows_finite": true,
+     "criterion": "finite poles; gross seam wrap flagged if seam max > 4 × max(global interior max adjacent-column jump, near-seam 3-column adjacent max)"
+    },
+    "q_audit": {
+     "q_min": 1.066823301698605e-06,
+     "q_n_negative": 0,
+     "2t_min": 223.88702392578125,
+     "2t_max": 309.7392272949219,
+     "msl_min": 95154.421875,
+     "msl_max": 106246.1796875
+    },
+    "field_sha256": "a85e639a4f733f3675c5e90b5aac9d2fe43858c61958919a0be56466c084c7b4"
+   },
+   {
+    "yield_index": 3,
+    "lead_h": 24,
+    "valid_utc": "2021-01-06T00:00:00Z",
+    "n_input_fields": 90,
+    "n_output_channels": 82,
+    "yield_seconds": 1.669,
+    "seam_pole": {
+     "seam_exceeds_interior_max_channels": [],
+     "max_seam_over_reference_ratio": 0.8422077785490418,
+     "polar_rows_finite": true,
+     "criterion": "finite poles; gross seam wrap flagged if seam max > 4 × max(global interior max adjacent-column jump, near-seam 3-column adjacent max)"
+    },
+    "q_audit": {
+     "q_min": 9.353010455015465e-07,
+     "q_n_negative": 0,
+     "2t_min": 223.98765563964844,
+     "2t_max": 306.8789367675781,
+     "msl_min": 95154.140625,
+     "msl_max": 106185.34375
+    },
+    "field_sha256": "9cbd7ccbf4f4ce4d28bb0a870ac23666cf536e70021790b56d93db4dfcfac62d"
+   },
+   {
+    "yield_index": 4,
+    "lead_h": 30,
+    "valid_utc": "2021-01-06T06:00:00Z",
+    "n_input_fields": 90,
+    "n_output_channels": 82,
+    "yield_seconds": 1.672,
+    "seam_pole": {
+     "seam_exceeds_interior_max_channels": [],
+     "max_seam_over_reference_ratio": 0.8257351654818137,
+     "polar_rows_finite": true,
+     "criterion": "finite poles; gross seam wrap flagged if seam max > 4 × max(global interior max adjacent-column jump, near-seam 3-column adjacent max)"
+    },
+    "q_audit": {
+     "q_min": 5.8919749079677786e-08,
+     "q_n_negative": 0,
+     "2t_min": 226.73504638671875,
+     "2t_max": 312.19384765625,
+     "msl_min": 95444.5703125,
+     "msl_max": 106105.5546875
+    },
+    "field_sha256": "37195dfaa64501726e0a31b85ee3b83daae4123e511dd6ef11b81d61df10198f"
+   },
+   {
+    "yield_index": 5,
+    "lead_h": 36,
+    "valid_utc": "2021-01-06T12:00:00Z",
+    "n_input_fields": 90,
+    "n_output_channels": 82,
+    "yield_seconds": 1.671,
+    "seam_pole": {
+     "seam_exceeds_interior_max_channels": [],
+     "max_seam_over_reference_ratio": 0.7526331575137036,
+     "polar_rows_finite": true,
+     "criterion": "finite poles; gross seam wrap flagged if seam max > 4 × max(global interior max adjacent-column jump, near-seam 3-column adjacent max)"
+    },
+    "q_audit": {
+     "q_min": 3.082612352045544e-07,
+     "q_n_negative": 0,
+     "2t_min": 226.1766357421875,
+     "2t_max": 312.3910217285156,
+     "msl_min": 95567.03125,
+     "msl_max": 105981.6953125
+    },
+    "field_sha256": "24f3ea38c6017fb93d00c782aac2583b31b246e35002cff7e7739844fb455de2"
+   },
+   {
+    "yield_index": 6,
+    "lead_h": 42,
+    "valid_utc": "2021-01-06T18:00:00Z",
+    "n_input_fields": 90,
+    "n_output_channels": 82,
+    "yield_seconds": 1.678,
+    "seam_pole": {
+     "seam_exceeds_interior_max_channels": [],
+     "max_seam_over_reference_ratio": 0.8761585281444707,
+     "polar_rows_finite": true,
+     "criterion": "finite poles; gross seam wrap flagged if seam max > 4 × max(global interior max adjacent-column jump, near-seam 3-column adjacent max)"
+    },
+    "q_audit": {
+     "q_min": 5.747002091993636e-07,
+     "q_n_negative": 0,
+     "2t_min": 226.63282775878906,
+     "2t_max": 310.270751953125,
+     "msl_min": 95697.5078125,
+     "msl_max": 105907.7421875
+    },
+    "field_sha256": "ea19f4610cc2438373ce74d575759f84c8338411301a70492bf2ae7537cc7c10"
+   },
+   {
+    "yield_index": 7,
+    "lead_h": 48,
+    "valid_utc": "2021-01-07T00:00:00Z",
+    "n_input_fields": 90,
+    "n_output_channels": 82,
+    "yield_seconds": 1.701,
+    "seam_pole": {
+     "seam_exceeds_interior_max_channels": [],
+     "max_seam_over_reference_ratio": 0.8296848302092498,
+     "polar_rows_finite": true,
+     "criterion": "finite poles; gross seam wrap flagged if seam max > 4 × max(global interior max adjacent-column jump, near-seam 3-column adjacent max)"
+    },
+    "q_audit": {
+     "q_min": 0.0,
+     "q_n_negative": 0,
+     "2t_min": 226.40200805664062,
+     "2t_max": 305.9535827636719,
+     "msl_min": 95970.9140625,
+     "msl_max": 105833.1796875
+    },
+    "field_sha256": "903a757fac751d935df0b50d2a726b10a691170a8b02ba38547b7ebfbc28bfce"
+   },
+   {
+    "yield_index": 8,
+    "lead_h": 54,
+    "valid_utc": "2021-01-07T06:00:00Z",
+    "n_input_fields": 90,
+    "n_output_channels": 82,
+    "yield_seconds": 1.703,
+    "seam_pole": {
+     "seam_exceeds_interior_max_channels": [],
+     "max_seam_over_reference_ratio": 1.1518715431119495,
+     "polar_rows_finite": true,
+     "criterion": "finite poles; gross seam wrap flagged if seam max > 4 × max(global interior max adjacent-column jump, near-seam 3-column adjacent max)"
+    },
+    "q_audit": {
+     "q_min": 2.5258421487706073e-07,
+     "q_n_negative": 0,
+     "2t_min": 228.3818359375,
+     "2t_max": 311.3797607421875,
+     "msl_min": 96169.8046875,
+     "msl_max": 105880.9296875
+    },
+    "field_sha256": "499ca12e0170ce02dd5f74423024ba155d4a2e4b0852102a86974ed15f2c1bfb"
+   },
+   {
+    "yield_index": 9,
+    "lead_h": 60,
+    "valid_utc": "2021-01-07T12:00:00Z",
+    "n_input_fields": 90,
+    "n_output_channels": 82,
+    "yield_seconds": 1.675,
+    "seam_pole": {
+     "seam_exceeds_interior_max_channels": [],
+     "max_seam_over_reference_ratio": 1.0517776057393329,
+     "polar_rows_finite": true,
+     "criterion": "finite poles; gross seam wrap flagged if seam max > 4 × max(global interior max adjacent-column jump, near-seam 3-column adjacent max)"
+    },
+    "q_audit": {
+     "q_min": 1.191182036563987e-06,
+     "q_n_negative": 0,
+     "2t_min": 227.05506896972656,
+     "2t_max": 311.5809326171875,
+     "msl_min": 96487.7265625,
+     "msl_max": 105919.9296875
+    },
+    "field_sha256": "a509dbf959031802627f4152de881aa355555cc55e437993e065ac7853714c39"
+   },
+   {
+    "yield_index": 10,
+    "lead_h": 66,
+    "valid_utc": "2021-01-07T18:00:00Z",
+    "n_input_fields": 90,
+    "n_output_channels": 82,
+    "yield_seconds": 1.672,
+    "seam_pole": {
+     "seam_exceeds_interior_max_channels": [],
+     "max_seam_over_reference_ratio": 0.6856044713213912,
+     "polar_rows_finite": true,
+     "criterion": "finite poles; gross seam wrap flagged if seam max > 4 × max(global interior max adjacent-column jump, near-seam 3-column adjacent max)"
+    },
+    "q_audit": {
+     "q_min": 4.6199153302950435e-07,
+     "q_n_negative": 0,
+     "2t_min": 226.96868896484375,
+     "2t_max": 310.7752990722656,
+     "msl_min": 96697.015625,
+     "msl_max": 105800.6171875
+    },
+    "field_sha256": "ba174420452a4e6e087bb76bacee0e2e6eb160bcb5be9163b3bf08f114d386be"
+   },
+   {
+    "yield_index": 11,
+    "lead_h": 72,
+    "valid_utc": "2021-01-08T00:00:00Z",
+    "n_input_fields": 90,
+    "n_output_channels": 82,
+    "yield_seconds": 1.673,
+    "seam_pole": {
+     "seam_exceeds_interior_max_channels": [],
+     "max_seam_over_reference_ratio": 0.8288145043092527,
+     "polar_rows_finite": true,
+     "criterion": "finite poles; gross seam wrap flagged if seam max > 4 × max(global interior max adjacent-column jump, near-seam 3-column adjacent max)"
+    },
+    "q_audit": {
+     "q_min": 2.445393647576566e-07,
+     "q_n_negative": 0,
+     "2t_min": 226.8845672607422,
+     "2t_max": 306.6657409667969,
+     "msl_min": 96928.9296875,
+     "msl_max": 105739.9375
+    },
+    "field_sha256": "b076b6fd12f289e37403b32508aea369ea21ddef76b7ac809be23bee6b275978"
+   }
+  ],
+  "saved_fields": {
+   "6": {
+    "file": "pred_lead6_20210105T00Z_BG_restart_r1.npz",
+    "sha256": "0e67c9a8e1b41213044268c198fca1fc6a5cf3da11ad475702a5c8239e8f2144",
+    "bytes": 8234710
+   },
+   "12": {
+    "file": "pred_lead12_20210105T00Z_BG_restart_r1.npz",
+    "sha256": "f61d5a561c0747c75c6b48ac5acbe1ba29a480ba0d36e7828738c2f19794aec8",
+    "bytes": 8231207
+   },
+   "18": {
+    "file": "pred_lead18_20210105T00Z_BG_restart_r1.npz",
+    "sha256": "a85e639a4f733f3675c5e90b5aac9d2fe43858c61958919a0be56466c084c7b4",
+    "bytes": 8231252
+   },
+   "24": {
+    "file": "pred_lead24_20210105T00Z_BG_restart_r1.npz",
+    "sha256": "9cbd7ccbf4f4ce4d28bb0a870ac23666cf536e70021790b56d93db4dfcfac62d",
+    "bytes": 8226768
+   },
+   "30": {
+    "file": "pred_lead30_20210105T00Z_BG_restart_r1.npz",
+    "sha256": "37195dfaa64501726e0a31b85ee3b83daae4123e511dd6ef11b81d61df10198f",
+    "bytes": 8227159
+   },
+   "36": {
+    "file": "pred_lead36_20210105T00Z_BG_restart_r1.npz",
+    "sha256": "24f3ea38c6017fb93d00c782aac2583b31b246e35002cff7e7739844fb455de2",
+    "bytes": 8223935
+   },
+   "42": {
+    "file": "pred_lead42_20210105T00Z_BG_restart_r1.npz",
+    "sha256": "ea19f4610cc2438373ce74d575759f84c8338411301a70492bf2ae7537cc7c10",
+    "bytes": 8224856
+   },
+   "48": {
+    "file": "pred_lead48_20210105T00Z_BG_restart_r1.npz",
+    "sha256": "903a757fac751d935df0b50d2a726b10a691170a8b02ba38547b7ebfbc28bfce",
+    "bytes": 8223346
+   },
+   "54": {
+    "file": "pred_lead54_20210105T00Z_BG_restart_r1.npz",
+    "sha256": "499ca12e0170ce02dd5f74423024ba155d4a2e4b0852102a86974ed15f2c1bfb",
+    "bytes": 8223396
+   },
+   "60": {
+    "file": "pred_lead60_20210105T00Z_BG_restart_r1.npz",
+    "sha256": "a509dbf959031802627f4152de881aa355555cc55e437993e065ac7853714c39",
+    "bytes": 8222848
+   },
+   "66": {
+    "file": "pred_lead66_20210105T00Z_BG_restart_r1.npz",
+    "sha256": "ba174420452a4e6e087bb76bacee0e2e6eb160bcb5be9163b3bf08f114d386be",
+    "bytes": 8221040
+   },
+   "72": {
+    "file": "pred_lead72_20210105T00Z_BG_restart_r1.npz",
+    "sha256": "b076b6fd12f289e37403b32508aea369ea21ddef76b7ac809be23bee6b275978",
+    "bytes": 8222468
+   }
+  },
+  "mild_q_anomalies": [],
+  "trajectory_seconds": 24.39
+ },
+ "wall_seconds": 27.4,
+ "load_seconds": 0.0,
+ "device": {
+  "physical_index": 2,
+  "uuid": "58af6913-0511-7f0b-1223-acf1f3b49c98",
+  "name": "NVIDIA RTX PRO 6000 Blackwell Workstation Edition",
+  "cuda_visible_devices": "2",
+  "memory_used_MiB_at_start": 15,
+  "memory_total_MiB": 97247,
+  "utilization_percent_at_start": 0,
+  "torch_cuda_version": "12.8",
+  "total_memory_GiB": 94.97,
+  "torch_version": "2.8.0+cu128",
+  "inside_process_device": "cuda:0"
+ },
+ "env": {
+  "torch": "2.8.0+cu128",
+  "cuda": "12.8",
+  "anemoi_inference": "0.6.3",
+  "anemoi_models": "0.5.0",
+  "earthkit_regrid": "0.4.0",
+  "numpy": "2.5.4",
+  "python": "3.12.16",
+  "gpu": "NVIDIA RTX PRO 6000 Blackwell Workstation Edition",
+  "cuda_visible_devices": "2",
+  "allow_tf32_matmul": false,
+  "allow_tf32_cudnn": false,
+  "bf16_autocast": true,
+  "num_chunks": "32",
+  "pid": 1509244
+ },
+ "git_head": "f36c1e31e5dbba349804fd2b395d0a17085f6dfe",
+ "code_sha256": "55ae49945d821944ccc4f964c5c91df1768182e13d4ce5445df0b976afb416aa",
+ "ok": true,
+ "new_process_pid": 1509244,
+ "binding_audit": [
+  {
+   "at": "2026-12-27T23:47:50",
+   "purpose": "r2ext_forecast_context",
+   "decision": "authorised",
+   "sample_id": "20210105T00Z",
+   "kind": "aifs_checkpoint",
+   "lead": null
+  },
+  {
+   "at": "2026-12-27T23:47:50",
+   "purpose": "r2ext_forecast_context",
+   "decision": "bound",
+   "sample_id": "20210105T00Z",
+   "kind": "aifs_checkpoint",
+   "lead": null,
+   "path": "/home/user/ssd/jialiang/Projects/offgrid-da/experiments/aifs-background/v1.1/aifs-single-mse-1.1.ckpt",
+   "sha256": "6acedcd2baee0e4a9ac6e8a9193b594247305801a26932aca5a3dee49ac3da8c"
+  },
+  {
+   "at": "2026-12-27T23:47:50",
+   "purpose": "r2ext_forecast_context",
+   "decision": "authorised",
+   "sample_id": "20210105T00Z",
+   "kind": "aifs_checkpoint",
+   "lead": null
+  },
+  {
+   "at": "2026-12-27T23:47:50",
+   "purpose": "r2ext_forecast_context",
+   "decision": "verify",
+   "sample_id": "20210105T00Z",
+   "kind": "aifs_checkpoint",
+   "lead": null,
+   "path": "/home/user/ssd/jialiang/Projects/offgrid-da/experiments/aifs-background/v1.1/aifs-single-mse-1.1.ckpt",
+   "sha256": "6acedcd2baee0e4a9ac6e8a9193b594247305801a26932aca5a3dee49ac3da8c"
+  }
+ ]
+}

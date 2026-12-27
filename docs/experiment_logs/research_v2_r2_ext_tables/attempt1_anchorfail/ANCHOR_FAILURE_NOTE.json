@@ -1,0 +1,18 @@
+{
+ "schema": "research_v2_r2_ext.attempt1_failure/1",
+ "at": "2026-12-28T00:39:00",
+ "reason": "formal attempt 1 stopped at cycle 20210905T12Z because the pre-registered (amendment v2) per-channel relative SSE anchor check failed on near-zero-error channel q_100 (old RMSE 1.16e-7 kg/kg, SSE 2.4e-10, field diff 8.0e-10 kg/kg, E2 main 0, relative SSE 0.86% > 0.5%). No long-lead scientific gains were inspected. Contract amendment v3 replaced relative SSE with exact Cauchy field-difference bound; full 48-cycle formal rerun from scratch was completed in attempt 2 (all attempt 1 numbers excluded).",
+ "failed_cycle": "20210905T12Z",
+ "old_anchor_json": "/home/user/hdd/jialiang/offgrid-da/data/research_v2_r2_ext/20261227T145320Z/formal_attempt1_anchorfail/score/cycles/20210905T12Z/anchor_cycle.json",
+ "old_anchor_sha256": "3790afbdff90776d0e034d3b3a78c63f0da820dc9745135f3f4f7ae1bf371e09",
+ "q100_anchor_detail": {
+  "channel": "q_100",
+  "old_rmse_kg_per_kg": 1.1619224395298472e-07,
+  "old_sse": 2.4751531884473523e-10,
+  "new_sse": 2.495981221835015e-10,
+  "field_diff_rmse_kg_per_kg": 8.003573534355152e-10,
+  "rel_sse_diff": 0.008414846194117063,
+  "e2_main_exceedances": 0
+ },
+ "note": "large arrays of attempt 1 pruned except problem-cycle fields (91 npz) retained; small records/logs/anchors retained; see PRUNED_LARGE_FIELDS.json"
+}

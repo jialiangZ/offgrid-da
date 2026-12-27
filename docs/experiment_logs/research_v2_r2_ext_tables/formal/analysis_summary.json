@@ -1,0 +1,86 @@
+{
+ "schema": "research_v2_r2_ext.analysis_summary/1",
+ "experiment_id": "research_v2_r2_ext",
+ "run_id": "20261227T145320Z",
+ "at": "2026-12-28T01:58:43",
+ "status": "R2EXT_COMPLETE",
+ "gates": {
+  "score_summary_ok": true,
+  "anchor_cycles_ok": true,
+  "anchor_s43_ok": true,
+  "ws10_two_paths_ok": true,
+  "main_records_4032": true,
+  "lead0_records_672": true,
+  "mechanism_identity_ok": true,
+  "analysis_figures_ok": true,
+  "budget_within_cap": true,
+  "diag_summary_ok": true
+ },
+ "advisory_only": {
+  "t2m_vs_meta_positive_frac_leads": 1.0,
+  "t2m_vs_nc_positive_frac_leads": 0.5833333333333334,
+  "t2m_vs_meta_ci_lo_gt0_frac": 0.75,
+  "t2m_vs_nc_ci_lo_gt0_frac": 0.08333333333333333,
+  "persistent_negative": {
+   "Z500_vs_REAL_vs_META": false,
+   "Z500_vs_REAL_vs_NC": true,
+   "MSLP_vs_REAL_vs_META": false,
+   "MSLP_vs_REAL_vs_NC": false,
+   "WV850_vs_REAL_vs_META": false,
+   "WV850_vs_REAL_vs_NC": false
+  },
+  "note": "advisory evidence summary only; research side decides FVL/DIO/pause; no automatic algorithm selection or pass/fail threshold",
+  "t2m_land_vs_META_at_72h": 0.014017296924234982,
+  "t2m_ocean_vs_META_at_72h": 0.0010472116270617655
+ },
+ "n_conditions": 14,
+ "n_gain_rows": 2016,
+ "n_rmse_rows": 1120,
+ "n_protection_rows": 56,
+ "figures": {
+  "rmse_png": "/home/user/hdd/jialiang/offgrid-da/data/research_v2_r2_ext/20261227T145320Z/formal/analysis/figure_seven_metrics_rmse.png",
+  "gain_png": "/home/user/hdd/jialiang/offgrid-da/data/research_v2_r2_ext/20261227T145320Z/formal/analysis/figure_seven_metrics_gain.png",
+  "t2m_strata_png": "/home/user/hdd/jialiang/offgrid-da/data/research_v2_r2_ext/20261227T145320Z/formal/analysis/figure_t2m_global_land_ocean.png",
+  "negative_effects_png": "/home/user/hdd/jialiang/offgrid-da/data/research_v2_r2_ext/20261227T145320Z/formal/analysis/figure_negative_effects.png"
+ },
+ "bootstrap": {
+  "n": 5000,
+  "seed": 20261223,
+  "n_clusters": 12,
+  "rule": "shared draws across all arms/seeds/leads/metrics; pointwise 95% CI only"
+ },
+ "mechanism_summary": {
+  "identity_all_ok": true,
+  "identity_abs_diff_max": 1.0780058801174164e-07,
+  "n_raw_rows": 48384,
+  "n_agg_rows": 1008,
+  "note": "e=REF-ERA5 (REF=META or NC), d=REAL-REF; SSE_REF-SSE_REAL=-2<e,d>_w-||d||^2_w; descriptive, not causal; WV850 uses paired u/v vector"
+ },
+ "diagnostic_noise_summary": {
+  "n_diag_records": 768,
+  "n_noise_rows": 672,
+  "max_abs_rel_pct_rep2_vs_rep1": 0.10078238005642662,
+  "field_control_main_exceedances_total": 14245,
+  "field_control_alarm_total": 2102,
+  "note": "4-cycle fixed diagnostic only; per-lead descriptive noise, not a full-48 upper bound; field noise != skill score noise"
+ },
+ "protections_any_flag_counts": {
+  "surface_gt_0p5": 0,
+  "seven_gt_1": 0,
+  "groups_gt_1": 0,
+  "adjacent_3lvl_gt_1": 0,
+  "ocean_06_18_wind_gt_1": 0,
+  "w1000_gt_1": 0,
+  "native_initial_distortion": 0
+ },
+ "budget": {
+  "gpu_seconds_used": 16840.5,
+  "gpu_seconds_cap": 21600.0,
+  "remaining_seconds": 4759.5,
+  "hdd_on_disk_GiB": 8.689,
+  "hdd_peak_GiB": 20,
+  "n_events": 207
+ },
+ "git_head": "f36c1e31e5dbba349804fd2b395d0a17085f6dfe",
+ "code_sha256": "944f172852b98f5bce8900629150cd59e34b1c4f94cf156b653d4eb08dde587b"
+}

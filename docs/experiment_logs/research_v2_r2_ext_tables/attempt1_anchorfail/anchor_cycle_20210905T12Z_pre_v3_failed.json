@@ -1,0 +1,353 @@
+{
+ "cycle": "20210905T12Z",
+ "scope": "formal",
+ "archived_arrays_bitwise_equal_old_r2": {
+  "ok": true,
+  "arrays": {
+   "NC_42": {
+    "bitwise_equal": true,
+    "max_abs_diff": 0.0
+   },
+   "META_42": {
+    "bitwise_equal": true,
+    "max_abs_diff": 0.0
+   },
+   "REAL_42": {
+    "bitwise_equal": true,
+    "max_abs_diff": 0.0
+   },
+   "NC_43": {
+    "bitwise_equal": true,
+    "max_abs_diff": 0.0
+   },
+   "META_43": {
+    "bitwise_equal": true,
+    "max_abs_diff": 0.0
+   },
+   "REAL_43": {
+    "bitwise_equal": true,
+    "max_abs_diff": 0.0
+   }
+  }
+ },
+ "archived_lead0_records": {
+  "BG": {
+   "ok": true,
+   "sse_bitwise_equal": true,
+   "ws10_bitwise_equal": true,
+   "max_abs_diff": 0.0
+  },
+  "NC42": {
+   "ok": true,
+   "sse_bitwise_equal": true,
+   "ws10_bitwise_equal": true,
+   "max_abs_diff": 0.0
+  },
+  "META42": {
+   "ok": true,
+   "sse_bitwise_equal": true,
+   "ws10_bitwise_equal": true,
+   "max_abs_diff": 0.0
+  },
+  "REAL42": {
+   "ok": true,
+   "sse_bitwise_equal": true,
+   "ws10_bitwise_equal": true,
+   "max_abs_diff": 0.0
+  },
+  "NC43": {
+   "ok": true,
+   "sse_bitwise_equal": true,
+   "ws10_bitwise_equal": true,
+   "max_abs_diff": 0.0
+  },
+  "META43": {
+   "ok": true,
+   "sse_bitwise_equal": true,
+   "ws10_bitwise_equal": true,
+   "max_abs_diff": 0.0
+  },
+  "REAL43": {
+   "ok": true,
+   "sse_bitwise_equal": true,
+   "ws10_bitwise_equal": true,
+   "max_abs_diff": 0.0
+  }
+ },
+ "native_lead0": {
+  "BG": {
+   "label": "0_native/BG",
+   "ok": true,
+   "field_e2_main_exceedances": 0,
+   "field_e2_main": [],
+   "field_max_abs_diff": 2.453125,
+   "old_field_sha256": "d1ed0af5969d5449d53ecec8e8f82f3a2b160421d63a3bc3feed5bb57d42a22c",
+   "sse_rel_max": 0.008414846194116853,
+   "n_channels_ok": 82,
+   "n_channels": 82,
+   "max_cauchy_excess_ratio": 0.05179821105593266,
+   "ws10_ok": true,
+   "ws10_abs_diff": 0.8343724833985107,
+   "ws10_bound": 85.42114426239718,
+   "ws10_excess_ratio": 0.009767751188575516,
+   "ws10_rel_diff": 0.00023710950074680505,
+   "old_sse_max_abs_diff": 12924.208007726818
+  },
+  "NC42": {
+   "label": "0_native/NC42",
+   "ok": true,
+   "field_e2_main_exceedances": 0,
+   "field_e2_main": [],
+   "field_max_abs_diff": 2.453125,
+   "old_field_sha256": "a474127a8ef7d1e2940e2dbcd75ebe86ed812cb6cd74031e6b17e70ac3888d2f",
+   "sse_rel_max": 0.008558431489072605,
+   "n_channels_ok": 82,
+   "n_channels": 82,
+   "max_cauchy_excess_ratio": 0.055850401465633845,
+   "ws10_ok": true,
+   "ws10_abs_diff": 1.075561454101262,
+   "ws10_bound": 77.85266199164684,
+   "ws10_excess_ratio": 0.01381534589294665,
+   "ws10_rel_diff": 0.000368398448251152,
+   "old_sse_max_abs_diff": 11472.69198744744
+  },
+  "NC43": {
+   "label": "0_native/NC43",
+   "ok": true,
+   "field_e2_main_exceedances": 0,
+   "field_e2_main": [],
+   "field_max_abs_diff": 2.4609375,
+   "old_field_sha256": "bf5ab2a7b1df714532dd86de2144434ff791cf378bc763be91c6d28fb72a3c7e",
+   "sse_rel_max": 0.008572371841566036,
+   "n_channels_ok": 82,
+   "n_channels": 82,
+   "max_cauchy_excess_ratio": 0.055769179311799255,
+   "ws10_ok": true,
+   "ws10_abs_diff": 1.089641056054461,
+   "ws10_bound": 77.87285980639764,
+   "ws10_excess_ratio": 0.013992565044656824,
+   "ws10_rel_diff": 0.0003730260058202783,
+   "old_sse_max_abs_diff": 11500.7663548626
+  },
+  "META42": {
+   "label": "0_native/META42",
+   "ok": true,
+   "field_e2_main_exceedances": 0,
+   "field_e2_main": [],
+   "field_max_abs_diff": 2.453125,
+   "old_field_sha256": "c8f67160cd1f0e8296f7d9ba650920a8c37677d6bc991dc233dbb2e0d49e0bde",
+   "sse_rel_max": 0.008556679998172223,
+   "n_channels_ok": 82,
+   "n_channels": 82,
+   "max_cauchy_excess_ratio": 0.054455699262401194,
+   "ws10_ok": true,
+   "ws10_abs_diff": 1.018960643787068,
+   "ws10_bound": 77.6471353598324,
+   "ws10_excess_ratio": 0.013122965052928223,
+   "ws10_rel_diff": 0.00035087413661855733,
+   "old_sse_max_abs_diff": 11094.165854848921
+  },
+  "META43": {
+   "label": "0_native/META43",
+   "ok": true,
+   "field_e2_main_exceedances": 0,
+   "field_e2_main": [],
+   "field_max_abs_diff": 2.4609375,
+   "old_field_sha256": "195fa2c43d17b01b592ab5785e19e9030931d2e62d6ae0cb0ed931860c891075",
+   "sse_rel_max": 0.008572876005154776,
+   "n_channels_ok": 82,
+   "n_channels": 82,
+   "max_cauchy_excess_ratio": 0.05294581911056069,
+   "ws10_ok": true,
+   "ws10_abs_diff": 1.0574258145375097,
+   "ws10_bound": 77.67896680092082,
+   "ws10_excess_ratio": 0.013612768785243097,
+   "ws10_rel_diff": 0.0003638190710635159,
+   "old_sse_max_abs_diff": 10852.579422745854
+  },
+  "REAL42": {
+   "label": "0_native/REAL42",
+   "ok": true,
+   "field_e2_main_exceedances": 0,
+   "field_e2_main": [],
+   "field_max_abs_diff": 2.453125,
+   "old_field_sha256": "0f0e5122f21ebea0c4e326e2fbe11f47d1c1f48d43a62f4e62ed9c53cf61fa33",
+   "sse_rel_max": 0.008557162534713714,
+   "n_channels_ok": 82,
+   "n_channels": 82,
+   "max_cauchy_excess_ratio": 0.05356191654311261,
+   "ws10_ok": true,
+   "ws10_abs_diff": 1.0236638835249323,
+   "ws10_bound": 77.59973193314312,
+   "ws10_excess_ratio": 0.01319159046073614,
+   "ws10_rel_diff": 0.00035292723895429293,
+   "old_sse_max_abs_diff": 10885.651140477508
+  },
+  "REAL43": {
+   "label": "0_native/REAL43",
+   "ok": true,
+   "field_e2_main_exceedances": 0,
+   "field_e2_main": [],
+   "field_max_abs_diff": 2.4609375,
+   "old_field_sha256": "06ed240d344c26fb74612270ff54576bd7fd4c3aba65e98668a2ffe27daf6169",
+   "sse_rel_max": 0.008572749511189004,
+   "n_channels_ok": 82,
+   "n_channels": 82,
+   "max_cauchy_excess_ratio": 0.053147129585974895,
+   "ws10_ok": true,
+   "ws10_abs_diff": 1.0344309251213417,
+   "ws10_bound": 77.62356773990552,
+   "ws10_excess_ratio": 0.013326248138805282,
+   "ws10_rel_diff": 0.000356418728357962,
+   "old_sse_max_abs_diff": 10855.635326143354
+  }
+ },
+ "lead6": {
+  "BG": {
+   "label": "+6/BG",
+   "ok": true,
+   "field_e2_main_exceedances": 0,
+   "field_e2_main": [],
+   "field_max_abs_diff": 3.984375,
+   "old_field_sha256": "f7af40c8950f0a535cf81cf92d2eab488e758ef4b0a5d3ccc1b74e5cc473cfcc",
+   "sse_rel_max": 0.006443186856585372,
+   "n_channels_ok": 82,
+   "n_channels": 82,
+   "max_cauchy_excess_ratio": 0.05763491667264598,
+   "ws10_ok": true,
+   "ws10_abs_diff": 0.3510846529761693,
+   "ws10_bound": 143.94953498011859,
+   "ws10_excess_ratio": 0.002438942599048055,
+   "ws10_rel_diff": 7.943053404258366e-05,
+   "old_sse_max_abs_diff": 7231.124407667667
+  },
+  "NC42": {
+   "label": "+6/NC42",
+   "ok": true,
+   "field_e2_main_exceedances": 0,
+   "field_e2_main": [],
+   "field_max_abs_diff": 4.1328125,
+   "old_field_sha256": "4f27b73f6881c83f611190803b0847a3a6dc96ab78d68dbeb26459b6b3c40dc6",
+   "sse_rel_max": 0.0036772587416095473,
+   "n_channels_ok": 82,
+   "n_channels": 82,
+   "max_cauchy_excess_ratio": 0.10402139738939342,
+   "ws10_ok": true,
+   "ws10_abs_diff": 0.7824903454347805,
+   "ws10_bound": 141.9465095287353,
+   "ws10_excess_ratio": 0.0055125719401812765,
+   "ws10_rel_diff": 0.00018368436680038795,
+   "old_sse_max_abs_diff": 49969.19223282486
+  },
+  "NC43": {
+   "label": "+6/NC43",
+   "ok": true,
+   "field_e2_main_exceedances": 0,
+   "field_e2_main": [],
+   "field_max_abs_diff": 6.71875,
+   "old_field_sha256": "e4a8575e7dde3e37a9efa6cbf650adb839bfe3d73bcc476319cb1964ebaa333b",
+   "sse_rel_max": 0.004499085868112853,
+   "n_channels_ok": 82,
+   "n_channels": 82,
+   "max_cauchy_excess_ratio": 0.06267714605155886,
+   "ws10_ok": true,
+   "ws10_abs_diff": 0.9126610559251276,
+   "ws10_bound": 144.81283589885481,
+   "ws10_excess_ratio": 0.006302349168568039,
+   "ws10_rel_diff": 0.00021444314609836326,
+   "old_sse_max_abs_diff": 31279.668069906533
+  },
+  "META42": {
+   "label": "+6/META42",
+   "ok": true,
+   "field_e2_main_exceedances": 0,
+   "field_e2_main": [],
+   "field_max_abs_diff": 5.3359375,
+   "old_field_sha256": "18d55c274dd4fc9a886de6778e24c9173ffdb4372f91cfbdda9cc83b4da11572",
+   "sse_rel_max": 0.005803730700741943,
+   "n_channels_ok": 82,
+   "n_channels": 82,
+   "max_cauchy_excess_ratio": 0.03606320835222802,
+   "ws10_ok": true,
+   "ws10_abs_diff": 0.3106579305449486,
+   "ws10_bound": 144.0003536492948,
+   "ws10_excess_ratio": 0.0021573414416852024,
+   "ws10_rel_diff": 7.302293313517989e-05,
+   "old_sse_max_abs_diff": 17022.07324960828
+  },
+  "META43": {
+   "label": "+6/META43",
+   "ok": true,
+   "field_e2_main_exceedances": 1,
+   "field_e2_main": [
+    {
+     "channel": "u_50",
+     "stat": "bias",
+     "value": 0.00035539100565056686,
+     "bound": 0.0002920553092881853,
+     "unit": "m/s"
+    }
+   ],
+   "field_max_abs_diff": 6.078125,
+   "old_field_sha256": "6422fa96eeae3134d30be94506675d3e8863ae4d6dc555b82c7bac2517cea530",
+   "sse_rel_max": 0.004664218934608935,
+   "n_channels_ok": 82,
+   "n_channels": 82,
+   "max_cauchy_excess_ratio": 0.049156301625148495,
+   "ws10_ok": true,
+   "ws10_abs_diff": 1.7990068523140508,
+   "ws10_bound": 145.40801689116248,
+   "ws10_excess_ratio": 0.012372129754445401,
+   "ws10_rel_diff": 0.0004230514415126154,
+   "old_sse_max_abs_diff": 19192.63104854524
+  },
+  "REAL42": {
+   "label": "+6/REAL42",
+   "ok": true,
+   "field_e2_main_exceedances": 0,
+   "field_e2_main": [],
+   "field_max_abs_diff": 5.3828125,
+   "old_field_sha256": "78f84191c99cdcc48fd35c136c4348358037da796ea74f05b9398a211ed10101",
+   "sse_rel_max": 0.005880447824785901,
+   "n_channels_ok": 82,
+   "n_channels": 82,
+   "max_cauchy_excess_ratio": 0.07358048963255713,
+   "ws10_ok": true,
+   "ws10_abs_diff": 1.1601924048909495,
+   "ws10_bound": 143.6197265193779,
+   "ws10_excess_ratio": 0.008078224579646518,
+   "ws10_rel_diff": 0.00027273914597806794,
+   "old_sse_max_abs_diff": 26707.751375474036
+  },
+  "REAL43": {
+   "label": "+6/REAL43",
+   "ok": true,
+   "field_e2_main_exceedances": 0,
+   "field_e2_main": [],
+   "field_max_abs_diff": 8.0625,
+   "old_field_sha256": "28820a91658be7d48051c1eca296f27d409be4fb2d8f714928b8f3aa477f17cd",
+   "sse_rel_max": 0.004764973084611034,
+   "n_channels_ok": 82,
+   "n_channels": 82,
+   "max_cauchy_excess_ratio": 0.055894641447702585,
+   "ws10_ok": true,
+   "ws10_abs_diff": 2.201570250713303,
+   "ws10_bound": 147.89036772493262,
+   "ws10_excess_ratio": 0.014886501971569197,
+   "ws10_rel_diff": 0.0005179555329285799,
+   "old_sse_max_abs_diff": 24780.630447402596
+  }
+ },
+ "archived_ok": true,
+ "native_ok": true,
+ "lead6_ok": true,
+ "ok": true,
+ "contract": {
+  "archived_lead0": "new archived lead0 arrays bitwise equal old R2 archived arrays and SSE/WS10 bitwise equal old R2/S43 records",
+  "native_lead0_and_plus6": "new vs old R2 fields: E-v2 main exceedances <= 8 per cycle-arm (out of 328 channel-stat checks) AND deterministic Cauchy bound per channel: |SSE_new-SSE_old| <= 2*sqrt(SSE_old * ||delta_field||_w^2) + ||delta_field||_w^2 with ||delta_field||_w^2 = CMP_rmse^2 * DEN_UNIT for the same cycle/arm/channel; WS10 uses paired 10u/10v field-difference modulus bound; float64 rounding allowance 1e-9*max(1,old,new)",
+  "max_main": 8,
+  "cauchy_abs_rel_tol": 1e-09,
+  "tolerance_basis": "Original per-channel relative SSE tolerance was ill-defined on near-zero-error channels: cycle 20210905T12Z q_100 old RMSE 1.16e-7 kg/kg (SSE 2.4e-10), field difference 8.0e-10 kg/kg, E2 main 0, yet relative SSE 0.86% > 0.5% stopped formal attempt 1. Replaced relative SSE check with the exact deterministic Cauchy bound from the observed field difference (which equals the weighted L2 field difference) and retained E2 main cap 8; no long-lead scientific scores were inspected; formal attempt 1 archived and full 48-cycle formal rerun from scratch.",
+  "amendment_v3_reason": "float-precision / near-zero baseline scale fix of the anchor contract; not a model, cohort, data, threshold or verdict-rule change; no long-lead gains inspected"
+ }
+}

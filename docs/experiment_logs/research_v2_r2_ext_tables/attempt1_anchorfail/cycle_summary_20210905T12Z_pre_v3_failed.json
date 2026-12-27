@@ -1,0 +1,125 @@
+{
+ "schema": "research_v2_r2_ext.score_cycle/1",
+ "scope": "formal",
+ "cycle": "20210905T12Z",
+ "ok": true,
+ "anchor_ok": true,
+ "ws10_crosscheck_max_abs_diff": 3.637978807091713e-12,
+ "ws10_ok": true,
+ "control_main_exceedances": 0,
+ "control_main_exceedances_lead6": 0,
+ "control_gate_ok": true,
+ "n_main_records": 84,
+ "n_extra_records": 0,
+ "n_lead0_records": 14,
+ "n_mechanism_rows": 1008,
+ "main_records": {
+  "path": "/home/user/hdd/jialiang/offgrid-da/data/research_v2_r2_ext/20261227T145320Z/formal/score/cycles/20210905T12Z/main_records.jsonl",
+  "sha256": "4e540d23fce2f8a72580a906a56f841273561a8c74d69d4a53c313b784cd8d37",
+  "n": 84
+ },
+ "lead0_records": {
+  "path": "/home/user/hdd/jialiang/offgrid-da/data/research_v2_r2_ext/20261227T145320Z/formal/score/cycles/20210905T12Z/lead0_records.jsonl",
+  "sha256": "abd9899328eabb066c22072bdad6775acd634750b4b4cc329859f58222dfed8d",
+  "n": 14
+ },
+ "diag_extra_records": null,
+ "mechanism_csv": {
+  "path": "/home/user/hdd/jialiang/offgrid-da/data/research_v2_r2_ext/20261227T145320Z/formal/score/cycles/20210905T12Z/mechanism.csv",
+  "sha256": "05e19a774bd64cbcbddaa73c1b34f2591a867a16d5e1b267ba845cd905a55ef3"
+ },
+ "target_roundtrip_max_abs": 0.0078125,
+ "fidelity": [
+  {
+   "cycle": "20210905T12Z",
+   "arm": "NC42",
+   "seed": 42,
+   "kind": "NC",
+   "channel": "2t",
+   "t2m_map_rmse": 0.06554955791409856,
+   "t2m_inc_corr": 0.9627970677038175,
+   "t2m_inc_std_ratio": 0.7926777919706418,
+   "t2m_inc_rmse": 0.10490771849285624,
+   "n": 29040
+  },
+  {
+   "cycle": "20210905T12Z",
+   "arm": "NC43",
+   "seed": 43,
+   "kind": "NC",
+   "channel": "2t",
+   "t2m_map_rmse": 0.06572745752716927,
+   "t2m_inc_corr": 0.9657172808420307,
+   "t2m_inc_std_ratio": 0.8016868017886225,
+   "t2m_inc_rmse": 0.10630701568999804,
+   "n": 29040
+  },
+  {
+   "cycle": "20210905T12Z",
+   "arm": "META42",
+   "seed": 42,
+   "kind": "META",
+   "channel": "2t",
+   "t2m_map_rmse": 0.06390932618523168,
+   "t2m_inc_corr": 0.962295470477144,
+   "t2m_inc_std_ratio": 0.7879661017157633,
+   "t2m_inc_rmse": 0.10399662989869858,
+   "n": 29040
+  },
+  {
+   "cycle": "20210905T12Z",
+   "arm": "META43",
+   "seed": 43,
+   "kind": "META",
+   "channel": "2t",
+   "t2m_map_rmse": 0.0641661917261837,
+   "t2m_inc_corr": 0.9652858532790166,
+   "t2m_inc_std_ratio": 0.7988866279842083,
+   "t2m_inc_rmse": 0.10544061783991432,
+   "n": 29040
+  },
+  {
+   "cycle": "20210905T12Z",
+   "arm": "REAL42",
+   "seed": 42,
+   "kind": "REAL",
+   "channel": "2t",
+   "t2m_map_rmse": 0.0661034278403942,
+   "t2m_inc_corr": 0.9626879415344882,
+   "t2m_inc_std_ratio": 0.7898351912185112,
+   "t2m_inc_rmse": 0.10509182354071242,
+   "n": 29040
+  },
+  {
+   "cycle": "20210905T12Z",
+   "arm": "REAL43",
+   "seed": 43,
+   "kind": "REAL",
+   "channel": "2t",
+   "t2m_map_rmse": 0.06610588075947368,
+   "t2m_inc_corr": 0.9657627188115405,
+   "t2m_inc_std_ratio": 0.8002858271329968,
+   "t2m_inc_rmse": 0.10642992192057409,
+   "n": 29040
+  }
+ ],
+ "git_head": "f36c1e31e5dbba349804fd2b395d0a17085f6dfe",
+ "code_sha256": "c29abff564aeb0cbbe448836a1a6216e716a9d19dc451b944f492c13ec75e1a9",
+ "lock_sha256": "0a26177bfa1eb8a4103a257d593cf6f6e4c462d0223fe515400888d151f70351",
+ "device": {
+  "physical_index": 3,
+  "uuid": "7f325da3-4c4e-9abc-9b82-13bd9b7dac72",
+  "name": "NVIDIA RTX PRO 6000 Blackwell Workstation Edition",
+  "cuda_visible_devices": "3",
+  "memory_used_MiB_at_start": 15,
+  "memory_total_MiB": 97247,
+  "utilization_percent_at_start": 0,
+  "torch_cuda_version": "13.0",
+  "total_memory_GiB": 94.97,
+  "torch_version": "2.13.0+cu130",
+  "inside_process_device": "cuda:0"
+ },
+ "wall_seconds": 10.5,
+ "at": "2026-12-28T00:42:20",
+ "binding_audit_count": 53
+}

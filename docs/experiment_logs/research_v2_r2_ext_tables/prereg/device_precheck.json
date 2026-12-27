@@ -1,0 +1,17 @@
+{
+ "at": "2026-12-27T22:53:27",
+ "gpus": {
+  "2": {
+   "memory_used_MiB": 15,
+   "utilization_pct": 0,
+   "uuid": "GPU-58af6913-0511-7f0b-1223-acf1f3b49c98"
+  },
+  "3": {
+   "memory_used_MiB": 15,
+   "utilization_pct": 0,
+   "uuid": "GPU-7f325da3-4c4e-9abc-9b82-13bd9b7dac72"
+  }
+ },
+ "idle_2_3": true,
+ "tmux_note": "checked before prereg: no R2-ext tmux session"
+}

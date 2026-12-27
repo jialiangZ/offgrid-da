@@ -1,0 +1,78 @@
+{
+ "schema": "research_v2_r2_ext.data_flow_trace/1",
+ "note": "quantity | unit/domain | shape/dim order | identity namespace | mask/denominator; role boundary enforced by R2ExtBinding",
+ "boundaries": [
+  {
+   "quantity": "ARCO input frames t−12/t−6",
+   "unit": "native model normalisation",
+   "shape": "90×721×1440→[2,N320] per variable",
+   "identity": "frame stamp/sha locked in input_lock; 2021 only",
+   "mask_den": "none; t−6 current, t−12 previous",
+   "role": "r2ext_forecast_context only"
+  },
+  {
+   "quantity": "V1 archived xb(t)",
+   "unit": "physical (82 channels native units)",
+   "shape": "82×121×240 float32",
+   "identity": "1.5° grid lat 90→−90 lon 0..358.5; V1 sha",
+   "mask_den": "none",
+   "role": "DA context and eval background"
+  },
+  {
+   "quantity": "B(t) native AIFS current frame",
+   "unit": "native model normalisation",
+   "shape": "[90 vars + 4 constants]×[2,542080] (2 frames)",
+   "identity": "same frozen AIFS checkpoint; valid UTC t",
+   "mask_den": "D(B) vs archived xb via E-v2 strict identity + main thresholds",
+   "role": "forecast process"
+  },
+  {
+   "quantity": "DA analysis x_arm, delta=x_arm−xb",
+   "unit": "physical 1.5°",
+   "shape": "82×121×240 float32",
+   "identity": "frozen A0/META/REAL seeds 42/43; delta manifest SHA",
+   "mask_den": "no target read; DA context only",
+   "role": "r2ext_da_context only"
+  },
+  {
+   "quantity": "native state_cur_arm = B(t)+U(x_arm−xb)",
+   "unit": "native model state",
+   "shape": "90×2×542080 + 4 constants",
+   "identity": "only 82 projection channels in current frame; U explicit periodic longitude 1.5→0.25→N320",
+   "mask_den": "frame0/constants/8 non-project inputs bitwise unchanged; zero path bitwise identity; post 2-ULP",
+   "role": "forecast process"
+  },
+  {
+   "quantity": "native trajectory yields",
+   "unit": "native model output 90 vars, 6 h step",
+   "shape": "each yield 90 vars (542080,) → D→82×121×240 float32",
+   "identity": "valid UTC = t+6…t+72 verified per yield; all from one runner.run(72h) call",
+   "mask_den": "finite/shape/domain checked; seam/pole check; q negatives recorded not clipped, gross fail",
+   "role": "forecast process; future targets never read"
+  },
+  {
+   "quantity": "ERA5 target(t+lead)",
+   "unit": "physical ERA5 1.5°",
+   "shape": "82×121×240 float32",
+   "identity": "target UTC exact t+lead in 2021 shard coordinate; shard SHA stat-bound",
+   "mask_den": "full grid D=48×240×Σcosφ; strata masks land/ocean/high/low",
+   "role": "r2ext_eval_target only (scoring process)"
+  },
+  {
+   "quantity": "frozen evaluation target tensor",
+   "unit": "decade-normalised float32→torch float32 denorm",
+   "shape": "1×82×121×240",
+   "identity": "same S43/R2 evaluation representation; roundtrip max recorded",
+   "mask_den": "float64 coslat SSE per channel",
+   "role": "scoring"
+  },
+  {
+   "quantity": "SSE/WS10/strata/mechanism",
+   "unit": "native physical units squared (WS10 m/s speed modulus; WV850 vector sum no 0.5)",
+   "shape": "82 channels; J scalar; mechanism per component/region",
+   "identity": "common public den=48×DEN_UNIT=880012.907264; strata den recorded; lead/cycle/arm/seed keys",
+   "mask_den": "pooled float64 SSE then sqrt; replicate/zero/restart noise diagnostic only 4 diag cycles",
+   "role": "scoring + CPU analysis"
+  }
+ ]
+}

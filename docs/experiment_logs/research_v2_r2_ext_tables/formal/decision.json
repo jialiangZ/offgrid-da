@@ -1,0 +1,202 @@
+{
+ "schema": "research_v2_r2_ext.decision/1",
+ "experiment_id": "research_v2_r2_ext",
+ "run_id": "20261227T145320Z",
+ "stage": "E3",
+ "at": "2026-12-28T01:58:43",
+ "status": "R2EXT_COMPLETE",
+ "complete": true,
+ "gates": {
+  "score_summary_ok": true,
+  "anchor_cycles_ok": true,
+  "anchor_s43_ok": true,
+  "ws10_two_paths_ok": true,
+  "main_records_4032": true,
+  "lead0_records_672": true,
+  "mechanism_identity_ok": true,
+  "analysis_figures_ok": true,
+  "budget_within_cap": true,
+  "diag_summary_ok": true
+ },
+ "advisory_only": {
+  "t2m_vs_meta_positive_frac_leads": 1.0,
+  "t2m_vs_nc_positive_frac_leads": 0.5833333333333334,
+  "t2m_vs_meta_ci_lo_gt0_frac": 0.75,
+  "t2m_vs_nc_ci_lo_gt0_frac": 0.08333333333333333,
+  "persistent_negative": {
+   "Z500_vs_REAL_vs_META": false,
+   "Z500_vs_REAL_vs_NC": true,
+   "MSLP_vs_REAL_vs_META": false,
+   "MSLP_vs_REAL_vs_NC": false,
+   "WV850_vs_REAL_vs_META": false,
+   "WV850_vs_REAL_vs_NC": false
+  },
+  "note": "advisory evidence summary only; research side decides FVL/DIO/pause; no automatic algorithm selection or pass/fail threshold",
+  "t2m_land_vs_META_at_72h": 0.014017296924234982,
+  "t2m_ocean_vs_META_at_72h": 0.0010472116270617655
+ },
+ "plan": {
+  "path": "docs/RESEARCH_V2_R2_EXT_72H_DECAY_PLAN.md",
+  "content_sha256": "c7adf9a2182f7dad1c7bcfe145270d217b2367f9765cb10295e0ddc3dc61dfaf",
+  "content_sha256_ok": true,
+  "plan_commit": "9cc26ae482001ea5a68aa18f1f9a566cf79c6d9e",
+  "plan_commit_is_ancestor": true,
+  "plan_index_commit": "f36c1e31e5dbba349804fd2b395d0a17085f6dfe",
+  "plan_index_commit_is_ancestor": true,
+  "baseline": "75eb3925ddec4b782da526c09675ee931dd1628f",
+  "baseline_is_ancestor": true,
+  "git_head": "f36c1e31e5dbba349804fd2b395d0a17085f6dfe",
+  "ok": true
+ },
+ "input_lock_sha256": "0a26177bfa1eb8a4103a257d593cf6f6e4c462d0223fe515400888d151f70351",
+ "candidate_manifest_sha256": "c5085ad38712734e08ad984d1769057c5d2190da3af8a44cc6b4991803fca8fc",
+ "n_cycles": 48,
+ "n_main_records": 4032,
+ "n_lead0_records": 672,
+ "tables": {
+  "rmse_by_lead_arm.csv": "/home/user/hdd/jialiang/offgrid-da/data/research_v2_r2_ext/20261227T145320Z/formal/analysis/rmse_by_lead_arm.csv",
+  "gains_by_lead.csv": "/home/user/hdd/jialiang/offgrid-da/data/research_v2_r2_ext/20261227T145320Z/formal/analysis/gains_by_lead.csv",
+  "bootstrap_summary.json": "/home/user/hdd/jialiang/offgrid-da/data/research_v2_r2_ext/20261227T145320Z/formal/analysis/bootstrap_summary.json",
+  "strata_metrics_by_lead.csv": "/home/user/hdd/jialiang/offgrid-da/data/research_v2_r2_ext/20261227T145320Z/formal/analysis/strata_metrics_by_lead.csv",
+  "t2m_strata_gains.csv": "/home/user/hdd/jialiang/offgrid-da/data/research_v2_r2_ext/20261227T145320Z/formal/analysis/t2m_strata_gains.csv",
+  "season_phase_metrics.csv": "/home/user/hdd/jialiang/offgrid-da/data/research_v2_r2_ext/20261227T145320Z/formal/analysis/season_phase_metrics.csv",
+  "cluster_gains_T2M.csv": "/home/user/hdd/jialiang/offgrid-da/data/research_v2_r2_ext/20261227T145320Z/formal/analysis/cluster_gains_T2M.csv",
+  "leave_one_cluster_T2M.csv": "/home/user/hdd/jialiang/offgrid-da/data/research_v2_r2_ext/20261227T145320Z/formal/analysis/leave_one_cluster_T2M.csv",
+  "protections_by_lead.csv": "/home/user/hdd/jialiang/offgrid-da/data/research_v2_r2_ext/20261227T145320Z/formal/analysis/protections_by_lead.csv",
+  "protections_by_lead.json": "/home/user/hdd/jialiang/offgrid-da/data/research_v2_r2_ext/20261227T145320Z/formal/analysis/protections_by_lead.json",
+  "mechanism_by_lead.csv": "/home/user/hdd/jialiang/offgrid-da/data/research_v2_r2_ext/20261227T145320Z/formal/analysis/mechanism_by_lead.csv",
+  "mechanism_selected_by_lead.csv": "/home/user/hdd/jialiang/offgrid-da/data/research_v2_r2_ext/20261227T145320Z/formal/analysis/mechanism_selected_by_lead.csv",
+  "diag_noise_by_lead.csv": "/home/user/hdd/jialiang/offgrid-da/data/research_v2_r2_ext/20261227T145320Z/formal/analysis/diag_noise_by_lead.csv",
+  "diag_controls_by_lead.csv": "/home/user/hdd/jialiang/offgrid-da/data/research_v2_r2_ext/20261227T145320Z/formal/analysis/diag_controls_by_lead.csv",
+  "diag_field_controls_by_lead.csv": "/home/user/hdd/jialiang/offgrid-da/data/research_v2_r2_ext/20261227T145320Z/formal/analysis/diag_field_controls_by_lead.csv"
+ },
+ "figures": {
+  "rmse_png": "/home/user/hdd/jialiang/offgrid-da/data/research_v2_r2_ext/20261227T145320Z/formal/analysis/figure_seven_metrics_rmse.png",
+  "gain_png": "/home/user/hdd/jialiang/offgrid-da/data/research_v2_r2_ext/20261227T145320Z/formal/analysis/figure_seven_metrics_gain.png",
+  "t2m_strata_png": "/home/user/hdd/jialiang/offgrid-da/data/research_v2_r2_ext/20261227T145320Z/formal/analysis/figure_t2m_global_land_ocean.png",
+  "negative_effects_png": "/home/user/hdd/jialiang/offgrid-da/data/research_v2_r2_ext/20261227T145320Z/formal/analysis/figure_negative_effects.png"
+ },
+ "budget": {
+  "gpu_seconds_used": 16840.5,
+  "gpu_seconds_cap": 21600.0,
+  "remaining_seconds": 4759.5,
+  "hdd_on_disk_GiB": 8.689,
+  "hdd_peak_GiB": 20,
+  "n_events": 207
+ },
+ "stop_rule": "STOP after R2-ext report; no training, no R3/FVL/DIO, no longer lead, no cycling, no 2022/2023 unsealing",
+ "tables_sha256": {
+  "analysis_summary.json": {
+   "bytes": 3187,
+   "sha256": "8dddb6d463f1b425afd1fd7994c456c053673c77d587dee763a930d15570ab82"
+  },
+  "bootstrap_summary.json": {
+   "bytes": 740499,
+   "sha256": "3a8eaca09542685b728fd7cb56ca1398fae14554b886026c35fb971af7eddf09"
+  },
+  "cluster_gains_T2M.csv": {
+   "bytes": 56864,
+   "sha256": "bc114ce322aac5dd40e9952ce64a7976e195f4e92c8b8166bb3a9aaaa071309c"
+  },
+  "diag_controls_by_lead.csv": {
+   "bytes": 19111,
+   "sha256": "c5e0e6123fa4e168d92ba2c2d06e205daa3fce73486cff644d24ed28b27d12c2"
+  },
+  "diag_field_controls_by_lead.csv": {
+   "bytes": 5515,
+   "sha256": "21ffad247171dcf490801db58219e4e06f5644a22cc37280941554e23867b645"
+  },
+  "diag_noise_by_lead.csv": {
+   "bytes": 63928,
+   "sha256": "d1357df74b73a49614dcfe04885dc638f10dd430153bf7d9c8aa89bd3d5714ad"
+  },
+  "diagnostic_noise_summary.json": {
+   "bytes": 318,
+   "sha256": "dab0d40adc19a38e8eff3f022c51a36308a6bcd9a580e4500f3a086ab41a4a67"
+  },
+  "figure_negative_effects.pdf": {
+   "bytes": 26185,
+   "sha256": "510cd092520837bb6179a623b608ea8f40274764a4d41c6d44990de1d663c01e"
+  },
+  "figure_negative_effects.png": {
+   "bytes": 217796,
+   "sha256": "8803c72e55b63660f12e8101d60e0600231e7d289f21c64bc9638d8438817c82"
+  },
+  "figure_seven_metrics_gain.pdf": {
+   "bytes": 38516,
+   "sha256": "54050390d878956ef4f732ea4b6214b394c8da073ff2dc5836e9aaaa117ac047"
+  },
+  "figure_seven_metrics_gain.png": {
+   "bytes": 503117,
+   "sha256": "6ae22b5f8a226f39f59276b4b5b925683ec32dbe8e7c0a327a9fc55b437c8da3"
+  },
+  "figure_seven_metrics_rmse.pdf": {
+   "bytes": 42689,
+   "sha256": "11c1627572065580a1c0ff9a886997f5bcb3b6da8cd5d0224e886824f790b4a8"
+  },
+  "figure_seven_metrics_rmse.png": {
+   "bytes": 309625,
+   "sha256": "7f08ac65f0c9a2a28d4025d6e013b97ab2a61612c1816fc3c28cd29b1fdd147f"
+  },
+  "figure_t2m_global_land_ocean.pdf": {
+   "bytes": 26528,
+   "sha256": "fe4129df16faebef8ff0389824b48b3a7663bf9a9e637d7386e58077b1ea7024"
+  },
+  "figure_t2m_global_land_ocean.png": {
+   "bytes": 124093,
+   "sha256": "d5f60e3ea69b85e1c5681bd285720af92f370dafe9699fcf5f37f17ffb30fd3f"
+  },
+  "gains_by_lead.csv": {
+   "bytes": 672348,
+   "sha256": "450e1ad0ae25391601e2f1cf0d2e02212779e98fb1d052f58b6d6f7858ae13e9"
+  },
+  "leave_one_cluster_T2M.csv": {
+   "bytes": 56930,
+   "sha256": "0a4203ec357bc1427a220404c4332a491fd8a315a961ea23cf0eda2dee64ee8d"
+  },
+  "leave_one_cluster_T2M_summary.json": {
+   "bytes": 70394,
+   "sha256": "40757a5e4993615a9fdaee1cf84acaa892aef950503076bd83a384f9b6787eef"
+  },
+  "mechanism_by_lead.csv": {
+   "bytes": 315742,
+   "sha256": "e8d10b79d9a5580e540c9274a8708e1e904b30fdb0e84f0ad5f949eb0e277133"
+  },
+  "mechanism_selected_by_lead.csv": {
+   "bytes": 206897,
+   "sha256": "d27b0c51ef1b36a7d53e7384541bf8da46b8c12f8921b05ca7c44785ac6ed00d"
+  },
+  "mechanism_summary.json": {
+   "bytes": 267,
+   "sha256": "ec9e4b158da5a54e5367a1e3f2cfdc771b691f5eb0148a838d21710a8488d67c"
+  },
+  "native_fidelity_summary.json": {
+   "bytes": 983,
+   "sha256": "a7b7fd97a841870a529616691f2db3db58a8e75b935fe601f7969bf26a002588"
+  },
+  "protections_by_lead.csv": {
+   "bytes": 38707,
+   "sha256": "68f281f8985ea849d708d5ff64f4906cb04a078f3e4772606b68e56d9f3a8000"
+  },
+  "protections_by_lead.json": {
+   "bytes": 70004,
+   "sha256": "a79da33796f7014704813dedfeabce4b47469bd2086b7f5d6259277a72ccc473"
+  },
+  "rmse_by_lead_arm.csv": {
+   "bytes": 107464,
+   "sha256": "c0f725fcc0d10399f11e4556b1eaf73cb95d4142b310571c020c5dcb4e9d360c"
+  },
+  "season_phase_metrics.csv": {
+   "bytes": 682342,
+   "sha256": "8a85d792c153a0bdabcdf03985561fa0b8ee37eaf725fcd3604cb7cf51426b1a"
+  },
+  "strata_metrics_by_lead.csv": {
+   "bytes": 335294,
+   "sha256": "c7f42af1eb7505db882f291d200cd9cd9963fe2d4988a2572918b033cfac257c"
+  },
+  "t2m_strata_gains.csv": {
+   "bytes": 65929,
+   "sha256": "df47a01fca3c58b2cd76627e1b4726a7dc9a0c12285e342f586126b4ffd60130"
+  }
+ }
+}

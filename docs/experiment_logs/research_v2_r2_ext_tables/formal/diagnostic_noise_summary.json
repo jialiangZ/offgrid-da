@@ -1,0 +1,8 @@
+{
+ "n_diag_records": 768,
+ "n_noise_rows": 672,
+ "max_abs_rel_pct_rep2_vs_rep1": 0.10078238005642662,
+ "field_control_main_exceedances_total": 14245,
+ "field_control_alarm_total": 2102,
+ "note": "4-cycle fixed diagnostic only; per-lead descriptive noise, not a full-48 upper bound; field noise != skill score noise"
+}

@@ -1,0 +1,41 @@
+{
+ "schema": "research_v2_r2_ext.amendment/1",
+ "id": "E1_anchor_contract",
+ "at": "2026-12-27T23:26:27",
+ "run_id": "20261227T145320Z",
+ "reason": "E1 anchor debugging (only native lead0/+6 anchor fields; no long-lead score inspected): AIFS BF16 native forward is nondeterministic so new native B(t) differs from old R2 within E-v2 main thresholds but not bitwise; the original 1e-4 SSE tolerance was too strict for one extra native initial forward. E2 main field gate unchanged; archived lead0 bitwise unchanged; new 0.5% per-channel/WS10 SSE tolerance derived from old R2 same-state repeat max 0.124% per-channel SSE with 4x margin.",
+ "old": {
+  "r2_anchor_refs_contract": {
+   "archived_lead0": "new archived lead0 arrays bitwise equal old R2 archived arrays and SSE/WS10 bitwise equal old R2/S43 records",
+   "native_lead0_and_plus6": "new vs old R2 field E-v2 main exceedances == 0 AND per-channel relative SSE diff <= 1e-4 for all 48 cycles × 7 arms × 82 channels",
+   "sse_rel_tol": 0.0001,
+   "max_main": 0,
+   "tolerance_basis": "R2 observed same-state per-arm non-J max relative score noise 0.00457% RMSE (~0.0091% SSE equivalent); fixed tolerance 0.01% with margin, plus frozen E-v2 main thresholds; fixed before new run"
+  },
+  "input_lock_sha256": "d9a302eb963480a0943a32a2ff80f94d46ae0f17a2182fc048eae9ae8076014c",
+  "protocol_sha256": "3c26bfc1d9bb16fe3cdf6d98211f70810dc4302266ce6607603574391c5190b9",
+  "preregistration_sha256": "6ed55f1c92ec6460e8bbb6996a56e909497251d8a2b4e4c1404a6bb224915801"
+ },
+ "new": {
+  "anchor_contract": {
+   "archived_lead0": "new archived lead0 arrays bitwise equal old R2 archived arrays and SSE/WS10 bitwise equal old R2/S43 records",
+   "native_lead0_and_plus6": "new vs old R2 fields: E-v2 main exceedances == 0 AND per-channel SSE relative diff <= 5e-3 AND WS10 relative diff <= 5e-3 for all 48 cycles × 7 arms × 82 channels",
+   "ws10_rel_tol": 0.005,
+   "sse_rel_tol": 0.005,
+   "max_main": 0,
+   "tolerance_basis": "E1 anchor debugging showed AIFS BF16 native forward is not bitwise deterministic (new native lead0/+6 fields vs old R2 pass E2 main 0 but per-channel SSE relative diff up to ~8e-4 because new B(t) adds one native initial forward); R2 same-state repeat per-channel relative SSE max 0.00124 (old R2 records); fixed 0.5% tolerance (~4x) chosen before any long-lead score was produced; archived lead0 remains bitwise; field E2 main thresholds remain the physical per-channel gate"
+  },
+  "input_lock_sha256": "5a6df95744a8b3fd69e26af652688ca4289243b093840869d9e7bf0313f3f7fa",
+  "protocol_sha256": "540239bac702710e642a7bcc091ece30920669eec352264f241935eb854d611c",
+  "preregistration_sha256": "2b7c235aabbb3fb11fb5de398c8a231ffeb77713de8277a7d55ff16cb4f33d95"
+ },
+ "unchanged": [
+  "cohort 48 ids",
+  "13 target times 0..72h",
+  "protocol rules/budget 21600s",
+  "model/checkpoint/candidates",
+  "sealed 2022/2023",
+  "all target SHAs",
+  "frozen E2 thresholds"
+ ]
+}

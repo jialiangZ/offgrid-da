@@ -1,0 +1,118 @@
+{
+ "DATA_FLOW_TRACE.md": {
+  "bytes": 2518,
+  "sha256": "b77fb62cc3eeb48d4164863385609b97302b68a0d8443f2a324409c3e18181a2"
+ },
+ "aifs_lock.json": {
+  "bytes": 1617,
+  "sha256": "6b4feffb1f594dafd58fd4cb6517481eb0b75ea729be24919715d8c6329101ec"
+ },
+ "amendments/E1_anchor_cauchy_bound/amendment.json": {
+  "bytes": 4162,
+  "sha256": "100808c8c66e57262e5db816476998da06a358557ef98f43141bb878b680a886"
+ },
+ "amendments/E1_anchor_cauchy_bound/before_input_lock.json": {
+  "bytes": 77117,
+  "sha256": "379e22909ecfff73700940560f6df0f62497ae9ac49ba65f3ff9d2b2875d9e23"
+ },
+ "amendments/E1_anchor_cauchy_bound/before_preregistration.json": {
+  "bytes": 2160,
+  "sha256": "3b81680b987aa0fa76ad44d6ea8253221e54b5d068e646bd2e1640e8b0f446fc"
+ },
+ "amendments/E1_anchor_cauchy_bound/before_protocol.json": {
+  "bytes": 27504,
+  "sha256": "8306b6ce6f8d3babb53e2a17367499b8e7ccb9a912e0bb0e3b07851a83d510e0"
+ },
+ "amendments/E1_anchor_cauchy_bound/before_r2_anchor_refs.json": {
+  "bytes": 262364,
+  "sha256": "980576543b61479af981c9314734a9c4e89baa9612247f73baaed8f18c3bb986"
+ },
+ "amendments/E1_anchor_contract/amendment.json": {
+  "bytes": 2940,
+  "sha256": "7fbe88f4b3778ef8a0b3b269376b2381fd210e05c5a6a0e1449ff63bd9ba67c7"
+ },
+ "amendments/E1_anchor_contract/before_input_lock.json": {
+  "bytes": 77117,
+  "sha256": "d9a302eb963480a0943a32a2ff80f94d46ae0f17a2182fc048eae9ae8076014c"
+ },
+ "amendments/E1_anchor_contract/before_preregistration.json": {
+  "bytes": 1780,
+  "sha256": "6ed55f1c92ec6460e8bbb6996a56e909497251d8a2b4e4c1404a6bb224915801"
+ },
+ "amendments/E1_anchor_contract/before_protocol.json": {
+  "bytes": 26429,
+  "sha256": "3c26bfc1d9bb16fe3cdf6d98211f70810dc4302266ce6607603574391c5190b9"
+ },
+ "amendments/E1_anchor_contract/before_r2_anchor_refs.json": {
+  "bytes": 261669,
+  "sha256": "ed98909684b16ee1e5a6939bde22d0c24d87bb9dd7887f3da914f95ca5e9f840"
+ },
+ "amendments/E1_anchor_contract_v2/amendment.json": {
+  "bytes": 4080,
+  "sha256": "748889d54d71b8204ec1950c1bb3938741832d4d0444e87d52ce9ffe3a0eaa31"
+ },
+ "amendments/E1_anchor_contract_v2/before_input_lock.json": {
+  "bytes": 77117,
+  "sha256": "5a6df95744a8b3fd69e26af652688ca4289243b093840869d9e7bf0313f3f7fa"
+ },
+ "amendments/E1_anchor_contract_v2/before_preregistration.json": {
+  "bytes": 1977,
+  "sha256": "2b7c235aabbb3fb11fb5de398c8a231ffeb77713de8277a7d55ff16cb4f33d95"
+ },
+ "amendments/E1_anchor_contract_v2/before_protocol.json": {
+  "bytes": 26966,
+  "sha256": "540239bac702710e642a7bcc091ece30920669eec352264f241935eb854d611c"
+ },
+ "amendments/E1_anchor_contract_v2/before_r2_anchor_refs.json": {
+  "bytes": 262009,
+  "sha256": "99f135bf513b83a1d823bc8246fce5193003fb23f83168e3d92baecdb46881c8"
+ },
+ "candidates.json": {
+  "bytes": 8227,
+  "sha256": "8f5b934350acc8e055c76f4c0d74142bbcf9794fd581d9e34028a404a540a57a"
+ },
+ "consistency_gate_anchor_v3.txt": {
+  "bytes": 1478,
+  "sha256": "6be222f3c2fb7ad4aac89429d32af201cf009c280f52232bcee9ac1458c7a2e6"
+ },
+ "consistency_gate_initial.txt": {
+  "bytes": 1478,
+  "sha256": "4decbf3143997b8a61c5ae18bbe4339374edb0b16b4a10300420c7f8d973d844"
+ },
+ "data_flow_trace.json": {
+  "bytes": 3350,
+  "sha256": "2e2febf821c9c2b6ac50e50bf2025b4ac84c487404190d7fc7b28b5c33aed9c0"
+ },
+ "device_precheck.json": {
+  "bytes": 367,
+  "sha256": "db5d2953dd6baadbdfd95d79ab3f1d5e55fd4916547a64c2ca50e571c3b4e4a9"
+ },
+ "input_lock.json": {
+  "bytes": 77117,
+  "sha256": "0a26177bfa1eb8a4103a257d593cf6f6e4c462d0223fe515400888d151f70351"
+ },
+ "preregistration.json": {
+  "bytes": 2345,
+  "sha256": "0f91d9a1e0fb7dec0df5e6f50453e072a711955af78d7dad9413bdd358733b94"
+ },
+ "protocol.json": {
+  "bytes": 27820,
+  "sha256": "acd6790749d39093e46eb60c2e6e8f56be12d0c42861bfe4a7843a9cc3d9acf2"
+ },
+ "r2_anchor_refs.json": {
+  "bytes": 262495,
+  "sha256": "c0b887a4892eaf48e03ea21f564824593b48a0e89e847185704263fbca71c129"
+ },
+ "table48.csv": {
+  "bytes": 53112,
+  "sha256": "6ccd73660baa265e9430427c715dae89cd9dc4de945848a0259dc33a77c7c2a1"
+ },
+ "target_coverage.json": {
+  "bytes": 752,
+  "sha256": "a4f8d6aa8a6830deba38bf10db8ea2d0c65bdad0e732f63a94502c6df44aad6a"
+ },
+ "targets_624.csv": {
+  "bytes": 175412,
+  "sha256": "425e1ff0a56c5c3db57928cb3c67fa18295aae331da8d2b65084f7383dbe511d"
+ }
+}

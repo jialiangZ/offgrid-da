@@ -1,0 +1,48 @@
+{
+ "schema": "research_v2_r2_ext.preregistration/1",
+ "experiment_id": "research_v2_r2_ext",
+ "run_id": "20261227T145320Z",
+ "registered_at": "2026-12-27T22:57:40",
+ "plan": {
+  "path": "docs/RESEARCH_V2_R2_EXT_72H_DECAY_PLAN.md",
+  "content_sha256": "c7adf9a2182f7dad1c7bcfe145270d217b2367f9765cb10295e0ddc3dc61dfaf",
+  "content_sha256_ok": true,
+  "plan_commit": "9cc26ae482001ea5a68aa18f1f9a566cf79c6d9e",
+  "plan_commit_is_ancestor": true,
+  "plan_index_commit": "f36c1e31e5dbba349804fd2b395d0a17085f6dfe",
+  "plan_index_commit_is_ancestor": true,
+  "baseline": "75eb3925ddec4b782da526c09675ee931dd1628f",
+  "baseline_is_ancestor": true,
+  "git_head": "f36c1e31e5dbba349804fd2b395d0a17085f6dfe",
+  "ok": true
+ },
+ "candidate": {
+  "ok": true,
+  "manifest_sha256": "c5085ad38712734e08ad984d1769057c5d2190da3af8a44cc6b4991803fca8fc"
+ },
+ "input_lock_sha256": "5a6df95744a8b3fd69e26af652688ca4289243b093840869d9e7bf0313f3f7fa",
+ "table48_sha256": "6ccd73660baa265e9430427c715dae89cd9dc4de945848a0259dc33a77c7c2a1",
+ "targets_sha256": "425e1ff0a56c5c3db57928cb3c67fa18295aae331da8d2b65084f7383dbe511d",
+ "r2_anchor_refs_sha256": "ed98909684b16ee1e5a6939bde22d0c24d87bb9dd7887f3da914f95ca5e9f840",
+ "protocol_sha256": "540239bac702710e642a7bcc091ece30920669eec352264f241935eb854d611c",
+ "frozen_refs_all_ok": true,
+ "target_coverage_sha256": "a4f8d6aa8a6830deba38bf10db8ea2d0c65bdad0e732f63a94502c6df44aad6a",
+ "numeric_decoder_calls_during_hash": 0,
+ "era5_metadata_opens": 4,
+ "target_values_decoded": 0,
+ "observation_values_decoded": 0,
+ "n_frames_hashed": 60,
+ "n_backgrounds_hashed": 48,
+ "n_views_hashed": 144,
+ "n_targets": 624,
+ "rule": "committed before any forecast / target numeric read; 48 IDs × 13 target times and arm bindings fixed here",
+ "wall_seconds": 252.9,
+ "amendments": [
+  {
+   "id": "E1_anchor_contract",
+   "path": "prereg/amendments/E1_anchor_contract/amendment.json",
+   "at": "2026-12-27T23:26:27",
+   "no_model_cohort_rule_change": true
+  }
+ ]
+}

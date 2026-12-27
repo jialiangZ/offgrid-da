@@ -1,0 +1,16 @@
+{
+ "schema": "research_v2_r2_ext.target_coverage/1",
+ "at": "2026-12-27T22:57:40",
+ "n_targets": 624,
+ "n_unique_target_times": 192,
+ "shards_checked": [
+  "/home/user/ssd/jialiang/Projects/offgrid-da/experiments/archesweather-reproduction/data/era5_240/full/era5_240_2021_0h.nc",
+  "/home/user/ssd/jialiang/Projects/offgrid-da/experiments/archesweather-reproduction/data/era5_240/full/era5_240_2021_12h.nc",
+  "/home/user/ssd/jialiang/Projects/offgrid-da/experiments/archesweather-reproduction/data/era5_240/full/era5_240_2021_18h.nc",
+  "/home/user/ssd/jialiang/Projects/offgrid-da/experiments/archesweather-reproduction/data/era5_240/full/era5_240_2021_6h.nc"
+ ],
+ "missing": [],
+ "ok": true,
+ "era5_metadata_open": 4,
+ "target_values_decoded": 0
+}

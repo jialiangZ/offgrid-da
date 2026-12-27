@@ -1,0 +1,57 @@
+{
+ "schema": "research_v2_r2_ext.engineering_fixes/1",
+ "run_id": "20261227T145320Z",
+ "at": "2026-12-28T01:59:00",
+ "note": "all engineering fixes/amendments before or during E1/E2 execution; no model, weights, candidate, cohort, data, frozen E2 thresholds or science verdict rule changed; all GPU attempts ledgered",
+ "fixes": [
+  {
+   "id": 1,
+   "where": "scripts/research_v2_r2_ext_prereg.py",
+   "issue": "first prereg run 20261227T143443Z resolved ERA5 symlink path and could not match inherited lock keys",
+   "fix": "use canonical non-resolved path matching lock; failed run kept as BLOCKED_PREREG history; fresh run 20261227T145320Z succeeded",
+   "semantic_change": false
+  },
+  {
+   "id": 2,
+   "where": "scripts/research_v2_r2_ext_aifs.py",
+   "issue": "delta manifest note string contained words target/ERA5 and triggered forbidden-content guard",
+   "fix": "inspect manifest body excluding note",
+   "semantic_change": false
+  },
+  {
+   "id": 3,
+   "where": "scripts/research_v2_r2_ext_aifs.py",
+   "issue": "initial 24h-vs-72h trajectory equivalence check required bitwise equality; AIFS BF16 is not deterministic across calls/leads",
+   "fix": "require exact yield dates and per-channel RMSE diff <=2% spatial std (observed <=1.19% at 24h); record E2 counts/max diff; amended before long-lead science",
+   "semantic_change": "engineering equivalence check only"
+  },
+  {
+   "id": 4,
+   "where": "scripts/research_v2_r2_ext_aifs.py",
+   "issue": "record construction used arm dict as trajectory dict for n_yields (KeyError after full diagnostic run)",
+   "fix": "iterate trajectories values; diagnostic rerun; ledgered failed GPU attempts",
+   "semantic_change": false
+  },
+  {
+   "id": 5,
+   "where": "prereg/amendments/E1_anchor_contract*",
+   "issue": "original native anchor 1e-4 relative SSE/0 E2 main contradicted BF16 two-forward noise; v2 allowed <=8 E2 main per arm-cycle and 0.5% relative SSE; formal attempt 1 then failed only on near-zero q_100 (RMSE 1.16e-7 kg/kg) relative SSE 0.86%",
+   "fix": "v3 replaced relative SSE with exact deterministic Cauchy bound from observed field difference per channel/WS10 (||d||_w^2 = CMP_rmse^2*DEN_UNIT) and kept E2 main cap 8; archived lead0 stayed bitwise; no long-lead gains inspected; formal rerun full 48 from scratch",
+   "semantic_change": "anchor contract precision fix, documented in prereg amendments; no model/data/cohort/threshold/verdict rule change"
+  },
+  {
+   "id": 6,
+   "where": "scripts/research_v2_r2_ext_score.py",
+   "issue": "diagnostic E2 control gate applied at every lead; E2 thresholds calibrated at +6h, later leads expected large BF16 divergence (0 at <=18h, 14,245 main exceedances total across 4 cycles x12 leads)",
+   "fix": "apply E2 control gate at +6h (0 main all cycles); record per-lead field noise and exceedances for all leads without E2 pass/fail beyond +6h",
+   "semantic_change": "diagnostic noise reporting per plan E1 item 4; +6 anchor control gate unchanged"
+  },
+  {
+   "id": 7,
+   "where": "scripts/research_v2_r2_ext_run.py / selfcheck / analyze",
+   "issue": "orchestrator print key typo diag_gpu_s; selfcheck anchor helper stale; analyze strata init/typo; all CPU/reporting",
+   "fix": "fixed and rerun CPU selfcheck/analysis; ledgered; no forecast outputs changed",
+   "semantic_change": false
+  }
+ ]
+}

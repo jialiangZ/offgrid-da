@@ -1,0 +1,7 @@
+{
+ "identity_all_ok": true,
+ "identity_abs_diff_max": 1.0780058801174164e-07,
+ "n_raw_rows": 48384,
+ "n_agg_rows": 1008,
+ "note": "e=REF-ERA5 (REF=META or NC), d=REAL-REF; SSE_REF-SSE_REAL=-2<e,d>_w-||d||^2_w; descriptive, not causal; WV850 uses paired u/v vector"
+}

@@ -1,0 +1,150 @@
+{
+ "analysis_summary.json": {
+  "bytes": 3187,
+  "sha256": "8dddb6d463f1b425afd1fd7994c456c053673c77d587dee763a930d15570ab82"
+ },
+ "analyze.txt": {
+  "bytes": 438,
+  "sha256": "2511ff5f5adb4d35dd3dc194621b66baae846cf27b5ddaafa651411b2bc7649f"
+ },
+ "bootstrap_summary.json": {
+  "bytes": 740499,
+  "sha256": "3a8eaca09542685b728fd7cb56ca1398fae14554b886026c35fb971af7eddf09"
+ },
+ "cluster_gains_T2M.csv": {
+  "bytes": 56864,
+  "sha256": "bc114ce322aac5dd40e9952ce64a7976e195f4e92c8b8166bb3a9aaaa071309c"
+ },
+ "consistency_gate_final.txt": {
+  "bytes": 1478,
+  "sha256": "de2fa5791ad55a56cdcfaf1a9110d75efd1583b9d154429529fa46352f4eface"
+ },
+ "decision.json": {
+  "bytes": 9023,
+  "sha256": "20757184bbdf7756cbf4fa304610714225d74d3906a22f78294ae0d040cf526d"
+ },
+ "diag_controls_by_lead.csv": {
+  "bytes": 19111,
+  "sha256": "c5e0e6123fa4e168d92ba2c2d06e205daa3fce73486cff644d24ed28b27d12c2"
+ },
+ "diag_field_controls_by_lead.csv": {
+  "bytes": 5515,
+  "sha256": "21ffad247171dcf490801db58219e4e06f5644a22cc37280941554e23867b645"
+ },
+ "diag_noise_by_lead.csv": {
+  "bytes": 63928,
+  "sha256": "d1357df74b73a49614dcfe04885dc638f10dd430153bf7d9c8aa89bd3d5714ad"
+ },
+ "diagnostic_noise_summary.json": {
+  "bytes": 318,
+  "sha256": "dab0d40adc19a38e8eff3f022c51a36308a6bcd9a580e4500f3a086ab41a4a67"
+ },
+ "fidelity.csv": {
+  "bytes": 32658,
+  "sha256": "b4bb30c98aa8cc2a3bcd2c62ba6112aadc08e9c6d5493fffb59d7d53d13d938b"
+ },
+ "figure_negative_effects.pdf": {
+  "bytes": 26185,
+  "sha256": "510cd092520837bb6179a623b608ea8f40274764a4d41c6d44990de1d663c01e"
+ },
+ "figure_negative_effects.png": {
+  "bytes": 217796,
+  "sha256": "8803c72e55b63660f12e8101d60e0600231e7d289f21c64bc9638d8438817c82"
+ },
+ "figure_seven_metrics_gain.pdf": {
+  "bytes": 38516,
+  "sha256": "54050390d878956ef4f732ea4b6214b394c8da073ff2dc5836e9aaaa117ac047"
+ },
+ "figure_seven_metrics_gain.png": {
+  "bytes": 503117,
+  "sha256": "6ae22b5f8a226f39f59276b4b5b925683ec32dbe8e7c0a327a9fc55b437c8da3"
+ },
+ "figure_seven_metrics_rmse.pdf": {
+  "bytes": 42689,
+  "sha256": "11c1627572065580a1c0ff9a886997f5bcb3b6da8cd5d0224e886824f790b4a8"
+ },
+ "figure_seven_metrics_rmse.png": {
+  "bytes": 309625,
+  "sha256": "7f08ac65f0c9a2a28d4025d6e013b97ab2a61612c1816fc3c28cd29b1fdd147f"
+ },
+ "figure_t2m_global_land_ocean.pdf": {
+  "bytes": 26528,
+  "sha256": "fe4129df16faebef8ff0389824b48b3a7663bf9a9e637d7386e58077b1ea7024"
+ },
+ "figure_t2m_global_land_ocean.png": {
+  "bytes": 124093,
+  "sha256": "d5f60e3ea69b85e1c5681bd285720af92f370dafe9699fcf5f37f17ffb30fd3f"
+ },
+ "final_state.json": {
+  "bytes": 1472,
+  "sha256": "5100f6e9de1c474061d81c9c6ea4d96d9a4967a37940bdc3b73ce1adb2dd2bbd"
+ },
+ "formal_evidence_summary.json": {
+  "bytes": 3636,
+  "sha256": "2c5fc57b1af30b6aee6b7d2f41531a388ba16ed31f8c56d89f281f6dd938aed6"
+ },
+ "gains_by_lead.csv": {
+  "bytes": 672348,
+  "sha256": "450e1ad0ae25391601e2f1cf0d2e02212779e98fb1d052f58b6d6f7858ae13e9"
+ },
+ "leave_one_cluster_T2M.csv": {
+  "bytes": 56930,
+  "sha256": "0a4203ec357bc1427a220404c4332a491fd8a315a961ea23cf0eda2dee64ee8d"
+ },
+ "leave_one_cluster_T2M_summary.json": {
+  "bytes": 70394,
+  "sha256": "40757a5e4993615a9fdaee1cf84acaa892aef950503076bd83a384f9b6787eef"
+ },
+ "mechanism_by_lead.csv": {
+  "bytes": 315742,
+  "sha256": "e8d10b79d9a5580e540c9274a8708e1e904b30fdb0e84f0ad5f949eb0e277133"
+ },
+ "mechanism_selected_by_lead.csv": {
+  "bytes": 206897,
+  "sha256": "d27b0c51ef1b36a7d53e7384541bf8da46b8c12f8921b05ca7c44785ac6ed00d"
+ },
+ "mechanism_summary.json": {
+  "bytes": 267,
+  "sha256": "ec9e4b158da5a54e5367a1e3f2cfdc771b691f5eb0148a838d21710a8488d67c"
+ },
+ "native_fidelity_summary.json": {
+  "bytes": 983,
+  "sha256": "a7b7fd97a841870a529616691f2db3db58a8e75b935fe601f7969bf26a002588"
+ },
+ "protections_by_lead.csv": {
+  "bytes": 38707,
+  "sha256": "68f281f8985ea849d708d5ff64f4906cb04a078f3e4772606b68e56d9f3a8000"
+ },
+ "protections_by_lead.json": {
+  "bytes": 70004,
+  "sha256": "a79da33796f7014704813dedfeabce4b47469bd2086b7f5d6259277a72ccc473"
+ },
+ "rmse_by_lead_arm.csv": {
+  "bytes": 107464,
+  "sha256": "c0f725fcc0d10399f11e4556b1eaf73cb95d4142b310571c020c5dcb4e9d360c"
+ },
+ "run_manifest.json": {
+  "bytes": 9519,
+  "sha256": "9bacf9ecb50ea2878ed8a76bfa2ff30d8ac031fbd78b1a6780c6045f43c75b4a"
+ },
+ "score_summary.json": {
+  "bytes": 14887,
+  "sha256": "2f22b0d84e5269506b44d536b56c22f5fb76ceb6b8eec91e2a579d83f94089af"
+ },
+ "season_phase_metrics.csv": {
+  "bytes": 682342,
+  "sha256": "8a85d792c153a0bdabcdf03985561fa0b8ee37eaf725fcd3604cb7cf51426b1a"
+ },
+ "selfcheck.json": {
+  "bytes": 1317,
+  "sha256": "ed8c08cf01ca545814c802b19ae471c1017e32612f0d15c35e5e8586b1839266"
+ },
+ "strata_metrics_by_lead.csv": {
+  "bytes": 335294,
+  "sha256": "c7f42af1eb7505db882f291d200cd9cd9963fe2d4988a2572918b033cfac257c"
+ },
+ "t2m_strata_gains.csv": {
+  "bytes": 65929,
+  "sha256": "df47a01fca3c58b2cd76627e1b4726a7dc9a0c12285e342f586126b4ffd60130"
+ }
+}

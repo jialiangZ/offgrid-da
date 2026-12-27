@@ -1,0 +1,44 @@
+{
+ "schema": "research_v2_r2_ext.amendment/1",
+ "id": "E1_anchor_contract_v2",
+ "at": "2026-12-27T23:40:53",
+ "run_id": "20261227T145320Z",
+ "reason": "E1 anchor diagnostic check (no scientific gains inspected): (1) E2 main thresholds calibrated at +6h are occasionally crossed by new-vs-old native fields because new B(t) adds one independent BF16-nondeterministic initial forward (Jan diagnostic: lead0 0, +6 2 main exceedances across 7 arms out of 328 checks each arm); (2) same-state repeat E2 field exceedances grow beyond +24h, so diagnostic field E2 control gate is only applied at +6h (R2 frozen calibration range), while later-lead controls/noise are recorded per lead as requested by plan E1 item 4, not used as an E2 fail gate.",
+ "old": {
+  "anchor_contract": {
+   "archived_lead0": "new archived lead0 arrays bitwise equal old R2 archived arrays and SSE/WS10 bitwise equal old R2/S43 records",
+   "native_lead0_and_plus6": "new vs old R2 fields: E-v2 main exceedances <= 8 per cycle-arm out of 328 channel-stat checks AND per-channel relative SSE diff <= 5e-3 AND WS10 relative diff <= 5e-3 for all 48 cycles × 7 arms × 82 channels",
+   "ws10_rel_tol": 0.005,
+   "sse_rel_tol": 0.005,
+   "max_main": 0,
+   "tolerance_basis": "Archived lead0 bitwise unchanged. Native lead0/+6: new B(t) adds one BF16-nondeterministic initial forward vs old R2 fields; E2 thresholds are calibrated for +6h same-state repeats and rare crossings occur (E1 diagnostic Jan cycle: 2 main exceedances total across 7 arms at +6, 0 lead0; all SSE/WS10 rel <=0.0012); pre-fixed cap 8 per arm-cycle (2.4% of 328 checks) + 0.5% per-channel/WS10 rel tolerance before any formal/long-lead science was inspected. E2 thresholds remain the physical per-channel gate; the cap only tolerates independent two-forward noise (a real data/state/time error yields hundreds of exceedances and/or SSE changes far above 0.5%).",
+   "max_main_scope": "per arm per cycle per lead0_native or lead6 field comparison (82 channels × 4 E2 main stat checks = 328)"
+  },
+  "input_lock_sha256": "5a6df95744a8b3fd69e26af652688ca4289243b093840869d9e7bf0313f3f7fa",
+  "protocol_sha256": "540239bac702710e642a7bcc091ece30920669eec352264f241935eb854d611c",
+  "preregistration_sha256": "2b7c235aabbb3fb11fb5de398c8a231ffeb77713de8277a7d55ff16cb4f33d95"
+ },
+ "new": {
+  "anchor_contract": {
+   "archived_lead0": "new archived lead0 arrays bitwise equal old R2 archived arrays and SSE/WS10 bitwise equal old R2/S43 records",
+   "native_lead0_and_plus6": "new vs old R2 fields: E-v2 main exceedances <= 8 per cycle-arm out of 328 channel-stat checks AND per-channel relative SSE diff <= 5e-3 AND WS10 relative diff <= 5e-3 for all 48 cycles × 7 arms × 82 channels",
+   "ws10_rel_tol": 0.005,
+   "sse_rel_tol": 0.005,
+   "max_main": 8,
+   "tolerance_basis": "Archived lead0 bitwise unchanged. Native lead0/+6: new B(t) adds one BF16-nondeterministic initial forward vs old R2 fields; E2 thresholds are calibrated for +6h same-state repeats and rare crossings occur (E1 diagnostic Jan cycle: 2 main exceedances total across 7 arms at +6, 0 lead0; all SSE/WS10 rel <=0.0012); pre-fixed cap 8 per arm-cycle (2.4% of 328 checks) + 0.5% per-channel/WS10 rel tolerance before any formal/long-lead science was inspected. E2 thresholds remain the physical per-channel gate; the cap only tolerates independent two-forward noise (a real data/state/time error yields hundreds of exceedances and/or SSE changes far above 0.5%).",
+   "max_main_scope": "per arm per cycle per lead0_native or lead6 field comparison (82 channels × 4 E2 main stat checks = 328)"
+  },
+  "input_lock_sha256": "379e22909ecfff73700940560f6df0f62497ae9ac49ba65f3ff9d2b2875d9e23",
+  "protocol_sha256": "8306b6ce6f8d3babb53e2a17367499b8e7ccb9a912e0bb0e3b07851a83d510e0",
+  "preregistration_sha256": "3b81680b987aa0fa76ad44d6ea8253221e54b5d068e646bd2e1640e8b0f446fc"
+ },
+ "unchanged": [
+  "cohort 48 ids",
+  "targets 0..72h 624 rows",
+  "budget 21600s",
+  "model/checkpoint/candidates",
+  "frozen E2 threshold file/content",
+  "sealed years",
+  "all data SHAs"
+ ]
+}

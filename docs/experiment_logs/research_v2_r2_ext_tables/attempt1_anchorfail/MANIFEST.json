@@ -1,0 +1,14 @@
+{
+ "ANCHOR_FAILURE_NOTE.json": {
+  "bytes": 1346,
+  "sha256": "62568702d051980f0eca1564c8878c5ad6a08a863a6d3aee0fdb0fa3be4b110d"
+ },
+ "anchor_cycle_20210905T12Z_pre_v3_failed.json": {
+  "bytes": 11645,
+  "sha256": "3790afbdff90776d0e034d3b3a78c63f0da820dc9745135f3f4f7ae1bf371e09"
+ },
+ "cycle_summary_20210905T12Z_pre_v3_failed.json": {
+  "bytes": 3671,
+  "sha256": "ad68b37724880348dc3f3a668a59fc5fc0de164f4450732b120e9fcd11e7ab31"
+ }
+}

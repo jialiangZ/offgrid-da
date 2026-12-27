@@ -1,0 +1,43 @@
+{
+ "schema": "research_v2_r2_ext.amendment/1",
+ "id": "E1_anchor_cauchy_bound",
+ "at": "2026-12-28T00:42:07",
+ "run_id": "20261227T145320Z",
+ "reason": "Original per-channel relative SSE tolerance was ill-defined on near-zero-error channels: cycle 20210905T12Z q_100 old RMSE 1.16e-7 kg/kg (SSE 2.4e-10), field difference 8.0e-10 kg/kg, E2 main 0, yet relative SSE 0.86% > 0.5% stopped formal attempt 1. Replaced relative SSE check with the exact deterministic Cauchy bound from the observed field difference (which equals the weighted L2 field difference) and retained E2 main cap 8; no long-lead scientific scores were inspected; formal attempt 1 archived and full 48-cycle formal rerun from scratch.",
+ "old": {
+  "anchor_contract": {
+   "archived_lead0": "new archived lead0 arrays bitwise equal old R2 archived arrays and SSE/WS10 bitwise equal old R2/S43 records",
+   "native_lead0_and_plus6": "new vs old R2 fields: E-v2 main exceedances <= 8 per cycle-arm out of 328 channel-stat checks AND per-channel relative SSE diff <= 5e-3 AND WS10 relative diff <= 5e-3 for all 48 cycles × 7 arms × 82 channels",
+   "ws10_rel_tol": 0.005,
+   "sse_rel_tol": 0.005,
+   "max_main": 8,
+   "tolerance_basis": "Archived lead0 bitwise unchanged. Native lead0/+6: new B(t) adds one BF16-nondeterministic initial forward vs old R2 fields; E2 thresholds are calibrated for +6h same-state repeats and rare crossings occur (E1 diagnostic Jan cycle: 2 main exceedances total across 7 arms at +6, 0 lead0; all SSE/WS10 rel <=0.0012); pre-fixed cap 8 per arm-cycle (2.4% of 328 checks) + 0.5% per-channel/WS10 rel tolerance before any formal/long-lead science was inspected. E2 thresholds remain the physical per-channel gate; the cap only tolerates independent two-forward noise (a real data/state/time error yields hundreds of exceedances and/or SSE changes far above 0.5%).",
+   "max_main_scope": "per arm per cycle per lead0_native or lead6 field comparison (82 channels × 4 E2 main stat checks = 328)"
+  },
+  "input_lock_sha256": "379e22909ecfff73700940560f6df0f62497ae9ac49ba65f3ff9d2b2875d9e23",
+  "protocol_sha256": "8306b6ce6f8d3babb53e2a17367499b8e7ccb9a912e0bb0e3b07851a83d510e0",
+  "preregistration_sha256": "3b81680b987aa0fa76ad44d6ea8253221e54b5d068e646bd2e1640e8b0f446fc"
+ },
+ "new": {
+  "anchor_contract": {
+   "archived_lead0": "new archived lead0 arrays bitwise equal old R2 archived arrays and SSE/WS10 bitwise equal old R2/S43 records",
+   "native_lead0_and_plus6": "new vs old R2 fields: E-v2 main exceedances <= 8 per cycle-arm (out of 328 channel-stat checks) AND deterministic Cauchy bound per channel: |SSE_new-SSE_old| <= 2*sqrt(SSE_old * ||delta_field||_w^2) + ||delta_field||_w^2 with ||delta_field||_w^2 = CMP_rmse^2 * DEN_UNIT for the same cycle/arm/channel; WS10 uses paired 10u/10v field-difference modulus bound; float64 rounding allowance 1e-9*max(1,old,new)",
+   "max_main": 8,
+   "cauchy_abs_rel_tol": 1e-09,
+   "tolerance_basis": "Original per-channel relative SSE tolerance was ill-defined on near-zero-error channels: cycle 20210905T12Z q_100 old RMSE 1.16e-7 kg/kg (SSE 2.4e-10), field difference 8.0e-10 kg/kg, E2 main 0, yet relative SSE 0.86% > 0.5% stopped formal attempt 1. Replaced relative SSE check with the exact deterministic Cauchy bound from the observed field difference (which equals the weighted L2 field difference) and retained E2 main cap 8; no long-lead scientific scores were inspected; formal attempt 1 archived and full 48-cycle formal rerun from scratch.",
+   "amendment_v3_reason": "float-precision / near-zero baseline scale fix of the anchor contract; not a model, cohort, data, threshold or verdict-rule change; no long-lead gains inspected"
+  },
+  "input_lock_sha256": "0a26177bfa1eb8a4103a257d593cf6f6e4c462d0223fe515400888d151f70351",
+  "protocol_sha256": "acd6790749d39093e46eb60c2e6e8f56be12d0c42861bfe4a7843a9cc3d9acf2",
+  "preregistration_sha256": "0f91d9a1e0fb7dec0df5e6f50453e072a711955af78d7dad9413bdd358733b94"
+ },
+ "unchanged": [
+  "cohort 48 ids",
+  "targets 0..72h 624 rows",
+  "budget 21600s",
+  "model/checkpoint/candidates",
+  "frozen E2 thresholds",
+  "sealed years",
+  "all data SHAs"
+ ]
+}

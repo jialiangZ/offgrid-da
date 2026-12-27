@@ -785,3 +785,48 @@ areas:
           - tests/test_research_v2_r2.py::test_r2_bootstrap_cluster_sampling_and_joint_gain_is_mean_of_seeds
           - tests/test_research_v2_r2.py::test_r2_noise_envelope_eta_star_and_verdict_branches
         evidence: [reference, analytic, counter_example]
+
+  - id: substage.r2_ext_72h_decay_probe
+    title: "Research V2 R2-ext — frozen-model 48-cycle 0–72 h native AIFS trajectory decay probe: purpose/lead gate, trajectory time semantics, mechanism identity, anchor contract and shared-lead bootstrap"
+    paths:
+      - src/offgrid_da/research_v2/r2_ext/**
+      - scripts/research_v2_r2_ext*.py
+    invariants:
+      - id: r2ext_access_purpose_and_target_lead_whitelist
+        statement: >-
+          Every numeric read of R2-ext goes through R2ExtBinding(sample_id, purpose, kind, lead) restricted to the fixed 48 2021
+          R2 cycles and 0..72 h / 6 h target grid; 2022/2023/2024+ and non-cohort ids, wrong purposes (ERA5 target only in the
+          scoring purpose; observations only in DA context; model frames/checkpoint only in forecast context) and wrong/missing
+          leads are refused from metadata before any canonical path or reader; target time t+lead is verified in the locked shard
+          coordinate; prediction/DA exchanges are SHA-locked manifests without targets.
+        tests:
+          - tests/test_research_v2_r2_ext.py::test_r2ext_plan_budget_cohort_and_target_calendar
+          - tests/test_research_v2_r2_ext.py::test_r2ext_binding_refuses_sealed_noncohort_purpose_kind_and_lead_before_reader
+          - tests/test_research_v2_r2_ext.py::test_r2ext_time_lead_semantics_wrong_lead_or_target_refused
+        evidence: [analytic, counter_example, invariance]
+      - id: r2ext_trajectory_writeback_anchor_and_mechanism_contracts
+        statement: >-
+          Each arm starts from the same native N320 state (state_prev ARCO t−6; state_cur B(t)+U(delta) only current 82 channels)
+          and one 72 h native generator call must yield exactly 12 states at valid t+6..t+72 (verified by date/lead; 90 input
+          fields finite/shape, physical ranges, seam/pole checks, tiny negative q recorded not clipped, gross anomalies fail);
+          archived lead0 anchor is bitwise against R2/S43; native lead0/+6 anchor uses E-v2 main thresholds (0 exceedances) and
+          per-channel relative SSE/WS10 tolerance 1e-4; mechanism satisfies SSE_REF−SSE_REAL = −2<e,d>_w−||d||²_w per component/
+          region (WV850 paired u/v vector, no 0.5) with independent analytic reference and wrong-sign counterexample.
+        tests:
+          - tests/test_research_v2_r2_ext.py::test_r2ext_anchor_contract_bitwise_tolerance_and_counterexample
+          - tests/test_research_v2_r2_ext.py::test_r2ext_mechanism_identity_analytic_vector_and_counterexamples
+          - tests/test_research_v2_r2.py::test_r2_upsample_explicit_longitude_reference_and_r0_counterexample
+          - tests/test_research_v2_r2.py::test_r2_writeback_zero_invariance_and_constant_conservation
+        evidence: [reference, analytic, counter_example, invariance]
+      - id: r2ext_scoring_cluster_bootstrap_and_metric_semantics
+        statement: >-
+          R2-ext scoring uses the frozen R2/S43 evaluation target representation, float64 cos-lat pooled SSE with one common
+          denominator 48×DEN_UNIT=880012.907264, pooled before sqrt, WS10 per-point speed modulus (never component SSE) and
+          WV850 vector SSE without 0.5; paired uncertainty uses the 12 date clusters grouped by season (3 per season), 3 of 3
+          sampled with replacement per season keeping all 4 phases, 5,000 draws RNG 20261223, the same cluster draw indices shared
+          across all arms/seeds/leads/metrics; per seed pool SSE then sqrt, joint gain is the equal-weight mean of the two seed
+          gains (never concatenated).
+        tests:
+          - tests/test_research_v2_r2_ext.py::test_r2ext_plan_budget_cohort_and_target_calendar
+          - tests/test_research_v2_r2_ext.py::test_r2ext_pooled_sse_shared_cluster_draws_and_two_seed_mean_not_concatenated
+        evidence: [analytic, counter_example, invariance]
