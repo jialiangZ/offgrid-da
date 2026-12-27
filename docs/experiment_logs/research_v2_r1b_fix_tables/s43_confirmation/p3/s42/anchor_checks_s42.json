@@ -1,0 +1,28 @@
+{
+ "ok": true,
+ "six_channel_rmse_matches_old_f3": true,
+ "J_matches_old_f3": true,
+ "per_cycle_sse_bitwise_equal_counts_of": {
+  "bg": 1460,
+  "nc": 1460,
+  "META_ema": 1460,
+  "META_raw": 1460,
+  "REAL_ema": 1460,
+  "REAL_raw": 1460
+ },
+ "per_cycle_sse_max_rel_diff_of": {
+  "bg": 0.0,
+  "nc": 0.0,
+  "META_ema": 0.0,
+  "META_raw": 0.0,
+  "REAL_ema": 0.0,
+  "REAL_raw": 0.0
+ },
+ "per_cycle_sse_bitwise_all_6_arms": true,
+ "strata_sampled_bitwise": true,
+ "wb2_six_metrics_match_saved_table": true,
+ "wb2_wv850_matches_saved_table": true,
+ "heldout_counts_rmse_match_old": true,
+ "ws10_status_now": "COMPUTED",
+ "note": "the new s42 pass includes the real WS10; the six old metrics and all per-cycle SSE reproduce bitwise"
+}

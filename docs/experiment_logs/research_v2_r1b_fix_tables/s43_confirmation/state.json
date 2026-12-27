@@ -1,0 +1,99 @@
+{
+ "state": "S43_DECIDED",
+ "history": [
+  {
+   "state": "S43_PREREGISTERED",
+   "at": "2026-12-27T10:16:54",
+   "git_head": "9d7b0af12b873e0cf1dde4731fde535672f6edf5"
+  },
+  {
+   "state": "S43_PREREGISTERED",
+   "at": "2026-12-27T10:18:46",
+   "git_head": "7d5128dc22208b9a7ce19b91cdb6cb77f245e2d7"
+  },
+  {
+   "state": "S43_PREREGISTERED",
+   "at": "2026-12-27T10:34:58",
+   "git_head": "613f2aa4c0975e426996000c0dc2fe8f2e813d2d"
+  },
+  {
+   "state": "S43_PREREGISTERED",
+   "at": "2026-12-27T10:38:40",
+   "git_head": "8216f1318c4688ff1fdd84de9f9ac37a4102f477"
+  },
+  {
+   "state": "S43_PREREGISTERED",
+   "at": "2026-12-27T10:43:39",
+   "git_head": "898447624b81bcc05ad25d3af73d136bdb4083cf"
+  },
+  {
+   "state": "S43_PREREGISTERED",
+   "at": "2026-12-27T10:45:49",
+   "git_head": "898447624b81bcc05ad25d3af73d136bdb4083cf"
+  },
+  {
+   "state": "S43_BLOCKED",
+   "at": "2026-12-27T10:46:41",
+   "git_head": "9900849ccba5c7fae9ef855660d39728f3ad1e54"
+  },
+  {
+   "state": "S43_READY_FOR_TRAINING",
+   "at": "2026-12-27T10:51:38",
+   "git_head": "50b2ad1e3633a8ebdbba8e82b9b2cbc0834727b7"
+  },
+  {
+   "state": "S43_PREREGISTERED",
+   "at": "2026-12-27T10:52:18",
+   "git_head": "50b2ad1e3633a8ebdbba8e82b9b2cbc0834727b7"
+  },
+  {
+   "state": "S43_READY_FOR_TRAINING",
+   "at": "2026-12-27T10:59:21",
+   "git_head": "50b2ad1e3633a8ebdbba8e82b9b2cbc0834727b7"
+  },
+  {
+   "state": "S43_TRAINING",
+   "at": "2026-12-27T14:38:38",
+   "git_head": "50b2ad1e3633a8ebdbba8e82b9b2cbc0834727b7"
+  },
+  {
+   "state": "S43_TRAINED",
+   "at": "2026-12-27T14:43:55",
+   "git_head": "50b2ad1e3633a8ebdbba8e82b9b2cbc0834727b7"
+  },
+  {
+   "state": "S43_SCORED",
+   "at": "2026-12-27T14:53:16",
+   "git_head": "101cf6c2c798718808ac6974c47977dcdfcb512b"
+  },
+  {
+   "state": "S43_DECIDED",
+   "at": "2026-12-27T14:57:19",
+   "git_head": "65e683273b72be8e3860fa7370889aa183173e3e"
+  },
+  {
+   "state": "S43_DECIDED",
+   "at": "2026-12-27T15:02:22",
+   "git_head": "70f04c320f03a742844b62f5815681ba3cf3c4c7"
+  }
+ ],
+ "at": "2026-12-27T15:02:22",
+ "git_head": "70f04c320f03a742844b62f5815681ba3cf3c4c7",
+ "run_id": "20261227T021518Z",
+ "plan_commit": "78b92db6ac52401d9243dc0e7cd9332e71a060c9",
+ "code_sha256": "e270b5eb0ae0fdd49a6b6d8d26bdc6c6fa2eea9bf6c3dc66f8793b0d14672669",
+ "reason": "P1 checks failed: ['budget_fits']",
+ "ready_sha256": "1e74a75e11b1731dc2e522c802b4a8c7143da5702e5f276ed41403370c2416ae",
+ "meta_reuse": "META_REUSE_VERIFIED",
+ "init_sha256": "0dcc6b9dc975af36f7479e15b21e0d824b3220665c9797c20e61432a63cba01b",
+ "started": "2026-12-27T10:59:21",
+ "authorization_sha256": "b9143ccf1ed3fa2971c50923981cb6feb2303a2e4ec8eef619e3a78f027767b4",
+ "result_sha256": "9ad5c2260dbd57aee6421b5f4e59f80f3c04053c8faee57fad8bed8cd00384d6",
+ "best_step": 43840,
+ "best_score": 0.9108717804039126,
+ "scored": [
+  42
+ ],
+ "verdict": "R1BFIX_DUAL_DEV_PASS",
+ "decision_sha256": "a5a3c280448c5cb3e0d7e6b5d2d5e3214f0e95580815f05e21907e20ac297823"
+}

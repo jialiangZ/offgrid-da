@@ -1,0 +1,387 @@
+{
+ "seed": 43,
+ "warmup_steps": 3,
+ "head_moved": true,
+ "per_cycle": [
+  {
+   "sample_id": "20180105T00Z",
+   "dL_dy": {
+    "metar": {
+     "n": 97800,
+     "max": 2.6515072359956093e-09,
+     "frac_zero": 0.29121676087379456
+    },
+    "aircraft": {
+     "n": 133415,
+     "max": 2.2379844644149216e-09,
+     "frac_zero": 0.7420679926872253
+    },
+    "drifter": {
+     "n": 7420,
+     "max": 1.142461458769617e-09,
+     "frac_zero": 0.20619946718215942
+    }
+   },
+   "encoder_grad_sums": {
+    "metar_slot": 0.007388546771835536,
+    "metar_attn": 0.0036428218299988657,
+    "acars_enc": 0.0015096415227162652,
+    "drifter_enc": 0.0009596082309144549,
+    "cross.metar": 0.00788863902898207,
+    "cross.aircraft": 0.0025964380280159016,
+    "cross.drifter": 0.0026176676923914677,
+    "query": 4.279282350694302e-08,
+    "fuse": 0.01881038537248969,
+    "head_surface": 1.5075368136167526,
+    "head_upper": 5.181355327367783
+   },
+   "real_delta_max": 1.3113021850585938e-06,
+   "real_delta_rel": 4.4673789390667056e-08,
+   "meta_delta_max": 0.0,
+   "finite": true,
+   "meta_grads_bitwise_invariant": true,
+   "tokens": {
+    "metar": 17578,
+    "aircraft": 44665,
+    "drifter": 4673
+   },
+   "inc_rms_norm": 0.0013412237167358398
+  },
+  {
+   "sample_id": "20180105T06Z",
+   "dL_dy": {
+    "metar": {
+     "n": 96335,
+     "max": 3.7048735190836624e-09,
+     "frac_zero": 0.2975035011768341
+    },
+    "aircraft": {
+     "n": 120006,
+     "max": 1.4101142475908546e-09,
+     "frac_zero": 0.7348716259002686
+    },
+    "drifter": {
+     "n": 7344,
+     "max": 1.4336678511028822e-09,
+     "frac_zero": 0.2027505338191986
+    }
+   },
+   "encoder_grad_sums": {
+    "metar_slot": 0.004646810353733599,
+    "metar_attn": 0.002627976768053486,
+    "acars_enc": 0.001833323603932513,
+    "drifter_enc": 0.0008833447463985067,
+    "cross.metar": 0.004479103885662639,
+    "cross.aircraft": 0.0034923710995425905,
+    "cross.drifter": 0.0022015655881357787,
+    "query": 4.043926882246751e-08,
+    "fuse": 0.013003762811422348,
+    "head_surface": 2.2714652568101883,
+    "head_upper": 2.8308618664741516
+   },
+   "real_delta_max": 1.3113021850585938e-06,
+   "real_delta_rel": 5.424773579814003e-08,
+   "meta_delta_max": 0.0,
+   "finite": true,
+   "meta_grads_bitwise_invariant": true,
+   "tokens": {
+    "metar": 17372,
+    "aircraft": 40146,
+    "drifter": 4664
+   },
+   "inc_rms_norm": 0.001342348987236619
+  },
+  {
+   "sample_id": "20180105T12Z",
+   "dL_dy": {
+    "metar": {
+     "n": 99711,
+     "max": 4.076617265980076e-09,
+     "frac_zero": 0.29409995675086975
+    },
+    "aircraft": {
+     "n": 59979,
+     "max": 1.6340844233297958e-09,
+     "frac_zero": 0.5741842985153198
+    },
+    "drifter": {
+     "n": 7254,
+     "max": 2.3664417092561507e-09,
+     "frac_zero": 0.206920325756073
+    }
+   },
+   "encoder_grad_sums": {
+    "metar_slot": 0.004125206010940019,
+    "metar_attn": 0.0029555608934970223,
+    "acars_enc": 0.0009920366665028268,
+    "drifter_enc": 0.0013242342884041136,
+    "cross.metar": 0.005748906550695487,
+    "cross.aircraft": 0.0017819016191723547,
+    "cross.drifter": 0.0019397090897790292,
+    "query": 3.6349915966127355e-08,
+    "fuse": 0.007790791802108288,
+    "head_surface": 1.341997254639864,
+    "head_upper": 2.043077237904072
+   },
+   "real_delta_max": 1.1920928955078125e-06,
+   "real_delta_rel": 5.7471322499728504e-08,
+   "meta_delta_max": 0.0,
+   "finite": true,
+   "meta_grads_bitwise_invariant": true,
+   "tokens": {
+    "metar": 17796,
+    "aircraft": 20057,
+    "drifter": 4566
+   },
+   "inc_rms_norm": 0.001341025228612125
+  },
+  {
+   "sample_id": "20180105T18Z",
+   "dL_dy": {
+    "metar": {
+     "n": 101887,
+     "max": 1.4142904625202846e-08,
+     "frac_zero": 0.2937077283859253
+    },
+    "aircraft": {
+     "n": 130952,
+     "max": 2.652483122034255e-09,
+     "frac_zero": 0.7499160170555115
+    },
+    "drifter": {
+     "n": 7391,
+     "max": 2.0259389721388743e-09,
+     "frac_zero": 0.20809093117713928
+    }
+   },
+   "encoder_grad_sums": {
+    "metar_slot": 0.003172854325384833,
+    "metar_attn": 0.0018019214335254219,
+    "acars_enc": 0.0009317088961324771,
+    "drifter_enc": 0.0009325930859631626,
+    "cross.metar": 0.002534746726219339,
+    "cross.aircraft": 0.0018055665856782643,
+    "cross.drifter": 0.0015405897409923597,
+    "query": 3.914322643794321e-08,
+    "fuse": 0.005065966863185167,
+    "head_surface": 1.3113781120628119,
+    "head_upper": 1.1075506675988436
+   },
+   "real_delta_max": 1.1920928955078125e-06,
+   "real_delta_rel": 4.242240196047155e-08,
+   "meta_delta_max": 0.0,
+   "finite": true,
+   "meta_grads_bitwise_invariant": true,
+   "tokens": {
+    "metar": 17969,
+    "aircraft": 43865,
+    "drifter": 4728
+   },
+   "inc_rms_norm": 0.001343697658739984
+  },
+  {
+   "sample_id": "20200720T00Z",
+   "dL_dy": {
+    "metar": {
+     "n": 95928,
+     "max": 1.018345674452803e-08,
+     "frac_zero": 0.2998811602592468
+    },
+    "aircraft": {
+     "n": 85011,
+     "max": 2.332436688234907e-09,
+     "frac_zero": 0.7184835076332092
+    },
+    "drifter": {
+     "n": 9142,
+     "max": 1.015090678180286e-09,
+     "frac_zero": 0.3639247417449951
+    }
+   },
+   "encoder_grad_sums": {
+    "metar_slot": 0.005836668220581487,
+    "metar_attn": 0.0033246785096707754,
+    "acars_enc": 0.0007218344517241349,
+    "drifter_enc": 0.0004175599078735104,
+    "cross.metar": 0.006289701889847343,
+    "cross.aircraft": 0.0018282537260478626,
+    "cross.drifter": 0.0013677175471269454,
+    "query": 2.154930234254948e-08,
+    "fuse": 0.01093227043747902,
+    "head_surface": 1.9724512845277786,
+    "head_upper": 2.269356720149517
+   },
+   "real_delta_max": 1.9073486328125e-06,
+   "real_delta_rel": 4.063748840815643e-08,
+   "meta_delta_max": 0.0,
+   "finite": true,
+   "meta_grads_bitwise_invariant": true,
+   "tokens": {
+    "metar": 17303,
+    "aircraft": 28479,
+    "drifter": 5252
+   },
+   "inc_rms_norm": 0.0012034412939101458
+  },
+  {
+   "sample_id": "20200720T06Z",
+   "dL_dy": {
+    "metar": {
+     "n": 94625,
+     "max": 1.7347350222962632e-08,
+     "frac_zero": 0.2990330457687378
+    },
+    "aircraft": {
+     "n": 47348,
+     "max": 1.9902068881805235e-09,
+     "frac_zero": 0.5266537070274353
+    },
+    "drifter": {
+     "n": 9133,
+     "max": 1.1067153860011558e-09,
+     "frac_zero": 0.36253148317337036
+    }
+   },
+   "encoder_grad_sums": {
+    "metar_slot": 0.004383203922770917,
+    "metar_attn": 0.0018825481365638552,
+    "acars_enc": 0.0006283914372033905,
+    "drifter_enc": 0.00024201703718063072,
+    "cross.metar": 0.003655893614666894,
+    "cross.aircraft": 0.0010602682475881475,
+    "cross.drifter": 0.000991666702448546,
+    "query": 1.8873430596144658e-08,
+    "fuse": 0.009922001045197248,
+    "head_surface": 1.352847382426262,
+    "head_upper": 3.07818952947855
+   },
+   "real_delta_max": 1.9073486328125e-06,
+   "real_delta_rel": 3.805853082348994e-08,
+   "meta_delta_max": 0.0,
+   "finite": true,
+   "meta_grads_bitwise_invariant": true,
+   "tokens": {
+    "metar": 17075,
+    "aircraft": 15824,
+    "drifter": 5259
+   },
+   "inc_rms_norm": 0.0012305945856496692
+  },
+  {
+   "sample_id": "20200720T12Z",
+   "dL_dy": {
+    "metar": {
+     "n": 95796,
+     "max": 1.6808794356393264e-08,
+     "frac_zero": 0.2966616451740265
+    },
+    "aircraft": {
+     "n": 16874,
+     "max": 2.6132425112734836e-09,
+     "frac_zero": 0.24534787237644196
+    },
+    "drifter": {
+     "n": 9051,
+     "max": 1.6614027931183273e-09,
+     "frac_zero": 0.3672522306442261
+    }
+   },
+   "encoder_grad_sums": {
+    "metar_slot": 0.005777565122116357,
+    "metar_attn": 0.0025251306797144935,
+    "acars_enc": 0.0016910274898691569,
+    "drifter_enc": 0.0008523110154783353,
+    "cross.metar": 0.004185375349123888,
+    "cross.aircraft": 0.003326110416418837,
+    "cross.drifter": 0.0026996350847486583,
+    "query": 2.7445876682463677e-08,
+    "fuse": 0.014320630813017488,
+    "head_surface": 1.6127043291926384,
+    "head_upper": 5.0123913288116455
+   },
+   "real_delta_max": 1.9073486328125e-06,
+   "real_delta_rel": 3.116747048611966e-08,
+   "meta_delta_max": 0.0,
+   "finite": true,
+   "meta_grads_bitwise_invariant": true,
+   "tokens": {
+    "metar": 17212,
+    "aircraft": 5660,
+    "drifter": 5215
+   },
+   "inc_rms_norm": 0.0012341155670583248
+  },
+  {
+   "sample_id": "20200720T18Z",
+   "dL_dy": {
+    "metar": {
+     "n": 99881,
+     "max": 3.4134679083308583e-08,
+     "frac_zero": 0.2956317961215973
+    },
+    "aircraft": {
+     "n": 73329,
+     "max": 2.8298619003663816e-09,
+     "frac_zero": 0.6856223344802856
+    },
+    "drifter": {
+     "n": 9202,
+     "max": 4.011697196659725e-09,
+     "frac_zero": 0.3706803023815155
+    }
+   },
+   "encoder_grad_sums": {
+    "metar_slot": 0.005666929966537282,
+    "metar_attn": 0.0029545797588070855,
+    "acars_enc": 0.0007292671607501688,
+    "drifter_enc": 0.0004618907555595797,
+    "cross.metar": 0.003907817979529327,
+    "cross.aircraft": 0.0012174187870213626,
+    "cross.drifter": 0.0010027549615168746,
+    "query": 2.725687009430544e-08,
+    "fuse": 0.006246695062145591,
+    "head_surface": 1.4891967549920082,
+    "head_upper": 1.4821378886699677
+   },
+   "real_delta_max": 1.9073486328125e-06,
+   "real_delta_rel": 3.036692046326559e-08,
+   "meta_delta_max": 0.0,
+   "finite": true,
+   "meta_grads_bitwise_invariant": true,
+   "tokens": {
+    "metar": 17820,
+    "aircraft": 24572,
+    "drifter": 5305
+   },
+   "inc_rms_norm": 0.0012311358004808426
+  }
+ ],
+ "seed_binding": {
+  "init_sha256": "0dcc6b9dc975af36f7479e15b21e0d824b3220665c9797c20e61432a63cba01b",
+  "init_matches_s43_init": true,
+  "obs_stats_sha_matches_s43": true,
+  "s42_stats_refused_for_s43": true,
+  "s42_checkpoint_refused_for_s43": true
+ },
+ "base_untouched": true,
+ "all_real_respond": true,
+ "all_meta_invariant": true,
+ "all_dL_dy_nonzero": true,
+ "all_encoder_grads_nonzero": true,
+ "ok": true,
+ "seconds": 607.2,
+ "git_head": "9abc711df69d658c2924ac6c7acef7f2a0ed3eae",
+ "device": {
+  "physical_index": 2,
+  "uuid": "58af6913-0511-7f0b-1223-acf1f3b49c98",
+  "name": "NVIDIA RTX PRO 6000 Blackwell Workstation Edition",
+  "cuda_visible_devices": "2",
+  "memory_used_MiB_at_start": 15,
+  "memory_total_MiB": 97247,
+  "utilization_percent_at_start": 0,
+  "torch_cuda_version": "13.0",
+  "total_memory_GiB": 94.97,
+  "torch_version": "2.13.0+cu130",
+  "inside_process_device": "cuda:0"
+ }
+}

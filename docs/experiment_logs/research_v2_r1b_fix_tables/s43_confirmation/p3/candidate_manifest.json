@@ -1,0 +1,75 @@
+{
+ "research_candidate": "R1b-fix dual-seed paired confirmation (REAL_s42_fix, REAL_s43_fix on frozen A0_s42 / A0_s43; matched META_s42 / META_s43; NC = A0_s42 / A0_s43)",
+ "created": "2026-12-27T15:02:22",
+ "git_head": "70f04c320f03a742844b62f5815681ba3cf3c4c7",
+ "run_id": "20261227T021518Z",
+ "plan_commit": "78b92db6ac52401d9243dc0e7cd9332e71a060c9",
+ "decision_sha256": "a5a3c280448c5cb3e0d7e6b5d2d5e3214f0e95580815f05e21907e20ac297823",
+ "substage": "S43_CONFIRMATION",
+ "REAL": {
+  "REAL_s42": {
+   "best_pt_sha256": "37be17c8ac96945bf036fa1e9c50b5cd4626434c1071d2c145c7f6405a1c3c61",
+   "best_step": 43840,
+   "score_J": 0.9111819305801576,
+   "a0_best_pt_sha256": "8bfdb03ac601b859bd949fca350db28e2680343c05863856e5894f9e20d8dbb3",
+   "obs_stats_sha256": "f17ca2d67040a1139deb91faf9b4ec93f1911cf5d866cfdf75b41ce8fb89f7f2"
+  },
+  "REAL_s43": {
+   "best_pt_sha256": "36100b80ec94cdaf1563c68931e9c16c29e544634a8b308cf424a862ab4d1006",
+   "best_step": 43840,
+   "score_J": 0.9108717804039149,
+   "a0_best_pt_sha256": "5aa38cd5af0db883e7a09b81b16a83e165cc4dc993738ad76bc0ccd347df3990",
+   "obs_stats_sha256": "6e33609d350dfd62138074503ee2a0b56f01293791c6e1cbde39b7571246e17b"
+  }
+ },
+ "matched_META": {
+  "META_s42": {
+   "best_pt_sha256": "d10edc7bb7882187b9f0193af2642b276676c0379ffcbf6680cb6fbec984a922",
+   "score_J": 0.9130958890253001
+  },
+  "META_s43": {
+   "best_pt_sha256": "d0ee72adef4aadadde7dddd33fd9a245d067cca88de890066ee57533a4c20cb2",
+   "score_J": 0.9131270535797411
+  }
+ },
+ "NC": {
+  "A0_s42": {
+   "best_pt_sha256": "8bfdb03ac601b859bd949fca350db28e2680343c05863856e5894f9e20d8dbb3",
+   "score_J": 0.9146292425569511
+  },
+  "A0_s43": {
+   "best_pt_sha256": "5aa38cd5af0db883e7a09b81b16a83e165cc4dc993738ad76bc0ccd347df3990",
+   "score_J": 0.9144394647229902
+  }
+ },
+ "metric": "J = sqrt(Σ_c w_c SSE_c / (D σ_c²)) + the seven WB2 headline RMSEs (Z500, T850, T2M, WS10, MSLP, Q700, WV850) with per-seed and joint paired 95 % CI; 1,460 cycles 2021 (development validation)",
+ "per_cycle_sse": {
+  "42": "/home/user/hdd/jialiang/offgrid-da/data/research_v2_r1b_fix/20261227T021518Z/s43/p3/s42/final_s42.jsonl",
+  "43": "/home/user/hdd/jialiang/offgrid-da/data/research_v2_r1b_fix/20261227T021518Z/s43/p3/s43/final_s43.jsonl"
+ },
+ "heldout": {
+  "42": "/home/user/hdd/jialiang/offgrid-da/data/research_v2_r1b_fix/20261227T021518Z/s43/p3/s42/heldout_s42.json",
+  "43": "/home/user/hdd/jialiang/offgrid-da/data/research_v2_r1b_fix/20261227T021518Z/s43/p3/s43/heldout_s43.json"
+ },
+ "code_sha256": {
+  "files": {
+   "src/offgrid_da/research_v2/r1b/s43.py": "e80cf921b7fde5bdcd13eb02a3ce5b602e4e77dc5b59c1b401d659750f8cd721",
+   "src/offgrid_da/research_v2/wb2.py": "0fc647e3f62da2638caa3d6b77e9ec69a7ce0bea4c228f6880f017fe1cb57f4e",
+   "scripts/research_v2_r1b_fix_s43.py": "34204f8d7b08fbe370858cacdef298d2b33d4a1438c2eb2ab6b28d3a9608d62c",
+   "src/offgrid_da/research_v2/r1b/train.py": "e2018fb037ecffbdae73e86cea8dbaacbbf422a59fed1af1bdcfa6a4ad717772",
+   "src/offgrid_da/research_v2/r1b/model.py": "bfc54857eb26247ad8961197be37837400c1e1fc65789e8b42439e3e80e14105",
+   "src/offgrid_da/research_v2/r1b/obs.py": "d7057aacd218c8bbc9c704cf66df1c91f11325bb0427979963e6ca2ad9a36cb9",
+   "src/offgrid_da/research_v2/r1b/data.py": "245d0a655fbf25447d05b4b92bd857b8523b083c7acd00c79293e4e8602bbec1",
+   "src/offgrid_da/research_v2/r1b/base.py": "1ef1863deb451cc6983716f4336a4403f851697a365eeaf423d8676643eef538",
+   "src/offgrid_da/research_v2/r1b/binding.py": "6c27c806e8a4fc96a1b4c04acd89af1808636e5f9145b7888bbb0ede87085252",
+   "src/offgrid_da/research_v2/metrics.py": "5945a5ebde588377508f24fd916ed0189b7f70c977dd9ce1dfb27366e1bbb698",
+   "src/offgrid_da/research_v2/stats.py": "851ba05de6e7b9261f5c2339c568215fec04294951f5d1cc7e9c528c41bae0b6",
+   "scripts/research_v2_r1b_fix_audit.py": "d5819099248edc2efa64a202c825e2ea924d04f29a8cc40447a4474dfda7bb99",
+   "scripts/research_v2_r1b_audit.py": "415da4f68160fbd567356ce2adfc5c941cc8b48443a88de62525d1d6394ec361",
+   "scripts/research_v2_r1b_prereg.py": "3f0fa7281f09e1d74ac2a670076d7839c346e4b3709bf7b3cdc459693113f7c4"
+  },
+  "sha256": "40601a4bdd47efbedf22a74328262f41249070102352f4a49a64d51ec6f57a8f",
+  "research_code_sha256": "bd22832e11e205063c569e8dcf36df7d5c5935ac951bab9a5f02cc71715d09d2"
+ },
+ "note": "research candidate only — the default production NC is unchanged; R2 / any AIFS forecast needs separate authorisation"
+}

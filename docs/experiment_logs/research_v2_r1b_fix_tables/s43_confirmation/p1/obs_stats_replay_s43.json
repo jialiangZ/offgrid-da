@@ -1,0 +1,393 @@
+{
+ "seed": 43,
+ "n_cycles": 288,
+ "ids_sha256": "b2cb39d87de381bccb592b08e825917a267858ea12a10aecf0374cc0391ed9f7",
+ "locked_content_sha256": "6e33609d350dfd62138074503ee2a0b56f01293791c6e1cbde39b7571246e17b",
+ "b1_numpy_path_content_sha256": "6e33609d350dfd62138074503ee2a0b56f01293791c6e1cbde39b7571246e17b",
+ "b1_path_reproduces_locked_sha": true,
+ "b1_path_bitwise": {
+  "aircraft/T": {
+   "n_y": true,
+   "n_d": true,
+   "mean_y_bitwise": true,
+   "std_y_bitwise": true,
+   "mean_d_bitwise": true,
+   "std_d_bitwise": true
+  },
+  "aircraft/U": {
+   "n_y": true,
+   "n_d": true,
+   "mean_y_bitwise": true,
+   "std_y_bitwise": true,
+   "mean_d_bitwise": true,
+   "std_d_bitwise": true
+  },
+  "aircraft/V": {
+   "n_y": true,
+   "n_d": true,
+   "mean_y_bitwise": true,
+   "std_y_bitwise": true,
+   "mean_d_bitwise": true,
+   "std_d_bitwise": true
+  },
+  "drifter/MSLP": {
+   "n_y": true,
+   "n_d": true,
+   "mean_y_bitwise": true,
+   "std_y_bitwise": true,
+   "mean_d_bitwise": true,
+   "std_d_bitwise": true
+  },
+  "drifter/T2M": {
+   "n_y": true,
+   "n_d": true,
+   "mean_y_bitwise": true,
+   "std_y_bitwise": true,
+   "mean_d_bitwise": true,
+   "std_d_bitwise": true
+  },
+  "metar/MSLP": {
+   "n_y": true,
+   "n_d": true,
+   "mean_y_bitwise": true,
+   "std_y_bitwise": true,
+   "mean_d_bitwise": true,
+   "std_d_bitwise": true
+  },
+  "metar/T2M": {
+   "n_y": true,
+   "n_d": true,
+   "mean_y_bitwise": true,
+   "std_y_bitwise": true,
+   "mean_d_bitwise": true,
+   "std_d_bitwise": true
+  },
+  "metar/Td": {
+   "n_y": true,
+   "n_d": true,
+   "mean_y_bitwise": true,
+   "std_y_bitwise": true,
+   "mean_d_bitwise": true,
+   "std_d_bitwise": true
+  },
+  "metar/U10": {
+   "n_y": true,
+   "n_d": true,
+   "mean_y_bitwise": true,
+   "std_y_bitwise": true,
+   "mean_d_bitwise": true,
+   "std_d_bitwise": true
+  },
+  "metar/V10": {
+   "n_y": true,
+   "n_d": true,
+   "mean_y_bitwise": true,
+   "std_y_bitwise": true,
+   "mean_d_bitwise": true,
+   "std_d_bitwise": true
+  }
+ },
+ "independent_float64_operator_path": {
+  "aircraft/T": {
+   "n_d": 10228268,
+   "n_y": 10228268,
+   "mean_d": 0.053766492806489444,
+   "std_d": 1.5703197876469308,
+   "mean_y": 251.4839202553529,
+   "std_y": 26.72783132991883,
+   "abs_diff": {
+    "mean_d": 0.0,
+    "std_d": 0.0,
+    "mean_y": 0.0,
+    "std_y": 0.0
+   },
+   "bitwise_vs_locked": {
+    "mean_d": true,
+    "std_d": true,
+    "mean_y": true,
+    "std_y": true
+   },
+   "allclose": {
+    "mean_d": true,
+    "std_d": true,
+    "mean_y": true,
+    "std_y": true
+   },
+   "ok": true
+  },
+  "aircraft/U": {
+   "n_d": 10168776,
+   "n_y": 10168776,
+   "mean_d": 0.08668142253537359,
+   "std_d": 3.915599710166219,
+   "mean_y": 13.733718880542257,
+   "std_y": 16.25835770067027,
+   "abs_diff": {
+    "mean_d": 0.0,
+    "std_d": 0.0,
+    "mean_y": 0.0,
+    "std_y": 0.0
+   },
+   "bitwise_vs_locked": {
+    "mean_d": true,
+    "std_d": true,
+    "mean_y": true,
+    "std_y": true
+   },
+   "allclose": {
+    "mean_d": true,
+    "std_d": true,
+    "mean_y": true,
+    "std_y": true
+   },
+   "ok": true
+  },
+  "aircraft/V": {
+   "n_d": 10168776,
+   "n_y": 10168776,
+   "mean_d": -0.03206129358609729,
+   "std_d": 4.679819468666016,
+   "mean_y": 0.8692396975456975,
+   "std_y": 12.490289266346375,
+   "abs_diff": {
+    "mean_d": 0.0,
+    "std_d": 0.0,
+    "mean_y": 0.0,
+    "std_y": 0.0
+   },
+   "bitwise_vs_locked": {
+    "mean_d": true,
+    "std_d": true,
+    "mean_y": true,
+    "std_y": true
+   },
+   "allclose": {
+    "mean_d": true,
+    "std_d": true,
+    "mean_y": true,
+    "std_y": true
+   },
+   "ok": true
+  },
+  "drifter/MSLP": {
+   "n_d": 1322897,
+   "n_y": 1322897,
+   "mean_d": -0.8047451047887773,
+   "std_d": 353.54829374103304,
+   "mean_y": 101568.08694856818,
+   "std_y": 894.2290806945623,
+   "abs_diff": {
+    "mean_d": 0.0,
+    "std_d": 0.0,
+    "mean_y": 0.0,
+    "std_y": 0.0
+   },
+   "bitwise_vs_locked": {
+    "mean_d": true,
+    "std_d": true,
+    "mean_y": true,
+    "std_y": true
+   },
+   "allclose": {
+    "mean_d": true,
+    "std_d": true,
+    "mean_y": true,
+    "std_y": true
+   },
+   "ok": true
+  },
+  "drifter/T2M": {
+   "n_d": 1136619,
+   "n_y": 1136619,
+   "mean_d": 0.20573646723050018,
+   "std_d": 2.3028665383164246,
+   "mean_y": 290.0826085261729,
+   "std_y": 8.971462839784431,
+   "abs_diff": {
+    "mean_d": 0.0,
+    "std_d": 0.0,
+    "mean_y": 0.0,
+    "std_y": 0.0
+   },
+   "bitwise_vs_locked": {
+    "mean_d": true,
+    "std_d": true,
+    "mean_y": true,
+    "std_y": true
+   },
+   "allclose": {
+    "mean_d": true,
+    "std_d": true,
+    "mean_y": true,
+    "std_y": true
+   },
+   "ok": true
+  },
+  "metar/MSLP": {
+   "n_d": 2546234,
+   "n_y": 2546234,
+   "mean_d": 2.136248600113849,
+   "std_d": 211.3785881039902,
+   "mean_y": 101612.40829790191,
+   "std_y": 823.7598961682869,
+   "abs_diff": {
+    "mean_d": 0.0,
+    "std_d": 0.0,
+    "mean_y": 0.0,
+    "std_y": 0.0
+   },
+   "bitwise_vs_locked": {
+    "mean_d": true,
+    "std_d": true,
+    "mean_y": true,
+    "std_y": true
+   },
+   "allclose": {
+    "mean_d": true,
+    "std_d": true,
+    "mean_y": true,
+    "std_y": true
+   },
+   "ok": true
+  },
+  "metar/T2M": {
+   "n_d": 6508494,
+   "n_y": 6508494,
+   "mean_d": 0.1797039477242483,
+   "std_d": 3.4540645459839086,
+   "mean_y": 286.0209397847809,
+   "std_y": 12.84792497709554,
+   "abs_diff": {
+    "mean_d": 0.0,
+    "std_d": 0.0,
+    "mean_y": 0.0,
+    "std_y": 0.0
+   },
+   "bitwise_vs_locked": {
+    "mean_d": true,
+    "std_d": true,
+    "mean_y": true,
+    "std_y": true
+   },
+   "allclose": {
+    "mean_d": true,
+    "std_d": true,
+    "mean_y": true,
+    "std_y": true
+   },
+   "ok": true
+  },
+  "metar/Td": {
+   "n_d": 0,
+   "n_y": 6470175,
+   "mean_d": 0.0,
+   "std_d": 1.0,
+   "mean_y": 279.62354391873225,
+   "std_y": 11.826858503564416,
+   "abs_diff": {
+    "mean_d": 0.0,
+    "std_d": 0.0,
+    "mean_y": 0.0,
+    "std_y": 0.0
+   },
+   "bitwise_vs_locked": {
+    "mean_d": true,
+    "std_d": true,
+    "mean_y": true,
+    "std_y": true
+   },
+   "allclose": {
+    "mean_d": true,
+    "std_d": true,
+    "mean_y": true,
+    "std_y": true
+   },
+   "ok": true
+  },
+  "metar/U10": {
+   "n_d": 6270385,
+   "n_y": 6270385,
+   "mean_d": -0.00782681068911462,
+   "std_d": 2.1948127011091776,
+   "mean_y": 0.2650756661497954,
+   "std_y": 3.13653985423205,
+   "abs_diff": {
+    "mean_d": 0.0,
+    "std_d": 0.0,
+    "mean_y": 0.0,
+    "std_y": 0.0
+   },
+   "bitwise_vs_locked": {
+    "mean_d": true,
+    "std_d": true,
+    "mean_y": true,
+    "std_y": true
+   },
+   "allclose": {
+    "mean_d": true,
+    "std_d": true,
+    "mean_y": true,
+    "std_y": true
+   },
+   "ok": true
+  },
+  "metar/V10": {
+   "n_d": 6270385,
+   "n_y": 6270385,
+   "mean_d": -0.05336983968139832,
+   "std_d": 2.1793040300723647,
+   "mean_y": 0.06992470409553257,
+   "std_y": 3.119778491428667,
+   "abs_diff": {
+    "mean_d": 0.0,
+    "std_d": 0.0,
+    "mean_y": 0.0,
+    "std_y": 0.0
+   },
+   "bitwise_vs_locked": {
+    "mean_d": true,
+    "std_d": true,
+    "mean_y": true,
+    "std_y": true
+   },
+   "allclose": {
+    "mean_d": true,
+    "std_d": true,
+    "mean_y": true,
+    "std_y": true
+   },
+   "ok": true
+  }
+ },
+ "n_tokens_independent_path": 16751971,
+ "model_float32_operator_path_hxc_phys_diagnostic": {
+  "max_abs_h_float32_minus_float64_per_cycle_max": 0.00390625
+ },
+ "xc_dump": {
+  "ids_sha256": "b2cb39d87de381bccb592b08e825917a267858ea12a10aecf0374cc0391ed9f7",
+  "file_sha256": "a8ce5a3441852c8c6dfe1e9e9b9244c72123bd5be8d892e2afa284507f2f77f4",
+  "lossless_float32": true,
+  "a0_sha256": "5aa38cd5af0db883e7a09b81b16a83e165cc4dc993738ad76bc0ccd347df3990",
+  "state_stats_sha256": "e3667d59f9ec2fc15d165f6a0ab5b9a2bd20fdf8dcda0893f58b4aa70e11f646"
+ },
+ "tolerance": {
+  "b1_path": "bitwise + content sha",
+  "independent_path": "rtol/atol 1e-6 per physical unit"
+ },
+ "seconds": 205.7,
+ "git_head": "8216f1318c4688ff1fdd84de9f9ac37a4102f477",
+ "cpu_only": true,
+ "max_abs_diff": {
+  "aircraft/T": 0.0,
+  "aircraft/U": 0.0,
+  "aircraft/V": 0.0,
+  "drifter/MSLP": 0.0,
+  "drifter/T2M": 0.0,
+  "metar/MSLP": 0.0,
+  "metar/T2M": 0.0,
+  "metar/Td": 0.0,
+  "metar/U10": 0.0,
+  "metar/V10": 0.0
+ },
+ "ok": true
+}

@@ -35,7 +35,7 @@
 
 ## 4. 当前 R1b-fix：先补一份零 GPU 分变量表（本次用户要求）
 
-**状态（2026-12-26）**：已完成 → [WB2 七指标补充报告](experiment_logs/2026-12-26_research_v2_r1b_fix_WB2七指标补充报告.md)（code `5609d8c`，一致性 `5a07bf93…`；小表 `experiment_logs/research_v2_r1b_fix_tables/wb2_metrics/`）。Z500 / T850 / T2M / MSLP / Q700 / WV850 六项已出，两条路径一致；**WS10 = `NOT_COMPUTABLE_FROM_SAVED_SSE`**（原产物只有 10u / 10v 分量 SSE），待下一次独立获授权的 GPU 评估补齐。计算入口统一为 `src/offgrid_da/research_v2/wb2.py`（分析场与今后逐时效预报表共用；契约测试 `tests/test_research_v2_wb2.py`）。
+**状态（2026-12-26 补表；2026-12-27 S43_CONFIRMATION 补齐 WS10 与双种子）**：s42 六项补表见 [WB2 七指标补充报告](experiment_logs/2026-12-26_research_v2_r1b_fix_WB2七指标补充报告.md)（code `5609d8c`）；**2026-12-27 `S43_CONFIRMATION`** 已按本规范在 s42/s43 两 seed 的 2021 全量评分中保存真实逐格点 **WS10**（`sse_extra.ws10` / `physical_rmse_extra.ws10`，两路径一致 ≤3.7e-15），两 seed 同入口完成 7 指标物理 RMSE、REAL vs META/NC 逐 seed 与联合配对 CI（共享日期块、两种子收益均值）：见 [双种子复验与七指标报告](experiment_logs/2026-12-27_research_v2_r1b_fix_双种子复验与七指标报告.md)（code `70f04c3`，一致性 `42dc6699…`；小表 `experiment_logs/research_v2_r1b_fix_tables/s43_confirmation/`，裁决 `R1BFIX_DUAL_DEV_PASS`）。计算入口统一为 `src/offgrid_da/research_v2/wb2.py`（分析场与今后逐时效预报表共用；契约测试 `tests/test_research_v2_wb2.py`、`tests/test_research_v2_r1b_fix_s43.py`）；s42 六项 RMSE 与补表逐位一致（新评分增加 WS10 统计，不改旧结果）。
 
 基线 `main@0dec43ccae186bbb3e361b4e4775a6c88ee6e687`：rev6 已正式产生 `R1BFIX_PASS_S42`。[原裁决报告](experiment_logs/2026-12-26_research_v2_r1b_fix_rev6_最终裁决报告.md) 保持不变。
 

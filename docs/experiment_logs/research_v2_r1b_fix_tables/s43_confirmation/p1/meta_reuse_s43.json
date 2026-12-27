@@ -1,0 +1,206 @@
+{
+ "seed": 43,
+ "old_best_pt_sha256": "d0ee72adef4aadadde7dddd33fd9a245d067cca88de890066ee57533a4c20cb2",
+ "old_last_pt_sha256": "0721c73b93cbbae59dbf34c3115217d243c0164e539ab154ae75e60e3d7570ce",
+ "old_best_step": 43840,
+ "old_result_best_score": 0.9131270535797387,
+ "seed_contract": {
+  "old_best_sha_ok": true,
+  "old_last_sha_ok": true,
+  "old_best_recorded_matches": true,
+  "old_last_recorded_matches": true,
+  "checkpoint_seed_43": true,
+  "old_u_init_sha256": "0dcc6b9dc975af36f7479e15b21e0d824b3220665c9797c20e61432a63cba01b",
+  "init_matches_s43_init": true,
+  "fixed_init_matches": true,
+  "old_obs_stats_sha_matches": true,
+  "order_sha256_per_epoch_matches_s43_sample_order": true,
+  "old_config_recipe_ok": true,
+  "old_config_note": "the old META_s43 config predates the unit-fix innovation_contract field (old run 2026-12-25): it is not required there; the fixed-vs-pinned bitwise equivalence + the bitwise full replay prove the reuse",
+  "seed_binding_s43_ok": true,
+  "seed_binding_s43_with_s42_stats_refused": true,
+  "seed_binding_s43_with_s42_checkpoint_refused": true
+ },
+ "bitwise_pinned_vs_fixed": {
+  "forward": true,
+  "h_norm_features": true,
+  "n_samples": 16,
+  "grads": true,
+  "optimizer_trajectory_3_steps": true,
+  "init_sha_equal": true
+ },
+ "full_replay_2021": {
+  "cycles": 1460,
+  "expected": 1460,
+  "resumed_cycles_from_partial": 1460,
+  "score_META_ema": 0.9131270535797387,
+  "score_matches_old_best": true,
+  "score_nc": 0.9144394647229878,
+  "score_nc_matches_plan": true,
+  "score_bg": 1.0048160898638465,
+  "score_bg_matches": true,
+  "per_cycle_sse_max_rel_diff_vs_old_selected": 0.0,
+  "per_cycle_nc_max_rel_diff": 0.0,
+  "strata_bitwise_vs_old_selected": true,
+  "seconds": 96.0,
+  "gpu_seconds": 0.0,
+  "seconds_per_cycle": 96.0296
+ },
+ "heldout": {
+  "new_counts": {
+   "T2M:bg": 1323833,
+   "T2M:nc": 1323833,
+   "T2M:META_ema": 1323833,
+   "U10:bg": 1155777,
+   "U10:nc": 1155777,
+   "U10:META_ema": 1155777,
+   "V10:bg": 1155777,
+   "V10:nc": 1155777,
+   "V10:META_ema": 1155777,
+   "MSLP:bg": 506834,
+   "MSLP:nc": 506834,
+   "MSLP:META_ema": 506834
+  },
+  "old_counts": {
+   "MSLP:META_ema": 506834,
+   "MSLP:bg": 506834,
+   "MSLP:nc": 506834,
+   "T2M:META_ema": 1323833,
+   "T2M:bg": 1323833,
+   "T2M:nc": 1323833,
+   "U10:META_ema": 1155777,
+   "U10:bg": 1155777,
+   "U10:nc": 1155777,
+   "V10:META_ema": 1155777,
+   "V10:bg": 1155777,
+   "V10:nc": 1155777
+  },
+  "counts_match": true,
+  "report_equal_rmse_match": true,
+  "old_station_equal_historical_note": "the old station-equal numbers used the local index and are history only",
+  "roster": {
+   "n_unique_heldout_names_reporting_2021": 1084,
+   "per_variable": {
+    "T2M": 1083,
+    "U10": 1082,
+    "V10": 1082,
+    "MSLP": 388
+   },
+   "sha256_sorted_names": "54c72a0d68bfb240a609d68d65dd97d90a504aaf7ac2869add6f8d0512dee7ea",
+   "subset_of_frozen_1137": true
+  },
+  "all_META_ema": {
+   "T2M": {
+    "n": 1323833,
+    "rmse": 2.280655441523167
+   },
+   "U10": {
+    "n": 1155777,
+    "rmse": 2.0163428864840065
+   },
+   "V10": {
+    "n": 1155777,
+    "rmse": 2.274357127423777
+   },
+   "MSLP": {
+    "n": 506834,
+    "rmse": 153.27311652820293
+   }
+  },
+  "all_nc": {
+   "T2M": {
+    "n": 1323833,
+    "rmse": 2.2794559455690644
+   },
+   "U10": {
+    "n": 1155777,
+    "rmse": 2.0167538669746112
+   },
+   "V10": {
+    "n": 1155777,
+    "rmse": 2.2745840603120566
+   },
+   "MSLP": {
+    "n": 506834,
+    "rmse": 153.24548818739788
+   }
+  },
+  "all_bg": {
+   "T2M": {
+    "n": 1323833,
+    "rmse": 2.313560606003321
+   },
+   "U10": {
+    "n": 1155777,
+    "rmse": 2.0081440211397967
+   },
+   "V10": {
+    "n": 1155777,
+    "rmse": 2.2640119172317053
+   },
+   "MSLP": {
+    "n": 506834,
+    "rmse": 154.81707378515728
+   }
+  },
+  "station_equal_META_ema": {
+   "T2M": {
+    "stations": 1083,
+    "rmse": 2.3077568754981095
+   },
+   "U10": {
+    "stations": 1082,
+    "rmse": 2.1056642384327877
+   },
+   "V10": {
+    "stations": 1082,
+    "rmse": 2.421491985846291
+   },
+   "MSLP": {
+    "stations": 388,
+    "rmse": 153.48814319252534
+   }
+  },
+  "station_equal_nc": {
+   "T2M": {
+    "stations": 1083,
+    "rmse": 2.306481943525888
+   },
+   "U10": {
+    "stations": 1082,
+    "rmse": 2.1059300283640887
+   },
+   "V10": {
+    "stations": 1082,
+    "rmse": 2.421805231164078
+   },
+   "MSLP": {
+    "stations": 388,
+    "rmse": 153.4632927074666
+   }
+  }
+ },
+ "identity": {
+  "time_mismatches": [],
+  "context_heldout_name_overlaps": [],
+  "heldout_roles_not_in_frozen_list": [],
+  "context_roles_not_in_frozen_list": [],
+  "alias_excluded_names_observed": [],
+  "n_cycle_rows": 1460,
+  "n_heldout_tokens": 5460621,
+  "source_status_counts": {
+   "ok": 1459,
+   "empty": 1
+  },
+  "n_unique_context_names_observed_2021": 4549,
+  "context_subset_of_frozen_4748": true,
+  "subset_of_frozen_1137": true,
+  "gid_minus1_names": []
+ },
+ "seconds": 115.4,
+ "git_head": "8216f1318c4688ff1fdd84de9f9ac37a4102f477",
+ "smoke": false,
+ "limit": null,
+ "ok": true,
+ "verdict": "META_REUSE_VERIFIED"
+}

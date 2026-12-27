@@ -1,0 +1,20 @@
+{
+ "ok": true,
+ "J_nc_meta_bg_match_old_b4": true,
+ "per_cycle_sse_bitwise_equal_counts_of": {
+  "bg": 1460,
+  "nc": 1460,
+  "META_ema": 1460,
+  "META_raw": 1460
+ },
+ "per_cycle_sse_max_rel_diff_of": {
+  "bg": 0.0,
+  "nc": 0.0,
+  "META_ema": 0.0,
+  "META_raw": 0.0
+ },
+ "nc_matches_selected_record_sse_nc": true,
+ "heldout_counts_rmse_match_old_nonREAL": true,
+ "old_REAL_rows_ignored": "the old buggy REAL_s43 rows are INVALIDATED_BY_UNIT_BUG and never compared",
+ "ws10_status_now": "COMPUTED"
+}

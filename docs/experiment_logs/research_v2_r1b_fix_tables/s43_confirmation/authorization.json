@@ -1,0 +1,232 @@
+{
+ "experiment_id": "research_v2_r1b_fix",
+ "substage": "S43_CONFIRMATION",
+ "run_id": "20261227T021518Z",
+ "authorized_at": "2026-12-27T10:51:38",
+ "user_authorisation": "2026-12-26: 仅验证复用 META_s43 并完整训练 REAL_s43_fix；对 s42/s43 全量评分，补齐真实 WS10、七类物理 RMSE、留出站与联合配对 CI；新增总预算 ≤ 6 GPU·h；保持原科学合同、模型、数据及历史成果不变；禁止 R2 / AIFS 预报 / 重训 NC / 解封 2023",
+ "plan": {
+  "path": "docs/RESEARCH_V2_R1BFix_S43_CONFIRMATION_PLAN.md",
+  "content_sha256": "8240a84e75396385464576f70cc3e335f9558f137164e500b0a6efacc2fd1733",
+  "content_sha256_ok": true,
+  "plan_commit": "78b92db6ac52401d9243dc0e7cd9332e71a060c9",
+  "plan_commit_is_ancestor": true,
+  "plan_index_commit_is_ancestor": true,
+  "baseline": "dd92fa6e22b3cd4bf692ca55573a1cdc0ad7141b",
+  "baseline_is_ancestor": true,
+  "git_head": "50b2ad1e3633a8ebdbba8e82b9b2cbc0834727b7",
+  "ok": true
+ },
+ "code": {
+  "git_head": "70f04c320f03a742844b62f5815681ba3cf3c4c7",
+  "code_sha256": {
+   "files": {
+    "src/offgrid_da/research_v2/r1b/s43.py": "e80cf921b7fde5bdcd13eb02a3ce5b602e4e77dc5b59c1b401d659750f8cd721",
+    "src/offgrid_da/research_v2/wb2.py": "0fc647e3f62da2638caa3d6b77e9ec69a7ce0bea4c228f6880f017fe1cb57f4e",
+    "scripts/research_v2_r1b_fix_s43.py": "34204f8d7b08fbe370858cacdef298d2b33d4a1438c2eb2ab6b28d3a9608d62c",
+    "src/offgrid_da/research_v2/r1b/train.py": "e2018fb037ecffbdae73e86cea8dbaacbbf422a59fed1af1bdcfa6a4ad717772",
+    "src/offgrid_da/research_v2/r1b/model.py": "bfc54857eb26247ad8961197be37837400c1e1fc65789e8b42439e3e80e14105",
+    "src/offgrid_da/research_v2/r1b/obs.py": "d7057aacd218c8bbc9c704cf66df1c91f11325bb0427979963e6ca2ad9a36cb9",
+    "src/offgrid_da/research_v2/r1b/data.py": "245d0a655fbf25447d05b4b92bd857b8523b083c7acd00c79293e4e8602bbec1",
+    "src/offgrid_da/research_v2/r1b/base.py": "1ef1863deb451cc6983716f4336a4403f851697a365eeaf423d8676643eef538",
+    "src/offgrid_da/research_v2/r1b/binding.py": "6c27c806e8a4fc96a1b4c04acd89af1808636e5f9145b7888bbb0ede87085252",
+    "src/offgrid_da/research_v2/metrics.py": "5945a5ebde588377508f24fd916ed0189b7f70c977dd9ce1dfb27366e1bbb698",
+    "src/offgrid_da/research_v2/stats.py": "851ba05de6e7b9261f5c2339c568215fec04294951f5d1cc7e9c528c41bae0b6",
+    "scripts/research_v2_r1b_fix_audit.py": "d5819099248edc2efa64a202c825e2ea924d04f29a8cc40447a4474dfda7bb99",
+    "scripts/research_v2_r1b_audit.py": "415da4f68160fbd567356ce2adfc5c941cc8b48443a88de62525d1d6394ec361",
+    "scripts/research_v2_r1b_prereg.py": "3f0fa7281f09e1d74ac2a670076d7839c346e4b3709bf7b3cdc459693113f7c4"
+   },
+   "sha256": "40601a4bdd47efbedf22a74328262f41249070102352f4a49a64d51ec6f57a8f",
+   "research_code_sha256": "bd22832e11e205063c569e8dcf36df7d5c5935ac951bab9a5f02cc71715d09d2"
+  },
+  "committed": true
+ },
+ "anchors": {
+  "42": {
+   "stations_csv": "74ae9963d276e49bab4a24bba73f7d01191a6b933e239c5e1f80bbcc5825cc87",
+   "a0_best": "8bfdb03ac601b859bd949fca350db28e2680343c05863856e5894f9e20d8dbb3",
+   "a0_selected": "bfbe5dfd9b02ad6fbf89f0f6983dc3967209fe39e6e202c580fb5c3d8f1f138f",
+   "meta_best": "d10edc7bb7882187b9f0193af2642b276676c0379ffcbf6680cb6fbec984a922",
+   "meta_last": "b6b86c1a96bf8dc542916b272a32c0b10e96c5ed778610fc6db8cd45f86d3b9b",
+   "meta_selected": "6f779d2a08ce697350e2304a189494ba451fd4c07d81d711f8c80f0cdd6bb8a0",
+   "meta_result": "9d900f2e49c382ccf609a78cef3b0843bbd8efced09ee122448a137bec4847a8",
+   "real_best": "37be17c8ac96945bf036fa1e9c50b5cd4626434c1071d2c145c7f6405a1c3c61",
+   "real_last": "a555fe75f5e751ea648e016b8e2d9387786eae6e4926f8867c535865d4499f75",
+   "real_selected": "01cc529abdbb68603232423a7fb48a4a60b199c710a58fcd2e163c3272cbdd61",
+   "final_jsonl": "3e748c285bc5a93178a998ecd8aa2dd5f516ac708ce5e4d10e4cc22aaef1974f",
+   "final_json": "bf58e01430edfb9250f0425aa5fcc41fee5176883c91973d14af2884393eba41",
+   "decision": "a438409725e5f842dc1f45c107cd8b26bf740d6625f3c1f8c7956babf27af19e",
+   "heldout": "7c1d90aea36d3f33f616d73e73a3aff9aa9638f5c8a6320e5bce113f67079f75",
+   "obs_stats_file": "fa52463542455cce228ca7b06e03638480d14b5929e2062122bebe281f37ef11",
+   "obs_stats_content": "f17ca2d67040a1139deb91faf9b4ec93f1911cf5d866cfdf75b41ce8fb89f7f2",
+   "obs_stats_ids": "b2cb39d87de381bccb592b08e825917a267858ea12a10aecf0374cc0391ed9f7",
+   "wb2_summary": "17aaeb38a8024e05b6e3d915cb5d09df9cc24c2f2a678537b28ed7dddf5fd452",
+   "wb2_rmse_csv": "40a1ac61ffcbd2aa02efa049cc6fc01defc4ef461147ec6b859577bead4a1e23",
+   "wb2_manifest": "f14f53f639827452d31fb977614e311a64cc9038f4847eb1418ed4c3f1901c1d"
+  },
+  "43": {
+   "stations_csv": "74ae9963d276e49bab4a24bba73f7d01191a6b933e239c5e1f80bbcc5825cc87",
+   "a0_best": "5aa38cd5af0db883e7a09b81b16a83e165cc4dc993738ad76bc0ccd347df3990",
+   "a0_selected": "95402e908d24772000ded45b2df699a05db2107490830b993960bdb567465d8c",
+   "meta_best": "d0ee72adef4aadadde7dddd33fd9a245d067cca88de890066ee57533a4c20cb2",
+   "meta_last": "0721c73b93cbbae59dbf34c3115217d243c0164e539ab154ae75e60e3d7570ce",
+   "meta_selected": "42564a6e67cd1c40290e7e3e54fd48b9e200b6045016bb5641b8cfa6c5bdc62c",
+   "meta_result": "3fe558f45f0a557473dfda1e21696b6bfdfbf78c1d203ca0ad4785fc6fcc22ee",
+   "meta_epochs": "1b7c24eda02ac931ba0ba776c6d6f1cc63f40859f270c8595eca8630552da6f6",
+   "old_final_jsonl": "90edd3d530b391b6753ddb5babced3a8549ec808451b874f93e468c290a603b5",
+   "old_heldout": "94c3510b1cce79a6b931a0cf21d732010cef791d22ccd15988d5ce07c2161d84",
+   "obs_stats_file": "55860c3c795400b1c4b360893bbfac87590e40b382f9d5cf96963b84a615bd5f",
+   "obs_stats_content": "6e33609d350dfd62138074503ee2a0b56f01293791c6e1cbde39b7571246e17b",
+   "obs_stats_ids": "b2cb39d87de381bccb592b08e825917a267858ea12a10aecf0374cc0391ed9f7"
+  }
+ },
+ "budget": {
+  "gpu_seconds_total": 21600.0,
+  "historical_gpu_seconds": 15200.7,
+  "cumulative_cap_gpu_seconds": 36800.7
+ },
+ "phases": [
+  "prereg",
+  "stats-xc",
+  "stats-cpu",
+  "sens",
+  "replay",
+  "smoke",
+  "close-p1",
+  "train",
+  "score",
+  "decide",
+  "status"
+ ],
+ "formal_phases": [
+  "stats-xc",
+  "sens",
+  "replay",
+  "train",
+  "score",
+  "decide"
+ ],
+ "consistency": {
+  "record": "outputs/consistency/20261227T065919Z_70f04c3_PASS.json",
+  "sha256": "42dc66992e9fc63e04b68de7a223258aecf2790dc573bf429538603b700e1b99",
+  "git_head": "70f04c320f03a742844b62f5815681ba3cf3c4c7",
+  "status": "PASS"
+ },
+ "scope": "S43_CONFIRMATION (plan §1–§4 only)",
+ "not_authorised": [
+  "R2 / any AIFS rollout / forecast / cycling",
+  "NC (A0) retraining or reselection",
+  "retraining META_s43 (reuse only) or REAL_s42",
+  "model / loss / KNN / statistics / sample / threshold / formula change",
+  "reading 2008–2017 / 2022 / 2023 numerics (re-hash included), 2024+",
+  "warm start from the old buggy REAL_s43 or any diagnostic weights",
+  "a second REAL_s43_fix training",
+  "changing or extending the old resume / rev6 authorisations"
+ ],
+ "history": [
+  {
+   "at": "2026-12-27T14:51:45",
+   "event": "rebind_code_and_record",
+   "previous_code": {
+    "git_head": "50b2ad1e3633a8ebdbba8e82b9b2cbc0834727b7",
+    "code_sha256": {
+     "files": {
+      "src/offgrid_da/research_v2/r1b/s43.py": "e80cf921b7fde5bdcd13eb02a3ce5b602e4e77dc5b59c1b401d659750f8cd721",
+      "src/offgrid_da/research_v2/wb2.py": "0fc647e3f62da2638caa3d6b77e9ec69a7ce0bea4c228f6880f017fe1cb57f4e",
+      "scripts/research_v2_r1b_fix_s43.py": "f99a6957e57b14622bb7a90df428f5ab712b14d1f01abebad3c363f532496eff",
+      "src/offgrid_da/research_v2/r1b/train.py": "e2018fb037ecffbdae73e86cea8dbaacbbf422a59fed1af1bdcfa6a4ad717772",
+      "src/offgrid_da/research_v2/r1b/model.py": "bfc54857eb26247ad8961197be37837400c1e1fc65789e8b42439e3e80e14105",
+      "src/offgrid_da/research_v2/r1b/obs.py": "d7057aacd218c8bbc9c704cf66df1c91f11325bb0427979963e6ca2ad9a36cb9",
+      "src/offgrid_da/research_v2/r1b/data.py": "245d0a655fbf25447d05b4b92bd857b8523b083c7acd00c79293e4e8602bbec1",
+      "src/offgrid_da/research_v2/r1b/base.py": "1ef1863deb451cc6983716f4336a4403f851697a365eeaf423d8676643eef538",
+      "src/offgrid_da/research_v2/r1b/binding.py": "6c27c806e8a4fc96a1b4c04acd89af1808636e5f9145b7888bbb0ede87085252",
+      "src/offgrid_da/research_v2/metrics.py": "5945a5ebde588377508f24fd916ed0189b7f70c977dd9ce1dfb27366e1bbb698",
+      "src/offgrid_da/research_v2/stats.py": "851ba05de6e7b9261f5c2339c568215fec04294951f5d1cc7e9c528c41bae0b6",
+      "scripts/research_v2_r1b_fix_audit.py": "d5819099248edc2efa64a202c825e2ea924d04f29a8cc40447a4474dfda7bb99",
+      "scripts/research_v2_r1b_audit.py": "415da4f68160fbd567356ce2adfc5c941cc8b48443a88de62525d1d6394ec361",
+      "scripts/research_v2_r1b_prereg.py": "3f0fa7281f09e1d74ac2a670076d7839c346e4b3709bf7b3cdc459693113f7c4"
+     },
+     "sha256": "e270b5eb0ae0fdd49a6b6d8d26bdc6c6fa2eea9bf6c3dc66f8793b0d14672669",
+     "research_code_sha256": "534b1c0138d22c72eb6cc40b6b80fa22f0c2914c2c343f6f9d5a4295d258c80b"
+    },
+    "committed": true
+   },
+   "previous_consistency": {
+    "record": "outputs/consistency/20261227T025236Z_50b2ad1_PASS.json",
+    "sha256": "fe221d0e9bf5a3dd6bfdadecadc909a1b2e32b444c8a7a3f5039813c94dc0d5b",
+    "git_head": "50b2ad1e3633a8ebdbba8e82b9b2cbc0834727b7",
+    "status": "PASS"
+   },
+   "reason": "decide summary KeyError fix after scoring; gated tree 101cf6c; scope/budget/anchors unchanged"
+  },
+  {
+   "at": "2026-12-27T14:55:49",
+   "event": "rebind_code_and_record",
+   "previous_code": {
+    "git_head": "101cf6c2c798718808ac6974c47977dcdfcb512b",
+    "code_sha256": {
+     "files": {
+      "src/offgrid_da/research_v2/r1b/s43.py": "e80cf921b7fde5bdcd13eb02a3ce5b602e4e77dc5b59c1b401d659750f8cd721",
+      "src/offgrid_da/research_v2/wb2.py": "0fc647e3f62da2638caa3d6b77e9ec69a7ce0bea4c228f6880f017fe1cb57f4e",
+      "scripts/research_v2_r1b_fix_s43.py": "de1fe7f94b899e715accd3ee38467349a6fa7686af616d7b83a42b93241debce",
+      "src/offgrid_da/research_v2/r1b/train.py": "e2018fb037ecffbdae73e86cea8dbaacbbf422a59fed1af1bdcfa6a4ad717772",
+      "src/offgrid_da/research_v2/r1b/model.py": "bfc54857eb26247ad8961197be37837400c1e1fc65789e8b42439e3e80e14105",
+      "src/offgrid_da/research_v2/r1b/obs.py": "d7057aacd218c8bbc9c704cf66df1c91f11325bb0427979963e6ca2ad9a36cb9",
+      "src/offgrid_da/research_v2/r1b/data.py": "245d0a655fbf25447d05b4b92bd857b8523b083c7acd00c79293e4e8602bbec1",
+      "src/offgrid_da/research_v2/r1b/base.py": "1ef1863deb451cc6983716f4336a4403f851697a365eeaf423d8676643eef538",
+      "src/offgrid_da/research_v2/r1b/binding.py": "6c27c806e8a4fc96a1b4c04acd89af1808636e5f9145b7888bbb0ede87085252",
+      "src/offgrid_da/research_v2/metrics.py": "5945a5ebde588377508f24fd916ed0189b7f70c977dd9ce1dfb27366e1bbb698",
+      "src/offgrid_da/research_v2/stats.py": "851ba05de6e7b9261f5c2339c568215fec04294951f5d1cc7e9c528c41bae0b6",
+      "scripts/research_v2_r1b_fix_audit.py": "d5819099248edc2efa64a202c825e2ea924d04f29a8cc40447a4474dfda7bb99",
+      "scripts/research_v2_r1b_audit.py": "415da4f68160fbd567356ce2adfc5c941cc8b48443a88de62525d1d6394ec361",
+      "scripts/research_v2_r1b_prereg.py": "3f0fa7281f09e1d74ac2a670076d7839c346e4b3709bf7b3cdc459693113f7c4"
+     },
+     "sha256": "bf820954dffe75a526c3594f8d88bfafba7a7208fc96fb99848e4a466511f426",
+     "research_code_sha256": "62662911a3c7b503d37d68601eaaccbe6a5466338e0e37de1c9e6e32cee3f2ba"
+    },
+    "committed": true
+   },
+   "previous_consistency": {
+    "record": "outputs/consistency/20261227T065023Z_101cf6c_PASS.json",
+    "sha256": "b42f031d8fdd9e0519f43333de7199b9f59529ac6f36dfd4c861bf66a2928600",
+    "git_head": "101cf6c2c798718808ac6974c47977dcdfcb512b",
+    "status": "PASS"
+   },
+   "reason": "decide console-summary expression fix after scoring; gated tree 65e6832; scope/budget/anchors unchanged"
+  },
+  {
+   "at": "2026-12-27T15:00:42",
+   "event": "rebind_code_and_record",
+   "previous_code": {
+    "git_head": "65e683273b72be8e3860fa7370889aa183173e3e",
+    "code_sha256": {
+     "files": {
+      "src/offgrid_da/research_v2/r1b/s43.py": "e80cf921b7fde5bdcd13eb02a3ce5b602e4e77dc5b59c1b401d659750f8cd721",
+      "src/offgrid_da/research_v2/wb2.py": "0fc647e3f62da2638caa3d6b77e9ec69a7ce0bea4c228f6880f017fe1cb57f4e",
+      "scripts/research_v2_r1b_fix_s43.py": "59465c7c9388b5bf20c4562a10a55411780181f204800b1a327cddb7082308af",
+      "src/offgrid_da/research_v2/r1b/train.py": "e2018fb037ecffbdae73e86cea8dbaacbbf422a59fed1af1bdcfa6a4ad717772",
+      "src/offgrid_da/research_v2/r1b/model.py": "bfc54857eb26247ad8961197be37837400c1e1fc65789e8b42439e3e80e14105",
+      "src/offgrid_da/research_v2/r1b/obs.py": "d7057aacd218c8bbc9c704cf66df1c91f11325bb0427979963e6ca2ad9a36cb9",
+      "src/offgrid_da/research_v2/r1b/data.py": "245d0a655fbf25447d05b4b92bd857b8523b083c7acd00c79293e4e8602bbec1",
+      "src/offgrid_da/research_v2/r1b/base.py": "1ef1863deb451cc6983716f4336a4403f851697a365eeaf423d8676643eef538",
+      "src/offgrid_da/research_v2/r1b/binding.py": "6c27c806e8a4fc96a1b4c04acd89af1808636e5f9145b7888bbb0ede87085252",
+      "src/offgrid_da/research_v2/metrics.py": "5945a5ebde588377508f24fd916ed0189b7f70c977dd9ce1dfb27366e1bbb698",
+      "src/offgrid_da/research_v2/stats.py": "851ba05de6e7b9261f5c2339c568215fec04294951f5d1cc7e9c528c41bae0b6",
+      "scripts/research_v2_r1b_fix_audit.py": "d5819099248edc2efa64a202c825e2ea924d04f29a8cc40447a4474dfda7bb99",
+      "scripts/research_v2_r1b_audit.py": "415da4f68160fbd567356ce2adfc5c941cc8b48443a88de62525d1d6394ec361",
+      "scripts/research_v2_r1b_prereg.py": "3f0fa7281f09e1d74ac2a670076d7839c346e4b3709bf7b3cdc459693113f7c4"
+     },
+     "sha256": "f3d6f9c3b17e0f1d11b02f8a6f8f45282308716c0923f41d13b0c71c116a3e65",
+     "research_code_sha256": "b5b716033a9a39d548048ff184978823f15d7ba0aee416e6ce40e98bd96f4988"
+    },
+    "committed": true
+   },
+   "previous_consistency": {
+    "record": "outputs/consistency/20261227T065427Z_65e6832_PASS.json",
+    "sha256": "939ec66758a65c08a26fdf922156045fc63b9c63fbf75946ffed37f966f51a22",
+    "git_head": "65e683273b72be8e3860fa7370889aa183173e3e",
+    "status": "PASS"
+   },
+   "reason": "heldout per-day summary key typo + CSV seed column fix in decide; re-gated tree 70f04c3; scope/budget/anchors/checkpoints/scoring outputs unchanged"
+  }
+ ]
+}
