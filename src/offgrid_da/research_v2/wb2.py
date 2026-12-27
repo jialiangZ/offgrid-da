@@ -189,12 +189,25 @@ def headline_from_records(fin: dict, per: list[dict], arms, n_cycles: int, den_u
 
 # ---------------------------------------------------------------------------------------------- bootstrap
 def metric_gain_series(sse_new: np.ndarray, sse_ref: np.ndarray, idx_sets: list[np.ndarray], den_unit: float, chs) -> np.ndarray:
-    """Per resample: both arms' RMSE from the pooled SSE over the SAME selected cycles and the SAME denominator, then gain% = 100 (ref − new)/ref."""
+    """Per resample: both arms' RMSE from the pooled SSE over the SAME selected cycles and the SAME denominator, then gain% = 100 (ref − new)/ref.
+    ``chs``: channel names whose cos-lat SSE are summed (one for a scalar, u+v for a wind vector); ``"ws10"``: the per-cycle speed-modulus SSE (1-D arrays,
+    ``sse_extra.ws10`` of the records)."""
+    if chs == "ws10":
+        return sse1d_gain_series(sse_new, sse_ref, idx_sets, den_unit)
     ix = [MT.IDX[c] for c in chs]
     out = np.empty(len(idx_sets), dtype=np.float64)
     for i, idx in enumerate(idx_sets):
         den = len(idx) * float(den_unit)
         out[i] = gain_pct(scalar_rmse(sse_new[idx][:, ix].sum(axis=1), den), scalar_rmse(sse_ref[idx][:, ix].sum(axis=1), den))
+    return out
+
+
+def sse1d_gain_series(sse_new: np.ndarray, sse_ref: np.ndarray, idx_sets: list[np.ndarray], den_unit: float) -> np.ndarray:
+    """The same paired gain for a quantity whose per-cycle SSE is one number (WS10's per-point speed-modulus SSE): pooled over the selected cycles, one denominator."""
+    sse_new = np.asarray(sse_new, dtype=np.float64); sse_ref = np.asarray(sse_ref, dtype=np.float64); out = np.empty(len(idx_sets), dtype=np.float64)
+    for i, idx in enumerate(idx_sets):
+        den = len(idx) * float(den_unit)
+        out[i] = gain_pct(scalar_rmse(sse_new[idx], den), scalar_rmse(sse_ref[idx], den))
     return out
 
 
@@ -208,21 +221,27 @@ def j_gain_series(sse_new: np.ndarray, sse_ref: np.ndarray, idx_sets: list[np.nd
     return out
 
 
-def headline_gains(table: dict, sse: dict, idxs_by_block: dict, pairs: dict, den_unit: float, primary=("REAL_vs_META", "REAL_vs_NC"), bonferroni=(1.25, 98.75)) -> tuple[dict, list[dict]]:
+def headline_gains(table: dict, sse: dict, idxs_by_block: dict, pairs: dict, den_unit: float, primary=("REAL_vs_META", "REAL_vs_NC"), bonferroni=(1.25, 98.75), extra_sse: dict | None = None) -> tuple[dict, list[dict]]:
     """Paired relative gains of every COMPUTED headline metric: point estimate, a 95 % summary on every block length of ``idxs_by_block`` ({7: …, 3: …, 14: …})
     and a Bonferroni interval over the two ``primary`` comparisons on the main (first) block length.  Each comparison binds its OWN two arms by name — a
-    sensitivity column that silently reused another comparison's arms is the counter-example in the tests.  Returns (gains, flat rows for the CSV)."""
+    sensitivity column that silently reused another comparison's arms is the counter-example in the tests.  ``extra_sse`` = {"ws10": {arm: per-cycle
+    speed-modulus SSE (cycles,)}} serves WS10 (``sse[arm]`` carries channels only).  Returns (gains, flat rows for the CSV)."""
     blocks = list(idxs_by_block); main_L = blocks[0]
+    extra_sse = extra_sse or {}
     gains, rows = {}, []
     for m, row in table.items():
         if row["status"] != "COMPUTED":
             continue
-        chs = row["channels"]; g = {"unit": row["unit"], "channels": list(chs)}
+        chs = "ws10" if m == "WS10" else row["channels"]
+        if m == "WS10" and not all(k in extra_sse.get("ws10", {}) for k in sse):
+            raise ValueError("WS10 needs the per-cycle speed-modulus SSE of every arm (extra_sse['ws10'][arm])")
+        src = extra_sse["ws10"] if m == "WS10" else sse
+        g = {"unit": row["unit"], "channels": list(row["channels"])}
         g["point_pct"] = {p: gain_pct(row["rmse"][a], row["rmse"][b]) for p, (a, b) in pairs.items()}
         for L in blocks:
-            g[f"block_{L}d"] = {p: summarize(metric_gain_series(sse[a], sse[b], idxs_by_block[L], den_unit, chs)) for p, (a, b) in pairs.items()}
+            g[f"block_{L}d"] = {p: summarize(metric_gain_series(src[a], src[b], idxs_by_block[L], den_unit, chs)) for p, (a, b) in pairs.items()}
         g["bonferroni"] = {"level": f"{bonferroni[1] - bonferroni[0]:g}%", "block_days": main_L,
-                           "pairs": {p: summarize(metric_gain_series(sse[pairs[p][0]], sse[pairs[p][1]], idxs_by_block[main_L], den_unit, chs), *bonferroni) for p in primary}}
+                           "pairs": {p: summarize(metric_gain_series(src[pairs[p][0]], src[pairs[p][1]], idxs_by_block[main_L], den_unit, chs), *bonferroni) for p in primary}}
         gains[m] = g
         for p, (a, b) in pairs.items():
             r_ = {"metric": m, "unit": row["unit"], "comparison": p, "rmse_new": row["rmse"][a], "rmse_ref": row["rmse"][b], "gain_pct": g["point_pct"][p], "n_boot": g[f"block_{main_L}d"][p]["n"], "block_days": main_L}

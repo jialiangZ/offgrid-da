@@ -713,3 +713,28 @@ areas:
         tests:
           - tests/test_consistency_contracts.py::test_config_paths_are_cwd_stable_and_seeds_reproducible
         evidence: [analytic, invariance]
+
+  - id: substage.s43_confirmation
+    title: R1b-fix S43_CONFIRMATION — seed-aware substage, seed binding, WS10 speed-modulus SSE, shared-block joint two-seed decision
+    paths:
+      - src/offgrid_da/research_v2/r1b/s43.py
+      - scripts/research_v2_r1b_fix_s43.py
+    invariants:
+      - id: s43_seed_binding_ws10_joint_decision
+        statement: >-
+          The seed-43 confirmation substage (docs/RESEARCH_V2_R1BFix_S43_CONFIRMATION_PLAN.md) never reuses or extends the old rev6 / resume
+          authorisation: its anchors (A0_s42/s43, META_s42/s43, REAL_s42_fix, locked obs_stats, old per-cycle records, WB2 tables) are full-sha
+          pinned; a checkpoint from the other seed, the other seed's observation statistics or the other seed's epoch order is refused; WS10 uses
+          the per-cycle per-point speed-modulus SSE (never the U / V component SSE); the two seeds are aligned on the same 1,460 cycles / arms /
+          denominator; the joint gain is the arithmetic mean of the per-seed gains recomputed from each seed's own pooled SSE on the SAME day blocks
+          (never a concatenation of the seeds' cycles); decide_core produces the J / seven-headline / protections / stability / held-out /
+          single-seed §5.1 / dual verdict following the pre-registered table.
+        tests:
+          - tests/test_research_v2_r1b_fix_s43.py::test_s43_plan_is_pinned_and_checks_pass
+          - tests/test_research_v2_r1b_fix_s43.py::test_seed_binding_refuses_other_seed_checkpoint_statistics_and_order
+          - tests/test_research_v2_r1b_fix_s43.py::test_ws10_gain_uses_the_per_cycle_speed_sse_not_the_components
+          - tests/test_research_v2_r1b_fix_s43.py::test_joint_gain_is_the_mean_of_per_seed_gains_never_a_concatenation
+          - tests/test_research_v2_r1b_fix_s43.py::test_two_seed_alignment_refuses_mismatched_cycles_denominators_and_missing_ws10
+          - tests/test_research_v2_r1b_fix_s43.py::test_decide_core_full_chain_analytic_two_seed_and_all_verdict_branches
+          - tests/test_research_v2_r1b_fix_s43.py::test_decide_core_refuses_ws10_missing_from_records_and_j_direction_fixed_by_name
+        evidence: [analytic, counter_example, invariance]
