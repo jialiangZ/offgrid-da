@@ -144,7 +144,7 @@ class R2Binding:
                 raise StaleCacheError(f"no R2 input lock {lp} (run prereg first)")
             lock = json.loads(lp.read_text())
         self.lock = lock; self.audit: list[dict] = []
-        self._v1_manifest = None; self._view_meta = None; self._freeze = None
+        self._v1_manifest_data = None; self._view_meta = None; self._freeze = None
 
     # ------------------------------------------------------------------ metadata
     def _note(self, **kw):
@@ -163,7 +163,7 @@ class R2Binding:
         return self._freeze
 
     def _v1_manifest(self):
-        if self._v1_manifest is None:
+        if self._v1_manifest_data is None:
             p = self.v1_backgrounds_root / "manifest.json"
             if not p.is_file():
                 raise StaleCacheError(f"V1 assembled background manifest missing: {p}")
@@ -171,8 +171,8 @@ class R2Binding:
             for s in doc["samples"]:
                 sid = pd.Timestamp(s["valid_utc"]).strftime("%Y%m%dT%HZ")
                 by[sid] = s
-            self._v1_manifest = {"doc": doc, "by_id": by, "path": p, "sha256": _file_sha(p)}
-        return self._v1_manifest
+            self._v1_manifest_data = {"doc": doc, "by_id": by, "path": p, "sha256": _file_sha(p)}
+        return self._v1_manifest_data
 
     def _views_meta(self, src: str) -> dict:
         if self._view_meta is None:
@@ -381,6 +381,8 @@ class R2Binding:
         if getattr(tcoord, "tz", None) is not None:
             tcoord = tcoord.tz_localize(None)
         target = pd.Timestamp(b.extra["target_valid"])
+        if getattr(target, "tzinfo", None) is not None:
+            target = target.tz_localize(None)
         if target not in set(tcoord):
             raise ContentError(f"{p}: target valid time {target} absent from the time coordinate")
         self._note(decision="open_era5", sample_id=sample_id, kind=kind, path=str(p), target_valid=b.extra["target_valid"], sha256=b.sha256)

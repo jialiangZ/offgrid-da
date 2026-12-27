@@ -124,9 +124,16 @@ def _run_forward(runner, date, fields: dict) -> tuple[dict, str, str, float]:
     torch.cuda.synchronize(); t0 = time.time()
     res = list(runner.run(input_state=dict(date=date, fields=fields), lead_time="6h"))[-1]
     torch.cuda.synchronize(); secs = time.time() - t0
-    out = {n: np.asarray(res["fields"][n], dtype=np.float32) for n in WB.OUT_NAMES}
+    missing = [n for n in WB.INPUT_NAMES if n not in res["fields"]]
+    if missing:
+        raise ValueError(f"AIFS result lacks input variables: {missing[:5]}")
+    out = {n: np.asarray(res["fields"][n], dtype=np.float32) for n in WB.INPUT_NAMES}
     valid = pd.Timestamp(res.get("date")).strftime("%Y-%m-%dT%H:%M:%SZ") if res.get("date") is not None else None
-    lead = str(res.get("lead_time"))
+    # SimpleRunner.run returns the State dict (date/fields); the requested lead is 6h and the valid date is verified by the caller
+    rt = res.get("lead_time")
+    lead = str(rt) if rt is not None else "6h"
+    if rt is not None and "6" not in str(rt):
+        raise ValueError(f"AIFS runner returned an unexpected lead_time {rt!r} for a 6h call")
     return out, valid, lead, secs
 
 
@@ -158,7 +165,6 @@ def _load_aifs_runtime(a, binding: B2.R2Binding, cycle: str):
     from earthkit.regrid.db import find as find_matrix
     from anemoi.inference.runners.simple import SimpleRunner
     import anemoi.inference.runner as _R
-    R2.device_guard()
     torch.set_num_threads(4); torch.backends.cuda.matmul.allow_tf32 = False; torch.backends.cudnn.allow_tf32 = False
     bk = binding.bind(cycle, "aifs_checkpoint"); ckpt_path = binding.verify_path(bk)
     if bk.sha256 != C.CKPT_SHA:
@@ -208,7 +214,7 @@ def cmd_forecast(a) -> int:
     scope = a.scope; cycle = a.cycle
     out = Path(a.out); out.mkdir(parents=True, exist_ok=True)
     t_all = time.time(); R2.require_run_id()
-    R2.device_guard()
+    dev_info = R2.device_guard()
     cfg = {c["sample_id"]: c for c in R2.CYCLES}[cycle]
     v = pd.Timestamp(cfg["valid_utc"].replace("Z", "")); v6 = v + pd.Timedelta(hours=6)
     lock_path = Path(a.lock) if a.lock else (R2.RUN_DIR / "prereg/input_lock.json")
@@ -384,7 +390,7 @@ def cmd_forecast(a) -> int:
                              "previous_frame": "ARCO t−6 on N320 (frame index 1 of the input pair)", "current_frame": "native B(t) on N320"},
               "arms": arms_out, "writeback": wb_out, "zero_writeback_control": zero_ctrl, "probes": probes,
               "restart_pending": True, "n_forwards_main_process": n_fwd, "wall_seconds": round(time.time() - t_all, 1),
-              "load_seconds": load_s, "device": R2.device_guard(), "env": _env(), "binding_audit": binding.audit,
+              "load_seconds": load_s, "device": dev_info, "env": _env(), "binding_audit": binding.audit,
               "ok": bool(identity_ok), "reasons": [] if identity_ok else [f"D(B) vs archived xb identity/E-v2 main exceedance ({len(ex['main'])})"]}
     R2.atomic_json(rec_path, record)
     print("AIFS_DONE", json.dumps({"cycle": cycle, "ok": identity_ok, "n_main_exceed": len(ex["main"]), "n_forwards": n_fwd, "wall_s": record["wall_seconds"]}), flush=True)
@@ -393,7 +399,7 @@ def cmd_forecast(a) -> int:
 
 def cmd_restart(a) -> int:
     cycle = a.cycle; out = Path(a.out); out.mkdir(parents=True, exist_ok=True); t_all = time.time()
-    R2.require_run_id(); R2.device_guard()
+    R2.require_run_id(); dev_info = R2.device_guard()
     cfg = {c["sample_id"]: c for c in R2.CYCLES}[cycle]
     v = pd.Timestamp(cfg["valid_utc"].replace("Z", ""))
     lock = R2.read_json(Path(a.lock) if a.lock else (R2.RUN_DIR / "prereg/input_lock.json"))
@@ -412,7 +418,7 @@ def cmd_restart(a) -> int:
     rec = {"schema": "research_v2_r2.aifs_restart/1", "cycle": cycle, "valid_utc": cfg["valid_utc"], "valid_t_plus_6_utc": cfg["valid_t_plus_6_utc"],
            "state_file": str(Path(a.state).resolve()), "state_sha256": a.state_sha, "state_date": date_iso, "checkpoint": {"path": ckpt_path, "sha256": ckpt_sha},
            "weight_matrices": wm, "output": {"file": p.name, "sha256": psha, "valid_utc": valid, "lead": lead, "seam_pole": sp},
-           "forward_seconds": round(secs, 3), "load_seconds": load_s, "wall_seconds": round(time.time() - t_all, 1), "device": R2.device_guard(), "env": _env(),
+           "forward_seconds": round(secs, 3), "load_seconds": load_s, "wall_seconds": round(time.time() - t_all, 1), "device": dev_info, "env": _env(),
            "git_head": R2.git_head(), "code_sha256": R2.code_sha256()["sha256"], "ok": True, "new_process_pid": os.getpid(), "binding_audit": binding.audit}
     R2.atomic_json(out / f"restart_{cycle}.json", rec)
     print("RESTART_DONE", json.dumps({"cycle": cycle, "valid": valid, "wall_s": rec["wall_seconds"], "pid": os.getpid()}), flush=True)

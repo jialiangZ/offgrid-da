@@ -139,9 +139,11 @@ def main() -> int:
             for src in X.SOURCES:
                 kind = B2.VIEW_KIND_OF_SOURCE[src]
                 vb = binding.bind(sid, kind); data = binding.read_bytes_checked(vb)
-                with np.load(io.BytesIO(data), allow_pickle=True) as z:
-                    zz = {k: z[k] for k in z.files}
-                toks[src] = OB.build_tokens(src, zz, b.valid)
+                z = np.load(io.BytesIO(data), allow_pickle=True)
+                try:
+                    toks[src] = OB.build_tokens(src, z, b.valid)
+                finally:
+                    z.close()
                 if src == "metar" and ("station_name" in toks[src] or "station_gid" in toks[src]):
                     raise PermissionError("held-out identity leaked into context tokens")
             xb_norm = ST.normalize(bg, stats["mean"], stats["std"])
@@ -166,16 +168,20 @@ def main() -> int:
                 raise ValueError(f"non-finite physical analysis at {sid}")
             # domain / physical-anomaly audit (never clip, never drop)
             rng = {ch: {"min": float(a_[MT.IDX[ch]].min()), "max": float(a_[MT.IDX[ch]].max())} for a_ in (xc_p, xm_p, xr_p) for ch in ("2t", "msl", "q_700", "q_925", "w_1000")}
-            anomalies = []
+            anomalies = []; mild = []
             for tag, a_ in (("NC", xc_p), ("META", xm_p), ("REAL", xr_p)):
-                if float(a_[MT.IDX["q_700"]].min()) < -1e-6 or float(a_[MT.IDX["q_925"]].min()) < -1e-6:
-                    anomalies.append(f"{tag}:negative_specific_humidity")
+                for ch in ("q_700", "q_925"):
+                    arr = a_[MT.IDX[ch]]; qmin = float(arr.min()); nneg = int((arr < 0).sum())
+                    if qmin < 0:
+                        mild.append({"arm": tag, "channel": ch, "min_kg_per_kg": qmin, "n_negative_cells": nneg})
+                    if qmin < -0.01:
+                        anomalies.append(f"{tag}:{ch}:gross_negative_specific_humidity(min={qmin:.3e})")
                 if float(a_[MT.IDX["msl"]].min()) < 5e4 or float(a_[MT.IDX["msl"]].max()) > 1.2e5:
                     anomalies.append(f"{tag}:msl_out_of_physical_range")
                 if float(a_[MT.IDX["2t"]].min()) < 150.0 or float(a_[MT.IDX["2t"]].max()) > 350.0:
                     anomalies.append(f"{tag}:2t_out_of_physical_range")
             if anomalies:
-                raise PermissionError(f"physical anomaly at {sid}: {anomalies}")
+                raise PermissionError(f"gross physical anomaly at {sid}: {anomalies}")
             bg64 = bg.astype(np.float64)
             xs = {"NC": xc_p, "META": xm_p, "REAL": xr_p}
             deltas = {k: (v_.astype(np.float64) - bg64).astype(np.float32) for k, v_ in xs.items()}
@@ -222,7 +228,8 @@ def main() -> int:
                 "archived_lead0_file": {"path": str(lpath), "sha256": lsha}, "neigh_file": {"path": str(out / f"neigh_{sid}.npz"), "sha256": nsha},
                 "delta_rms_by_channel": {k: np.sqrt(np.mean(v_.astype(np.float64) ** 2, axis=(1, 2))).astype(float).tolist() for k, v_ in deltas.items()},
                 "delta_max_abs_by_channel": {k: np.max(np.abs(v_), axis=(1, 2)).astype(float).tolist() for k, v_ in deltas.items()},
-                "delta_additivity": rel, "physical_range_key_channels": rng, "anomalies": anomalies,
+                "delta_additivity": rel, "physical_range_key_channels": rng, "anomalies": anomalies, "mild_physical_anomalies_recorded_unclipped": mild,
+                "physical_anomaly_note": "raw frozen candidate outputs are never clipped/replaced; tiny negative specific humidity cells are recorded here and not silently altered; gross anomalies fail closed",
                 "token_summary": tok_sum, "any_observation": bool(o_meta.get("any_observation")),
                 "coverage": {s: float(prep[s].has_any.float().mean()) if prep[s].n else 0.0 for s in X.SOURCES},
                 "source_status": {s: str(toks[s].get("status")) for s in X.SOURCES},

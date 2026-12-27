@@ -135,6 +135,8 @@ def main() -> int:
     for kind in ("static_npz", "static_manifest", "static_standardization", "state_stats", "loss_weights", "v1_freeze", "thresholds_e2"):
         binding.frozen_path_verified(kind)
     stats_d = ST.decade_stats(); static = ST.StaticFields()
+    mean_t = torch.as_tensor(stats_d["mean"], dtype=torch.float32, device=device)[None, :, None, None]
+    std_t = torch.as_tensor(stats_d["std"], dtype=torch.float32, device=device)[None, :, None, None]
     masks = {k: np.asarray(v, dtype=bool) for k, v in static.strata().items()}
     latw = MT.lat_weights(device); latw_np = MT.LAT_W[:, None]
     mask_t = {k: torch.as_tensor(v, device=device) for k, v in masks.items()}
@@ -163,6 +165,13 @@ def main() -> int:
     def target_arr(ds, target):
         return RL._target_from_ds(ds, target)
 
+    def target_tensor_frozen(targ_np: np.ndarray):
+        """Frozen evaluation representation (same as S43 EvalPairs -> phys(y)): physical ERA5 -> decade normalize float32 ->
+        torch float32 denormalise with the same std/mean; keeps archived lead0 SSE bitwise equal to the frozen S43 records."""
+        tgn = ST.normalize(targ_np, stats_d["mean"], stats_d["std"])
+        y = torch.from_numpy(np.ascontiguousarray(tgn)).to(device)[None]
+        return y * std_t + mean_t
+
     def eval_field(field: np.ndarray, targ_t: torch.Tensor, out_name: str | None = None):
         pf = torch.from_numpy(np.ascontiguousarray(field)).to(device)[None]
         sse = MT.sse_channels(pf, targ_t, latw).cpu().numpy()
@@ -170,7 +179,7 @@ def main() -> int:
         u_p = field[MT.IDX["10u"]].astype(np.float64); v_p = field[MT.IDX["10v"]].astype(np.float64)
         u_t = targ_t[0, MT.IDX["10u"]].double().cpu().numpy(); v_t = targ_t[0, MT.IDX["10v"]].double().cpu().numpy()
         latw_grid = latw[0, 0, :, 0][:, None].expand(121, 240)
-        e = torch.sqrt(pf[0, MT.IDX["10u"]].double() ** 2 + pf[0, MT.IDX["10v"]].double() ** 2) - torch.sqrt(targ_t[0, MT.IDX["10u"]].double() ** 2 + targ_t[0, MT.IDX["10v"]].double() ** 2)
+        e = torch.sqrt(pf[:, MT.IDX["10u"]].double() ** 2 + pf[:, MT.IDX["10v"]].double() ** 2) - torch.sqrt(targ_t[:, MT.IDX["10u"]].double() ** 2 + targ_t[:, MT.IDX["10v"]].double() ** 2)
         ws1 = float(((e * e) * latw_grid).sum().item())
         ws2 = float(W.speed_sse(u_p, v_p, u_t, v_t, latw_np))
         strata = {}; ws_strata = {}
@@ -199,7 +208,7 @@ def main() -> int:
     anchor_map = {("BG", 0, "bg"): "bg", ("NC", 42, "nc"): "nc", ("META", 42, "META_ema"): "META_ema", ("REAL", 42, "REAL_ema"): "REAL_ema",
                   ("NC", 43, "nc"): "nc", ("META", 43, "META_ema"): "META_ema", ("REAL", 43, "REAL_ema"): "REAL_ema"}
     CV.validate_thresholds(th)
-    records = []; noise_rows = []; control_rows = []; control_checks = []; mechanism_rows = []
+    records = []; noise_rows = []; control_rows = []; control_checks = []; mechanism_rows = []; target_rt_max = 0.0
     regen_rows = []; mapping_rows = []; inc_rows = []; fid_summary = []
     per_cycle_summary = []; tfid = 0.0
     for ci, sid in enumerate(ids):
@@ -216,8 +225,10 @@ def main() -> int:
         # targets (only here in the evaluation process)
         ds_t, t_t = open_era5(sid, "era5_t"); targ_t = target_arr(ds_t, t_t)
         ds_t6, t_t6 = open_era5(sid, "era5_t6"); targ_t6 = target_arr(ds_t6, t_t6)
-        targ_t_t = torch.from_numpy(np.ascontiguousarray(targ_t)).to(device)[None]
-        targ_t6_t = torch.from_numpy(np.ascontiguousarray(targ_t6)).to(device)[None]
+        targ_t_t = target_tensor_frozen(targ_t); targ_t6_t = target_tensor_frozen(targ_t6)
+        target_rtdiff = {"t": float((targ_t_t[0] - torch.from_numpy(np.ascontiguousarray(targ_t)).to(device)).abs().max().item()),
+                         "t6": float((targ_t6_t[0] - torch.from_numpy(np.ascontiguousarray(targ_t6)).to(device)).abs().max().item())}
+        target_rt_max = max(target_rt_max, target_rtdiff["t"], target_rtdiff["t6"])
         # archived background (also for BG archived lead0 and fidelity)
         bg_b = binding.bind(sid, "background"); bg_bytes = binding.read_bytes_checked(bg_b)
         xb = load_bg_bytes(bg_bytes)
@@ -231,10 +242,11 @@ def main() -> int:
             with np.load(fp, allow_pickle=False) as z:
                 for k in ("NC", "META", "REAL"):
                     archived[(k, s)] = np.ascontiguousarray(z[k])
-        # --- archived lead0 evaluation
+        # --- archived lead0 evaluation (BG archived follows the frozen normalized-state representation used by S43)
+        xb_arch_eval = (torch.from_numpy(np.ascontiguousarray(ST.normalize(xb, stats_d["mean"], stats_d["std"]))).to(device)[None].float() * std_t + mean_t)[0].detach().cpu().numpy().astype(np.float32)
         for arm, seed, kind_key in (("BG", 0, None), ("NC", 42, "NC"), ("META", 42, "META"), ("REAL", 42, "REAL"),
                                      ("NC", 43, "NC"), ("META", 43, "META"), ("REAL", 43, "REAL")):
-            field = xb if arm == "BG" else archived[(kind_key, seed)]
+            field = xb_arch_eval if arm == "BG" else archived[(kind_key, seed)]
             sse, ws1, ws2, strata, ws_strata = eval_field(field, targ_t_t)
             arm_name = "BG" if arm == "BG" else f"{arm}{seed}"
             rec = _cond_record(ctx, sid=sid, valid_utc=cfg["valid_utc"], seed=seed, arm=arm_name, rep=1, lead="0_archived", role="main",
@@ -288,8 +300,8 @@ def main() -> int:
                              "with_ws10_sse": float(((e_n * e_n) * neigh_t.double()).sum().item()),
                              "without_ws10_sse": float(((e_n * e_n) * (~neigh_t).double()).sum().item()),
                              "mask_source": "context KNN coverage union (any source, 1000 km; positions/flags only)",
-                             "cells_with_coslat": float((latw[0, 0, :, 0][:, None] * neigh_mask.astype(np.float64)).sum()),
-                             "cells_without_coslat": float((latw[0, 0, :, 0][:, None] * (~neigh_mask).astype(np.float64)).sum())}
+                             "cells_with_coslat": float((latw_np * neigh_mask.astype(np.float64)).sum()),
+                             "cells_without_coslat": float((latw_np * (~neigh_mask).astype(np.float64)).sum())}
                 records.append(_cond_record(ctx, sid=sid, valid_utc=cfg["valid_t_plus_6_utc"], seed=seed, arm=arm_name, rep=rep, lead="6", role="main",
                                             sse=sse, ws1=ws1, ws2=ws2, strata=strata, ws_strata=ws_strata, src_file=str(fp.name), src_sha=R2.sha_file(fp), target_valid=cfg["valid_t_plus_6_utc"],
                                             neigh=neigh))
@@ -379,6 +391,8 @@ def main() -> int:
         "schema": "research_v2_r2.score_summary/1", "experiment_id": R2.EXP_ID, "run_id": R2.RUN_ID, "scope": scope, "ids": ids, "n_cycles": len(ids),
         "n_records": len(records), "records_sha256": R2.sha_file(rec_path), "den_unit": float(MT.DEN_UNIT), "strata_den": strata_den,
         "ws10_crosscheck_max_abs_diff": ws_cross_max, "ws10_crosscheck_ok": bool(ws_cross_max <= 1e-9 * max(1.0, MT.DEN_UNIT)),
+        "target_representation": "frozen S43 normalized-decade float32 -> torch float32 denorm (same evaluation contract); raw physical ERA5 target differs by <= target_roundtrip_max_abs",
+        "target_roundtrip_max_abs": target_rt_max,
         "control_gate_ok": bool(control_ok), "control_checks": [{k: c[k] for k in ("cycle", "pair", "n_main", "n_alarm")} for c in control_checks],
         "control_checks_detail": str(out / "control_checks.json"), "anchor_s43_lead0": anchor, "anchor_s43_ok": bool(anchor_ok),
         "fidelity_files": paths, "n_anchor_records_expected": len(ids), "git_head": R2.git_head(), "code_sha256": R2.code_sha256()["sha256"],

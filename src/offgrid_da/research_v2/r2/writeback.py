@@ -149,10 +149,10 @@ def apply_increment(fields: dict, delta15: np.ndarray, z_in, names=None, chunk: 
             name = names[i]
             if name not in fields:
                 continue
-            post = fields[name][1].astype(np.float64); new = (post + d320[row]).astype(np.float32)
+            post = fields[name][1].astype(np.float64); exact = post + d320[row]; new = exact.astype(np.float32)
             if not np.isfinite(new).all():
                 raise ValueError(f"non-finite native field after writeback: {name}")
-            err = np.abs(new.astype(np.float64) - post - d320[row]); tol = 2.0 * ulp32(fields[name][1])
+            err = np.abs(new.astype(np.float64) - exact); tol = 2.0 * ulp32(new)   # rounding of the exact float64 sum to float32 (≤0.5 ULP of result)
             di = delta15[i]
             const = bool(np.all(di == di[0, 0]))
             pre_err = float(np.abs(up[row].astype(np.float64) - di[0, 0]).max()) if const else None

@@ -130,6 +130,72 @@ def _probe_response(scope: str, ids: list[str]) -> dict:
     return {"path": str(path), "sha256": _sha(path), "all_ok": all_ok}
 
 
+
+def _finish_diag(scope: str, gpu: int, ids: list[str], lock_p: Path) -> int:
+    base = R2.RUN_DIR / scope
+    score_sum = R2.read_json(base / "score/score_summary.json")
+    pr = _probe_response(scope, ids)
+    selfcheck = R2.read_json(base / "selfcheck.json") if (base / "selfcheck.json").is_file() else {"ok": False}
+    # real measured cost + projection of the complete 48-cycle formal run (all diagnostic attempts count in the budget; projection uses last rc=0 measurements)
+    all_ev = [e for e in R2.ledger_events() if e.get("scope") == scope and float(e.get("gpu_seconds", 0) or 0) > 0]
+    used_diag = sum(float(e["gpu_seconds"]) for e in all_ev)
+    good = [e for e in all_ev if int(e.get("rc", -1)) == 0]
+    def last_by_sample(stage: str, samples: list[str]) -> list[float]:
+        out = []
+        for sid in samples:
+            hits = [float(e["gpu_seconds"]) for e in good if e.get("stage") == stage and e.get("sample_id") == sid]
+            if not hits:
+                raise RuntimeError(f"no successful {stage} ledger event for {sid}")
+            out.append(hits[-1])
+        return out
+    main_wall = last_by_sample("R2-diag-aifs-main", ids)
+    rest_wall = last_by_sample("R2-diag-aifs-restart", ids)
+    da_wall = last_by_sample("R2-diag-da", [f"s{s}" for s in R2.SEEDS])
+    score_hits = [float(e["gpu_seconds"]) for e in good if e.get("stage") == "R2-diag-score"]
+    if not score_hits:
+        raise RuntimeError("no successful R2-diag-score ledger event")
+    score_wall = score_hits[-1]
+    probe_fwd = []
+    for sid in ids:
+        rec = R2.read_json(base / f"aifs/cycle_{sid}/cycle_record_{sid}.json")
+        probe_fwd.append(sum(float(p["forward_seconds"]) for p in rec.get("probes", {}).values()))
+    main_proj = [max(0.0, m - p) for m, p in zip(main_wall, probe_fwd)]
+    proj = 48.0 * (sum(main_proj) / max(1, len(main_proj)) + sum(rest_wall) / max(1, len(rest_wall))) \
+        + 2.0 * 48.0 * (sum(da_wall) / max(1, len(da_wall)) / float(len(ids))) + (score_wall / float(len(ids))) * 48.0
+    proj_safe = proj * 1.25
+    remaining = R2.BUDGET_GPU_SECONDS - R2.gpu_seconds_used()
+    gates = {
+        "all_4_diag_cycles": len(ids) == 4 and all((base / f"aifs/cycle_{sid}/cycle_record_{sid}.json").is_file() for sid in ids),
+        "identities_ok": all(R2.read_json(base / f"aifs/cycle_{sid}/cycle_record_{sid}.json").get("identity_vs_archived_xb", {}).get("ok") for sid in ids),
+        "writeback_and_zero_ok": all(R2.read_json(base / f"aifs/cycle_{sid}/cycle_record_{sid}.json").get("ok") for sid in ids),
+        "restart_ok": all(R2.read_json(base / f"aifs/cycle_{sid}/restart_{sid}.json").get("ok") for sid in ids),
+        "score_ok": bool(score_sum.get("ok")), "anchor_s43_ok": bool(score_sum.get("anchor_s43_ok")), "control_gate_ok": bool(score_sum.get("control_gate_ok")),
+        "ws10_two_paths_ok": bool(score_sum.get("ws10_crosscheck_ok")), "probe_response_ok": bool(pr["all_ok"]), "selfcheck_ok": bool(selfcheck.get("ok")),
+        "budget_used_within_cap": bool(R2.gpu_seconds_used() <= R2.BUDGET_GPU_SECONDS),
+        "projected_formal_within_remaining_with_reserve": bool(proj_safe + 300.0 <= remaining),
+    }
+    ok = all(gates.values())
+    bench = {"schema": "research_v2_r2.resource_bench/1", "scope": scope, "diag_ids": ids, "gpu": gpu,
+             "diag_gpu_seconds_used": used_diag, "diag_gpu_hours": used_diag / 3600.0,
+             "all_diagnostic_attempts_events": all_ev,
+             "measured_per_diag_cycle_latest_ok": {"aifs_main_wall_s": main_wall, "aifs_restart_wall_s": rest_wall, "probe_forward_s": probe_fwd,
+                                                    "da_process_wall_s": da_wall, "score_process_wall_s": score_wall},
+             "projected_formal_gpu_seconds": proj, "projected_formal_with_1p25_margin_s": proj_safe,
+             "remaining_gpu_seconds_after_diag": remaining, "budget_cap_s": R2.BUDGET_GPU_SECONDS, "reserve_s": 300.0,
+             "projection_ok": bool(proj_safe + 300.0 <= remaining), "at": R2.timestamp()}
+    R2.atomic_json(base / "resource_bench.json", bench)
+    summary = {"schema": "research_v2_r2.diagnostic_summary/1", "experiment_id": R2.EXP_ID, "run_id": R2.RUN_ID, "scope": scope, "ids": ids,
+               "gates": gates, "ok": ok, "score_summary": {"path": str(base / "score/score_summary.json"), "sha256": _sha(base / "score/score_summary.json"), "ok": score_sum.get("ok")},
+               "anchor_s43_lead0_bitwise": score_sum.get("anchor_s43_ok"), "control_gate_ok": score_sum.get("control_gate_ok"),
+               "probe_response": pr, "selfcheck": {"path": str(base / "selfcheck.json"), "sha256": _sha(base / "selfcheck.json") if (base / "selfcheck.json").is_file() else None, "ok": selfcheck.get("ok")},
+               "resource_bench": str(base / "resource_bench.json"), "gpu_seconds_diag": used_diag, "budget_snapshot": R2.budget_snapshot(),
+               "git_head": R2.git_head(), "code_sha256": R2.code_sha256()["sha256"], "lock_sha256": _sha(lock_p), "at": R2.timestamp()}
+    R2.atomic_json(base / "diagnostic_summary.json", summary)
+    R2.ledger_add("note", stage="R2.1-diag-done", ok=ok, gates=gates, gpu_seconds_diag=used_diag, projected_formal_s=proj_safe)
+    print("DIAG_DONE", json.dumps({"ok": ok, "gates": gates, "diag_gpu_s": used_diag, "projected_formal_s": proj_safe, "remaining_s": remaining}), flush=True)
+    return 0 if ok else 1
+
+
 def cmd_diag(a) -> int:
     R2.require_run_id()
     if R2.read_state().get("state") != "R2_PREREGISTERED":
@@ -183,53 +249,7 @@ def cmd_diag(a) -> int:
     sc_cmd = [str(R2.REPO_PY), "scripts/research_v2_r2_selfcheck.py", "--out", str(base / "selfcheck.json"), "--lock", str(lock_p)]
     sc = _run_stage(sc_cmd, stage="R2-diag-selfcheck", scope=scope, gpu_index=None, timeout=600)
     selfcheck = R2.read_json(base / "selfcheck.json") if (base / "selfcheck.json").is_file() else {"ok": False}
-    # 4) real measured cost + projection of the complete 48-cycle formal run
-    ev = [e for e in R2.ledger_events() if e.get("scope") == scope and e.get("gpu_seconds", 0)]
-    used_diag = sum(float(e["gpu_seconds"]) for e in ev)
-    main_wall = [float(e["gpu_seconds"]) for e in ev if e.get("stage") == "R2-diag-aifs-main"]
-    rest_wall = [float(e["gpu_seconds"]) for e in ev if e.get("stage") == "R2-diag-aifs-restart"]
-    da_wall = [float(e["gpu_seconds"]) for e in ev if e.get("stage") == "R2-diag-da"]
-    score_wall = float(sum(float(e["gpu_seconds"]) for e in ev if e.get("stage") == "R2-diag-score"))
-    # remove probe forward seconds from main projection (probes only in diagnostic 4 cycles)
-    probe_fwd = []
-    for sid in ids:
-        rec = R2.read_json(base / f"aifs/cycle_{sid}/cycle_record_{sid}.json")
-        probe_fwd.append(sum(float(p["forward_seconds"]) for p in rec.get("probes", {}).values()))
-    main_proj = [max(0.0, m - (p if i < len(probe_fwd) else 0.0)) for i, m in enumerate(main_wall)]
-    proj = 48.0 * (sum(main_proj) / max(1, len(main_proj)) + (sum(rest_wall) / max(1, len(rest_wall)) + 0.0)) \
-        + 2.0 * 48.0 * (sum(da_wall) / max(1, len(da_wall)) / float(len(ids))) + (score_wall / float(len(ids))) * 48.0
-    proj_safe = proj * 1.25
-    remaining = R2.BUDGET_GPU_SECONDS - R2.gpu_seconds_used()
-    gates = {
-        "all_4_diag_cycles": len(ids) == 4 and all((base / f"aifs/cycle_{sid}/cycle_record_{sid}.json").is_file() for sid in ids),
-        "identities_ok": all(R2.read_json(base / f"aifs/cycle_{sid}/cycle_record_{sid}.json").get("identity_vs_archived_xb", {}).get("ok") for sid in ids),
-        "writeback_and_zero_ok": all(R2.read_json(base / f"aifs/cycle_{sid}/cycle_record_{sid}.json").get("ok") for sid in ids),
-        "restart_ok": all(R2.read_json(base / f"aifs/cycle_{sid}/restart_{sid}.json").get("ok") for sid in ids),
-        "score_ok": bool(score_sum.get("ok")), "anchor_s43_ok": bool(score_sum.get("anchor_s43_ok")), "control_gate_ok": bool(score_sum.get("control_gate_ok")),
-        "ws10_two_paths_ok": bool(score_sum.get("ws10_crosscheck_ok")), "probe_response_ok": bool(pr["all_ok"]), "selfcheck_ok": bool(selfcheck.get("ok")),
-        "budget_used_within_cap": bool(R2.gpu_seconds_used() <= R2.BUDGET_GPU_SECONDS),
-        "projected_formal_within_remaining_with_reserve": bool(proj_safe + 300.0 <= remaining),
-    }
-    ok = all(gates.values())
-    bench = {"schema": "research_v2_r2.resource_bench/1", "scope": scope, "diag_ids": ids, "gpu": gpu,
-             "diag_gpu_seconds_used": used_diag, "diag_gpu_hours": used_diag / 3600.0, "ledger_events": ev,
-             "measured_per_diag_cycle": {"aifs_main_wall_s": main_wall, "aifs_restart_wall_s": rest_wall, "probe_forward_s": probe_fwd,
-                                          "da_process_wall_s": da_wall, "score_process_wall_s": score_wall},
-             "projected_formal_gpu_seconds": proj, "projected_formal_with_1p25_margin_s": proj_safe,
-             "remaining_gpu_seconds_after_diag": remaining, "budget_cap_s": R2.BUDGET_GPU_SECONDS, "reserve_s": 300.0,
-             "projection_ok": bool(proj_safe + 300.0 <= remaining), "at": R2.timestamp()}
-    R2.atomic_json(base / "resource_bench.json", bench)
-    summary = {"schema": "research_v2_r2.diagnostic_summary/1", "experiment_id": R2.EXP_ID, "run_id": R2.RUN_ID, "scope": scope, "ids": ids,
-               "gates": gates, "ok": ok, "score_summary": {"path": str(base / "score/score_summary.json"), "sha256": _sha(base / "score/score_summary.json"), "ok": score_sum.get("ok")},
-               "anchor_s43_lead0_bitwise": score_sum.get("anchor_s43_ok"), "control_gate_ok": score_sum.get("control_gate_ok"),
-               "probe_response": pr, "selfcheck": {"path": str(base / "selfcheck.json"), "sha256": _sha(base / "selfcheck.json") if (base / "selfcheck.json").is_file() else None, "ok": selfcheck.get("ok")},
-               "resource_bench": str(base / "resource_bench.json"), "gpu_seconds_diag": used_diag, "budget_snapshot": R2.budget_snapshot(),
-               "git_head": R2.git_head(), "code_sha256": R2.code_sha256()["sha256"], "lock_sha256": _sha(lock_p), "at": R2.timestamp()}
-    R2.atomic_json(base / "diagnostic_summary.json", summary)
-    R2.ledger_add("note", stage="R2.1-diag-done", ok=ok, gates=gates, gpu_seconds_diag=used_diag, projected_formal_s=proj_safe)
-    print("DIAG_DONE", json.dumps({"ok": ok, "gates": gates, "diag_gpu_s": used_diag, "projected_formal_s": proj_safe, "remaining_s": remaining}), flush=True)
-    return 0 if ok else 1
-
+    return _finish_diag(scope, gpu, ids, lock_p)
 
 def cmd_ready(a) -> int:
     R2.require_run_id()
@@ -425,10 +445,16 @@ def cmd_finalize(a) -> int:
 def main() -> int:
     ap = argparse.ArgumentParser(); sub = ap.add_subparsers(dest="cmd", required=True)
     d = sub.add_parser("diag"); d.add_argument("--gpu", type=int, default=3)
+    ds = sub.add_parser("diag-summary"); ds.add_argument("--gpu", type=int, default=3)
     r = sub.add_parser("ready"); r.add_argument("--record", default="auto")
     f = sub.add_parser("formal"); f.add_argument("--record", default="auto"); f.add_argument("--resume", action="store_true")
     fin = sub.add_parser("finalize"); fin.add_argument("--decision", required=True)
     a = ap.parse_args()
+    if a.cmd == "diag-summary":
+        R2.require_run_id()
+        if R2.read_state().get("state") != "R2_PREREGISTERED":
+            raise SystemExit(f"diag-summary requires R2_PREREGISTERED, found {R2.read_state().get('state')!r}")
+        return _finish_diag("diag", int(a.gpu), list(R2.DIAG_IDS), R2.RUN_DIR / "prereg/input_lock.json")
     return {"diag": cmd_diag, "ready": cmd_ready, "formal": cmd_formal, "finalize": cmd_finalize}[a.cmd](a)
 
 

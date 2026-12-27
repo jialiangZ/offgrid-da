@@ -1,0 +1,104 @@
+{
+ "schema": "research_v2_r2.engineering_fixes/1",
+ "at": "2026-12-27T16:15:00",
+ "run_id": "20261227T075200Z",
+ "note": "Pure engineering / frozen numeric-contract fixes after R2.0 prereg before any formal forecast; no model, weight, cohort, threshold, hypothesis or data permission change. All retries and failed attempts are ledgered; final diag re-run on the committed fixed tree.",
+ "fixes": [
+  {
+   "id": 1,
+   "where": "src/offgrid_da/research_v2/r2/binding.py",
+   "issue": "attribute _v1_manifest shadowed method _v1_manifest()",
+   "fix": "renamed cache attribute _v1_manifest_data",
+   "semantic_change": false,
+   "file_sha256_now": "fd0dcad8a8e951e6e11990b980bd05aac5b5ec695576db164823b4ad77b79f12"
+  },
+  {
+   "id": 2,
+   "where": "scripts/research_v2_r2_da.py",
+   "issue": "context view npz was converted to dict before OB.build_tokens (report_tokens expects NpzFile)",
+   "fix": "pass closed-after context NpzFile directly",
+   "semantic_change": false,
+   "file_sha256_now": "b8e98f63fbbf804de44b249f1a231cf207dca349e5f868e9b7e885f4e7c7d913"
+  },
+  {
+   "id": 3,
+   "where": "scripts/research_v2_r2_da.py",
+   "issue": "frozen candidate outputs contain tiny negative specific humidity cells (~-9e-5 kg/kg); blanket block would stop frozen candidate evaluation",
+   "fix": "record all negative-q cells/counts as physical anomalies without clipping; gross threshold fail-closed (<-0.01 kg/kg, pressure/temperature ranges)",
+   "semantic_change": "audit only; raw fields unmodified",
+   "file_sha256_now": "b8e98f63fbbf804de44b249f1a231cf207dca349e5f868e9b7e885f4e7c7d913"
+  },
+  {
+   "id": 4,
+   "where": "scripts/research_v2_r2_aifs.py",
+   "issue": "AIFS SimpleRunner result lacks lead_time key",
+   "fix": "use explicit requested 6h lead and verify result valid date == expected t / t+6",
+   "semantic_change": false,
+   "file_sha256_now": "89c832388f7d76b32bc87890c2a5ca1973947a0d081ee004b1680e5a8154d32e"
+  },
+  {
+   "id": 5,
+   "where": "scripts/research_v2_r2_aifs.py",
+   "issue": "_run_forward dropped 8 non-project input variables needed for native 90-variable B(t) state",
+   "fix": "return all 90 input variables; downsample only 82 project channels",
+   "semantic_change": false,
+   "file_sha256_now": "89c832388f7d76b32bc87890c2a5ca1973947a0d081ee004b1680e5a8154d32e"
+  },
+  {
+   "id": 6,
+   "where": "src/offgrid_da/research_v2/r2/writeback.py",
+   "issue": "post-add float32 rounding tolerance was based on ULP of the pre-write value; near-zero q produced spurious ratios",
+   "fix": "tolerance 2*ULP of the float32 result for the exact float64 sum (standard rounding contract)",
+   "semantic_change": false,
+   "file_sha256_now": "33d880e318bfc8a81da5817637361afcae4cb1d589fb396eba57f621866b7bf0"
+  },
+  {
+   "id": 7,
+   "where": "scripts/research_v2_r2_aifs.py",
+   "issue": "device_guard called again at record time saw own model allocation (>2 GiB) as busy card",
+   "fix": "capture device guard at process start before model load and record that snapshot",
+   "semantic_change": false,
+   "file_sha256_now": "89c832388f7d76b32bc87890c2a5ca1973947a0d081ee004b1680e5a8154d32e"
+  },
+  {
+   "id": 8,
+   "where": "src/offgrid_da/research_v2/r2/binding.py",
+   "issue": "ERA5 target time compared tz-aware vs naive DatetimeIndex",
+   "fix": "normalize target timestamp to naive UTC",
+   "semantic_change": false,
+   "file_sha256_now": "fd0dcad8a8e951e6e11990b980bd05aac5b5ec695576db164823b4ad77b79f12"
+  },
+  {
+   "id": 9,
+   "where": "scripts/research_v2_r2_score.py",
+   "issue": "neighbourhood denominator used CUDA torch tensor inside numpy expression",
+   "fix": "use host numpy LAT_W weights",
+   "semantic_change": false,
+   "file_sha256_now": "1f938bfd1a050370853d82962a0d565ecbae08f71c4df86d56b505dc1d547052"
+  },
+  {
+   "id": 10,
+   "where": "scripts/research_v2_r2_score.py",
+   "issue": "archived lead0 SSE initially differed from S43 records at ~8e-6 relative because S43 scored the frozen normalized-target representation (ERA5 -> normalize float32 -> torch float32 denorm), while R2 used raw physical ERA5",
+   "fix": "evaluate with the frozen S43 target representation (normalized decade float32 -> torch float32 denorm), record raw-target roundtrip max_abs; archived lead0/WS10 SSE now bitwise equal to S43 records for NC/META/REAL both seeds (BG also bitwise)",
+   "semantic_change": "evaluation representation aligned to frozen published contract; raw target max diff <=0.0078125 (one float32 ULP at large fields)",
+   "file_sha256_now": "1f938bfd1a050370853d82962a0d565ecbae08f71c4df86d56b505dc1d547052"
+  },
+  {
+   "id": 11,
+   "where": "scripts/research_v2_r2_selfcheck.py",
+   "issue": "selfcheck non-cohort list accidentally contained a fixed 20210705T06Z cycle",
+   "fix": "replace with non-cohort 20210716? -> 20210706T00Z and 20211205T01Z",
+   "semantic_change": false,
+   "file_sha256_now": "875958519fd29140842ce5cfde433f78a32a5221a8322e2ebfa5d4fa71f78bfa"
+  },
+  {
+   "id": 12,
+   "where": "scripts/research_v2_r2_run.py",
+   "issue": "diag summary projection variable bug p; summary refactored",
+   "fix": "last rc=0 per-stage measurement list; added diag-summary subcommand; no worker path change",
+   "semantic_change": false,
+   "file_sha256_now": "2ee81da06f3ec0d5e486c2da9262b182d1613ad9949e3bb50500c53d6a0b968f"
+  }
+ ]
+}

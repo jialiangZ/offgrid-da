@@ -56,7 +56,7 @@ def main() -> int:
                         ok, typ = False, type(e).__name__
                     record(f"sealed:{p}:{kind}:{sid}", ok, typ)
         # non-cohort 2021 ID refused before path / IO
-        for sid in ("20210101T00Z", "20210705T06Z", "20211205T01Z"):
+        for sid in ("20210101T00Z", "20210706T00Z", "20211205T01Z"):
             for p, b in bindings.items():
                 try:
                     b.bind(sid, "background"); ok, typ = False, "ALLOWED"
