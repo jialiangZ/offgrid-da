@@ -1084,7 +1084,7 @@ def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("phase", choices=list(S.S43["phases"]) + ["authorize"])
     ap.add_argument("--seed", type=int, choices=(42, 43)); ap.add_argument("--limit", type=int, default=None); ap.add_argument("--smoke", action="store_true"); ap.add_argument("--real-ckpt", default=None); ap.add_argument("--real-key", default="ema", choices=("ema", "u"))
-    ap.add_argument("--workers", type=int, default=4); ap.add_argument("--resume", action="store_true"); ap.add_argument("--final-only", action="store_true"); ap.add_argument("--bind-record", default=None)
+    ap.add_argument("--workers", type=int, default=4); ap.add_argument("--resume", action="store_true"); ap.add_argument("--final-only", action="store_true"); ap.add_argument("--bind-record", default=None); ap.add_argument("--rebind-code", action="store_true"); ap.add_argument("--reason", default=None)
     a = ap.parse_args()
     X.require_run_id(); X.ensure_run_root(create=False)
     fn = {"prereg": cmd_prereg, "stats-xc": cmd_stats_xc, "stats-cpu": cmd_stats_cpu, "sens": cmd_sens, "replay": cmd_replay, "smoke": cmd_smoke, "close-p1": cmd_close_p1, "train": cmd_train, "score": cmd_score, "decide": cmd_decide, "status": cmd_status}
