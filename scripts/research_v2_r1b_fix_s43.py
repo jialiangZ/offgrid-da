@@ -146,8 +146,10 @@ def cmd_prereg(a) -> int:
     if not S.plan_checks()["ok"]:
         raise SystemExit(f"S43 plan check failed: {json.dumps(S.plan_checks())}")
     st_ = S.read_state() if S.state_path().exists() else {"state": "S43_PREREGISTERED"}
-    if st_.get("state") not in ("S43_PREREGISTERED", "S43_BLOCKED"):
-        raise SystemExit(f"prereg already registered and past P1: state {st_.get('state')!r}")
+    no_formal_yet = (S.gpu_seconds_used("train") == 0.0 and S.gpu_seconds_used("score") == 0.0 and S.gpu_seconds_used("decide") == 0.0)
+    if st_.get("state") not in ("S43_PREREGISTERED", "S43_BLOCKED") and not (st_.get("state") == "S43_READY_FOR_TRAINING" and no_formal_yet):
+        raise SystemExit(f"prereg already registered and formal work has begun: state {st_.get('state')!r}")
+    X.ledger_add("note", stage="S43-reprereg", from_state=st_.get("state"), note="authorisation rewritten for the current committed tree before any formal phase (engineering code change)")
     if st_.get("state") == "S43_BLOCKED":                                                               # re-register a pre-training engineering block: archive the marker (never delete) and rewrite the authorisation for the new tree
         hist_ = S.s43_dir() / "history"; hist_.mkdir(parents=True, exist_ok=True)
         for p_ in sorted(S.run_dir().glob("BLOCKED*")):
