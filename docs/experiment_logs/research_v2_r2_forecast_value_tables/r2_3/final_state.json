@@ -1,0 +1,36 @@
+{
+ "schema": "research_v2_r2.final_state/1",
+ "experiment_id": "research_v2_r2_forecast_value",
+ "run_id": "20261227T075200Z",
+ "at": "2026-12-27T17:26:19",
+ "decision_path": "/home/user/hdd/jialiang/offgrid-da/data/research_v2_r2_forecast_value/20261227T075200Z/formal/analysis/decision.json",
+ "decision_sha256": "09c960a53ef77c69729af47d83ae03bf1e58c936dfa5d86576f6d443aacab1fa",
+ "verdict": "R2_PILOT_POSITIVE",
+ "subreason": "PREREGISTERED_CRITERIA_MET",
+ "state": "R2_PILOT_POSITIVE",
+ "git_head": "821330a3ee7e2c8bdc52783f38805c21a10bc098",
+ "code_sha256": "3ef550c86adf210543250ad99e2543955a042a15c14a5221849c4e08112fddcf",
+ "plan": {
+  "path": "docs/RESEARCH_V2_R2_FORECAST_VALUE_PILOT_PLAN.md",
+  "content_sha256": "0a3b4458e36c47e223cf11c0e45dcfa0121c6547097fdcbbb01d331362f054cb",
+  "content_sha256_ok": true,
+  "plan_commit": "d9dbce366be9efa241e4c68e29d892ff18356072",
+  "plan_commit_is_ancestor": true,
+  "plan_index_commit": "a2a72a17a8dc38c500619698d3c95a1fc04ba734",
+  "plan_index_commit_is_ancestor": true,
+  "baseline": "b495a19f8b691413dfd205f4b56d189900f2024a",
+  "baseline_is_ancestor": true,
+  "git_head": "821330a3ee7e2c8bdc52783f38805c21a10bc098",
+  "ok": true
+ },
+ "consistency_record": "outputs/consistency/20261227T085155Z_f93fd82_PASS.json",
+ "consistency_record_sha256": "1710bbcf92a5c060393d061c803e6ca5943b54b0b0f7dcd9d309401d9e4847e8",
+ "budget": {
+  "gpu_seconds_used": 6676.1,
+  "gpu_seconds_cap": 14400.0,
+  "remaining_seconds": 7723.9,
+  "hdd_on_disk_GiB": 12.273,
+  "hdd_peak_GiB": 20,
+  "n_events": 236
+ }
+}

@@ -121,6 +121,13 @@
    "issue": "seam reference max still included the last adjacent-column pair touching the seam, so an actual gridwrap jump at the edge-padded boundary could make reference ~= seam (e.g. +50 seam test); seam reference should exclude the seam-adjacent last pair consistent with edge-padded D convention",
    "fix": "interior_max = adj[:,:,:-1].max; near-seam uses adj[:,:,:3] and adj[:,:,-4:-1]; test counter-example moved to col -1 and passes; full tests 9 passed",
    "semantic_change": "output-validity check only; no model/data/normalisation change"
+  },
+  {
+   "id": 16,
+   "where": "scripts/research_v2_r2_analyze.py",
+   "issue": "analysis DA completeness gate looked for flat scope/da/manifest_s{seed}.json while formal DA writes per-seed scope/da/s{seed}/manifest_s{seed}.json (diag flat legacy), producing spurious da_complete=false / R2_BLOCKED after complete formal run",
+   "fix": "resolve per-seed path with flat fallback; verify cycle IDs, candidate ok, scope, score n_records==30*48; no data/model/statistics/verdict-rule change",
+   "semantic_change": false
   }
  ]
 }

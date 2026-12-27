@@ -465,13 +465,19 @@ def main() -> int:
     # DA manifests complete
     da_ok = True
     for s in R2.SEEDS:
-        mp = run / scope / "da" / f"manifest_s{s}.json"
+        mp = run / scope / "da" / f"s{s}" / f"manifest_s{s}.json"
+        if not mp.is_file():
+            mp = run / scope / "da" / f"manifest_s{s}.json"   # legacy flat layout (diagnostic only)
         if not mp.is_file():
             da_ok = False; continue
         m = R2.read_json(mp)
-        if m.get("n_cycles") != len(ids) or len(m.get("cycles", [])) != len(ids):
+        cyc_ids = sorted(c.get("sample_id") for c in m.get("cycles", []) if isinstance(c, dict))
+        cand_ok = bool(m.get("candidates")) and all(bool(v.get("ok")) for v in m.get("candidates", {}).values())
+        if (m.get("n_cycles") != len(ids) or len(m.get("cycles", [])) != len(ids) or cyc_ids != sorted(ids) or not cand_ok
+                or m.get("scope") != scope):
             da_ok = False
-    score_ok = bool(score_sum.get("ok") and score_sum.get("control_gate_ok") and score_sum.get("anchor_s43_ok") and score_sum.get("ws10_crosscheck_ok"))
+    score_ok = bool(score_sum.get("ok") and score_sum.get("control_gate_ok") and score_sum.get("anchor_s43_ok") and score_sum.get("ws10_crosscheck_ok")
+                    and int(score_sum.get("n_records", -1)) == 30 * len(ids))
     budget = R2.budget_snapshot() if R2.RUN_DIR else {"gpu_seconds_used": None, "gpu_seconds_cap": R2.BUDGET_GPU_SECONDS, "remaining_seconds": None}
     budget_ok = bool(budget.get("gpu_seconds_used") is not None and budget["gpu_seconds_used"] <= R2.BUDGET_GPU_SECONDS + 1e-9)
     complete_48 = bool(len(ids) == 48 and len(records) == 30 * 48)

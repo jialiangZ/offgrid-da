@@ -1,0 +1,37 @@
+{
+ "run_id": "20261227T075200Z",
+ "budget": {
+  "gpu_seconds_used": 6676.1,
+  "gpu_seconds_cap": 14400.0,
+  "remaining_seconds": 7723.9,
+  "hdd_on_disk_GiB": 12.272,
+  "hdd_peak_GiB": 20,
+  "n_events": 234
+ },
+ "by_stage_s": {
+  "R2-diag-da": 107.83999999999999,
+  "R2-diag-aifs-main": 1087.4500000000003,
+  "R2-diag-aifs-restart": 150.55,
+  "R2-diag-score": 73.58999999999999,
+  "R2-formal-da": 111.53,
+  "R2-formal-aifs-main": 4231.249999999999,
+  "R2-formal-aifs-restart": 669.8499999999999,
+  "R2-formal-score": 244.03
+ },
+ "attempts_by_stage": {
+  "R2-diag-da": 19,
+  "R2-diag-aifs-main": 20,
+  "R2-diag-aifs-restart": 16,
+  "R2-diag-score": 4,
+  "R2-formal-da": 4,
+  "R2-formal-aifs-main": 73,
+  "R2-formal-aifs-restart": 71,
+  "R2-formal-score": 1
+ },
+ "by_scope_s": {
+  "diag": 1419.4299999999996,
+  "formal": 5256.66
+ },
+ "total_s": 6676.089999999999,
+ "note": "includes all diagnostic retries and aborted formal attempt 1 ledgered GPU time; diag totals include R2.1 engineering diagnostic reruns and 4 diagnostics"
+}
