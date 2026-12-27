@@ -33,7 +33,7 @@ time.
    reshapes, broadcasts. Questions per area: `references/checklist.md`. The trace belongs to the change record.
 3. **Evidence** — every contract the trace crosses needs a test with (a) an independent reference or analytic case and (b) a
    counter-example or invariance. Reuse the ledger's tests; add one only for a gap (`tests/test_consistency_contracts.py`, marker
-   `consistency`). GPU behaviour is witnessed on the pinned GPU, not replicated on the CPU.
+   `consistency`). GPU behaviour is witnessed on the pinned GPU.
 4. **Gate** — run before pushing, or with `--diff <pre-change commit>`; read the record
    (`outputs/consistency/<UTC>_<head>_<status>.json`):
    - `PASS` → attach `consistency: <path> sha256 <sha>` to the run record; launch via `scripts/launch_guarded.py` or an entry that
@@ -95,5 +95,5 @@ ledger and run pinned to GPU 2/3.
 - Verifies contracts; never changes a frozen contract (Dataset V1.0.1, D5 release, thresholds, architectures, seeds, recipes) — a
   conflict is a finding for the research side.
 - Model-agnostic: new models or methods add their own areas and evidence.
-- Not a CPU preflight, and not a substitute for GPU execution evidence.
+- Not a substitute for GPU execution evidence.
 - Incidents generalised from: `references/incident-patterns.md`.
