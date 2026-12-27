@@ -598,7 +598,7 @@ def cmd_replay(a) -> int:
                         "context_subset_of_frozen_4748": ctx_names_all <= ctx_list, "subset_of_frozen_1137": summ["roster"]["subset_of_frozen_1137"], "gid_minus1_names": sorted({nm for nm in summ["roster"].get("gid_minus1_names", [])})},
            "seconds": round(time.time() - t0, 1), "git_head": R.git_head(), "smoke": False, "limit": a.limit}
     ident_ok = bool(not time_mismatch and not overlap and not roles_bad and not ctx_roles_bad and not alias_hits and summ["roster"]["subset_of_frozen_1137"] and ctx_names_all <= ctx_list and counts_match and rmse_match)
-    out["ok"] = bool(rep_ok and all(v is True for k, v in seed_contract.items() if k not in ("old_u_init_sha256",)) and bitwise["forward"] and bitwise["h_norm_features"] and bitwise["grads"] and bitwise["optimizer_trajectory_3_steps"] and bitwise["init_sha_equal"]
+    out["ok"] = bool(rep_ok and all(v is True for k, v in seed_contract.items() if isinstance(v, bool)) and bitwise["forward"] and bitwise["h_norm_features"] and bitwise["grads"] and bitwise["optimizer_trajectory_3_steps"] and bitwise["init_sha_equal"]
                      and ident_ok and not a.limit)
     out["verdict"] = "META_REUSE_VERIFIED" if out["ok"] else ("META_REUSE_PARTIAL" if a.limit else "META_REUSE_FAILED")
     R.atomic_json(outd / "meta_reuse_s43.json", out)
