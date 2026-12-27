@@ -223,7 +223,7 @@ def authorization_path() -> Path:
 def write_authorization(consistency: dict | None) -> dict:
     a = {"experiment_id": EXP_ID, "substage": SUBSTAGE, "run_id": X.RUN_ID, "authorized_at": R.timestamp(), "user_authorisation": S43["user_authorisation"],
          "plan": plan_checks(), "code": {"git_head": R.git_head(), "code_sha256": code_sha256(), "committed": not code_dirty()},
-         "anchors": {str(s): {k: (v["actual"] if v["ok"] else None) for k, v in verify_anchors(s).items()} for s in S43["seeds"]},
+         "anchors": {str(s): {k: (v["actual"] if v["ok"] else None) for k, v in verify_anchors(s).items() if k != "ok"} for s in S43["seeds"]},
          "budget": {"gpu_seconds_total": S43["budget_gpu_seconds_total"], "historical_gpu_seconds": S43["historical_gpu_seconds"], "cumulative_cap_gpu_seconds": S43["cumulative_cap_gpu_seconds"]},
          "phases": list(S43["phases"]), "formal_phases": list(S43["formal_phases"]), "consistency": consistency or None, "scope": "S43_CONFIRMATION (plan §1–§4 only)",
          "not_authorised": list(S43["not_authorised"])}
