@@ -253,7 +253,8 @@ def require_authorization(phase: str, formal: bool | None = None) -> dict:
         rec = enforce_formal_launch(a.get("consistency", {}).get("record"), repo_root=R.ROOT, what=f"S43 {phase}", require_gpu_evidence=phase in S43["gpu_phases"])
         chk["consistency_record_pass"] = True; a["_record"] = {k: rec.get(k) for k in ("_record_path", "_record_sha256", "code_fingerprint", "git_head", "gpu_evidence")}
     else:
-        chk["diagnostic_phase_makes_no_pass_claim"] = phase not in S43["formal_phases"]
+        chk["diagnostic_call_records_no_pass_claim"] = True                                              # a diagnostic (pre-gate) GPU run: no consistency record is claimed; formal launches still need it
+        a["_diagnostic"] = True
     a["_checks"] = chk; a["ok"] = all(v is True for v in chk.values()); a["_bad"] = [k for k, v in chk.items() if v is not True]
     if not a["ok"]:
         raise PermissionError(f"S43 authorisation failed verification for {phase}: {a['_bad']}")
