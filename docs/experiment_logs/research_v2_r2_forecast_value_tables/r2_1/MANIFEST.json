@@ -8,27 +8,27 @@
   "sha256": "38135d38f7cb9bb5315d1b13dc09a105b4d7a18f019f946308ae994511d6fedf"
  },
  "diagnostic_summary.json": {
-  "bytes": 2013,
-  "sha256": "07277cd7c45e12d564c0ff9752a0b03a4ab7727995ba20019919ca959d5e484b"
+  "bytes": 2014,
+  "sha256": "0a871937e6c6a9a4562600f4300bee6e7d067d4f2c0dde560643bb25236e1d2e"
  },
  "probe_response.json": {
-  "bytes": 20348,
-  "sha256": "dbfef38c33ef9bd2c6f71fb9105f5c54ec3d8412f1e0d7b6c46fea09fca3d5ac"
+  "bytes": 20329,
+  "sha256": "b294dcc04566664e4b636157664735ee906ad39de203093db9cdeb86a02b13c9"
  },
  "ready.json": {
   "bytes": 4381,
-  "sha256": "8f3f438f35886ef6b32870a774611fb8f38c7b8bab1ea5179b984aee07e37f69"
+  "sha256": "cc419b101a689b6d7a973bbf34c6c69446a5d413ebf0d2845b23919ecc2c2bda"
  },
  "resource_bench.json": {
-  "bytes": 50977,
-  "sha256": "eeac6df59aa44e00fef4d61c5bb76adf50a95d9ed917ec8ce7118cc55ed409f1"
+  "bytes": 62820,
+  "sha256": "83ef9be024885d19857c036748b598fccb9bbba2ade036e6e0ff2e2dc9860c29"
  },
  "score_summary.json": {
   "bytes": 21327,
-  "sha256": "64b18a7281ee9d3e3cb18e1e7d184d7874dd45f8d5891e136b59dcbcec14fc14"
+  "sha256": "d030da6e4127fe5a1f39a444d54335ee7f4697ae6e57d2bacf1b412c22d2eb28"
  },
  "selfcheck.json": {
   "bytes": 10670,
-  "sha256": "ba6fdcde710a1fc1e5f629b06bb4ba8e51dd1f1401f55dee86b0acaaf6c178e6"
+  "sha256": "4007a4caa95be89d1b5c776d401f9fce801f985014559f305469956e3e1d35b3"
  }
 }

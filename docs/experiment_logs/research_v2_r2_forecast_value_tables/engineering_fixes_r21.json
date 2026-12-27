@@ -114,6 +114,13 @@
    "issue": "diag refused in R2_READY_FOR_FORECAST during planned engineering revalidation after formal attempt 1 abort",
    "fix": "allow diag revalidation in ready state with ledger note; formal rerun uses --resume? no: archive failed formal dir and run full fresh formal on new diagnosis/gate",
    "semantic_change": false
+  },
+  {
+   "id": 15,
+   "where": "src/offgrid_da/research_v2/r2/writeback.py + tests/test_research_v2_r2.py",
+   "issue": "seam reference max still included the last adjacent-column pair touching the seam, so an actual gridwrap jump at the edge-padded boundary could make reference ~= seam (e.g. +50 seam test); seam reference should exclude the seam-adjacent last pair consistent with edge-padded D convention",
+   "fix": "interior_max = adj[:,:,:-1].max; near-seam uses adj[:,:,:3] and adj[:,:,-4:-1]; test counter-example moved to col -1 and passes; full tests 9 passed",
+   "semantic_change": "output-validity check only; no model/data/normalisation change"
   }
  ]
 }
