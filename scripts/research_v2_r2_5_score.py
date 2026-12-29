@@ -339,14 +339,13 @@ def score_cycle(scope: str, sid: str, out_root: Path, lock_path: Path, lock: dic
             main_records.append(_cond_record(ctx, sid=sid, init_utc=cfg["valid_utc"], valid_utc=valid_utc, seed=seed, arm=arm, action=action, rep=1,
                                              lead=str(lead), lead_h=lead, role="main", sse=sse, ws1=ws1, ws2=ws2, strata=strata, ws_strata=ws_strata,
                                              src_file=fp.name, src_sha=fmeta["sha256"], target_valid=valid_utc, source=source))
-            if old and scope == "diag":
-                oldr = old_r2.get((sid, str(lead), arm, 1))
+            if old and scope == "diag" and lead == 6:
+                oldr = old_r2.get((sid, "6", arm, 1))
                 if oldr is None:
-                    raise BX.ContentError(f"old R2 record missing {sid}/{lead}/{arm}")
+                    raise BX.ContentError(f"old R2 record missing {sid}/6/{arm}")
                 ref = refs["cycle_records"][sid]["fields"][arm]["lead6_r1"]
-                if lead == 6:
-                    an = _anchor_new_vs_old(field, sse, ws1, ref, oldr, th, f"+6/{arm}")
-                    anchor["lead6"][arm] = an
+                an = _anchor_new_vs_old(field, sse, ws1, ref, oldr, th, f"+6/{arm}")
+                anchor["lead6"][arm] = an
         if scope == "diag":
             extra_fields = {}
             for arm in [RX.action_arm(a_, s) for a_ in RX.NEW_ACTIONS for s in RX.SEEDS]:
