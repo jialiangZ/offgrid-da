@@ -1,0 +1,1 @@
+{"engineering_fix_6": "diag selfcheck no longer requires thresholds file before the separate post-diag thresholds step", "attempt": "diag merge ok and selfcheck failed only on thresholds_frozen ordering; no trajectory/score rerun", "at": "2026-12-30"}

@@ -1,0 +1,1 @@
+{"engineering_fix_4": "diag old replay anchors old R2 score records only at lead6 (old R2 has lead0 and lead6 only); lead12/18/24 checked against old R2-ext records in merge", "attempt": "second diag score wave exited 1 after 15.39s/15.53s on missing old R2 lead12 BG record; 30.9 GPU s ledgered; completed trajectories retained", "at": "2026-12-30"}

@@ -1,0 +1,15 @@
+{
+ "refuse_sealed_2023": true,
+ "refuse_sealed_2022": true,
+ "refuse_noncohort_2021": true,
+ "refuse_target_in_metadata": true,
+ "refuse_lead30_outside_window": true,
+ "forecast_purpose_has_no_era5": true,
+ "da_purpose_has_no_era5": true,
+ "eval_purpose_has_no_frame_or_obs": true,
+ "sealed_years": [
+  2022,
+  2023
+ ],
+ "ok": true
+}

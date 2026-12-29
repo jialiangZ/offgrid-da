@@ -1,0 +1,1 @@
+{"engineering_fix_2": "qualify RX.action_arm in research_v2_r2_5_aifs.py", "attempt": "first diag trajectory trial exited 1 after 13.93s/13.98s per GPU before model forward; 27.9 GPU s ledgered", "at": "2026-12-30"}

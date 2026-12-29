@@ -1,0 +1,2505 @@
+{
+ "schema": "research_v2_r2_5.r2ext_da_refs/1",
+ "old_run_id": "20261227T145320Z",
+ "formal": {
+  "20210105T00Z|s42": {
+   "meta_path": "/home/user/hdd/jialiang/offgrid-da/data/research_v2_r2_ext/20261227T145320Z/formal/da/s42/meta_20210105T00Z_s42.json",
+   "meta_sha256": "282d129ebaac374449edba1f2823677e1e7de19fc74926515221f82f98508f2c",
+   "delta_file": {
+    "path": "/home/user/hdd/jialiang/offgrid-da/data/research_v2_r2_ext/20261227T145320Z/formal/da/s42/delta_20210105T00Z_s42.npz",
+    "sha256": "2526931a6798ae066a73d95c8f7bfd289cba114ee30fe5c9c66f128b621840e1"
+   },
+   "archived_lead0_file": {
+    "path": "/home/user/hdd/jialiang/offgrid-da/data/research_v2_r2_ext/20261227T145320Z/formal/da/s42/archived_lead0_20210105T00Z_s42.npz",
+    "sha256": "d5afed0a8921ce6c6262b69f5ae356191fbaf8d056bcefc7d978cf29b9edd4fc"
+   },
+   "delta_additivity": {
+    "META": {
+     "max_abs_diff": 9.5367431640625e-07,
+     "max_diff_over_tol": 0.25,
+     "ok": true
+    },
+    "REAL": {
+     "max_abs_diff": 9.5367431640625e-07,
+     "max_diff_over_tol": 0.25,
+     "ok": true
+    }
+   }
+  },
+  "20210105T06Z|s42": {
+   "meta_path": "/home/user/hdd/jialiang/offgrid-da/data/research_v2_r2_ext/20261227T145320Z/formal/da/s42/meta_20210105T06Z_s42.json",
+   "meta_sha256": "f97604696b2adf31139c45d20c6c5b66df761b976eabf17b7c4ab6432bf4c39f",
+   "delta_file": {
+    "path": "/home/user/hdd/jialiang/offgrid-da/data/research_v2_r2_ext/20261227T145320Z/formal/da/s42/delta_20210105T06Z_s42.npz",
+    "sha256": "d3bb08bb59140f3ac3993bc63e3833afd0fee117c1bc3c19dceff0c87b2ff895"
+   },
+   "archived_lead0_file": {
+    "path": "/home/user/hdd/jialiang/offgrid-da/data/research_v2_r2_ext/20261227T145320Z/formal/da/s42/archived_lead0_20210105T06Z_s42.npz",
+    "sha256": "37d834f76bc210484cf533e89900e943e65d99a36b4f645594477db28c25b1bc"
+   },
+   "delta_additivity": {
+    "META": {
+     "max_abs_diff": 2.384185791015625e-07,
+     "max_diff_over_tol": 0.25,
+     "ok": true
+    },
+    "REAL": {
+     "max_abs_diff": 2.384185791015625e-07,
+     "max_diff_over_tol": 0.25,
+     "ok": true
+    }
+   }
+  },
+  "20210105T12Z|s42": {
+   "meta_path": "/home/user/hdd/jialiang/offgrid-da/data/research_v2_r2_ext/20261227T145320Z/formal/da/s42/meta_20210105T12Z_s42.json",
+   "meta_sha256": "6d490be15d7c2868cf52534a13bdbe55965d4b629769939e0633c5ff853250e6",
+   "delta_file": {
+    "path": "/home/user/hdd/jialiang/offgrid-da/data/research_v2_r2_ext/20261227T145320Z/formal/da/s42/delta_20210105T12Z_s42.npz",
+    "sha256": "d1bb2c62d95cdc203e81933729ea2d5f38b581ebaf7cd392bf1ec3d733008597"
+   },
+   "archived_lead0_file": {
+    "path": "/home/user/hdd/jialiang/offgrid-da/data/research_v2_r2_ext/20261227T145320Z/formal/da/s42/archived_lead0_20210105T12Z_s42.npz",
+    "sha256": "9e8f71881e1a0a28878f06278c011631e5b82ae641f2be5fbb74ab5e035532f8"
+   },
+   "delta_additivity": {
+    "META": {
+     "max_abs_diff": 1.9073486328125e-06,
+     "max_diff_over_tol": 0.25,
+     "ok": true
+    },
+    "REAL": {
+     "max_abs_diff": 1.9073486328125e-06,
+     "max_diff_over_tol": 0.25,
+     "ok": true
+    }
+   }
+  },
+  "20210105T18Z|s42": {
+   "meta_path": "/home/user/hdd/jialiang/offgrid-da/data/research_v2_r2_ext/20261227T145320Z/formal/da/s42/meta_20210105T18Z_s42.json",
+   "meta_sha256": "afb4f42f767c5cf51cde166bd4f878d9cca0713451c8eb204611650118091697",
+   "delta_file": {
+    "path": "/home/user/hdd/jialiang/offgrid-da/data/research_v2_r2_ext/20261227T145320Z/formal/da/s42/delta_20210105T18Z_s42.npz",
+    "sha256": "7c4abbada9ab19170a479b474d6b4c328cdd4ee27a321f27c1a3cb9221f3e5c9"
+   },
+   "archived_lead0_file": {
+    "path": "/home/user/hdd/jialiang/offgrid-da/data/research_v2_r2_ext/20261227T145320Z/formal/da/s42/archived_lead0_20210105T18Z_s42.npz",
+    "sha256": "6caa9e96efa58e40b9e602cb2bc7e9335c30a5458189828dd3366b7d379f65ec"
+   },
+   "delta_additivity": {
+    "META": {
+     "max_abs_diff": 4.76837158203125e-07,
+     "max_diff_over_tol": 0.25,
+     "ok": true
+    },
+    "REAL": {
+     "max_abs_diff": 4.76837158203125e-07,
+     "max_diff_over_tol": 0.25,
+     "ok": true
+    }
+   }
+  },
+  "20210205T00Z|s42": {
+   "meta_path": "/home/user/hdd/jialiang/offgrid-da/data/research_v2_r2_ext/20261227T145320Z/formal/da/s42/meta_20210205T00Z_s42.json",
+   "meta_sha256": "d3c022855cff37c7ebcb3ccd76893266cbf4bae0d72cfed865ba9efa677daad0",
+   "delta_file": {
+    "path": "/home/user/hdd/jialiang/offgrid-da/data/research_v2_r2_ext/20261227T145320Z/formal/da/s42/delta_20210205T00Z_s42.npz",
+    "sha256": "46aee2620bdeb796878983dd7af34a996abc7be1cb3f1a9b27098923de218b2e"
+   },
+   "archived_lead0_file": {
+    "path": "/home/user/hdd/jialiang/offgrid-da/data/research_v2_r2_ext/20261227T145320Z/formal/da/s42/archived_lead0_20210205T00Z_s42.npz",
+    "sha256": "b28da45b8a618521d9c08080a78f42faf3d7302ded6b443e25aa9805f54d6630"
+   },
+   "delta_additivity": {
+    "META": {
+     "max_abs_diff": 1.9073486328125e-06,
+     "max_diff_over_tol": 0.25,
+     "ok": true
+    },
+    "REAL": {
+     "max_abs_diff": 1.9073486328125e-06,
+     "max_diff_over_tol": 0.25,
+     "ok": true
+    }
+   }
+  },
+  "20210205T06Z|s42": {
+   "meta_path": "/home/user/hdd/jialiang/offgrid-da/data/research_v2_r2_ext/20261227T145320Z/formal/da/s42/meta_20210205T06Z_s42.json",
+   "meta_sha256": "c07a3975bba4ce1133bbf53e5cee87e12ea26e078d2ded18432091310c0922ed",
+   "delta_file": {
+    "path": "/home/user/hdd/jialiang/offgrid-da/data/research_v2_r2_ext/20261227T145320Z/formal/da/s42/delta_20210205T06Z_s42.npz",
+    "sha256": "de93b9a9a1880e9448b8ab7471784b53db78983c0cd8fa80155245c564472cfc"
+   },
+   "archived_lead0_file": {
+    "path": "/home/user/hdd/jialiang/offgrid-da/data/research_v2_r2_ext/20261227T145320Z/formal/da/s42/archived_lead0_20210205T06Z_s42.npz",
+    "sha256": "3a466cd99a7ae62039ea0c45ca0f5730b26c340db96983532192e803080c12e8"
+   },
+   "delta_additivity": {
+    "META": {
+     "max_abs_diff": 2.384185791015625e-07,
+     "max_diff_over_tol": 0.25,
+     "ok": true
+    },
+    "REAL": {
+     "max_abs_diff": 4.76837158203125e-07,
+     "max_diff_over_tol": 0.25,
+     "ok": true
+    }
+   }
+  },
+  "20210205T12Z|s42": {
+   "meta_path": "/home/user/hdd/jialiang/offgrid-da/data/research_v2_r2_ext/20261227T145320Z/formal/da/s42/meta_20210205T12Z_s42.json",
+   "meta_sha256": "72bf1d9814e7e2349ae59276a511742e2b3bb05f9ef16a49615349793bf2959c",
+   "delta_file": {
+    "path": "/home/user/hdd/jialiang/offgrid-da/data/research_v2_r2_ext/20261227T145320Z/formal/da/s42/delta_20210205T12Z_s42.npz",
+    "sha256": "c17c8bd2af79f26dfa24116ecd898eb4a58048579b2c78f7cb74dcce339757ed"
+   },
+   "archived_lead0_file": {
+    "path": "/home/user/hdd/jialiang/offgrid-da/data/research_v2_r2_ext/20261227T145320Z/formal/da/s42/archived_lead0_20210205T12Z_s42.npz",
+    "sha256": "1277ebff936720e05ae9b19bd9b428ec40826c6d5396a448db2698b41905875a"
+   },
+   "delta_additivity": {
+    "META": {
+     "max_abs_diff": 1.1920928955078125e-07,
+     "max_diff_over_tol": 0.25,
+     "ok": true
+    },
+    "REAL": {
+     "max_abs_diff": 2.384185791015625e-07,
+     "max_diff_over_tol": 0.25,
+     "ok": true
+    }
+   }
+  },
+  "20210205T18Z|s42": {
+   "meta_path": "/home/user/hdd/jialiang/offgrid-da/data/research_v2_r2_ext/20261227T145320Z/formal/da/s42/meta_20210205T18Z_s42.json",
+   "meta_sha256": "fe349c267c5410d921606b3a85750b1d1d4803bf307825a5766dfd814f267436",
+   "delta_file": {
+    "path": "/home/user/hdd/jialiang/offgrid-da/data/research_v2_r2_ext/20261227T145320Z/formal/da/s42/delta_20210205T18Z_s42.npz",
+    "sha256": "416bf53179c22dbb79391cd0a128d30cf07b9ce2fc5c6d76c46ba74c61ed74c6"
+   },
+   "archived_lead0_file": {
+    "path": "/home/user/hdd/jialiang/offgrid-da/data/research_v2_r2_ext/20261227T145320Z/formal/da/s42/archived_lead0_20210205T18Z_s42.npz",
+    "sha256": "101cfffc0f89ad8c22f2800c2c166d78b97ffc0ce23259264d6ec0bdffc93e41"
+   },
+   "delta_additivity": {
+    "META": {
+     "max_abs_diff": 1.1920928955078125e-07,
+     "max_diff_over_tol": 0.25,
+     "ok": true
+    },
+    "REAL": {
+     "max_abs_diff": 2.384185791015625e-07,
+     "max_diff_over_tol": 0.25,
+     "ok": true
+    }
+   }
+  },
+  "20210305T00Z|s42": {
+   "meta_path": "/home/user/hdd/jialiang/offgrid-da/data/research_v2_r2_ext/20261227T145320Z/formal/da/s42/meta_20210305T00Z_s42.json",
+   "meta_sha256": "849703bf4e391168c929317b79fada30e924da6ec2e0d43e1a34a57aabda85f5",
+   "delta_file": {
+    "path": "/home/user/hdd/jialiang/offgrid-da/data/research_v2_r2_ext/20261227T145320Z/formal/da/s42/delta_20210305T00Z_s42.npz",
+    "sha256": "88f9a2f9e0759886ab8590aedab95bb1ad542bb375a23fb2877924958d0ef4a4"
+   },
+   "archived_lead0_file": {
+    "path": "/home/user/hdd/jialiang/offgrid-da/data/research_v2_r2_ext/20261227T145320Z/formal/da/s42/archived_lead0_20210305T00Z_s42.npz",
+    "sha256": "84b5cec7d5f9b7d7880823d3b222579ac1bdc2394594f4c7c40f1ef9080f4c57"
+   },
+   "delta_additivity": {
+    "META": {
+     "max_abs_diff": 2.384185791015625e-07,
+     "max_diff_over_tol": 0.25,
+     "ok": true
+    },
+    "REAL": {
+     "max_abs_diff": 1.1920928955078125e-07,
+     "max_diff_over_tol": 0.25,
+     "ok": true
+    }
+   }
+  },
+  "20210305T06Z|s42": {
+   "meta_path": "/home/user/hdd/jialiang/offgrid-da/data/research_v2_r2_ext/20261227T145320Z/formal/da/s42/meta_20210305T06Z_s42.json",
+   "meta_sha256": "1f6b145f125c9645f740d3dc43a73a9e4476d160dc4ec7a6c89858f616207e8b",
+   "delta_file": {
+    "path": "/home/user/hdd/jialiang/offgrid-da/data/research_v2_r2_ext/20261227T145320Z/formal/da/s42/delta_20210305T06Z_s42.npz",
+    "sha256": "b755cebf8f6d07caa3b147dfc7181ce4087070457822ac6c07e56246b91eb2d6"
+   },
+   "archived_lead0_file": {
+    "path": "/home/user/hdd/jialiang/offgrid-da/data/research_v2_r2_ext/20261227T145320Z/formal/da/s42/archived_lead0_20210305T06Z_s42.npz",
+    "sha256": "1002b4b2c45c02ecb5d90453ba7827070bfaefcfe1d0bd8ab603f898f7e7127a"
+   },
+   "delta_additivity": {
+    "META": {
+     "max_abs_diff": 1.9073486328125e-06,
+     "max_diff_over_tol": 0.25,
+     "ok": true
+    },
+    "REAL": {
+     "max_abs_diff": 1.9073486328125e-06,
+     "max_diff_over_tol": 0.25,
+     "ok": true
+    }
+   }
+  },
+  "20210305T12Z|s42": {
+   "meta_path": "/home/user/hdd/jialiang/offgrid-da/data/research_v2_r2_ext/20261227T145320Z/formal/da/s42/meta_20210305T12Z_s42.json",
+   "meta_sha256": "b4edc2661bbe1783e1c805ba5399a1f9e16364905934e22d8e95f55515e3072b",
+   "delta_file": {
+    "path": "/home/user/hdd/jialiang/offgrid-da/data/research_v2_r2_ext/20261227T145320Z/formal/da/s42/delta_20210305T12Z_s42.npz",
+    "sha256": "a755a830048f7b82e5c2b8a9dd1fe5694526915d30f1644e2ce9282bb0244913"
+   },
+   "archived_lead0_file": {
+    "path": "/home/user/hdd/jialiang/offgrid-da/data/research_v2_r2_ext/20261227T145320Z/formal/da/s42/archived_lead0_20210305T12Z_s42.npz",
+    "sha256": "65a0b03b1adfdbe923081fdf116a2333ab55960fa36330c6184519d19e73c695"
+   },
+   "delta_additivity": {
+    "META": {
+     "max_abs_diff": 3.814697265625e-06,
+     "max_diff_over_tol": 0.25,
+     "ok": true
+    },
+    "REAL": {
+     "max_abs_diff": 3.814697265625e-06,
+     "max_diff_over_tol": 0.25,
+     "ok": true
+    }
+   }
+  },
+  "20210305T18Z|s42": {
+   "meta_path": "/home/user/hdd/jialiang/offgrid-da/data/research_v2_r2_ext/20261227T145320Z/formal/da/s42/meta_20210305T18Z_s42.json",
+   "meta_sha256": "951e47d41cfe5f75ee04601fbb6891f75da83bd6502faf69e129bc28e8ada93d",
+   "delta_file": {
+    "path": "/home/user/hdd/jialiang/offgrid-da/data/research_v2_r2_ext/20261227T145320Z/formal/da/s42/delta_20210305T18Z_s42.npz",
+    "sha256": "82927341bbaa358241cc54783a443f22b571afdbdf7886a36ae474f8cfe5a1d5"
+   },
+   "archived_lead0_file": {
+    "path": "/home/user/hdd/jialiang/offgrid-da/data/research_v2_r2_ext/20261227T145320Z/formal/da/s42/archived_lead0_20210305T18Z_s42.npz",
+    "sha256": "aea3a01923bf6e7c03e300a2c05efbbefe727fd06ae2e09a8e54195e0668e7dd"
+   },
+   "delta_additivity": {
+    "META": {
+     "max_abs_diff": 9.5367431640625e-07,
+     "max_diff_over_tol": 0.25,
+     "ok": true
+    },
+    "REAL": {
+     "max_abs_diff": 9.5367431640625e-07,
+     "max_diff_over_tol": 0.25,
+     "ok": true
+    }
+   }
+  },
+  "20210405T00Z|s42": {
+   "meta_path": "/home/user/hdd/jialiang/offgrid-da/data/research_v2_r2_ext/20261227T145320Z/formal/da/s42/meta_20210405T00Z_s42.json",
+   "meta_sha256": "dd2ede8c49af65fa77803fd76362b6a67cb22517bccebfc9c2efc75669891973",
+   "delta_file": {
+    "path": "/home/user/hdd/jialiang/offgrid-da/data/research_v2_r2_ext/20261227T145320Z/formal/da/s42/delta_20210405T00Z_s42.npz",
+    "sha256": "1f73edb87f5158360cd7448699e775f51c4ddb822b12c235ba8c1c3eabf9f4da"
+   },
+   "archived_lead0_file": {
+    "path": "/home/user/hdd/jialiang/offgrid-da/data/research_v2_r2_ext/20261227T145320Z/formal/da/s42/archived_lead0_20210405T00Z_s42.npz",
+    "sha256": "b6a78058b863aa3b04cd32b3f0d79b200652257e46ab72f1bc42192781f6258c"
+   },
+   "delta_additivity": {
+    "META": {
+     "max_abs_diff": 1.1920928955078125e-07,
+     "max_diff_over_tol": 0.25,
+     "ok": true
+    },
+    "REAL": {
+     "max_abs_diff": 1.1920928955078125e-07,
+     "max_diff_over_tol": 0.25,
+     "ok": true
+    }
+   }
+  },
+  "20210405T06Z|s42": {
+   "meta_path": "/home/user/hdd/jialiang/offgrid-da/data/research_v2_r2_ext/20261227T145320Z/formal/da/s42/meta_20210405T06Z_s42.json",
+   "meta_sha256": "7d05cea0d76ece3f3d5cd673b22c2d3a962c7e68e36d071dc7324ffb943a30cf",
+   "delta_file": {
+    "path": "/home/user/hdd/jialiang/offgrid-da/data/research_v2_r2_ext/20261227T145320Z/formal/da/s42/delta_20210405T06Z_s42.npz",
+    "sha256": "aee10e1fa4b228e907749553d935451b66a9173beac2c5f652eb79f24831d6f5"
+   },
+   "archived_lead0_file": {
+    "path": "/home/user/hdd/jialiang/offgrid-da/data/research_v2_r2_ext/20261227T145320Z/formal/da/s42/archived_lead0_20210405T06Z_s42.npz",
+    "sha256": "033c396136db4e7b25c415bccbe14eef3baafdc71149c3c70ea1489bce23ce82"
+   },
+   "delta_additivity": {
+    "META": {
+     "max_abs_diff": 9.5367431640625e-07,
+     "max_diff_over_tol": 0.25,
+     "ok": true
+    },
+    "REAL": {
+     "max_abs_diff": 9.5367431640625e-07,
+     "max_diff_over_tol": 0.25,
+     "ok": true
+    }
+   }
+  },
+  "20210405T12Z|s42": {
+   "meta_path": "/home/user/hdd/jialiang/offgrid-da/data/research_v2_r2_ext/20261227T145320Z/formal/da/s42/meta_20210405T12Z_s42.json",
+   "meta_sha256": "0d65e3f3ee6c7f4283cb630ff146a5ef4c3185fdc13b72ec9c3a248c8f686ce4",
+   "delta_file": {
+    "path": "/home/user/hdd/jialiang/offgrid-da/data/research_v2_r2_ext/20261227T145320Z/formal/da/s42/delta_20210405T12Z_s42.npz",
+    "sha256": "d4f9ed1614d36cb1fb3b0fd1610f2e633294084639a747c5a2dbd68ecea575b7"
+   },
+   "archived_lead0_file": {
+    "path": "/home/user/hdd/jialiang/offgrid-da/data/research_v2_r2_ext/20261227T145320Z/formal/da/s42/archived_lead0_20210405T12Z_s42.npz",
+    "sha256": "1845e12e1decaedc17eb03a7db79a7a46aedb956c1a4287c766d318117ff410b"
+   },
+   "delta_additivity": {
+    "META": {
+     "max_abs_diff": 1.1920928955078125e-07,
+     "max_diff_over_tol": 0.25,
+     "ok": true
+    },
+    "REAL": {
+     "max_abs_diff": 1.1920928955078125e-07,
+     "max_diff_over_tol": 0.25,
+     "ok": true
+    }
+   }
+  },
+  "20210405T18Z|s42": {
+   "meta_path": "/home/user/hdd/jialiang/offgrid-da/data/research_v2_r2_ext/20261227T145320Z/formal/da/s42/meta_20210405T18Z_s42.json",
+   "meta_sha256": "8c6881d54acffc35a4dec6a52645940b5254467afc5d0d1f6d247279936dbab0",
+   "delta_file": {
+    "path": "/home/user/hdd/jialiang/offgrid-da/data/research_v2_r2_ext/20261227T145320Z/formal/da/s42/delta_20210405T18Z_s42.npz",
+    "sha256": "ce8a39591eebb3f88cfecd56e4bf3ea13808340ffacf9027e644ca6685871ec4"
+   },
+   "archived_lead0_file": {
+    "path": "/home/user/hdd/jialiang/offgrid-da/data/research_v2_r2_ext/20261227T145320Z/formal/da/s42/archived_lead0_20210405T18Z_s42.npz",
+    "sha256": "6d62faa638644c1bc013c23dfcfc04bbbaf23ab2cde43d7636d4b7bd0bdf33fa"
+   },
+   "delta_additivity": {
+    "META": {
+     "max_abs_diff": 4.76837158203125e-07,
+     "max_diff_over_tol": 0.25,
+     "ok": true
+    },
+    "REAL": {
+     "max_abs_diff": 4.76837158203125e-07,
+     "max_diff_over_tol": 0.25,
+     "ok": true
+    }
+   }
+  },
+  "20210505T00Z|s42": {
+   "meta_path": "/home/user/hdd/jialiang/offgrid-da/data/research_v2_r2_ext/20261227T145320Z/formal/da/s42/meta_20210505T00Z_s42.json",
+   "meta_sha256": "6f43c632ff741d6a65bb19157cfe68b3047ac4e5f4c551c4645fb7b79b26d729",
+   "delta_file": {
+    "path": "/home/user/hdd/jialiang/offgrid-da/data/research_v2_r2_ext/20261227T145320Z/formal/da/s42/delta_20210505T00Z_s42.npz",
+    "sha256": "5391d40d9465078ea08f0a8c952cbc901f8eb3ecb91e41ef30abc62a213ba268"
+   },
+   "archived_lead0_file": {
+    "path": "/home/user/hdd/jialiang/offgrid-da/data/research_v2_r2_ext/20261227T145320Z/formal/da/s42/archived_lead0_20210505T00Z_s42.npz",
+    "sha256": "fa85c3857ca0fe56086b990c35697342289fc32fe2dec6c7aeb90a11dc87c0df"
+   },
+   "delta_additivity": {
+    "META": {
+     "max_abs_diff": 9.5367431640625e-07,
+     "max_diff_over_tol": 0.25,
+     "ok": true
+    },
+    "REAL": {
+     "max_abs_diff": 9.5367431640625e-07,
+     "max_diff_over_tol": 0.25,
+     "ok": true
+    }
+   }
+  },
+  "20210505T06Z|s42": {
+   "meta_path": "/home/user/hdd/jialiang/offgrid-da/data/research_v2_r2_ext/20261227T145320Z/formal/da/s42/meta_20210505T06Z_s42.json",
+   "meta_sha256": "477f65155855c352b5cb11e1675b38f5705ede2b6067d4a14b53d058e6621ee8",
+   "delta_file": {
+    "path": "/home/user/hdd/jialiang/offgrid-da/data/research_v2_r2_ext/20261227T145320Z/formal/da/s42/delta_20210505T06Z_s42.npz",
+    "sha256": "c4af62ddee0a5fadc173052cb94ac9f0d415032c9c44867abd75bbe9660b889a"
+   },
+   "archived_lead0_file": {
+    "path": "/home/user/hdd/jialiang/offgrid-da/data/research_v2_r2_ext/20261227T145320Z/formal/da/s42/archived_lead0_20210505T06Z_s42.npz",
+    "sha256": "8bf9eab14708d9272291b1aa88fc35a61817a77b1c5478946babbea4cc7372d4"
+   },
+   "delta_additivity": {
+    "META": {
+     "max_abs_diff": 1.9073486328125e-06,
+     "max_diff_over_tol": 0.25,
+     "ok": true
+    },
+    "REAL": {
+     "max_abs_diff": 1.9073486328125e-06,
+     "max_diff_over_tol": 0.25,
+     "ok": true
+    }
+   }
+  },
+  "20210505T12Z|s42": {
+   "meta_path": "/home/user/hdd/jialiang/offgrid-da/data/research_v2_r2_ext/20261227T145320Z/formal/da/s42/meta_20210505T12Z_s42.json",
+   "meta_sha256": "62a6e8a489d84bd46e2bd03d4cae9ee4d330b8541fbbb8708ba5fde4ba2a7e1c",
+   "delta_file": {
+    "path": "/home/user/hdd/jialiang/offgrid-da/data/research_v2_r2_ext/20261227T145320Z/formal/da/s42/delta_20210505T12Z_s42.npz",
+    "sha256": "b5e7d9d87719378c1208ea1da276344bac6f6c2dc5b4ead8c604e5d9b6a36597"
+   },
+   "archived_lead0_file": {
+    "path": "/home/user/hdd/jialiang/offgrid-da/data/research_v2_r2_ext/20261227T145320Z/formal/da/s42/archived_lead0_20210505T12Z_s42.npz",
+    "sha256": "2e9cbf1b2d15490b246a71d32d77b0e695c52ab1241e99f43dc05d8cf444b1fa"
+   },
+   "delta_additivity": {
+    "META": {
+     "max_abs_diff": 9.5367431640625e-07,
+     "max_diff_over_tol": 0.25,
+     "ok": true
+    },
+    "REAL": {
+     "max_abs_diff": 9.5367431640625e-07,
+     "max_diff_over_tol": 0.25,
+     "ok": true
+    }
+   }
+  },
+  "20210505T18Z|s42": {
+   "meta_path": "/home/user/hdd/jialiang/offgrid-da/data/research_v2_r2_ext/20261227T145320Z/formal/da/s42/meta_20210505T18Z_s42.json",
+   "meta_sha256": "97ac0a69391a76cf7668389340aa526b87d60dcbb8a6369f7bee1885ca00cd30",
+   "delta_file": {
+    "path": "/home/user/hdd/jialiang/offgrid-da/data/research_v2_r2_ext/20261227T145320Z/formal/da/s42/delta_20210505T18Z_s42.npz",
+    "sha256": "d2f06f1049fad04e660fbe9e48cc269fc881387e8d1ddd6cd0221906d76e54fc"
+   },
+   "archived_lead0_file": {
+    "path": "/home/user/hdd/jialiang/offgrid-da/data/research_v2_r2_ext/20261227T145320Z/formal/da/s42/archived_lead0_20210505T18Z_s42.npz",
+    "sha256": "789f1f4b72bc62802fd05852d66222dcb70d3bdae9448b1fbaa6d8c725da84f3"
+   },
+   "delta_additivity": {
+    "META": {
+     "max_abs_diff": 1.1920928955078125e-07,
+     "max_diff_over_tol": 0.25,
+     "ok": true
+    },
+    "REAL": {
+     "max_abs_diff": 2.384185791015625e-07,
+     "max_diff_over_tol": 0.25,
+     "ok": true
+    }
+   }
+  },
+  "20210605T00Z|s42": {
+   "meta_path": "/home/user/hdd/jialiang/offgrid-da/data/research_v2_r2_ext/20261227T145320Z/formal/da/s42/meta_20210605T00Z_s42.json",
+   "meta_sha256": "5f5d2a7f37b50d402065202104eabf84cc422c759ed443368b98121dccf9ac51",
+   "delta_file": {
+    "path": "/home/user/hdd/jialiang/offgrid-da/data/research_v2_r2_ext/20261227T145320Z/formal/da/s42/delta_20210605T00Z_s42.npz",
+    "sha256": "3d7c8c084f70791946707320baa02a911d72216c42098d0f45fc586878e517e0"
+   },
+   "archived_lead0_file": {
+    "path": "/home/user/hdd/jialiang/offgrid-da/data/research_v2_r2_ext/20261227T145320Z/formal/da/s42/archived_lead0_20210605T00Z_s42.npz",
+    "sha256": "ad54030a790aa2f45a798080d2f5590b9319042a31f5f7aca0cbad4ee733c9a9"
+   },
+   "delta_additivity": {
+    "META": {
+     "max_abs_diff": 1.9073486328125e-06,
+     "max_diff_over_tol": 0.25,
+     "ok": true
+    },
+    "REAL": {
+     "max_abs_diff": 1.9073486328125e-06,
+     "max_diff_over_tol": 0.25,
+     "ok": true
+    }
+   }
+  },
+  "20210605T06Z|s42": {
+   "meta_path": "/home/user/hdd/jialiang/offgrid-da/data/research_v2_r2_ext/20261227T145320Z/formal/da/s42/meta_20210605T06Z_s42.json",
+   "meta_sha256": "39e025b3ff6cbe7df150c6febcc06037360bab31d8995f586899980e5a09495d",
+   "delta_file": {
+    "path": "/home/user/hdd/jialiang/offgrid-da/data/research_v2_r2_ext/20261227T145320Z/formal/da/s42/delta_20210605T06Z_s42.npz",
+    "sha256": "54cf8636b02a346dcdf80d7326caf8ddef517e39492e78df41390e30cc41a1d3"
+   },
+   "archived_lead0_file": {
+    "path": "/home/user/hdd/jialiang/offgrid-da/data/research_v2_r2_ext/20261227T145320Z/formal/da/s42/archived_lead0_20210605T06Z_s42.npz",
+    "sha256": "466902ce947ca427abbfb2b42b86be765c958e40fac3d96971610205c893c92c"
+   },
+   "delta_additivity": {
+    "META": {
+     "max_abs_diff": 1.9073486328125e-06,
+     "max_diff_over_tol": 0.25,
+     "ok": true
+    },
+    "REAL": {
+     "max_abs_diff": 1.9073486328125e-06,
+     "max_diff_over_tol": 0.25,
+     "ok": true
+    }
+   }
+  },
+  "20210605T12Z|s42": {
+   "meta_path": "/home/user/hdd/jialiang/offgrid-da/data/research_v2_r2_ext/20261227T145320Z/formal/da/s42/meta_20210605T12Z_s42.json",
+   "meta_sha256": "3ff89f8d03110b1204d1cce46ba4e6f903b171b70aef4bf7e7dcafb05eacd58a",
+   "delta_file": {
+    "path": "/home/user/hdd/jialiang/offgrid-da/data/research_v2_r2_ext/20261227T145320Z/formal/da/s42/delta_20210605T12Z_s42.npz",
+    "sha256": "29c716df0b9c5f91036070fd7a5faa2c82b489ae95bbaabd59b661515632fe9b"
+   },
+   "archived_lead0_file": {
+    "path": "/home/user/hdd/jialiang/offgrid-da/data/research_v2_r2_ext/20261227T145320Z/formal/da/s42/archived_lead0_20210605T12Z_s42.npz",
+    "sha256": "893da092eb91254520b79731daf35c119b50da990c8bee626e3ac1fcc56c2392"
+   },
+   "delta_additivity": {
+    "META": {
+     "max_abs_diff": 1.9073486328125e-06,
+     "max_diff_over_tol": 0.25,
+     "ok": true
+    },
+    "REAL": {
+     "max_abs_diff": 1.9073486328125e-06,
+     "max_diff_over_tol": 0.25,
+     "ok": true
+    }
+   }
+  },
+  "20210605T18Z|s42": {
+   "meta_path": "/home/user/hdd/jialiang/offgrid-da/data/research_v2_r2_ext/20261227T145320Z/formal/da/s42/meta_20210605T18Z_s42.json",
+   "meta_sha256": "c05af1a4c43efc728ccbb37245359d83e070779246d5eb2efbc9c047ee0e4bcc",
+   "delta_file": {
+    "path": "/home/user/hdd/jialiang/offgrid-da/data/research_v2_r2_ext/20261227T145320Z/formal/da/s42/delta_20210605T18Z_s42.npz",
+    "sha256": "d4b7d16c303f6faf9561937d840f673f1531ef97e1976b7b10d31d49817afd38"
+   },
+   "archived_lead0_file": {
+    "path": "/home/user/hdd/jialiang/offgrid-da/data/research_v2_r2_ext/20261227T145320Z/formal/da/s42/archived_lead0_20210605T18Z_s42.npz",
+    "sha256": "bc5bdb261abbe444318103fbf3ef78a4c1e2d5cc8d0f144e5f438b295a9eabaa"
+   },
+   "delta_additivity": {
+    "META": {
+     "max_abs_diff": 4.76837158203125e-07,
+     "max_diff_over_tol": 0.25,
+     "ok": true
+    },
+    "REAL": {
+     "max_abs_diff": 4.76837158203125e-07,
+     "max_diff_over_tol": 0.25,
+     "ok": true
+    }
+   }
+  },
+  "20210705T00Z|s42": {
+   "meta_path": "/home/user/hdd/jialiang/offgrid-da/data/research_v2_r2_ext/20261227T145320Z/formal/da/s42/meta_20210705T00Z_s42.json",
+   "meta_sha256": "cb2aac6a79c06a5231ec18153d461e767eab475906d25e8f32e14e56363b96f0",
+   "delta_file": {
+    "path": "/home/user/hdd/jialiang/offgrid-da/data/research_v2_r2_ext/20261227T145320Z/formal/da/s42/delta_20210705T00Z_s42.npz",
+    "sha256": "b29b64e8a3ba31dc48f9345a7e32caada2c3c3087e27d48d16d415d7892c4aee"
+   },
+   "archived_lead0_file": {
+    "path": "/home/user/hdd/jialiang/offgrid-da/data/research_v2_r2_ext/20261227T145320Z/formal/da/s42/archived_lead0_20210705T00Z_s42.npz",
+    "sha256": "637e07bd27970f136d3d12bbd468aa93726ad00fd411941bb39e304db7e7f33c"
+   },
+   "delta_additivity": {
+    "META": {
+     "max_abs_diff": 4.76837158203125e-07,
+     "max_diff_over_tol": 0.25,
+     "ok": true
+    },
+    "REAL": {
+     "max_abs_diff": 4.76837158203125e-07,
+     "max_diff_over_tol": 0.25,
+     "ok": true
+    }
+   }
+  },
+  "20210705T06Z|s42": {
+   "meta_path": "/home/user/hdd/jialiang/offgrid-da/data/research_v2_r2_ext/20261227T145320Z/formal/da/s42/meta_20210705T06Z_s42.json",
+   "meta_sha256": "846ee6fc7845307a7c68df1b5832998ea5ecb11c8a8d9a989c7ccd8c8760136f",
+   "delta_file": {
+    "path": "/home/user/hdd/jialiang/offgrid-da/data/research_v2_r2_ext/20261227T145320Z/formal/da/s42/delta_20210705T06Z_s42.npz",
+    "sha256": "2fd0155fb0ec8f071a8641b70862410d05dfe1a84a2e8bd71faa77886caa97f9"
+   },
+   "archived_lead0_file": {
+    "path": "/home/user/hdd/jialiang/offgrid-da/data/research_v2_r2_ext/20261227T145320Z/formal/da/s42/archived_lead0_20210705T06Z_s42.npz",
+    "sha256": "9832858e46922415f9c26d10e293179439dd7dc2c803576345636e1cd20d2d62"
+   },
+   "delta_additivity": {
+    "META": {
+     "max_abs_diff": 9.5367431640625e-07,
+     "max_diff_over_tol": 0.25,
+     "ok": true
+    },
+    "REAL": {
+     "max_abs_diff": 1.9073486328125e-06,
+     "max_diff_over_tol": 0.25,
+     "ok": true
+    }
+   }
+  },
+  "20210705T12Z|s42": {
+   "meta_path": "/home/user/hdd/jialiang/offgrid-da/data/research_v2_r2_ext/20261227T145320Z/formal/da/s42/meta_20210705T12Z_s42.json",
+   "meta_sha256": "fe8ce8db3da9c2ed592d553ff02624a253a5da4f47aec0e4f9dd2d5d4814103b",
+   "delta_file": {
+    "path": "/home/user/hdd/jialiang/offgrid-da/data/research_v2_r2_ext/20261227T145320Z/formal/da/s42/delta_20210705T12Z_s42.npz",
+    "sha256": "dc1633a0ba4a58cc0b55f7f11b8e3791dd6470bec2551d9bcc85fba34bdc59c1"
+   },
+   "archived_lead0_file": {
+    "path": "/home/user/hdd/jialiang/offgrid-da/data/research_v2_r2_ext/20261227T145320Z/formal/da/s42/archived_lead0_20210705T12Z_s42.npz",
+    "sha256": "5efbb002d2f0183fa39cb9ab1b2a3a35528c6acf0199ee88502451d0b72e87bd"
+   },
+   "delta_additivity": {
+    "META": {
+     "max_abs_diff": 1.9073486328125e-06,
+     "max_diff_over_tol": 0.25,
+     "ok": true
+    },
+    "REAL": {
+     "max_abs_diff": 1.9073486328125e-06,
+     "max_diff_over_tol": 0.25,
+     "ok": true
+    }
+   }
+  },
+  "20210705T18Z|s42": {
+   "meta_path": "/home/user/hdd/jialiang/offgrid-da/data/research_v2_r2_ext/20261227T145320Z/formal/da/s42/meta_20210705T18Z_s42.json",
+   "meta_sha256": "1015ca8dab921928fe4e2b9f079bd8aed0d664829816b78d1b9e8964481fe0ca",
+   "delta_file": {
+    "path": "/home/user/hdd/jialiang/offgrid-da/data/research_v2_r2_ext/20261227T145320Z/formal/da/s42/delta_20210705T18Z_s42.npz",
+    "sha256": "40f7fb3fe5f3646cebabd241faed82fb0756575957b5528358d807ae5e4d0470"
+   },
+   "archived_lead0_file": {
+    "path": "/home/user/hdd/jialiang/offgrid-da/data/research_v2_r2_ext/20261227T145320Z/formal/da/s42/archived_lead0_20210705T18Z_s42.npz",
+    "sha256": "00a73cec781613166bfb15048569803fd621af48c4092e7f216419620c2eeaec"
+   },
+   "delta_additivity": {
+    "META": {
+     "max_abs_diff": 1.9073486328125e-06,
+     "max_diff_over_tol": 0.25,
+     "ok": true
+    },
+    "REAL": {
+     "max_abs_diff": 1.9073486328125e-06,
+     "max_diff_over_tol": 0.25,
+     "ok": true
+    }
+   }
+  },
+  "20210805T00Z|s42": {
+   "meta_path": "/home/user/hdd/jialiang/offgrid-da/data/research_v2_r2_ext/20261227T145320Z/formal/da/s42/meta_20210805T00Z_s42.json",
+   "meta_sha256": "27c334d32fb1d073002f1856663a8b05c411d327ff43e24639e3e11181edc59b",
+   "delta_file": {
+    "path": "/home/user/hdd/jialiang/offgrid-da/data/research_v2_r2_ext/20261227T145320Z/formal/da/s42/delta_20210805T00Z_s42.npz",
+    "sha256": "664186a6ce89823c31265dba0d51c4c148fd397ba4e7b516cc7bc916e1863d4b"
+   },
+   "archived_lead0_file": {
+    "path": "/home/user/hdd/jialiang/offgrid-da/data/research_v2_r2_ext/20261227T145320Z/formal/da/s42/archived_lead0_20210805T00Z_s42.npz",
+    "sha256": "8dfa26bc1ec266b44c7c4bf0b8e4e36e5dabaf2a5ca99fcee5eab814eff406f4"
+   },
+   "delta_additivity": {
+    "META": {
+     "max_abs_diff": 9.5367431640625e-07,
+     "max_diff_over_tol": 0.25,
+     "ok": true
+    },
+    "REAL": {
+     "max_abs_diff": 9.5367431640625e-07,
+     "max_diff_over_tol": 0.25,
+     "ok": true
+    }
+   }
+  },
+  "20210805T06Z|s42": {
+   "meta_path": "/home/user/hdd/jialiang/offgrid-da/data/research_v2_r2_ext/20261227T145320Z/formal/da/s42/meta_20210805T06Z_s42.json",
+   "meta_sha256": "7ae589d264981662f79a16556b333d4ba8b589ffc2686531475d21b0b5687542",
+   "delta_file": {
+    "path": "/home/user/hdd/jialiang/offgrid-da/data/research_v2_r2_ext/20261227T145320Z/formal/da/s42/delta_20210805T06Z_s42.npz",
+    "sha256": "c3bb2ee31c978a2ab582c47cf59dce2693ebee734e201adb430adaf5fa8bfbe2"
+   },
+   "archived_lead0_file": {
+    "path": "/home/user/hdd/jialiang/offgrid-da/data/research_v2_r2_ext/20261227T145320Z/formal/da/s42/archived_lead0_20210805T06Z_s42.npz",
+    "sha256": "12a0834e95fb6a540f23dfba8aade7716884b3fe85746f8c2a9feaad77c2d951"
+   },
+   "delta_additivity": {
+    "META": {
+     "max_abs_diff": 1.9073486328125e-06,
+     "max_diff_over_tol": 0.25,
+     "ok": true
+    },
+    "REAL": {
+     "max_abs_diff": 1.9073486328125e-06,
+     "max_diff_over_tol": 0.25,
+     "ok": true
+    }
+   }
+  },
+  "20210805T12Z|s42": {
+   "meta_path": "/home/user/hdd/jialiang/offgrid-da/data/research_v2_r2_ext/20261227T145320Z/formal/da/s42/meta_20210805T12Z_s42.json",
+   "meta_sha256": "4eadfc15722e1e65b70ccd5e412048ceab6fa5f60d9fe558369ddc87d778fb3b",
+   "delta_file": {
+    "path": "/home/user/hdd/jialiang/offgrid-da/data/research_v2_r2_ext/20261227T145320Z/formal/da/s42/delta_20210805T12Z_s42.npz",
+    "sha256": "a539efbde6de05901fadcd206fd5eecb7160dd02d6cabb536b65a52b7cb34375"
+   },
+   "archived_lead0_file": {
+    "path": "/home/user/hdd/jialiang/offgrid-da/data/research_v2_r2_ext/20261227T145320Z/formal/da/s42/archived_lead0_20210805T12Z_s42.npz",
+    "sha256": "9aa16b44d4277d6090fe74e23a00d8b7b06d6737801f8ecc58ed09344d4965c7"
+   },
+   "delta_additivity": {
+    "META": {
+     "max_abs_diff": 3.814697265625e-06,
+     "max_diff_over_tol": 0.25,
+     "ok": true
+    },
+    "REAL": {
+     "max_abs_diff": 3.814697265625e-06,
+     "max_diff_over_tol": 0.25,
+     "ok": true
+    }
+   }
+  },
+  "20210805T18Z|s42": {
+   "meta_path": "/home/user/hdd/jialiang/offgrid-da/data/research_v2_r2_ext/20261227T145320Z/formal/da/s42/meta_20210805T18Z_s42.json",
+   "meta_sha256": "9d31fe0e71ecd41e71e75c055a1a14f3bc98d0800713de5606fc9d10ad4079de",
+   "delta_file": {
+    "path": "/home/user/hdd/jialiang/offgrid-da/data/research_v2_r2_ext/20261227T145320Z/formal/da/s42/delta_20210805T18Z_s42.npz",
+    "sha256": "308b73dfcf7e9792d99beff364d96477f979342a5ae30066636255424907a045"
+   },
+   "archived_lead0_file": {
+    "path": "/home/user/hdd/jialiang/offgrid-da/data/research_v2_r2_ext/20261227T145320Z/formal/da/s42/archived_lead0_20210805T18Z_s42.npz",
+    "sha256": "b0a646311d3a723a43aafdbfb1349a44ed60a9ef2257d0b02674e2fd5a1dc0df"
+   },
+   "delta_additivity": {
+    "META": {
+     "max_abs_diff": 1.9073486328125e-06,
+     "max_diff_over_tol": 0.25,
+     "ok": true
+    },
+    "REAL": {
+     "max_abs_diff": 1.9073486328125e-06,
+     "max_diff_over_tol": 0.25,
+     "ok": true
+    }
+   }
+  },
+  "20210905T00Z|s42": {
+   "meta_path": "/home/user/hdd/jialiang/offgrid-da/data/research_v2_r2_ext/20261227T145320Z/formal/da/s42/meta_20210905T00Z_s42.json",
+   "meta_sha256": "b8db48b2a901d8e75ed8f191729b53775416a444c93c7ff8f8d3b6767cfd6e1d",
+   "delta_file": {
+    "path": "/home/user/hdd/jialiang/offgrid-da/data/research_v2_r2_ext/20261227T145320Z/formal/da/s42/delta_20210905T00Z_s42.npz",
+    "sha256": "f7042a2e647abcb86e42d0e702a346c64acd568e7a33ed6a88ddb00d5128720f"
+   },
+   "archived_lead0_file": {
+    "path": "/home/user/hdd/jialiang/offgrid-da/data/research_v2_r2_ext/20261227T145320Z/formal/da/s42/archived_lead0_20210905T00Z_s42.npz",
+    "sha256": "d8716fc78923d6418ba0fca2f782305569a92327f4ff77bf5482074755c24140"
+   },
+   "delta_additivity": {
+    "META": {
+     "max_abs_diff": 9.5367431640625e-07,
+     "max_diff_over_tol": 0.25,
+     "ok": true
+    },
+    "REAL": {
+     "max_abs_diff": 9.5367431640625e-07,
+     "max_diff_over_tol": 0.25,
+     "ok": true
+    }
+   }
+  },
+  "20210905T06Z|s42": {
+   "meta_path": "/home/user/hdd/jialiang/offgrid-da/data/research_v2_r2_ext/20261227T145320Z/formal/da/s42/meta_20210905T06Z_s42.json",
+   "meta_sha256": "e6125208aae9f78b117df2fef08acfa795b7d46f7d1f0c619d2ebda55d47c27d",
+   "delta_file": {
+    "path": "/home/user/hdd/jialiang/offgrid-da/data/research_v2_r2_ext/20261227T145320Z/formal/da/s42/delta_20210905T06Z_s42.npz",
+    "sha256": "6a4986f05921d2c338f442dfd69382c74cdd09040b0330c61095d80bd6c24cb4"
+   },
+   "archived_lead0_file": {
+    "path": "/home/user/hdd/jialiang/offgrid-da/data/research_v2_r2_ext/20261227T145320Z/formal/da/s42/archived_lead0_20210905T06Z_s42.npz",
+    "sha256": "4d100485e4260c82ce3b515a5f35d8d69415b39e814aa5511080692f78f58e82"
+   },
+   "delta_additivity": {
+    "META": {
+     "max_abs_diff": 1.9073486328125e-06,
+     "max_diff_over_tol": 0.25,
+     "ok": true
+    },
+    "REAL": {
+     "max_abs_diff": 9.5367431640625e-07,
+     "max_diff_over_tol": 0.25,
+     "ok": true
+    }
+   }
+  },
+  "20210905T12Z|s42": {
+   "meta_path": "/home/user/hdd/jialiang/offgrid-da/data/research_v2_r2_ext/20261227T145320Z/formal/da/s42/meta_20210905T12Z_s42.json",
+   "meta_sha256": "ce010d4cf357aab572a05b5d6512bf80d30683d67ffd738aefa98b49b6ae9e5e",
+   "delta_file": {
+    "path": "/home/user/hdd/jialiang/offgrid-da/data/research_v2_r2_ext/20261227T145320Z/formal/da/s42/delta_20210905T12Z_s42.npz",
+    "sha256": "46cca7cdeffe518be831788abaafc1fcb5f644c60e9fa0822485c21931572b75"
+   },
+   "archived_lead0_file": {
+    "path": "/home/user/hdd/jialiang/offgrid-da/data/research_v2_r2_ext/20261227T145320Z/formal/da/s42/archived_lead0_20210905T12Z_s42.npz",
+    "sha256": "9a86cf0d917298fd6e88ad0754f6f1e1bcf7185d0764ddea433a03ede7d5e2f5"
+   },
+   "delta_additivity": {
+    "META": {
+     "max_abs_diff": 1.9073486328125e-06,
+     "max_diff_over_tol": 0.25,
+     "ok": true
+    },
+    "REAL": {
+     "max_abs_diff": 1.9073486328125e-06,
+     "max_diff_over_tol": 0.25,
+     "ok": true
+    }
+   }
+  },
+  "20210905T18Z|s42": {
+   "meta_path": "/home/user/hdd/jialiang/offgrid-da/data/research_v2_r2_ext/20261227T145320Z/formal/da/s42/meta_20210905T18Z_s42.json",
+   "meta_sha256": "c2a74951f6568c952e5245741ff5a48ba600fa8ae1e32d41d1f6c54aa80e07a8",
+   "delta_file": {
+    "path": "/home/user/hdd/jialiang/offgrid-da/data/research_v2_r2_ext/20261227T145320Z/formal/da/s42/delta_20210905T18Z_s42.npz",
+    "sha256": "59d3c6abeac8cc5fc6a181cab426fe093ca63369a63f8120b941ad69a2c8e6f1"
+   },
+   "archived_lead0_file": {
+    "path": "/home/user/hdd/jialiang/offgrid-da/data/research_v2_r2_ext/20261227T145320Z/formal/da/s42/archived_lead0_20210905T18Z_s42.npz",
+    "sha256": "f279fd92591f18db116a728461fc3c98b66017329f73f4729a75f9eec51f377d"
+   },
+   "delta_additivity": {
+    "META": {
+     "max_abs_diff": 1.9073486328125e-06,
+     "max_diff_over_tol": 0.25,
+     "ok": true
+    },
+    "REAL": {
+     "max_abs_diff": 1.9073486328125e-06,
+     "max_diff_over_tol": 0.25,
+     "ok": true
+    }
+   }
+  },
+  "20211005T00Z|s42": {
+   "meta_path": "/home/user/hdd/jialiang/offgrid-da/data/research_v2_r2_ext/20261227T145320Z/formal/da/s42/meta_20211005T00Z_s42.json",
+   "meta_sha256": "d3255d1f3d8c4e22c75c92de6bbdcf404845d15a0fb7c4d9f501969dcc56af69",
+   "delta_file": {
+    "path": "/home/user/hdd/jialiang/offgrid-da/data/research_v2_r2_ext/20261227T145320Z/formal/da/s42/delta_20211005T00Z_s42.npz",
+    "sha256": "9ef73510d32be87f6446894c4bd2880360e0bdd59e5bc584f9b79ed06accc473"
+   },
+   "archived_lead0_file": {
+    "path": "/home/user/hdd/jialiang/offgrid-da/data/research_v2_r2_ext/20261227T145320Z/formal/da/s42/archived_lead0_20211005T00Z_s42.npz",
+    "sha256": "fc98999c14058798a8a40f2e4afe619c209843c488b0a9b51efce2aaec153272"
+   },
+   "delta_additivity": {
+    "META": {
+     "max_abs_diff": 1.9073486328125e-06,
+     "max_diff_over_tol": 0.25,
+     "ok": true
+    },
+    "REAL": {
+     "max_abs_diff": 1.9073486328125e-06,
+     "max_diff_over_tol": 0.25,
+     "ok": true
+    }
+   }
+  },
+  "20211005T06Z|s42": {
+   "meta_path": "/home/user/hdd/jialiang/offgrid-da/data/research_v2_r2_ext/20261227T145320Z/formal/da/s42/meta_20211005T06Z_s42.json",
+   "meta_sha256": "ce9672ba407689c7e6de230d3412442d3fbda1b6178fc05d6216e5b658fe26e6",
+   "delta_file": {
+    "path": "/home/user/hdd/jialiang/offgrid-da/data/research_v2_r2_ext/20261227T145320Z/formal/da/s42/delta_20211005T06Z_s42.npz",
+    "sha256": "d500a12c957be801f70fcb96ff1262086f2cb3efe902276e5a705a959a4708a2"
+   },
+   "archived_lead0_file": {
+    "path": "/home/user/hdd/jialiang/offgrid-da/data/research_v2_r2_ext/20261227T145320Z/formal/da/s42/archived_lead0_20211005T06Z_s42.npz",
+    "sha256": "97d7d3e4c6eadf98701ec4318912bef6df076cedee42959676d7f8a63b1cc6d8"
+   },
+   "delta_additivity": {
+    "META": {
+     "max_abs_diff": 3.814697265625e-06,
+     "max_diff_over_tol": 0.25,
+     "ok": true
+    },
+    "REAL": {
+     "max_abs_diff": 3.814697265625e-06,
+     "max_diff_over_tol": 0.25,
+     "ok": true
+    }
+   }
+  },
+  "20211005T12Z|s42": {
+   "meta_path": "/home/user/hdd/jialiang/offgrid-da/data/research_v2_r2_ext/20261227T145320Z/formal/da/s42/meta_20211005T12Z_s42.json",
+   "meta_sha256": "9c390a9395986fa155e33d717b6a5e6ca1bfe9c3986b68b3762e98707f59fdfa",
+   "delta_file": {
+    "path": "/home/user/hdd/jialiang/offgrid-da/data/research_v2_r2_ext/20261227T145320Z/formal/da/s42/delta_20211005T12Z_s42.npz",
+    "sha256": "493217b804ec73c141fefbb31221bf5fb4b491f9cc8798243cd211085ddf4887"
+   },
+   "archived_lead0_file": {
+    "path": "/home/user/hdd/jialiang/offgrid-da/data/research_v2_r2_ext/20261227T145320Z/formal/da/s42/archived_lead0_20211005T12Z_s42.npz",
+    "sha256": "27e4a8542a77f3390d9c7a3280907883e7803e2780781ee5d6b5cbc4f086ef5d"
+   },
+   "delta_additivity": {
+    "META": {
+     "max_abs_diff": 1.9073486328125e-06,
+     "max_diff_over_tol": 0.25,
+     "ok": true
+    },
+    "REAL": {
+     "max_abs_diff": 1.9073486328125e-06,
+     "max_diff_over_tol": 0.25,
+     "ok": true
+    }
+   }
+  },
+  "20211005T18Z|s42": {
+   "meta_path": "/home/user/hdd/jialiang/offgrid-da/data/research_v2_r2_ext/20261227T145320Z/formal/da/s42/meta_20211005T18Z_s42.json",
+   "meta_sha256": "96e9869dc415c42f1992d72d75fc3d93f576a4de1fc037b4f3ea840a4c034fa6",
+   "delta_file": {
+    "path": "/home/user/hdd/jialiang/offgrid-da/data/research_v2_r2_ext/20261227T145320Z/formal/da/s42/delta_20211005T18Z_s42.npz",
+    "sha256": "369d1629f6a6ba7eedce3c71ad08b97f214b08e107b5cfe2c173ee5472760386"
+   },
+   "archived_lead0_file": {
+    "path": "/home/user/hdd/jialiang/offgrid-da/data/research_v2_r2_ext/20261227T145320Z/formal/da/s42/archived_lead0_20211005T18Z_s42.npz",
+    "sha256": "dc26dd0367a92e91cd30f5535207afdd0459d6414a9a6efb427f3bf8282a05e4"
+   },
+   "delta_additivity": {
+    "META": {
+     "max_abs_diff": 4.76837158203125e-07,
+     "max_diff_over_tol": 0.25,
+     "ok": true
+    },
+    "REAL": {
+     "max_abs_diff": 4.76837158203125e-07,
+     "max_diff_over_tol": 0.25,
+     "ok": true
+    }
+   }
+  },
+  "20211105T00Z|s42": {
+   "meta_path": "/home/user/hdd/jialiang/offgrid-da/data/research_v2_r2_ext/20261227T145320Z/formal/da/s42/meta_20211105T00Z_s42.json",
+   "meta_sha256": "f12e6d93ddce6b5f8ae01725d2d40e15eb14c8dfdf6302c90276f2ca9353adb3",
+   "delta_file": {
+    "path": "/home/user/hdd/jialiang/offgrid-da/data/research_v2_r2_ext/20261227T145320Z/formal/da/s42/delta_20211105T00Z_s42.npz",
+    "sha256": "be42b200a74deb33bcca378b044d54545d1d39fd40a2d591bfd0f8d68819d48a"
+   },
+   "archived_lead0_file": {
+    "path": "/home/user/hdd/jialiang/offgrid-da/data/research_v2_r2_ext/20261227T145320Z/formal/da/s42/archived_lead0_20211105T00Z_s42.npz",
+    "sha256": "e61ae3ecf68145f5fb285b8acf8f27f061907e5de961e996fd6e55e99d2df259"
+   },
+   "delta_additivity": {
+    "META": {
+     "max_abs_diff": 9.5367431640625e-07,
+     "max_diff_over_tol": 0.25,
+     "ok": true
+    },
+    "REAL": {
+     "max_abs_diff": 9.5367431640625e-07,
+     "max_diff_over_tol": 0.25,
+     "ok": true
+    }
+   }
+  },
+  "20211105T06Z|s42": {
+   "meta_path": "/home/user/hdd/jialiang/offgrid-da/data/research_v2_r2_ext/20261227T145320Z/formal/da/s42/meta_20211105T06Z_s42.json",
+   "meta_sha256": "84ed95714296b65781f65ae61568d4b3500cf67a4272e473382b56bdc01190d5",
+   "delta_file": {
+    "path": "/home/user/hdd/jialiang/offgrid-da/data/research_v2_r2_ext/20261227T145320Z/formal/da/s42/delta_20211105T06Z_s42.npz",
+    "sha256": "0dfc92dfe1d552f4b5c46dc0a1ca5a357362b22a037ad02494513565cab12c31"
+   },
+   "archived_lead0_file": {
+    "path": "/home/user/hdd/jialiang/offgrid-da/data/research_v2_r2_ext/20261227T145320Z/formal/da/s42/archived_lead0_20211105T06Z_s42.npz",
+    "sha256": "5f2250d6cd7a316791838453d81f01f7b48e6c0ad1f6c1c797cb11c525967c09"
+   },
+   "delta_additivity": {
+    "META": {
+     "max_abs_diff": 4.76837158203125e-07,
+     "max_diff_over_tol": 0.25,
+     "ok": true
+    },
+    "REAL": {
+     "max_abs_diff": 4.76837158203125e-07,
+     "max_diff_over_tol": 0.25,
+     "ok": true
+    }
+   }
+  },
+  "20211105T12Z|s42": {
+   "meta_path": "/home/user/hdd/jialiang/offgrid-da/data/research_v2_r2_ext/20261227T145320Z/formal/da/s42/meta_20211105T12Z_s42.json",
+   "meta_sha256": "d5820dc32ccad92b21fdd55564e14475365a288b0ac30ab67c68ccd7172d7b48",
+   "delta_file": {
+    "path": "/home/user/hdd/jialiang/offgrid-da/data/research_v2_r2_ext/20261227T145320Z/formal/da/s42/delta_20211105T12Z_s42.npz",
+    "sha256": "87a317d5253263d43e14dfad5968bd89e3445825c63e3286e97c5e44955b7375"
+   },
+   "archived_lead0_file": {
+    "path": "/home/user/hdd/jialiang/offgrid-da/data/research_v2_r2_ext/20261227T145320Z/formal/da/s42/archived_lead0_20211105T12Z_s42.npz",
+    "sha256": "0caa53eb32636115978b770001efc8253d65fad5f154dca4fb401a88dc851077"
+   },
+   "delta_additivity": {
+    "META": {
+     "max_abs_diff": 9.5367431640625e-07,
+     "max_diff_over_tol": 0.25,
+     "ok": true
+    },
+    "REAL": {
+     "max_abs_diff": 9.5367431640625e-07,
+     "max_diff_over_tol": 0.25,
+     "ok": true
+    }
+   }
+  },
+  "20211105T18Z|s42": {
+   "meta_path": "/home/user/hdd/jialiang/offgrid-da/data/research_v2_r2_ext/20261227T145320Z/formal/da/s42/meta_20211105T18Z_s42.json",
+   "meta_sha256": "cfd644c05b9f6b374e0a483ea23c7308ba91d25ef10e42c1b70b702ebed93ed5",
+   "delta_file": {
+    "path": "/home/user/hdd/jialiang/offgrid-da/data/research_v2_r2_ext/20261227T145320Z/formal/da/s42/delta_20211105T18Z_s42.npz",
+    "sha256": "14bffae5551c56a93cf5eeea63979c060558ab04673b7991adba38477c34355b"
+   },
+   "archived_lead0_file": {
+    "path": "/home/user/hdd/jialiang/offgrid-da/data/research_v2_r2_ext/20261227T145320Z/formal/da/s42/archived_lead0_20211105T18Z_s42.npz",
+    "sha256": "ac41538c2d4a563c3c5d30fe248dcf349944ab110371d4105d9693dd87ebb0df"
+   },
+   "delta_additivity": {
+    "META": {
+     "max_abs_diff": 2.384185791015625e-07,
+     "max_diff_over_tol": 0.25,
+     "ok": true
+    },
+    "REAL": {
+     "max_abs_diff": 1.1920928955078125e-07,
+     "max_diff_over_tol": 0.25,
+     "ok": true
+    }
+   }
+  },
+  "20211205T00Z|s42": {
+   "meta_path": "/home/user/hdd/jialiang/offgrid-da/data/research_v2_r2_ext/20261227T145320Z/formal/da/s42/meta_20211205T00Z_s42.json",
+   "meta_sha256": "087b6aa02c48663f5de6b2d41d3d634a5fe59cefaaed81cd5b401151f7107505",
+   "delta_file": {
+    "path": "/home/user/hdd/jialiang/offgrid-da/data/research_v2_r2_ext/20261227T145320Z/formal/da/s42/delta_20211205T00Z_s42.npz",
+    "sha256": "68bc6ddbfe1d8880d3fd44cea25456136ab0eacd23f84014edc3f19e75d5881c"
+   },
+   "archived_lead0_file": {
+    "path": "/home/user/hdd/jialiang/offgrid-da/data/research_v2_r2_ext/20261227T145320Z/formal/da/s42/archived_lead0_20211205T00Z_s42.npz",
+    "sha256": "edca2623876d15a100a32abbb1748829cd87603afcdd490f1a8c3cd678cccc5b"
+   },
+   "delta_additivity": {
+    "META": {
+     "max_abs_diff": 9.5367431640625e-07,
+     "max_diff_over_tol": 0.25,
+     "ok": true
+    },
+    "REAL": {
+     "max_abs_diff": 9.5367431640625e-07,
+     "max_diff_over_tol": 0.25,
+     "ok": true
+    }
+   }
+  },
+  "20211205T06Z|s42": {
+   "meta_path": "/home/user/hdd/jialiang/offgrid-da/data/research_v2_r2_ext/20261227T145320Z/formal/da/s42/meta_20211205T06Z_s42.json",
+   "meta_sha256": "10f4ae72199a60559ca84a6029b506fcd5e35e5fbc16a0b833cd7308e88ca5b2",
+   "delta_file": {
+    "path": "/home/user/hdd/jialiang/offgrid-da/data/research_v2_r2_ext/20261227T145320Z/formal/da/s42/delta_20211205T06Z_s42.npz",
+    "sha256": "fc266971a266ae1aefe662605b3403c96fb2f5e2416f4ee559cd3c051cf411e6"
+   },
+   "archived_lead0_file": {
+    "path": "/home/user/hdd/jialiang/offgrid-da/data/research_v2_r2_ext/20261227T145320Z/formal/da/s42/archived_lead0_20211205T06Z_s42.npz",
+    "sha256": "d26106ddf3e5e67c9550cac3c583ca7e373be0cc3787c8bfd07e6653ac1bfed3"
+   },
+   "delta_additivity": {
+    "META": {
+     "max_abs_diff": 1.1920928955078125e-07,
+     "max_diff_over_tol": 0.25,
+     "ok": true
+    },
+    "REAL": {
+     "max_abs_diff": 2.384185791015625e-07,
+     "max_diff_over_tol": 0.25,
+     "ok": true
+    }
+   }
+  },
+  "20211205T12Z|s42": {
+   "meta_path": "/home/user/hdd/jialiang/offgrid-da/data/research_v2_r2_ext/20261227T145320Z/formal/da/s42/meta_20211205T12Z_s42.json",
+   "meta_sha256": "573361784473f0460dc628116bdf3aaee50f92bd1fde2ba29519d0149636c744",
+   "delta_file": {
+    "path": "/home/user/hdd/jialiang/offgrid-da/data/research_v2_r2_ext/20261227T145320Z/formal/da/s42/delta_20211205T12Z_s42.npz",
+    "sha256": "e919a16c36da70b1425765cf965ecbbd227b4dca3b6c2802f07d0ad5c13aeff2"
+   },
+   "archived_lead0_file": {
+    "path": "/home/user/hdd/jialiang/offgrid-da/data/research_v2_r2_ext/20261227T145320Z/formal/da/s42/archived_lead0_20211205T12Z_s42.npz",
+    "sha256": "993f3ee2db302d93b87fcab348e46fb9d2fd3b6ca29290fb5513a1d1b82c2ed2"
+   },
+   "delta_additivity": {
+    "META": {
+     "max_abs_diff": 2.384185791015625e-07,
+     "max_diff_over_tol": 0.25,
+     "ok": true
+    },
+    "REAL": {
+     "max_abs_diff": 2.384185791015625e-07,
+     "max_diff_over_tol": 0.25,
+     "ok": true
+    }
+   }
+  },
+  "20211205T18Z|s42": {
+   "meta_path": "/home/user/hdd/jialiang/offgrid-da/data/research_v2_r2_ext/20261227T145320Z/formal/da/s42/meta_20211205T18Z_s42.json",
+   "meta_sha256": "85e4accaa6dcf57b7419928d87db0bcaef9f62d6304a36d1285a2e01292c4485",
+   "delta_file": {
+    "path": "/home/user/hdd/jialiang/offgrid-da/data/research_v2_r2_ext/20261227T145320Z/formal/da/s42/delta_20211205T18Z_s42.npz",
+    "sha256": "8aef9030cf269fb76d1cc8103779be412986a55a3d1259663d4de9547180a467"
+   },
+   "archived_lead0_file": {
+    "path": "/home/user/hdd/jialiang/offgrid-da/data/research_v2_r2_ext/20261227T145320Z/formal/da/s42/archived_lead0_20211205T18Z_s42.npz",
+    "sha256": "ad2d89af1fbbfc6b4ecc05d67cc7980d4da4d61562e2c0eba9528ddd3868632e"
+   },
+   "delta_additivity": {
+    "META": {
+     "max_abs_diff": 9.5367431640625e-07,
+     "max_diff_over_tol": 0.25,
+     "ok": true
+    },
+    "REAL": {
+     "max_abs_diff": 9.5367431640625e-07,
+     "max_diff_over_tol": 0.25,
+     "ok": true
+    }
+   }
+  },
+  "20210105T00Z|s43": {
+   "meta_path": "/home/user/hdd/jialiang/offgrid-da/data/research_v2_r2_ext/20261227T145320Z/formal/da/s43/meta_20210105T00Z_s43.json",
+   "meta_sha256": "7473e829b441cdfaf783c82eee7fb076af83104b5b231701aa7fb3aca5b1eba4",
+   "delta_file": {
+    "path": "/home/user/hdd/jialiang/offgrid-da/data/research_v2_r2_ext/20261227T145320Z/formal/da/s43/delta_20210105T00Z_s43.npz",
+    "sha256": "9623baa8ef83c66c900dc0ec796bb2b932701803267365efdc96f7803b67af9e"
+   },
+   "archived_lead0_file": {
+    "path": "/home/user/hdd/jialiang/offgrid-da/data/research_v2_r2_ext/20261227T145320Z/formal/da/s43/archived_lead0_20210105T00Z_s43.npz",
+    "sha256": "955a9f8a626f9cf7daa1c453766ba4cbdaf116e1689b510419f16a77c2e21ffc"
+   },
+   "delta_additivity": {
+    "META": {
+     "max_abs_diff": 4.76837158203125e-07,
+     "max_diff_over_tol": 0.25,
+     "ok": true
+    },
+    "REAL": {
+     "max_abs_diff": 2.384185791015625e-07,
+     "max_diff_over_tol": 0.25,
+     "ok": true
+    }
+   }
+  },
+  "20210105T06Z|s43": {
+   "meta_path": "/home/user/hdd/jialiang/offgrid-da/data/research_v2_r2_ext/20261227T145320Z/formal/da/s43/meta_20210105T06Z_s43.json",
+   "meta_sha256": "7d5f273ae95c28e40940b0d339dec6ecc194a57c8c9b700850358b58f0563f33",
+   "delta_file": {
+    "path": "/home/user/hdd/jialiang/offgrid-da/data/research_v2_r2_ext/20261227T145320Z/formal/da/s43/delta_20210105T06Z_s43.npz",
+    "sha256": "3c7e3cae44a9fe304a7378523bde1d5128db0bb8c6060059d151e41d6c376153"
+   },
+   "archived_lead0_file": {
+    "path": "/home/user/hdd/jialiang/offgrid-da/data/research_v2_r2_ext/20261227T145320Z/formal/da/s43/archived_lead0_20210105T06Z_s43.npz",
+    "sha256": "8cf2989117e2c6c1a89279f7b505f6e5f8ff263ec6edaca138c1d67188989f41"
+   },
+   "delta_additivity": {
+    "META": {
+     "max_abs_diff": 4.76837158203125e-07,
+     "max_diff_over_tol": 0.25,
+     "ok": true
+    },
+    "REAL": {
+     "max_abs_diff": 4.76837158203125e-07,
+     "max_diff_over_tol": 0.25,
+     "ok": true
+    }
+   }
+  },
+  "20210105T12Z|s43": {
+   "meta_path": "/home/user/hdd/jialiang/offgrid-da/data/research_v2_r2_ext/20261227T145320Z/formal/da/s43/meta_20210105T12Z_s43.json",
+   "meta_sha256": "0caae829cda3d4645336d8967e05b11f80480d1706ed2650385e8d15716f1cba",
+   "delta_file": {
+    "path": "/home/user/hdd/jialiang/offgrid-da/data/research_v2_r2_ext/20261227T145320Z/formal/da/s43/delta_20210105T12Z_s43.npz",
+    "sha256": "39ece1db6d54a1f1251ed1a533eed5631dcf2839719efd1784da393e4f2d631e"
+   },
+   "archived_lead0_file": {
+    "path": "/home/user/hdd/jialiang/offgrid-da/data/research_v2_r2_ext/20261227T145320Z/formal/da/s43/archived_lead0_20210105T12Z_s43.npz",
+    "sha256": "3ff5f462954a9808f96eaaa8e81ef88533bdabfab8326616b5521bfcfd865c43"
+   },
+   "delta_additivity": {
+    "META": {
+     "max_abs_diff": 1.9073486328125e-06,
+     "max_diff_over_tol": 0.25,
+     "ok": true
+    },
+    "REAL": {
+     "max_abs_diff": 1.9073486328125e-06,
+     "max_diff_over_tol": 0.25,
+     "ok": true
+    }
+   }
+  },
+  "20210105T18Z|s43": {
+   "meta_path": "/home/user/hdd/jialiang/offgrid-da/data/research_v2_r2_ext/20261227T145320Z/formal/da/s43/meta_20210105T18Z_s43.json",
+   "meta_sha256": "0206d11b20aded658c7abaccfda0b8f93639b022560a11aa81ec7df8573ddb89",
+   "delta_file": {
+    "path": "/home/user/hdd/jialiang/offgrid-da/data/research_v2_r2_ext/20261227T145320Z/formal/da/s43/delta_20210105T18Z_s43.npz",
+    "sha256": "27cd75959067c2785ef2e9664c6c50d1977113ca05f08ddf66d742cec02fe5b1"
+   },
+   "archived_lead0_file": {
+    "path": "/home/user/hdd/jialiang/offgrid-da/data/research_v2_r2_ext/20261227T145320Z/formal/da/s43/archived_lead0_20210105T18Z_s43.npz",
+    "sha256": "41e2bfa6ffcb0752a4f21ba33d3e388cbd3da8e8bfecade554e7c1b24fcff260"
+   },
+   "delta_additivity": {
+    "META": {
+     "max_abs_diff": 4.76837158203125e-07,
+     "max_diff_over_tol": 0.25,
+     "ok": true
+    },
+    "REAL": {
+     "max_abs_diff": 4.76837158203125e-07,
+     "max_diff_over_tol": 0.25,
+     "ok": true
+    }
+   }
+  },
+  "20210205T00Z|s43": {
+   "meta_path": "/home/user/hdd/jialiang/offgrid-da/data/research_v2_r2_ext/20261227T145320Z/formal/da/s43/meta_20210205T00Z_s43.json",
+   "meta_sha256": "def514672e37e2d71aa64af706e1c5d4445bfa219b6c7dc26158a3def9dae51f",
+   "delta_file": {
+    "path": "/home/user/hdd/jialiang/offgrid-da/data/research_v2_r2_ext/20261227T145320Z/formal/da/s43/delta_20210205T00Z_s43.npz",
+    "sha256": "b526694f0585dca047659f96e19ab8fa8060eea714f81383ded955b83aacaec1"
+   },
+   "archived_lead0_file": {
+    "path": "/home/user/hdd/jialiang/offgrid-da/data/research_v2_r2_ext/20261227T145320Z/formal/da/s43/archived_lead0_20210205T00Z_s43.npz",
+    "sha256": "e8f41d3234254267aa6fd8207749b534748527e6119cf4df0cbf7a5569560200"
+   },
+   "delta_additivity": {
+    "META": {
+     "max_abs_diff": 2.384185791015625e-07,
+     "max_diff_over_tol": 0.25,
+     "ok": true
+    },
+    "REAL": {
+     "max_abs_diff": 2.384185791015625e-07,
+     "max_diff_over_tol": 0.25,
+     "ok": true
+    }
+   }
+  },
+  "20210205T06Z|s43": {
+   "meta_path": "/home/user/hdd/jialiang/offgrid-da/data/research_v2_r2_ext/20261227T145320Z/formal/da/s43/meta_20210205T06Z_s43.json",
+   "meta_sha256": "af64a3a256a571deaa7c889d2597de5369d521c329421c3de00ffd063c95a52c",
+   "delta_file": {
+    "path": "/home/user/hdd/jialiang/offgrid-da/data/research_v2_r2_ext/20261227T145320Z/formal/da/s43/delta_20210205T06Z_s43.npz",
+    "sha256": "8db1522ea791ef4fe297332664f68e06e607ea5a1d3732ae7d616b2d40d186c7"
+   },
+   "archived_lead0_file": {
+    "path": "/home/user/hdd/jialiang/offgrid-da/data/research_v2_r2_ext/20261227T145320Z/formal/da/s43/archived_lead0_20210205T06Z_s43.npz",
+    "sha256": "acda9c1c84049b01048b42424ca7034b08b6f94b8f6634f4388b44a5d8122ea4"
+   },
+   "delta_additivity": {
+    "META": {
+     "max_abs_diff": 1.1920928955078125e-07,
+     "max_diff_over_tol": 0.25,
+     "ok": true
+    },
+    "REAL": {
+     "max_abs_diff": 1.1920928955078125e-07,
+     "max_diff_over_tol": 0.25,
+     "ok": true
+    }
+   }
+  },
+  "20210205T12Z|s43": {
+   "meta_path": "/home/user/hdd/jialiang/offgrid-da/data/research_v2_r2_ext/20261227T145320Z/formal/da/s43/meta_20210205T12Z_s43.json",
+   "meta_sha256": "05c8ab926d11001f876770c783bb49fcaed5689de8eed0bf0ff32366c3e1e6eb",
+   "delta_file": {
+    "path": "/home/user/hdd/jialiang/offgrid-da/data/research_v2_r2_ext/20261227T145320Z/formal/da/s43/delta_20210205T12Z_s43.npz",
+    "sha256": "a37d27ac651cdeb2b2d81cf25ea30955033630f24e1ad492359c2634dd227a0d"
+   },
+   "archived_lead0_file": {
+    "path": "/home/user/hdd/jialiang/offgrid-da/data/research_v2_r2_ext/20261227T145320Z/formal/da/s43/archived_lead0_20210205T12Z_s43.npz",
+    "sha256": "b75033e7b7c2ba4b13ca56ec2e6826649d16b209fe4a372ed68f426b020d07fa"
+   },
+   "delta_additivity": {
+    "META": {
+     "max_abs_diff": 9.5367431640625e-07,
+     "max_diff_over_tol": 0.25,
+     "ok": true
+    },
+    "REAL": {
+     "max_abs_diff": 9.5367431640625e-07,
+     "max_diff_over_tol": 0.25,
+     "ok": true
+    }
+   }
+  },
+  "20210205T18Z|s43": {
+   "meta_path": "/home/user/hdd/jialiang/offgrid-da/data/research_v2_r2_ext/20261227T145320Z/formal/da/s43/meta_20210205T18Z_s43.json",
+   "meta_sha256": "76735b63cb0c56a03d93348851e1066a96088734c4f43f16a6fafcc5d91f08d4",
+   "delta_file": {
+    "path": "/home/user/hdd/jialiang/offgrid-da/data/research_v2_r2_ext/20261227T145320Z/formal/da/s43/delta_20210205T18Z_s43.npz",
+    "sha256": "19c4870169632d2420e7e5d88ec668c989c1bb7789d69eec991f857e9c76d7e9"
+   },
+   "archived_lead0_file": {
+    "path": "/home/user/hdd/jialiang/offgrid-da/data/research_v2_r2_ext/20261227T145320Z/formal/da/s43/archived_lead0_20210205T18Z_s43.npz",
+    "sha256": "0e25c6f8d14e3a719dd7a64a59e34ecfaa0bd087b08f9c8f9e7539f9b37828cd"
+   },
+   "delta_additivity": {
+    "META": {
+     "max_abs_diff": 2.384185791015625e-07,
+     "max_diff_over_tol": 0.25,
+     "ok": true
+    },
+    "REAL": {
+     "max_abs_diff": 2.384185791015625e-07,
+     "max_diff_over_tol": 0.25,
+     "ok": true
+    }
+   }
+  },
+  "20210305T00Z|s43": {
+   "meta_path": "/home/user/hdd/jialiang/offgrid-da/data/research_v2_r2_ext/20261227T145320Z/formal/da/s43/meta_20210305T00Z_s43.json",
+   "meta_sha256": "7af353041da2bd1f05904063c53f038df24368c41e370034005c545bd352edc6",
+   "delta_file": {
+    "path": "/home/user/hdd/jialiang/offgrid-da/data/research_v2_r2_ext/20261227T145320Z/formal/da/s43/delta_20210305T00Z_s43.npz",
+    "sha256": "790356e866c71a18bb6b091424545fc16c249e016236b40bfe0f71c709b8ee6f"
+   },
+   "archived_lead0_file": {
+    "path": "/home/user/hdd/jialiang/offgrid-da/data/research_v2_r2_ext/20261227T145320Z/formal/da/s43/archived_lead0_20210305T00Z_s43.npz",
+    "sha256": "cdf3889b86ce1e0ad6005421205086767836aae7b154d585392f5fff4455170a"
+   },
+   "delta_additivity": {
+    "META": {
+     "max_abs_diff": 4.76837158203125e-07,
+     "max_diff_over_tol": 0.25,
+     "ok": true
+    },
+    "REAL": {
+     "max_abs_diff": 9.5367431640625e-07,
+     "max_diff_over_tol": 0.25,
+     "ok": true
+    }
+   }
+  },
+  "20210305T06Z|s43": {
+   "meta_path": "/home/user/hdd/jialiang/offgrid-da/data/research_v2_r2_ext/20261227T145320Z/formal/da/s43/meta_20210305T06Z_s43.json",
+   "meta_sha256": "afe8c29cf6c5eff6f126dccc053f4a4fc8dea92ef22f9e6f4511b71a2f9eb6ab",
+   "delta_file": {
+    "path": "/home/user/hdd/jialiang/offgrid-da/data/research_v2_r2_ext/20261227T145320Z/formal/da/s43/delta_20210305T06Z_s43.npz",
+    "sha256": "ca3984d0a8baacc79f7d20c70cd11c4dea416d26958fb01e04070d43444a04fa"
+   },
+   "archived_lead0_file": {
+    "path": "/home/user/hdd/jialiang/offgrid-da/data/research_v2_r2_ext/20261227T145320Z/formal/da/s43/archived_lead0_20210305T06Z_s43.npz",
+    "sha256": "3002873438b369fb8ebd921e9f25fe3fec17e9fd11689010ce3165c9a4961950"
+   },
+   "delta_additivity": {
+    "META": {
+     "max_abs_diff": 9.5367431640625e-07,
+     "max_diff_over_tol": 0.25,
+     "ok": true
+    },
+    "REAL": {
+     "max_abs_diff": 9.5367431640625e-07,
+     "max_diff_over_tol": 0.25,
+     "ok": true
+    }
+   }
+  },
+  "20210305T12Z|s43": {
+   "meta_path": "/home/user/hdd/jialiang/offgrid-da/data/research_v2_r2_ext/20261227T145320Z/formal/da/s43/meta_20210305T12Z_s43.json",
+   "meta_sha256": "cc25c00b4eaa03fadb36573d94c22f8fdd4f4fd1713e6598f79ab462f14e3537",
+   "delta_file": {
+    "path": "/home/user/hdd/jialiang/offgrid-da/data/research_v2_r2_ext/20261227T145320Z/formal/da/s43/delta_20210305T12Z_s43.npz",
+    "sha256": "08f9137b475425914f442a001c7d0ec85620a72db5297307f5fdd52364763a7b"
+   },
+   "archived_lead0_file": {
+    "path": "/home/user/hdd/jialiang/offgrid-da/data/research_v2_r2_ext/20261227T145320Z/formal/da/s43/archived_lead0_20210305T12Z_s43.npz",
+    "sha256": "f4216f6c29875609260b1fedb3c2391fe80cce8f2be7329b38597753ff34c806"
+   },
+   "delta_additivity": {
+    "META": {
+     "max_abs_diff": 1.9073486328125e-06,
+     "max_diff_over_tol": 0.25,
+     "ok": true
+    },
+    "REAL": {
+     "max_abs_diff": 1.9073486328125e-06,
+     "max_diff_over_tol": 0.25,
+     "ok": true
+    }
+   }
+  },
+  "20210305T18Z|s43": {
+   "meta_path": "/home/user/hdd/jialiang/offgrid-da/data/research_v2_r2_ext/20261227T145320Z/formal/da/s43/meta_20210305T18Z_s43.json",
+   "meta_sha256": "2c5e65d4774faff150fac0e056c87c68c9d440ad1dfad793a23d9c4366dc3e8d",
+   "delta_file": {
+    "path": "/home/user/hdd/jialiang/offgrid-da/data/research_v2_r2_ext/20261227T145320Z/formal/da/s43/delta_20210305T18Z_s43.npz",
+    "sha256": "caf834ab8b8c64eac6dc88f1c2e563fc660bbaf6a9a41535ba5cd92fe948cb3b"
+   },
+   "archived_lead0_file": {
+    "path": "/home/user/hdd/jialiang/offgrid-da/data/research_v2_r2_ext/20261227T145320Z/formal/da/s43/archived_lead0_20210305T18Z_s43.npz",
+    "sha256": "aa5d876be911500f0338a9d5dd2ca5554f9eb132637f602078353dd2d3e7563e"
+   },
+   "delta_additivity": {
+    "META": {
+     "max_abs_diff": 2.384185791015625e-07,
+     "max_diff_over_tol": 0.25,
+     "ok": true
+    },
+    "REAL": {
+     "max_abs_diff": 4.76837158203125e-07,
+     "max_diff_over_tol": 0.25,
+     "ok": true
+    }
+   }
+  },
+  "20210405T00Z|s43": {
+   "meta_path": "/home/user/hdd/jialiang/offgrid-da/data/research_v2_r2_ext/20261227T145320Z/formal/da/s43/meta_20210405T00Z_s43.json",
+   "meta_sha256": "484135b6199da2abe755b4bde4463be2755dc92a710d1842073290028a89c19e",
+   "delta_file": {
+    "path": "/home/user/hdd/jialiang/offgrid-da/data/research_v2_r2_ext/20261227T145320Z/formal/da/s43/delta_20210405T00Z_s43.npz",
+    "sha256": "03052440bc42b9d69a56ec680356da3a1e62c41d4a0a1fb44f0fbcc7761468d4"
+   },
+   "archived_lead0_file": {
+    "path": "/home/user/hdd/jialiang/offgrid-da/data/research_v2_r2_ext/20261227T145320Z/formal/da/s43/archived_lead0_20210405T00Z_s43.npz",
+    "sha256": "c5e929a33492a0510d9ae444330f7d11ec90e796d6bf8dd13973e310250938fd"
+   },
+   "delta_additivity": {
+    "META": {
+     "max_abs_diff": 1.1920928955078125e-07,
+     "max_diff_over_tol": 0.25,
+     "ok": true
+    },
+    "REAL": {
+     "max_abs_diff": 1.1920928955078125e-07,
+     "max_diff_over_tol": 0.25,
+     "ok": true
+    }
+   }
+  },
+  "20210405T06Z|s43": {
+   "meta_path": "/home/user/hdd/jialiang/offgrid-da/data/research_v2_r2_ext/20261227T145320Z/formal/da/s43/meta_20210405T06Z_s43.json",
+   "meta_sha256": "3721a891c553799a31f4c802d31f217b4fefa6ae678b9642459143e8ad1ad6d9",
+   "delta_file": {
+    "path": "/home/user/hdd/jialiang/offgrid-da/data/research_v2_r2_ext/20261227T145320Z/formal/da/s43/delta_20210405T06Z_s43.npz",
+    "sha256": "6047e5665ebfa42936c01d8cb3ab5a498dbfe684d1b5541618bf03f575f37ef5"
+   },
+   "archived_lead0_file": {
+    "path": "/home/user/hdd/jialiang/offgrid-da/data/research_v2_r2_ext/20261227T145320Z/formal/da/s43/archived_lead0_20210405T06Z_s43.npz",
+    "sha256": "a74432bf58e720b5405c2b6d7074fd0823191ad42b25108ddcdb8fe72846d89e"
+   },
+   "delta_additivity": {
+    "META": {
+     "max_abs_diff": 9.5367431640625e-07,
+     "max_diff_over_tol": 0.25,
+     "ok": true
+    },
+    "REAL": {
+     "max_abs_diff": 9.5367431640625e-07,
+     "max_diff_over_tol": 0.25,
+     "ok": true
+    }
+   }
+  },
+  "20210405T12Z|s43": {
+   "meta_path": "/home/user/hdd/jialiang/offgrid-da/data/research_v2_r2_ext/20261227T145320Z/formal/da/s43/meta_20210405T12Z_s43.json",
+   "meta_sha256": "5ae7c8011f0f1ed77007cbff3efae61b8383ad81610cdc86fa286fdee981227b",
+   "delta_file": {
+    "path": "/home/user/hdd/jialiang/offgrid-da/data/research_v2_r2_ext/20261227T145320Z/formal/da/s43/delta_20210405T12Z_s43.npz",
+    "sha256": "b0e4c9248990d1aa48f839c730c52eb3cf771388b705738d1ba4ee3b3c577df2"
+   },
+   "archived_lead0_file": {
+    "path": "/home/user/hdd/jialiang/offgrid-da/data/research_v2_r2_ext/20261227T145320Z/formal/da/s43/archived_lead0_20210405T12Z_s43.npz",
+    "sha256": "8612b9caf2f181fd940c76cfa9001352c8850948818ad619b178afd38178514f"
+   },
+   "delta_additivity": {
+    "META": {
+     "max_abs_diff": 1.1920928955078125e-07,
+     "max_diff_over_tol": 0.25,
+     "ok": true
+    },
+    "REAL": {
+     "max_abs_diff": 2.384185791015625e-07,
+     "max_diff_over_tol": 0.25,
+     "ok": true
+    }
+   }
+  },
+  "20210405T18Z|s43": {
+   "meta_path": "/home/user/hdd/jialiang/offgrid-da/data/research_v2_r2_ext/20261227T145320Z/formal/da/s43/meta_20210405T18Z_s43.json",
+   "meta_sha256": "56d9dbd807d397e229a81573637487ddaace9322710727bdc19d6c549ca9aa27",
+   "delta_file": {
+    "path": "/home/user/hdd/jialiang/offgrid-da/data/research_v2_r2_ext/20261227T145320Z/formal/da/s43/delta_20210405T18Z_s43.npz",
+    "sha256": "d6a437ef81c466e44b097fba64b24253540fcf7d1218b7253b790cf960eb57d4"
+   },
+   "archived_lead0_file": {
+    "path": "/home/user/hdd/jialiang/offgrid-da/data/research_v2_r2_ext/20261227T145320Z/formal/da/s43/archived_lead0_20210405T18Z_s43.npz",
+    "sha256": "cd597168315702b066b610ac8c9d65789f55db584c22b29d48b0f4bbc434e0fc"
+   },
+   "delta_additivity": {
+    "META": {
+     "max_abs_diff": 1.1920928955078125e-07,
+     "max_diff_over_tol": 0.25,
+     "ok": true
+    },
+    "REAL": {
+     "max_abs_diff": 1.1920928955078125e-07,
+     "max_diff_over_tol": 0.25,
+     "ok": true
+    }
+   }
+  },
+  "20210505T00Z|s43": {
+   "meta_path": "/home/user/hdd/jialiang/offgrid-da/data/research_v2_r2_ext/20261227T145320Z/formal/da/s43/meta_20210505T00Z_s43.json",
+   "meta_sha256": "0399b4bd45f30aa05105f7f0f96f058153868fdc832b8c053107bb9d22b29cd2",
+   "delta_file": {
+    "path": "/home/user/hdd/jialiang/offgrid-da/data/research_v2_r2_ext/20261227T145320Z/formal/da/s43/delta_20210505T00Z_s43.npz",
+    "sha256": "31ee2b815f5245a93f0e46e2a7c2cb8aca300f270c52836f39be91a1488557c5"
+   },
+   "archived_lead0_file": {
+    "path": "/home/user/hdd/jialiang/offgrid-da/data/research_v2_r2_ext/20261227T145320Z/formal/da/s43/archived_lead0_20210505T00Z_s43.npz",
+    "sha256": "7cf32c07dc877b71790fd537718255e6835c67e53cbfe8d5f8c6b4448f1142d0"
+   },
+   "delta_additivity": {
+    "META": {
+     "max_abs_diff": 4.76837158203125e-07,
+     "max_diff_over_tol": 0.25,
+     "ok": true
+    },
+    "REAL": {
+     "max_abs_diff": 1.1920928955078125e-07,
+     "max_diff_over_tol": 0.25,
+     "ok": true
+    }
+   }
+  },
+  "20210505T06Z|s43": {
+   "meta_path": "/home/user/hdd/jialiang/offgrid-da/data/research_v2_r2_ext/20261227T145320Z/formal/da/s43/meta_20210505T06Z_s43.json",
+   "meta_sha256": "804a0dbead22832fb2530568b32532f7c9200d4239ea0912116fad36b481e0de",
+   "delta_file": {
+    "path": "/home/user/hdd/jialiang/offgrid-da/data/research_v2_r2_ext/20261227T145320Z/formal/da/s43/delta_20210505T06Z_s43.npz",
+    "sha256": "acdf9e39eb32d7cb237b24b1b1d75f00d5cd9e1367197d97a0b48423b365c2c9"
+   },
+   "archived_lead0_file": {
+    "path": "/home/user/hdd/jialiang/offgrid-da/data/research_v2_r2_ext/20261227T145320Z/formal/da/s43/archived_lead0_20210505T06Z_s43.npz",
+    "sha256": "36f4bf2742b5b446d90232ba21e534f240fc981274c9171e4a8ed9d16ca0b955"
+   },
+   "delta_additivity": {
+    "META": {
+     "max_abs_diff": 1.9073486328125e-06,
+     "max_diff_over_tol": 0.25,
+     "ok": true
+    },
+    "REAL": {
+     "max_abs_diff": 1.9073486328125e-06,
+     "max_diff_over_tol": 0.25,
+     "ok": true
+    }
+   }
+  },
+  "20210505T12Z|s43": {
+   "meta_path": "/home/user/hdd/jialiang/offgrid-da/data/research_v2_r2_ext/20261227T145320Z/formal/da/s43/meta_20210505T12Z_s43.json",
+   "meta_sha256": "a915889a2ef322cd2015da7307291418863123979f8e27b53ebe33679e75dba5",
+   "delta_file": {
+    "path": "/home/user/hdd/jialiang/offgrid-da/data/research_v2_r2_ext/20261227T145320Z/formal/da/s43/delta_20210505T12Z_s43.npz",
+    "sha256": "bab1312b7cfcc1b06e5430a005a5202e827be31691298d9f377b2be171a272f1"
+   },
+   "archived_lead0_file": {
+    "path": "/home/user/hdd/jialiang/offgrid-da/data/research_v2_r2_ext/20261227T145320Z/formal/da/s43/archived_lead0_20210505T12Z_s43.npz",
+    "sha256": "b5f3be3593bea704bf18a86dbd6824dc16f8be7804abb5d84f426004da7a267e"
+   },
+   "delta_additivity": {
+    "META": {
+     "max_abs_diff": 1.9073486328125e-06,
+     "max_diff_over_tol": 0.25,
+     "ok": true
+    },
+    "REAL": {
+     "max_abs_diff": 9.5367431640625e-07,
+     "max_diff_over_tol": 0.25,
+     "ok": true
+    }
+   }
+  },
+  "20210505T18Z|s43": {
+   "meta_path": "/home/user/hdd/jialiang/offgrid-da/data/research_v2_r2_ext/20261227T145320Z/formal/da/s43/meta_20210505T18Z_s43.json",
+   "meta_sha256": "79a9c4f20a546842da9be35eaea9cb00e78835e6d4c15c78a28faa35b96ddc71",
+   "delta_file": {
+    "path": "/home/user/hdd/jialiang/offgrid-da/data/research_v2_r2_ext/20261227T145320Z/formal/da/s43/delta_20210505T18Z_s43.npz",
+    "sha256": "52a2a568be98b4e232aadaf60bdd8c4341cb70a84b884d88e058ed335d7ecaa6"
+   },
+   "archived_lead0_file": {
+    "path": "/home/user/hdd/jialiang/offgrid-da/data/research_v2_r2_ext/20261227T145320Z/formal/da/s43/archived_lead0_20210505T18Z_s43.npz",
+    "sha256": "770d32db9b5c511d627861ed1401f150c798d5f797aca5b423e9779b84ce0d40"
+   },
+   "delta_additivity": {
+    "META": {
+     "max_abs_diff": 1.9073486328125e-06,
+     "max_diff_over_tol": 0.25,
+     "ok": true
+    },
+    "REAL": {
+     "max_abs_diff": 1.9073486328125e-06,
+     "max_diff_over_tol": 0.25,
+     "ok": true
+    }
+   }
+  },
+  "20210605T00Z|s43": {
+   "meta_path": "/home/user/hdd/jialiang/offgrid-da/data/research_v2_r2_ext/20261227T145320Z/formal/da/s43/meta_20210605T00Z_s43.json",
+   "meta_sha256": "da84f0da4f3878dfde3073d587f9782c767414df645f315c8cd13fd0b360b47f",
+   "delta_file": {
+    "path": "/home/user/hdd/jialiang/offgrid-da/data/research_v2_r2_ext/20261227T145320Z/formal/da/s43/delta_20210605T00Z_s43.npz",
+    "sha256": "cbf9d1ee80817db8173faf5092b070b9f6cfeb0c3df5d7fbe0cf04a9bb8fd76a"
+   },
+   "archived_lead0_file": {
+    "path": "/home/user/hdd/jialiang/offgrid-da/data/research_v2_r2_ext/20261227T145320Z/formal/da/s43/archived_lead0_20210605T00Z_s43.npz",
+    "sha256": "f0c446232f3e6721eab46f2ecf88b32762d740a57d9d7b859b8fff9f7a0129f6"
+   },
+   "delta_additivity": {
+    "META": {
+     "max_abs_diff": 1.9073486328125e-06,
+     "max_diff_over_tol": 0.25,
+     "ok": true
+    },
+    "REAL": {
+     "max_abs_diff": 1.9073486328125e-06,
+     "max_diff_over_tol": 0.25,
+     "ok": true
+    }
+   }
+  },
+  "20210605T06Z|s43": {
+   "meta_path": "/home/user/hdd/jialiang/offgrid-da/data/research_v2_r2_ext/20261227T145320Z/formal/da/s43/meta_20210605T06Z_s43.json",
+   "meta_sha256": "4d68f55e7c3eca40002775531f58d060dc64da40c19742e1e86df7d043b9f145",
+   "delta_file": {
+    "path": "/home/user/hdd/jialiang/offgrid-da/data/research_v2_r2_ext/20261227T145320Z/formal/da/s43/delta_20210605T06Z_s43.npz",
+    "sha256": "b14b361d4ce2474c24492662c2dd50fab45221fc4ed9ee7beacdd8defe6a7ab1"
+   },
+   "archived_lead0_file": {
+    "path": "/home/user/hdd/jialiang/offgrid-da/data/research_v2_r2_ext/20261227T145320Z/formal/da/s43/archived_lead0_20210605T06Z_s43.npz",
+    "sha256": "7f57141292423267b3f71854a90ac459913bdb0f1444b340292bab20fc35f944"
+   },
+   "delta_additivity": {
+    "META": {
+     "max_abs_diff": 1.9073486328125e-06,
+     "max_diff_over_tol": 0.25,
+     "ok": true
+    },
+    "REAL": {
+     "max_abs_diff": 1.9073486328125e-06,
+     "max_diff_over_tol": 0.25,
+     "ok": true
+    }
+   }
+  },
+  "20210605T12Z|s43": {
+   "meta_path": "/home/user/hdd/jialiang/offgrid-da/data/research_v2_r2_ext/20261227T145320Z/formal/da/s43/meta_20210605T12Z_s43.json",
+   "meta_sha256": "45dac4be339de3abc57993febc4db73f17dbd28e4f491f2a51579c43850f711b",
+   "delta_file": {
+    "path": "/home/user/hdd/jialiang/offgrid-da/data/research_v2_r2_ext/20261227T145320Z/formal/da/s43/delta_20210605T12Z_s43.npz",
+    "sha256": "d0ef6e5247e2c67ad349100ab42ee487a7072c8d938476e2823bdf83a67c7c6c"
+   },
+   "archived_lead0_file": {
+    "path": "/home/user/hdd/jialiang/offgrid-da/data/research_v2_r2_ext/20261227T145320Z/formal/da/s43/archived_lead0_20210605T12Z_s43.npz",
+    "sha256": "7910892adbafd3bb0d6d5a1cef720642f372e42955721ce82d4a10e83e07276e"
+   },
+   "delta_additivity": {
+    "META": {
+     "max_abs_diff": 7.62939453125e-06,
+     "max_diff_over_tol": 0.25,
+     "ok": true
+    },
+    "REAL": {
+     "max_abs_diff": 1.9073486328125e-06,
+     "max_diff_over_tol": 0.25,
+     "ok": true
+    }
+   }
+  },
+  "20210605T18Z|s43": {
+   "meta_path": "/home/user/hdd/jialiang/offgrid-da/data/research_v2_r2_ext/20261227T145320Z/formal/da/s43/meta_20210605T18Z_s43.json",
+   "meta_sha256": "7b1d36bee043fa28fe4b3d7d74987bcd07a7c2aae53072fd47b36ab830d8c6ff",
+   "delta_file": {
+    "path": "/home/user/hdd/jialiang/offgrid-da/data/research_v2_r2_ext/20261227T145320Z/formal/da/s43/delta_20210605T18Z_s43.npz",
+    "sha256": "be75d385b0f250280b3ba24b91e5cd90283cc4c266f7e1db3e09bb53f20ee616"
+   },
+   "archived_lead0_file": {
+    "path": "/home/user/hdd/jialiang/offgrid-da/data/research_v2_r2_ext/20261227T145320Z/formal/da/s43/archived_lead0_20210605T18Z_s43.npz",
+    "sha256": "b836d53cf75ddebc4597bb34e0692ad6f09d928aef7c15bfd8865c599572e2d6"
+   },
+   "delta_additivity": {
+    "META": {
+     "max_abs_diff": 3.814697265625e-06,
+     "max_diff_over_tol": 0.25,
+     "ok": true
+    },
+    "REAL": {
+     "max_abs_diff": 3.814697265625e-06,
+     "max_diff_over_tol": 0.25,
+     "ok": true
+    }
+   }
+  },
+  "20210705T00Z|s43": {
+   "meta_path": "/home/user/hdd/jialiang/offgrid-da/data/research_v2_r2_ext/20261227T145320Z/formal/da/s43/meta_20210705T00Z_s43.json",
+   "meta_sha256": "e8a7754c32b626ed5e8f1f0af063d9109f284681ea71fac0b434f0907e93e446",
+   "delta_file": {
+    "path": "/home/user/hdd/jialiang/offgrid-da/data/research_v2_r2_ext/20261227T145320Z/formal/da/s43/delta_20210705T00Z_s43.npz",
+    "sha256": "1b9fc6fbc6df4a31169995d05fb7ae6385b2bb1b83d3f32fa12c4038eee1b779"
+   },
+   "archived_lead0_file": {
+    "path": "/home/user/hdd/jialiang/offgrid-da/data/research_v2_r2_ext/20261227T145320Z/formal/da/s43/archived_lead0_20210705T00Z_s43.npz",
+    "sha256": "d0f6f0390cd9660cfbc9318b42f7df2681022973a03577ea382277c9d150673e"
+   },
+   "delta_additivity": {
+    "META": {
+     "max_abs_diff": 3.814697265625e-06,
+     "max_diff_over_tol": 0.25,
+     "ok": true
+    },
+    "REAL": {
+     "max_abs_diff": 3.814697265625e-06,
+     "max_diff_over_tol": 0.25,
+     "ok": true
+    }
+   }
+  },
+  "20210705T06Z|s43": {
+   "meta_path": "/home/user/hdd/jialiang/offgrid-da/data/research_v2_r2_ext/20261227T145320Z/formal/da/s43/meta_20210705T06Z_s43.json",
+   "meta_sha256": "3cb6001d977addd601bc9b8d6d71612087edc0e41309966ce99b03a26bf47d0a",
+   "delta_file": {
+    "path": "/home/user/hdd/jialiang/offgrid-da/data/research_v2_r2_ext/20261227T145320Z/formal/da/s43/delta_20210705T06Z_s43.npz",
+    "sha256": "c2bbfb8409e7e49d87236d4b64216e24262f0b04b4b22c3508ebf1d426e24371"
+   },
+   "archived_lead0_file": {
+    "path": "/home/user/hdd/jialiang/offgrid-da/data/research_v2_r2_ext/20261227T145320Z/formal/da/s43/archived_lead0_20210705T06Z_s43.npz",
+    "sha256": "0eadd99ff81bc42ed4735bbc5122a7c9cb359106ec08b814286b82b25119473b"
+   },
+   "delta_additivity": {
+    "META": {
+     "max_abs_diff": 1.9073486328125e-06,
+     "max_diff_over_tol": 0.25,
+     "ok": true
+    },
+    "REAL": {
+     "max_abs_diff": 1.9073486328125e-06,
+     "max_diff_over_tol": 0.25,
+     "ok": true
+    }
+   }
+  },
+  "20210705T12Z|s43": {
+   "meta_path": "/home/user/hdd/jialiang/offgrid-da/data/research_v2_r2_ext/20261227T145320Z/formal/da/s43/meta_20210705T12Z_s43.json",
+   "meta_sha256": "ac91804805ca358a7dbf0cc65acf7c99b98e886a2301fa91ac18067aa0831896",
+   "delta_file": {
+    "path": "/home/user/hdd/jialiang/offgrid-da/data/research_v2_r2_ext/20261227T145320Z/formal/da/s43/delta_20210705T12Z_s43.npz",
+    "sha256": "a3a4fba5cfbc7461d3f3bfc3e0b6b8bf3c8680b43a32a658dc1958d7d09903ca"
+   },
+   "archived_lead0_file": {
+    "path": "/home/user/hdd/jialiang/offgrid-da/data/research_v2_r2_ext/20261227T145320Z/formal/da/s43/archived_lead0_20210705T12Z_s43.npz",
+    "sha256": "eae8456505b7f0cb0756dee349615dd9257ee5d4e9eb3adb78d32943ad3ff66d"
+   },
+   "delta_additivity": {
+    "META": {
+     "max_abs_diff": 4.76837158203125e-07,
+     "max_diff_over_tol": 0.25,
+     "ok": true
+    },
+    "REAL": {
+     "max_abs_diff": 1.9073486328125e-06,
+     "max_diff_over_tol": 0.25,
+     "ok": true
+    }
+   }
+  },
+  "20210705T18Z|s43": {
+   "meta_path": "/home/user/hdd/jialiang/offgrid-da/data/research_v2_r2_ext/20261227T145320Z/formal/da/s43/meta_20210705T18Z_s43.json",
+   "meta_sha256": "262cb0d0707bce4f66e67ed0120bb48ecd672f8cb32cce57612d0ebab2daef25",
+   "delta_file": {
+    "path": "/home/user/hdd/jialiang/offgrid-da/data/research_v2_r2_ext/20261227T145320Z/formal/da/s43/delta_20210705T18Z_s43.npz",
+    "sha256": "85b78e9c6f34b6ab4598595e0e7d1532e75bd3de9992ff075d00909ae4542b8a"
+   },
+   "archived_lead0_file": {
+    "path": "/home/user/hdd/jialiang/offgrid-da/data/research_v2_r2_ext/20261227T145320Z/formal/da/s43/archived_lead0_20210705T18Z_s43.npz",
+    "sha256": "bac031e0afd7b257e4524698d08712b420313e3b58265952d28b79897c30db04"
+   },
+   "delta_additivity": {
+    "META": {
+     "max_abs_diff": 1.7881393432617188e-07,
+     "max_diff_over_tol": 0.25,
+     "ok": true
+    },
+    "REAL": {
+     "max_abs_diff": 2.384185791015625e-07,
+     "max_diff_over_tol": 0.25,
+     "ok": true
+    }
+   }
+  },
+  "20210805T00Z|s43": {
+   "meta_path": "/home/user/hdd/jialiang/offgrid-da/data/research_v2_r2_ext/20261227T145320Z/formal/da/s43/meta_20210805T00Z_s43.json",
+   "meta_sha256": "d2efcd6e485d46b32abc144d7059a4a7e0aec1c44fcb30a3882417dc20a2e34e",
+   "delta_file": {
+    "path": "/home/user/hdd/jialiang/offgrid-da/data/research_v2_r2_ext/20261227T145320Z/formal/da/s43/delta_20210805T00Z_s43.npz",
+    "sha256": "26dbd767b5e0ba0618fcb22399d8a4279e98c87117b8d2e8a94d11d9fef9c062"
+   },
+   "archived_lead0_file": {
+    "path": "/home/user/hdd/jialiang/offgrid-da/data/research_v2_r2_ext/20261227T145320Z/formal/da/s43/archived_lead0_20210805T00Z_s43.npz",
+    "sha256": "11a9dc9adf788d9812f2c771569a51f331042fdd560d2cecc30b9b8f7e6f2306"
+   },
+   "delta_additivity": {
+    "META": {
+     "max_abs_diff": 4.76837158203125e-07,
+     "max_diff_over_tol": 0.25,
+     "ok": true
+    },
+    "REAL": {
+     "max_abs_diff": 4.76837158203125e-07,
+     "max_diff_over_tol": 0.25,
+     "ok": true
+    }
+   }
+  },
+  "20210805T06Z|s43": {
+   "meta_path": "/home/user/hdd/jialiang/offgrid-da/data/research_v2_r2_ext/20261227T145320Z/formal/da/s43/meta_20210805T06Z_s43.json",
+   "meta_sha256": "cada46f120a89fcb346215e6b1199569cfa21f7ac5c5450e64eeccff09f1dc9a",
+   "delta_file": {
+    "path": "/home/user/hdd/jialiang/offgrid-da/data/research_v2_r2_ext/20261227T145320Z/formal/da/s43/delta_20210805T06Z_s43.npz",
+    "sha256": "9e9fc7777fa03aeb034fef75948a51c63e3d53da0e23bd96c89971a827cfb0bd"
+   },
+   "archived_lead0_file": {
+    "path": "/home/user/hdd/jialiang/offgrid-da/data/research_v2_r2_ext/20261227T145320Z/formal/da/s43/archived_lead0_20210805T06Z_s43.npz",
+    "sha256": "28d245e7549ddead913d477e05369e86e69cce88ea2a616b3cd441d6b83e02d1"
+   },
+   "delta_additivity": {
+    "META": {
+     "max_abs_diff": 3.814697265625e-06,
+     "max_diff_over_tol": 0.25,
+     "ok": true
+    },
+    "REAL": {
+     "max_abs_diff": 3.814697265625e-06,
+     "max_diff_over_tol": 0.25,
+     "ok": true
+    }
+   }
+  },
+  "20210805T12Z|s43": {
+   "meta_path": "/home/user/hdd/jialiang/offgrid-da/data/research_v2_r2_ext/20261227T145320Z/formal/da/s43/meta_20210805T12Z_s43.json",
+   "meta_sha256": "54ebe9a9aba513adbbe018d59877b35d3cbc3938f2f8efbb248aac2a605b77b8",
+   "delta_file": {
+    "path": "/home/user/hdd/jialiang/offgrid-da/data/research_v2_r2_ext/20261227T145320Z/formal/da/s43/delta_20210805T12Z_s43.npz",
+    "sha256": "f79ce3c60c376f4473e5e4ae63734cc062c65b23a65e80896e75183faaf45875"
+   },
+   "archived_lead0_file": {
+    "path": "/home/user/hdd/jialiang/offgrid-da/data/research_v2_r2_ext/20261227T145320Z/formal/da/s43/archived_lead0_20210805T12Z_s43.npz",
+    "sha256": "fac72b45cc7efb3f9730045d818fb8ef0cd9eef06b3c975acf67e18c08bc1c0d"
+   },
+   "delta_additivity": {
+    "META": {
+     "max_abs_diff": 9.5367431640625e-07,
+     "max_diff_over_tol": 0.25,
+     "ok": true
+    },
+    "REAL": {
+     "max_abs_diff": 9.5367431640625e-07,
+     "max_diff_over_tol": 0.25,
+     "ok": true
+    }
+   }
+  },
+  "20210805T18Z|s43": {
+   "meta_path": "/home/user/hdd/jialiang/offgrid-da/data/research_v2_r2_ext/20261227T145320Z/formal/da/s43/meta_20210805T18Z_s43.json",
+   "meta_sha256": "815e1f1e75f5ef913f35b19f30820de177db9dd843dd79a1224e5ceaf8300159",
+   "delta_file": {
+    "path": "/home/user/hdd/jialiang/offgrid-da/data/research_v2_r2_ext/20261227T145320Z/formal/da/s43/delta_20210805T18Z_s43.npz",
+    "sha256": "ee2ebe61f8ebff155cfdb60eb2276c1942357594101512184e337a684ec0a57d"
+   },
+   "archived_lead0_file": {
+    "path": "/home/user/hdd/jialiang/offgrid-da/data/research_v2_r2_ext/20261227T145320Z/formal/da/s43/archived_lead0_20210805T18Z_s43.npz",
+    "sha256": "ec89664b53547f9168505c8da3f46078cb998f2f2b8e4ca08df6ff8a8b81931a"
+   },
+   "delta_additivity": {
+    "META": {
+     "max_abs_diff": 1.9073486328125e-06,
+     "max_diff_over_tol": 0.25,
+     "ok": true
+    },
+    "REAL": {
+     "max_abs_diff": 1.9073486328125e-06,
+     "max_diff_over_tol": 0.25,
+     "ok": true
+    }
+   }
+  },
+  "20210905T00Z|s43": {
+   "meta_path": "/home/user/hdd/jialiang/offgrid-da/data/research_v2_r2_ext/20261227T145320Z/formal/da/s43/meta_20210905T00Z_s43.json",
+   "meta_sha256": "72e284fba7b6cbea136eae8edf33819fdd3dfa1c8d2cd9dc7ba645d60429aa07",
+   "delta_file": {
+    "path": "/home/user/hdd/jialiang/offgrid-da/data/research_v2_r2_ext/20261227T145320Z/formal/da/s43/delta_20210905T00Z_s43.npz",
+    "sha256": "a8ac4640ddd39880b150948422f7a884498e542b0f5deaadf73e0be7ab2c8892"
+   },
+   "archived_lead0_file": {
+    "path": "/home/user/hdd/jialiang/offgrid-da/data/research_v2_r2_ext/20261227T145320Z/formal/da/s43/archived_lead0_20210905T00Z_s43.npz",
+    "sha256": "49ed4958381c0f0c461134f60159074b33d8e718dcae79be9ac36c4cf5aa9a92"
+   },
+   "delta_additivity": {
+    "META": {
+     "max_abs_diff": 4.76837158203125e-07,
+     "max_diff_over_tol": 0.25,
+     "ok": true
+    },
+    "REAL": {
+     "max_abs_diff": 3.814697265625e-06,
+     "max_diff_over_tol": 0.25,
+     "ok": true
+    }
+   }
+  },
+  "20210905T06Z|s43": {
+   "meta_path": "/home/user/hdd/jialiang/offgrid-da/data/research_v2_r2_ext/20261227T145320Z/formal/da/s43/meta_20210905T06Z_s43.json",
+   "meta_sha256": "2cc8fd420f7baa7c94f6f0ae08cbf98d97eb0e32e36ef0325b34d78d00fa29b4",
+   "delta_file": {
+    "path": "/home/user/hdd/jialiang/offgrid-da/data/research_v2_r2_ext/20261227T145320Z/formal/da/s43/delta_20210905T06Z_s43.npz",
+    "sha256": "d3707ed72bd9a927eb625d57b2a14f876870a0d463b368d921b58b27850e07a2"
+   },
+   "archived_lead0_file": {
+    "path": "/home/user/hdd/jialiang/offgrid-da/data/research_v2_r2_ext/20261227T145320Z/formal/da/s43/archived_lead0_20210905T06Z_s43.npz",
+    "sha256": "9553b2c6204c0d57c87a5043c6daf2a5ffe5e356842c23c075b21b5f79120209"
+   },
+   "delta_additivity": {
+    "META": {
+     "max_abs_diff": 1.1920928955078125e-07,
+     "max_diff_over_tol": 0.25,
+     "ok": true
+    },
+    "REAL": {
+     "max_abs_diff": 9.5367431640625e-07,
+     "max_diff_over_tol": 0.25,
+     "ok": true
+    }
+   }
+  },
+  "20210905T12Z|s43": {
+   "meta_path": "/home/user/hdd/jialiang/offgrid-da/data/research_v2_r2_ext/20261227T145320Z/formal/da/s43/meta_20210905T12Z_s43.json",
+   "meta_sha256": "541a120c5e07a57b5744966191f09942f47aff586ba664f73de4582fae1f08d2",
+   "delta_file": {
+    "path": "/home/user/hdd/jialiang/offgrid-da/data/research_v2_r2_ext/20261227T145320Z/formal/da/s43/delta_20210905T12Z_s43.npz",
+    "sha256": "abeb102d494feb3e54ff7027b67d5b4d37e3d92b1534c34a82e36cd4fb4c23ed"
+   },
+   "archived_lead0_file": {
+    "path": "/home/user/hdd/jialiang/offgrid-da/data/research_v2_r2_ext/20261227T145320Z/formal/da/s43/archived_lead0_20210905T12Z_s43.npz",
+    "sha256": "984ebfaa15625fbdd92a8af2bc3c45ddef5fced65114e509b231a66faf59e05f"
+   },
+   "delta_additivity": {
+    "META": {
+     "max_abs_diff": 1.7881393432617188e-07,
+     "max_diff_over_tol": 0.25,
+     "ok": true
+    },
+    "REAL": {
+     "max_abs_diff": 1.1920928955078125e-07,
+     "max_diff_over_tol": 0.25,
+     "ok": true
+    }
+   }
+  },
+  "20210905T18Z|s43": {
+   "meta_path": "/home/user/hdd/jialiang/offgrid-da/data/research_v2_r2_ext/20261227T145320Z/formal/da/s43/meta_20210905T18Z_s43.json",
+   "meta_sha256": "2fbe67fd68b21692a8fc6abcc51649eff279db744c2dcf08c03884cba515a27d",
+   "delta_file": {
+    "path": "/home/user/hdd/jialiang/offgrid-da/data/research_v2_r2_ext/20261227T145320Z/formal/da/s43/delta_20210905T18Z_s43.npz",
+    "sha256": "476bef52cca90595d19aa68e69b8622fec69cac0ac1d19da0f9990d3913d5243"
+   },
+   "archived_lead0_file": {
+    "path": "/home/user/hdd/jialiang/offgrid-da/data/research_v2_r2_ext/20261227T145320Z/formal/da/s43/archived_lead0_20210905T18Z_s43.npz",
+    "sha256": "dde41153f5b3c59ec5d983ab29587d9d177a883df8461d1aef3fa16f6fc55942"
+   },
+   "delta_additivity": {
+    "META": {
+     "max_abs_diff": 3.814697265625e-06,
+     "max_diff_over_tol": 0.25,
+     "ok": true
+    },
+    "REAL": {
+     "max_abs_diff": 1.9073486328125e-06,
+     "max_diff_over_tol": 0.25,
+     "ok": true
+    }
+   }
+  },
+  "20211005T00Z|s43": {
+   "meta_path": "/home/user/hdd/jialiang/offgrid-da/data/research_v2_r2_ext/20261227T145320Z/formal/da/s43/meta_20211005T00Z_s43.json",
+   "meta_sha256": "1e5a2a030b8de348ed3b236c6d204071df202b1ce35dd5b20740558a2bc3ff41",
+   "delta_file": {
+    "path": "/home/user/hdd/jialiang/offgrid-da/data/research_v2_r2_ext/20261227T145320Z/formal/da/s43/delta_20211005T00Z_s43.npz",
+    "sha256": "8ad1bee33aad4653f824234b2bd447c70e7ad8e76837436e87116bbd13028e63"
+   },
+   "archived_lead0_file": {
+    "path": "/home/user/hdd/jialiang/offgrid-da/data/research_v2_r2_ext/20261227T145320Z/formal/da/s43/archived_lead0_20211005T00Z_s43.npz",
+    "sha256": "541f5ea00c28ecbd8b7fa5366e1417834ef3628244080dc875afbf7f2ae85b5f"
+   },
+   "delta_additivity": {
+    "META": {
+     "max_abs_diff": 3.814697265625e-06,
+     "max_diff_over_tol": 0.25,
+     "ok": true
+    },
+    "REAL": {
+     "max_abs_diff": 3.814697265625e-06,
+     "max_diff_over_tol": 0.25,
+     "ok": true
+    }
+   }
+  },
+  "20211005T06Z|s43": {
+   "meta_path": "/home/user/hdd/jialiang/offgrid-da/data/research_v2_r2_ext/20261227T145320Z/formal/da/s43/meta_20211005T06Z_s43.json",
+   "meta_sha256": "f3b01d0f58abc9bed1268aa961149540e577e002af3238ee72e019a3dcc0c8fb",
+   "delta_file": {
+    "path": "/home/user/hdd/jialiang/offgrid-da/data/research_v2_r2_ext/20261227T145320Z/formal/da/s43/delta_20211005T06Z_s43.npz",
+    "sha256": "ed0c78349156d5e6b848f473ba5ed539cd90580d9067d693c8c8b8e175874e0f"
+   },
+   "archived_lead0_file": {
+    "path": "/home/user/hdd/jialiang/offgrid-da/data/research_v2_r2_ext/20261227T145320Z/formal/da/s43/archived_lead0_20211005T06Z_s43.npz",
+    "sha256": "9480664149ff776c721684c88b36baead636b5dd7a4ca889ff5e4f4ae0ab045f"
+   },
+   "delta_additivity": {
+    "META": {
+     "max_abs_diff": 3.814697265625e-06,
+     "max_diff_over_tol": 0.25,
+     "ok": true
+    },
+    "REAL": {
+     "max_abs_diff": 3.814697265625e-06,
+     "max_diff_over_tol": 0.25,
+     "ok": true
+    }
+   }
+  },
+  "20211005T12Z|s43": {
+   "meta_path": "/home/user/hdd/jialiang/offgrid-da/data/research_v2_r2_ext/20261227T145320Z/formal/da/s43/meta_20211005T12Z_s43.json",
+   "meta_sha256": "607858b9376585f0e3da261031102fe3243a576c3a4a35e4a969828bcc984ff1",
+   "delta_file": {
+    "path": "/home/user/hdd/jialiang/offgrid-da/data/research_v2_r2_ext/20261227T145320Z/formal/da/s43/delta_20211005T12Z_s43.npz",
+    "sha256": "930ec35ae83de1c17d4fa77273751694e36f152d73d53f987f16ce947f7e2f21"
+   },
+   "archived_lead0_file": {
+    "path": "/home/user/hdd/jialiang/offgrid-da/data/research_v2_r2_ext/20261227T145320Z/formal/da/s43/archived_lead0_20211005T12Z_s43.npz",
+    "sha256": "e95c9fa9b4446890088a58384401221817cf744ad0763864ff787f7b9e8d0069"
+   },
+   "delta_additivity": {
+    "META": {
+     "max_abs_diff": 1.9073486328125e-06,
+     "max_diff_over_tol": 0.25,
+     "ok": true
+    },
+    "REAL": {
+     "max_abs_diff": 3.814697265625e-06,
+     "max_diff_over_tol": 0.25,
+     "ok": true
+    }
+   }
+  },
+  "20211005T18Z|s43": {
+   "meta_path": "/home/user/hdd/jialiang/offgrid-da/data/research_v2_r2_ext/20261227T145320Z/formal/da/s43/meta_20211005T18Z_s43.json",
+   "meta_sha256": "733e0f237c78a23cfd4a1ff89807b6c2393a2e1d142773eddfadaccfeef968a1",
+   "delta_file": {
+    "path": "/home/user/hdd/jialiang/offgrid-da/data/research_v2_r2_ext/20261227T145320Z/formal/da/s43/delta_20211005T18Z_s43.npz",
+    "sha256": "aed107c782325c08888c0073bdd9372c388ade471c76e6e00baf38e201fb4e5c"
+   },
+   "archived_lead0_file": {
+    "path": "/home/user/hdd/jialiang/offgrid-da/data/research_v2_r2_ext/20261227T145320Z/formal/da/s43/archived_lead0_20211005T18Z_s43.npz",
+    "sha256": "e542c876f448af9e908042e750cba095662acbc9e4652323f65bb7a2013b7249"
+   },
+   "delta_additivity": {
+    "META": {
+     "max_abs_diff": 3.814697265625e-06,
+     "max_diff_over_tol": 0.25,
+     "ok": true
+    },
+    "REAL": {
+     "max_abs_diff": 9.5367431640625e-07,
+     "max_diff_over_tol": 0.25,
+     "ok": true
+    }
+   }
+  },
+  "20211105T00Z|s43": {
+   "meta_path": "/home/user/hdd/jialiang/offgrid-da/data/research_v2_r2_ext/20261227T145320Z/formal/da/s43/meta_20211105T00Z_s43.json",
+   "meta_sha256": "c5643e859ac383a39e8a4931ac2246b75c481e6bd4470308a096ed8b85405993",
+   "delta_file": {
+    "path": "/home/user/hdd/jialiang/offgrid-da/data/research_v2_r2_ext/20261227T145320Z/formal/da/s43/delta_20211105T00Z_s43.npz",
+    "sha256": "db4ccb7a3ebbe51a19995971f28a1f1d270a387065913ff9e4717f0b5d472418"
+   },
+   "archived_lead0_file": {
+    "path": "/home/user/hdd/jialiang/offgrid-da/data/research_v2_r2_ext/20261227T145320Z/formal/da/s43/archived_lead0_20211105T00Z_s43.npz",
+    "sha256": "77040ed5d230ef02c3263b4e28717ed9cf53cfc4012daf261fcdddc62d16bccf"
+   },
+   "delta_additivity": {
+    "META": {
+     "max_abs_diff": 4.76837158203125e-07,
+     "max_diff_over_tol": 0.25,
+     "ok": true
+    },
+    "REAL": {
+     "max_abs_diff": 4.76837158203125e-07,
+     "max_diff_over_tol": 0.25,
+     "ok": true
+    }
+   }
+  },
+  "20211105T06Z|s43": {
+   "meta_path": "/home/user/hdd/jialiang/offgrid-da/data/research_v2_r2_ext/20261227T145320Z/formal/da/s43/meta_20211105T06Z_s43.json",
+   "meta_sha256": "a4d03f949448f19fa2bac03001ddaa9766e212f30dadbdd7be94cca42fbf9539",
+   "delta_file": {
+    "path": "/home/user/hdd/jialiang/offgrid-da/data/research_v2_r2_ext/20261227T145320Z/formal/da/s43/delta_20211105T06Z_s43.npz",
+    "sha256": "cc6121d109092a3be8321bf2f9e9fd825c7966bc237dfb6832797c8bac37482f"
+   },
+   "archived_lead0_file": {
+    "path": "/home/user/hdd/jialiang/offgrid-da/data/research_v2_r2_ext/20261227T145320Z/formal/da/s43/archived_lead0_20211105T06Z_s43.npz",
+    "sha256": "d2fdbd6108b5dd24e265b5378cea01eff7b25cf6d40c011aeb8b450f1354df47"
+   },
+   "delta_additivity": {
+    "META": {
+     "max_abs_diff": 1.9073486328125e-06,
+     "max_diff_over_tol": 0.25,
+     "ok": true
+    },
+    "REAL": {
+     "max_abs_diff": 1.9073486328125e-06,
+     "max_diff_over_tol": 0.25,
+     "ok": true
+    }
+   }
+  },
+  "20211105T12Z|s43": {
+   "meta_path": "/home/user/hdd/jialiang/offgrid-da/data/research_v2_r2_ext/20261227T145320Z/formal/da/s43/meta_20211105T12Z_s43.json",
+   "meta_sha256": "4032c0930ccbc49579a01d23a57812c7ce2e5ef8f20b175e40c0e89229c49bdf",
+   "delta_file": {
+    "path": "/home/user/hdd/jialiang/offgrid-da/data/research_v2_r2_ext/20261227T145320Z/formal/da/s43/delta_20211105T12Z_s43.npz",
+    "sha256": "6ba99731ad050b4e16024e4e38095261f5aa35bf9264278f9beb65531f644668"
+   },
+   "archived_lead0_file": {
+    "path": "/home/user/hdd/jialiang/offgrid-da/data/research_v2_r2_ext/20261227T145320Z/formal/da/s43/archived_lead0_20211105T12Z_s43.npz",
+    "sha256": "c816830a129a62646f1a355a412e5c01cd372145c092aa0c242c895610eaca8f"
+   },
+   "delta_additivity": {
+    "META": {
+     "max_abs_diff": 1.1920928955078125e-07,
+     "max_diff_over_tol": 0.25,
+     "ok": true
+    },
+    "REAL": {
+     "max_abs_diff": 4.76837158203125e-07,
+     "max_diff_over_tol": 0.25,
+     "ok": true
+    }
+   }
+  },
+  "20211105T18Z|s43": {
+   "meta_path": "/home/user/hdd/jialiang/offgrid-da/data/research_v2_r2_ext/20261227T145320Z/formal/da/s43/meta_20211105T18Z_s43.json",
+   "meta_sha256": "08be421710db8db301252ed23ff254d09c5e08b37be726e75d14412bfd8e2c51",
+   "delta_file": {
+    "path": "/home/user/hdd/jialiang/offgrid-da/data/research_v2_r2_ext/20261227T145320Z/formal/da/s43/delta_20211105T18Z_s43.npz",
+    "sha256": "b9b0261eacc1f6e034644500119b3257ae8141db158d618cdd2a39af763352ea"
+   },
+   "archived_lead0_file": {
+    "path": "/home/user/hdd/jialiang/offgrid-da/data/research_v2_r2_ext/20261227T145320Z/formal/da/s43/archived_lead0_20211105T18Z_s43.npz",
+    "sha256": "0a2eb56f11df219a547142836cdff0c3035763516e1d31d18cfe6a919da3ad3e"
+   },
+   "delta_additivity": {
+    "META": {
+     "max_abs_diff": 2.384185791015625e-07,
+     "max_diff_over_tol": 0.25,
+     "ok": true
+    },
+    "REAL": {
+     "max_abs_diff": 2.384185791015625e-07,
+     "max_diff_over_tol": 0.25,
+     "ok": true
+    }
+   }
+  },
+  "20211205T00Z|s43": {
+   "meta_path": "/home/user/hdd/jialiang/offgrid-da/data/research_v2_r2_ext/20261227T145320Z/formal/da/s43/meta_20211205T00Z_s43.json",
+   "meta_sha256": "3f0ec90564829076b511e231de3820776e61629b28906df7f2e2a085336d4872",
+   "delta_file": {
+    "path": "/home/user/hdd/jialiang/offgrid-da/data/research_v2_r2_ext/20261227T145320Z/formal/da/s43/delta_20211205T00Z_s43.npz",
+    "sha256": "4eb9a9bf0ed2f598a7e45482d7d6a5f33d3361c5111fb0c34cbf8227620b41f1"
+   },
+   "archived_lead0_file": {
+    "path": "/home/user/hdd/jialiang/offgrid-da/data/research_v2_r2_ext/20261227T145320Z/formal/da/s43/archived_lead0_20211205T00Z_s43.npz",
+    "sha256": "11805a8a64f45e07c865ef8cfa03657c3a107196739877297378dec1950156cf"
+   },
+   "delta_additivity": {
+    "META": {
+     "max_abs_diff": 9.5367431640625e-07,
+     "max_diff_over_tol": 0.25,
+     "ok": true
+    },
+    "REAL": {
+     "max_abs_diff": 9.5367431640625e-07,
+     "max_diff_over_tol": 0.25,
+     "ok": true
+    }
+   }
+  },
+  "20211205T06Z|s43": {
+   "meta_path": "/home/user/hdd/jialiang/offgrid-da/data/research_v2_r2_ext/20261227T145320Z/formal/da/s43/meta_20211205T06Z_s43.json",
+   "meta_sha256": "1a7c198f7a34784fa6db628b09fa33beabc9ebc0a58042968b7f8fe04682419a",
+   "delta_file": {
+    "path": "/home/user/hdd/jialiang/offgrid-da/data/research_v2_r2_ext/20261227T145320Z/formal/da/s43/delta_20211205T06Z_s43.npz",
+    "sha256": "624a658f8cbeacdbe2ac62de90657844fddcc0ab485036912b9a506946ffac3f"
+   },
+   "archived_lead0_file": {
+    "path": "/home/user/hdd/jialiang/offgrid-da/data/research_v2_r2_ext/20261227T145320Z/formal/da/s43/archived_lead0_20211205T06Z_s43.npz",
+    "sha256": "26b722337be2dc4453085e29aa637eb862a04d380637796fe1bfa4a39c2a294a"
+   },
+   "delta_additivity": {
+    "META": {
+     "max_abs_diff": 3.814697265625e-06,
+     "max_diff_over_tol": 0.25,
+     "ok": true
+    },
+    "REAL": {
+     "max_abs_diff": 3.814697265625e-06,
+     "max_diff_over_tol": 0.25,
+     "ok": true
+    }
+   }
+  },
+  "20211205T12Z|s43": {
+   "meta_path": "/home/user/hdd/jialiang/offgrid-da/data/research_v2_r2_ext/20261227T145320Z/formal/da/s43/meta_20211205T12Z_s43.json",
+   "meta_sha256": "78c351aa7955472f86593926df4feaf6cd23670a4304d4c1f04cdcded16bede5",
+   "delta_file": {
+    "path": "/home/user/hdd/jialiang/offgrid-da/data/research_v2_r2_ext/20261227T145320Z/formal/da/s43/delta_20211205T12Z_s43.npz",
+    "sha256": "02341586e6df9275dcc934b2455966aff75a6d608474245a9185505b6375838a"
+   },
+   "archived_lead0_file": {
+    "path": "/home/user/hdd/jialiang/offgrid-da/data/research_v2_r2_ext/20261227T145320Z/formal/da/s43/archived_lead0_20211205T12Z_s43.npz",
+    "sha256": "679a9514ef6c73a0529e004e68df09c4833c941b30691804ea6c2716e2d98d89"
+   },
+   "delta_additivity": {
+    "META": {
+     "max_abs_diff": 1.9073486328125e-06,
+     "max_diff_over_tol": 0.25,
+     "ok": true
+    },
+    "REAL": {
+     "max_abs_diff": 1.9073486328125e-06,
+     "max_diff_over_tol": 0.25,
+     "ok": true
+    }
+   }
+  },
+  "20211205T18Z|s43": {
+   "meta_path": "/home/user/hdd/jialiang/offgrid-da/data/research_v2_r2_ext/20261227T145320Z/formal/da/s43/meta_20211205T18Z_s43.json",
+   "meta_sha256": "306ef1d5f23b528293fdba90a56bd22f4a8177b34d5df068197c53e266c1e731",
+   "delta_file": {
+    "path": "/home/user/hdd/jialiang/offgrid-da/data/research_v2_r2_ext/20261227T145320Z/formal/da/s43/delta_20211205T18Z_s43.npz",
+    "sha256": "579b29d4614b8c46ca2606c2b97f84598f12549bc96dce648bdb045a09fbbb35"
+   },
+   "archived_lead0_file": {
+    "path": "/home/user/hdd/jialiang/offgrid-da/data/research_v2_r2_ext/20261227T145320Z/formal/da/s43/archived_lead0_20211205T18Z_s43.npz",
+    "sha256": "b13f79ae2bd8ae5ee82a51e471d261c5f7327cb2fc3ef9c10ba5b09289c5381a"
+   },
+   "delta_additivity": {
+    "META": {
+     "max_abs_diff": 9.5367431640625e-07,
+     "max_diff_over_tol": 0.25,
+     "ok": true
+    },
+    "REAL": {
+     "max_abs_diff": 9.5367431640625e-07,
+     "max_diff_over_tol": 0.25,
+     "ok": true
+    }
+   }
+  }
+ },
+ "diag": {
+  "20210105T00Z|s42": {
+   "meta_path": "/home/user/hdd/jialiang/offgrid-da/data/research_v2_r2_ext/20261227T145320Z/diag/da/s42/meta_20210105T00Z_s42.json",
+   "meta_sha256": "cf1a37274baeb28db9831aefa649cba24a984b7474fb7b4fc1b8c8a5490f4d53",
+   "delta_file": {
+    "path": "/home/user/hdd/jialiang/offgrid-da/data/research_v2_r2_ext/20261227T145320Z/diag/da/s42/delta_20210105T00Z_s42.npz",
+    "sha256": "2526931a6798ae066a73d95c8f7bfd289cba114ee30fe5c9c66f128b621840e1"
+   },
+   "archived_lead0_file": {
+    "path": "/home/user/hdd/jialiang/offgrid-da/data/research_v2_r2_ext/20261227T145320Z/diag/da/s42/archived_lead0_20210105T00Z_s42.npz",
+    "sha256": "d5afed0a8921ce6c6262b69f5ae356191fbaf8d056bcefc7d978cf29b9edd4fc"
+   },
+   "delta_additivity": {
+    "META": {
+     "max_abs_diff": 9.5367431640625e-07,
+     "max_diff_over_tol": 0.25,
+     "ok": true
+    },
+    "REAL": {
+     "max_abs_diff": 9.5367431640625e-07,
+     "max_diff_over_tol": 0.25,
+     "ok": true
+    }
+   }
+  },
+  "20210405T00Z|s42": {
+   "meta_path": "/home/user/hdd/jialiang/offgrid-da/data/research_v2_r2_ext/20261227T145320Z/diag/da/s42/meta_20210405T00Z_s42.json",
+   "meta_sha256": "74540f6947adbf5c748a992108dd6bb5784add9717b8c347d362cfce3fcffc62",
+   "delta_file": {
+    "path": "/home/user/hdd/jialiang/offgrid-da/data/research_v2_r2_ext/20261227T145320Z/diag/da/s42/delta_20210405T00Z_s42.npz",
+    "sha256": "1f73edb87f5158360cd7448699e775f51c4ddb822b12c235ba8c1c3eabf9f4da"
+   },
+   "archived_lead0_file": {
+    "path": "/home/user/hdd/jialiang/offgrid-da/data/research_v2_r2_ext/20261227T145320Z/diag/da/s42/archived_lead0_20210405T00Z_s42.npz",
+    "sha256": "b6a78058b863aa3b04cd32b3f0d79b200652257e46ab72f1bc42192781f6258c"
+   },
+   "delta_additivity": {
+    "META": {
+     "max_abs_diff": 1.1920928955078125e-07,
+     "max_diff_over_tol": 0.25,
+     "ok": true
+    },
+    "REAL": {
+     "max_abs_diff": 1.1920928955078125e-07,
+     "max_diff_over_tol": 0.25,
+     "ok": true
+    }
+   }
+  },
+  "20210705T00Z|s42": {
+   "meta_path": "/home/user/hdd/jialiang/offgrid-da/data/research_v2_r2_ext/20261227T145320Z/diag/da/s42/meta_20210705T00Z_s42.json",
+   "meta_sha256": "97f586a003ecb0684398d15e6e814b2c0d0f99f02cba87ec8339bba1a308c83d",
+   "delta_file": {
+    "path": "/home/user/hdd/jialiang/offgrid-da/data/research_v2_r2_ext/20261227T145320Z/diag/da/s42/delta_20210705T00Z_s42.npz",
+    "sha256": "b29b64e8a3ba31dc48f9345a7e32caada2c3c3087e27d48d16d415d7892c4aee"
+   },
+   "archived_lead0_file": {
+    "path": "/home/user/hdd/jialiang/offgrid-da/data/research_v2_r2_ext/20261227T145320Z/diag/da/s42/archived_lead0_20210705T00Z_s42.npz",
+    "sha256": "637e07bd27970f136d3d12bbd468aa93726ad00fd411941bb39e304db7e7f33c"
+   },
+   "delta_additivity": {
+    "META": {
+     "max_abs_diff": 4.76837158203125e-07,
+     "max_diff_over_tol": 0.25,
+     "ok": true
+    },
+    "REAL": {
+     "max_abs_diff": 4.76837158203125e-07,
+     "max_diff_over_tol": 0.25,
+     "ok": true
+    }
+   }
+  },
+  "20211005T00Z|s42": {
+   "meta_path": "/home/user/hdd/jialiang/offgrid-da/data/research_v2_r2_ext/20261227T145320Z/diag/da/s42/meta_20211005T00Z_s42.json",
+   "meta_sha256": "bb92f4c49892eae578aee2fadbbaebe5364e415f5fc0b48c6ba1f23afc7325c6",
+   "delta_file": {
+    "path": "/home/user/hdd/jialiang/offgrid-da/data/research_v2_r2_ext/20261227T145320Z/diag/da/s42/delta_20211005T00Z_s42.npz",
+    "sha256": "9ef73510d32be87f6446894c4bd2880360e0bdd59e5bc584f9b79ed06accc473"
+   },
+   "archived_lead0_file": {
+    "path": "/home/user/hdd/jialiang/offgrid-da/data/research_v2_r2_ext/20261227T145320Z/diag/da/s42/archived_lead0_20211005T00Z_s42.npz",
+    "sha256": "fc98999c14058798a8a40f2e4afe619c209843c488b0a9b51efce2aaec153272"
+   },
+   "delta_additivity": {
+    "META": {
+     "max_abs_diff": 1.9073486328125e-06,
+     "max_diff_over_tol": 0.25,
+     "ok": true
+    },
+    "REAL": {
+     "max_abs_diff": 1.9073486328125e-06,
+     "max_diff_over_tol": 0.25,
+     "ok": true
+    }
+   }
+  },
+  "20210105T00Z|s43": {
+   "meta_path": "/home/user/hdd/jialiang/offgrid-da/data/research_v2_r2_ext/20261227T145320Z/diag/da/s43/meta_20210105T00Z_s43.json",
+   "meta_sha256": "5884c628ed99b857741ae9d2939f23edc66d6219f68f96f63f6d6cd4ff340525",
+   "delta_file": {
+    "path": "/home/user/hdd/jialiang/offgrid-da/data/research_v2_r2_ext/20261227T145320Z/diag/da/s43/delta_20210105T00Z_s43.npz",
+    "sha256": "9623baa8ef83c66c900dc0ec796bb2b932701803267365efdc96f7803b67af9e"
+   },
+   "archived_lead0_file": {
+    "path": "/home/user/hdd/jialiang/offgrid-da/data/research_v2_r2_ext/20261227T145320Z/diag/da/s43/archived_lead0_20210105T00Z_s43.npz",
+    "sha256": "955a9f8a626f9cf7daa1c453766ba4cbdaf116e1689b510419f16a77c2e21ffc"
+   },
+   "delta_additivity": {
+    "META": {
+     "max_abs_diff": 4.76837158203125e-07,
+     "max_diff_over_tol": 0.25,
+     "ok": true
+    },
+    "REAL": {
+     "max_abs_diff": 2.384185791015625e-07,
+     "max_diff_over_tol": 0.25,
+     "ok": true
+    }
+   }
+  },
+  "20210405T00Z|s43": {
+   "meta_path": "/home/user/hdd/jialiang/offgrid-da/data/research_v2_r2_ext/20261227T145320Z/diag/da/s43/meta_20210405T00Z_s43.json",
+   "meta_sha256": "5f0a9983e389d4fe0217a758e297d26cf481a95761a3836445c5205d96d10b53",
+   "delta_file": {
+    "path": "/home/user/hdd/jialiang/offgrid-da/data/research_v2_r2_ext/20261227T145320Z/diag/da/s43/delta_20210405T00Z_s43.npz",
+    "sha256": "03052440bc42b9d69a56ec680356da3a1e62c41d4a0a1fb44f0fbcc7761468d4"
+   },
+   "archived_lead0_file": {
+    "path": "/home/user/hdd/jialiang/offgrid-da/data/research_v2_r2_ext/20261227T145320Z/diag/da/s43/archived_lead0_20210405T00Z_s43.npz",
+    "sha256": "c5e929a33492a0510d9ae444330f7d11ec90e796d6bf8dd13973e310250938fd"
+   },
+   "delta_additivity": {
+    "META": {
+     "max_abs_diff": 1.1920928955078125e-07,
+     "max_diff_over_tol": 0.25,
+     "ok": true
+    },
+    "REAL": {
+     "max_abs_diff": 1.1920928955078125e-07,
+     "max_diff_over_tol": 0.25,
+     "ok": true
+    }
+   }
+  },
+  "20210705T00Z|s43": {
+   "meta_path": "/home/user/hdd/jialiang/offgrid-da/data/research_v2_r2_ext/20261227T145320Z/diag/da/s43/meta_20210705T00Z_s43.json",
+   "meta_sha256": "c7c8390cd518b6f1085b1791b93b89feaaa25607c3c9143112b1da9670f3f083",
+   "delta_file": {
+    "path": "/home/user/hdd/jialiang/offgrid-da/data/research_v2_r2_ext/20261227T145320Z/diag/da/s43/delta_20210705T00Z_s43.npz",
+    "sha256": "1b9fc6fbc6df4a31169995d05fb7ae6385b2bb1b83d3f32fa12c4038eee1b779"
+   },
+   "archived_lead0_file": {
+    "path": "/home/user/hdd/jialiang/offgrid-da/data/research_v2_r2_ext/20261227T145320Z/diag/da/s43/archived_lead0_20210705T00Z_s43.npz",
+    "sha256": "d0f6f0390cd9660cfbc9318b42f7df2681022973a03577ea382277c9d150673e"
+   },
+   "delta_additivity": {
+    "META": {
+     "max_abs_diff": 3.814697265625e-06,
+     "max_diff_over_tol": 0.25,
+     "ok": true
+    },
+    "REAL": {
+     "max_abs_diff": 3.814697265625e-06,
+     "max_diff_over_tol": 0.25,
+     "ok": true
+    }
+   }
+  },
+  "20211005T00Z|s43": {
+   "meta_path": "/home/user/hdd/jialiang/offgrid-da/data/research_v2_r2_ext/20261227T145320Z/diag/da/s43/meta_20211005T00Z_s43.json",
+   "meta_sha256": "da350193c1b919b16a402f0021b65883e14a4b28859b4bfea7fd68c11a230664",
+   "delta_file": {
+    "path": "/home/user/hdd/jialiang/offgrid-da/data/research_v2_r2_ext/20261227T145320Z/diag/da/s43/delta_20211005T00Z_s43.npz",
+    "sha256": "8ad1bee33aad4653f824234b2bd447c70e7ad8e76837436e87116bbd13028e63"
+   },
+   "archived_lead0_file": {
+    "path": "/home/user/hdd/jialiang/offgrid-da/data/research_v2_r2_ext/20261227T145320Z/diag/da/s43/archived_lead0_20211005T00Z_s43.npz",
+    "sha256": "541f5ea00c28ecbd8b7fa5366e1417834ef3628244080dc875afbf7f2ae85b5f"
+   },
+   "delta_additivity": {
+    "META": {
+     "max_abs_diff": 3.814697265625e-06,
+     "max_diff_over_tol": 0.25,
+     "ok": true
+    },
+    "REAL": {
+     "max_abs_diff": 3.814697265625e-06,
+     "max_diff_over_tol": 0.25,
+     "ok": true
+    }
+   }
+  }
+ },
+ "aifs_formal_lead0": {}
+}

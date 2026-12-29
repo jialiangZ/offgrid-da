@@ -1,0 +1,51 @@
+{
+ "schema": "research_v2_r2_5.score_cycle/1",
+ "scope": "diag",
+ "cycle": "20210405T00Z",
+ "ok": true,
+ "anchor_ok": true,
+ "ws10_crosscheck_max_abs_diff": 1.8189894035458565e-12,
+ "ws10_ok": true,
+ "control_main_exceedances": 71,
+ "control_main_exceedances_lead6": 0,
+ "control_gate_ok": true,
+ "n_main_records": 84,
+ "n_extra_records": 64,
+ "n_lead0_records": 42,
+ "main_records": {
+  "path": "/home/user/hdd/jialiang/offgrid-da/data/research_v2_r2_5/20261229T160106Z/diag/score/cycles/20210405T00Z/main_records.jsonl",
+  "sha256": "c4a49d0f3c3e05fbd5f588a803526b8c654beb2a5450174a8e10dd82f74ca48c",
+  "n": 84
+ },
+ "lead0_records": {
+  "path": "/home/user/hdd/jialiang/offgrid-da/data/research_v2_r2_5/20261229T160106Z/diag/score/cycles/20210405T00Z/lead0_records.jsonl",
+  "sha256": "00f68c7f2f74d63a7038dfbbc0d090794417ea290d4e374ef5e470289a0ab990",
+  "n": 42
+ },
+ "diag_extra_records": {
+  "path": "/home/user/hdd/jialiang/offgrid-da/data/research_v2_r2_5/20261229T160106Z/diag/score/cycles/20210405T00Z/diag_extra_records.jsonl",
+  "sha256": "3a02ba92f6d58503762ad6fa17995df83344a36fb808cc99b0781466d01b7b68",
+  "n": 64
+ },
+ "target_roundtrip_max_abs": 0.0078125,
+ "fidelity_rows": 20,
+ "git_head": "ac158eff1522e4698b67abc66160d39d0ded57e6",
+ "code_sha256": "1d1cb6929ccaf50622d47b19878f3142245a742837926ed44394ea06e0cda8fc",
+ "lock_sha256": "7ddb5990fe9ae99f4577af9aa014081e952eae94614f47a88a9554d68368a455",
+ "device": {
+  "physical_index": 2,
+  "uuid": "58af6913-0511-7f0b-1223-acf1f3b49c98",
+  "name": "NVIDIA RTX PRO 6000 Blackwell Workstation Edition",
+  "cuda_visible_devices": "2",
+  "memory_used_MiB_at_start": 15,
+  "memory_total_MiB": 97247,
+  "utilization_percent_at_start": 0,
+  "torch_cuda_version": "13.0",
+  "total_memory_GiB": 94.97,
+  "torch_version": "2.13.0+cu130",
+  "inside_process_device": "cuda:0"
+ },
+ "wall_seconds": 24.5,
+ "at": "2026-12-30T00:32:15",
+ "binding_audit_count": 33
+}

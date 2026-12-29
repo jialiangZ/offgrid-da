@@ -1,0 +1,47 @@
+{
+ "schema": "research_v2_r2_5.resource_bench/1",
+ "scope": "diag",
+ "ids": [
+  "20210105T00Z",
+  "20210405T00Z",
+  "20210705T00Z",
+  "20211005T00Z"
+ ],
+ "gpus": [
+  2,
+  3
+ ],
+ "diag_gpu_seconds_used": 1738.53,
+ "diag_gpu_hours": 0.482925,
+ "measurements": {
+  "diag_traj_wall_s": [
+   361.6,
+   352.78,
+   361.7,
+   353.64
+  ],
+  "restart_wall_s": [
+   14.79,
+   14.58,
+   14.78,
+   14.63
+  ],
+  "score_cycle_wall_s": [
+   26.6,
+   25.89,
+   26.56,
+   25.79
+  ],
+  "single_trajectory_s_max": 8.35,
+  "overhead_est_s": 70.11999999999998,
+  "formal_traj_est_s": 187.01999999999998
+ },
+ "conservative_per_formal_cycle_est_s": 223.61999999999998,
+ "projected_formal_gpu_seconds": 10733.759999999998,
+ "projected_formal_with_1p20_margin_s": 13180.511999999997,
+ "remaining_gpu_seconds_after_diag": 19096.0,
+ "budget_cap_s": 21600.0,
+ "reserve_s": 300.0,
+ "projection_ok": true,
+ "at": "2026-12-30T00:33:46"
+}

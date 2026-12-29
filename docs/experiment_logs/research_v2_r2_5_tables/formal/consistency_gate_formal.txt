@@ -1,0 +1,16 @@
+status PASS  diff=6e4b1fa  head=7e0b0476acf6 (dirty)  changed=19  areas=5  code=74c5f242c7f9  gpu_code_touched=True  gpu_evidence=1
+  area core.layout_and_single_source
+  area substage.r2_forecast_value_pilot
+  area substage.r2_5_increment_action_decision
+  area data.split_and_access
+  area evaluation.denominators_and_pooling
+  static PASS channel_layout: 108 equalities hold
+  static PASS variable_identity: 27 equalities hold
+  static PASS grid: 12 equalities hold
+  static PASS window_receipt_clamp: 11 equalities hold
+  static PASS units: 104 equalities hold
+  tests passed=73 failed=0 skipped=0 errors=0 expected=73 executed=73 missing=0 rc=0 seconds=33.2
+  warning ledger WARNING data.split_and_access/split_isolation_and_sealed_years: test 'tests/test_dataset_v1.py::test_metar_view_heldout_never_in_input_and_latency_consistent' skips when an artefact is missing (unverified → FAIL on a machine without it)
+  warning ledger WARNING data.split_and_access/split_isolation_and_sealed_years: test 'tests/test_dataset_v1.py::test_dataset_interface_layouts_and_isolation' skips when an artefact is missing (unverified → FAIL on a machine without it)
+  warning test infrastructure / tooling file changed (no area claims it; the core set runs): .opencode/skills/scientific-consistency-check/SKILL.md
+record /home/user/ssd/jialiang/Projects/offgrid-da/outputs/consistency/20261229T163456Z_7e0b047_PASS.json  sha256 e712c75b1c70f968a48a21d34c6550710aca45b5bd8d48bbb00ddbd76455089f

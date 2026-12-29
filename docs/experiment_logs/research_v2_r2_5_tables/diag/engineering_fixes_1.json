@@ -1,0 +1,1 @@
+{"engineering_fix": "permit r2ext_da_refs frozen read-only reference under r25_da_context", "attempt": "first DA s42/s43 exited 1 after 12.63s/12.73s due RoleError before any cycle; GPU seconds ledgered 25.4s; no data written", "at": "2026-12-30"}

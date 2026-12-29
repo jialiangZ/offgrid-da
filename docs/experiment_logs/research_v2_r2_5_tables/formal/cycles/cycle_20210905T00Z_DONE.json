@@ -1,0 +1,29 @@
+{
+ "schema": "research_v2_r2_5.cycle_done/1",
+ "scope": "formal",
+ "cycle": "20210905T00Z",
+ "ok": true,
+ "at": "2026-12-30T00:58:02",
+ "trajectory_record_sha256": "9d44b4c5710d15088712beb90072d21283a2e29798b8547e3ac7e546686ee84e",
+ "restart_record_sha256": null,
+ "cycle_summary_sha256": "2d0aa6b5392d27fd93868776198f1083b2756c088309ad91fdc3321b079995d5",
+ "walls": {
+  "traj_wall": 142.12,
+  "score_wall": 9.83
+ },
+ "prune": {
+  "kept_fields": false,
+  "cycle": "20210905T00Z",
+  "n_removed_npz": 70,
+  "bytes_freed": 575338310,
+  "sample_removed": [
+   "lead0_native_20210905T00Z_E4_42.npz",
+   "lead0_native_20210905T00Z_E4_43.npz",
+   "lead0_native_20210905T00Z_E5_42.npz",
+   "lead0_native_20210905T00Z_E5_43.npz",
+   "lead0_native_20210905T00Z_E6_42.npz"
+  ]
+ },
+ "code_sha256": "50108352bffb76cc436cc830d5c68fc990f956ed2ed934092270414d240a3453",
+ "git_head": "7e0b0476acf630272b367ce9525e40237ba5aaa5"
+}

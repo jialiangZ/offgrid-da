@@ -1,0 +1,1 @@
+{"engineering_fix_5": "correct diag n_main_records summary count and recover completed diag cycles from DONE markers; rerun only merge/selfcheck/thresholds", "attempt": "diag cycles all scored ok; selfcheck failed only on n_main_records count before thresholds; no trajectory rerun needed", "at": "2026-12-30"}

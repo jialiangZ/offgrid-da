@@ -1,0 +1,20 @@
+{
+ "schema": "research_v2_r2_5.cycle_done/1",
+ "scope": "formal",
+ "cycle": "20210105T00Z",
+ "ok": true,
+ "at": "2026-12-30T00:37:47",
+ "trajectory_record_sha256": "0dc733f641dfd66ece83e9351e5ac5623d34f4867ae4168957ed13ddf17f2dae",
+ "restart_record_sha256": null,
+ "cycle_summary_sha256": "a37542cb2eba89eee0ba288f13b3ce381a9b57e8f5d29e1d6670cfa7b1ed7520",
+ "walls": {
+  "traj_wall": 143.53,
+  "score_wall": 9.93
+ },
+ "prune": {
+  "kept_fields": true,
+  "cycle": "20210105T00Z"
+ },
+ "code_sha256": "50108352bffb76cc436cc830d5c68fc990f956ed2ed934092270414d240a3453",
+ "git_head": "7e0b0476acf630272b367ce9525e40237ba5aaa5"
+}

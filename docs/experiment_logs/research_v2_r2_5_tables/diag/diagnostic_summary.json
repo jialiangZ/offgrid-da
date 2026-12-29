@@ -1,0 +1,87 @@
+{
+ "schema": "research_v2_r2_5.diagnostic_summary/1",
+ "experiment_id": "research_v2_r2_5",
+ "run_id": "20261229T160106Z",
+ "scope": "diag",
+ "ids": [
+  "20210105T00Z",
+  "20210405T00Z",
+  "20210705T00Z",
+  "20211005T00Z"
+ ],
+ "gates": {
+  "all_4_diag_cycles": true,
+  "diag_records_592": true,
+  "diag_anchor_cycles_ok": true,
+  "diag_control_gate_ok": true,
+  "diag_ws10_ok": true,
+  "old_replay_reconciliation_ok": true,
+  "selfcheck_ok": true,
+  "thresholds_frozen": true,
+  "projection_ok": true,
+  "budget_used_within_cap": true
+ },
+ "ok": true,
+ "diag_gpu_seconds": 1738.53,
+ "projected_formal_s": 13180.511999999997,
+ "resource_bench": {
+  "schema": "research_v2_r2_5.resource_bench/1",
+  "scope": "diag",
+  "ids": [
+   "20210105T00Z",
+   "20210405T00Z",
+   "20210705T00Z",
+   "20211005T00Z"
+  ],
+  "gpus": [
+   2,
+   3
+  ],
+  "diag_gpu_seconds_used": 1738.53,
+  "diag_gpu_hours": 0.482925,
+  "measurements": {
+   "diag_traj_wall_s": [
+    361.6,
+    352.78,
+    361.7,
+    353.64
+   ],
+   "restart_wall_s": [
+    14.79,
+    14.58,
+    14.78,
+    14.63
+   ],
+   "score_cycle_wall_s": [
+    26.6,
+    25.89,
+    26.56,
+    25.79
+   ],
+   "single_trajectory_s_max": 8.35,
+   "overhead_est_s": 70.11999999999998,
+   "formal_traj_est_s": 187.01999999999998
+  },
+  "conservative_per_formal_cycle_est_s": 223.61999999999998,
+  "projected_formal_gpu_seconds": 10733.759999999998,
+  "projected_formal_with_1p20_margin_s": 13180.511999999997,
+  "remaining_gpu_seconds_after_diag": 19096.0,
+  "budget_cap_s": 21600.0,
+  "reserve_s": 300.0,
+  "projection_ok": true,
+  "at": "2026-12-30T00:33:46"
+ },
+ "thresholds_sha256": "9f4f7c380ac77f44d6eb9ea838b8fb7f5d69c3787f5919d54f5dc16962f622f6",
+ "score_summary_sha256": "24a4698b29f3024a94bcfc53769b2c3281a69dbf97968a04734ebaed9350e7c6",
+ "selfcheck": {
+  "ok": true,
+  "path": "/home/user/hdd/jialiang/offgrid-da/data/research_v2_r2_5/20261229T160106Z/diag/selfcheck.json",
+  "sha256": "2d1ed5eb7a90611f09aa2211cdf9ef138a36f0a6be88f434bbda279651f7928c"
+ },
+ "gpu_evidence_logical_path": "outputs/research_v2_r2_5/20261229T160106Z/diag/gpu_evidence.json",
+ "gpu_evidence_sha256": "a45dead8d108273f988769b685fe8231d7a4f203bc720a2c13af18a6179dc52f",
+ "git_head": "7e0b0476acf630272b367ce9525e40237ba5aaa5",
+ "code_sha256": "50108352bffb76cc436cc830d5c68fc990f956ed2ed934092270414d240a3453",
+ "lock_sha256": "7ddb5990fe9ae99f4577af9aa014081e952eae94614f47a88a9554d68368a455",
+ "at": "2026-12-30T00:33:46"
+}

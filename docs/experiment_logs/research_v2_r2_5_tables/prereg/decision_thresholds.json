@@ -1,0 +1,168 @@
+{
+ "eta_pct": 0.006421723294452804,
+ "delta_pct": 0.05,
+ "rule": "max(0.05, 2*eta)",
+ "schema": "research_v2_r2_5.decision_thresholds/1",
+ "experiment_id": "research_v2_r2_5",
+ "run_id": "20261229T160106Z",
+ "frozen_at": "2026-12-30T00:33:45",
+ "frozen_before_formal_scoring": true,
+ "eta_definition": "max over 4 diagnostic dates, 2 seeds, all 9 actions, +6h global T2M same-state repeat abs relative RMSE diff (%)",
+ "eta_pairs": [
+  {
+   "action": "E1",
+   "seed": 42,
+   "source": "old_r2ext_diag",
+   "rep1_rmse": 0.4504033511637611,
+   "rep2_rmse": 0.4503921506412376,
+   "abs_rel_diff_pct": 0.0024867760185561037
+  },
+  {
+   "action": "E1",
+   "seed": 43,
+   "source": "old_r2ext_diag",
+   "rep1_rmse": 0.4508383717762865,
+   "rep2_rmse": 0.4508267061472217,
+   "abs_rel_diff_pct": 0.002587541299741667
+  },
+  {
+   "action": "E2",
+   "seed": 42,
+   "source": "old_r2ext_diag",
+   "rep1_rmse": 0.4500581024562,
+   "rep2_rmse": 0.4500688948614573,
+   "abs_rel_diff_pct": 0.0023980026575256973
+  },
+  {
+   "action": "E2",
+   "seed": 43,
+   "source": "old_r2ext_diag",
+   "rep1_rmse": 0.4504749091307211,
+   "rep2_rmse": 0.45047505372181806,
+   "abs_rel_diff_pct": 3.2097480692855645e-05
+  },
+  {
+   "action": "E4",
+   "seed": 42,
+   "source": "r25_new_diag",
+   "rep1_rmse": 0.45000112488095784,
+   "rep2_rmse": 0.44997222705389606,
+   "abs_rel_diff_pct": 0.006421723294452804
+  },
+  {
+   "action": "E4",
+   "seed": 43,
+   "source": "r25_new_diag",
+   "rep1_rmse": 0.4503599337866172,
+   "rep2_rmse": 0.45036665725187525,
+   "abs_rel_diff_pct": 0.0014929092829172909
+  },
+  {
+   "action": "E5",
+   "seed": 42,
+   "source": "r25_new_diag",
+   "rep1_rmse": 0.4515919232203479,
+   "rep2_rmse": 0.4515973051737888,
+   "abs_rel_diff_pct": 0.0011917736266249068
+  },
+  {
+   "action": "E5",
+   "seed": 43,
+   "source": "r25_new_diag",
+   "rep1_rmse": 0.452047994053881,
+   "rep2_rmse": 0.45205109921856057,
+   "abs_rel_diff_pct": 0.0006869103989831898
+  },
+  {
+   "action": "E6",
+   "seed": 42,
+   "source": "r25_new_diag",
+   "rep1_rmse": 0.44979904133529225,
+   "rep2_rmse": 0.4497972843037409,
+   "abs_rel_diff_pct": 0.0003906258995456627
+  },
+  {
+   "action": "E6",
+   "seed": 43,
+   "source": "r25_new_diag",
+   "rep1_rmse": 0.45019587534112443,
+   "rep2_rmse": 0.45019923523488553,
+   "abs_rel_diff_pct": 0.0007463182017283847
+  },
+  {
+   "action": "E7",
+   "seed": 42,
+   "source": "r25_new_diag",
+   "rep1_rmse": 0.4505838905577573,
+   "rep2_rmse": 0.4505682603389576,
+   "abs_rel_diff_pct": 0.003468880962521066
+  },
+  {
+   "action": "E7",
+   "seed": 43,
+   "source": "r25_new_diag",
+   "rep1_rmse": 0.45105336703649174,
+   "rep2_rmse": 0.4510594901172299,
+   "abs_rel_diff_pct": 0.0013575069350202954
+  },
+  {
+   "action": "E8",
+   "seed": 42,
+   "source": "r25_new_diag",
+   "rep1_rmse": 0.4505002537400536,
+   "rep2_rmse": 0.45050961321654237,
+   "abs_rel_diff_pct": 0.002077574077057017
+  },
+  {
+   "action": "E8",
+   "seed": 43,
+   "source": "r25_new_diag",
+   "rep1_rmse": 0.4510002357137032,
+   "rep2_rmse": 0.45098412543062394,
+   "abs_rel_diff_pct": 0.0035721229843141845
+  },
+  {
+   "action": "E9",
+   "seed": 42,
+   "source": "r25_new_diag",
+   "rep1_rmse": 0.45050420709508593,
+   "rep2_rmse": 0.4504977657306568,
+   "abs_rel_diff_pct": 0.0014298122698246272
+  },
+  {
+   "action": "E9",
+   "seed": 43,
+   "source": "r25_new_diag",
+   "rep1_rmse": 0.45085645296145516,
+   "rep2_rmse": 0.4508844019839232,
+   "abs_rel_diff_pct": 0.00619909558451944
+  },
+  {
+   "action": "P3",
+   "seed": 42,
+   "source": "r25_new_diag",
+   "rep1_rmse": 0.4499085985481702,
+   "rep2_rmse": 0.4499338088043184,
+   "abs_rel_diff_pct": 0.00560341727842234
+  },
+  {
+   "action": "P3",
+   "seed": 43,
+   "source": "r25_new_diag",
+   "rep1_rmse": 0.450362927078797,
+   "rep2_rmse": 0.45036753644291266,
+   "abs_rel_diff_pct": 0.0010234776973248381
+  }
+ ],
+ "delta_rule": "delta = max(0.05 percentage points, 2*eta)",
+ "near_noise_tie_rule": "per-cycle +6h global T2M: >=2 actions within eta% relative RMSE of per-cycle best",
+ "sources": {
+  "old_actions_E1_E2": "frozen R2-ext diag rep1/rep2 records",
+  "new_actions_E4_E5_E6_E7_E8_E9_P3": "new R2.5 diag rep1/rep2 records"
+ },
+ "diag_score_summary_sha256": "24a4698b29f3024a94bcfc53769b2c3281a69dbf97968a04734ebaed9350e7c6",
+ "old_replay_reconciliation_sha256": "7720ebda467f1494448d84ce5cefc7eb25f893f13f18d4a86717e3fa4335e889",
+ "diag_repeat_noise_csv_sha256": "9d1b3e8def1f7dbae8037fffa6933c0efcea4f77ec8aeb15e7246fefb2c302a1",
+ "git_head": "7e0b0476acf630272b367ce9525e40237ba5aaa5",
+ "code_sha256": "50108352bffb76cc436cc830d5c68fc990f956ed2ed934092270414d240a3453"
+}

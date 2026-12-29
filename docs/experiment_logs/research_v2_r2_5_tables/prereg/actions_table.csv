@@ -1,0 +1,10 @@
+action,alpha_u1_surface,alpha_u2_p_ge_850,alpha_u3_upper,role,is_new,in_v2_8,formula
+E1,0.0,0.0,0.0,NC zero action,False,True,delta = c + a1*u1 + a2*u2 + a3*u3; x_arch = xb + delta; state_cur = B(t) + U(delta)
+E2,1.0,1.0,1.0,full REAL,False,True,delta = c + a1*u1 + a2*u2 + a3*u3; x_arch = xb + delta; state_cur = B(t) + U(delta)
+E4,0.5,0.5,0.5,half amplitude,True,True,delta = c + a1*u1 + a2*u2 + a3*u3; x_arch = xb + delta; state_cur = B(t) + U(delta)
+E5,2.0,2.0,2.0,double amplitude (physical check),True,True,delta = c + a1*u1 + a2*u2 + a3*u3; x_arch = xb + delta; state_cur = B(t) + U(delta)
+E6,1.0,0.0,0.0,surface only,True,True,delta = c + a1*u1 + a2*u2 + a3*u3; x_arch = xb + delta; state_cur = B(t) + U(delta)
+E7,0.0,1.0,1.0,all pressure levels,True,True,delta = c + a1*u1 + a2*u2 + a3*u3; x_arch = xb + delta; state_cur = B(t) + U(delta)
+E8,0.0,1.0,0.0,low levels >=850 hPa,True,True,delta = c + a1*u1 + a2*u2 + a3*u3; x_arch = xb + delta; state_cur = B(t) + U(delta)
+E9,0.0,0.0,1.0,remaining upper levels,True,True,delta = c + a1*u1 + a2*u2 + a3*u3; x_arch = xb + delta; state_cur = B(t) + U(delta)
+P3,1.0,1.0,0.0,surface + low levels,True,False,delta = c + a1*u1 + a2*u2 + a3*u3; x_arch = xb + delta; state_cur = B(t) + U(delta)
