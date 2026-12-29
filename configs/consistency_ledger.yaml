@@ -833,3 +833,59 @@ areas:
           - tests/test_research_v2_r2_ext.py::test_r2ext_pooled_sse_shared_cluster_draws_and_two_seed_mean_not_concatenated
           - tests/test_research_v2_r2_ext.py::test_r2ext_named_metric_sse_export_contract
         evidence: [analytic, counter_example, invariance]
+
+  - id: substage.r2_5_increment_action_decision
+    title: "Research V2 R2.5 — observed-increment action grid, oracle-gap/LOMO/interaction decision, old-arm reuse gate and shared-cluster bootstrap"
+    paths:
+      - src/offgrid_da/research_v2/r2_5/**
+      - scripts/research_v2_r2_5*.py
+    invariants:
+      - id: r25_access_action_lead_and_old_reuse_gate
+        statement: >-
+          Every numeric read of R2.5 goes through R25Binding(sample_id, purpose, kind, lead) restricted to the fixed 48 2021
+          cycles and target leads 0/6/12/18/24 h (a new independent lock; no inherited old run token); 2022/2023/2024+ and
+          non-cohort ids, wrong purposes (ERA5 target only in r25_eval_target; observations only in r25_da_context; frames only
+          in r25_forecast_context) and wrong/missing leads including 30..72 are refused before any canonical path or reader.
+          Candidate manifests carry only SHA-locked physical delta arrays (NC/META/REAL/E4/E5/E6/E7/E8/E9/P3) and never
+          targets/observations. Old R2-ext arms may be reused in formal only after four diag cycles pass old-arm replay,
+          archived-lead0 bitwise, R2-ext v3 Cauchy +6/lead0_native anchors, WS10 two paths, per-lead same-state repeat noise,
+          E5 physical range and the pre-registered old-arm replay contract; failure blocks without trimming/expansion.
+        tests:
+          - tests/test_research_v2_r2_5.py::test_r25_plan_budget_actions_cohort_and_target_calendar
+          - tests/test_research_v2_r2_5.py::test_r25_binding_refuses_sealed_noncohort_purpose_kind_and_lead_before_reader
+          - tests/test_research_v2_r2_5.py::test_r25_time_lead_semantics_wrong_lead_or_target_refused
+        evidence: [analytic, counter_example, invariance]
+      - id: r25_action_decomposition_writeback_identities_and_physical_check
+        statement: >-
+          On the frozen 1.5° physical grid c = NC − xb and d = REAL − NC; d is partitioned exactly into u1 (4 surface:
+          10u,10v,2t,msl), u2 (6 level variables × pressure >= 850 hPa: 850/925/1000), u3 (remaining 10 levels ×6 = 60),
+          mutually exclusive and complete (4+18+60=82), with 850 boundary in u2 and 700 in u3 (no Pa/hPa inversion).
+          Candidate delta = c + Σ α_j u_j with c added exactly once; E1/E2 endpoints equal explicit NC/REAL deltas
+          (bitwise or reported float32 tolerance), all other actions are alpha combinations; component identities
+          u1+u2+u3=d and E6+E7−c=d hold in float64; double-c, normalized-field mixing and wrong-level counterexamples fail.
+          Writeback only current 82 channels via explicit periodic-longitude U; non-project inputs, constants, frame0 and
+          zero-increment state are bitwise unchanged; gross non-finite/2t/msl/q anomalies fail closed (E5 pre-check).
+        tests:
+          - tests/test_research_v2_r2_5.py::test_r25_action_decomposition_endpoints_identities_and_counterexamples
+          - tests/test_research_v2_r2.py::test_r2_upsample_explicit_longitude_reference_and_r0_counterexample
+          - tests/test_research_v2_r2.py::test_r2_writeback_zero_invariance_and_constant_conservation
+        evidence: [analytic, counter_example, invariance]
+      - id: r25_oracle_lomo_interaction_and_bootstrap_contract
+        statement: >-
+          Primary endpoint is +6h global T2M MSE (K^2) / RMSE; per seed L_i(a,h)=SSE_i/D, V_i(a,h)=L_i(E1,h)-L_i(a,h),
+          positive improvement vs NC; fixed-best action argmin pooled loss with ties resolved by action order
+          E1,E2,E4,E5,E6,E7,E8,E9,P3, post-hoc oracle mean_i min_a L_i, main oracle gap = fixed MSE − oracle MSE and
+          relative RMSE gain 100*(1−sqrt(oracle/fixed)); V2 eight-action sensitivity excludes P3. LOMO CV selects
+          an-fixed on 11 training clusters by native lead0 global T2M and fc-fixed by target h on the same clusters,
+          locks them and scores the held-out month four phases; reports an−fc, fc−oracle, fc vs E1/E2 and selection
+          reversal. Interactions are exactly V(E2)−V(E6)−V(E7), V(P3)−V(E6)−V(E8), V(E7)−V(E8)−V(E9) including squared-loss
+          cross terms; mechanism decomposition uses same-denominator MSE differences with original direction labels and
+          marks META−NC inner product NOT_COMPUTABLE without paired fields. Bootstrap uses 12 date clusters grouped by
+          season (3/season), 3 of 3 with replacement 5,000 draws RNG 20261223 keeping four phases, same draws across all
+          arms/seeds/leads/metrics, re-selecting fixed action each draw; metrics are pooled SSE then sqrt, seed independent
+          then equal-weight mean; delta = max(0.05, 2·eta) frozen before formal scoring; WS10/WV850/J semantics inherited.
+        tests:
+          - tests/test_research_v2_r2_5.py::test_r25_decision_statistics_oracle_lomo_interactions_and_bootstrap
+          - tests/test_research_v2_r2.py::test_r2_ws10_channel_mask_sse_analytic_answers
+          - tests/test_research_v2_r2_ext.py::test_r2ext_named_metric_sse_export_contract
+        evidence: [analytic, counter_example, invariance]
