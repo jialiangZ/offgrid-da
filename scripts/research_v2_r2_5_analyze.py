@@ -106,6 +106,7 @@ def main() -> int:
     clusters_vec = np.repeat(np.arange(12), 4)
     arms_all = ["BG"] + [RX.action_arm("META", s) for s in RX.SEEDS] + [RX.action_arm(a_, s) for a_ in RX.ACTION_ORDER for s in RX.SEEDS]
     action_arm_idx = {(act, s): RX.action_arm(act, s) for act in RX.ACTION_ORDER for s in RX.SEEDS}
+    meta_arm_idx = {s: RX.action_arm("META", s) for s in RX.SEEDS}
     # precompute per-cycle scalar SSE and cluster sums for all cond/region/metric/arm
     scalar = {}   # (cond,region,metric,arm) -> [48]
     cluster = {}  # -> [12]
@@ -464,7 +465,7 @@ def main() -> int:
                     vals = {}
                     for s in (RX.SEEDS if grp == "joint" else (int(grp),)):
                         sse_nc = scalar[(cond, reg, metric, action_arm_idx[("E1", s)])].sum()
-                        sse_meta = scalar[(cond, reg, metric, action_arm_idx[("META", s)])].sum()
+                        sse_meta = scalar[(cond, reg, metric, meta_arm_idx[s])].sum()
                         sse_real = scalar[(cond, reg, metric, action_arm_idx[("E2", s)])].sum()
                         den = den_point_region[reg]
                         vals[str(s)] = {"d_nc_meta": (sse_nc - sse_meta) / den, "d_meta_real": (sse_meta - sse_real) / den,
