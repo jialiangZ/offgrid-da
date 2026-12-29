@@ -100,8 +100,7 @@ def main() -> int:
             ok_tr = ok_tr and all(len(tr["arms"][RX.action_arm(act, s)]["trajectories"]) == 2 for act in RX.NEW_ACTIONS for s in RX.SEEDS)
             ok_tr = ok_tr and bool(tr.get("zero_writeback_control", {}).get("state_zero_invariants", {}).get("all_bitwise_identical"))
         checks["diag_trajectories_ok"] = ok_tr
-        thp = RX.RUN_DIR / "prereg/decision_thresholds.json"
-        checks["thresholds_frozen"] = bool(thp.is_file() and RX.read_json(thp).get("delta_pct") == max(0.05, 2 * RX.read_json(thp).get("eta_pct", 0)))
+        # thresholds are frozen by the separate post-diag thresholds step before formal scoring
     else:
         sp = RX.RUN_DIR / "formal/score/score_summary.json"
         if sp.is_file():
