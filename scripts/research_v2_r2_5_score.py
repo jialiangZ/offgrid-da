@@ -596,7 +596,7 @@ def merge(scope: str, out_root: Path, lock_path: Path, lock: dict) -> int:
                           "old_formal_records_sha256": old_rec_sha, "old_formal_lead0_sha256": old_l0_sha,
                           "old_main_records_reused": len(old_main_sel), "old_lead0_records_reused": len(old_l0_sel),
                           "old_arms": list(RX.OLD_ARMS), "diag_verified_in_state": True}
-    n_main_total = len(records) if scope == "diag" else len(main_all) + len(old_main_sel)
+    n_main_total = len(main_all) if scope == "diag" else len(main_all) + len(old_main_sel)
     summary = {"schema": "research_v2_r2_5.score_summary/1", "experiment_id": RX.EXP_ID, "run_id": RX.RUN_ID, "scope": scope, "ids": ids,
                "n_cycles": len(ids), "n_records": len(records), "n_main_records": n_main_total, "n_extra_records": len(extra_all),
                "n_total_records_main_plus_lead0": len(records) + len(lead0_all),

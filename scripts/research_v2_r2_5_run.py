@@ -124,6 +124,16 @@ def _run_da(scope: str, ids: list[str], lock_p: Path, gpu: int, seed: int) -> di
 
 
 def _run_cycle(scope: str, sid: str, lock_p: Path, gpu: int, *, is_diag: bool, keep_fields: bool) -> dict:
+    if scope == "diag":
+        dm = RX.RUN_DIR / "diag/cycles" / f"cycle_{sid}_DONE.json"
+        cs = RX.RUN_DIR / "diag/score/cycles" / sid / "cycle_summary.json"
+        if dm.is_file() and cs.is_file():
+            try:
+                if RX.read_json(dm).get("ok") and RX.read_json(cs).get("ok"):
+                    print(f"RECOVER_DIAG {sid}: completed DONE marker + cycle summary, skip", flush=True)
+                    return {"sample_id": sid, "gpu": gpu, "ok": True, "recovered_done": True}
+            except Exception:
+                pass
     out = RX.RUN_DIR / scope / "aifs" / f"cycle_{sid}"
     if is_diag and out.exists() and scope != "formal":
         pass
