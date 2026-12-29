@@ -445,7 +445,7 @@ def main() -> int:
     om = pd.read_csv(old_mech_p)
     om = om[om["lead_kind"].isin(CONDS) & om["region"].isin(REGIONS)]
     om["comparison_norm"] = om["comparison"].str.replace(r"(\d{2})_vs_", "_vs_", regex=True).str.replace(r"(\d{2})$", "", regex=True)
-    agg = om.groupby(["lead_kind", "lead_h", "seed", "comparison", "component", "region"], as_index=False).agg(
+    agg = om.groupby(["lead_kind", "lead_h", "seed", "comparison_norm", "component", "region"], as_index=False).agg(
         n_cycles=("cycle", "nunique"), sse_ref=("sse_ref", "sum"), sse_real=("sse_real", "sum"),
         sse_diff_actual=("sse_diff_actual", "sum"), part_ed=("part_ed", "sum"), part_dd=("part_dd", "sum"),
         den=("den", "sum"), identity_ok=("identity_ok", "all"), identity_abs_diff_max=("identity_abs_diff", "max"))
@@ -453,7 +453,7 @@ def main() -> int:
     agg["sse_diff_over_den"] = agg["sse_diff_actual"] / agg["den"]
     old_lookup = {}
     for _, r in agg.iterrows():
-        ref = str(r["comparison"]).split("_vs_")[0]
+        ref = str(r["comparison_norm"]).split("_vs_")[0]
         seed = str(int(r["seed"]))
         old_lookup[(str(r["lead_kind"]), str(r["component"]), str(r["region"]), seed, ref)] = r.to_dict()
     for cond in CONDS:
