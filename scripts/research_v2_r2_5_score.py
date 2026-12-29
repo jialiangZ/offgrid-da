@@ -204,6 +204,7 @@ def score_cycle(scope: str, sid: str, out_root: Path, lock_path: Path, lock: dic
     da_meta = {s: RX.read_json(RX.RUN_DIR / scope / "da" / f"s{s}" / f"meta_{sid}_s{s}.json") for s in RX.SEEDS}
     ctx = {"hour": cfg["hour"], "season": cfg["season"], "month": cfg["month"], "cluster": cfg["cluster"], "status": da_meta[42]["source_status"]}
     bg_b = binding.bind(sid, "background"); xb = load_bg_bytes(binding.read_bytes_checked(bg_b)); bg_sha = bg_b.sha256
+    xb_arch_eval = (torch.from_numpy(np.ascontiguousarray(ST.normalize(xb, stats_d["mean"], stats_d["std"]))).to(device)[None].float() * std_t + mean_t)[0].detach().cpu().numpy().astype(np.float32)
     # target cache
     era5_handles = {}
     def opener(p):
@@ -242,17 +243,23 @@ def score_cycle(scope: str, sid: str, out_root: Path, lock_path: Path, lock: dic
     for arm in r1_arms:
         action, seed, old = RX.action_of_arm(arm)
         if old:
-            kind = arm.rstrip("0123456789")
-            if scope == "diag":
-                ent = da_refs["formal"][f"{sid}|s{seed}"]["archived_lead0_file"]
-                pth = Path(ent["path"])
-                if RX.sha_file(pth) != ent["sha256"]:
-                    raise BX.ContentError(f"old archived lead0 sha mismatch {pth}")
-                with np.load(pth, allow_pickle=False) as z:
-                    arch_field = np.ascontiguousarray(z[kind])
-                src_name, src_sha, source = pth.name, ent["sha256"], "r25_old_replay"
+            if arm == "BG":
+                if scope != "diag":
+                    raise BX.ContentError("BG archived lead0 is reused, not rerun in formal score_cycle")
+                arch_field = xb_arch_eval
+                src_name, src_sha, source = bg_b.path.name, bg_sha, "r25_old_replay"
             else:
-                raise BX.ContentError("old arms are not rerun in formal score_cycle")
+                kind = arm.rstrip("0123456789")
+                if scope == "diag":
+                    ent = da_refs["formal"][f"{sid}|s{seed}"]["archived_lead0_file"]
+                    pth = Path(ent["path"])
+                    if RX.sha_file(pth) != ent["sha256"]:
+                        raise BX.ContentError(f"old archived lead0 sha mismatch {pth}")
+                    with np.load(pth, allow_pickle=False) as z:
+                        arch_field = np.ascontiguousarray(z[kind])
+                    src_name, src_sha, source = pth.name, ent["sha256"], "r25_old_replay"
+                else:
+                    raise BX.ContentError("old arms are not rerun in formal score_cycle")
         else:
             delta = _candidate_delta(cands, arm)
             arch_field = AC.archived_field_from_delta(xb, delta)
@@ -293,6 +300,8 @@ def score_cycle(scope: str, sid: str, out_root: Path, lock_path: Path, lock: dic
     for arm in r1_arms:
         action, seed, old = RX.action_of_arm(arm)
         if old and scope != "diag":
+            continue
+        if arm == "BG":
             continue
         if old:
             kind = arm.rstrip("0123456789")

@@ -129,27 +129,39 @@ def _run_cycle(scope: str, sid: str, lock_p: Path, gpu: int, *, is_diag: bool, k
         pass
     out.mkdir(parents=True, exist_ok=True)
     man_p, man_sha = _build_candidate_manifest(scope, sid)
-    cmd = [str(RX.AIFS_VENV_PY), "scripts/research_v2_r2_5_aifs.py", "trajectory", "--cycle", sid, "--out", str(out),
-           "--candidate-manifest", str(man_p), "--candidate-manifest-sha", man_sha, "--scope", scope, "--lock", str(lock_p)]
-    r = _run_stage(cmd, stage="R25-traj", scope=scope, gpu_index=gpu, sample_id=sid, env_extra={"ANEMOI_INFERENCE_NUM_CHUNKS": "32"}, timeout=7200)
     recp = out / f"trajectory_record_{sid}.json"
-    if r["returncode"] != 0 or not recp.is_file() or not RX.read_json(recp).get("ok"):
-        return {"sample_id": sid, "gpu": gpu, "ok": False, "stage": "trajectory", "rc": r["returncode"], "log": r["log"]}
-    rec = RX.read_json(recp)
-    walls = {"traj_wall": r["wall_s"]}
-    if scope == "diag":
-        rc = rec["restart_control"]; state_p = out / rc["state_file"]
-        cmd2 = [str(RX.AIFS_VENV_PY), "scripts/research_v2_r2_5_aifs.py", "restart", "--cycle", sid, "--out", str(out),
-                "--state", str(state_p), "--state-sha", rc["sha256"], "--lock", str(lock_p)]
-        r2 = _run_stage(cmd2, stage="R25-restart", scope=scope, gpu_index=gpu, sample_id=sid, env_extra={"ANEMOI_INFERENCE_NUM_CHUNKS": "32"}, timeout=3600)
-        rrp = out / f"restart_{sid}.json"
-        if r2["returncode"] != 0 or not rrp.is_file() or not RX.read_json(rrp).get("ok"):
-            return {"sample_id": sid, "gpu": gpu, "ok": False, "stage": "restart", "rc": r2["returncode"], "log": r2["log"]}
-        rr = RX.read_json(rrp)
-        if rr.get("new_process_pid") == rec.get("env", {}).get("pid"):
-            return {"sample_id": sid, "gpu": gpu, "ok": False, "stage": "restart", "reason": "same pid"}
-        state_p.unlink(missing_ok=True)
-        walls["restart_wall"] = r2["wall_s"]
+    rrp = out / f"restart_{sid}.json"
+    recovered = False
+    if scope == "diag" and recp.is_file() and rrp.is_file():
+        try:
+            rec0 = RX.read_json(recp); rr0 = RX.read_json(rrp)
+            sample_files = list(out.glob("pred_lead6_*.npz"))
+            recovered = bool(rec0.get("ok") and rr0.get("ok") and len(sample_files) >= 37)
+        except Exception:
+            recovered = False
+    if recovered:
+        rec = RX.read_json(recp); walls = {"traj_wall": None, "restart_wall": None, "recovered_from_completed_trajectory_and_restart": True}
+        print(f"RECOVER_DIAG {sid}: skip completed trajectory/restart, score only", flush=True)
+    else:
+        cmd = [str(RX.AIFS_VENV_PY), "scripts/research_v2_r2_5_aifs.py", "trajectory", "--cycle", sid, "--out", str(out),
+               "--candidate-manifest", str(man_p), "--candidate-manifest-sha", man_sha, "--scope", scope, "--lock", str(lock_p)]
+        r = _run_stage(cmd, stage="R25-traj", scope=scope, gpu_index=gpu, sample_id=sid, env_extra={"ANEMOI_INFERENCE_NUM_CHUNKS": "32"}, timeout=7200)
+        if r["returncode"] != 0 or not recp.is_file() or not RX.read_json(recp).get("ok"):
+            return {"sample_id": sid, "gpu": gpu, "ok": False, "stage": "trajectory", "rc": r["returncode"], "log": r["log"]}
+        rec = RX.read_json(recp)
+        walls = {"traj_wall": r["wall_s"]}
+        if scope == "diag":
+            rc = rec["restart_control"]; state_p = out / rc["state_file"]
+            cmd2 = [str(RX.AIFS_VENV_PY), "scripts/research_v2_r2_5_aifs.py", "restart", "--cycle", sid, "--out", str(out),
+                    "--state", str(state_p), "--state-sha", rc["sha256"], "--lock", str(lock_p)]
+            r2 = _run_stage(cmd2, stage="R25-restart", scope=scope, gpu_index=gpu, sample_id=sid, env_extra={"ANEMOI_INFERENCE_NUM_CHUNKS": "32"}, timeout=3600)
+            if r2["returncode"] != 0 or not rrp.is_file() or not RX.read_json(rrp).get("ok"):
+                return {"sample_id": sid, "gpu": gpu, "ok": False, "stage": "restart", "rc": r2["returncode"], "log": r2["log"]}
+            rr = RX.read_json(rrp)
+            if rr.get("new_process_pid") == rec.get("env", {}).get("pid"):
+                return {"sample_id": sid, "gpu": gpu, "ok": False, "stage": "restart", "reason": "same pid"}
+            state_p.unlink(missing_ok=True)
+            walls["restart_wall"] = r2["wall_s"]
     sc_out = RX.RUN_DIR / scope / "score"
     cmd3 = [str(RX.REPO_PY), "scripts/research_v2_r2_5_score.py", "cycle", "--scope", scope, "--cycle", sid, "--out", str(sc_out), "--lock", str(lock_p)]
     r3 = _run_stage(cmd3, stage="R25-score-cycle", scope=scope, gpu_index=gpu, sample_id=sid, timeout=7200)
