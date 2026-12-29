@@ -106,7 +106,7 @@ def main() -> int:
         sp = RX.RUN_DIR / "formal/score/score_summary.json"
         if sp.is_file():
             sc = RX.read_json(sp)
-            checks["formal_records_6048"] = sc.get("n_records") == 6048 and sc.get("n_main_records") == 4032 and sc.get("n_lead0_records") == 2016
+            checks["formal_records_4032_lead0_2016"] = sc.get("n_records") == 4032 and sc.get("n_main_records") == 4032 and sc.get("n_lead0_records") == 2016 and sc.get("n_old_reused_main_records") == 1344 and sc.get("n_new_main_records") == 2688
             checks["formal_score_ok"] = bool(sc.get("ok") and sc.get("ws10_crosscheck_ok"))
             checks["formal_old_reuse_ok"] = bool(sc.get("old_reuse", {}).get("old_formal_summary_ok") and sc.get("old_reuse", {}).get("old_main_records_reused") == 1344)
         else:

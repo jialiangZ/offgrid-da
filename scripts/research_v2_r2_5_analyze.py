@@ -647,7 +647,7 @@ def main() -> int:
                              "loo_all_positive": bool(jj["loo_all_positive"]),
                              "fixed_action": jj["fixed_action"]}
     gates = {"score_summary_ok": bool(sc.get("ok")), "ws10_crosscheck_ok": bool(sc.get("ws10_crosscheck_ok")),
-             "formal_records_6048": int(sc.get("n_records", -1)) == 6048, "formal_lead0_2016": int(sc.get("n_lead0_records", -1)) == 2016,
+             "formal_main_4032": int(sc.get("n_records", -1)) == 4032 and int(sc.get("n_main_records", -1)) == 4032, "formal_lead0_2016": int(sc.get("n_lead0_records", -1)) == 2016,
              "old_reuse_ok": bool(sc.get("old_reuse", {}).get("old_formal_summary_ok")),
              "thresholds_frozen_rule": bool(abs(delta - max(0.05, 2 * eta)) <= 1e-12),
              "analysis_figures_ok": True, "budget_within_cap": bool(RX.gpu_seconds_used() <= RX.BUDGET_GPU_SECONDS)}

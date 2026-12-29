@@ -588,8 +588,11 @@ def merge(scope: str, out_root: Path, lock_path: Path, lock: dict) -> int:
                           "old_formal_records_sha256": old_rec_sha, "old_formal_lead0_sha256": old_l0_sha,
                           "old_main_records_reused": len(old_main_sel), "old_lead0_records_reused": len(old_l0_sel),
                           "old_arms": list(RX.OLD_ARMS), "diag_verified_in_state": True}
+    n_main_total = len(records) if scope == "diag" else len(main_all) + len(old_main_sel)
     summary = {"schema": "research_v2_r2_5.score_summary/1", "experiment_id": RX.EXP_ID, "run_id": RX.RUN_ID, "scope": scope, "ids": ids,
-               "n_cycles": len(ids), "n_records": len(records), "n_main_records": len(main_all), "n_extra_records": len(extra_all),
+               "n_cycles": len(ids), "n_records": len(records), "n_main_records": n_main_total, "n_extra_records": len(extra_all),
+               "n_total_records_main_plus_lead0": len(records) + len(lead0_all),
+               "n_new_main_records": len(main_all), "n_old_reused_main_records": len(old_main_sel) if scope == "formal" else 0,
                "n_lead0_records": len(lead0_all), "records_path": str(rec_path), "records_sha256": rec_sha,
                "lead0_records_path": str(l0_path), "lead0_records_sha256": l0_sha,
                "fidelity_csv": str(fid_path), "fidelity_sha256": RX.sha_file(fid_path),
