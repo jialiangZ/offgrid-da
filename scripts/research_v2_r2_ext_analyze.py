@@ -50,6 +50,34 @@ def metric_rmse(metric: str, sse_sum: np.ndarray, ws_sum: float | None, den: flo
     return float(RS.metric_values_from_sums(metric, sse_sum, ws_sum, den, weights, std))
 
 
+
+def metric_point_fields(metric: str, sse_sum: np.ndarray, ws_sum: float | None, den: float,
+                        weights: np.ndarray, std: np.ndarray) -> tuple[float, float]:
+    """Return (RMSE, its own numerator) for one seed and the common denominator.
+
+    The exported numerator must carry the named metric's units, not a sum of
+    heterogeneous physical channels. WS10 uses its saved speed SSE; WV850
+    selects just u/v at 850 hPa; J is the effective weighted normalised SSE.
+    """
+    s = np.asarray(sse_sum, dtype=np.float64)
+    if s.shape != (len(MT.IDX),) or not np.isfinite(s).all() or np.any(s < 0):
+        raise ValueError("invalid pooled channel SSE")
+    if not math.isfinite(den) or den <= 0:
+        raise ValueError("invalid metric denominator")
+    rmse = metric_rmse(metric, s, ws_sum, den, weights, std)
+    if metric == "WS10":
+        numerator = float(ws_sum)
+    elif metric == "J":
+        numerator = float((s / np.asarray(std, dtype=np.float64) ** 2
+                           * np.asarray(weights, dtype=np.float64)).sum())
+    else:
+        numerator = float(s[[MT.IDX[c] for c in RS.METRIC_CHANNELS[metric]]].sum())
+    if (not math.isfinite(numerator) or numerator < 0
+            or not math.isclose(numerator, den * rmse ** 2, rel_tol=2e-12, abs_tol=0.0)):
+        raise ValueError(f"metric numerator/RMSE contract failed: {metric}")
+    return rmse, numerator
+
+
 def gain_arrays(metric: str, new_sse, ref_sse, new_ws, ref_ws, den, weights, std):
     return RS.gain_from_sums(metric, new_sse, ref_sse, new_ws, ref_ws, den, weights, std)
 
@@ -152,11 +180,11 @@ def main() -> int:
                         continue
                     cr = cluster[cond][ra]; cn = cluster[cond][na]
                     gd = gain_arrays(metric, cn["draw_sse"], cr["draw_sse"], cn["draw_ws"], cr["draw_ws"], den_draw, weights, std)
-                    rn = metric_rmse(metric, cn["cs"].sum(0), float(cn["cw"].sum()), den_point, weights, std)
-                    rr = metric_rmse(metric, cr["cs"].sum(0), float(cr["cw"].sum()), den_point, weights, std)
+                    rn, sn = metric_point_fields(metric, cn["cs"].sum(0), float(cn["cw"].sum()), den_point, weights, std)
+                    rr, sr = metric_point_fields(metric, cr["cs"].sum(0), float(cr["cw"].sum()), den_point, weights, std)
                     pt = 100.0 * (rr - rn) / rr
                     per[s] = {"draw": gd, "point": float(pt), "rmse_new": rn, "rmse_ref": rr,
-                              "sse_new": float(cn["cs"].sum()), "sse_ref": float(cr["cs"].sum())}
+                              "sse_new": sn, "sse_ref": sr}
                 if not per:
                     continue
                 groups = {"42": (per[42]["draw"], per[42]["point"], per[42]["rmse_new"], per[42]["rmse_ref"], per[42]["sse_new"], per[42]["sse_ref"]),
@@ -171,11 +199,14 @@ def main() -> int:
                            "frac_le_0": sm["frac_le_0"], "rmse_new_point": float(rn), "rmse_ref_point": float(rr), "rmse_abs_diff_new_minus_ref": float(rn - rr),
                            "sse_new_point": float(sn), "sse_ref_point": float(sr), "sse_diff_new_minus_ref": float(sn - sr),
                            "rmse_display_new": float(rn) * DISPLAY[metric][1], "rmse_display_ref": float(rr) * DISPLAY[metric][1],
-                           "rmse_aggregation": "mean_seed_rmse" if grp == "joint" else "seed_rmse", "n_boot": 5000, "n_clusters": 12,
+                           "rmse_aggregation": "mean_seed_rmse" if grp == "joint" else "seed_rmse",
+                           "sse_aggregation": "mean_seed_metric_sse" if grp == "joint" else "seed_metric_sse",
+                           "n_boot": 5000, "n_clusters": 12,
                            "n_cycles": 48, "den": den_point, "den_unit": den_unit}
                     gain_rows.append(row)
                     boot_json[f"{cond}|{metric}|{comp}|{grp}"] = {"point": float(pt), "ci95": sm, "rmse_new": float(rn), "rmse_ref": float(rr),
-                                                                   "rmse_abs_diff": float(rn - rr), "sse_diff": float(sn - sr)}
+                                                                   "rmse_abs_diff": float(rn - rr), "sse_diff": float(sn - sr),
+                                                                   "sse_aggregation": "mean_seed_metric_sse" if grp == "joint" else "seed_metric_sse"}
     gains_df = pd.DataFrame(gain_rows); gains_df.to_csv(out / "gains_by_lead.csv", index=False)
     RX.atomic_json(out / "bootstrap_summary.json", {"schema": "research_v2_r2_ext.bootstrap/1", "bootstrap": {**RX.BOOT, "n_cycles": 48, "den_unit": den_unit, "den_per_draw": den_draw,
                                                                                                                "rule": "12 R2 date clusters grouped by season (3/season), sample 3 of 3 with replacement per season keeping all 4 phases; 5000 draws RNG 20261223; same draw indices shared across all arms/seeds/leads/metrics; per draw per seed pool float64 SSE then sqrt; joint = equal-weight mean of two seed gains; point CI is not a simultaneous curve band"},

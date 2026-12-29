@@ -190,3 +190,48 @@ def test_r2ext_pooled_sse_shared_cluster_draws_and_two_seed_mean_not_concatenate
     assert float(RS.metric_values_from_sums("WS10", np.zeros(82), 9.0, 1.0)) == pytest.approx(3.0)
     # mechanism aggregated across shared draws is invariant to arm/lead ordering of records
     assert RX.CONTROL_ARMS == ("BG_zero", "BG_restart") and RX.ARMS[0] == "BG" and len(RX.ARMS) == 7
+
+def test_r2ext_named_metric_sse_export_contract():
+    """Exercise the actual E3 point-export function with heterogeneous channel units."""
+    import runpy
+    analyzer = runpy.run_path(str(Path(__file__).resolve().parents[1] / "scripts/research_v2_r2_ext_analyze.py"))
+    export = analyzer["metric_point_fields"]
+    den = 4.0
+    ref = np.zeros(82, dtype=np.float64)
+    new = np.zeros(82, dtype=np.float64)
+    # Opposite-sign physical effects, plus a huge unrelated channel to catch
+    # the legacy all-channel sum. WS10 has its own numerator.
+    values = {"2t": (16., 4.), "z_500": (100., 144.), "t_850": (25., 9.),
+              "msl": (400., 484.), "q_700": (0.004, 0.009),
+              "u_850": (9., 16.), "v_850": (16., 25.),
+              "10u": (64., 81.), "10v": (100., 121.), "w_1000": (1e9, 2e9)}
+    for channel, (r, n) in values.items():
+        ref[MT.IDX[channel]], new[MT.IDX[channel]] = r, n
+    w = np.zeros(82); std = np.ones(82)
+    w[MT.IDX["2t"]], std[MT.IDX["2t"]] = 0.25, 2.
+    w[MT.IDX["z_500"]], std[MT.IDX["z_500"]] = 0.75, 10.
+    expected = {
+        "T2M": (16., 4.), "Z500": (100., 144.), "T850": (25., 9.),
+        "MSLP": (400., 484.), "Q700": (0.004, 0.009),
+        "WV850": (25., 41.), "WS10": (36., 49.),
+        "J": (1.75, 1.33),
+    }
+    for metric, (sr_expected, sn_expected) in expected.items():
+        rr, sr = export(metric, ref, 36., den, w, std)
+        rn, sn = export(metric, new, 49., den, w, std)
+        assert sr == pytest.approx(sr_expected) and sn == pytest.approx(sn_expected)
+        assert rr == pytest.approx(np.sqrt(sr_expected / den))
+        assert rn == pytest.approx(np.sqrt(sn_expected / den))
+        assert sn - sr == pytest.approx(sn_expected - sr_expected)
+        assert sn != pytest.approx(new.sum())  # original broken exporter
+    # Explicit joint convention: average the two seed SSEs; do not square the
+    # mean of seed RMSEs. A duplicate BG reference still averages to itself.
+    seed2 = new.copy(); seed2[MT.IDX["2t"]] = 36.
+    r1, s1 = export("T2M", new, 49., den, w, std)
+    r2, s2 = export("T2M", seed2, 49., den, w, std)
+    assert 0.5 * (s1 + s2) == pytest.approx(20.)
+    assert den * (0.5 * (r1 + r2)) ** 2 != pytest.approx(20.)
+    with pytest.raises(ValueError):
+        export("WS10", new, None, den, w, std)
+    with pytest.raises(ValueError):
+        export("T2M", new, 49., 0., w, std)

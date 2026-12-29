@@ -2,6 +2,8 @@
 
 > 实验 ID `research_v2_r2_ext`（R2 后继诊断，不是 R3）｜ 报告日期 **2026-12-28**（运行 ID `20261227T145320Z`，运行跨度 2026-12-27 晚 → 2026-12-28 02:00 CST）｜ 计划 [`docs/RESEARCH_V2_R2_EXT_72H_DECAY_PLAN.md`](../RESEARCH_V2_R2_EXT_72H_DECAY_PLAN.md)（`9cc26ae`，索引 `f36c1e3`，内容 sha `c7adf9a2…`；基准 `75eb392`）｜ 预注册 [`prereg/`](research_v2_r2_ext_tables/prereg/) ｜ 运行记录 [`2026-12-28_research_v2_r2_ext_运行记录.md`](2026-12-28_research_v2_r2_ext_运行记录.md) ｜ 小表 [`research_v2_r2_ext_tables/`](research_v2_r2_ext_tables/)（各级 `MANIFEST.json` 列全部 SHA）｜ 原件 HDD `/home/user/hdd/jialiang/offgrid-da/data/research_v2_r2_ext/20261227T145320Z/`
 
+> **2026-12-29 勘误：** 原版 `formal/gains_by_lead.csv` 的三个 SSE 字段及 `formal/bootstrap_summary.json` 的 `sse_diff` 标记为 `INVALIDATED_BY_METRIC_SSE_EXPORT_BUG`；其它 RMSE、收益、CI、机制表和裁决不变。后续使用 [勘误说明](2026-12-29_research_v2_r2_ext_SSE导出勘误.md) 与 [版本化修正表](research_v2_r2_ext_tables/sse_erratum_20261229/)，历史原件与 SHA 原样保留。
+
 ## 0. 状态与核心结论
 
 - **状态：`R2EXT_COMPLETE`**（工程/评分/诊断完成，**不是**长期技能通过或失败的新算法裁决）。`decision.json` sha256 `20757184bbdf7756cbf4fa304610714225d74d3906a22f78294ae0d040cf526d`；`final_state.json` sha256 `5100f6e9de1c474061d81c9c6ea4d96d9a4967a37940bdc3b73ce1adb2dd2bbd`；全部 10 项门禁 true。

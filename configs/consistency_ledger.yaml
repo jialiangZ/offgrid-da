@@ -825,8 +825,11 @@ areas:
           WV850 vector SSE without 0.5; paired uncertainty uses the 12 date clusters grouped by season (3 per season), 3 of 3
           sampled with replacement per season keeping all 4 phases, 5,000 draws RNG 20261223, the same cluster draw indices shared
           across all arms/seeds/leads/metrics; per seed pool SSE then sqrt, joint gain is the equal-weight mean of the two seed
-          gains (never concatenated).
+          gains (never concatenated). Every exported point numerator is that metric's SSE in native units (J: weighted
+          normalised effective SSE), agreeing with D×RMSE² per seed; joint SSE is the mean of the two seed SSEs, not
+          D×(mean seed RMSE)². Unrelated channels cannot contaminate a named metric; WS10 uses the separate saved speed SSE.
         tests:
           - tests/test_research_v2_r2_ext.py::test_r2ext_plan_budget_cohort_and_target_calendar
           - tests/test_research_v2_r2_ext.py::test_r2ext_pooled_sse_shared_cluster_draws_and_two_seed_mean_not_concatenated
+          - tests/test_research_v2_r2_ext.py::test_r2ext_named_metric_sse_export_contract
         evidence: [analytic, counter_example, invariance]
