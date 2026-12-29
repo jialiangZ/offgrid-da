@@ -208,7 +208,7 @@ def main() -> int:
             if man.get("signature") != sig[f"{src}_view"] or man.get("schema") != "dataset_v1.cycle_view/2":
                 RX.mark_blocked("BLOCKED_PREREG", f"{src} view manifest signature mismatch"); raise SystemExit(1)
             df = pd.read_csv(ROOT / f"outputs/dataset_v1/cycles/{src}/funnel.csv")
-            by = {pd.Timestamp(r["valid"]).strftime("%Y%m%dT%H%Z"): r for _, r in df.iterrows()}
+            by = {pd.Timestamp(r["valid"]).strftime("%Y%m%dT%HZ"): r for _, r in df.iterrows()}
             for sid in RX.FIXED_IDS:
                 r = by.get(sid)
                 if r is None:
