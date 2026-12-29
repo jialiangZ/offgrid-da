@@ -386,9 +386,9 @@ def cmd_trajectory(a) -> int:
     cands = {s: _load_candidate_file((Path(a.candidate_manifest).parent.resolve() / man["seeds"][s]["file"]).resolve(),
                                      man["seeds"][s]["sha256"]) for s in ("42", "43")}
     if scope == "diag":
-        arm_reps = [(arm, (1,)) for arm in RX.OLD_ARMS] + [(action_arm(a_, s), (1, 2)) for a_ in RX.NEW_ACTIONS for s in RX.SEEDS]
+        arm_reps = [(arm, (1,)) for arm in RX.OLD_ARMS] + [(RX.action_arm(a_, s), (1, 2)) for a_ in RX.NEW_ACTIONS for s in RX.SEEDS]
     else:
-        arm_reps = [(action_arm(a_, s), (1,)) for a_ in RX.NEW_ACTIONS for s in RX.SEEDS]
+        arm_reps = [(RX.action_arm(a_, s), (1,)) for a_ in RX.NEW_ACTIONS for s in RX.SEEDS]
     arms_out = {}; wb_out = {}; n_forwards = 0
     for arm, reps in arm_reps:
         action, seed, delta = _arm_delta(cands, arm)
