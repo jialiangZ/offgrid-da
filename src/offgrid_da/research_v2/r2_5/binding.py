@@ -72,7 +72,7 @@ PURPOSES = {
         "roles": {"validation"}, "years": {2021}, "cycles": FIXED_IDS,
         "kinds": ("background", "metar_view", "aircraft_view", "drifter_view"),
         "frozen": ("a0_42", "a0_43", "meta_42", "meta_43", "real_42", "real_43", "obs_stats_42", "obs_stats_43", "static_npz", "static_manifest",
-                   "static_standardization", "state_stats", "loss_weights", "v1_freeze", "v1_backgrounds_manifest", "thresholds_e2"),
+                   "static_standardization", "state_stats", "loss_weights", "v1_freeze", "v1_backgrounds_manifest", "thresholds_e2", "r2ext_da_refs"),
     },
     "r25_forecast_context": {
         "roles": {"validation"}, "years": {2021}, "cycles": FIXED_IDS,
