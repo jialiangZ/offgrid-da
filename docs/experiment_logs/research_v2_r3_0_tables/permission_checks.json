@@ -1,0 +1,125 @@
+{
+ "checks": [
+  {
+   "name": "features_cannot_read_records",
+   "refused": true,
+   "exception": "RoleError",
+   "opener_calls_before_refusal": 0,
+   "ok": true
+  },
+  {
+   "name": "features_cannot_read_published_scores",
+   "refused": true,
+   "exception": "RoleError",
+   "opener_calls_before_refusal": 0,
+   "ok": true
+  },
+  {
+   "name": "labels_cannot_read_candidates",
+   "refused": true,
+   "exception": "RoleError",
+   "opener_calls_before_refusal": 0,
+   "ok": true
+  },
+  {
+   "name": "labels_cannot_read_summary_tables",
+   "refused": true,
+   "exception": "RoleError",
+   "opener_calls_before_refusal": 0,
+   "ok": true
+  },
+  {
+   "name": "fit_cannot_read_old_records",
+   "refused": true,
+   "exception": "RoleError",
+   "opener_calls_before_refusal": 0,
+   "ok": true
+  },
+  {
+   "name": "predict_cannot_read_labels",
+   "refused": true,
+   "exception": "RoleError",
+   "opener_calls_before_refusal": 0,
+   "ok": true
+  },
+  {
+   "name": "score_cannot_read_candidates",
+   "refused": true,
+   "exception": "RoleError",
+   "opener_calls_before_refusal": 0,
+   "ok": true
+  },
+  {
+   "name": "sealed_2022_refused",
+   "refused": true,
+   "exception": "SealedYearError",
+   "opener_calls_before_refusal": 0,
+   "ok": true
+  },
+  {
+   "name": "sealed_2023_refused",
+   "refused": true,
+   "exception": "SealedYearError",
+   "opener_calls_before_refusal": 0,
+   "ok": true
+  },
+  {
+   "name": "non_cohort_refused",
+   "refused": true,
+   "exception": "RoleError",
+   "opener_calls_before_refusal": 0,
+   "ok": true
+  },
+  {
+   "name": "wrong_seed_refused",
+   "refused": true,
+   "exception": "RoleError",
+   "opener_calls_before_refusal": 0,
+   "ok": true
+  },
+  {
+   "name": "lead_not_applicable",
+   "refused": true,
+   "exception": "RoleError",
+   "opener_calls_before_refusal": 0,
+   "ok": true
+  },
+  {
+   "name": "lock_cannot_decode_npz",
+   "refused": true,
+   "exception": "RoleError",
+   "opener_calls_before_refusal": 0,
+   "ok": true
+  },
+  {
+   "name": "unknown_purpose",
+   "refused": true,
+   "exception": "RoleError",
+   "opener_calls_before_refusal": 0,
+   "ok": true
+  },
+  {
+   "name": "records_sha_mismatch_refused",
+   "refused": true,
+   "exception": "ContentError",
+   "opener_calls_before_refusal": 0,
+   "ok": true
+  },
+  {
+   "name": "seed_file_mismatch_refused",
+   "refused": true,
+   "exception": "PathError",
+   "opener_calls_before_refusal": 0,
+   "ok": true
+  },
+  {
+   "name": "lock_seed_differs_from_requested",
+   "refused": true,
+   "exception": "PathError",
+   "opener_calls_before_refusal": 0,
+   "ok": true
+  }
+ ],
+ "ok": true,
+ "n": 17
+}

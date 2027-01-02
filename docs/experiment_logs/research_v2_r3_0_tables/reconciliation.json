@@ -1,0 +1,519 @@
+{
+ "schema": "research_v2_r3_0.reconciliation/1",
+ "at": "2027-01-02T13:10:21",
+ "labels_sha256": "68cb60c0f0681e7577b7fc8c439f0e866c16ef5582e4c6b6bd79be6614c25819",
+ "n_compared": 30,
+ "n_failed": 0,
+ "failed": [],
+ "worst_key": "E6 vs_REAL +6h 42",
+ "worst": {
+  "key": "E6 vs_REAL +6h 42",
+  "column": "point_gain_pct",
+  "ours": 0.03422476628053284,
+  "published": 0.034224766280521735,
+  "published_decimals": 18,
+  "abs_diff": 1.1102230246251565e-14,
+  "tol": 3.422476628052173e-14,
+  "ok": true
+ },
+ "per_seed_oracle_gap": {
+  "42": {
+   "fixed_action": "E6",
+   "fixed_mse": 0.20518978432903648,
+   "oracle_mse": 0.2048383391811133,
+   "gap": 0.0003514451479231795,
+   "rel_gain_pct": 0.08567574775294462
+  },
+  "43": {
+   "fixed_action": "E6",
+   "fixed_mse": 0.2054359907500981,
+   "oracle_mse": 0.20513564637890136,
+   "gap": 0.00030034437119674795,
+   "rel_gain_pct": 0.07312599539436304
+  },
+  "joint": {
+   "fixed_action": {
+    "42": "E6",
+    "43": "E6"
+   },
+   "fixed_mse": 0.20531288753956728,
+   "oracle_mse": 0.20498699278000732,
+   "gap": 0.0003258947595599637,
+   "rel_gain_pct": 0.07940087157365383
+  }
+ },
+ "lomo": {
+  "42": {
+   "oof_fc_fixed_mse": 0.20518978432903653,
+   "oof_oracle_mse": 0.2048383391811133,
+   "oracle_vs_fc_rel_rmse_gain_pct": 0.08567574775295572,
+   "folds": [
+    {
+     "fold": 0,
+     "fc_action": "E6"
+    },
+    {
+     "fold": 1,
+     "fc_action": "E6"
+    },
+    {
+     "fold": 2,
+     "fc_action": "E6"
+    },
+    {
+     "fold": 3,
+     "fc_action": "E6"
+    },
+    {
+     "fold": 4,
+     "fc_action": "E6"
+    },
+    {
+     "fold": 5,
+     "fc_action": "E6"
+    },
+    {
+     "fold": 6,
+     "fc_action": "E6"
+    },
+    {
+     "fold": 7,
+     "fc_action": "E6"
+    },
+    {
+     "fold": 8,
+     "fc_action": "E6"
+    },
+    {
+     "fold": 9,
+     "fc_action": "E6"
+    },
+    {
+     "fold": 10,
+     "fc_action": "E6"
+    },
+    {
+     "fold": 11,
+     "fc_action": "E6"
+    }
+   ],
+   "fc_action_all_folds": [
+    "E6"
+   ]
+  },
+  "43": {
+   "oof_fc_fixed_mse": 0.2054359907500981,
+   "oof_oracle_mse": 0.20513564637890136,
+   "oracle_vs_fc_rel_rmse_gain_pct": 0.07312599539436304,
+   "folds": [
+    {
+     "fold": 0,
+     "fc_action": "E6"
+    },
+    {
+     "fold": 1,
+     "fc_action": "E6"
+    },
+    {
+     "fold": 2,
+     "fc_action": "E6"
+    },
+    {
+     "fold": 3,
+     "fc_action": "E6"
+    },
+    {
+     "fold": 4,
+     "fc_action": "E6"
+    },
+    {
+     "fold": 5,
+     "fc_action": "E6"
+    },
+    {
+     "fold": 6,
+     "fc_action": "E6"
+    },
+    {
+     "fold": 7,
+     "fc_action": "E6"
+    },
+    {
+     "fold": 8,
+     "fc_action": "E6"
+    },
+    {
+     "fold": 9,
+     "fc_action": "E6"
+    },
+    {
+     "fold": 10,
+     "fc_action": "E6"
+    },
+    {
+     "fold": 11,
+     "fc_action": "E6"
+    }
+   ],
+   "fc_action_all_folds": [
+    "E6"
+   ]
+  },
+  "joint": {
+   "oof_fc_fixed_mse": 0.20531288753956733,
+   "oof_oracle_mse": 0.20498699278000732,
+   "oracle_vs_fc_rel_rmse_gain_pct": 0.07940087157365938
+  }
+ },
+ "joint_definitions": {
+  "per_seed_gain_mean": "100·mean_s(1−RMSE_s/RMSE_ref,s) — equal-weight mean of per-seed gains (R3.0 plan; R2.5 LOMO joint rows)",
+  "mean_rmse_gain": "100·(1−mean_s RMSE_s / mean_s RMSE_ref,s) — gain of the equal-weight mean RMSE (R2.5 comparisons_by_lead joint rows)",
+  "values_E6": {
+   "vs_NC": {
+    "mean_rmse_gain": 0.2683813407270308,
+    "per_seed_gain_mean": 0.2683829613838673
+   },
+   "vs_REAL": {
+    "mean_rmse_gain": 0.039429726976947244,
+    "per_seed_gain_mean": 0.03942789627643384
+   }
+  }
+ },
+ "rmse_plus6_K": {
+  "42": {
+   "E1": 0.4542300466189111,
+   "E2": 0.4531338741629893,
+   "E4": 0.4534080829755576,
+   "E5": 0.4542444220330397,
+   "E6": 0.4529787901536191,
+   "E7": 0.45436893826734115,
+   "E8": 0.45437433092703255,
+   "E9": 0.4542339138316119,
+   "P3": 0.4531353929899242
+  },
+  "43": {
+   "E1": 0.4544379112039329,
+   "E2": 0.4534528530832553,
+   "E4": 0.4536815231366604,
+   "E5": 0.4546456734650859,
+   "E6": 0.45325047242126304,
+   "E7": 0.45463158563848594,
+   "E8": 0.45460248409524623,
+   "E9": 0.45448364425027404,
+   "P3": 0.45343845587526177
+  }
+ },
+ "comparisons": [
+  {
+   "key": "E6 vs_NC +6h 42",
+   "column": "point_gain_pct",
+   "ours": 0.2754675686044594,
+   "published": 0.2754675686044483,
+   "published_decimals": 16,
+   "abs_diff": 1.1102230246251565e-14,
+   "tol": 2.754675686044483e-13,
+   "ok": true
+  },
+  {
+   "key": "E6 vs_NC +6h 43",
+   "column": "point_gain_pct",
+   "ours": 0.2612983541632752,
+   "published": 0.2612983541632641,
+   "published_decimals": 16,
+   "abs_diff": 1.1102230246251565e-14,
+   "tol": 2.6129835416326405e-13,
+   "ok": true
+  },
+  {
+   "key": "E6 vs_NC +6h joint",
+   "column": "point_gain_pct",
+   "ours": 0.2683813407270308,
+   "published": 0.2683813407270086,
+   "published_decimals": 16,
+   "abs_diff": 2.220446049250313e-14,
+   "tol": 2.683813407270086e-13,
+   "ok": true
+  },
+  {
+   "key": "E6 vs_REAL +6h 42",
+   "column": "point_gain_pct",
+   "ours": 0.03422476628053284,
+   "published": 0.034224766280521735,
+   "published_decimals": 18,
+   "abs_diff": 1.1102230246251565e-14,
+   "tol": 3.422476628052173e-14,
+   "ok": true
+  },
+  {
+   "key": "E6 vs_REAL +6h 43",
+   "column": "point_gain_pct",
+   "ours": 0.04463102627233484,
+   "published": 0.04463102627233484,
+   "published_decimals": 17,
+   "abs_diff": 0.0,
+   "tol": 4.463102627233484e-14,
+   "ok": true
+  },
+  {
+   "key": "E6 vs_REAL +6h joint",
+   "column": "point_gain_pct",
+   "ours": 0.039429726976947244,
+   "published": 0.03942972697693614,
+   "published_decimals": 17,
+   "abs_diff": 1.1102230246251565e-14,
+   "tol": 3.942972697693614e-14,
+   "ok": true
+  },
+  {
+   "key": "oracle all9 s42 fixed_mse",
+   "column": "fixed_mse",
+   "ours": 0.20518978432903648,
+   "published": 0.20518978432903648,
+   "published_decimals": 17,
+   "abs_diff": 0.0,
+   "tol": 2.0518978432903648e-13,
+   "ok": true
+  },
+  {
+   "key": "oracle all9 s42 oracle_mse",
+   "column": "oracle_mse",
+   "ours": 0.2048383391811133,
+   "published": 0.2048383391811133,
+   "published_decimals": 16,
+   "abs_diff": 0.0,
+   "tol": 2.048383391811133e-13,
+   "ok": true
+  },
+  {
+   "key": "oracle all9 s42 rel_gain",
+   "column": "oracle_gap_rel_rmse_gain_pct",
+   "ours": 0.08567574775294462,
+   "published": 0.08567574775294462,
+   "published_decimals": 17,
+   "abs_diff": 0.0,
+   "tol": 8.567574775294462e-14,
+   "ok": true
+  },
+  {
+   "key": "oracle all9 s42 fixed_action",
+   "column": "fixed_action",
+   "ours": "E6",
+   "published": "E6",
+   "abs_diff": 0.0,
+   "tol": 0.0,
+   "ok": true
+  },
+  {
+   "key": "oracle all9 s43 fixed_mse",
+   "column": "fixed_mse",
+   "ours": 0.2054359907500981,
+   "published": 0.2054359907500981,
+   "published_decimals": 16,
+   "abs_diff": 0.0,
+   "tol": 2.054359907500981e-13,
+   "ok": true
+  },
+  {
+   "key": "oracle all9 s43 oracle_mse",
+   "column": "oracle_mse",
+   "ours": 0.20513564637890136,
+   "published": 0.20513564637890136,
+   "published_decimals": 17,
+   "abs_diff": 0.0,
+   "tol": 2.0513564637890136e-13,
+   "ok": true
+  },
+  {
+   "key": "oracle all9 s43 rel_gain",
+   "column": "oracle_gap_rel_rmse_gain_pct",
+   "ours": 0.07312599539436304,
+   "published": 0.07312599539436304,
+   "published_decimals": 17,
+   "abs_diff": 0.0,
+   "tol": 7.312599539436303e-14,
+   "ok": true
+  },
+  {
+   "key": "oracle all9 s43 fixed_action",
+   "column": "fixed_action",
+   "ours": "E6",
+   "published": "E6",
+   "abs_diff": 0.0,
+   "tol": 0.0,
+   "ok": true
+  },
+  {
+   "key": "oracle all9 joint fixed_mse",
+   "column": "fixed_mse",
+   "ours": 0.20531288753956728,
+   "published": 0.20531288753956728,
+   "published_decimals": 17,
+   "abs_diff": 0.0,
+   "tol": 2.0531288753956728e-13,
+   "ok": true
+  },
+  {
+   "key": "oracle all9 joint oracle_mse",
+   "column": "oracle_mse",
+   "ours": 0.20498699278000732,
+   "published": 0.20498699278000732,
+   "published_decimals": 17,
+   "abs_diff": 0.0,
+   "tol": 2.0498699278000732e-13,
+   "ok": true
+  },
+  {
+   "key": "oracle all9 joint rel_gain",
+   "column": "oracle_gap_rel_rmse_gain_pct",
+   "ours": 0.07940087157365383,
+   "published": 0.07940087157365383,
+   "published_decimals": 17,
+   "abs_diff": 0.0,
+   "tol": 7.940087157365383e-14,
+   "ok": true
+  },
+  {
+   "key": "LOMO s42 fc_mse",
+   "column": "oof_fc_fixed_mse",
+   "ours": 0.20518978432903653,
+   "published": 0.20518978432903653,
+   "published_decimals": 17,
+   "abs_diff": 0.0,
+   "tol": 2.0518978432903653e-13,
+   "ok": true
+  },
+  {
+   "key": "LOMO s42 oracle_mse",
+   "column": "oof_oracle_mse",
+   "ours": 0.2048383391811133,
+   "published": 0.2048383391811133,
+   "published_decimals": 16,
+   "abs_diff": 0.0,
+   "tol": 2.048383391811133e-13,
+   "ok": true
+  },
+  {
+   "key": "LOMO s42 oracle_vs_fc",
+   "column": "oracle_vs_fc_rel_rmse_gain_pct",
+   "ours": 0.08567574775295572,
+   "published": 0.08567574775295572,
+   "published_decimals": 17,
+   "abs_diff": 0.0,
+   "tol": 8.567574775295571e-14,
+   "ok": true
+  },
+  {
+   "key": "LOMO s42 fc_action folds",
+   "column": "folds_json",
+   "ours": [
+    "E6"
+   ],
+   "published": [
+    "E6"
+   ],
+   "abs_diff": 0.0,
+   "tol": 0.0,
+   "ok": true
+  },
+  {
+   "key": "LOMO s43 fc_mse",
+   "column": "oof_fc_fixed_mse",
+   "ours": 0.2054359907500981,
+   "published": 0.2054359907500981,
+   "published_decimals": 16,
+   "abs_diff": 0.0,
+   "tol": 2.054359907500981e-13,
+   "ok": true
+  },
+  {
+   "key": "LOMO s43 oracle_mse",
+   "column": "oof_oracle_mse",
+   "ours": 0.20513564637890136,
+   "published": 0.20513564637890136,
+   "published_decimals": 17,
+   "abs_diff": 0.0,
+   "tol": 2.0513564637890136e-13,
+   "ok": true
+  },
+  {
+   "key": "LOMO s43 oracle_vs_fc",
+   "column": "oracle_vs_fc_rel_rmse_gain_pct",
+   "ours": 0.07312599539436304,
+   "published": 0.07312599539436304,
+   "published_decimals": 17,
+   "abs_diff": 0.0,
+   "tol": 7.312599539436303e-14,
+   "ok": true
+  },
+  {
+   "key": "LOMO s43 fc_action folds",
+   "column": "folds_json",
+   "ours": [
+    "E6"
+   ],
+   "published": [
+    "E6"
+   ],
+   "abs_diff": 0.0,
+   "tol": 0.0,
+   "ok": true
+  },
+  {
+   "key": "LOMO joint oof_fc_fixed_mse",
+   "column": "oof_fc_fixed_mse",
+   "ours": 0.20531288753956733,
+   "published": 0.20531288753956733,
+   "published_decimals": 17,
+   "abs_diff": 0.0,
+   "tol": 2.0531288753956733e-13,
+   "ok": true
+  },
+  {
+   "key": "LOMO joint oof_oracle_mse",
+   "column": "oof_oracle_mse",
+   "ours": 0.20498699278000732,
+   "published": 0.20498699278000732,
+   "published_decimals": 17,
+   "abs_diff": 0.0,
+   "tol": 2.0498699278000732e-13,
+   "ok": true
+  },
+  {
+   "key": "LOMO joint oracle_vs_fc_rel_rmse_gain_pct",
+   "column": "oracle_vs_fc_rel_rmse_gain_pct",
+   "ours": 0.07940087157365938,
+   "published": 0.07940087157365938,
+   "published_decimals": 17,
+   "abs_diff": 0.0,
+   "tol": 7.940087157365938e-14,
+   "ok": true
+  },
+  {
+   "key": "per_cycle fc-fixed s42",
+   "column": "lomo_seed42_fc_fixed_plus6",
+   "ours": [
+    "E6"
+   ],
+   "published": [
+    "E6"
+   ],
+   "abs_diff": 0.0,
+   "tol": 0.0,
+   "ok": true
+  },
+  {
+   "key": "per_cycle fc-fixed s43",
+   "column": "lomo_seed43_fc_fixed_plus6",
+   "ours": [
+    "E6"
+   ],
+   "published": [
+    "E6"
+   ],
+   "abs_diff": 0.0,
+   "tol": 0.0,
+   "ok": true
+  }
+ ],
+ "ok": true
+}

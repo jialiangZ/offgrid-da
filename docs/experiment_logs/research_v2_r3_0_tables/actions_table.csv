@@ -1,0 +1,10 @@
+order,action,alpha_u1,alpha_u2,alpha_u3,npz_key,role
+0,E1,0.0,0.0,0.0,NC,NC zero action
+1,E2,1.0,1.0,1.0,REAL,full REAL
+2,E4,0.5,0.5,0.5,E4,half amplitude
+3,E5,2.0,2.0,2.0,E5,double amplitude (physical check)
+4,E6,1.0,0.0,0.0,E6,surface only
+5,E7,0.0,1.0,1.0,E7,all pressure levels
+6,E8,0.0,1.0,0.0,E8,low levels >=850 hPa
+7,E9,0.0,0.0,1.0,E9,remaining upper levels
+8,P3,1.0,1.0,0.0,P3,surface + low levels

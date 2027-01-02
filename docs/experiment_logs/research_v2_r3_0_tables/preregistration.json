@@ -1,0 +1,24 @@
+{
+ "schema": "research_v2_r3_0.preregistration/1",
+ "at": "2027-01-02T13:09:36",
+ "git_head": "478d83355208ed6223d3237ec0d7c1c6bb3177a8",
+ "code_sha256": "6d486cf643b37ae1c075f127feda8e6b4ce328e74581ca5fa567e5c706ae595e",
+ "protocol_sha256": "fbe61c0538e42c56ba51684e080eb74d8f65333dadf63df662ca746a9214265e",
+ "input_lock_sha256": "ad9bed2a220995e28cb48c5fe6a785bcf89832c65f8666af0f992a8820b07015",
+ "permission_checks_sha256": "7e2b1df67c6376536d34341371bc9a547f9351d8b844535b5d4b0e78e171690a",
+ "plan_content_sha256": "be2ff912e753dbc2235e5329c470638a6c726b78c927b8acf76c2e5ddbf523aa",
+ "consistency_record": "outputs/consistency/20270102T050806Z_478d833_PASS.json",
+ "consistency_record_sha256": "5ae9ac97d56d830e3517fc755657ffef1fb437f5758551af6040d7f88ac9e965",
+ "n_candidates_locked": 96,
+ "folds_published_check_ok": true,
+ "budget": {
+  "cpu_seconds_used": 0.0,
+  "wall_seconds_cap": 7200.0,
+  "n_events": 0,
+  "hdd_on_disk_GiB": 0.0001,
+  "hdd_cap_GiB": 5.0,
+  "gpu_seconds_cap": 0.0,
+  "gpu_seconds_used": 0.0,
+  "cpu_threads": 4
+ }
+}

@@ -1,0 +1,56 @@
+{
+ "schema": "research_v2_r3_0.tables_manifest/1",
+ "run_id": "20270102T050931Z",
+ "at": "2027-01-02T13:10:31",
+ "files": {
+  "gains_by_lead.csv": "d6a3d87b6757eec5eb81851c5a991f511284a8e4ea072dd363165a0299484488",
+  "bootstrap_gains_by_lead.csv": "c17416c91afc73b602d0175f86f7980800136aa4796a7f12ad2cddad7fda9119",
+  "capture_by_lead.csv": "108c9133a3397354fede3f71519cedb506d7c582bd95731054c1b421818a441c",
+  "bootstrap_capture_by_lead.csv": "6d30dd6db0b2395a2dd4c1cce78a87ca6782880db2828c466a3155522745c07e",
+  "loco_refits.csv": "e117193303be7c5a2c7a32f06ae48b24e4b8e55e40f3a43a8f4dddb6f4912d58",
+  "metrics_by_lead_strategy.csv": "4399bd35e88519a23169f3cfc702729c61ecde3b3d0832b34a5821eeb29978ce",
+  "metric_comparisons_by_lead.csv": "1075dcf01efba7ef29fa385d4c5fbaae965b171264deb452b6e05b053471ed95",
+  "risk_vs_E6.csv": "c0eaf4b037637d5599a133945f50c6b1cc6d01bbb13484cc9cad2f44374703d3",
+  "inherited_risk_E6_vs_NC.csv": "febb9c83bb3d04b7f9410614cec9c3227b7799170b9a688a603f830abfe42a0b",
+  "protections_by_strategy.csv": "79281699e1c4edba00d5c3a3963c24f1e7c47b708dcd9c9f685eb073d033d8ad",
+  "protections_by_strategy.json": "c29ae8b00ea931680faa5b4ed40d335156ffa7086e5310f87898c8e2d726eaa3",
+  "new_protection_flags_vs_E6.csv": "3eb08711cca42568396e367a1bee66ab8d3fdfc68eb238d3cce0189cd091bb01",
+  "switch_diagnostics.csv": "af42c6dd07c42dbbcb61f6918834d308ab65684d80f56ff5846b222a11fc775c",
+  "action_frequency.csv": "3f582d7557e5dc24476da25c1c1a3b0c4e350f1c1dc4f36e4e01d2bdeca8a2aa",
+  "monthly_contribution.csv": "6daf40a7c6ae2af6c380afb84abab20481556c1a1e4346c230264d5af705820e",
+  "decision.json": "3b895940e0be8a0333b1d95276cab26e79d0e1a73d4915863ab06fb5fc81f917",
+  "label_verification.json": "13869a659d65b7dfeb3331b14be38db98b3fdfd3cd50c266896ebbe986e0781a",
+  "reconciliation.json": "e6ea123536055b5148cb9c4593a076783d42217895c1106022415569a5e901c4",
+  "features_checks.json": "2318739fbfb91ee2863d023596383ca57a5d2746b169d87b6e55a7d2f29d8ddb",
+  "oof_decisions.csv": "ece2fa3ba1109aaf8c78ae19449d281ae9147b127a2223ff82f7388841c38d72",
+  "per_cycle_labels_plus6.csv": "354c7bd8726b57c58f8645c68284bc34a2d0c594afa734adead03649541e664a",
+  "features_TD.csv": "3af3e2f111df49f4305b9b03f7efa890783c300b9ee077530c93856a624bbf55",
+  "folds.csv": "b31382b583e9af30548f518cba77db64d1778025c3bca84acacda8bffc82da2b",
+  "actions_table.csv": "4dc067378f9c033fac7962f5cd27b2bdd96d39f117d2737869184f3fb120b92e",
+  "permission_checks.json": "7e2b1df67c6376536d34341371bc9a547f9351d8b844535b5d4b0e78e171690a",
+  "protocol.json": "fbe61c0538e42c56ba51684e080eb74d8f65333dadf63df662ca746a9214265e",
+  "preregistration.json": "d89ba4e5158a6bed1138b5241523936132dbeffcb22cde77bc2f4c8e6334e7b7",
+  "logs/consistency_gate_diff_5eaa0b5_final_478d833.log": {
+   "bytes": 1088,
+   "sha256": "814894f27f230ad1790ebc272777d081deeac92809ee1cbc1ae58a1bfe8e08e0"
+  },
+  "logs/failed_attempt_1_20270102T045051Z.log": {
+   "bytes": 456,
+   "sha256": "e212e90986230ac65dcb04b57b6dbb7596e625bbc0b969b71291024d2256bb51"
+  },
+  "logs/failed_attempt_2_20270102T045733Z.log": {
+   "bytes": 2471,
+   "sha256": "e089317e87d5a33f0765a4b5f280107b450453c070e3cc1d809906dc5368de09"
+  },
+  "logs/failed_attempt_3_20270102T050430Z.log": {
+   "bytes": 2817,
+   "sha256": "96c1d7d48f6bc140e0d662d164ca6cf1729b3d93913844bc9cc7d4580e199c8a"
+  },
+  "logs/run_20270102T050931Z.log": {
+   "bytes": 5591,
+   "sha256": "edf38c5258b3dc9432f90788a46cd8698a03b4c299099ddeb8795aaf288dfd5f"
+  }
+ },
+ "n_files": 32,
+ "note": "MANIFEST covers all published small tables and logs (the score-stage manifest covers score/ tables only)"
+}

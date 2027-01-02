@@ -1,0 +1,139 @@
+{
+ "schema": "research_v2_r3_0.label_verification/1",
+ "records": {
+  "n_records": 4032,
+  "n_expected": 4032,
+  "unique_keys": 4032,
+  "missing": 0,
+  "duplicate": 0,
+  "candidate_keys_per_lead": 864,
+  "candidate_keys_total": 3456,
+  "den_min": 18333.602234672653,
+  "den_max": 18333.602234672653,
+  "den_unit": 18333.602234672653,
+  "den_rel_dev_max": 0.0,
+  "t2m_sse_min": 2930.992200924879,
+  "strata_partition_rel_tol": 1e-09,
+  "arms": [
+   "BG",
+   "META42",
+   "META43",
+   "NC42",
+   "NC43",
+   "REAL42",
+   "REAL43",
+   "E4_42",
+   "E4_43",
+   "E5_42",
+   "E5_43",
+   "E6_42",
+   "E6_43",
+   "E7_42",
+   "E7_43",
+   "E8_42",
+   "E8_43",
+   "E9_42",
+   "E9_43",
+   "P3_42",
+   "P3_43"
+  ],
+  "ok": true
+ },
+ "folds_published_check": {
+  "folds_match": true,
+  "rows": [
+   {
+    "fold": 0,
+    "heldout_ids_match": true
+   },
+   {
+    "fold": 1,
+    "heldout_ids_match": true
+   },
+   {
+    "fold": 2,
+    "heldout_ids_match": true
+   },
+   {
+    "fold": 3,
+    "heldout_ids_match": true
+   },
+   {
+    "fold": 4,
+    "heldout_ids_match": true
+   },
+   {
+    "fold": 5,
+    "heldout_ids_match": true
+   },
+   {
+    "fold": 6,
+    "heldout_ids_match": true
+   },
+   {
+    "fold": 7,
+    "heldout_ids_match": true
+   },
+   {
+    "fold": 8,
+    "heldout_ids_match": true
+   },
+   {
+    "fold": 9,
+    "heldout_ids_match": true
+   },
+   {
+    "fold": 10,
+    "heldout_ids_match": true
+   },
+   {
+    "fold": 11,
+    "heldout_ids_match": true
+   }
+  ],
+  "ok": true,
+  "per_cycle_fold_match": true,
+  "published_fc_fixed_plus6_by_seed": {
+   "42": [
+    "E6"
+   ],
+   "43": [
+    "E6"
+   ]
+  }
+ },
+ "eta_pct": 0.006421723294452804,
+ "L_shape": [
+  2,
+  48,
+  9,
+  4
+ ],
+ "L_unit": "K² (SSE_2t / DEN_UNIT per cycle)",
+ "per_lead_candidate_keys": 864,
+ "t2m_mse_by_seed_action_plus6": {
+  "42": {
+   "E1": 0.20632493525141812,
+   "E2": 0.20533030791395976,
+   "E4": 0.20557888970757018,
+   "E5": 0.20633799494813032,
+   "E6": 0.20518978432903653,
+   "E7": 0.20645113206219082,
+   "E8": 0.2064560326053885,
+   "E9": 0.20632844847478413,
+   "P3": 0.20533168438013302
+  },
+  "43": {
+   "E1": 0.20651381513939357,
+   "E2": 0.2056194899693443,
+   "E4": 0.20582692443560013,
+   "E5": 0.20670268840052156,
+   "E6": 0.2054359907500981,
+   "E7": 0.20668987866016394,
+   "E8": 0.20666341854556866,
+   "E9": 0.20655538289100964,
+   "P3": 0.2056064332665417
+  }
+ },
+ "ok": true
+}

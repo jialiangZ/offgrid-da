@@ -1,0 +1,237 @@
+{
+ "schema": "research_v2_r3_0.decision/1",
+ "experiment_id": "research_v2_r3_0",
+ "run_id": "20270102T050931Z",
+ "stage": "score",
+ "at": "2027-01-02T13:10:31",
+ "git_head": "478d83355208ed6223d3237ec0d7c1c6bb3177a8",
+ "status": "R30_COMPLETE",
+ "verdict": "FIXED_BASELINE",
+ "verdict_rules": {
+  "R31_REVIEW": "joint G(FVL-Ridge vs E6) at +6h ≥ max(0.02%, 2η); 95% lower bound > 0; both seed point estimates > 0; all 12 leave-one-cluster-out point estimates > 0; joint point estimates vs Calendar and vs fc-fixed > 0; no new protection trigger; ocean T2M vs E6 CI not entirely negative",
+  "FIXED_BASELINE": "no new protection issue and the upper bound of G(FVL-Ridge vs E6) is below the practical threshold → keep E6; conclusion limited to this feature/model",
+  "REVIEW_INCONCLUSIVE": "none of the above (seed reversal, protection anomaly, dependence on individual dates, CI crossing) → list reasons; only ranking/ablation wins generate hypotheses",
+  "BLOCKED": "engineering / permission / budget / leakage failure → preserve the scene, no scientific verdict"
+ },
+ "verdict_criteria": {
+  "joint_gain_vs_E6_ge_threshold": false,
+  "ci95_lo_vs_E6_gt_0": false,
+  "both_seeds_positive_vs_E6": false,
+  "all_12_loco_joint_positive_vs_E6": false,
+  "joint_positive_vs_Calendar": false,
+  "joint_positive_vs_fc_fixed": false,
+  "no_new_protection_trigger_at_6h": true,
+  "ocean_t2m_vs_E6_ci_not_entirely_negative": true,
+  "threshold_pct": 0.02
+ },
+ "unmet": [
+  "joint_gain_vs_E6_ge_threshold",
+  "ci95_lo_vs_E6_gt_0",
+  "both_seeds_positive_vs_E6",
+  "all_12_loco_joint_positive_vs_E6",
+  "joint_positive_vs_Calendar",
+  "joint_positive_vs_fc_fixed"
+ ],
+ "calendar_note": "Calendar rule comparable or better at +6h (simple-rule result reported; independent state-feature contribution not confirmed)",
+ "predictions_sha256": "67f77c3fc3fc7b39c8029ed3dea44105979bb55032e31477b8c147244ba0a9d3",
+ "labels_sha256": "68cb60c0f0681e7577b7fc8c439f0e866c16ef5582e4c6b6bd79be6614c25819",
+ "features_sha256": "04d19c95d26c9efd0ffb1cef3da2f9dbdba47b4474541c5caefc042a03165206",
+ "models_sha256": "a17d084cb0a687df3bbf7d1223c7faab9d5984aa9883575e946711153400242f",
+ "reconciliation_sha256": "e6ea123536055b5148cb9c4593a076783d42217895c1106022415569a5e901c4",
+ "eta_pct": 0.006421723294452804,
+ "practical_threshold_pct": 0.02,
+ "primary": "+6h global T2M, FVL-Ridge vs E6, joint = equal-weight mean of two seed gains",
+ "main_plus6": {
+  "E1": {
+   "rmse_joint_K": 0.454333978911422,
+   "gain_vs_E6_joint_pct": -0.2691056998519792,
+   "gain_vs_E6_s42_pct": -0.2762284885055255,
+   "gain_vs_E6_s43_pct": -0.26198291119843287,
+   "ci95_refit_vs_E6": [
+    -0.3150407439896183,
+    -0.21885069803367907
+   ],
+   "ci95_fixed_vs_E6": [
+    -0.3150407439896183,
+    -0.21885069803367907
+   ]
+  },
+  "E2": {
+   "rmse_joint_K": 0.4532933636231223,
+   "gain_vs_E6_joint_pct": -0.03944371904428534,
+   "gain_vs_E6_s42_pct": -0.034236483637029025,
+   "gain_vs_E6_s43_pct": -0.04465095445154166,
+   "ci95_refit_vs_E6": [
+    -0.04833432255397091,
+    -0.03008621364610775
+   ],
+   "ci95_fixed_vs_E6": [
+    -0.04833432255397091,
+    -0.03008621364610775
+   ]
+  },
+  "E6": {
+   "rmse_joint_K": 0.45311463128744106,
+   "gain_vs_E6_joint_pct": 0.0,
+   "gain_vs_E6_s42_pct": 0.0,
+   "gain_vs_E6_s43_pct": 0.0,
+   "ci95_refit_vs_E6": [
+    0.0,
+    0.0
+   ],
+   "ci95_fixed_vs_E6": [
+    0.0,
+    0.0
+   ]
+  },
+  "fc-fixed": {
+   "rmse_joint_K": 0.45311463128744106,
+   "gain_vs_E6_joint_pct": 0.0,
+   "gain_vs_E6_s42_pct": 0.0,
+   "gain_vs_E6_s43_pct": 0.0,
+   "ci95_refit_vs_E6": [
+    0.0,
+    0.0
+   ],
+   "ci95_fixed_vs_E6": [
+    0.0,
+    0.0
+   ]
+  },
+  "Calendar": {
+   "rmse_joint_K": 0.4531668780582073,
+   "gain_vs_E6_joint_pct": -0.01153098790682705,
+   "gain_vs_E6_s42_pct": -0.012872681315378998,
+   "gain_vs_E6_s43_pct": -0.010189294498275103,
+   "ci95_refit_vs_E6": [
+    -0.22055323520505932,
+    -0.013024018967146363
+   ],
+   "ci95_fixed_vs_E6": [
+    -0.02496049846113013,
+    0.0006529010324680941
+   ]
+  },
+  "FVL-Ridge": {
+   "rmse_joint_K": 0.45325379802290294,
+   "gain_vs_E6_joint_pct": -0.030712268357158123,
+   "gain_vs_E6_s42_pct": -0.02706540880355046,
+   "gain_vs_E6_s43_pct": -0.034359127910765785,
+   "ci95_refit_vs_E6": [
+    -0.21703443711597104,
+    -0.01623173599169499
+   ],
+   "ci95_fixed_vs_E6": [
+    -0.05783039704628873,
+    -0.00780856080577626
+   ]
+  },
+  "FVL-Ridge-Td": {
+   "rmse_joint_K": 0.4532554915331368,
+   "gain_vs_E6_joint_pct": -0.03108823458514154,
+   "gain_vs_E6_s42_pct": -0.03483806967354841,
+   "gain_vs_E6_s43_pct": -0.027338399496734667,
+   "ci95_refit_vs_E6": [
+    -0.2157439942595854,
+    -0.02456371355452934
+   ],
+   "ci95_fixed_vs_E6": [
+    -0.06329808161974287,
+    -0.009723053202115306
+   ]
+  },
+  "Pairwise": {
+   "rmse_joint_K": 0.4531225174963722,
+   "gain_vs_E6_joint_pct": -0.001739076590617783,
+   "gain_vs_E6_s42_pct": 0.002823937259643916,
+   "gain_vs_E6_s43_pct": -0.006302090440879482,
+   "ci95_refit_vs_E6": [
+    -0.13861006911452006,
+    -0.0014837155404456848
+   ],
+   "ci95_fixed_vs_E6": [
+    -0.009543085779782634,
+    0.005456416747916382
+   ]
+  },
+  "Oracle": {
+   "rmse_joint_K": 0.452754862844834,
+   "gain_vs_E6_joint_pct": 0.07940087157365938,
+   "gain_vs_E6_s42_pct": 0.08567574775296682,
+   "gain_vs_E6_s43_pct": 0.07312599539435194,
+   "ci95_refit_vs_E6": [
+    0.050992926801553956,
+    0.10853366200272996
+   ],
+   "ci95_fixed_vs_E6": [
+    0.050992926801553956,
+    0.10853366200272996
+   ]
+  },
+  "Oracle+6h": {
+   "rmse_joint_K": 0.452754862844834,
+   "gain_vs_E6_joint_pct": 0.07940087157365938,
+   "gain_vs_E6_s42_pct": 0.08567574775296682,
+   "gain_vs_E6_s43_pct": 0.07312599539435194,
+   "ci95_refit_vs_E6": [
+    0.050992926801553956,
+    0.10853366200272996
+   ],
+   "ci95_fixed_vs_E6": [
+    0.050992926801553956,
+    0.10853366200272996
+   ]
+  }
+ },
+ "oracle_exceedance": [],
+ "new_protection_flags_vs_E6": [],
+ "e5_known_lead0_risk": {
+  "published_rows": [
+   {
+    "condition": "0_native",
+    "action": "E5",
+    "seed": "43",
+    "any_flag": "True"
+   }
+  ],
+  "note": "known R2.5 risk; reported where E5 is chosen, never deleted post hoc"
+ },
+ "e5_chosen_counts": {
+  "Calendar|s42": 2,
+  "FVL-Ridge|s42": 4,
+  "FVL-Ridge|s43": 1,
+  "FVL-Ridge-Td|s42": 3
+ },
+ "meta_inference_dependency": {
+  "T": [],
+  "Td": [],
+  "TD": [
+   "META"
+  ]
+ },
+ "bootstrap": {
+  "n": 5000,
+  "seed": 20261223,
+  "per_season": 3,
+  "n_clusters": 12,
+  "draws_sha256": "e063209aeaad54ad1c05863d888ba7c7f6fd4484afe20dbc967d054619f0ac4b"
+ },
+ "secondary_leads_note": "same +6h-trained decision applied to +12/18/24h; capture at a secondary lead is 'realisation beyond best fixed' only where E6 is still the fixed-best action",
+ "budget": {
+  "cpu_seconds_used": 56.8,
+  "wall_seconds_cap": 7200.0,
+  "n_events": 13,
+  "hdd_on_disk_GiB": 0.0143,
+  "hdd_cap_GiB": 5.0,
+  "gpu_seconds_cap": 0.0,
+  "gpu_seconds_used": 0.0,
+  "cpu_threads": 4
+ },
+ "resource": {
+  "cpu_threads": 4,
+  "wall_seconds": 7200.0,
+  "disk_gib": 5.0,
+  "gpu_seconds": 0.0
+ },
+ "stop_rule": "STOP after score; research review; no R2.5-C / R3.1 / R4-DIO / year expansion / unsealing"
+}
