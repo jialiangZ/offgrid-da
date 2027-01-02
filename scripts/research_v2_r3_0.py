@@ -137,10 +137,15 @@ def stage_prereg(run: Path, a) -> int:
             raise SystemExit(f"DA seed manifest s{s} malformed")
         seed_mans[str(s)] = {"sha256": BX._file_sha(p), "path": str(p)}
     out["candidate_manifests"] = mans; out["da_meta"] = metas; out["da_seed_manifests"] = seed_mans; out["candidates"] = cands
-    # ---- published repository tables (configuration / fold reference only)
+    # ---- published repository tables: configuration / fold reference (3) + reconciliation-comparison & published-risk references (5);
+    #      git-tracked files hashed into the lock so every later role binds them by SHA — never a substitute for candidate scores
     pub = {}
-    for name in ("folds", "channel_groups", "thresholds"):
-        p = lock.locate("published", name=name); pub[name] = {"path": str(p), "sha256": BX._file_sha(p)}
+    for name in PUB:
+        path = Path(RX.R25_PUBLISHED[name])
+        if not path.is_file():
+            raise SystemExit(f"published table {name} missing: {path}")
+        pub[name] = {"path": str(path), "sha256": BX._file_sha(path),
+                     "role": "fold / config reference" if name in ("folds", "channel_groups", "thresholds") else "reconciliation comparison / published-risk reference only"}
         if name == "thresholds" and pub[name]["sha256"] != r25["thresholds"]["sha256"]:
             raise SystemExit("published thresholds differ from the server copy")
     out["published"] = pub
