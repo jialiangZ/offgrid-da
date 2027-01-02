@@ -399,12 +399,19 @@ def stage_reconcile(run: Path, a) -> int:
     def g(new, ref):
         return 100.0 * (1.0 - new / ref)
     e6, e1, e2 = RX.ACTION_ORDER.index("E6"), 0, 1
+    joint_defs = {"per_seed_gain_mean": "100·mean_s(1−RMSE_s/RMSE_ref,s) — equal-weight mean of per-seed gains (R3.0 plan; R2.5 LOMO joint rows)",
+                  "mean_rmse_gain": "100·(1−mean_s RMSE_s / mean_s RMSE_ref,s) — gain of the equal-weight mean RMSE (R2.5 comparisons_by_lead joint rows)"}
     for col, ref_idx in (("vs_NC", e1), ("vs_REAL", e2)):
         rows = comp[(comp.condition == "6") & (comp.region == "global") & (comp.metric == "T2M") & (comp.action == "E6") & (comp.comparison == col)]
         for grp, si in (("42", 0), ("43", 1), ("joint", None)):
             r = rows[rows.group == grp].iloc[0]
-            ours = g(rmse[si, e6], rmse[si, ref_idx]) if si is not None else jm([g(rmse[k, e6], rmse[k, ref_idx]) for k in range(2)])
+            if si is not None:
+                ours = g(rmse[si, e6], rmse[si, ref_idx])
+            else:                                                                                 # the published comparisons joint = gain of the mean RMSE
+                ours = g(float(rmse[:, e6].mean()), float(rmse[:, ref_idx].mean()))
             _cmp(ours, r, "point_gain_pct", res, f"E6 {col} +6h {grp}")
+    joint_both = {col: {"mean_rmse_gain": g(float(rmse[:, e6].mean()), float(rmse[:, ref].mean())), "per_seed_gain_mean": float(np.mean([g(rmse[k, e6], rmse[k, ref]) for k in range(2)]))}
+                  for col, ref in (("vs_NC", e1), ("vs_REAL", e2))}
     rows = ora[(ora.condition == "6") & (ora.action_set == "all9")]
     summary = {}
     for si, s in enumerate(RX.SEEDS):
@@ -443,7 +450,7 @@ def stage_reconcile(run: Path, a) -> int:
     failed = [x for x in res if not x["ok"]]
     worst = max((x for x in res if x.get("tol")), key=lambda x: abs(x["abs_diff"]) / x["tol"], default=res[0])
     out = {"schema": "research_v2_r3_0.reconciliation/1", "at": RX.timestamp(), "labels_sha256": lab.sha256, "n_compared": len(res), "n_failed": len(failed), "failed": failed,
-           "worst_key": worst["key"], "worst": worst, "per_seed_oracle_gap": summary, "lomo": lomo_out,
+           "worst_key": worst["key"], "worst": worst, "per_seed_oracle_gap": summary, "lomo": lomo_out, "joint_definitions": {**joint_defs, "values_E6": joint_both},
            "rmse_plus6_K": {str(s): {act: float(rmse[si, aj]) for aj, act in enumerate(RX.ACTION_ORDER)} for si, s in enumerate(RX.SEEDS)}, "comparisons": res, "ok": not failed}
     sha = RX.atomic_json(run / "labels/reconciliation.json", out)
     RX.ledger_add("reconcile", stage="reconcile", ok=not failed, sha256=sha, n_failed=len(failed), **_cpu(t0))
