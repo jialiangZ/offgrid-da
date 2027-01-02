@@ -889,3 +889,74 @@ areas:
           - tests/test_research_v2_r2.py::test_r2_ws10_channel_mask_sse_analytic_answers
           - tests/test_research_v2_r2_ext.py::test_r2ext_named_metric_sse_export_contract
         evidence: [analytic, counter_example, invariance]
+
+  - id: substage.r3_0_forecast_value_predictability
+    title: "Research V2 R3.0 — offline forecast-value predictability pilot: role gates, candidate-delta features, record verification, ridge value / pairwise LOMO, shared-cluster refit bootstrap and verdict"
+    paths:
+      - src/offgrid_da/research_v2/r3_0/**
+      - scripts/research_v2_r3_0*.py
+    invariants:
+      - id: r30_roles_refuse_before_io_and_reconcile_with_published_r25
+        statement: >-
+          Every R3.0 read goes through R30Binding(purpose, kind, identity): the feature role reads only the SHA-locked R2.5 candidate
+          delta npz (verified against the original per-cycle candidate manifest) and frozen static metadata — never scores, targets,
+          observations or run logs; the label role reads only formal/score/records.jsonl (full SHA 4d0ad39f…) and the published fold /
+          threshold tables; the fit role reads stage features + labels; predict reads models + features; score joins frozen predictions
+          after the hash is frozen.  Sealed 2022/2023, non-cohort ids, wrong / unknown seeds, lead on analysis-time artefacts, a lock
+          entry whose file carries another seed, content SHA mismatches, unknown purposes and cross-role kinds are all refused before
+          any opener call.  Before any value is decoded the preregistration freezes plan SHA, code SHA, 96 candidate SHAs, R2.5
+          protocol / lock / thresholds / manifest SHAs, actions, folds, features, models, statistics, protections and verdict rules;
+          S0.6 recomputes +6h E6 vs NC/REAL, fixed-best, per-seed and joint oracle gaps and per-fold fc-fixed and must match the
+          published R2.5 tables at their printed precision, else BLOCKED.  New GPU = 0; CPU ≤ 4 threads / 2 h / 5 GiB.
+        tests:
+          - tests/test_research_v2_r3_0.py::test_r30_plan_budget_cohort_actions_folds_and_verdict_config
+          - tests/test_research_v2_r3_0.py::test_r30_role_gate_refuses_wrong_seed_time_channel_purpose_and_sealed_before_opener
+        evidence: [analytic, counter_example, invariance]
+      - id: r30_features_units_masks_and_candidate_identities
+        statement: >-
+          Candidate arrays are the R2.5 analysis deltas (analysis − background) in the channel's native unit on the 1.5° grid
+          (82,121,240) float32; d = REAL−NC, m = META−NC, r = REAL−META with d = m + r within float64 rounding; within an action's
+          support groups the stored delta equals REAL bitwise and outside it equals NC bitwise, E4/E5 equal NC + 0.5·d / NC + 2·d
+          within float32 rounding, 4 surface channels in u1, 850/925/1000 hPa in u2 and 700 hPa in u3, groups partition 82.  Each D
+          feature is the equal-weight mean over a group of per-channel cos-lat RMS sqrt(Σcosφ·f²/DEN_UNIT) ÷ frozen decade σ_c — never a
+          sum across physical units, never an unweighted RMS.  T = sin/cos of 2π(month−1)/12 and 2π·hour/24; Td (7) is META-free, TD (13)
+          needs the META arm at inference; sample id / fold / seed / any score are never features.
+        tests:
+          - tests/test_research_v2_r3_0.py::test_r30_features_time_angles_coslat_rms_units_and_group_masks_with_counterexamples
+          - tests/test_research_v2_r3_0.py::test_r30_candidate_identities_bitwise_support_float32_tolerance_and_d_eq_m_plus_r
+        evidence: [analytic, counter_example, invariance]
+      - id: r30_labels_records_structure_denominator_and_fold_table_only
+        statement: >-
+          Labels L_i(a,h) = SSE_i(a,h)/D_i (K², channel 2t) come only from the 4,032 main R2.5 records = 48 cycles × 21 arms × 4 leads
+          (864 candidate keys per lead incl. NC/REAL endpoints), unique and complete, every record finite and non-negative with the
+          same cos-lat denominator DEN_UNIT = 18,333.602…, WS10 from its own saved speed-modulus SSE, land + ocean strata closing on
+          the global SSE, arm ↔ seed binding and init/valid/target time semantics — a summary, subset, duplicate, unequal denominator,
+          wrong lead time, wrong seed or non-closing strata is refused.  Published per-cycle fold tables verify the fold assignment
+          only and never substitute for candidate scores.
+        tests:
+          - tests/test_research_v2_r3_0.py::test_r30_record_verification_refuses_summary_duplicates_missing_unequal_denominators_wrong_time_and_seed
+          - tests/test_research_v2_r3_0.py::test_r30_published_fold_table_check_is_fold_only
+        evidence: [analytic, counter_example, invariance]
+      - id: r30_ridge_pairwise_ties_lomo_leakage_bootstrap_and_pooling
+        statement: >-
+          Ridge objective = training mean squared error + 0.1·‖w‖² with an unpenalised intercept (closed form equal to the augmented
+          least squares [Z; √(λn)I]); standardisation uses the training cycles' mean and population std only, zero-variance columns → 0
+          and cannot change predictions; fc-fixed = argmin pooled +6h training loss; value models fit V = L(E1) − L(a) with V(E1) ≡ 0;
+          pairwise targets 1/0/0.5 for V(a)>V(b)/</= clipped to [0,1] with the complement for the reversed pair; exact ties resolve in
+          the frozen order E1,E2,E4,E5,E6,E7,E8,E9,P3; an all-E6 strategy reproduces E6's losses with gain exactly 0; the oracle is the
+          per-lead post-hoc argmin (scoring role only) and capture = (L_E6−L_s)/(L_E6−L_oracle) is NA when the denominator is ≤ 0 or at
+          the η scale, negative allowed, never > 1 + 1e-6.  Leave-one-month-out: fitting sees only training rows, so permuting a fold's
+          held-out labels leaves that fold's model and predictions unchanged; the bootstrap refit weights training months by draw
+          multiplicity with every copy of the held-out month excluded (scrambling that month's labels leaves its decisions unchanged)
+          and reduces to the single-fit path at unit weights; the shared draws are r2.stats.season_cluster_draws(…, 5000, 20261223);
+          per seed SSE is pooled before sqrt and the joint gain is the equal-weight mean of the two seed gains, never the gain of the
+          concatenated pool.
+        tests:
+          - tests/test_research_v2_r3_0.py::test_r30_ridge_closed_form_matches_augmented_least_squares_and_objective_gradient
+          - tests/test_research_v2_r3_0.py::test_r30_exact_ties_resolve_in_frozen_order_and_all_E6_predictions_reproduce_E6
+          - tests/test_research_v2_r3_0.py::test_r30_analytic_oracle_capture_and_paired_two_seed_pooling
+          - tests/test_research_v2_r3_0.py::test_r30_lomo_fit_predict_heldout_label_permutation_does_not_change_that_fold_predictions
+          - tests/test_research_v2_r3_0.py::test_r30_bootstrap_refit_excludes_every_copy_of_the_heldout_month_and_weights_by_multiplicity
+          - tests/test_research_v2_r3_0.py::test_r30_shared_cluster_draws_reproduce_the_frozen_r2_structure
+          - tests/test_research_v2_r2_5.py::test_r25_decision_statistics_oracle_lomo_interactions_and_bootstrap
+        evidence: [analytic, counter_example, invariance]
