@@ -78,6 +78,13 @@ def test_r30_plan_budget_cohort_actions_folds_and_verdict_config():
     assert RX.FEATURE_SETS["Td"][4:] == ("d_u1", "d_u2", "d_u3") and RX.FEATURE_SETS["TD"][4:7] == ("d_u1", "d_u2", "d_u3") and RX.FEATURE_SETS["TD"][7:10] == ("m_u1", "m_u2", "m_u3")
     assert RX.RIDGE_LAMBDA == 0.1 and RX.BOOT["n"] == 5000 and RX.BOOT["seed"] == 20261223 and RX.BOOT["per_season"] == 3
     assert RX.VERDICT["practical_gain_pct"] == 0.02 and RX.R25_RECORDS_SHA256.startswith("4d0ad39f")
+    # the transcribed R2.5 SHAs must equal the published repository copies (MANIFEST.json) — guards against transcription slips
+    man = json.loads((RX.R25_TABLES / "MANIFEST.json").read_text())["files"]
+    for key, rel in (("protocol", "prereg/protocol.json"), ("input_lock", "prereg/input_lock.json"), ("thresholds", "prereg/decision_thresholds.json"),
+                     ("run_manifest", "formal/run_manifest.json"), ("score_summary", "formal/score_summary.json"), ("decision", "formal/decision.json")):
+        assert getattr(RX, f"R25_{key.upper()}_SHA256") == man[rel]["sha256"], key
+    plan_text = (RX.ROOT / RX.PLAN_PATH).read_text()
+    assert "4d0ad39f" in plan_text and RX.R25_RECORDS_SHA256.startswith("4d0ad39f") and RX.R25_RECORDS_SHA256.startswith(plan_text.split("前缀 ")[1].split("）")[0].strip())
     folds = RX.fold_table(); assert len(folds) == 12
     for m, fr in enumerate(folds):
         assert fr["fold"] == m and fr["month"] == m + 1 and fr["n_train_cycles"] == 44 and fr["n_test_cycles"] == 4
